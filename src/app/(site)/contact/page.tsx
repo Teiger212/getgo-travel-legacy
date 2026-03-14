@@ -27,19 +27,19 @@ const fallbackContactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@getgo-travel.com",
-    href: "mailto:hello@getgo-travel.com",
+    value: "info.getgotravel@gmail.com",
+    href: "mailto:info.getgotravel@gmail.com",
   },
   {
     icon: Phone,
     label: "Phone / WhatsApp",
-    value: "+84 123 456 789",
-    href: "tel:+84123456789",
+    value: "+84 862 522 029",
+    href: "tel:+84862522029",
   },
   {
     icon: MapPin,
     label: "Office",
-    value: "12 Vuon Dao Street, Bai Chay Ward, Ha Long City, Quang Ninh, Vietnam",
+    value: "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
     href: null,
   },
   {

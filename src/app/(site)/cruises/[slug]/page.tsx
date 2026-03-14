@@ -376,12 +376,13 @@ export default async function CruiseDetailPage({
           <div className="relative aspect-[16/10] rounded-xl bg-neutral-200 sm:col-span-2 sm:row-span-2">
             {"mainImage" in cruise && cruise.mainImage ? (
               <Image
-                src={urlFor(cruise.mainImage).width(800).height(500).url()}
+                src={urlFor(cruise.mainImage).width(800).height(500).quality(80).auto("format").url()}
                 alt={cruise.name}
                 fill
                 className="rounded-xl object-cover"
                 sizes="(max-width: 640px) 100vw, 50vw"
                 priority
+                {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip } : {})}
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center text-neutral-400">
@@ -397,11 +398,12 @@ export default async function CruiseDetailPage({
                 className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:block sm:relative"
               >
                 <Image
-                  src={urlFor(img).width(400).height(300).url()}
+                  src={urlFor(img).width(400).height(300).quality(80).auto("format").url()}
                   alt={`${cruise.name} gallery ${i + 1}`}
                   fill
                   className="rounded-xl object-cover"
                   sizes="25vw"
+                  {...(img.lqip ? { placeholder: "blur" as const, blurDataURL: img.lqip } : {})}
                 />
               </div>
             ))

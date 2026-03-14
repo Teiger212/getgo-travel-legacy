@@ -217,19 +217,23 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredCruises.map((cruise) => (
-              <Card key={cruise.slug} className="overflow-hidden">
+            {featuredCruises.map((cruise, i) => (
+              <Card key={cruise.slug} className="flex flex-col overflow-hidden pt-0 gap-0">
                 <div className="relative aspect-[4/3] bg-neutral-200">
                   {"mainImage" in cruise && cruise.mainImage ? (
                     <Image
                       src={urlFor(cruise.mainImage)
                         .width(600)
-                        .height(375)
+                        .height(450)
+                        .quality(80)
+                        .auto("format")
                         .url()}
                       alt={cruise.name}
                       fill
                       className="object-cover"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      priority={i < 3}
+                      {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip } : {})}
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
@@ -243,7 +247,7 @@ export default async function HomePage() {
                     </Badge>
                   )}
                 </div>
-                <CardHeader>
+                <CardHeader className="mt-4">
                   <CardTitle className="text-lg">{cruise.name}</CardTitle>
                   <CardDescription className="flex items-center gap-3 text-sm">
                     <span className="flex items-center gap-1">
@@ -256,7 +260,7 @@ export default async function HomePage() {
                     </span>
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-1">
                   <p className="text-sm leading-relaxed text-neutral-600">
                     {cruise.description}
                   </p>

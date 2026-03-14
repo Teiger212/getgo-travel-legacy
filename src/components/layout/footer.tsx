@@ -32,9 +32,9 @@ const fallbackSocialLinks = [
 ]
 
 const fallbackContact = {
-  email: "hello@getgotravel.com",
-  phone: "+84 123 456 789",
-  address: "Tuan Chau Marina, Ha Long City, Quang Ninh, Vietnam",
+  email: "info.getgotravel@gmail.com",
+  phone: "+84 862 522 029",
+  address: "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
 }
 
 const socialIconMap: Record<string, typeof Facebook> = {

@@ -2,15 +2,15 @@ import { groq } from "next-sanity"
 
 // Cruises
 export const CRUISES_QUERY = groq`*[_type == "cruise"] | order(featured desc, name asc) {
-  _id, name, "slug": slug.current, mainImage, duration, price, rating, reviewCount, guests, description, badge, featured
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, price, rating, reviewCount, guests, description, badge, featured
 }`
 
 export const FEATURED_CRUISES_QUERY = groq`*[_type == "cruise" && featured == true] | order(name asc) [0...3] {
-  _id, name, "slug": slug.current, mainImage, duration, price, rating, reviewCount, description, badge
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, price, rating, reviewCount, description, badge
 }`
 
 export const CRUISE_BY_SLUG_QUERY = groq`*[_type == "cruise" && slug.current == $slug][0] {
-  _id, name, "slug": slug.current, mainImage, gallery, duration, price, rating, reviewCount, guests,
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip }, duration, price, rating, reviewCount, guests,
   description, fullDescription, badge, itinerary, cabinTypes, bookingFeatures, seo
 }`
 
