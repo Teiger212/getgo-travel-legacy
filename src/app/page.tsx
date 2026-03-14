@@ -1,0 +1,327 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import {
+  ShieldCheck,
+  BadgeDollarSign,
+  MapPin,
+  Headset,
+  Star,
+  Clock,
+  Users,
+  Anchor,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+
+export const metadata: Metadata = {
+  title: "GetGo Travel | Ha Long Bay Cruises — Verified & Trusted",
+  description:
+    "Find your perfect Ha Long Bay cruise with GetGo Travel. Every vessel personally vetted, transparent pricing, and local expertise from a team that knows these waters by heart.",
+}
+
+const featuredCruises = [
+  {
+    name: "Ambassador Day Cruise",
+    slug: "ambassador-day-cruise",
+    duration: "1 Day",
+    price: 65,
+    rating: 4.8,
+    reviews: 312,
+    description:
+      "Perfect for travelers short on time. Kayak through hidden grottoes, swim in emerald waters, and feast on fresh seafood — all in a single unforgettable day.",
+    badge: "Best Seller",
+  },
+  {
+    name: "Era Cruise",
+    slug: "era-cruise",
+    duration: "2 Days / 1 Night",
+    price: 195,
+    rating: 4.9,
+    reviews: 487,
+    description:
+      "Wake to sunrise over karst peaks from your private balcony. Explore Sung Sot Cave, cook Vietnamese spring rolls, and drift through the bay under a canopy of stars.",
+    badge: "Top Rated",
+  },
+  {
+    name: "Orchid Premium Cruise",
+    slug: "orchid-premium-cruise",
+    duration: "3 Days / 2 Nights",
+    price: 420,
+    rating: 4.9,
+    reviews: 256,
+    description:
+      "The full Ha Long Bay experience. Visit Lan Ha Bay's floating villages, cycle through Viet Hai village, and enjoy a sunset cocktail on the sundeck as the bay turns gold.",
+    badge: "Premium",
+  },
+]
+
+const usps = [
+  {
+    icon: ShieldCheck,
+    title: "Verified Cruises",
+    description:
+      "Every vessel personally inspected by our team. We check safety records, cabin conditions, and crew qualifications so you don't have to.",
+  },
+  {
+    icon: BadgeDollarSign,
+    title: "Best Price Guarantee",
+    description:
+      "Book with confidence. If you find a lower price for the same cruise, we'll match it and give you a complimentary upgrade.",
+  },
+  {
+    icon: MapPin,
+    title: "Local Expertise",
+    description:
+      "Our team lives in Ha Long. We've sailed every route, tested every cabin class, and know which cruises deliver on their promises.",
+  },
+  {
+    icon: Headset,
+    title: "24/7 Support",
+    description:
+      "From your first question to your last day on the water, our travel specialists are a message away — in your timezone.",
+  },
+]
+
+const testimonials = [
+  {
+    name: "Sarah & James",
+    location: "Melbourne, Australia",
+    text: "We were nervous about booking a Ha Long Bay cruise online — so many sites felt sketchy. GetGo's honest reviews and transparent pricing made us feel safe. The Era Cruise exceeded every expectation.",
+    rating: 5,
+  },
+  {
+    name: "Thomas Müller",
+    location: "Berlin, Germany",
+    text: "The team helped us find the perfect cruise for our family with two young kids. They knew exactly which boats had family cabins and kid-friendly activities. Couldn't have planned it without them.",
+    rating: 5,
+  },
+  {
+    name: "Yuki Tanaka",
+    location: "Tokyo, Japan",
+    text: "What I appreciated most was the honesty. They told us which cruise was best for our budget instead of pushing the most expensive option. The bay itself was beyond anything I'd imagined.",
+    rating: 5,
+  },
+]
+
+export default function HomePage() {
+  return (
+    <main>
+      {/* Hero Section */}
+      <section className="relative flex min-h-[85vh] items-center justify-center bg-neutral-100 px-4">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.4))",
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-neutral-900 sm:text-5xl md:text-6xl">
+            Wake Up to Limestone Peaks Rising from Emerald Waters
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 sm:text-xl">
+            Discover Ha Long Bay with a cruise handpicked by locals who know
+            every cave, cove, and floating village. Transparent pricing, honest
+            reviews, and a team that has sailed every route we recommend.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Button size="lg" asChild>
+              <Link href="/cruises">Explore Cruises</Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link href="/about">Watch Our Story</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Cruises */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+              Popular Cruises
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
+              Handpicked by our team and loved by thousands of travelers. Every
+              cruise below has been personally vetted for quality, safety, and
+              value.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredCruises.map((cruise) => (
+              <Card key={cruise.slug} className="overflow-hidden">
+                <div className="relative aspect-[4/3] bg-neutral-200">
+                  <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
+                    <Anchor className="mr-2 size-5" />
+                    Cruise photo
+                  </div>
+                  <Badge className="absolute top-3 left-3">
+                    {cruise.badge}
+                  </Badge>
+                </div>
+                <CardHeader>
+                  <CardTitle className="text-lg">{cruise.name}</CardTitle>
+                  <CardDescription className="flex items-center gap-3 text-sm">
+                    <span className="flex items-center gap-1">
+                      <Clock className="size-3.5" />
+                      {cruise.duration}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Star className="size-3.5 fill-current text-amber-500" />
+                      {cruise.rating} ({cruise.reviews})
+                    </span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm leading-relaxed text-neutral-600">
+                    {cruise.description}
+                  </p>
+                </CardContent>
+                <CardFooter className="flex items-center justify-between">
+                  <div>
+                    <span className="text-sm text-neutral-500">From </span>
+                    <span className="text-xl font-bold text-neutral-900">
+                      ${cruise.price}
+                    </span>
+                    <span className="text-sm text-neutral-500"> / guest</span>
+                  </div>
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href={`/cruises/${cruise.slug}`}>View Details</Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Button variant="outline" asChild>
+              <Link href="/cruises">View All Cruises</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="bg-neutral-50 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+              Why Travelers Choose GetGo
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
+              We are not a faceless booking engine. We are a small team of
+              locals who have sailed every cruise we recommend.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {usps.map((usp) => (
+              <div key={usp.title} className="text-center">
+                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
+                  <usp.icon className="size-6 text-primary" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-neutral-900">
+                  {usp.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                  {usp.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+              What Our Travelers Say
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
+              Real stories from real travelers who explored Ha Long Bay with us.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((testimonial) => (
+              <Card key={testimonial.name} className="bg-amber-50/50">
+                <CardContent>
+                  <div className="flex gap-0.5">
+                    {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="size-4 fill-current text-amber-500"
+                      />
+                    ))}
+                  </div>
+                  <blockquote className="mt-4 text-sm leading-relaxed text-neutral-700">
+                    &ldquo;{testimonial.text}&rdquo;
+                  </blockquote>
+                </CardContent>
+                <CardFooter>
+                  <div>
+                    <p className="text-sm font-semibold text-neutral-900">
+                      {testimonial.name}
+                    </p>
+                    <p className="text-xs text-neutral-500">
+                      {testimonial.location}
+                    </p>
+                  </div>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="bg-neutral-900 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { value: "8+", label: "Years of Experience" },
+              { value: "15,000+", label: "Happy Travelers" },
+              { value: "35+", label: "Cruises Vetted" },
+              { value: "4.9", label: "Average Rating" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <p className="text-4xl font-bold text-white">{stat.value}</p>
+                <p className="mt-2 text-sm text-neutral-400">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            Ready to Explore Ha Long Bay?
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
+            Tell us your dates, group size, and budget. Our travel specialists
+            will craft the perfect itinerary — no obligation, no pressure.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Button size="lg" asChild>
+              <Link href="/cruises">Find Your Cruise</Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link href="/contact">Talk to Our Team</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
