@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Shadcn_UI__list_components",
+      "mcp__Shadcn_UI__list_blocks",
+      "mcp__Shadcn_UI__get_component",
+      "mcp__Shadcn_UI__list_themes",
+      "mcp__Shadcn_UI__get_theme",
+      "WebSearch",
+      "Bash(npm --version)",
+      "Bash(npx shadcn@latest init --defaults)"
+    ]
+  }
+}

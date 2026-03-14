@@ -1,0 +1,37 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Compass } from "lucide-react"
+import { Button } from "@/components/ui/button"
+
+export const metadata: Metadata = {
+  title: "Page Not Found | GetGo Travel",
+  description: "The page you are looking for does not exist or has been moved.",
+}
+
+export default function NotFound() {
+  return (
+    <main className="flex min-h-[70vh] items-center justify-center px-4">
+      <div className="mx-auto max-w-md text-center">
+        <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-neutral-100">
+          <Compass className="size-8 text-neutral-400" />
+        </div>
+        <h1 className="mt-6 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+          You&apos;ve Drifted Off Course
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-neutral-600">
+          The page you are looking for does not exist — it may have been moved
+          or the link might be outdated. Let us help you find your way back to
+          the bay.
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button size="lg" asChild>
+            <Link href="/">Back to Homepage</Link>
+          </Button>
+          <Button variant="outline" size="lg" asChild>
+            <Link href="/cruises">Browse Cruises</Link>
+          </Button>
+        </div>
+      </div>
+    </main>
+  )
+}
