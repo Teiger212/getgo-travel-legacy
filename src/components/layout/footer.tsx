@@ -1,5 +1,8 @@
 import Link from "next/link"
 import { Facebook, Instagram, Youtube, MapPin, Mail, Phone } from "lucide-react"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
+import type { SanitySiteSettings } from "@/sanity/types"
 
 const companyLinks = [
   { href: "/about", label: "About" },
@@ -21,12 +24,25 @@ const resourceLinks = [
   { href: "/travel-tips", label: "Travel Tips" },
 ]
 
-const socialLinks = [
-  { href: "https://facebook.com", label: "Facebook", icon: Facebook },
-  { href: "https://instagram.com", label: "Instagram", icon: Instagram },
-  { href: "https://youtube.com", label: "YouTube", icon: Youtube },
-  { href: "https://tripadvisor.com", label: "TripAdvisor", icon: MapPin },
+const fallbackSocialLinks = [
+  { platform: "Facebook", url: "https://facebook.com" },
+  { platform: "Instagram", url: "https://instagram.com" },
+  { platform: "YouTube", url: "https://youtube.com" },
+  { platform: "TripAdvisor", url: "https://tripadvisor.com" },
 ]
+
+const fallbackContact = {
+  email: "hello@getgotravel.com",
+  phone: "+84 123 456 789",
+  address: "Tuan Chau Marina, Ha Long City, Quang Ninh, Vietnam",
+}
+
+const socialIconMap: Record<string, typeof Facebook> = {
+  Facebook,
+  Instagram,
+  YouTube: Youtube,
+  TripAdvisor: MapPin,
+}
 
 function FooterLinkGroup({
   title,
@@ -56,7 +72,20 @@ function FooterLinkGroup({
   )
 }
 
-export function Footer() {
+export async function Footer() {
+  const settings = await sanityFetch<SanitySiteSettings | null>({
+    query: SITE_SETTINGS_QUERY,
+    tags: ["siteSettings"],
+  })
+
+  const contactEmail = settings?.contactEmail || fallbackContact.email
+  const contactPhone = settings?.contactPhone || fallbackContact.phone
+  const officeAddress = settings?.officeAddress || fallbackContact.address
+  const socialLinks =
+    settings?.socialLinks?.length
+      ? settings.socialLinks
+      : fallbackSocialLinks
+
   const currentYear = new Date().getFullYear()
 
   return (
@@ -79,44 +108,47 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:hello@getgotravel.com"
+                  href={`mailto:${contactEmail}`}
                   className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
                 >
                   <Mail className="size-4 shrink-0" aria-hidden="true" />
-                  hello@getgotravel.com
+                  {contactEmail}
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+84123456789"
+                  href={`tel:${contactPhone.replace(/\s/g, "")}`}
                   className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
                 >
                   <Phone className="size-4 shrink-0" aria-hidden="true" />
-                  +84 123 456 789
+                  {contactPhone}
                 </a>
               </li>
               <li>
                 <span className="flex items-start gap-2 text-sm text-white/70">
                   <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  Tuan Chau Marina, Ha Long City, Quang Ninh, Vietnam
+                  {officeAddress}
                 </span>
               </li>
             </ul>
 
             {/* Social links */}
             <div className="mt-6 flex gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-white/20 hover:text-white"
-                >
-                  <social.icon className="size-4" aria-hidden="true" />
-                </a>
-              ))}
+              {socialLinks.map((social) => {
+                const Icon = socialIconMap[social.platform] || MapPin
+                return (
+                  <a
+                    key={social.platform}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.platform}
+                    className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-white/20 hover:text-white"
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                  </a>
+                )
+              })}
             </div>
           </div>
         </div>

@@ -16,6 +16,18 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import {
+  DESTINATION_HIGHLIGHTS_QUERY,
+  SEASONAL_CARDS_QUERY,
+} from "@/sanity/lib/queries"
+import type {
+  SanityDestinationHighlight,
+  SanitySeasonalCard,
+} from "@/sanity/types"
+import { getIcon } from "@/lib/icon-map"
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "Destinations — Ha Long Bay | GetGo Travel",
@@ -23,7 +35,7 @@ export const metadata: Metadata = {
     "Discover Ha Long Bay, a UNESCO World Heritage Site with nearly 2,000 limestone islands rising from emerald waters. Explore caves, floating villages, and hidden lagoons.",
 }
 
-const highlights = [
+const fallbackHighlights = [
   {
     icon: Mountain,
     title: "1,969 Limestone Islands",
@@ -62,7 +74,45 @@ const highlights = [
   },
 ]
 
-export default function DestinationsPage() {
+const fallbackSeasons = [
+  {
+    title: "October - December",
+    description:
+      "Our top pick. Cool, dry weather with clear skies. Temperatures between 20-25 degrees Celsius. The bay is at its most photogenic.",
+  },
+  {
+    title: "March - May",
+    description:
+      "Warm and pleasant with calm seas. Ideal for swimming and kayaking. Slightly more humid but fewer crowds than peak season.",
+  },
+  {
+    title: "June - September",
+    description:
+      "Hot summer with occasional rain showers and dramatic skies. Lowest prices and fewest crowds. Swimming is at its best.",
+  },
+  {
+    title: "January - February",
+    description:
+      "Cool and misty — the bay takes on a mysterious, ethereal quality. Temperatures around 15-18 degrees Celsius. Pack layers.",
+  },
+]
+
+export default async function DestinationsPage() {
+  const [sanityHighlights, sanitySeasons] = await Promise.all([
+    sanityFetch<SanityDestinationHighlight[]>({
+      query: DESTINATION_HIGHLIGHTS_QUERY,
+      tags: ["destinationHighlight"],
+    }),
+    sanityFetch<SanitySeasonalCard[]>({
+      query: SEASONAL_CARDS_QUERY,
+      tags: ["seasonalCard"],
+    }),
+  ])
+
+  const useHighlights = sanityHighlights?.length > 0
+  const seasons =
+    sanitySeasons?.length > 0 ? sanitySeasons : fallbackSeasons
+
   return (
     <main>
       {/* Hero */}
@@ -102,8 +152,8 @@ export default function DestinationsPage() {
               <div className="mt-6 space-y-4 text-neutral-600 leading-relaxed">
                 <p>
                   Ha Long Bay stretches across 1,553 square kilometers in
-                  northeastern Vietnam. Its name translates to "Descending
-                  Dragon" — local legend says a family of dragons descended
+                  northeastern Vietnam. Its name translates to &quot;Descending
+                  Dragon&quot; — local legend says a family of dragons descended
                   from the heavens and spat out jewels and jade that turned into
                   the islands and islets dotting the bay, forming a natural
                   fortress against invaders.
@@ -154,21 +204,44 @@ export default function DestinationsPage() {
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {highlights.map((highlight) => (
-              <Card key={highlight.title}>
-                <CardHeader>
-                  <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-                    <highlight.icon className="size-5 text-primary" />
-                  </div>
-                  <CardTitle className="text-lg">{highlight.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm leading-relaxed text-neutral-600">
-                    {highlight.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+            {useHighlights
+              ? sanityHighlights.map((highlight) => {
+                  const Icon = getIcon(highlight.icon)
+                  return (
+                    <Card key={highlight._id}>
+                      <CardHeader>
+                        <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+                          {Icon && <Icon className="size-5 text-primary" />}
+                        </div>
+                        <CardTitle className="text-lg">
+                          {highlight.title}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm leading-relaxed text-neutral-600">
+                          {highlight.description}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  )
+                })
+              : fallbackHighlights.map((highlight) => (
+                  <Card key={highlight.title}>
+                    <CardHeader>
+                      <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+                        <highlight.icon className="size-5 text-primary" />
+                      </div>
+                      <CardTitle className="text-lg">
+                        {highlight.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed text-neutral-600">
+                        {highlight.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                ))}
           </div>
         </div>
       </section>
@@ -185,56 +258,20 @@ export default function DestinationsPage() {
               different experience:
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">
-                    October - December
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-neutral-600">
-                    Our top pick. Cool, dry weather with clear skies.
-                    Temperatures between 20-25 degrees Celsius. The bay is at its most
-                    photogenic.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">March - May</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-neutral-600">
-                    Warm and pleasant with calm seas. Ideal for swimming and
-                    kayaking. Slightly more humid but fewer crowds than peak
-                    season.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">June - September</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-neutral-600">
-                    Hot summer with occasional rain showers and dramatic skies.
-                    Lowest prices and fewest crowds. Swimming is at its best.
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">
-                    January - February
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-neutral-600">
-                    Cool and misty — the bay takes on a mysterious, ethereal
-                    quality. Temperatures around 15-18 degrees Celsius. Pack layers.
-                  </p>
-                </CardContent>
-              </Card>
+              {seasons.map((season) => (
+                <Card key={season.title}>
+                  <CardHeader>
+                    <CardTitle className="text-base">
+                      {season.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-neutral-600">
+                      {season.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </div>

@@ -1,0 +1,50 @@
+import {
+  ShieldCheck,
+  BadgeDollarSign,
+  MapPin,
+  Headset,
+  Mountain,
+  Waves,
+  Fish,
+  TreePalm,
+  Globe,
+  Camera,
+  Heart,
+  Compass,
+  Users,
+  Ship,
+  Utensils,
+  Anchor,
+  Star,
+  Clock,
+  Phone,
+  Mail,
+  type LucideIcon,
+} from "lucide-react"
+
+const iconMap: Record<string, LucideIcon> = {
+  ShieldCheck,
+  BadgeDollarSign,
+  MapPin,
+  Headset,
+  Mountain,
+  Waves,
+  Fish,
+  TreePalm,
+  Globe,
+  Camera,
+  Heart,
+  Compass,
+  Users,
+  Ship,
+  Utensils,
+  Anchor,
+  Star,
+  Clock,
+  Phone,
+  Mail,
+}
+
+export function getIcon(name: string): LucideIcon | null {
+  return iconMap[name] || null
+}
