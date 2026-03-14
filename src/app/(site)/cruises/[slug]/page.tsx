@@ -40,133 +40,253 @@ import { PortableText } from "@/components/portable-text"
 
 export const revalidate = 60
 
-const fallbackCruise = {
-  name: "Era Cruise",
-  slug: "era-cruise",
-  duration: "2 Days / 1 Night",
-  price: 195,
-  rating: 4.9,
-  reviewCount: 487,
-  guests: "Up to 40 guests",
-  description:
-    "Wake to sunrise over karst peaks from your private balcony. Explore Sung Sot Cave, cook Vietnamese spring rolls, and drift through the bay under a canopy of stars.",
-  badge: "Top Rated",
-  itinerary: [
-    {
-      dayTitle: "Day 1 — Ha Noi to Ha Long Bay",
-      activities: [
-        {
-          time: "08:00",
-          activity:
-            "Pick-up from your hotel in Ha Noi Old Quarter. Comfortable shuttle with highway rest stop (3.5 hours).",
-        },
-        {
-          time: "12:00",
-          activity:
-            "Board the Era Cruise at Tuan Chau Marina. Welcome drink and cruise briefing as we set sail into the bay.",
-        },
-        {
-          time: "12:30",
-          activity:
-            "Lunch on board — fresh spring rolls, grilled prawns, and seasonal Vietnamese dishes while cruising past iconic limestone karsts.",
-        },
-        {
-          time: "14:30",
-          activity:
-            "Guided visit to Sung Sot (Surprise) Cave. Walk through illuminated chambers with stalactites formed over millions of years.",
-        },
-        {
-          time: "16:00",
-          activity:
-            "Kayaking through Luon Cave and its hidden lagoon, or swim off the ship's platform in the warm bay waters.",
-        },
-        {
-          time: "18:00",
-          activity:
-            "Vietnamese cooking class — learn to make fresh spring rolls with the ship's chef on the sundeck.",
-        },
-        {
-          time: "19:30",
-          activity:
-            "Sunset BBQ dinner on the top deck. Squid fishing afterwards for the adventurous.",
-        },
-      ],
-    },
-    {
-      dayTitle: "Day 2 — Sunrise, Tai Chi & Return",
-      activities: [
-        {
-          time: "06:00",
-          activity:
-            "Optional tai chi session on the sundeck as the sun rises over the karst peaks.",
-        },
-        {
-          time: "07:00",
-          activity:
-            "Breakfast with bay views — Vietnamese pho, fresh fruit, pastries, and coffee.",
-        },
-        {
-          time: "08:30",
-          activity:
-            "Visit Ti Top Island. Climb 400 steps to the panoramic viewpoint or relax on the crescent beach below.",
-        },
-        {
-          time: "10:00",
-          activity:
-            "Check out of cabins. Brunch served while cruising back to the marina.",
-        },
-        {
-          time: "11:30",
-          activity:
-            "Disembark at Tuan Chau Marina. Shuttle back to Ha Noi (arrive approximately 15:00).",
-        },
-      ],
-    },
-  ],
-  cabinTypes: [
-    {
-      name: "Deluxe Balcony Cabin",
-      slug: "deluxe",
-      subtitle: "private balcony",
-      description:
-        "Thoughtfully designed with local hardwood furnishings, a king-size bed with premium linens, en-suite bathroom with rain shower, individually controlled air conditioning, and a private balcony with two chairs overlooking the bay. Perfect for couples.",
-      size: "26m\u00B2",
-      price: 195,
-      amenities: [],
-    },
-    {
-      name: "Premium Suite",
-      slug: "premium",
-      subtitle: "wraparound balcony",
-      description:
-        "The finest accommodation on board. A separate living area, oversized bathroom with soaking tub, king-size bed facing the bay, wraparound balcony with daybed, and complimentary minibar. Located on the upper deck for the best views.",
-      size: "38m\u00B2",
-      price: 320,
-      amenities: [],
-    },
-    {
-      name: "Family Cabin",
-      slug: "family",
-      subtitle: "connecting door option",
-      description:
-        "Designed with families in mind. One king bed and one single bed (or two singles on request), private balcony, en-suite bathroom, and the option to connect two cabins via an interior door. Children under 5 sail free.",
-      size: "32m\u00B2",
-      price: 175,
-      amenities: [],
-    },
-  ],
-  bookingFeatures: [
-    "20 cabins, boutique vessel",
-    "All meals included",
-    "Ha Noi hotel pick-up & drop-off",
-    "Kayaking, cave visit, cooking class",
-  ],
-  fullDescriptionHtml: [
-    "The Era Cruise is a boutique vessel designed for travelers who want an intimate Ha Long Bay experience without the crowds. With just 20 cabins, each featuring a private balcony and floor-to-ceiling windows, you will feel the bay come alive around you from the moment you step aboard.",
-    "Your journey includes a guided exploration of Sung Sot Cave — one of the largest and most spectacular grottoes in Ha Long Bay — a hands-on Vietnamese cooking class with the ship's chef, kayaking through hidden lagoons, and an evening of stargazing from the panoramic sundeck.",
-    "Meals on board are a highlight: fresh seafood sourced from local fishing villages, traditional Vietnamese dishes, and a sunset BBQ on the top deck that our guests consistently call unforgettable.",
-  ],
+type FallbackCruise = {
+  name: string
+  slug: string
+  duration: string
+  price: number
+  rating: number
+  reviewCount: number
+  guests: string
+  description: string
+  badge?: string
+  itinerary: { dayTitle: string; activities: { time: string; activity: string }[] }[]
+  cabinTypes: { name: string; slug: string; subtitle?: string; description: string; size?: string; price: number; amenities: string[] }[]
+  bookingFeatures: string[]
+  fullDescriptionHtml: string[]
 }
+
+const fallbackCruises: Record<string, FallbackCruise> = {
+  "selina-cruise": {
+    name: "Selina Cruise",
+    slug: "selina-cruise",
+    duration: "1 Day",
+    price: 35,
+    rating: 4.8,
+    reviewCount: 186,
+    guests: "Up to 45 guests",
+    description:
+      "A full-day Ha Long Bay adventure featuring kayaking through Luon Cave, exploring Sung Sot Cave, swimming at Titov Island, and a sunset party on the sundeck with fresh seafood lunch on board.",
+    badge: "Best Seller",
+    itinerary: [
+      {
+        dayTitle: "Day 1 — Ha Long Bay Cruise",
+        activities: [
+          { time: "07:45–08:45", activity: "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours)." },
+          { time: "09:45–10:00", activity: "Short break for breakfast and personal needs." },
+          { time: "11:15–11:30", activity: "Visit Pearl Farm Workshop — learn about Mikimoto pearl cultivation." },
+          { time: "12:00–12:30", activity: "Board cruise at Ha Long Harbor. Welcome drink and itinerary briefing." },
+          { time: "12:30", activity: "Lunch on board — set-menu buffet served while cruising among the islands of Ha Long Bay and Bai Tu Long Bay." },
+          { time: "14:00", activity: "Kayaking or sampan rowing at Luon Cave — paddle the silent waters or ride a local sampan through the cave's hidden lake." },
+          { time: "15:00", activity: "Exploring Sung Sot (Surprise) Cave — about one hour to explore this spectacular grotto." },
+          { time: "16:00", activity: "Visit Titov Island — swimming on the beach and trekking to Titov peak for panoramic photos." },
+          { time: "17:00", activity: "Sunset party on the sundeck — tea-break with fruits, snacks, and wine while watching the sunset." },
+          { time: "18:00–18:30", activity: "Disembark and limousine ride back to Ha Noi via express highway." },
+          { time: "21:00–21:30", activity: "Drop-off at your hotel. Service ended." },
+        ],
+      },
+    ],
+    cabinTypes: [],
+    bookingFeatures: [
+      "All-inclusive lunch buffet",
+      "Kayaking or sampan at Luon Cave",
+      "Sung Sot Cave exploration",
+      "Titov Island beach & viewpoint",
+      "Ha Noi hotel pick-up available",
+    ],
+    fullDescriptionHtml: [
+      "The Selina Cruise offers a perfect full-day Ha Long Bay experience, taking you through the most iconic sights of the UNESCO World Heritage Site. From the moment you board at Ha Long Harbor, you will be immersed in the stunning landscape of towering limestone karsts and emerald waters.",
+      "Your journey includes kayaking through the serene waters of Luon Cave, exploring the magnificent chambers of Sung Sot (Surprise) Cave, and relaxing on the beach at Titov Island with the option to trek to the summit for panoramic views of the entire bay.",
+      "The day ends with a sunset party on the sundeck — fruits, snacks, and wine as the sky turns gold over the karst peaks. Multiple transfer options available from Ha Noi Old Quarter or direct from Ha Long Harbor.",
+    ],
+  },
+  "otis-cruise": {
+    name: "Otis Cruise",
+    slug: "otis-cruise",
+    duration: "1 Day",
+    price: 33,
+    rating: 4.7,
+    reviewCount: 142,
+    guests: "Up to 45 guests",
+    description:
+      "Cruise through Ha Long Bay and Lan Ha Bay with stops at Dark and Bright Cave for kayaking, Titov Island for swimming and panoramic views, plus an all-inclusive seafood buffet lunch.",
+    badge: "Great Value",
+    itinerary: [
+      {
+        dayTitle: "Day 1 — Ha Long Bay Cruise",
+        activities: [
+          { time: "08:00–08:30", activity: "Pick up at hotel in Ha Noi Old Quarter. Depart on the new highway (Ha Noi–Hai Phong–Quang Ninh)." },
+          { time: "10:00", activity: "Short rest stop in Hai Duong for local food and shopping." },
+          { time: "11:45–12:00", activity: "Arrive at Tuan Chau Marina Port. Tour guide assists with boarding." },
+          { time: "12:00–12:30", activity: "Board cruise, welcome drink, and safety briefing." },
+          { time: "12:30", activity: "Buffet lunch on board while cruising past the iconic limestone karsts." },
+          { time: "14:00", activity: "Kayaking at Dark and Bright Cave — explore hidden lagoons and caves." },
+          { time: "15:00", activity: "Visit Sung Sot (Surprise) Cave — guided tour of the spectacular grotto." },
+          { time: "16:00", activity: "Titov Island — swimming, beach relaxation, and panoramic hilltop views." },
+          { time: "17:00", activity: "Sunset tea party on the sundeck with snacks and drinks." },
+          { time: "18:00", activity: "Disembark and transfer back to Ha Noi." },
+          { time: "21:00–21:30", activity: "Drop-off at your hotel." },
+        ],
+      },
+    ],
+    cabinTypes: [],
+    bookingFeatures: [
+      "All-inclusive buffet lunch",
+      "Kayaking at Dark and Bright Cave",
+      "Sung Sot Cave exploration",
+      "Titov Island beach & viewpoint",
+      "Ha Noi hotel pick-up available",
+    ],
+    fullDescriptionHtml: [
+      "The Otis Cruise is one of the best-value day cruises on Ha Long Bay, offering all the must-see highlights at an unbeatable price. Board at Tuan Chau Marina and cruise through the heart of the bay's most spectacular limestone formations.",
+      "Highlights include kayaking through the mystical Dark and Bright Cave, a guided exploration of Sung Sot Cave, and free time at Titov Island for swimming and hiking to the panoramic viewpoint.",
+    ],
+  },
+  "sunlight-grand-cruise": {
+    name: "Sunlight Grand Cruise",
+    slug: "sunlight-grand-cruise",
+    duration: "1 Day",
+    price: 40,
+    rating: 4.9,
+    reviewCount: 215,
+    guests: "Up to 45 guests",
+    description:
+      "A premium day cruise featuring visits to Sung Sot Cave, kayaking at Luon Cave, Titov Island beach and summit trek, with a deluxe buffet lunch and multiple transfer options from Ha Noi.",
+    badge: "Premium",
+    itinerary: [
+      {
+        dayTitle: "Day 1 — Ha Long Bay Cruise",
+        activities: [
+          { time: "08:00–08:30", activity: "Pick up at hotels in Ha Noi Old Quarter. Depart to Ha Long Bay by expressway (approx. 3 hours) with a short 15–30 min break." },
+          { time: "11:30–12:00", activity: "Arrive at the harbor. Welcome drink and start your day trip through the World Heritage sites." },
+          { time: "12:00", activity: "Deluxe buffet lunch on board while cruising past the iconic limestone karsts of Ha Long Bay." },
+          { time: "14:00", activity: "Kayaking at Luon Cave — paddle through the cave into a hidden lagoon surrounded by karst cliffs." },
+          { time: "15:00", activity: "Sung Sot (Surprise) Cave — guided tour through one of Ha Long Bay's largest and most spectacular caves." },
+          { time: "16:00", activity: "Titov Island — swim on the beach or trek to the summit for panoramic bay views." },
+          { time: "17:00", activity: "Sunset tea party on the sundeck with refreshments." },
+          { time: "18:00–18:30", activity: "Disembark and transfer back to Ha Noi." },
+          { time: "21:00–21:30", activity: "Drop-off at your hotel." },
+        ],
+      },
+    ],
+    cabinTypes: [],
+    bookingFeatures: [
+      "Deluxe buffet lunch",
+      "Kayaking at Luon Cave",
+      "Sung Sot Cave exploration",
+      "Titov Island beach & summit",
+      "Multiple transfer options from Ha Noi",
+    ],
+    fullDescriptionHtml: [
+      "The Sunlight Grand Cruise is a premium day cruise experience on Ha Long Bay, combining the bay's most iconic attractions with superior onboard service and a deluxe buffet lunch.",
+      "Choose from multiple transfer options including shuttle bus, limousine, or luxury D-Car from Ha Noi Old Quarter, or meet directly at Ha Long Harbor. The cruise visits Sung Sot Cave, offers kayaking at Luon Cave, and includes free time at Titov Island.",
+    ],
+  },
+  "reina-cruise": {
+    name: "Reina Cruise",
+    slug: "reina-cruise",
+    duration: "1 Day",
+    price: 35,
+    rating: 4.8,
+    reviewCount: 128,
+    guests: "Up to 45 guests",
+    description:
+      "Explore Ha Long Bay's highlights including pearl farm visits, kayaking at Luon Cave, Sung Sot Cave exploration, and Titov Island beach time with a sunset tea party on the sundeck.",
+    itinerary: [
+      {
+        dayTitle: "Day 1 — Ha Long Bay Cruise",
+        activities: [
+          { time: "07:45–08:45", activity: "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours)." },
+          { time: "09:45–10:00", activity: "Short break for breakfast and personal needs." },
+          { time: "11:15–11:30", activity: "Visit Pearl Farm Workshop — learn about pearl cultivation techniques." },
+          { time: "12:00–12:30", activity: "Board cruise at Ha Long Harbor. Welcome drink and itinerary briefing." },
+          { time: "12:30", activity: "Lunch on board — set-menu buffet while cruising among the islands." },
+          { time: "14:00", activity: "Kayaking or sampan rowing at Luon Cave." },
+          { time: "15:00", activity: "Exploring Sung Sot (Surprise) Cave." },
+          { time: "16:00", activity: "Visit Titov Island — swimming and trekking to the panoramic viewpoint." },
+          { time: "17:00", activity: "Sunset tea party on the sundeck with fruits, snacks, and drinks." },
+          { time: "18:00–18:30", activity: "Disembark and transfer back to Ha Noi." },
+          { time: "21:00–21:30", activity: "Drop-off at your hotel." },
+        ],
+      },
+    ],
+    cabinTypes: [],
+    bookingFeatures: ["All-inclusive lunch", "Kayaking at Luon Cave", "Sung Sot Cave exploration", "Titov Island", "Ha Noi hotel pick-up available"],
+    fullDescriptionHtml: [
+      "The Reina Cruise delivers a comprehensive day cruise through Ha Long Bay's most iconic sights. Board at Ha Long Harbor and spend the day cruising past towering limestone karsts, exploring caves, and relaxing on island beaches.",
+    ],
+  },
+  "sunlight-crystal-cruise": {
+    name: "Sunlight Crystal Cruise",
+    slug: "sunlight-crystal-cruise",
+    duration: "1 Day",
+    price: 38,
+    rating: 4.8,
+    reviewCount: 167,
+    guests: "Up to 45 guests",
+    description:
+      "Discover Ha Long Bay aboard a modern vessel with stops at iconic caves, kayaking adventures, beach time at Titov Island, and a generous buffet lunch while cruising past towering limestone karsts.",
+    itinerary: [
+      {
+        dayTitle: "Day 1 — Ha Long Bay Cruise",
+        activities: [
+          { time: "08:00–08:30", activity: "Pick up at hotels in Ha Noi Old Quarter. Depart via expressway (about 3 hours) with a short break." },
+          { time: "11:30–12:00", activity: "Arrive at the harbor. Welcome drink and start day trip." },
+          { time: "12:00", activity: "Buffet lunch on board while cruising past limestone karsts." },
+          { time: "14:00", activity: "Kayaking at Luon Cave — explore hidden lagoons." },
+          { time: "15:00", activity: "Sung Sot (Surprise) Cave — guided exploration." },
+          { time: "16:00", activity: "Titov Island — swimming, beach, and panoramic summit views." },
+          { time: "17:00", activity: "Sunset tea party on the sundeck." },
+          { time: "18:00–18:30", activity: "Disembark and transfer back to Ha Noi." },
+          { time: "21:00–21:30", activity: "Drop-off at your hotel." },
+        ],
+      },
+    ],
+    cabinTypes: [],
+    bookingFeatures: ["All-inclusive buffet lunch", "Kayaking at Luon Cave", "Sung Sot Cave", "Titov Island beach & summit", "Multiple transfer options"],
+    fullDescriptionHtml: [
+      "The Sunlight Crystal Cruise offers a modern and comfortable day cruise on Ha Long Bay with all the essential highlights. Enjoy a generous buffet lunch while cruising past iconic karst formations, kayak through hidden caves, and explore the magnificent Sung Sot Cave.",
+    ],
+  },
+  "alina-cruise": {
+    name: "Alina Cruise",
+    slug: "alina-cruise",
+    duration: "1 Day",
+    price: 35,
+    rating: 4.8,
+    reviewCount: 198,
+    guests: "Up to 45 guests",
+    description:
+      "A popular day cruise combining pearl farm visits, cave exploration, kayaking through hidden lagoons, beach relaxation at Titov Island, and a sunset party with panoramic bay views.",
+    badge: "Popular",
+    itinerary: [
+      {
+        dayTitle: "Day 1 — Ha Long Bay Cruise",
+        activities: [
+          { time: "07:45–08:45", activity: "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours)." },
+          { time: "09:45–10:00", activity: "Short break for breakfast and personal needs." },
+          { time: "11:15–11:30", activity: "Visit Pearl Farm Workshop." },
+          { time: "12:00–12:30", activity: "Board cruise at Ha Long Harbor. Welcome drink and briefing." },
+          { time: "12:30", activity: "Lunch on board — set-menu buffet while cruising the bay." },
+          { time: "14:00", activity: "Kayaking or sampan rowing at Luon Cave's hidden lake." },
+          { time: "15:00", activity: "Exploring Sung Sot (Surprise) Cave." },
+          { time: "16:00", activity: "Visit Titov Island — beach swimming and summit trek for panoramic photos." },
+          { time: "17:00", activity: "Sunset party on the sundeck with fruits, snacks, and wine." },
+          { time: "18:00–18:30", activity: "Disembark and limousine ride back to Ha Noi." },
+          { time: "21:00–21:30", activity: "Drop-off at your hotel." },
+        ],
+      },
+    ],
+    cabinTypes: [],
+    bookingFeatures: ["All-inclusive lunch", "Kayaking at Luon Cave", "Sung Sot Cave exploration", "Titov Island", "Sunset party on sundeck"],
+    fullDescriptionHtml: [
+      "The Alina Cruise is one of the most popular day cruises on Ha Long Bay, known for its well-paced itinerary and excellent value. From pearl farm workshops to kayaking through hidden lagoons, every moment is packed with experiences.",
+      "The day culminates with a sunset party on the sundeck as the limestone karsts turn gold — an unforgettable way to end your Ha Long Bay adventure.",
+    ],
+  },
+}
+
+const fallbackDefault = fallbackCruises["selina-cruise"]
 
 const bookingFeatureIcons = [Ship, Utensils, MapPin, Anchor]
 
@@ -180,7 +300,7 @@ export async function generateStaticParams() {
     return slugs.map((s) => ({ slug: s.slug }))
   }
 
-  return [{ slug: "era-cruise" }]
+  return Object.keys(fallbackCruises).map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({
@@ -213,9 +333,9 @@ export async function generateMetadata({
   }
 
   return {
-    title: "Era Cruise — 2 Days / 1 Night | GetGo Travel",
+    title: "Ha Long Bay Day Cruise | GetGo Travel",
     description:
-      "Explore Ha Long Bay aboard the Era Cruise. Private balcony cabins, Sung Sot Cave, Vietnamese cooking class, and stargazing from the sundeck. From $195/guest.",
+      "Explore Ha Long Bay with a full-day cruise — kayaking, cave exploration, island beaches, and fresh seafood lunch on board. From $33/guest.",
   }
 }
 
@@ -232,7 +352,7 @@ export default async function CruiseDetailPage({
     tags: ["cruise"],
   })
 
-  const cruise = sanityCruise || (slug === "era-cruise" ? fallbackCruise : null)
+  const cruise = sanityCruise || fallbackCruises[slug] || null
 
   if (!cruise) {
     notFound()
@@ -240,13 +360,13 @@ export default async function CruiseDetailPage({
 
   const itinerary = cruise.itinerary?.length
     ? cruise.itinerary
-    : fallbackCruise.itinerary
+    : fallbackDefault.itinerary
   const cabinTypes = cruise.cabinTypes?.length
     ? cruise.cabinTypes
-    : fallbackCruise.cabinTypes
+    : fallbackDefault.cabinTypes
   const bookingFeatures = cruise.bookingFeatures?.length
     ? cruise.bookingFeatures
-    : fallbackCruise.bookingFeatures
+    : fallbackDefault.bookingFeatures
 
   return (
     <main className="py-16 sm:py-24">
@@ -347,7 +467,7 @@ export default async function CruiseDetailPage({
                 </div>
               ) : (
                 <>
-                  {fallbackCruise.fullDescriptionHtml.map((paragraph, i) => (
+                  {fallbackDefault.fullDescriptionHtml.map((paragraph, i) => (
                     <p
                       key={i}
                       className="mt-3 leading-relaxed text-neutral-600"

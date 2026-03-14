@@ -45,37 +45,37 @@ export const metadata: Metadata = {
 
 const fallbackFeaturedCruises = [
   {
-    name: "Ambassador Day Cruise",
-    slug: "ambassador-day-cruise",
+    name: "Selina Cruise",
+    slug: "selina-cruise",
     duration: "1 Day",
-    price: 65,
+    price: 35,
     rating: 4.8,
-    reviewCount: 312,
+    reviewCount: 186,
     description:
-      "Perfect for travelers short on time. Kayak through hidden grottoes, swim in emerald waters, and feast on fresh seafood — all in a single unforgettable day.",
+      "A full-day Ha Long Bay adventure — kayak through Luon Cave, explore Sung Sot Cave, swim at Titov Island, and enjoy a sunset party with fresh seafood lunch on board.",
     badge: "Best Seller",
   },
   {
-    name: "Era Cruise",
-    slug: "era-cruise",
-    duration: "2 Days / 1 Night",
-    price: 195,
+    name: "Sunlight Grand Cruise",
+    slug: "sunlight-grand-cruise",
+    duration: "1 Day",
+    price: 40,
     rating: 4.9,
-    reviewCount: 487,
+    reviewCount: 215,
     description:
-      "Wake to sunrise over karst peaks from your private balcony. Explore Sung Sot Cave, cook Vietnamese spring rolls, and drift through the bay under a canopy of stars.",
-    badge: "Top Rated",
+      "A premium day cruise with visits to Sung Sot Cave, kayaking at Luon Cave, Titov Island beach and summit trek, plus a deluxe buffet lunch and flexible transfer options from Ha Noi.",
+    badge: "Premium",
   },
   {
-    name: "Orchid Premium Cruise",
-    slug: "orchid-premium-cruise",
-    duration: "3 Days / 2 Nights",
-    price: 420,
-    rating: 4.9,
-    reviewCount: 256,
+    name: "Alina Cruise",
+    slug: "alina-cruise",
+    duration: "1 Day",
+    price: 35,
+    rating: 4.8,
+    reviewCount: 198,
     description:
-      "The full Ha Long Bay experience. Visit Lan Ha Bay's floating villages, cycle through Viet Hai village, and enjoy a sunset cocktail on the sundeck as the bay turns gold.",
-    badge: "Premium",
+      "Combine pearl farm visits, cave exploration, kayaking through hidden lagoons, beach relaxation at Titov Island, and a sunset party with panoramic bay views.",
+    badge: "Popular",
   },
 ]
 
