@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import {
   ShieldCheck,
@@ -20,6 +21,21 @@ import {
   CardDescription,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import {
+  FEATURED_CRUISES_QUERY,
+  FEATURED_TESTIMONIALS_QUERY,
+  SITE_SETTINGS_QUERY,
+} from "@/sanity/lib/queries"
+import type {
+  SanityCruise,
+  SanityTestimonial,
+  SanitySiteSettings,
+} from "@/sanity/types"
+import { urlFor } from "@/sanity/lib/image"
+import { getIcon } from "@/lib/icon-map"
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "GetGo Travel | Ha Long Bay Cruises — Verified & Trusted",
@@ -27,70 +43,70 @@ export const metadata: Metadata = {
     "Find your perfect Ha Long Bay cruise with GetGo Travel. Every vessel personally vetted, transparent pricing, and local expertise from a team that knows these waters by heart.",
 }
 
-const featuredCruises = [
+const fallbackFeaturedCruises = [
   {
-    name: "Ambassador Day Cruise",
-    slug: "ambassador-day-cruise",
+    name: "Selina Cruise",
+    slug: "selina-cruise",
     duration: "1 Day",
-    price: 65,
+    price: 35,
     rating: 4.8,
-    reviews: 312,
+    reviewCount: 186,
     description:
-      "Perfect for travelers short on time. Kayak through hidden grottoes, swim in emerald waters, and feast on fresh seafood — all in a single unforgettable day.",
+      "A full-day Ha Long Bay adventure — kayak through Luon Cave, explore Sung Sot Cave, swim at Titov Island, and enjoy a sunset party with fresh seafood lunch on board.",
     badge: "Best Seller",
   },
   {
-    name: "Era Cruise",
-    slug: "era-cruise",
-    duration: "2 Days / 1 Night",
-    price: 195,
+    name: "Sunlight Grand Cruise",
+    slug: "sunlight-grand-cruise",
+    duration: "1 Day",
+    price: 40,
     rating: 4.9,
-    reviews: 487,
+    reviewCount: 215,
     description:
-      "Wake to sunrise over karst peaks from your private balcony. Explore Sung Sot Cave, cook Vietnamese spring rolls, and drift through the bay under a canopy of stars.",
-    badge: "Top Rated",
+      "A premium day cruise with visits to Sung Sot Cave, kayaking at Luon Cave, Titov Island beach and summit trek, plus a deluxe buffet lunch and flexible transfer options from Ha Noi.",
+    badge: "Premium",
   },
   {
-    name: "Orchid Premium Cruise",
-    slug: "orchid-premium-cruise",
-    duration: "3 Days / 2 Nights",
-    price: 420,
-    rating: 4.9,
-    reviews: 256,
+    name: "Alina Cruise",
+    slug: "alina-cruise",
+    duration: "1 Day",
+    price: 35,
+    rating: 4.8,
+    reviewCount: 198,
     description:
-      "The full Ha Long Bay experience. Visit Lan Ha Bay's floating villages, cycle through Viet Hai village, and enjoy a sunset cocktail on the sundeck as the bay turns gold.",
-    badge: "Premium",
+      "Combine pearl farm visits, cave exploration, kayaking through hidden lagoons, beach relaxation at Titov Island, and a sunset party with panoramic bay views.",
+    badge: "Popular",
   },
 ]
 
-const usps = [
+const fallbackUsps = [
   {
-    icon: ShieldCheck,
+    icon: "ShieldCheck",
     title: "Verified Cruises",
     description:
       "Every vessel personally inspected by our team. We check safety records, cabin conditions, and crew qualifications so you don't have to.",
   },
   {
-    icon: BadgeDollarSign,
+    icon: "BadgeDollarSign",
     title: "Best Price Guarantee",
     description:
       "Book with confidence. If you find a lower price for the same cruise, we'll match it and give you a complimentary upgrade.",
   },
   {
-    icon: MapPin,
+    icon: "MapPin",
     title: "Local Expertise",
     description:
       "Our team lives in Ha Long. We've sailed every route, tested every cabin class, and know which cruises deliver on their promises.",
   },
   {
-    icon: Headset,
+    icon: "Headset",
     title: "24/7 Support",
     description:
       "From your first question to your last day on the water, our travel specialists are a message away — in your timezone.",
   },
 ]
 
-const testimonials = [
+const fallbackTestimonials = [
   {
     name: "Sarah & James",
     location: "Melbourne, Australia",
@@ -98,7 +114,7 @@ const testimonials = [
     rating: 5,
   },
   {
-    name: "Thomas Müller",
+    name: "Thomas Muller",
     location: "Berlin, Germany",
     text: "The team helped us find the perfect cruise for our family with two young kids. They knew exactly which boats had family cabins and kid-friendly activities. Couldn't have planned it without them.",
     rating: 5,
@@ -111,7 +127,50 @@ const testimonials = [
   },
 ]
 
-export default function HomePage() {
+const fallbackStats = [
+  { value: "8+", label: "Years of Experience" },
+  { value: "15,000+", label: "Happy Travelers" },
+  { value: "35+", label: "Cruises Vetted" },
+  { value: "4.9", label: "Average Rating" },
+]
+
+const fallbackIconMap: Record<string, typeof ShieldCheck> = {
+  ShieldCheck,
+  BadgeDollarSign,
+  MapPin,
+  Headset,
+}
+
+export default async function HomePage() {
+  const [sanityFeaturedCruises, sanityTestimonials, siteSettings] =
+    await Promise.all([
+      sanityFetch<SanityCruise[]>({
+        query: FEATURED_CRUISES_QUERY,
+        tags: ["cruise"],
+      }),
+      sanityFetch<SanityTestimonial[]>({
+        query: FEATURED_TESTIMONIALS_QUERY,
+        tags: ["testimonial"],
+      }),
+      sanityFetch<SanitySiteSettings | null>({
+        query: SITE_SETTINGS_QUERY,
+        tags: ["siteSettings"],
+      }),
+    ])
+
+  const featuredCruises =
+    sanityFeaturedCruises?.length > 0
+      ? sanityFeaturedCruises
+      : fallbackFeaturedCruises
+  const testimonials =
+    sanityTestimonials?.length > 0 ? sanityTestimonials : fallbackTestimonials
+  const usps = siteSettings?.usps?.length
+    ? siteSettings.usps
+    : fallbackUsps
+  const stats = siteSettings?.stats?.length
+    ? siteSettings.stats
+    : fallbackStats
+
   return (
     <main>
       {/* Hero Section */}
@@ -126,12 +185,12 @@ export default function HomePage() {
         />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-neutral-900 sm:text-5xl md:text-6xl">
-            Wake Up to Limestone Peaks Rising from Emerald Waters
+            {siteSettings?.heroHeadline ||
+              "Wake Up to Limestone Peaks Rising from Emerald Waters"}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 sm:text-xl">
-            Discover Ha Long Bay with a cruise handpicked by locals who know
-            every cave, cove, and floating village. Transparent pricing, honest
-            reviews, and a team that has sailed every route we recommend.
+            {siteSettings?.heroSubheadline ||
+              "Discover Ha Long Bay with a cruise handpicked by locals who know every cave, cove, and floating village. Transparent pricing, honest reviews, and a team that has sailed every route we recommend."}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
@@ -158,18 +217,37 @@ export default function HomePage() {
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredCruises.map((cruise) => (
-              <Card key={cruise.slug} className="overflow-hidden">
+            {featuredCruises.map((cruise, i) => (
+              <Card key={cruise.slug} className="flex flex-col overflow-hidden pt-0 gap-0">
                 <div className="relative aspect-[4/3] bg-neutral-200">
-                  <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
-                    <Anchor className="mr-2 size-5" />
-                    Cruise photo
-                  </div>
-                  <Badge className="absolute top-3 left-3">
-                    {cruise.badge}
-                  </Badge>
+                  {"mainImage" in cruise && cruise.mainImage ? (
+                    <Image
+                      src={urlFor(cruise.mainImage)
+                        .width(600)
+                        .height(450)
+                        .quality(80)
+                        .auto("format")
+                        .url()}
+                      alt={cruise.name}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      priority={i < 3}
+                      {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip } : {})}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
+                      <Anchor className="mr-2 size-5" />
+                      Cruise photo
+                    </div>
+                  )}
+                  {cruise.badge && (
+                    <Badge className="absolute top-3 left-3">
+                      {cruise.badge}
+                    </Badge>
+                  )}
                 </div>
-                <CardHeader>
+                <CardHeader className="mt-4">
                   <CardTitle className="text-lg">{cruise.name}</CardTitle>
                   <CardDescription className="flex items-center gap-3 text-sm">
                     <span className="flex items-center gap-1">
@@ -178,11 +256,11 @@ export default function HomePage() {
                     </span>
                     <span className="flex items-center gap-1">
                       <Star className="size-3.5 fill-current text-amber-500" />
-                      {cruise.rating} ({cruise.reviews})
+                      {cruise.rating} ({cruise.reviewCount})
                     </span>
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-1">
                   <p className="text-sm leading-relaxed text-neutral-600">
                     {cruise.description}
                   </p>
@@ -223,19 +301,23 @@ export default function HomePage() {
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {usps.map((usp) => (
-              <div key={usp.title} className="text-center">
-                <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
-                  <usp.icon className="size-6 text-primary" />
+            {usps.map((usp) => {
+              const Icon =
+                getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
+              return (
+                <div key={usp.title} className="text-center">
+                  <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
+                    <Icon className="size-6 text-primary" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-neutral-900">
+                    {usp.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                    {usp.description}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-neutral-900">
-                  {usp.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                  {usp.description}
-                </p>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -287,12 +369,7 @@ export default function HomePage() {
       <section className="bg-neutral-900 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { value: "8+", label: "Years of Experience" },
-              { value: "15,000+", label: "Happy Travelers" },
-              { value: "35+", label: "Cruises Vetted" },
-              { value: "4.9", label: "Average Rating" },
-            ].map((stat) => (
+            {stats.map((stat) => (
               <div key={stat.label}>
                 <p className="text-4xl font-bold text-white">{stat.value}</p>
                 <p className="mt-2 text-sm text-neutral-400">{stat.label}</p>

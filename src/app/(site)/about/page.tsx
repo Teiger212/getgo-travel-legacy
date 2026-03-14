@@ -1,9 +1,17 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { ShieldCheck, Heart, Compass, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { TEAM_MEMBERS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
+import type { SanityTeamMember, SanitySiteSettings } from "@/sanity/types"
+import { urlFor } from "@/sanity/lib/image"
+import { getIcon } from "@/lib/icon-map"
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "About Us | GetGo Travel",
@@ -11,7 +19,7 @@ export const metadata: Metadata = {
     "Meet the local team behind GetGo Travel. Based in Ha Long, we have sailed every cruise we recommend. Our mission: help travelers find the right Ha Long Bay experience with honesty and care.",
 }
 
-const values = [
+const fallbackValues = [
   {
     icon: ShieldCheck,
     title: "Honesty Over Sales",
@@ -38,7 +46,7 @@ const values = [
   },
 ]
 
-const team = [
+const fallbackTeam = [
   {
     name: "Linh Nguyen",
     role: "Founder & Lead Travel Specialist",
@@ -61,7 +69,29 @@ const team = [
   },
 ]
 
-export default function AboutPage() {
+const fallbackStats = [
+  { value: "8+", label: "Years of Experience" },
+  { value: "15,000+", label: "Travelers Served" },
+  { value: "35+", label: "Cruises Personally Vetted" },
+  { value: "4.9/5", label: "Average Traveler Rating" },
+]
+
+export default async function AboutPage() {
+  const [sanityTeam, settings] = await Promise.all([
+    sanityFetch<SanityTeamMember[]>({
+      query: TEAM_MEMBERS_QUERY,
+      tags: ["teamMember"],
+    }),
+    sanityFetch<SanitySiteSettings | null>({
+      query: SITE_SETTINGS_QUERY,
+      tags: ["siteSettings"],
+    }),
+  ])
+
+  const team = sanityTeam?.length > 0 ? sanityTeam : null
+  const stats = settings?.stats?.length ? settings.stats : fallbackStats
+  const usps = settings?.usps?.length ? settings.usps : null
+
   return (
     <main>
       {/* Hero */}
@@ -91,8 +121,8 @@ export default function AboutPage() {
                 <p>
                   In 2017, our founder Linh watched a family of four arrive at
                   the pier, boarding passes in hand, only to discover that the
-                  "luxury cruise" they had booked online was a rusted vessel
-                  with broken air conditioning and no safety equipment.
+                  &quot;luxury cruise&quot; they had booked online was a rusted
+                  vessel with broken air conditioning and no safety equipment.
                 </p>
                 <p>
                   That moment became the catalyst for GetGo Travel. Linh began
@@ -121,12 +151,7 @@ export default function AboutPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { value: "8+", label: "Years of Experience" },
-              { value: "15,000+", label: "Travelers Served" },
-              { value: "35+", label: "Cruises Personally Vetted" },
-              { value: "4.9/5", label: "Average Traveler Rating" },
-            ].map((stat) => (
+            {stats.map((stat) => (
               <div key={stat.label}>
                 <p className="text-4xl font-bold text-neutral-900">
                   {stat.value}
@@ -151,21 +176,40 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2">
-            {values.map((value) => (
-              <Card key={value.title}>
-                <CardHeader className="flex-row items-center gap-4">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <value.icon className="size-5 text-primary" />
-                  </div>
-                  <CardTitle className="text-lg">{value.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm leading-relaxed text-neutral-600">
-                    {value.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+            {usps
+              ? usps.map((usp) => {
+                  const Icon = getIcon(usp.icon)
+                  return (
+                    <Card key={usp.title}>
+                      <CardHeader className="flex-row items-center gap-4">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                          {Icon && <Icon className="size-5 text-primary" />}
+                        </div>
+                        <CardTitle className="text-lg">{usp.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm leading-relaxed text-neutral-600">
+                          {usp.description}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  )
+                })
+              : fallbackValues.map((value) => (
+                  <Card key={value.title}>
+                    <CardHeader className="flex-row items-center gap-4">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                        <value.icon className="size-5 text-primary" />
+                      </div>
+                      <CardTitle className="text-lg">{value.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed text-neutral-600">
+                        {value.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                ))}
           </div>
         </div>
       </section>
@@ -183,20 +227,47 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((member) => (
-              <div key={member.name} className="text-center">
-                <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
-                  Photo
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-neutral-900">
-                  {member.name}
-                </h3>
-                <p className="text-sm text-primary">{member.role}</p>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                  {member.bio}
-                </p>
-              </div>
-            ))}
+            {team
+              ? team.map((member) => (
+                  <div key={member._id} className="text-center">
+                    {member.photo ? (
+                      <div className="mx-auto size-32 rounded-full overflow-hidden relative">
+                        <Image
+                          src={urlFor(member.photo).width(256).height(256).url()}
+                          alt={member.name}
+                          fill
+                          className="object-cover"
+                          sizes="128px"
+                        />
+                      </div>
+                    ) : (
+                      <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
+                        Photo
+                      </div>
+                    )}
+                    <h3 className="mt-4 text-base font-semibold text-neutral-900">
+                      {member.name}
+                    </h3>
+                    <p className="text-sm text-primary">{member.role}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                      {member.bio}
+                    </p>
+                  </div>
+                ))
+              : fallbackTeam.map((member) => (
+                  <div key={member.name} className="text-center">
+                    <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
+                      Photo
+                    </div>
+                    <h3 className="mt-4 text-base font-semibold text-neutral-900">
+                      {member.name}
+                    </h3>
+                    <p className="text-sm text-primary">{member.role}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                      {member.bio}
+                    </p>
+                  </div>
+                ))}
           </div>
         </div>
       </section>

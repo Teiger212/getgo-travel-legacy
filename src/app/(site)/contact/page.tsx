@@ -11,6 +11,11 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
+import type { SanitySiteSettings } from "@/sanity/types"
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "Contact Us | GetGo Travel",
@@ -18,23 +23,23 @@ export const metadata: Metadata = {
     "Get in touch with the GetGo Travel team. Ask about Ha Long Bay cruises, request a custom itinerary, or just say hello. We reply within 2 hours.",
 }
 
-const contactInfo = [
+const fallbackContactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@getgo-travel.com",
-    href: "mailto:hello@getgo-travel.com",
+    value: "info.getgotravel@gmail.com",
+    href: "mailto:info.getgotravel@gmail.com",
   },
   {
     icon: Phone,
     label: "Phone / WhatsApp",
-    value: "+84 123 456 789",
-    href: "tel:+84123456789",
+    value: "+84 862 522 029",
+    href: "tel:+84862522029",
   },
   {
     icon: MapPin,
     label: "Office",
-    value: "12 Vuon Dao Street, Bai Chay Ward, Ha Long City, Quang Ninh, Vietnam",
+    value: "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
     href: null,
   },
   {
@@ -45,7 +50,56 @@ const contactInfo = [
   },
 ]
 
-export default function ContactPage() {
+function buildContactInfo(settings: SanitySiteSettings | null) {
+  if (
+    !settings?.contactEmail &&
+    !settings?.contactPhone &&
+    !settings?.officeAddress &&
+    !settings?.operatingHours
+  ) {
+    return fallbackContactInfo
+  }
+
+  return [
+    {
+      icon: Mail,
+      label: "Email",
+      value: settings.contactEmail || fallbackContactInfo[0].value,
+      href: settings.contactEmail
+        ? `mailto:${settings.contactEmail}`
+        : fallbackContactInfo[0].href,
+    },
+    {
+      icon: Phone,
+      label: "Phone / WhatsApp",
+      value: settings.contactPhone || fallbackContactInfo[1].value,
+      href: settings.contactPhone
+        ? `tel:${settings.contactPhone.replace(/\s/g, "")}`
+        : fallbackContactInfo[1].href,
+    },
+    {
+      icon: MapPin,
+      label: "Office",
+      value: settings.officeAddress || fallbackContactInfo[2].value,
+      href: null,
+    },
+    {
+      icon: Clock,
+      label: "Operating Hours",
+      value: settings.operatingHours || fallbackContactInfo[3].value,
+      href: null,
+    },
+  ]
+}
+
+export default async function ContactPage() {
+  const settings = await sanityFetch<SanitySiteSettings | null>({
+    query: SITE_SETTINGS_QUERY,
+    tags: ["siteSettings"],
+  })
+
+  const contactInfo = buildContactInfo(settings)
+
   return (
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
