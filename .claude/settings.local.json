@@ -8,7 +8,26 @@
       "mcp__Shadcn_UI__get_theme",
       "WebSearch",
       "Bash(npm --version)",
-      "Bash(npx shadcn@latest init --defaults)"
+      "Bash(npx shadcn@latest init --defaults)",
+      "Bash(export PATH=\"/usr/local/bin:/opt/homebrew/bin:$HOME/.nvm/versions/node/*/bin:$PATH\")",
+      "Bash(npx tsc:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(export NVM_DIR=\"$HOME/.nvm\")",
+      "Bash(source \"$NVM_DIR/nvm.sh\")",
+      "Bash(nvm use:*)",
+      "Bash(npx next:*)",
+      "Bash($HOME/.nvm/versions/node/v20.20.1/bin/node $HOME/.nvm/versions/node/v20.20.1/bin/npx next build)",
+      "Bash(export PATH=\"$HOME/.nvm/versions/node/v20.20.1/bin:$PATH\")",
+      "Bash(node -e \":*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(GIT_DIR=/Users/eyal/Dev/getgo-travel/.git/worktrees/condescending-roentgen GIT_WORK_TREE=/Users/eyal/Dev/getgo-travel/.claude/worktrees/condescending-roentgen git status --short)",
+      "Bash(source ~/.nvm/nvm.sh)",
+      "Bash(~/.nvm/versions/node/v20.20.1/bin/node -e \":*)",
+      "Bash(export PATH=\"$HOME/.nvm/versions/node/v20.20.1/bin:/usr/bin:$PATH\")",
+      "Bash(git push:*)",
+      "Bash(npx tsx:*)"
     ]
   }
 }
