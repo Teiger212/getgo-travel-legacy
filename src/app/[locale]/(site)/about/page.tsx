@@ -201,6 +201,8 @@ export default async function AboutPage({
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
+                  placeholder={settings.aboutLqip ? "blur" : "empty"}
+                  blurDataURL={settings.aboutLqip as string}
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
@@ -301,6 +303,7 @@ export default async function AboutPage({
                           fill
                           className="object-cover"
                           sizes="128px"
+                          {...(member.photoLqip ? { placeholder: "blur" as const, blurDataURL: member.photoLqip } : {})}
                         />
                       </div>
                     ) : (

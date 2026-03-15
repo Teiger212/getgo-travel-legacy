@@ -182,6 +182,7 @@ export default async function BlogPostPage({
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 768px"
               priority
+              {...(post.featuredImageLqip ? { placeholder: "blur" as const, blurDataURL: post.featuredImageLqip } : {})}
             />
           </div>
         ) : (
@@ -317,6 +318,7 @@ export default async function BlogPostPage({
                 fill
                 className="object-cover"
                 sizes="48px"
+                {...(post.author.photoLqip ? { placeholder: "blur" as const, blurDataURL: post.author.photoLqip } : {})}
               />
             </div>
           ) : (

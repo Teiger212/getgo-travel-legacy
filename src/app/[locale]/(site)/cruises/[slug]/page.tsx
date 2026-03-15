@@ -593,6 +593,7 @@ export default async function CruiseDetailPage({
                             fill
                             className="rounded-lg object-cover"
                             sizes="(max-width: 1024px) 100vw, 66vw"
+                            {...("imageLqip" in cabin && cabin.imageLqip ? { placeholder: "blur" as const, blurDataURL: cabin.imageLqip as string } : {})}
                           />
                         </div>
                       ) : (

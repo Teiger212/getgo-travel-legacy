@@ -148,6 +148,7 @@ export default async function BlogPage({
                         fill
                         className="object-cover"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        {...(post.featuredImageLqip ? { placeholder: "blur" as const, blurDataURL: post.featuredImageLqip } : {})}
                       />
                     </div>
                   ) : (
