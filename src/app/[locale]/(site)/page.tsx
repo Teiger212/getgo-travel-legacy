@@ -204,14 +204,17 @@ export default async function HomePage({
     await Promise.all([
       sanityFetch<SanityCruise[]>({
         query: FEATURED_CRUISES_QUERY,
+        params: { language: locale },
         tags: ["cruise"],
       }),
       sanityFetch<SanityTestimonial[]>({
         query: FEATURED_TESTIMONIALS_QUERY,
+        params: { language: locale },
         tags: ["testimonial"],
       }),
       sanityFetch<SanitySiteSettings | null>({
         query: SITE_SETTINGS_QUERY,
+        params: { language: locale },
         tags: ["siteSettings"],
       }),
     ])

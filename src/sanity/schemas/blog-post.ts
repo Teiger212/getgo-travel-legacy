@@ -1,10 +1,12 @@
 import { defineField, defineType } from "sanity";
+import { languageField } from "./fields/language";
 
 export default defineType({
   name: "blogPost",
   title: "Blog Post",
   type: "document",
   fields: [
+    languageField,
     defineField({
       name: "title",
       title: "Title",
@@ -15,7 +17,20 @@ export default defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
-      options: { source: "title" },
+      options: {
+        source: "title",
+        isUnique: async (slug, context) => {
+          const { document, getClient } = context
+          const client = getClient({ apiVersion: "2024-01-01" })
+          const id = document?._id.replace(/^drafts\./, "")
+          const language = document?.language || "en"
+          const count = await client.fetch(
+            `count(*[_type == "blogPost" && slug.current == $slug && language == $language && !(_id in [$id, $draftId])])`,
+            { slug, language, id, draftId: `drafts.${id}` }
+          )
+          return count === 0
+        },
+      },
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -88,6 +103,14 @@ export default defineType({
       title: "title",
       subtitle: "category",
       media: "featuredImage",
+      language: "language",
+    },
+    prepare({ title, subtitle, media, language }) {
+      return {
+        title,
+        subtitle: `${language?.toUpperCase() || "EN"} — ${subtitle || ""}`,
+        media,
+      }
     },
   },
 });

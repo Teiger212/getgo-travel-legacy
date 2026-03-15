@@ -108,6 +108,7 @@ export default async function BlogPage({
 
   const sanityPosts = await sanityFetch<SanityBlogPost[]>({
     query: BLOG_POSTS_QUERY,
+    params: { language: locale },
     tags: ["blogPost"],
   })
 

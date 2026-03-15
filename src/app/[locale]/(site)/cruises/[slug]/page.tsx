@@ -325,7 +325,7 @@ export async function generateMetadata({
 
   const cruise = await sanityFetch<SanityCruise | null>({
     query: CRUISE_BY_SLUG_QUERY,
-    params: { slug },
+    params: { slug, language: locale },
     tags: ["cruise"],
   })
 
@@ -384,7 +384,7 @@ export default async function CruiseDetailPage({
 
   const sanityCruise = await sanityFetch<SanityCruise | null>({
     query: CRUISE_BY_SLUG_QUERY,
-    params: { slug },
+    params: { slug, language: locale },
     tags: ["cruise"],
   })
 

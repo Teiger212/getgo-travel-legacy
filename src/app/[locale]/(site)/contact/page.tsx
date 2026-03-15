@@ -147,6 +147,7 @@ export default async function ContactPage({
 
   const settings = await sanityFetch<SanitySiteSettings | null>({
     query: SITE_SETTINGS_QUERY,
+    params: { language: locale },
     tags: ["siteSettings"],
   })
 
