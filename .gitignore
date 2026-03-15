@@ -45,6 +45,10 @@ next-env.d.ts
 # Vercel
 .vercel
 
+# Planning
+PLAN.md
+.claude/plan.md
+
 # Misc
 __pycache__/
 *.pyc

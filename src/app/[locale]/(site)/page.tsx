@@ -42,6 +42,7 @@ import {
   generateOrganizationJsonLd,
   generateWebSiteJsonLd,
 } from "@/lib/structured-data"
+import { FadeIn, StaggerChildren, StaggerItem, Counter } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -236,18 +237,25 @@ export default async function HomePage({
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center px-4">
         <Image
-          src="https://api.getgotravel.com.vn/api/uploads/1770137146060-231061661.JPG"
+          src={
+            siteSettings?.heroImage
+              ? urlFor(siteSettings.heroImage).width(1920).height(1080).auto("format").quality(80).url()
+              : "/images/hero-fallback.jpg"
+          }
           alt="Ha Long Bay limestone karsts at sunset"
           fill
           className="object-cover"
           priority
           quality={85}
+          {...(siteSettings?.heroLqip
+            ? { placeholder: "blur" as const, blurDataURL: siteSettings.heroLqip as string }
+            : {})}
         />
         <div
           className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
+        <FadeIn direction="up" delay={0.3} className="relative z-10 mx-auto max-w-4xl text-center">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl drop-shadow-lg">
             {siteSettings?.heroHeadline ||
               t("heroHeadlineFallback")}
@@ -264,23 +272,24 @@ export default async function HomePage({
               <Link href="/about">{t("watchOurStory")}</Link>
             </Button>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
       {/* Featured Cruises */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <FadeIn className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
               {t("popularCruisesTitle")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
               {t("popularCruisesDescription")}
             </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          </FadeIn>
+          <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {featuredCruises.map((cruise, i) => (
-              <Card key={cruise.slug} className="flex flex-col overflow-hidden pt-0 gap-0">
+              <StaggerItem key={cruise.slug}>
+              <Card className="flex flex-col overflow-hidden pt-0 gap-0 h-full">
                 <div className="relative aspect-[4/3] bg-neutral-200">
                   {"mainImage" in cruise && cruise.mainImage ? (
                     <Image
@@ -340,8 +349,9 @@ export default async function HomePage({
                   </Button>
                 </CardFooter>
               </Card>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerChildren>
           <div className="mt-12 text-center">
             <Button variant="outline" asChild>
               <Link href="/cruises">{t("viewAllCruises")}</Link>
@@ -353,20 +363,20 @@ export default async function HomePage({
       {/* Why Choose Us */}
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <FadeIn className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
               {t("whyChooseTitle")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
               {t("whyChooseDescription")}
             </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          </FadeIn>
+          <StaggerChildren staggerDelay={0.15} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {usps.map((usp) => {
               const Icon =
                 getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
               return (
-                <div key={usp.title} className="text-center">
+                <StaggerItem key={usp.title} className="text-center">
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
                     <Icon className="size-6 text-primary" />
                   </div>
@@ -376,27 +386,28 @@ export default async function HomePage({
                   <p className="mt-2 text-sm leading-relaxed text-neutral-600">
                     {usp.description}
                   </p>
-                </div>
+                </StaggerItem>
               )
             })}
-          </div>
+          </StaggerChildren>
         </div>
       </section>
 
       {/* Testimonials */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <FadeIn className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
               {t("testimonialsTitle")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
               {t("testimonialsDescription")}
             </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          </FadeIn>
+          <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((testimonial) => (
-              <Card key={testimonial.name} className="bg-amber-50/50">
+              <StaggerItem key={testimonial.name}>
+              <Card className="bg-amber-50/50 h-full">
                 <CardContent>
                   <div className="flex gap-0.5">
                     {Array.from({ length: testimonial.rating }).map((_, i) => (
@@ -421,28 +432,29 @@ export default async function HomePage({
                   </div>
                 </CardFooter>
               </Card>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerChildren>
         </div>
       </section>
 
       {/* Stats */}
       <section className="bg-neutral-900 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerChildren staggerDelay={0.15} className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label}>
+              <StaggerItem key={stat.label}>
                 <p className="text-4xl font-bold text-white">{stat.value}</p>
                 <p className="mt-2 text-sm text-neutral-400">{stat.label}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerChildren>
         </div>
       </section>
 
       {/* CTA Section */}
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <FadeIn direction="up" className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
             {t("ctaTitle")}
           </h2>
@@ -457,7 +469,7 @@ export default async function HomePage({
               <Link href="/contact">{t("talkToOurTeam")}</Link>
             </Button>
           </div>
-        </div>
+        </FadeIn>
       </section>
     </main>
   )

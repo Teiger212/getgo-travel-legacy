@@ -15,6 +15,7 @@ import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { JsonLd } from "@/components/json-ld"
 import { generateOrganizationJsonLd } from "@/lib/structured-data"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -161,12 +162,14 @@ export default async function AboutPage({
             ]}
             locale={locale}
           />
+          <FadeIn direction="up">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("heroTitle")}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600">
             {t("heroDescription")}
           </p>
+          </FadeIn>
         </div>
       </section>
 
@@ -174,7 +177,7 @@ export default async function AboutPage({
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div>
+            <FadeIn direction="right">
               <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
                 {t("ourStory")}
               </h2>
@@ -189,10 +192,24 @@ export default async function AboutPage({
                   {t("storyParagraph3")}
                 </p>
               </div>
-            </div>
-            <div className="aspect-[4/3] rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400">
-              {t("teamPhotoPlaceholder")}
-            </div>
+            </FadeIn>
+            <FadeIn direction="left" delay={0.2} className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              {settings?.aboutImage ? (
+                <Image
+                  src={urlFor(settings.aboutImage).width(800).height(600).auto("format").quality(80).url()}
+                  alt={t("ourStory")}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  placeholder={settings.aboutLqip ? "blur" : "empty"}
+                  blurDataURL={settings.aboutLqip as string}
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
+                  {t("teamPhotoPlaceholder")}
+                </div>
+              )}
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -200,31 +217,31 @@ export default async function AboutPage({
       {/* Trust Stats */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerChildren staggerDelay={0.15} className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label}>
+              <StaggerItem key={stat.label}>
                 <p className="text-4xl font-bold text-neutral-900">
                   {stat.value}
                 </p>
                 <p className="mt-2 text-sm text-neutral-500">{stat.label}</p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerChildren>
         </div>
       </section>
 
       {/* Values */}
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <FadeIn className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
               {t("whatWeBelieve")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
               {t("whatWeBelieveDescription")}
             </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2">
+          </FadeIn>
+          <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2">
             {usps
               ? usps.map((usp) => {
                   const Icon = getIcon(usp.icon)
@@ -259,22 +276,22 @@ export default async function AboutPage({
                     </CardContent>
                   </Card>
                 ))}
-          </div>
+          </StaggerChildren>
         </div>
       </section>
 
       {/* Team */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <FadeIn className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
               {t("meetTheTeam")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
               {t("meetTheTeamDescription")}
             </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          </FadeIn>
+          <StaggerChildren staggerDelay={0.15} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {team
               ? team.map((member) => (
                   <div key={member._id} className="text-center">
@@ -286,6 +303,7 @@ export default async function AboutPage({
                           fill
                           className="object-cover"
                           sizes="128px"
+                          {...(member.photoLqip ? { placeholder: "blur" as const, blurDataURL: member.photoLqip } : {})}
                         />
                       </div>
                     ) : (
@@ -316,13 +334,13 @@ export default async function AboutPage({
                     </p>
                   </div>
                 ))}
-          </div>
+          </StaggerChildren>
         </div>
       </section>
 
       {/* CTA */}
       <section className="bg-neutral-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <FadeIn direction="up" className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
             {t("ctaTitle")}
           </h2>
@@ -337,7 +355,7 @@ export default async function AboutPage({
               <Link href="/cruises">{t("browseCruises")}</Link>
             </Button>
           </div>
-        </div>
+        </FadeIn>
       </section>
     </main>
   )

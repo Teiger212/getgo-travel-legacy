@@ -39,7 +39,8 @@
   },
   "cruises": {
     "pageTitle": "Du thuyền vịnh Hạ Long",
-    "pageDescription": "Mỗi du thuyền dưới đây đều đã được đội ngũ chúng tôi trực tiếp kiểm tra. Chúng tôi đánh giá chất lượng cabin, hồ sơ an toàn, tiêu chuẩn ẩm thực và độ chính xác của lịch trình để bạn có thể đặt với sự yên tâm. Giá đã bao gồm tất cả — không phí ẩn."
+    "pageDescription": "Mỗi du thuyền dưới đây đều đã được đội ngũ chúng tôi trực tiếp kiểm tra. Chúng tôi đánh giá chất lượng cabin, hồ sơ an toàn, tiêu chuẩn ẩm thực và độ chính xác của lịch trình để bạn có thể đặt với sự yên tâm. Giá đã bao gồm tất cả — không phí ẩn.",
+    "filterLabel": "Bộ lọc"
   },
   "cruiseDetail": {
     "aboutThisCruise": "Giới thiệu du thuyền",

@@ -47,6 +47,7 @@ export interface SanityBlogPost {
   slug: string
   excerpt?: string
   featuredImage?: SanityImage
+  featuredImageLqip?: string
   publishedAt?: string
   readTime?: string
   category?: string
@@ -56,6 +57,7 @@ export interface SanityBlogPost {
     role: string
     bio: string
     photo?: SanityImage
+    photoLqip?: string
   }
   authorName?: string
   seo?: { metaTitle?: string; metaDescription?: string }
@@ -67,6 +69,7 @@ export interface SanityTeamMember {
   role: string
   bio: string
   photo?: SanityImage
+  photoLqip?: string
 }
 
 export interface SanityTestimonial {
@@ -93,6 +96,13 @@ export interface SanitySeasonalCard {
 export interface SanitySiteSettings {
   heroHeadline?: string
   heroSubheadline?: string
+  heroImage?: SanityImage
+  heroLqip?: string
+  ogImage?: SanityImage
+  aboutImage?: SanityImage
+  aboutLqip?: string
+  cruisePlaceholderImage?: SanityImage
+  cruisePlaceholderLqip?: string
   stats?: { value: string; label: string }[]
   usps?: { icon: string; title: string; description: string }[]
   contactEmail?: string

@@ -32,6 +32,7 @@ import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { JsonLd } from "@/components/json-ld"
 import { generateTouristDestinationJsonLd } from "@/lib/structured-data"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -187,7 +188,7 @@ export default async function DestinationsPage({
           }}
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
+        <FadeIn direction="up" className="relative z-10 mx-auto max-w-4xl text-center">
           <Badge variant="outline" className="mb-4">
             {t("unescoWorldHeritage")}
           </Badge>
@@ -197,14 +198,14 @@ export default async function DestinationsPage({
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600">
             {t("heroDescription")}
           </p>
-        </div>
+        </FadeIn>
       </section>
 
       {/* About the Bay */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2">
-            <div>
+            <FadeIn direction="right">
               <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
                 {t("landscapeTitle")}
               </h2>
@@ -224,15 +225,15 @@ export default async function DestinationsPage({
                   <Link href="/cruises">{t("exploreCruisesInHaLongBay")}</Link>
                 </Button>
               </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
+            </FadeIn>
+            <FadeIn direction="left" delay={0.2} className="grid grid-cols-2 gap-4">
               <div className="aspect-[3/4] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
                 {t("karstLandscape")}
               </div>
               <div className="aspect-[3/4] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400 mt-8">
                 {t("floatingVillage")}
               </div>
-            </div>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -240,14 +241,14 @@ export default async function DestinationsPage({
       {/* Highlights */}
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
+          <FadeIn className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
               {t("whatMakesSpecial")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
               {t("whatMakesSpecialDescription")}
             </p>
-          </div>
+          </FadeIn>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {useHighlights
               ? sanityHighlights.map((highlight) => {
@@ -323,7 +324,7 @@ export default async function DestinationsPage({
 
       {/* CTA */}
       <section className="bg-neutral-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <FadeIn direction="up" className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
             {t("ctaTitle")}
           </h2>
@@ -338,7 +339,7 @@ export default async function DestinationsPage({
               <Link href="/contact">{t("askUsAnything")}</Link>
             </Button>
           </div>
-        </div>
+        </FadeIn>
       </section>
     </main>
   )
