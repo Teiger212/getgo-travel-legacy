@@ -40,7 +40,27 @@
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",
     "pageDescription": "掲載しているすべてのクルーズは、私たちのチームが直接視察しています。客室の品質、安全記録、食事の水準、行程の正確さを確認しているので、安心してご予約いただけます。料金はすべて込み — 隠れた追加費用はありません。",
-    "filterLabel": "フィルター"
+    "filterLabel": "フィルター",
+    "filters": "フィルター",
+    "filterCruises": "クルーズを絞り込む",
+    "clearFilters": "フィルターをクリア",
+    "sortBy": "並び替え",
+    "topRated": "評価の高い順",
+    "priceLowHigh": "価格：安い順",
+    "priceHighLow": "価格：高い順",
+    "nameAZ": "名前：あいうえお順",
+    "duration": "期間",
+    "allDurations": "すべての期間",
+    "dayTrip": "日帰り",
+    "overnight": "1泊 (2日/1泊)",
+    "multiDay": "複数日 (3日/2泊)",
+    "rating": "評価",
+    "allRatings": "すべての評価",
+    "fourPlusStars": "4つ星以上",
+    "fourHalfPlusStars": "4.5つ星以上",
+    "cruisesCount": "{count}件のクルーズ",
+    "cruisesFiltered": "{total}件中{filtered}件のクルーズ",
+    "noResults": "フィルター条件に一致するクルーズがありません。条件を調整してお試しください。"
   },
   "cruiseDetail": {
     "aboutThisCruise": "このクルーズについて",

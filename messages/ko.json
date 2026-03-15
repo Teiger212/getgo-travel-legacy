@@ -40,7 +40,27 @@
   "cruises": {
     "pageTitle": "하롱베이 크루즈",
     "pageDescription": "아래 모든 크루즈는 저희 팀이 직접 점검했습니다. 객실 품질, 안전 기록, 식사 수준, 일정 정확도를 꼼꼼히 확인하여 안심하고 예약하실 수 있습니다. 가격은 올인클루시브이며 숨겨진 비용이 없습니다.",
-    "filterLabel": "필터"
+    "filterLabel": "필터",
+    "filters": "필터",
+    "filterCruises": "크루즈 필터",
+    "clearFilters": "필터 초기화",
+    "sortBy": "정렬",
+    "topRated": "평점 높은순",
+    "priceLowHigh": "가격: 낮은순",
+    "priceHighLow": "가격: 높은순",
+    "nameAZ": "이름: 가나다순",
+    "duration": "기간",
+    "allDurations": "전체 기간",
+    "dayTrip": "당일 여행",
+    "overnight": "1박 (2일/1박)",
+    "multiDay": "다일 (3일/2박)",
+    "rating": "평점",
+    "allRatings": "전체 평점",
+    "fourPlusStars": "4점 이상",
+    "fourHalfPlusStars": "4.5점 이상",
+    "cruisesCount": "{count}개 크루즈",
+    "cruisesFiltered": "{total}개 중 {filtered}개 크루즈",
+    "noResults": "필터 조건에 맞는 크루즈가 없습니다. 조건을 조정해 보세요."
   },
   "cruiseDetail": {
     "aboutThisCruise": "크루즈 소개",

@@ -106,7 +106,7 @@ export function CruiseFilters({
   const filterControls = (
     <div className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium">Duration</label>
+        <label className="mb-2 block text-sm font-medium">{t("duration")}</label>
         <Select
           value={duration}
           onValueChange={(v) => setParam("duration", v)}
@@ -115,28 +115,33 @@ export function CruiseFilters({
             <SelectValue />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="all">All durations</SelectItem>
-            <SelectItem value="day">Day trip</SelectItem>
-            <SelectItem value="overnight">Overnight (2D/1N)</SelectItem>
-            <SelectItem value="multi">Multi-day (3D/2N)</SelectItem>
+            <SelectItem value="all">{t("allDurations")}</SelectItem>
+            <SelectItem value="day">{t("dayTrip")}</SelectItem>
+            <SelectItem value="overnight">{t("overnight")}</SelectItem>
+            <SelectItem value="multi">{t("multiDay")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
       <div>
-        <label className="mb-2 block text-sm font-medium">Rating</label>
+        <label className="mb-2 block text-sm font-medium">{t("rating")}</label>
         <Select value={rating} onValueChange={(v) => setParam("rating", v)}>
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="all">All ratings</SelectItem>
-            <SelectItem value="4plus">4+ stars</SelectItem>
-            <SelectItem value="4.5plus">4.5+ stars</SelectItem>
+            <SelectItem value="all">{t("allRatings")}</SelectItem>
+            <SelectItem value="4plus">{t("fourPlusStars")}</SelectItem>
+            <SelectItem value="4.5plus">{t("fourHalfPlusStars")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
     </div>
   )
+
+  const resultsText =
+    filteredCount === totalCount
+      ? t("cruisesCount", { count: totalCount })
+      : t("cruisesFiltered", { filtered: filteredCount, total: totalCount })
 
   return (
     <div className="mb-8 mt-8 px-4 py-5 sm:px-6 sm:py-6">
@@ -146,7 +151,7 @@ export function CruiseFilters({
           <SheetTrigger asChild>
             <Button variant="outline" className="h-11 flex-1">
               <SlidersHorizontal className="mr-2 size-4" />
-              Filters
+              {t("filters")}
               {activeCount > 0 && (
                 <Badge variant="secondary" className="ml-2">
                   {activeCount}
@@ -156,7 +161,7 @@ export function CruiseFilters({
           </SheetTrigger>
           <SheetContent side="bottom" className="h-auto rounded-t-xl">
             <SheetHeader>
-              <SheetTitle>Filter Cruises</SheetTitle>
+              <SheetTitle>{t("filterCruises")}</SheetTitle>
             </SheetHeader>
             <div className="py-4">{filterControls}</div>
           </SheetContent>
@@ -165,13 +170,13 @@ export function CruiseFilters({
         <Select value={sort} onValueChange={(v) => setParam("sort", v)}>
           <SelectTrigger className="h-11 flex-1">
             <ArrowUpDown className="mr-2 size-4" />
-            <SelectValue placeholder="Sort by" />
+            <SelectValue placeholder={t("sortBy")} />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="rating">Top rated</SelectItem>
-            <SelectItem value="price-asc">Price: low to high</SelectItem>
-            <SelectItem value="price-desc">Price: high to low</SelectItem>
-            <SelectItem value="name">Name: A to Z</SelectItem>
+            <SelectItem value="rating">{t("topRated")}</SelectItem>
+            <SelectItem value="price-asc">{t("priceLowHigh")}</SelectItem>
+            <SelectItem value="price-desc">{t("priceHighLow")}</SelectItem>
+            <SelectItem value="name">{t("nameAZ")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -188,24 +193,24 @@ export function CruiseFilters({
           onValueChange={(v) => setParam("duration", v)}
         >
           <SelectTrigger className="h-11 w-[200px]">
-            <SelectValue placeholder="Duration" />
+            <SelectValue placeholder={t("duration")} />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="all">All durations</SelectItem>
-            <SelectItem value="day">Day trip</SelectItem>
-            <SelectItem value="overnight">Overnight (2D/1N)</SelectItem>
-            <SelectItem value="multi">Multi-day (3D/2N)</SelectItem>
+            <SelectItem value="all">{t("allDurations")}</SelectItem>
+            <SelectItem value="day">{t("dayTrip")}</SelectItem>
+            <SelectItem value="overnight">{t("overnight")}</SelectItem>
+            <SelectItem value="multi">{t("multiDay")}</SelectItem>
           </SelectContent>
         </Select>
 
         <Select value={rating} onValueChange={(v) => setParam("rating", v)}>
           <SelectTrigger className="h-11 w-[180px]">
-            <SelectValue placeholder="Rating" />
+            <SelectValue placeholder={t("rating")} />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="all">All ratings</SelectItem>
-            <SelectItem value="4plus">4+ stars</SelectItem>
-            <SelectItem value="4.5plus">4.5+ stars</SelectItem>
+            <SelectItem value="all">{t("allRatings")}</SelectItem>
+            <SelectItem value="4plus">{t("fourPlusStars")}</SelectItem>
+            <SelectItem value="4.5plus">{t("fourHalfPlusStars")}</SelectItem>
           </SelectContent>
         </Select>
 
@@ -214,13 +219,13 @@ export function CruiseFilters({
         <Select value={sort} onValueChange={(v) => setParam("sort", v)}>
           <SelectTrigger className="h-11 w-[200px]">
             <ArrowUpDown className="mr-2 size-4" />
-            <SelectValue placeholder="Sort by" />
+            <SelectValue placeholder={t("sortBy")} />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="rating">Top rated</SelectItem>
-            <SelectItem value="price-asc">Price: low to high</SelectItem>
-            <SelectItem value="price-desc">Price: high to low</SelectItem>
-            <SelectItem value="name">Name: A to Z</SelectItem>
+            <SelectItem value="rating">{t("topRated")}</SelectItem>
+            <SelectItem value="price-asc">{t("priceLowHigh")}</SelectItem>
+            <SelectItem value="price-desc">{t("priceHighLow")}</SelectItem>
+            <SelectItem value="name">{t("nameAZ")}</SelectItem>
           </SelectContent>
         </Select>
 
@@ -232,23 +237,19 @@ export function CruiseFilters({
             onClick={clearFilters}
             className="text-muted-foreground"
           >
-            Clear filters
+            {t("clearFilters")}
           </Button>
         )}
 
         {/* Results count */}
         <span className="ml-auto text-sm text-muted-foreground">
-          {filteredCount === totalCount
-            ? `${totalCount} cruises`
-            : `${filteredCount} of ${totalCount} cruises`}
+          {resultsText}
         </span>
       </div>
 
       {/* Mobile results count */}
       <p className="mt-3 text-center text-sm text-muted-foreground md:hidden">
-        {filteredCount === totalCount
-          ? `${totalCount} cruises`
-          : `${filteredCount} of ${totalCount} cruises`}
+        {resultsText}
       </p>
     </div>
   )
