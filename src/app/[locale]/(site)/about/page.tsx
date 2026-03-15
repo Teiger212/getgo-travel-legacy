@@ -193,8 +193,20 @@ export default async function AboutPage({
                 </p>
               </div>
             </FadeIn>
-            <FadeIn direction="left" delay={0.2} className="aspect-[4/3] rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400">
-              {t("teamPhotoPlaceholder")}
+            <FadeIn direction="left" delay={0.2} className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              {settings?.aboutImage ? (
+                <Image
+                  src={urlFor(settings.aboutImage).width(800).height(600).auto("format").quality(80).url()}
+                  alt={t("ourStory")}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
+                  {t("teamPhotoPlaceholder")}
+                </div>
+              )}
             </FadeIn>
           </div>
         </div>

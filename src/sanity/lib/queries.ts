@@ -51,6 +51,8 @@ export const SEASONAL_CARDS_QUERY = groq`*[_type == "seasonalCard"] | order(orde
 
 // Site Settings (singleton)
 export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0] {
-  heroHeadline, heroSubheadline, stats, usps,
+  heroHeadline, heroSubheadline, heroImage, "heroLqip": heroImage.asset->metadata.lqip,
+  ogImage, aboutImage, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,
+  stats, usps,
   contactEmail, contactPhone, officeAddress, operatingHours, socialLinks
 }`

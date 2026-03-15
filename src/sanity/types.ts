@@ -93,6 +93,12 @@ export interface SanitySeasonalCard {
 export interface SanitySiteSettings {
   heroHeadline?: string
   heroSubheadline?: string
+  heroImage?: SanityImage
+  heroLqip?: string
+  ogImage?: SanityImage
+  aboutImage?: SanityImage
+  cruisePlaceholderImage?: SanityImage
+  cruisePlaceholderLqip?: string
   stats?: { value: string; label: string }[]
   usps?: { icon: string; title: string; description: string }[]
   contactEmail?: string

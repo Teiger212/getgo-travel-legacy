@@ -237,12 +237,19 @@ export default async function HomePage({
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center px-4">
         <Image
-          src="https://api.getgotravel.com.vn/api/uploads/1770137146060-231061661.JPG"
+          src={
+            siteSettings?.heroImage
+              ? urlFor(siteSettings.heroImage).width(1920).height(1080).auto("format").quality(80).url()
+              : "/images/hero-fallback.jpg"
+          }
           alt="Ha Long Bay limestone karsts at sunset"
           fill
           className="object-cover"
           priority
           quality={85}
+          {...(siteSettings?.heroLqip
+            ? { placeholder: "blur" as const, blurDataURL: siteSettings.heroLqip as string }
+            : {})}
         />
         <div
           className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60"
