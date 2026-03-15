@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Clock, Calendar, User } from "lucide-react"
 import {
   Breadcrumb,
@@ -21,6 +21,9 @@ import {
 import type { SanityBlogPost } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
 import { PortableText } from "@/components/portable-text"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
+import { routing } from "@/i18n/routing"
 
 export const revalidate = 60
 
@@ -29,15 +32,22 @@ export async function generateStaticParams() {
     query: BLOG_SLUGS_QUERY,
     tags: ["blogPost"],
   })
-  return (slugs || []).map((s) => ({ slug: s.slug }))
+
+  const blogSlugs = (slugs || []).map((s) => s.slug)
+
+  return routing.locales.flatMap((locale) =>
+    blogSlugs.map((slug) => ({ locale, slug }))
+  )
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
   const post = await sanityFetch<SanityBlogPost | null>({
     query: BLOG_POST_BY_SLUG_QUERY,
     params: { slug },
@@ -65,9 +75,13 @@ export async function generateMetadata({
 export default async function BlogPostPage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("blogDetail")
+  const tc = await getTranslations("common")
 
   const post = await sanityFetch<SanityBlogPost | null>({
     query: BLOG_POST_BY_SLUG_QUERY,
@@ -100,11 +114,11 @@ export default async function BlogPostPage({
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/">{t("breadcrumbHome")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/blog">Travel Journal</BreadcrumbLink>
+              <BreadcrumbLink href="/blog">{t("breadcrumbBlog")}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -149,7 +163,7 @@ export default async function BlogPostPage({
           </div>
         ) : (
           <div className="mt-8 aspect-[16/9] rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400">
-            Featured article image
+            {t("featuredArticleImage")}
           </div>
         )}
 
@@ -281,7 +295,7 @@ export default async function BlogPostPage({
             </div>
           ) : (
             <div className="size-12 shrink-0 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
-              Photo
+              {tc("photo")}
             </div>
           )}
           <div>
@@ -295,18 +309,17 @@ export default async function BlogPostPage({
         {/* CTA */}
         <div className="rounded-xl bg-neutral-50 px-6 py-8 text-center">
           <h3 className="text-xl font-semibold text-neutral-900">
-            Ready to Plan Your Ha Long Bay Cruise?
+            {t("readyToPlan")}
           </h3>
           <p className="mx-auto mt-2 max-w-lg text-sm text-neutral-600">
-            Our team has sailed every cruise we recommend. Tell us what matters
-            most to you and we will match you with the right experience.
+            {t("readyToPlanDescription")}
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild>
-              <Link href="/cruises">Browse Cruises</Link>
+              <Link href="/cruises">{t("browseCruises")}</Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link href="/contact">Talk to Our Team</Link>
+              <Link href="/contact">{t("talkToOurTeam")}</Link>
             </Button>
           </div>
         </div>

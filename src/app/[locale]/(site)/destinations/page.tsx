@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import {
   Waves,
   Mountain,
@@ -26,13 +26,23 @@ import type {
   SanitySeasonalCard,
 } from "@/sanity/types"
 import { getIcon } from "@/lib/icon-map"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "Destinations — Ha Long Bay | GetGo Travel",
-  description:
-    "Discover Ha Long Bay, a UNESCO World Heritage Site with nearly 2,000 limestone islands rising from emerald waters. Explore caves, floating villages, and hidden lagoons.",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations("metadata")
+  return {
+    title: t("destinationsTitle"),
+    description: t("destinationsDescription"),
+  }
 }
 
 const fallbackHighlights = [
@@ -97,7 +107,16 @@ const fallbackSeasons = [
   },
 ]
 
-export default async function DestinationsPage() {
+export default async function DestinationsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("destinations")
+
   const [sanityHighlights, sanitySeasons] = await Promise.all([
     sanityFetch<SanityDestinationHighlight[]>({
       query: DESTINATION_HIGHLIGHTS_QUERY,
@@ -127,16 +146,13 @@ export default async function DestinationsPage() {
         />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <Badge variant="outline" className="mb-4">
-            UNESCO World Heritage Site
+            {t("unescoWorldHeritage")}
           </Badge>
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            Ha Long Bay
+            {t("haLongBay")}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600">
-            Nearly 2,000 limestone islands and islets rise from emerald waters
-            in the Gulf of Tonkin, creating one of the most breathtaking
-            seascapes on Earth. This is not just a destination — it is the
-            reason people come to Vietnam.
+            {t("heroDescription")}
           </p>
         </div>
       </section>
@@ -147,44 +163,31 @@ export default async function DestinationsPage() {
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
-                A Landscape Like Nowhere Else
+                {t("landscapeTitle")}
               </h2>
               <div className="mt-6 space-y-4 text-neutral-600 leading-relaxed">
                 <p>
-                  Ha Long Bay stretches across 1,553 square kilometers in
-                  northeastern Vietnam. Its name translates to &quot;Descending
-                  Dragon&quot; — local legend says a family of dragons descended
-                  from the heavens and spat out jewels and jade that turned into
-                  the islands and islets dotting the bay, forming a natural
-                  fortress against invaders.
+                  {t("landscapeParagraph1")}
                 </p>
                 <p>
-                  The reality is no less extraordinary. Over 500 million years
-                  of tectonic activity and tropical weathering have carved this
-                  landscape of towering pillars, arches, caves, and grottoes.
-                  Dense jungle clings to the cliffsides, and hidden lagoons
-                  appear behind what seem like solid walls of rock.
+                  {t("landscapeParagraph2")}
                 </p>
                 <p>
-                  For travelers, Ha Long Bay offers a rare combination: a
-                  UNESCO World Heritage Site with world-class natural beauty
-                  that you can experience from the deck of a comfortable
-                  cruise, with caves to explore, waters to kayak, and floating
-                  villages to visit — all within a few hours of Ha Noi.
+                  {t("landscapeParagraph3")}
                 </p>
               </div>
               <div className="mt-8">
                 <Button size="lg" asChild>
-                  <Link href="/cruises">Explore Cruises in Ha Long Bay</Link>
+                  <Link href="/cruises">{t("exploreCruisesInHaLongBay")}</Link>
                 </Button>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="aspect-[3/4] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
-                Karst landscape
+                {t("karstLandscape")}
               </div>
               <div className="aspect-[3/4] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400 mt-8">
-                Floating village
+                {t("floatingVillage")}
               </div>
             </div>
           </div>
@@ -196,11 +199,10 @@ export default async function DestinationsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              What Makes Ha Long Bay Special
+              {t("whatMakesSpecial")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              Beyond the postcard views, the bay is a living ecosystem of
-              geology, culture, and biodiversity.
+              {t("whatMakesSpecialDescription")}
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -250,12 +252,11 @@ export default async function DestinationsPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900 text-center">
-            Best Time to Visit
+            {t("bestTimeToVisit")}
           </h2>
           <div className="mt-8 space-y-6 text-neutral-600 leading-relaxed">
             <p>
-              Ha Long Bay is beautiful year-round, but each season offers a
-              different experience:
+              {t("bestTimeIntro")}
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {seasons.map((season) => (
@@ -281,19 +282,17 @@ export default async function DestinationsPage() {
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
-            Ready to See It for Yourself?
+            {t("ctaTitle")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-            Browse our handpicked selection of Ha Long Bay cruises — every one
-            personally vetted, transparently priced, and backed by our local
-            team.
+            {t("ctaDescription")}
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
-              <Link href="/cruises">Browse Cruises</Link>
+              <Link href="/cruises">{t("browseCruises")}</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link href="/contact">Ask Us Anything</Link>
+              <Link href="/contact">{t("askUsAnything")}</Link>
             </Button>
           </div>
         </div>
