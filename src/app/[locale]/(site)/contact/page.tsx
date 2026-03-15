@@ -18,6 +18,8 @@ import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { JsonLd } from "@/components/json-ld"
+import { generateLocalBusinessJsonLd } from "@/lib/structured-data"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 
 export const revalidate = 60
@@ -151,6 +153,8 @@ export default async function ContactPage({
   const contactInfo = buildContactInfo(settings, t)
 
   return (
+    <>
+    <JsonLd data={generateLocalBusinessJsonLd()} />
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
@@ -280,5 +284,6 @@ export default async function ContactPage({
         </div>
       </div>
     </main>
+    </>
   )
 }

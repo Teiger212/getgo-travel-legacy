@@ -4,6 +4,7 @@ import { getMessages, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { Plus_Jakarta_Sans } from "next/font/google"
 import { routing } from "@/i18n/routing"
+import { GoogleAnalytics } from "@/components/analytics"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -39,6 +40,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={plusJakartaSans.variable}>
       <body className="min-h-screen bg-background font-sans antialiased">
+        <GoogleAnalytics />
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
