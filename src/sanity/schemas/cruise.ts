@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { languageField } from "./fields/language";
 
 export default defineType({
   name: "cruise",
@@ -11,6 +12,7 @@ export default defineType({
     { name: "seo", title: "SEO" },
   ],
   fields: [
+    languageField,
     defineField({
       name: "name",
       title: "Cruise Name",
@@ -23,7 +25,20 @@ export default defineType({
       title: "Slug",
       type: "slug",
       group: "details",
-      options: { source: "name" },
+      options: {
+        source: "name",
+        isUnique: async (slug, context) => {
+          const { document, getClient } = context
+          const client = getClient({ apiVersion: "2024-01-01" })
+          const id = document?._id.replace(/^drafts\./, "")
+          const language = document?.language || "en"
+          const count = await client.fetch(
+            `count(*[_type == "cruise" && slug.current == $slug && language == $language && !(_id in [$id, $draftId])])`,
+            { slug, language, id, draftId: `drafts.${id}` }
+          )
+          return count === 0
+        },
+      },
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -252,6 +267,14 @@ export default defineType({
       title: "name",
       subtitle: "duration",
       media: "mainImage",
+      language: "language",
+    },
+    prepare({ title, subtitle, media, language }) {
+      return {
+        title: `${title}`,
+        subtitle: `${language?.toUpperCase() || "EN"} — ${subtitle || ""}`,
+        media,
+      }
     },
   },
 });

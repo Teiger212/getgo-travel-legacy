@@ -144,6 +144,7 @@ export default async function CruisesPage({
 
   const sanityCruises = await sanityFetch<SanityCruise[]>({
     query: CRUISES_QUERY,
+    params: { language: locale },
     tags: ["cruise"],
   })
 

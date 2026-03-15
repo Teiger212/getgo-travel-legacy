@@ -152,10 +152,12 @@ export default async function DestinationsPage({
   const [sanityHighlights, sanitySeasons] = await Promise.all([
     sanityFetch<SanityDestinationHighlight[]>({
       query: DESTINATION_HIGHLIGHTS_QUERY,
+      params: { language: locale },
       tags: ["destinationHighlight"],
     }),
     sanityFetch<SanitySeasonalCard[]>({
       query: SEASONAL_CARDS_QUERY,
+      params: { language: locale },
       tags: ["seasonalCard"],
     }),
   ])

@@ -1,10 +1,12 @@
 import { defineField, defineType } from "sanity";
+import { languageField } from "./fields/language";
 
 export default defineType({
   name: "teamMember",
   title: "Team Member",
   type: "document",
   fields: [
+    languageField,
     defineField({
       name: "name",
       title: "Name",
@@ -39,6 +41,14 @@ export default defineType({
       title: "name",
       subtitle: "role",
       media: "photo",
+      language: "language",
+    },
+    prepare({ title, subtitle, media, language }) {
+      return {
+        title,
+        subtitle: `${language?.toUpperCase() || "EN"} — ${subtitle || ""}`,
+        media,
+      }
     },
   },
 });

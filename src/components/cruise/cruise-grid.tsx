@@ -50,7 +50,7 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
       {filtered.length === 0 ? (
         <div className="py-12 text-center">
           <p className="text-lg text-muted-foreground">
-            No cruises match your filters. Try adjusting your criteria.
+            {ct("noResults")}
           </p>
         </div>
       ) : (

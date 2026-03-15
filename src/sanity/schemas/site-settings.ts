@@ -1,10 +1,12 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { languageField } from "./fields/language";
 
 export default defineType({
   name: "siteSettings",
   title: "Site Settings",
   type: "document",
   fields: [
+    languageField,
     defineField({
       name: "heroHeadline",
       title: "Hero Headline",
@@ -161,9 +163,12 @@ export default defineType({
     }),
   ],
   preview: {
-    prepare() {
+    select: {
+      language: "language",
+    },
+    prepare({ language }) {
       return {
-        title: "Site Settings",
+        title: `Site Settings — ${language?.toUpperCase() || "EN"}`,
       };
     },
   },

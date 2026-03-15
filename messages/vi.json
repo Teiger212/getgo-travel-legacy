@@ -40,7 +40,27 @@
   "cruises": {
     "pageTitle": "Du thuyền vịnh Hạ Long",
     "pageDescription": "Mỗi du thuyền dưới đây đều đã được đội ngũ chúng tôi trực tiếp kiểm tra. Chúng tôi đánh giá chất lượng cabin, hồ sơ an toàn, tiêu chuẩn ẩm thực và độ chính xác của lịch trình để bạn có thể đặt với sự yên tâm. Giá đã bao gồm tất cả — không phí ẩn.",
-    "filterLabel": "Bộ lọc"
+    "filterLabel": "Bộ lọc",
+    "filters": "Bộ lọc",
+    "filterCruises": "Lọc du thuyền",
+    "clearFilters": "Xóa bộ lọc",
+    "sortBy": "Sắp xếp",
+    "topRated": "Đánh giá cao nhất",
+    "priceLowHigh": "Giá: thấp đến cao",
+    "priceHighLow": "Giá: cao đến thấp",
+    "nameAZ": "Tên: A đến Z",
+    "duration": "Thời gian",
+    "allDurations": "Tất cả thời gian",
+    "dayTrip": "Trong ngày",
+    "overnight": "Qua đêm (2N/1Đ)",
+    "multiDay": "Nhiều ngày (3N/2Đ)",
+    "rating": "Đánh giá",
+    "allRatings": "Tất cả đánh giá",
+    "fourPlusStars": "4+ sao",
+    "fourHalfPlusStars": "4.5+ sao",
+    "cruisesCount": "{count} du thuyền",
+    "cruisesFiltered": "{filtered} trong {total} du thuyền",
+    "noResults": "Không có du thuyền phù hợp với bộ lọc. Hãy thử điều chỉnh tiêu chí."
   },
   "cruiseDetail": {
     "aboutThisCruise": "Giới thiệu du thuyền",

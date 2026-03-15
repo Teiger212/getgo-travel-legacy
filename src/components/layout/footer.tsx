@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation"
-import { getTranslations } from "next-intl/server"
+import { getTranslations, getLocale } from "next-intl/server"
 import { Facebook, Instagram, Youtube, MapPin, Mail, Phone } from "lucide-react"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
@@ -77,8 +77,10 @@ export async function Footer() {
     { href: "/travel-tips", label: t("travelTips") },
   ]
 
+  const locale = await getLocale()
   const settings = await sanityFetch<SanitySiteSettings | null>({
     query: SITE_SETTINGS_QUERY,
+    params: { language: locale },
     tags: ["siteSettings"],
   })
 

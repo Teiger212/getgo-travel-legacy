@@ -136,10 +136,12 @@ export default async function AboutPage({
   const [sanityTeam, settings] = await Promise.all([
     sanityFetch<SanityTeamMember[]>({
       query: TEAM_MEMBERS_QUERY,
+      params: { language: locale },
       tags: ["teamMember"],
     }),
     sanityFetch<SanitySiteSettings | null>({
       query: SITE_SETTINGS_QUERY,
+      params: { language: locale },
       tags: ["siteSettings"],
     }),
   ])

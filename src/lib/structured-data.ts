@@ -139,6 +139,44 @@ export function generateArticleJsonLd(
   }
 }
 
+export function generateLocalBusinessJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    name: ORGANIZATION.name,
+    url: ORGANIZATION.url,
+    email: ORGANIZATION.email,
+    telephone: ORGANIZATION.telephone,
+    address: ORGANIZATION.address,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "08:00",
+      closes: "22:00",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 21.0285,
+      longitude: 105.8542,
+    },
+    priceRange: "$$",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "5.0",
+      bestRating: "5",
+      ratingCount: "500",
+    },
+  }
+}
+
 export function generateBreadcrumbJsonLd(
   items: { name: string; url: string }[]
 ) {

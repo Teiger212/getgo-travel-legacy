@@ -40,7 +40,27 @@
   "cruises": {
     "pageTitle": "下龙湾邮轮",
     "pageDescription": "以下每艘邮轮均经过我们团队的亲自考察。我们会检查船舱品质、安全记录、餐饮标准和行程准确性，让您安心预订。价格全包——没有任何隐藏费用。",
-    "filterLabel": "筛选"
+    "filterLabel": "筛选",
+    "filters": "筛选",
+    "filterCruises": "筛选邮轮",
+    "clearFilters": "清除筛选",
+    "sortBy": "排序方式",
+    "topRated": "评分最高",
+    "priceLowHigh": "价格：从低到高",
+    "priceHighLow": "价格：从高到低",
+    "nameAZ": "名称：A 到 Z",
+    "duration": "时长",
+    "allDurations": "所有时长",
+    "dayTrip": "一日游",
+    "overnight": "过夜 (2天1晚)",
+    "multiDay": "多日游 (3天2晚)",
+    "rating": "评分",
+    "allRatings": "所有评分",
+    "fourPlusStars": "4星以上",
+    "fourHalfPlusStars": "4.5星以上",
+    "cruisesCount": "{count} 艘邮轮",
+    "cruisesFiltered": "{total} 艘邮轮中的 {filtered} 艘",
+    "noResults": "没有符合筛选条件的邮轮，请尝试调整条件。"
   },
   "cruiseDetail": {
     "aboutThisCruise": "邮轮简介",

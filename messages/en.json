@@ -40,7 +40,27 @@
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
     "pageDescription": "Every cruise below has been personally inspected by our team. We check cabin quality, safety records, food standards, and itinerary accuracy so you can book with confidence. Prices are all-inclusive — no hidden fees.",
-    "filterLabel": "Filter"
+    "filterLabel": "Filter",
+    "filters": "Filters",
+    "filterCruises": "Filter Cruises",
+    "clearFilters": "Clear filters",
+    "sortBy": "Sort by",
+    "topRated": "Top rated",
+    "priceLowHigh": "Price: low to high",
+    "priceHighLow": "Price: high to low",
+    "nameAZ": "Name: A to Z",
+    "duration": "Duration",
+    "allDurations": "All durations",
+    "dayTrip": "Day trip",
+    "overnight": "Overnight (2D/1N)",
+    "multiDay": "Multi-day (3D/2N)",
+    "rating": "Rating",
+    "allRatings": "All ratings",
+    "fourPlusStars": "4+ stars",
+    "fourHalfPlusStars": "4.5+ stars",
+    "cruisesCount": "{count} cruises",
+    "cruisesFiltered": "{filtered} of {total} cruises",
+    "noResults": "No cruises match your filters. Try adjusting your criteria."
   },
   "cruiseDetail": {
     "aboutThisCruise": "About This Cruise",

@@ -48,7 +48,7 @@ export async function generateMetadata({
 
   const post = await sanityFetch<SanityBlogPost | null>({
     query: BLOG_POST_BY_SLUG_QUERY,
-    params: { slug },
+    params: { slug, language: locale },
     tags: ["blogPost"],
   })
 
@@ -107,7 +107,7 @@ export default async function BlogPostPage({
 
   const post = await sanityFetch<SanityBlogPost | null>({
     query: BLOG_POST_BY_SLUG_QUERY,
-    params: { slug },
+    params: { slug, language: locale },
     tags: ["blogPost"],
   })
 
