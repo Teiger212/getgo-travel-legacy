@@ -17,6 +17,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://getgotravel.com.vn"),
   title: "GetGo Travel | Ha Long Bay Cruises",
   description:
     "Discover unforgettable Ha Long Bay cruise tours. Compare trusted vessels, explore stunning limestone karsts, and book your perfect Vietnam cruise experience with GetGo Travel.",

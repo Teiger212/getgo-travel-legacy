@@ -5,6 +5,13 @@ import {
 import type { PortableTextBlock } from "@portabletext/types"
 import { urlFor } from "@/sanity/lib/image"
 
+function extractYouTubeId(url: string): string | null {
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  )
+  return match?.[1] ?? null
+}
+
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
@@ -81,6 +88,50 @@ const components: PortableTextComponents = {
             </figcaption>
           )}
         </figure>
+      )
+    },
+    youtube: ({ value }) => {
+      if (!value?.url) return null
+      const videoId = extractYouTubeId(value.url)
+      if (!videoId) return null
+      return (
+        <div className="my-8 aspect-video overflow-hidden rounded-lg">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+            title={value.title || "Video"}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="h-full w-full"
+            loading="lazy"
+          />
+        </div>
+      )
+    },
+    imageGallery: ({ value }) => {
+      if (!value?.images?.length) return null
+      return (
+        <div className="my-8 grid grid-cols-2 gap-2 md:grid-cols-3">
+          {value.images.map(
+            (img: { asset?: { _ref: string }; alt?: string; caption?: string }, i: number) => {
+              if (!img.asset) return null
+              return (
+                <figure key={i}>
+                  <img
+                    src={urlFor(img).width(400).auto("format").quality(80).url()}
+                    alt={img.alt || ""}
+                    className="rounded-lg w-full aspect-[4/3] object-cover"
+                    loading="lazy"
+                  />
+                  {img.caption && (
+                    <figcaption className="text-xs text-neutral-500 mt-1">
+                      {img.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              )
+            }
+          )}
+        </div>
       )
     },
   },

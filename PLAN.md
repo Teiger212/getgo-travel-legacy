@@ -1,5 +1,7 @@
 # GetGo Travel — Development Plan
 
+**Status**: Phase 3 complete. Starting Phase 4 (Content Pages & SEO).
+
 ## Phase 1: Foundation ✅
 - Next.js 16 + App Router + React 19 + TypeScript 5
 - shadcn/ui component library (20+ components)
@@ -18,15 +20,14 @@
 - Real cruise data seeded (6 cruises with images uploaded to Sanity CDN)
 - Real contact info integrated
 
-## Phase 3: Internationalization (i18n)
-- `[locale]` route segment pattern (`/en/cruises`, `/vi/cruises`, `/zh/cruises`)
-- `next-intl` for UI strings (buttons, nav, form labels)
-- Sanity localized fields for CMS content (cruise descriptions, blog posts)
-- Middleware for locale detection (Accept-Language header, geo IP)
-- Language switcher component
-- Priority languages: English (default), Vietnamese, Chinese (Simplified), Korean, Japanese
-- hreflang tags for SEO
-- **TODO later**: Source professional translations (placeholder/machine translations first)
+## Phase 3: Internationalization (i18n) ✅
+- `[locale]` route segment pattern with `localePrefix: "as-needed"`
+- `next-intl` for UI strings (15 namespaces, 150+ keys)
+- proxy.ts for locale detection (Accept-Language header)
+- Language switcher with flag emojis
+- Real translations: English, Vietnamese, Chinese (Simplified), Korean, Japanese
+- hreflang alternate URL generation
+- **TODO later**: Sanity localized fields for CMS content
 - **TODO later**: Replace placeholder cruise photos with professional photography
 
 ## Phase 4: Content Pages & SEO

@@ -16,6 +16,8 @@ import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 
 export const revalidate = 60
 
@@ -27,9 +29,40 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
+  const title = t("contactTitle")
+  const description = t("contactDescription")
+  const canonical =
+    locale === "en"
+      ? "https://getgotravel.com.vn/contact"
+      : `https://getgotravel.com.vn/${locale}/contact`
   return {
-    title: t("contactTitle"),
-    description: t("contactDescription"),
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages("/contact"),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "website",
+      images: [
+        {
+          url: "https://getgotravel.com.vn/images/og-contact.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -107,6 +140,7 @@ export default async function ContactPage({
   setRequestLocale(locale)
 
   const t = await getTranslations("contact")
+  const nt = await getTranslations("nav")
 
   const settings = await sanityFetch<SanitySiteSettings | null>({
     query: SITE_SETTINGS_QUERY,
@@ -118,6 +152,14 @@ export default async function ContactPage({
   return (
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: nt("contact") },
+          ]}
+          locale={locale}
+        />
+
         {/* Header */}
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">

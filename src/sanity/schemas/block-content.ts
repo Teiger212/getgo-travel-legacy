@@ -56,5 +56,46 @@ export default defineType({
         },
       ],
     }),
+    defineArrayMember({
+      name: "youtube",
+      type: "object",
+      title: "YouTube Video",
+      fields: [
+        {
+          name: "url",
+          type: "url",
+          title: "YouTube URL",
+          validation: (Rule) =>
+            Rule.uri({ scheme: ["https"] }).required(),
+        },
+        {
+          name: "title",
+          type: "string",
+          title: "Video Title",
+        },
+      ],
+    }),
+    defineArrayMember({
+      name: "imageGallery",
+      type: "object",
+      title: "Image Gallery",
+      fields: [
+        {
+          name: "images",
+          type: "array",
+          title: "Images",
+          of: [
+            {
+              type: "image",
+              options: { hotspot: true },
+              fields: [
+                { name: "alt", type: "string", title: "Alt Text" },
+                { name: "caption", type: "string", title: "Caption" },
+              ],
+            },
+          ],
+        },
+      ],
+    }),
   ],
 });

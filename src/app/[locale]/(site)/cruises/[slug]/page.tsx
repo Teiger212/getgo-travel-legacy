@@ -36,10 +36,16 @@ import {
 } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
+import { isSanityConfigured } from "@/sanity/lib/client"
 import { PortableText } from "@/components/portable-text"
+import { ImageGallery } from "@/components/cruise/image-gallery"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
 import { routing } from "@/i18n/routing"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { JsonLd } from "@/components/json-ld"
+import { generateTourProductJsonLd } from "@/lib/structured-data"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 
 export const revalidate = 60
 
@@ -322,27 +328,44 @@ export async function generateMetadata({
     tags: ["cruise"],
   })
 
-  if (cruise?.seo) {
-    return {
-      title:
-        cruise.seo.metaTitle ||
-        `${cruise.name} — ${cruise.duration} | GetGo Travel`,
-      description:
-        cruise.seo.metaDescription || cruise.description,
-    }
-  }
+  const path = `/cruises/${slug}`
+  const canonical =
+    locale === "en"
+      ? `https://getgotravel.com.vn${path}`
+      : `https://getgotravel.com.vn/${locale}${path}`
 
-  if (cruise) {
-    return {
-      title: `${cruise.name} — ${cruise.duration} | GetGo Travel`,
-      description: cruise.description,
-    }
-  }
+  const ogImage =
+    isSanityConfigured && cruise?.mainImage
+      ? urlFor(cruise.mainImage).width(1200).height(630).url()
+      : "/images/og-cruises.jpg"
+
+  const title = cruise?.seo?.metaTitle
+    || (cruise ? `${cruise.name} — ${cruise.duration} | GetGo Travel` : "Ha Long Bay Day Cruise | GetGo Travel")
+  const description = cruise?.seo?.metaDescription
+    || cruise?.description
+    || "Explore Ha Long Bay with a full-day cruise — kayaking, cave exploration, island beaches, and fresh seafood lunch on board. From $33/guest."
 
   return {
-    title: "Ha Long Bay Day Cruise | GetGo Travel",
-    description:
-      "Explore Ha Long Bay with a full-day cruise — kayaking, cave exploration, island beaches, and fresh seafood lunch on board. From $33/guest.",
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages(path),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -356,6 +379,7 @@ export default async function CruiseDetailPage({
 
   const t = await getTranslations("cruiseDetail")
   const tc = await getTranslations("common")
+  const nt = await getTranslations("nav")
 
   const sanityCruise = await sanityFetch<SanityCruise | null>({
     query: CRUISE_BY_SLUG_QUERY,
@@ -381,45 +405,49 @@ export default async function CruiseDetailPage({
 
   return (
     <main className="py-16 sm:py-24">
+      <JsonLd data={generateTourProductJsonLd(cruise as SanityCruise, locale)} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: nt("cruises"), href: "/cruises" },
+            { label: cruise.name },
+          ]}
+          locale={locale}
+        />
+
         {/* Gallery */}
-        <div className="grid gap-4 sm:grid-cols-4">
-          <div className="relative aspect-[16/10] rounded-xl bg-neutral-200 sm:col-span-2 sm:row-span-2">
-            {"mainImage" in cruise && cruise.mainImage ? (
-              <Image
-                src={urlFor(cruise.mainImage).width(800).height(500).quality(80).auto("format").url()}
-                alt={cruise.name}
-                fill
-                className="rounded-xl object-cover"
-                sizes="(max-width: 640px) 100vw, 50vw"
-                priority
-                {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string } : {})}
-              />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center text-neutral-400">
-                <Camera className="mr-2 size-6" />
-                {t("mainCruisePhoto")}
-              </div>
-            )}
-          </div>
-          {"gallery" in cruise && cruise.gallery?.length ? (
-            cruise.gallery.slice(0, 4).map((img, i) => (
-              <div
-                key={i}
-                className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:block sm:relative"
-              >
-                <Image
-                  src={urlFor(img).width(400).height(300).quality(80).auto("format").url()}
-                  alt={`${cruise.name} gallery ${i + 1}`}
-                  fill
-                  className="rounded-xl object-cover"
-                  sizes="25vw"
-                  {...("lqip" in img && img.lqip ? { placeholder: "blur" as const, blurDataURL: img.lqip as string } : {})}
-                />
-              </div>
-            ))
+        {(() => {
+          const galleryImages: { url: string; alt: string; lqip?: string }[] = []
+
+          if (isSanityConfigured && "mainImage" in cruise && cruise.mainImage) {
+            galleryImages.push({
+              url: urlFor(cruise.mainImage).width(1200).height(800).auto("format").quality(85).url(),
+              alt: cruise.name,
+              lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
+            })
+          }
+
+          if (isSanityConfigured && "gallery" in cruise && cruise.gallery) {
+            for (const img of cruise.gallery) {
+              galleryImages.push({
+                url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
+                alt: cruise.name,
+                lqip: "lqip" in img && img.lqip ? (img.lqip as string) : undefined,
+              })
+            }
+          }
+
+          return galleryImages.length > 0 ? (
+            <ImageGallery images={galleryImages} />
           ) : (
-            <>
+            <div className="grid gap-4 sm:grid-cols-4">
+              <div className="relative aspect-[16/10] rounded-xl bg-neutral-200 sm:col-span-2 sm:row-span-2">
+                <div className="absolute inset-0 flex items-center justify-center text-neutral-400">
+                  <Camera className="mr-2 size-6" />
+                  {t("mainCruisePhoto")}
+                </div>
+              </div>
               <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
                 <span className="text-sm text-neutral-400">{t("cabinInterior")}</span>
               </div>
@@ -434,9 +462,9 @@ export default async function CruiseDetailPage({
                   {t("kayakingActivity")}
                 </span>
               </div>
-            </>
-          )}
-        </div>
+            </div>
+          )
+        })()}
 
         {/* Cruise Header */}
         <div className="mt-10 grid gap-10 lg:grid-cols-3">

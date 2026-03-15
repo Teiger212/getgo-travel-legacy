@@ -2,14 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { Link } from "@/i18n/navigation"
 import { Clock, Calendar, User } from "lucide-react"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -21,9 +13,14 @@ import {
 import type { SanityBlogPost } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
 import { PortableText } from "@/components/portable-text"
+import { isSanityConfigured } from "@/sanity/lib/client"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
 import { routing } from "@/i18n/routing"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { JsonLd } from "@/components/json-ld"
+import { generateArticleJsonLd } from "@/lib/structured-data"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 
 export const revalidate = 60
 
@@ -54,21 +51,44 @@ export async function generateMetadata({
     tags: ["blogPost"],
   })
 
-  if (post) {
-    return {
-      title: post.seo?.metaTitle || `${post.title} | GetGo Travel`,
-      description:
-        post.seo?.metaDescription ||
-        post.excerpt ||
-        "Read this article on the GetGo Travel Journal.",
-    }
-  }
+  const path = `/blog/${slug}`
+  const canonical =
+    locale === "en"
+      ? `https://getgotravel.com.vn${path}`
+      : `https://getgotravel.com.vn/${locale}${path}`
+
+  const ogImage =
+    isSanityConfigured && post?.featuredImage
+      ? urlFor(post.featuredImage).width(1200).height(630).url()
+      : "/images/og-blog.jpg"
+
+  const title = post?.seo?.metaTitle
+    || (post ? `${post.title} | GetGo Travel` : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us | GetGo Travel")
+  const description = post?.seo?.metaDescription
+    || post?.excerpt
+    || "The honest first-timer's guide to Ha Long Bay — choosing the right cruise, what to pack, avoiding scams, and making the most of your time on the water."
 
   return {
-    title:
-      "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us | GetGo Travel",
-    description:
-      "The honest first-timer's guide to Ha Long Bay — choosing the right cruise, what to pack, avoiding scams, and making the most of your time on the water.",
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages(path),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -82,6 +102,7 @@ export default async function BlogPostPage({
 
   const t = await getTranslations("blogDetail")
   const tc = await getTranslations("common")
+  const nt = await getTranslations("nav")
 
   const post = await sanityFetch<SanityBlogPost | null>({
     query: BLOG_POST_BY_SLUG_QUERY,
@@ -107,25 +128,25 @@ export default async function BlogPostPage({
     : "February 28, 2026"
   const readTime = post?.readTime || "8 min read"
 
+  const imageUrl =
+    isSanityConfigured && post?.featuredImage
+      ? urlFor(post.featuredImage).width(1200).height(630).url()
+      : null
+
   return (
     <main className="py-16 sm:py-24">
+      {post && (
+        <JsonLd data={generateArticleJsonLd(post, imageUrl, locale)} />
+      )}
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">{t("breadcrumbHome")}</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/blog">{t("breadcrumbBlog")}</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{title}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: nt("blog"), href: "/blog" },
+            { label: title },
+          ]}
+          locale={locale}
+        />
 
         {/* Article Header */}
         <header className="mt-8">
