@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { notFound } from "next/navigation"
 import {
   Star,
@@ -37,6 +37,9 @@ import {
 import type { SanityCruise } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
 import { PortableText } from "@/components/portable-text"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
+import { routing } from "@/i18n/routing"
 
 export const revalidate = 60
 
@@ -296,19 +299,23 @@ export async function generateStaticParams() {
     tags: ["cruise"],
   })
 
-  if (slugs?.length > 0) {
-    return slugs.map((s) => ({ slug: s.slug }))
-  }
+  const cruiseSlugs = slugs?.length > 0
+    ? slugs.map((s) => s.slug)
+    : Object.keys(fallbackCruises)
 
-  return Object.keys(fallbackCruises).map((slug) => ({ slug }))
+  return routing.locales.flatMap((locale) =>
+    cruiseSlugs.map((slug) => ({ locale, slug }))
+  )
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
-  const { slug } = await params
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
   const cruise = await sanityFetch<SanityCruise | null>({
     query: CRUISE_BY_SLUG_QUERY,
     params: { slug },
@@ -342,9 +349,13 @@ export async function generateMetadata({
 export default async function CruiseDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("cruiseDetail")
+  const tc = await getTranslations("common")
 
   const sanityCruise = await sanityFetch<SanityCruise | null>({
     query: CRUISE_BY_SLUG_QUERY,
@@ -382,12 +393,12 @@ export default async function CruiseDetailPage({
                 className="rounded-xl object-cover"
                 sizes="(max-width: 640px) 100vw, 50vw"
                 priority
-                {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip } : {})}
+                {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string } : {})}
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center text-neutral-400">
                 <Camera className="mr-2 size-6" />
-                Main cruise photo
+                {t("mainCruisePhoto")}
               </div>
             )}
           </div>
@@ -403,24 +414,24 @@ export default async function CruiseDetailPage({
                   fill
                   className="rounded-xl object-cover"
                   sizes="25vw"
-                  {...(img.lqip ? { placeholder: "blur" as const, blurDataURL: img.lqip } : {})}
+                  {...("lqip" in img && img.lqip ? { placeholder: "blur" as const, blurDataURL: img.lqip as string } : {})}
                 />
               </div>
             ))
           ) : (
             <>
               <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
-                <span className="text-sm text-neutral-400">Cabin interior</span>
+                <span className="text-sm text-neutral-400">{t("cabinInterior")}</span>
               </div>
               <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
-                <span className="text-sm text-neutral-400">Sundeck view</span>
+                <span className="text-sm text-neutral-400">{t("sundeckView")}</span>
               </div>
               <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
-                <span className="text-sm text-neutral-400">Dining area</span>
+                <span className="text-sm text-neutral-400">{t("diningArea")}</span>
               </div>
               <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
                 <span className="text-sm text-neutral-400">
-                  Kayaking activity
+                  {t("kayakingActivity")}
                 </span>
               </div>
             </>
@@ -432,7 +443,7 @@ export default async function CruiseDetailPage({
           <div className="lg:col-span-2">
             <div className="flex flex-wrap items-center gap-2">
               {cruise.badge && <Badge>{cruise.badge}</Badge>}
-              <Badge variant="outline">Verified</Badge>
+              <Badge variant="outline">{tc("verified")}</Badge>
             </div>
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
               {cruise.name}
@@ -444,7 +455,7 @@ export default async function CruiseDetailPage({
               </span>
               <span className="flex items-center gap-1">
                 <Star className="size-4 fill-current text-amber-500" />
-                {cruise.rating} ({cruise.reviewCount} reviews)
+                {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
               </span>
               <span className="flex items-center gap-1">
                 <Users className="size-4" />
@@ -452,7 +463,7 @@ export default async function CruiseDetailPage({
               </span>
               <span className="flex items-center gap-1">
                 <MapPin className="size-4" />
-                Ha Long Bay
+                {t("haLongBay")}
               </span>
             </div>
 
@@ -461,7 +472,7 @@ export default async function CruiseDetailPage({
             {/* Description */}
             <div className="prose max-w-none">
               <h2 className="text-xl font-semibold text-neutral-900">
-                About This Cruise
+                {t("aboutThisCruise")}
               </h2>
               {"fullDescription" in cruise && cruise.fullDescription ? (
                 <div className="mt-4">
@@ -485,7 +496,7 @@ export default async function CruiseDetailPage({
 
             {/* Itinerary */}
             <h2 className="text-xl font-semibold text-neutral-900">
-              Itinerary
+              {t("itinerary")}
             </h2>
             <Accordion type="single" collapsible className="mt-4">
               {itinerary.map((day, dayIndex) => (
@@ -513,7 +524,7 @@ export default async function CruiseDetailPage({
 
             {/* Cabin Types */}
             <h2 className="text-xl font-semibold text-neutral-900">
-              Cabin Types
+              {t("cabinTypes")}
             </h2>
             <Tabs
               defaultValue={cabinTypes[0]?.slug || "deluxe"}
@@ -553,7 +564,7 @@ export default async function CruiseDetailPage({
                         </div>
                       ) : (
                         <div className="mb-4 flex aspect-[16/9] items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
-                          {cabin.name} photo
+                          {cabin.name} {tc("photo")}
                         </div>
                       )}
                       <p className="text-sm leading-relaxed text-neutral-600">
@@ -571,9 +582,9 @@ export default async function CruiseDetailPage({
                         </ul>
                       )}
                       <p className="mt-4 text-lg font-bold text-neutral-900">
-                        From ${cabin.price}{" "}
+                        {tc("from")} ${cabin.price}{" "}
                         <span className="text-sm font-normal text-neutral-500">
-                          / guest
+                          {tc("perGuest")}
                         </span>
                       </p>
                     </CardContent>
@@ -588,14 +599,14 @@ export default async function CruiseDetailPage({
             <Card className="sticky top-8">
               <CardHeader>
                 <CardTitle className="text-2xl">
-                  From ${cruise.price}
+                  {tc("from")} ${cruise.price}
                   <span className="text-sm font-normal text-neutral-500">
                     {" "}
-                    / guest
+                    {tc("perGuest")}
                   </span>
                 </CardTitle>
                 <CardDescription>
-                  All-inclusive: meals, activities, transfers from Ha Noi
+                  {t("allInclusive")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -611,11 +622,10 @@ export default async function CruiseDetailPage({
                   })}
                 </div>
                 <Button className="w-full" size="lg" asChild>
-                  <Link href="/contact">Inquire Now</Link>
+                  <Link href="/contact">{t("inquireNow")}</Link>
                 </Button>
                 <p className="text-center text-xs text-neutral-500">
-                  No payment required. Our team will get back to you within 2
-                  hours.
+                  {t("noPaymentRequired")}
                 </p>
               </CardContent>
             </Card>

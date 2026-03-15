@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import {
   ShieldCheck,
   BadgeDollarSign,
@@ -34,13 +34,23 @@ import type {
 } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
 import { getIcon } from "@/lib/icon-map"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "GetGo Travel | Ha Long Bay Cruises — Verified & Trusted",
-  description:
-    "Find your perfect Ha Long Bay cruise with GetGo Travel. Every vessel personally vetted, transparent pricing, and local expertise from a team that knows these waters by heart.",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations("metadata")
+  return {
+    title: t("homeTitle"),
+    description: t("homeDescription"),
+  }
 }
 
 const fallbackFeaturedCruises = [
@@ -141,7 +151,17 @@ const fallbackIconMap: Record<string, typeof ShieldCheck> = {
   Headset,
 }
 
-export default async function HomePage() {
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("home")
+  const tc = await getTranslations("common")
+
   const [sanityFeaturedCruises, sanityTestimonials, siteSettings] =
     await Promise.all([
       sanityFetch<SanityCruise[]>({
@@ -172,32 +192,36 @@ export default async function HomePage() {
     : fallbackStats
 
   return (
-    <main>
+    <main className="-mt-16">
       {/* Hero Section */}
-      <section className="relative flex min-h-[85vh] items-center justify-center bg-neutral-100 px-4">
+      <section className="relative flex min-h-screen items-center justify-center px-4">
+        <Image
+          src="https://api.getgotravel.com.vn/api/uploads/1770137146060-231061661.JPG"
+          alt="Ha Long Bay limestone karsts at sunset"
+          fill
+          className="object-cover"
+          priority
+          quality={85}
+        />
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage:
-              "linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.4))",
-          }}
+          className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60"
           aria-hidden="true"
         />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-neutral-900 sm:text-5xl md:text-6xl">
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl drop-shadow-lg">
             {siteSettings?.heroHeadline ||
-              "Wake Up to Limestone Peaks Rising from Emerald Waters"}
+              t("heroHeadlineFallback")}
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 sm:text-xl">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl drop-shadow-md">
             {siteSettings?.heroSubheadline ||
-              "Discover Ha Long Bay with a cruise handpicked by locals who know every cave, cove, and floating village. Transparent pricing, honest reviews, and a team that has sailed every route we recommend."}
+              t("heroSubheadlineFallback")}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
-              <Link href="/cruises">Explore Cruises</Link>
+              <Link href="/cruises">{t("exploreCruises")}</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link href="/about">Watch Our Story</Link>
+              <Link href="/about">{t("watchOurStory")}</Link>
             </Button>
           </div>
         </div>
@@ -208,12 +232,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              Popular Cruises
+              {t("popularCruisesTitle")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              Handpicked by our team and loved by thousands of travelers. Every
-              cruise below has been personally vetted for quality, safety, and
-              value.
+              {t("popularCruisesDescription")}
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -233,12 +255,12 @@ export default async function HomePage() {
                       className="object-cover"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       priority={i < 3}
-                      {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip } : {})}
+                      {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string } : {})}
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
                       <Anchor className="mr-2 size-5" />
-                      Cruise photo
+                      {tc("cruisePhoto")}
                     </div>
                   )}
                   {cruise.badge && (
@@ -267,14 +289,14 @@ export default async function HomePage() {
                 </CardContent>
                 <CardFooter className="flex items-center justify-between">
                   <div>
-                    <span className="text-sm text-neutral-500">From </span>
+                    <span className="text-sm text-neutral-500">{tc("from")} </span>
                     <span className="text-xl font-bold text-neutral-900">
                       ${cruise.price}
                     </span>
-                    <span className="text-sm text-neutral-500"> / guest</span>
+                    <span className="text-sm text-neutral-500"> {tc("perGuest")}</span>
                   </div>
                   <Button variant="outline" size="sm" asChild>
-                    <Link href={`/cruises/${cruise.slug}`}>View Details</Link>
+                    <Link href={`/cruises/${cruise.slug}`}>{tc("viewDetails")}</Link>
                   </Button>
                 </CardFooter>
               </Card>
@@ -282,7 +304,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-12 text-center">
             <Button variant="outline" asChild>
-              <Link href="/cruises">View All Cruises</Link>
+              <Link href="/cruises">{t("viewAllCruises")}</Link>
             </Button>
           </div>
         </div>
@@ -293,11 +315,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              Why Travelers Choose GetGo
+              {t("whyChooseTitle")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              We are not a faceless booking engine. We are a small team of
-              locals who have sailed every cruise we recommend.
+              {t("whyChooseDescription")}
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -327,10 +348,10 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              What Our Travelers Say
+              {t("testimonialsTitle")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              Real stories from real travelers who explored Ha Long Bay with us.
+              {t("testimonialsDescription")}
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -383,18 +404,17 @@ export default async function HomePage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-            Ready to Explore Ha Long Bay?
+            {t("ctaTitle")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-            Tell us your dates, group size, and budget. Our travel specialists
-            will craft the perfect itinerary — no obligation, no pressure.
+            {t("ctaDescription")}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
-              <Link href="/cruises">Find Your Cruise</Link>
+              <Link href="/cruises">{t("findYourCruise")}</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link href="/contact">Talk to Our Team</Link>
+              <Link href="/contact">{t("talkToOurTeam")}</Link>
             </Button>
           </div>
         </div>

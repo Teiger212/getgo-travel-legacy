@@ -14,13 +14,23 @@ import {
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "Contact Us | GetGo Travel",
-  description:
-    "Get in touch with the GetGo Travel team. Ask about Ha Long Bay cruises, request a custom itinerary, or just say hello. We reply within 2 hours.",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations("metadata")
+  return {
+    title: t("contactTitle"),
+    description: t("contactDescription"),
+  }
 }
 
 const fallbackContactInfo = [
@@ -50,55 +60,60 @@ const fallbackContactInfo = [
   },
 ]
 
-function buildContactInfo(settings: SanitySiteSettings | null) {
-  if (
-    !settings?.contactEmail &&
-    !settings?.contactPhone &&
-    !settings?.officeAddress &&
-    !settings?.operatingHours
-  ) {
-    return fallbackContactInfo
-  }
-
-  return [
+function buildContactInfo(
+  settings: SanitySiteSettings | null,
+  t: (key: string) => string
+) {
+  const items = [
     {
       icon: Mail,
-      label: "Email",
-      value: settings.contactEmail || fallbackContactInfo[0].value,
-      href: settings.contactEmail
+      label: t("emailLabel"),
+      value: settings?.contactEmail || fallbackContactInfo[0].value,
+      href: settings?.contactEmail
         ? `mailto:${settings.contactEmail}`
         : fallbackContactInfo[0].href,
     },
     {
       icon: Phone,
-      label: "Phone / WhatsApp",
-      value: settings.contactPhone || fallbackContactInfo[1].value,
-      href: settings.contactPhone
+      label: t("phoneLabel"),
+      value: settings?.contactPhone || fallbackContactInfo[1].value,
+      href: settings?.contactPhone
         ? `tel:${settings.contactPhone.replace(/\s/g, "")}`
         : fallbackContactInfo[1].href,
     },
     {
       icon: MapPin,
-      label: "Office",
-      value: settings.officeAddress || fallbackContactInfo[2].value,
+      label: t("officeLabel"),
+      value: settings?.officeAddress || fallbackContactInfo[2].value,
       href: null,
     },
     {
       icon: Clock,
-      label: "Operating Hours",
-      value: settings.operatingHours || fallbackContactInfo[3].value,
+      label: t("operatingHoursLabel"),
+      value: settings?.operatingHours || fallbackContactInfo[3].value,
       href: null,
     },
   ]
+
+  return items
 }
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("contact")
+
   const settings = await sanityFetch<SanitySiteSettings | null>({
     query: SITE_SETTINGS_QUERY,
     tags: ["siteSettings"],
   })
 
-  const contactInfo = buildContactInfo(settings)
+  const contactInfo = buildContactInfo(settings, t)
 
   return (
     <main className="py-16 sm:py-24">
@@ -106,13 +121,10 @@ export default async function ContactPage() {
         {/* Header */}
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            Talk to Our Team
+            {t("pageTitle")}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-            Have a question about Ha Long Bay cruises? Want help choosing the
-            right experience for your group? Or just want to say hello? We are
-            real people who live in Ha Long — not a call center. We typically
-            reply within 2 hours.
+            {t("pageDescription")}
           </p>
         </div>
 
@@ -121,60 +133,57 @@ export default async function ContactPage() {
           <div className="lg:col-span-2">
             <Card>
               <CardHeader>
-                <CardTitle>Send Us a Message</CardTitle>
+                <CardTitle>{t("sendUsAMessage")}</CardTitle>
                 <CardDescription>
-                  Tell us about your trip and we will help you find the perfect
-                  cruise.
+                  {t("sendUsAMessageDescription")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form className="space-y-6">
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <Label htmlFor="name">Full Name</Label>
+                      <Label htmlFor="name">{t("fullName")}</Label>
                       <Input
                         id="name"
-                        placeholder="Your name"
+                        placeholder={t("namePlaceholder")}
                         autoComplete="name"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email">Email</Label>
+                      <Label htmlFor="email">{t("email")}</Label>
                       <Input
                         id="email"
                         type="email"
-                        placeholder="you@example.com"
+                        placeholder={t("emailPlaceholder")}
                         autoComplete="email"
                       />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone">
-                      Phone / WhatsApp{" "}
-                      <span className="text-neutral-400">(optional)</span>
+                      {t("phoneWhatsApp")}{" "}
+                      <span className="text-neutral-400">({t("optional")})</span>
                     </Label>
                     <Input
                       id="phone"
                       type="tel"
-                      placeholder="+1 234 567 890"
+                      placeholder={t("phonePlaceholder")}
                       autoComplete="tel"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
+                    <Label htmlFor="message">{t("message")}</Label>
                     <Textarea
                       id="message"
-                      placeholder="Tell us about your travel plans — dates, group size, interests, budget, or any questions you have."
+                      placeholder={t("messagePlaceholder")}
                       className="min-h-32"
                     />
                   </div>
                   <Button type="submit" size="lg">
-                    Send Message
+                    {t("sendMessage")}
                   </Button>
                   <p className="text-xs text-neutral-500">
-                    We will never share your information with third parties.
-                    Your inquiry goes directly to our travel specialists in Ha
-                    Long.
+                    {t("privacyNote")}
                   </p>
                 </form>
               </CardContent>
@@ -211,17 +220,16 @@ export default async function ContactPage() {
             {/* Map Placeholder */}
             <div className="aspect-[4/3] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
               <MapPin className="mr-2 size-5" />
-              Map placeholder
+              {t("mapPlaceholder")}
             </div>
 
             <Card className="bg-amber-50/50">
               <CardContent className="pt-6">
                 <p className="text-sm font-medium text-neutral-900">
-                  Prefer to chat live?
+                  {t("preferToChat")}
                 </p>
                 <p className="mt-1 text-sm text-neutral-600">
-                  Message us on WhatsApp for instant replies during operating
-                  hours. We speak English, Vietnamese, Japanese, and Korean.
+                  {t("preferToChatDescription")}
                 </p>
               </CardContent>
             </Card>

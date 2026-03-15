@@ -1,6 +1,9 @@
 "use client"
 
-import Link from "next/link"
+import { usePathname as useNextPathname } from "next/navigation"
+import { Link } from "@/i18n/navigation"
+import { useTranslations } from "next-intl"
+import { cn } from "@/lib/utils"
 import {
   Sheet,
   SheetContent,
@@ -11,21 +14,25 @@ import {
 } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/cruises", label: "Cruises" },
-  { href: "/destinations", label: "Destinations" },
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-]
-
 interface MobileNavProps {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
 export function MobileNav({ open, onOpenChange }: MobileNavProps) {
+  const t = useTranslations("nav")
+  const pathname = useNextPathname()
+  const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
+
+  const navLinks = [
+    { href: "/", label: t("home") },
+    { href: "/cruises", label: t("cruises") },
+    { href: "/destinations", label: t("destinations") },
+    { href: "/about", label: t("about") },
+    { href: "/blog", label: t("blog") },
+    { href: "/contact", label: t("contact") },
+  ]
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" className="flex flex-col">
@@ -45,16 +52,28 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
           className="flex flex-1 flex-col gap-1 px-4"
           aria-label="Mobile navigation"
         >
-          {navLinks.map((link) => (
-            <SheetClose asChild key={link.href}>
-              <Link
-                href={link.href}
-                className="rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-emerald-bay"
-              >
-                {link.label}
-              </Link>
-            </SheetClose>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.href === "/"
+              ? basePath === "/"
+              : basePath.startsWith(link.href)
+
+            return (
+              <SheetClose asChild key={link.href}>
+                <Link
+                  href={link.href}
+                  className={cn(
+                    "rounded-md px-3 py-3 text-base font-medium transition-colors",
+                    isActive
+                      ? "bg-golden-hour/15 text-golden-hour"
+                      : "text-foreground hover:bg-secondary hover:text-emerald-bay"
+                  )}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              </SheetClose>
+            )
+          })}
         </nav>
 
         <SheetFooter>
@@ -64,7 +83,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               size="lg"
               className="w-full bg-golden-hour text-white hover:bg-golden-hour/90"
             >
-              <Link href="/book">Book Now</Link>
+              <Link href="/book">{t("bookNow")}</Link>
             </Button>
           </SheetClose>
         </SheetFooter>

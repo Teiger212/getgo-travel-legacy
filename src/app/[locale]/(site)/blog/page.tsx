@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Clock, ArrowRight } from "lucide-react"
 import {
   Card,
@@ -16,13 +16,23 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { BLOG_POSTS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "Travel Journal | GetGo Travel",
-  description:
-    "Honest travel stories, guides, and tips for exploring Ha Long Bay. Written by locals who know every cave, cove, and floating village.",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations("metadata")
+  return {
+    title: t("blogTitle"),
+    description: t("blogDescription"),
+  }
 }
 
 const fallbackPosts = [
@@ -55,7 +65,17 @@ const fallbackPosts = [
   },
 ]
 
-export default async function BlogPage() {
+export default async function BlogPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("blog")
+  const tc = await getTranslations("common")
+
   const sanityPosts = await sanityFetch<SanityBlogPost[]>({
     query: BLOG_POSTS_QUERY,
     tags: ["blogPost"],
@@ -69,12 +89,10 @@ export default async function BlogPage() {
         {/* Header */}
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            Travel Journal
+            {t("pageTitle")}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-            Honest stories, practical guides, and local insights to help you
-            get the most out of your Ha Long Bay experience. Written by our
-            team — the same people who answer your emails and book your cruises.
+            {t("pageDescription")}
           </p>
         </div>
 
@@ -95,7 +113,7 @@ export default async function BlogPage() {
                     </div>
                   ) : (
                     <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
-                      Article cover image
+                      {t("articleCoverImage")}
                     </div>
                   )}
                   <CardHeader>
@@ -140,7 +158,7 @@ export default async function BlogPage() {
                   <CardFooter>
                     <Button variant="ghost" size="sm" asChild>
                       <Link href={`/blog/${post.slug}`}>
-                        Read More
+                        {tc("readMore")}
                         <ArrowRight className="size-4" />
                       </Link>
                     </Button>
@@ -150,7 +168,7 @@ export default async function BlogPage() {
             : fallbackPosts.map((post) => (
                 <Card key={post.slug} className="overflow-hidden">
                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
-                    Article cover image
+                    {t("articleCoverImage")}
                   </div>
                   <CardHeader>
                     <div className="flex items-center gap-2">
@@ -180,7 +198,7 @@ export default async function BlogPage() {
                   <CardFooter>
                     <Button variant="ghost" size="sm" asChild>
                       <Link href={`/blog/${post.slug}`}>
-                        Read More
+                        {tc("readMore")}
                         <ArrowRight className="size-4" />
                       </Link>
                     </Button>

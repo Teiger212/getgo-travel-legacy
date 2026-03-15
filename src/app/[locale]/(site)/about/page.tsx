@@ -1,22 +1,31 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { ShieldCheck, Heart, Compass, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { TEAM_MEMBERS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTeamMember, SanitySiteSettings } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
 import { getIcon } from "@/lib/icon-map"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "About Us | GetGo Travel",
-  description:
-    "Meet the local team behind GetGo Travel. Based in Ha Long, we have sailed every cruise we recommend. Our mission: help travelers find the right Ha Long Bay experience with honesty and care.",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations("metadata")
+  return {
+    title: t("aboutTitle"),
+    description: t("aboutDescription"),
+  }
 }
 
 const fallbackValues = [
@@ -76,7 +85,17 @@ const fallbackStats = [
   { value: "4.9/5", label: "Average Traveler Rating" },
 ]
 
-export default async function AboutPage() {
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("about")
+  const tc = await getTranslations("common")
+
   const [sanityTeam, settings] = await Promise.all([
     sanityFetch<SanityTeamMember[]>({
       query: TEAM_MEMBERS_QUERY,
@@ -98,13 +117,10 @@ export default async function AboutPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            We Are Your Friends in Ha Long
+            {t("heroTitle")}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600">
-            GetGo Travel started with a simple frustration: too many travelers
-            were arriving in Ha Long Bay disappointed — misled by fake photos,
-            hidden fees, and promises that did not match reality. We set out to
-            fix that.
+            {t("heroDescription")}
           </p>
         </div>
       </section>
@@ -115,33 +131,22 @@ export default async function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
-                Our Story
+                {t("ourStory")}
               </h2>
               <div className="mt-6 space-y-4 text-neutral-600 leading-relaxed">
                 <p>
-                  In 2017, our founder Linh watched a family of four arrive at
-                  the pier, boarding passes in hand, only to discover that the
-                  &quot;luxury cruise&quot; they had booked online was a rusted
-                  vessel with broken air conditioning and no safety equipment.
+                  {t("storyParagraph1")}
                 </p>
                 <p>
-                  That moment became the catalyst for GetGo Travel. Linh began
-                  personally visiting every cruise ship in Ha Long Bay —
-                  testing cabins, eating the food, talking to crew, and checking
-                  safety records. The cruises that passed went on a recommended
-                  list. The rest did not.
+                  {t("storyParagraph2")}
                 </p>
                 <p>
-                  Today, we work with a carefully curated selection of cruise
-                  operators who share our standards. We have helped over 15,000
-                  travelers experience Ha Long Bay the right way — with honest
-                  information, transparent pricing, and a local team that cares
-                  about getting it right.
+                  {t("storyParagraph3")}
                 </p>
               </div>
             </div>
             <div className="aspect-[4/3] rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400">
-              Team photo placeholder
+              {t("teamPhotoPlaceholder")}
             </div>
           </div>
         </div>
@@ -168,11 +173,10 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              What We Believe
+              {t("whatWeBelieve")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              These are not corporate values on a poster. They are how we make
-              decisions every day.
+              {t("whatWeBelieveDescription")}
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2">
@@ -219,11 +223,10 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              Meet the Team
+              {t("meetTheTeam")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              A small team with deep local knowledge and a genuine love for Ha
-              Long Bay.
+              {t("meetTheTeamDescription")}
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -242,7 +245,7 @@ export default async function AboutPage() {
                       </div>
                     ) : (
                       <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
-                        Photo
+                        {tc("photo")}
                       </div>
                     )}
                     <h3 className="mt-4 text-base font-semibold text-neutral-900">
@@ -257,7 +260,7 @@ export default async function AboutPage() {
               : fallbackTeam.map((member) => (
                   <div key={member.name} className="text-center">
                     <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
-                      Photo
+                      {tc("photo")}
                     </div>
                     <h3 className="mt-4 text-base font-semibold text-neutral-900">
                       {member.name}
@@ -276,18 +279,17 @@ export default async function AboutPage() {
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
-            Have Questions? We Love to Chat.
+            {t("ctaTitle")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-            Whether you are just starting to dream about Ha Long Bay or ready
-            to book, our team is here to help — no pressure, no obligation.
+            {t("ctaDescription")}
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
-              <Link href="/contact">Talk to Our Team</Link>
+              <Link href="/contact">{t("ctaTitle")}</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link href="/cruises">Browse Cruises</Link>
+              <Link href="/cruises">{t("browseCruises")}</Link>
             </Button>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Clock, Star, Users, Anchor } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,13 +16,23 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
+import { setRequestLocale } from "next-intl/server"
+import { getTranslations } from "next-intl/server"
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: "Ha Long Bay Cruises | GetGo Travel",
-  description:
-    "Compare verified Ha Long Bay cruises — day trips, overnight voyages, and luxury experiences. Transparent pricing, honest reviews, and local expertise.",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations("metadata")
+  return {
+    title: t("cruisesTitle"),
+    description: t("cruisesDescription"),
+  }
 }
 
 const fallbackCruises = [
@@ -98,7 +108,17 @@ const fallbackCruises = [
   },
 ]
 
-export default async function CruisesPage() {
+export default async function CruisesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
+  const t = await getTranslations("cruises")
+  const tc = await getTranslations("common")
+
   const sanityCruises = await sanityFetch<SanityCruise[]>({
     query: CRUISES_QUERY,
     tags: ["cruise"],
@@ -113,13 +133,10 @@ export default async function CruisesPage() {
         {/* Page Header */}
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            Ha Long Bay Cruises
+            {t("pageTitle")}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-            Every cruise below has been personally inspected by our team. We
-            check cabin quality, safety records, food standards, and itinerary
-            accuracy so you can book with confidence. Prices are all-inclusive
-            — no hidden fees.
+            {t("pageDescription")}
           </p>
         </div>
 
@@ -141,12 +158,12 @@ export default async function CruisesPage() {
                     className="object-cover"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     priority={i < 3}
-                    {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip } : {})}
+                    {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string } : {})}
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
                     <Anchor className="mr-2 size-5" />
-                    Cruise photo
+                    {tc("cruisePhoto")}
                   </div>
                 )}
                 {cruise.badge && (
@@ -179,14 +196,14 @@ export default async function CruisesPage() {
               </CardContent>
               <CardFooter className="flex items-center justify-between">
                 <div>
-                  <span className="text-sm text-neutral-500">From </span>
+                  <span className="text-sm text-neutral-500">{tc("from")} </span>
                   <span className="text-xl font-bold text-neutral-900">
                     ${cruise.price}
                   </span>
-                  <span className="text-sm text-neutral-500"> / guest</span>
+                  <span className="text-sm text-neutral-500"> {tc("perGuest")}</span>
                 </div>
                 <Button variant="outline" size="sm" asChild>
-                  <Link href={`/cruises/${cruise.slug}`}>View Details</Link>
+                  <Link href={`/cruises/${cruise.slug}`}>{tc("viewDetails")}</Link>
                 </Button>
               </CardFooter>
             </Card>
