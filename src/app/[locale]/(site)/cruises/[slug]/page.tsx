@@ -46,6 +46,7 @@ import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { JsonLd } from "@/components/json-ld"
 import { generateTourProductJsonLd } from "@/lib/structured-data"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { FadeIn } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -417,6 +418,7 @@ export default async function CruiseDetailPage({
         />
 
         {/* Gallery */}
+        <FadeIn>
         {(() => {
           const galleryImages: { url: string; alt: string; lqip?: string }[] = []
 
@@ -465,6 +467,7 @@ export default async function CruiseDetailPage({
             </div>
           )
         })()}
+        </FadeIn>
 
         {/* Cruise Header */}
         <div className="mt-10 grid gap-10 lg:grid-cols-3">
@@ -523,6 +526,7 @@ export default async function CruiseDetailPage({
             <Separator className="my-8" />
 
             {/* Itinerary */}
+            <FadeIn>
             <h2 className="text-xl font-semibold text-neutral-900">
               {t("itinerary")}
             </h2>
@@ -547,6 +551,7 @@ export default async function CruiseDetailPage({
                 </AccordionItem>
               ))}
             </Accordion>
+            </FadeIn>
 
             <Separator className="my-8" />
 
@@ -623,7 +628,7 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <div className="lg:col-span-1">
+          <FadeIn direction="up" delay={0.2} className="lg:col-span-1">
             <Card className="sticky top-8">
               <CardHeader>
                 <CardTitle className="text-2xl">
@@ -657,7 +662,7 @@ export default async function CruiseDetailPage({
                 </p>
               </CardContent>
             </Card>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </main>

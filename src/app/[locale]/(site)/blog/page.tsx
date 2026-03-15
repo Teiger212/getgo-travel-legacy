@@ -20,6 +20,7 @@ import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -124,20 +125,21 @@ export default async function BlogPage({
         />
 
         {/* Header */}
-        <div className="max-w-3xl">
+        <FadeIn direction="up" className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("pageTitle")}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-neutral-600">
             {t("pageDescription")}
           </p>
-        </div>
+        </FadeIn>
 
         {/* Blog Grid */}
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {useSanity
             ? sanityPosts.map((post) => (
-                <Card key={post._id} className="overflow-hidden">
+                <StaggerItem key={post._id}>
+                <Card className="overflow-hidden">
                   {post.featuredImage ? (
                     <div className="aspect-[16/9] relative overflow-hidden">
                       <Image
@@ -201,9 +203,11 @@ export default async function BlogPage({
                     </Button>
                   </CardFooter>
                 </Card>
+                </StaggerItem>
               ))
             : fallbackPosts.map((post) => (
-                <Card key={post.slug} className="overflow-hidden">
+                <StaggerItem key={post.slug}>
+                <Card className="overflow-hidden">
                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
                     {t("articleCoverImage")}
                   </div>
@@ -241,8 +245,9 @@ export default async function BlogPage({
                     </Button>
                   </CardFooter>
                 </Card>
+                </StaggerItem>
               ))}
-        </div>
+        </StaggerChildren>
       </div>
     </main>
   )

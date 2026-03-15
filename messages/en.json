@@ -39,7 +39,8 @@
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
-    "pageDescription": "Every cruise below has been personally inspected by our team. We check cabin quality, safety records, food standards, and itinerary accuracy so you can book with confidence. Prices are all-inclusive — no hidden fees."
+    "pageDescription": "Every cruise below has been personally inspected by our team. We check cabin quality, safety records, food standards, and itinerary accuracy so you can book with confidence. Prices are all-inclusive — no hidden fees.",
+    "filterLabel": "Filter"
   },
   "cruiseDetail": {
     "aboutThisCruise": "About This Cruise",

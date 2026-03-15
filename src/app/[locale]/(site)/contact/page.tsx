@@ -18,6 +18,7 @@ import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -161,18 +162,18 @@ export default async function ContactPage({
         />
 
         {/* Header */}
-        <div className="max-w-3xl">
+        <FadeIn direction="up" className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("pageTitle")}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-neutral-600">
             {t("pageDescription")}
           </p>
-        </div>
+        </FadeIn>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
           {/* Contact Form */}
-          <div className="lg:col-span-2">
+          <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
             <Card>
               <CardHeader>
                 <CardTitle>{t("sendUsAMessage")}</CardTitle>
@@ -230,10 +231,10 @@ export default async function ContactPage({
                 </form>
               </CardContent>
             </Card>
-          </div>
+          </FadeIn>
 
           {/* Contact Info Sidebar */}
-          <div className="space-y-8">
+          <FadeIn direction="left" delay={0.2} className="space-y-8">
             <div className="space-y-6">
               {contactInfo.map((item) => (
                 <div key={item.label} className="flex items-start gap-3">
@@ -275,7 +276,7 @@ export default async function ContactPage({
                 </p>
               </CardContent>
             </Card>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </main>

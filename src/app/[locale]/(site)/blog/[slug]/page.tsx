@@ -21,6 +21,7 @@ import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { JsonLd } from "@/components/json-ld"
 import { generateArticleJsonLd } from "@/lib/structured-data"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { FadeIn } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -149,6 +150,7 @@ export default async function BlogPostPage({
         />
 
         {/* Article Header */}
+        <FadeIn direction="up">
         <header className="mt-8">
           <Badge variant="secondary">{category}</Badge>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
@@ -187,8 +189,10 @@ export default async function BlogPostPage({
             {t("featuredArticleImage")}
           </div>
         )}
+        </FadeIn>
 
         {/* Article Body */}
+        <FadeIn delay={0.2}>
         {post?.body ? (
           <div className="mt-10">
             <PortableText value={post.body} />
@@ -299,6 +303,7 @@ export default async function BlogPostPage({
             </p>
           </div>
         )}
+        </FadeIn>
 
         <Separator className="my-10" />
 

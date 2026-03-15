@@ -9,6 +9,7 @@ import { getTranslations } from "next-intl/server"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
+import { FadeIn } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -177,14 +178,14 @@ export default async function CruisesPage({
         />
 
         {/* Page Header */}
-        <div className="max-w-3xl">
+        <FadeIn direction="up" className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("pageTitle")}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-neutral-600">
             {t("pageDescription")}
           </p>
-        </div>
+        </FadeIn>
 
         {/* Cruise Grid with Filters */}
         <CruiseGrid cruises={cruiseCards} />

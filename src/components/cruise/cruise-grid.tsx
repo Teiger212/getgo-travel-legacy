@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card"
 import { CruiseFilters, useFilteredCruises } from "./cruise-filters"
 import { useTranslations } from "next-intl"
+import { motion } from "framer-motion"
 
 interface CruiseCardData {
   name: string
@@ -53,11 +54,26 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-64px" }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.1 } },
+          }}
+        >
           {filtered.map((cruise) => (
-            <Card
+            <motion.div
               key={cruise.slug}
-              className="group overflow-hidden transition-shadow hover:shadow-lg"
+              variants={{
+                hidden: { opacity: 0, y: 24 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] } },
+              }}
+            >
+            <Card
+              className="group h-full overflow-hidden pt-0 transition-shadow hover:shadow-lg"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
@@ -118,8 +134,9 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                 </div>
               </CardContent>
             </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       )}
     </>
   )
