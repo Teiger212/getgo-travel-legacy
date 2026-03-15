@@ -1,0 +1,31 @@
+# GetGo Travel
+
+> Trusted Ha Long Bay cruise booking agency based in Hanoi, Vietnam. Personally vetted cruises, transparent pricing, and local expertise since 2023.
+
+## About
+GetGo Travel helps international travelers find and book the right Ha Long Bay cruise with confidence. Every cruise we recommend has been personally inspected by our team. We provide honest descriptions, transparent all-inclusive pricing, and dedicated support from a local team in Hanoi.
+
+Founded by Hinh Dang and Trang Dang in 2023. Based at 17D Hang Da, Hoan Kiem, Hanoi, Vietnam.
+
+## Key Pages
+- /cruises — Browse all Ha Long Bay cruises with pricing, ratings, and details
+- /cruises/[slug] — Individual cruise pages with itineraries, cabin types, and booking info
+- /destinations — Guide to Ha Long Bay: landscape, highlights, best times to visit
+- /blog — Travel tips, guides, and cultural insights for Ha Long Bay visitors
+- /about — Our story, team, and values
+- /contact — Get in touch for cruise recommendations or booking assistance
+
+## What We Offer
+- Day cruises (4-8 hours) from $85/guest
+- Overnight cruises (2 days/1 night) from $150/guest
+- Multi-day voyages (3 days/2 nights) from $280/guest
+- Luxury cruise experiences up to $450+/guest
+- All cruises include: meals, kayaking, cave visits, and English-speaking guides
+
+## Languages
+Available in English, Vietnamese, Chinese (Simplified), Korean, and Japanese.
+
+## Contact
+- Email: info@getgotravel.com
+- Phone: +84 862 522 029
+- TripAdvisor: 5.0/5 rating

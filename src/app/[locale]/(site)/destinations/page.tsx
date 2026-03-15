@@ -28,6 +28,10 @@ import type {
 import { getIcon } from "@/lib/icon-map"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { JsonLd } from "@/components/json-ld"
+import { generateTouristDestinationJsonLd } from "@/lib/structured-data"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 
 export const revalidate = 60
 
@@ -39,9 +43,35 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
+  const title = t("destinationsTitle")
+  const description = t("destinationsDescription")
+  const path = "/destinations"
+  const canonical =
+    locale === "en"
+      ? `https://getgotravel.com.vn${path}`
+      : `https://getgotravel.com.vn/${locale}${path}`
+
   return {
-    title: t("destinationsTitle"),
-    description: t("destinationsDescription"),
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages(path),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "website",
+      images: [{ url: "/images/og-destinations.jpg", width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -116,6 +146,7 @@ export default async function DestinationsPage({
   setRequestLocale(locale)
 
   const t = await getTranslations("destinations")
+  const nt = await getTranslations("nav")
 
   const [sanityHighlights, sanitySeasons] = await Promise.all([
     sanityFetch<SanityDestinationHighlight[]>({
@@ -134,6 +165,18 @@ export default async function DestinationsPage({
 
   return (
     <main>
+      <JsonLd data={generateTouristDestinationJsonLd()} />
+      {/* Breadcrumbs */}
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: nt("destinations") },
+          ]}
+          locale={locale}
+        />
+      </div>
+
       {/* Hero */}
       <section className="relative flex min-h-[60vh] items-center justify-center bg-neutral-100 px-4">
         <div

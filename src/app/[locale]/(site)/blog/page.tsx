@@ -18,6 +18,8 @@ import type { SanityBlogPost } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 
 export const revalidate = 60
 
@@ -29,9 +31,35 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
+  const title = t("blogTitle")
+  const description = t("blogDescription")
+  const path = "/blog"
+  const canonical =
+    locale === "en"
+      ? `https://getgotravel.com.vn${path}`
+      : `https://getgotravel.com.vn/${locale}${path}`
+
   return {
-    title: t("blogTitle"),
-    description: t("blogDescription"),
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages(path),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "website",
+      images: [{ url: "/images/og-blog.jpg", width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -75,6 +103,7 @@ export default async function BlogPage({
 
   const t = await getTranslations("blog")
   const tc = await getTranslations("common")
+  const nt = await getTranslations("nav")
 
   const sanityPosts = await sanityFetch<SanityBlogPost[]>({
     query: BLOG_POSTS_QUERY,
@@ -86,6 +115,14 @@ export default async function BlogPage({
   return (
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: t("pageTitle") },
+          ]}
+          locale={locale}
+        />
+
         {/* Header */}
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">

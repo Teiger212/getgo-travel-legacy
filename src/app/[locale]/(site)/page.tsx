@@ -36,6 +36,12 @@ import { urlFor } from "@/sanity/lib/image"
 import { getIcon } from "@/lib/icon-map"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { JsonLd } from "@/components/json-ld"
+import {
+  generateOrganizationJsonLd,
+  generateWebSiteJsonLd,
+} from "@/lib/structured-data"
 
 export const revalidate = 60
 
@@ -47,9 +53,40 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
+  const title = t("homeTitle")
+  const description = t("homeDescription")
+  const canonical =
+    locale === "en"
+      ? "https://getgotravel.com.vn"
+      : `https://getgotravel.com.vn/${locale}`
   return {
-    title: t("homeTitle"),
-    description: t("homeDescription"),
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages("/"),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "website",
+      images: [
+        {
+          url: "https://getgotravel.com.vn/images/og-home.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -193,6 +230,9 @@ export default async function HomePage({
 
   return (
     <main className="-mt-16">
+      <JsonLd data={generateOrganizationJsonLd()} />
+      <JsonLd data={generateWebSiteJsonLd()} />
+
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center px-4">
         <Image

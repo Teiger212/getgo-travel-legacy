@@ -1,23 +1,14 @@
 import type { Metadata } from "next"
-import Image from "next/image"
-import { Link } from "@/i18n/navigation"
-import { Clock, Star, Users, Anchor } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 import { urlFor } from "@/sanity/lib/image"
+import { isSanityConfigured } from "@/sanity/lib/client"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { CruiseGrid } from "@/components/cruise/cruise-grid"
 
 export const revalidate = 60
 
@@ -29,9 +20,40 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
+  const title = t("cruisesTitle")
+  const description = t("cruisesDescription")
+  const canonical =
+    locale === "en"
+      ? "https://getgotravel.com.vn/cruises"
+      : `https://getgotravel.com.vn/${locale}/cruises`
   return {
-    title: t("cruisesTitle"),
-    description: t("cruisesDescription"),
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages("/cruises"),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "website",
+      images: [
+        {
+          url: "https://getgotravel.com.vn/images/og-cruises.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -117,7 +139,7 @@ export default async function CruisesPage({
   setRequestLocale(locale)
 
   const t = await getTranslations("cruises")
-  const tc = await getTranslations("common")
+  const nt = await getTranslations("nav")
 
   const sanityCruises = await sanityFetch<SanityCruise[]>({
     query: CRUISES_QUERY,
@@ -127,9 +149,33 @@ export default async function CruisesPage({
   const cruises =
     sanityCruises?.length > 0 ? sanityCruises : fallbackCruises
 
+  const cruiseCards = cruises.map(cruise => ({
+    name: cruise.name,
+    slug: cruise.slug,
+    imageUrl: isSanityConfigured && "mainImage" in cruise && cruise.mainImage
+      ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
+      : "/images/cruise-placeholder.jpg",
+    lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
+    duration: cruise.duration,
+    price: cruise.price,
+    rating: cruise.rating,
+    reviewCount: cruise.reviewCount,
+    guests: cruise.guests,
+    description: cruise.description,
+    badge: cruise.badge,
+  }))
+
   return (
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: t("pageTitle") },
+          ]}
+          locale={locale}
+        />
+
         {/* Page Header */}
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
@@ -140,75 +186,8 @@ export default async function CruisesPage({
           </p>
         </div>
 
-        {/* Cruise Grid */}
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {cruises.map((cruise, i) => (
-            <Card key={cruise.slug} className="flex flex-col overflow-hidden pt-0 gap-0">
-              <div className="relative aspect-[4/3] bg-neutral-200">
-                {"mainImage" in cruise && cruise.mainImage ? (
-                  <Image
-                    src={urlFor(cruise.mainImage)
-                      .width(600)
-                      .height(450)
-                      .quality(80)
-                      .auto("format")
-                      .url()}
-                    alt={cruise.name}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    priority={i < 3}
-                    {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string } : {})}
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
-                    <Anchor className="mr-2 size-5" />
-                    {tc("cruisePhoto")}
-                  </div>
-                )}
-                {cruise.badge && (
-                  <Badge className="absolute top-3 left-3">
-                    {cruise.badge}
-                  </Badge>
-                )}
-              </div>
-              <CardHeader className="mt-4">
-                <CardTitle className="text-lg">{cruise.name}</CardTitle>
-                <CardDescription className="flex flex-wrap items-center gap-3 text-sm">
-                  <span className="flex items-center gap-1">
-                    <Clock className="size-3.5" />
-                    {cruise.duration}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Star className="size-3.5 fill-current text-amber-500" />
-                    {cruise.rating} ({cruise.reviewCount})
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Users className="size-3.5" />
-                    {cruise.guests}
-                  </span>
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1">
-                <p className="text-sm leading-relaxed text-neutral-600">
-                  {cruise.description}
-                </p>
-              </CardContent>
-              <CardFooter className="flex items-center justify-between">
-                <div>
-                  <span className="text-sm text-neutral-500">{tc("from")} </span>
-                  <span className="text-xl font-bold text-neutral-900">
-                    ${cruise.price}
-                  </span>
-                  <span className="text-sm text-neutral-500"> {tc("perGuest")}</span>
-                </div>
-                <Button variant="outline" size="sm" asChild>
-                  <Link href={`/cruises/${cruise.slug}`}>{tc("viewDetails")}</Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+        {/* Cruise Grid with Filters */}
+        <CruiseGrid cruises={cruiseCards} />
       </div>
     </main>
   )

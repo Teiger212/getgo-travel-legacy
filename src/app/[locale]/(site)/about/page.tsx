@@ -11,6 +11,10 @@ import { urlFor } from "@/sanity/lib/image"
 import { getIcon } from "@/lib/icon-map"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { JsonLd } from "@/components/json-ld"
+import { generateOrganizationJsonLd } from "@/lib/structured-data"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 
 export const revalidate = 60
 
@@ -22,9 +26,40 @@ export async function generateMetadata({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
+  const title = t("aboutTitle")
+  const description = t("aboutDescription")
+  const canonical =
+    locale === "en"
+      ? "https://getgotravel.com.vn/about"
+      : `https://getgotravel.com.vn/${locale}/about`
   return {
-    title: t("aboutTitle"),
-    description: t("aboutDescription"),
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages("/about"),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "GetGo Travel",
+      locale,
+      type: "website",
+      images: [
+        {
+          url: "https://getgotravel.com.vn/images/og-about.jpg",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   }
 }
 
@@ -57,32 +92,32 @@ const fallbackValues = [
 
 const fallbackTeam = [
   {
-    name: "Linh Nguyen",
-    role: "Founder & Lead Travel Specialist",
-    bio: "Born and raised in Quang Ninh province, Linh has spent over a decade in the travel industry and has personally sailed every cruise route in Ha Long Bay.",
+    name: "Hinh Đặng",
+    role: "Co-Founder & CEO",
+    bio: "We are truly delighted and honored to share our passion for exploration and local culture with you. Our deep pride and heartfelt love for our homeland constantly inspire us to grow, improve, and strive for excellence every day.",
   },
   {
-    name: "Minh Tran",
-    role: "Cruise Operations Manager",
-    bio: "Minh inspects every vessel we partner with — checking cabins, food quality, safety equipment, and crew training. If it does not meet his standards, it does not make our list.",
+    name: "Trang Dang",
+    role: "Co-Founder",
+    bio: "Thank you for believing in GetGo Travel. Welcome to Vietnam! Our mission is to create personalized, authentic, and sustainable travel experiences while making a positive impact on local communities.",
   },
   {
-    name: "Hoa Pham",
-    role: "Guest Experience Coordinator",
-    bio: "Hoa makes sure every traveler's journey is seamless, from the first inquiry to the post-cruise follow-up. She speaks English, Vietnamese, and Japanese.",
+    name: "Thu Huyen",
+    role: "Travel Consultant",
+    bio: "I love traveling and experiencing places all across my country and around the world. I am passionate about helping travelers discover the real beauty of Ha Long Bay.",
   },
   {
-    name: "David Chen",
-    role: "Content & Photography",
-    bio: "David captures the bay in all its moods — the misty mornings, the golden sunsets, the quiet moments between the postcard shots. Every photo on our site is real.",
+    name: "Tam Nguyen",
+    role: "Travel Consultant",
+    bio: "I am passionate about connecting with people and exploring new destinations to learn and grow. I strive to create meaningful, memorable travel experiences for every guest.",
   },
 ]
 
 const fallbackStats = [
-  { value: "8+", label: "Years of Experience" },
-  { value: "15,000+", label: "Travelers Served" },
-  { value: "35+", label: "Cruises Personally Vetted" },
-  { value: "4.9/5", label: "Average Traveler Rating" },
+  { value: "500+", label: "Happy Travelers" },
+  { value: "50+", label: "Unique Tours" },
+  { value: "10+", label: "Destinations" },
+  { value: "5.0/5", label: "TripAdvisor Rating" },
 ]
 
 export default async function AboutPage({
@@ -95,6 +130,7 @@ export default async function AboutPage({
 
   const t = await getTranslations("about")
   const tc = await getTranslations("common")
+  const nt = await getTranslations("nav")
 
   const [sanityTeam, settings] = await Promise.all([
     sanityFetch<SanityTeamMember[]>({
@@ -113,9 +149,18 @@ export default async function AboutPage({
 
   return (
     <main>
+      <JsonLd data={generateOrganizationJsonLd()} />
+
       {/* Hero */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { label: nt("home"), href: "/" },
+              { label: nt("about") },
+            ]}
+            locale={locale}
+          />
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("heroTitle")}
           </h1>
