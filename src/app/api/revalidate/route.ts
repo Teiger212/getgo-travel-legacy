@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     for (const path of paths) {
       revalidatePath(path)
     }
-    return NextResponse.json({ revalidated: true, type, paths })
+    return NextResponse.json({ revalidated: true })
   }
 
   return NextResponse.json({ revalidated: false })

@@ -11,6 +11,11 @@ export async function GET(request: NextRequest) {
     return new Response("Invalid secret", { status: 401 })
   }
 
+  // Prevent open redirect — slug must be a relative path
+  if (!slug.startsWith("/") || slug.startsWith("//") || slug.includes("://")) {
+    return new Response("Invalid slug", { status: 400 })
+  }
+
   ;(await draftMode()).enable()
   redirect(slug)
 }
