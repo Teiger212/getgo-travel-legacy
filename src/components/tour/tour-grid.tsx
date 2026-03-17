@@ -1,8 +1,8 @@
 "use client"
 
-import { Suspense, useCallback, useMemo } from "react"
+import { Suspense, useCallback, useMemo, useState, useTransition } from "react"
 import { useSearchParams, useRouter, usePathname } from "next/navigation"
-import { MapPin, SlidersHorizontal, ArrowUpDown } from "lucide-react"
+import { MapPin, SlidersHorizontal, ArrowUpDown, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -22,14 +22,31 @@ import {
 import { useTranslations } from "next-intl"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
+import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
+
+export const PAGE_SIZE = 24
 
 export interface TourCardData extends ProductCardData {
   durationDays: number
   destinations: string[]
+  region?: string
 }
 
 type SortOption = "price-asc" | "price-desc" | "rating" | "duration" | "name"
-type DurationFilter = "all" | "short" | "medium" | "long"
+type DurationFilter = "all" | "day" | "short" | "medium" | "long"
+type RegionFilter = string
+
+const REGIONS = [
+  "halong",
+  "hanoi",
+  "sapa",
+  "ninhbinh",
+  "hue",
+  "hoian",
+  "centralHighlands",
+  "hochiminh",
+  "mekong",
+] as const
 
 function useFilteredTours(tours: TourCardData[]) {
   const searchParams = useSearchParams()
@@ -38,7 +55,8 @@ function useFilteredTours(tours: TourCardData[]) {
 
   return useMemo(() => {
     let filtered = tours.filter((t) => {
-      if (duration === "short" && t.durationDays > 7) return false
+      if (duration === "day" && t.durationDays > 1) return false
+      if (duration === "short" && (t.durationDays < 2 || t.durationDays > 7)) return false
       if (duration === "medium" && (t.durationDays < 8 || t.durationDays > 14)) return false
       if (duration === "long" && t.durationDays < 15) return false
       return true
@@ -71,13 +89,15 @@ function TourFilters({
 
   const sort = (searchParams.get("sort") as SortOption) ?? "rating"
   const duration = (searchParams.get("duration") as DurationFilter) ?? "all"
+  const region = (searchParams.get("region") as RegionFilter) ?? "all"
 
-  const activeCount = duration !== "all" ? 1 : 0
+  const activeCount =
+    (duration !== "all" ? 1 : 0) + (region !== "all" ? 1 : 0)
 
   const setParam = useCallback(
     (key: string, value: string) => {
       const params = new URLSearchParams(searchParams.toString())
-      if (value === "all" || value === "rating") {
+      if (value === "all" || (key === "sort" && value === "rating")) {
         params.delete(key)
       } else {
         params.set(key, value)
@@ -94,24 +114,46 @@ function TourFilters({
     router.replace(pathname, { scroll: false })
   }, [router, pathname])
 
+  const regionSelect = (
+    <Select value={region} onValueChange={(v) => setParam("region", v)}>
+      <SelectTrigger className="h-11 w-full md:w-[200px]">
+        <SelectValue placeholder={t("regionFilter")} />
+      </SelectTrigger>
+      <SelectContent position="popper">
+        <SelectItem value="all">{t("allRegions")}</SelectItem>
+        {REGIONS.map((r) => (
+          <SelectItem key={r} value={r}>
+            {t(`region_${r}`)}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+
+  const durationSelect = (
+    <Select value={duration} onValueChange={(v) => setParam("duration", v)}>
+      <SelectTrigger className="h-11 w-full md:w-[200px]">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent position="popper">
+        <SelectItem value="all">{t("allDurations")}</SelectItem>
+        <SelectItem value="day">{t("dayTours")}</SelectItem>
+        <SelectItem value="short">{t("shortDuration")}</SelectItem>
+        <SelectItem value="medium">{t("mediumDuration")}</SelectItem>
+        <SelectItem value="long">{t("longDuration")}</SelectItem>
+      </SelectContent>
+    </Select>
+  )
+
   const filterControls = (
     <div className="space-y-4">
       <div>
+        <label className="mb-2 block text-sm font-medium">{t("regionFilter")}</label>
+        {regionSelect}
+      </div>
+      <div>
         <label className="mb-2 block text-sm font-medium">{t("duration")}</label>
-        <Select
-          value={duration}
-          onValueChange={(v) => setParam("duration", v)}
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            <SelectItem value="all">{t("allDurations")}</SelectItem>
-            <SelectItem value="short">{t("shortDuration")}</SelectItem>
-            <SelectItem value="medium">{t("mediumDuration")}</SelectItem>
-            <SelectItem value="long">{t("longDuration")}</SelectItem>
-          </SelectContent>
-        </Select>
+        {durationSelect}
       </div>
     </div>
   )
@@ -167,20 +209,9 @@ function TourFilters({
           <span>{t("filterLabel")}</span>
         </div>
 
-        <Select
-          value={duration}
-          onValueChange={(v) => setParam("duration", v)}
-        >
-          <SelectTrigger className="h-11 w-[200px]">
-            <SelectValue placeholder={t("duration")} />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            <SelectItem value="all">{t("allDurations")}</SelectItem>
-            <SelectItem value="short">{t("shortDuration")}</SelectItem>
-            <SelectItem value="medium">{t("mediumDuration")}</SelectItem>
-            <SelectItem value="long">{t("longDuration")}</SelectItem>
-          </SelectContent>
-        </Select>
+        {regionSelect}
+
+        {durationSelect}
 
         <div className="mx-2 h-6 w-px bg-neutral-200" />
 
@@ -222,22 +253,62 @@ function TourFilters({
   )
 }
 
-function TourGridInner({ tours }: { tours: TourCardData[] }) {
-  const tt = useTranslations("tours")
+function TourGridInner({
+  initialTours,
+  totalCount,
+  locale,
+}: {
+  initialTours: TourCardData[]
+  totalCount: number
+  locale: string
+}) {
+  const t = useTranslations("tours")
+  const searchParams = useSearchParams()
+  const region = searchParams.get("region") ?? undefined
+
+  const [tours, setTours] = useState(initialTours)
+  const [total, setTotal] = useState(totalCount)
+  const [isPending, startTransition] = useTransition()
+
+  // Reset when region changes via URL
+  const [activeRegion, setActiveRegion] = useState(region)
+  if (region !== activeRegion) {
+    setActiveRegion(region)
+    // Region changed — reload from server
+    startTransition(async () => {
+      const { tours: fresh, totalCount: freshTotal } = await fetchTours(
+        0,
+        PAGE_SIZE - 1,
+        locale,
+        region
+      )
+      setTours(fresh)
+      setTotal(freshTotal)
+    })
+  }
+
   const { filtered } = useFilteredTours(tours)
+  const hasMore = tours.length < total
+
+  const handleLoadMore = () => {
+    startTransition(async () => {
+      const { tours: more } = await fetchTours(
+        tours.length,
+        tours.length + PAGE_SIZE - 1,
+        locale,
+        region
+      )
+      setTours((prev) => [...prev, ...more])
+    })
+  }
 
   return (
     <>
-      <TourFilters
-        totalCount={tours.length}
-        filteredCount={filtered.length}
-      />
+      <TourFilters totalCount={total} filteredCount={filtered.length} />
 
       {filtered.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-lg text-muted-foreground">
-            {tt("noResults")}
-          </p>
+          <p className="text-lg text-muted-foreground">{t("noResults")}</p>
         </div>
       ) : (
         <StaggerGrid>
@@ -249,7 +320,7 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
                 meta={
                   <span className="flex items-center gap-1">
                     <MapPin className="size-3.5" />
-                    {tour.destinations.length} {tt("destinations")}
+                    {tour.destinations.length} {t("destinations")}
                   </span>
                 }
               />
@@ -257,14 +328,51 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
           ))}
         </StaggerGrid>
       )}
+
+      {/* Load More */}
+      {hasMore && (
+        <div className="mt-10 flex flex-col items-center gap-3">
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={handleLoadMore}
+            disabled={isPending}
+            className="min-w-[200px]"
+          >
+            {isPending ? (
+              <>
+                <Loader2 className="mr-2 size-4 animate-spin" />
+                {t("loadingMore")}
+              </>
+            ) : (
+              t("loadMore")
+            )}
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            {t("showingOf", { loaded: tours.length, total })}
+          </p>
+        </div>
+      )}
     </>
   )
 }
 
-export function TourGrid({ tours }: { tours: TourCardData[] }) {
+export function TourGrid({
+  initialTours,
+  totalCount,
+  locale,
+}: {
+  initialTours: TourCardData[]
+  totalCount: number
+  locale: string
+}) {
   return (
     <Suspense fallback={null}>
-      <TourGridInner tours={tours} />
+      <TourGridInner
+        initialTours={initialTours}
+        totalCount={totalCount}
+        locale={locale}
+      />
     </Suspense>
   )
 }

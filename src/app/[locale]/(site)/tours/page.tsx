@@ -1,15 +1,11 @@
 import type { Metadata } from "next"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import { TOURS_QUERY } from "@/sanity/lib/queries"
-import type { SanityTour } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { isSanityConfigured } from "@/sanity/lib/client"
 import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { TourGrid } from "@/components/tour/tour-grid"
+import { TourGrid, PAGE_SIZE } from "@/components/tour/tour-grid"
 import { FadeIn } from "@/components/animations"
+import { fetchTours } from "./actions"
 
 export const revalidate = 60
 
@@ -69,31 +65,11 @@ export default async function ToursPage({
   const t = await getTranslations("tours")
   const nt = await getTranslations("nav")
 
-  const sanityTours = await sanityFetch<SanityTour[]>({
-    query: TOURS_QUERY,
-    params: { language: locale },
-    tags: ["tour"],
-  })
-
-  const tours = sanityTours ?? []
-
-  const tourCards = tours.map((tour) => ({
-    name: tour.name,
-    slug: tour.slug,
-    imageUrl:
-      isSanityConfigured && tour.mainImage
-        ? urlFor(tour.mainImage).width(800).height(500).auto("format").quality(80).url()
-        : "/images/tour-placeholder.jpg",
-    lqip: tour.lqip,
-    duration: tour.duration,
-    durationDays: tour.durationDays,
-    price: tour.price,
-    rating: tour.rating ?? 0,
-    reviewCount: tour.reviewCount ?? 0,
-    destinations: tour.destinations ?? [],
-    description: tour.description,
-    badge: tour.badge,
-  }))
+  const { tours: initialTours, totalCount } = await fetchTours(
+    0,
+    PAGE_SIZE - 1,
+    locale
+  )
 
   return (
     <main className="py-16 sm:py-24">
@@ -117,7 +93,11 @@ export default async function ToursPage({
         </FadeIn>
 
         {/* Tour Grid with Filters */}
-        <TourGrid tours={tourCards} />
+        <TourGrid
+          initialTours={initialTours}
+          totalCount={totalCount}
+          locale={locale}
+        />
       </div>
     </main>
   )

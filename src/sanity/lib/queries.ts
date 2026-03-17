@@ -45,17 +45,29 @@ export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && feat
 
 // Tours
 export const TOURS_QUERY = groq`*[_type == "tour" && ${langFilter}] | order(featured desc, durationDays asc, name asc) {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, groupSize
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize
 }`
 
+export const TOURS_PAGINATED_QUERY = groq`*[_type == "tour" && ${langFilter}] | order(featured desc, durationDays asc, name asc) [$start..$end] {
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize
+}`
+
+export const TOURS_COUNT_QUERY = groq`count(*[_type == "tour" && ${langFilter}])`
+
+export const TOURS_PAGINATED_BY_REGION_QUERY = groq`*[_type == "tour" && region == $region && ${langFilter}] | order(featured desc, price asc, name asc) [$start..$end] {
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize
+}`
+
+export const TOURS_COUNT_BY_REGION_QUERY = groq`count(*[_type == "tour" && region == $region && ${langFilter}])`
+
 export const FEATURED_TOURS_QUERY = groq`*[_type == "tour" && featured == true && ${langFilter}] | order(name asc) [0...3] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, destinations, countries
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, destinations, countries, region
 }`
 
 export const TOUR_BY_SLUG_QUERY = groq`*[_type == "tour" && slug.current == $slug && ${langFilter}][0] {
   _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
   duration, durationDays, price, priceNote, rating, reviewCount, badge, featured, destinations, countries, tourType, groupSize,
-  description, highlights, includes, excludes, itinerary, seo
+  description, highlights, includes, excludes, itinerary, region, seo
 }`
 
 export const TOUR_SLUGS_QUERY = groq`*[_type == "tour"] { "slug": slug.current }`

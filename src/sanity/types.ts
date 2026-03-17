@@ -102,6 +102,7 @@ export interface SanityTour {
   destinations: string[]
   countries?: string[]
   tourType?: string
+  region?: string
   groupSize?: string
   highlights?: string[]
   includes?: string[]

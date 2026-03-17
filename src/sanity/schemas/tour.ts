@@ -107,6 +107,26 @@ export default defineType({
       },
     }),
     defineField({
+      name: "region",
+      title: "Region",
+      type: "string",
+      group: "details",
+      options: {
+        list: [
+          { title: "Ha Long Bay", value: "halong" },
+          { title: "Hanoi", value: "hanoi" },
+          { title: "Sapa & Northwest", value: "sapa" },
+          { title: "Ninh Binh", value: "ninhbinh" },
+          { title: "Hue & Central", value: "hue" },
+          { title: "Hoi An & Da Nang", value: "hoian" },
+          { title: "Central Highlands", value: "centralHighlands" },
+          { title: "Ho Chi Minh City", value: "hochiminh" },
+          { title: "Mekong Delta", value: "mekong" },
+        ],
+      },
+      description: "Primary tourism region for filtering",
+    }),
+    defineField({
       name: "groupSize",
       title: "Group Size",
       type: "string",
