@@ -58,6 +58,12 @@
     "allRatings": "Tất cả đánh giá",
     "fourPlusStars": "4+ sao",
     "fourHalfPlusStars": "4.5+ sao",
+    "location": "Vị trí",
+    "allLocations": "Tất cả vị trí",
+    "locationHalong": "Vịnh Hạ Long",
+    "locationLanha": "Vịnh Lan Hạ",
+    "locationBaitulong": "Vịnh Bái Tử Long",
+    "filtersAndSort": "Bộ lọc & Sắp xếp",
     "cruisesCount": "{count} du thuyền",
     "cruisesFiltered": "{filtered} trong {total} du thuyền",
     "noResults": "Không có du thuyền phù hợp với bộ lọc. Hãy thử điều chỉnh tiêu chí."

@@ -5,7 +5,7 @@ const langFilter = `(language == $language || (!defined(language) && $language =
 
 // Cruises
 export const CRUISES_QUERY = groq`*[_type == "cruise" && ${langFilter}] | order(featured desc, name asc) {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, price, rating, reviewCount, guests, description, badge, featured
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, location, launchYear, cabinCount, price, rating, reviewCount, guests, description, badge, featured
 }`
 
 export const FEATURED_CRUISES_QUERY = groq`*[_type == "cruise" && featured == true && ${langFilter}] | order(name asc) [0...3] {
@@ -13,7 +13,7 @@ export const FEATURED_CRUISES_QUERY = groq`*[_type == "cruise" && featured == tr
 }`
 
 export const CRUISE_BY_SLUG_QUERY = groq`*[_type == "cruise" && slug.current == $slug && ${langFilter}][0] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip }, duration, price, rating, reviewCount, guests,
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip }, duration, location, launchYear, cabinCount, price, rating, reviewCount, guests,
   description, fullDescription, badge, itinerary, cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, bookingFeatures, seo
 }`
 

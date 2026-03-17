@@ -47,7 +47,7 @@ function useFilteredTours(tours: TourCardData[]) {
     filtered = [...filtered].sort((a, b) => {
       if (sort === "price-asc") return a.price - b.price
       if (sort === "price-desc") return b.price - a.price
-      if (sort === "rating") return b.rating - a.rating
+      if (sort === "rating") return (b.rating ?? 0) - (a.rating ?? 0)
       if (sort === "duration") return a.durationDays - b.durationDays
       if (sort === "name") return a.name.localeCompare(b.name)
       return 0

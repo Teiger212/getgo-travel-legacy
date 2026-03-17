@@ -68,6 +68,31 @@ export default defineType({
       description: 'e.g. "2 Days / 1 Night"',
     }),
     defineField({
+      name: "location",
+      title: "Location",
+      type: "string",
+      group: "details",
+      options: {
+        list: [
+          { title: "Ha Long Bay", value: "Ha Long Bay" },
+          { title: "Lan Ha Bay", value: "Lan Ha Bay" },
+          { title: "Bai Tu Long Bay", value: "Bai Tu Long Bay" },
+        ],
+      },
+    }),
+    defineField({
+      name: "launchYear",
+      title: "Launch Year",
+      type: "number",
+      group: "details",
+    }),
+    defineField({
+      name: "cabinCount",
+      title: "Number of Cabins",
+      type: "number",
+      group: "details",
+    }),
+    defineField({
       name: "guests",
       title: "Guests",
       type: "string",
