@@ -162,7 +162,9 @@ export default async function CruisesPage({
     price: cruise.price,
     rating: cruise.rating,
     reviewCount: cruise.reviewCount,
-    guests: cruise.guests,
+    guests: "guests" in cruise ? cruise.guests : undefined,
+    location: "location" in cruise ? cruise.location : undefined,
+    cabinCount: "cabinCount" in cruise ? cruise.cabinCount : undefined,
     description: cruise.description,
     badge: cruise.badge,
   }))

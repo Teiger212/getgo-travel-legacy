@@ -14,10 +14,13 @@ export interface SanityCruise {
   mainImage?: SanityImage
   gallery?: SanityImage[]
   duration: string
+  location?: string
+  launchYear?: number
+  cabinCount?: number
   price: number
-  rating: number
-  reviewCount: number
-  guests: string
+  rating?: number
+  reviewCount?: number
+  guests?: string
   description: string
   fullDescription?: PortableTextBlock[]
   badge?: string

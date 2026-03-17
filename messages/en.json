@@ -58,6 +58,12 @@
     "allRatings": "All ratings",
     "fourPlusStars": "4+ stars",
     "fourHalfPlusStars": "4.5+ stars",
+    "location": "Location",
+    "allLocations": "All locations",
+    "locationHalong": "Ha Long Bay",
+    "locationLanha": "Lan Ha Bay",
+    "locationBaitulong": "Bai Tu Long Bay",
+    "filtersAndSort": "Filters & Sort",
     "cruisesCount": "{count} cruises",
     "cruisesFiltered": "{filtered} of {total} cruises",
     "noResults": "No cruises match your filters. Try adjusting your criteria."

@@ -22,8 +22,8 @@ export interface ProductCardData {
   lqip?: string
   duration: string
   price: number
-  rating: number
-  reviewCount: number
+  rating?: number
+  reviewCount?: number
   description: string
   badge?: string
 }
@@ -65,10 +65,12 @@ export function ProductCard({ item, href, meta }: ProductCardProps) {
             <Clock className="size-3.5" />
             {item.duration}
           </span>
-          <span className="flex items-center gap-1">
-            <Star className="size-3.5 fill-amber-500 text-amber-500" />
-            {item.rating} ({item.reviewCount})
-          </span>
+          {item.rating != null && (
+            <span className="flex items-center gap-1">
+              <Star className="size-3.5 fill-amber-500 text-amber-500" />
+              {item.rating}{item.reviewCount != null && ` (${item.reviewCount})`}
+            </span>
+          )}
           {meta}
         </CardDescription>
       </CardHeader>

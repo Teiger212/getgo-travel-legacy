@@ -1,14 +1,16 @@
 "use client"
 
 import { Suspense } from "react"
-import { Users } from "lucide-react"
+import { Users, MapPin } from "lucide-react"
 import { CruiseFilters, useFilteredCruises } from "./cruise-filters"
 import { useTranslations } from "next-intl"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 
 export interface CruiseCardData extends ProductCardData {
-  guests: string
+  guests?: string
+  location?: string
+  cabinCount?: number
 }
 
 interface CruiseGridProps {
@@ -40,10 +42,25 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                 item={cruise}
                 href="/cruises"
                 meta={
-                  <span className="flex items-center gap-1">
-                    <Users className="size-3.5" />
-                    {cruise.guests}
-                  </span>
+                  <>
+                    {cruise.location && (
+                      <span className="flex items-center gap-1">
+                        <MapPin className="size-3.5" />
+                        {cruise.location}
+                      </span>
+                    )}
+                    {cruise.guests && (
+                      <span className="flex items-center gap-1">
+                        <Users className="size-3.5" />
+                        {cruise.guests}
+                      </span>
+                    )}
+                    {cruise.cabinCount && (
+                      <span className="flex items-center gap-1">
+                        {cruise.cabinCount} cabins
+                      </span>
+                    )}
+                  </>
                 }
               />
             </StaggerGridItem>
