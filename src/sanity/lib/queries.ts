@@ -48,15 +48,17 @@ export const TOURS_QUERY = groq`*[_type == "tour" && ${langFilter}] | order(feat
   _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize
 }`
 
-export const TOURS_PAGINATED_QUERY = groq`*[_type == "tour" && ${langFilter}] | order(featured desc, durationDays asc, name asc) [$start..$end] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize
-}`
+const TOURS_PAGINATED_FIELDS = `_id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize`
+
+export function toursPaginatedQuery(start: number, end: number) {
+  return `*[_type == "tour" && ${langFilter}] | order(featured desc, durationDays asc, name asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
+}
 
 export const TOURS_COUNT_QUERY = groq`count(*[_type == "tour" && ${langFilter}])`
 
-export const TOURS_PAGINATED_BY_REGION_QUERY = groq`*[_type == "tour" && region == $region && ${langFilter}] | order(featured desc, price asc, name asc) [$start..$end] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize
-}`
+export function toursPaginatedByRegionQuery(start: number, end: number) {
+  return `*[_type == "tour" && region == $region && ${langFilter}] | order(featured desc, price asc, name asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
+}
 
 export const TOURS_COUNT_BY_REGION_QUERY = groq`count(*[_type == "tour" && region == $region && ${langFilter}])`
 

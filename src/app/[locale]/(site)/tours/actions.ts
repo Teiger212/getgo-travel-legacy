@@ -2,8 +2,8 @@
 
 import { sanityFetch } from "@/sanity/lib/fetch"
 import {
-  TOURS_PAGINATED_QUERY,
-  TOURS_PAGINATED_BY_REGION_QUERY,
+  toursPaginatedQuery,
+  toursPaginatedByRegionQuery,
   TOURS_COUNT_QUERY,
   TOURS_COUNT_BY_REGION_QUERY,
 } from "@/sanity/lib/queries"
@@ -18,13 +18,13 @@ export async function fetchTours(
   locale: string,
   region?: string
 ) {
+  const s = typeof start === "number" && !isNaN(start) ? Math.floor(start) : 0
+  const e = typeof end === "number" && !isNaN(end) ? Math.floor(end) : s + 23
   const query = region
-    ? TOURS_PAGINATED_BY_REGION_QUERY
-    : TOURS_PAGINATED_QUERY
+    ? toursPaginatedByRegionQuery(s, e)
+    : toursPaginatedQuery(s, e)
 
   const params: Record<string, unknown> = {
-    start,
-    end,
     language: locale,
   }
   if (region) params.region = region

@@ -3,8 +3,9 @@ import { setRequestLocale } from "next-intl/server"
 import { getTranslations } from "next-intl/server"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { TourGrid, PAGE_SIZE } from "@/components/tour/tour-grid"
+import { TourGrid } from "@/components/tour/tour-grid"
 import { FadeIn } from "@/components/animations"
+import { TOURS_PAGE_SIZE } from "@/lib/constants"
 import { fetchTours } from "./actions"
 
 export const revalidate = 60
@@ -67,7 +68,7 @@ export default async function ToursPage({
 
   const { tours: initialTours, totalCount } = await fetchTours(
     0,
-    PAGE_SIZE - 1,
+    TOURS_PAGE_SIZE - 1,
     locale
   )
 

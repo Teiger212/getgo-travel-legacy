@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useCallback, useMemo, useState, useTransition } from "react"
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { useSearchParams, useRouter, usePathname } from "next/navigation"
 import { MapPin, SlidersHorizontal, ArrowUpDown, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -23,8 +23,7 @@ import { useTranslations } from "next-intl"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
-
-export const PAGE_SIZE = 24
+import { TOURS_PAGE_SIZE } from "@/lib/constants"
 
 export interface TourCardData extends ProductCardData {
   durationDays: number
@@ -271,21 +270,21 @@ function TourGridInner({
   const [isPending, startTransition] = useTransition()
 
   // Reset when region changes via URL
-  const [activeRegion, setActiveRegion] = useState(region)
-  if (region !== activeRegion) {
-    setActiveRegion(region)
-    // Region changed — reload from server
+  const prevRegion = useRef(region)
+  useEffect(() => {
+    if (region === prevRegion.current) return
+    prevRegion.current = region
     startTransition(async () => {
       const { tours: fresh, totalCount: freshTotal } = await fetchTours(
         0,
-        PAGE_SIZE - 1,
+        TOURS_PAGE_SIZE - 1,
         locale,
         region
       )
       setTours(fresh)
       setTotal(freshTotal)
     })
-  }
+  }, [region, locale, startTransition])
 
   const { filtered } = useFilteredTours(tours)
   const hasMore = tours.length < total
@@ -294,7 +293,7 @@ function TourGridInner({
     startTransition(async () => {
       const { tours: more } = await fetchTours(
         tours.length,
-        tours.length + PAGE_SIZE - 1,
+        tours.length + TOURS_PAGE_SIZE - 1,
         locale,
         region
       )
