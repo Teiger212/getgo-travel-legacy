@@ -24,18 +24,14 @@ const itemVariants = {
 
 export function StaggerGrid({ children, className }: StaggerGridProps) {
   return (
-    <motion.div
+    <div
       className={
         className ??
         "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
       }
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-64px" }}
-      variants={containerVariants}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -47,7 +43,13 @@ export function StaggerGridItem({
   className?: string
 }) {
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-64px" }}
+      transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+      className={className}
+    >
       {children}
     </motion.div>
   )

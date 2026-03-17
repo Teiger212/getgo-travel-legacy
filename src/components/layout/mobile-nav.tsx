@@ -28,6 +28,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
     { href: "/", label: t("home") },
     { href: "/cruises", label: t("cruises") },
     { href: "/tours", label: t("tours") },
+    { href: "/explore", label: t("explore") },
     { href: "/about", label: t("about") },
     { href: "/blog", label: t("blog") },
     { href: "/contact", label: t("contact") },

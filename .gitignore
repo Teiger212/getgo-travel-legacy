@@ -52,6 +52,12 @@ PLAN.md
 # Firecrawl
 .firecrawl/
 
+# Docs (local planning/research)
+docs/
+
+# MCP config
+.mcp.json
+
 # Misc
 __pycache__/
 *.pyc

@@ -1,0 +1,89 @@
+/**
+ * Vietnam tourism regions — groups of provinces mapped to the @svg-maps/vietnam IDs.
+ * Each region links to filtered cruise/tour listings.
+ */
+
+export interface TourismRegion {
+  id: string
+  /** Province IDs from @svg-maps/vietnam that belong to this region */
+  provinceIds: string[]
+  /** Link to cruises or tours filtered by region */
+  href: string
+  /** Unsplash/stock image for the region card */
+  image: string
+}
+
+/**
+ * 9 tourism regions covering all of Vietnam.
+ * Translation keys: explore.region_{id}, explore.region_{id}_desc
+ */
+export const tourismRegions: TourismRegion[] = [
+  {
+    id: "halong",
+    provinceIds: ["quangninh"],
+    href: "/cruises",
+    image: "/images/regions/halong.jpg",
+  },
+  {
+    id: "hanoi",
+    provinceIds: ["hanoi", "haiduong", "haiphong", "bacninh", "hungyen", "vinhphuc", "haiduong"],
+    href: "/tours?region=hanoi",
+    image: "/images/regions/hanoi.jpg",
+  },
+  {
+    id: "sapa",
+    provinceIds: ["laocai", "hagiang", "laichau", "yenbai", "sonla", "dienbien"],
+    href: "/tours?region=sapa",
+    image: "/images/regions/sapa.jpg",
+  },
+  {
+    id: "ninhbinh",
+    provinceIds: ["ninhbinh", "hanam", "namdinh", "thaibinh", "thanhhoa"],
+    href: "/tours?region=ninhbinh",
+    image: "/images/regions/ninhbinh.jpg",
+  },
+  {
+    id: "hue",
+    provinceIds: ["tthue", "quangtri", "quangbinh", "hatinh", "nghean"],
+    href: "/tours?region=hue",
+    image: "/images/regions/hue.jpg",
+  },
+  {
+    id: "hoian",
+    provinceIds: ["quangnam", "danang", "quangngai"],
+    href: "/tours?region=hoian",
+    image: "/images/regions/hoian.jpg",
+  },
+  {
+    id: "centralHighlands",
+    provinceIds: ["daklak", "daknong", "gialai", "kontum", "lamdong"],
+    href: "/tours?region=centralHighlands",
+    image: "/images/regions/central-highlands.jpg",
+  },
+  {
+    id: "hochiminh",
+    provinceIds: ["hcm", "binhduong", "dongnai", "baria", "tayninh", "binhphuoc", "longan"],
+    href: "/tours?region=hochiminh",
+    image: "/images/regions/hochiminh.jpg",
+  },
+  {
+    id: "mekong",
+    provinceIds: ["cantho", "angiang", "kiengiang", "dongthap", "bentre", "tiengiang", "vinhlong", "travinh", "soctrang", "baclieu", "camau", "haugiang"],
+    href: "/tours?region=mekong",
+    image: "/images/regions/mekong.jpg",
+  },
+]
+
+/** Region IDs that belong to the northern half (Hue and above) */
+export const northRegionIds = new Set(["halong", "hanoi", "sapa", "ninhbinh", "hue"])
+
+export const northRegions = tourismRegions.filter((r) => northRegionIds.has(r.id))
+export const southRegions = tourismRegions.filter((r) => !northRegionIds.has(r.id))
+
+/** Lookup: province ID → tourism region ID */
+export const provinceToRegion: Record<string, string> = {}
+for (const region of tourismRegions) {
+  for (const pid of region.provinceIds) {
+    provinceToRegion[pid] = region.id
+  }
+}
