@@ -208,24 +208,3 @@ export function generateFAQPageJsonLd(
     })),
   }
 }
-
-export function generateTouristDestinationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "TouristDestination",
-    name: "Ha Long Bay",
-    description:
-      "UNESCO World Heritage Site in northeastern Vietnam featuring nearly 2,000 limestone karst islands rising from emerald waters. One of the world's most spectacular seascapes.",
-    url: `${BASE_URL}/destinations`,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 20.9101,
-      longitude: 107.1839,
-    },
-    containedInPlace: {
-      "@type": "Country",
-      name: "Vietnam",
-    },
-    touristType: ["Leisure", "Adventure", "Cultural"],
-  }
-}

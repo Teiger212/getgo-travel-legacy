@@ -49,6 +49,9 @@ next-env.d.ts
 PLAN.md
 .claude/plan.md
 
+# Firecrawl
+.firecrawl/
+
 # Misc
 __pycache__/
 *.pyc

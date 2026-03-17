@@ -6,8 +6,7 @@ const typeToPath: Record<string, string[]> = {
   blogPost: ["/blog", "/"],
   teamMember: ["/about"],
   testimonial: ["/"],
-  destinationHighlight: ["/destinations"],
-  seasonalCard: ["/destinations"],
+  tour: ["/tours", "/"],
   siteSettings: ["/", "/about", "/contact"],
 }
 

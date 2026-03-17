@@ -22,6 +22,7 @@ const LOCALIZED_TYPES = [
   { type: "testimonial", title: "Testimonials", icon: "⭐" },
   { type: "destinationHighlight", title: "Destination Highlights", icon: "🏔️" },
   { type: "seasonalCard", title: "Seasonal Cards", icon: "🗓️" },
+  { type: "tour", title: "Tours", icon: "🗺️" },
 ]
 
 export default defineConfig({

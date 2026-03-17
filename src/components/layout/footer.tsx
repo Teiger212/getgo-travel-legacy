@@ -70,6 +70,10 @@ export async function Footer() {
     { href: "/cruises?category=family", label: t("family") },
   ]
 
+  const tourLinks = [
+    { href: "/tours", label: t("allTours") },
+  ]
+
   const resourceLinks = [
     { href: "/blog", label: t("blog") },
     { href: "/ha-long-bay-guide", label: t("haLongBayGuide") },
@@ -101,9 +105,10 @@ export async function Footer() {
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         {/* Main footer grid */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <FooterLinkGroup title={t("company")} links={companyLinks} />
           <FooterLinkGroup title={t("cruises")} links={cruiseLinks} />
+          <FooterLinkGroup title={t("tours")} links={tourLinks} />
           <FooterLinkGroup title={t("resources")} links={resourceLinks} />
 
           {/* Contact column */}
