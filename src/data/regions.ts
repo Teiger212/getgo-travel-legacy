@@ -57,7 +57,7 @@ export const tourismRegions: TourismRegion[] = [
   {
     id: "centralHighlands",
     provinceIds: ["daklak", "daknong", "gialai", "kontum", "lamdong"],
-    href: "/tours?region=central-highlands",
+    href: "/tours?region=centralHighlands",
     image: "/images/regions/central-highlands.jpg",
   },
   {
