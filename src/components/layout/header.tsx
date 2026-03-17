@@ -32,7 +32,7 @@ export function Header() {
   const navLinks = [
     { href: "/", label: t("home") },
     { href: "/cruises", label: t("cruises") },
-    { href: "/destinations", label: t("destinations") },
+    { href: "/tours", label: t("tours") },
     { href: "/about", label: t("about") },
     { href: "/blog", label: t("blog") },
     { href: "/contact", label: t("contact") },

@@ -6,6 +6,7 @@ import seasonalCard from "./seasonal-card";
 import siteSettings from "./site-settings";
 import teamMember from "./team-member";
 import testimonial from "./testimonial";
+import tour from "./tour";
 
 export const schemaTypes = [
   cruise,
@@ -16,4 +17,5 @@ export const schemaTypes = [
   seasonalCard,
   siteSettings,
   blockContent,
+  tour,
 ];

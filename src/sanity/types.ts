@@ -80,17 +80,37 @@ export interface SanityTestimonial {
   rating: number
 }
 
-export interface SanityDestinationHighlight {
+export interface SanityTour {
   _id: string
-  title: string
+  name: string
+  slug: string
+  mainImage?: SanityImage
+  lqip?: string
+  gallery?: (SanityImage & { lqip?: string })[]
+  duration: string
+  durationDays: number
+  price: number
+  priceNote?: string
+  rating: number
+  reviewCount: number
   description: string
-  icon: string
-}
-
-export interface SanitySeasonalCard {
-  _id: string
-  title: string
-  description: string
+  badge?: string
+  featured: boolean
+  destinations: string[]
+  countries?: string[]
+  tourType?: string
+  groupSize?: string
+  highlights?: string[]
+  includes?: string[]
+  excludes?: string[]
+  itinerary?: {
+    dayNumber: number
+    title: string
+    description?: string
+    meals?: string
+    accommodation?: string
+  }[]
+  seo?: { metaTitle?: string; metaDescription?: string }
 }
 
 export interface SanitySiteSettings {

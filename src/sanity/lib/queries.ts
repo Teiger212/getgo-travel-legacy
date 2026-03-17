@@ -43,14 +43,22 @@ export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && feat
   _id, name, location, text, rating
 }`
 
-// Destinations
-export const DESTINATION_HIGHLIGHTS_QUERY = groq`*[_type == "destinationHighlight" && ${langFilter}] | order(order asc) {
-  _id, title, description, icon
+// Tours
+export const TOURS_QUERY = groq`*[_type == "tour" && ${langFilter}] | order(featured desc, durationDays asc, name asc) {
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, groupSize
 }`
 
-export const SEASONAL_CARDS_QUERY = groq`*[_type == "seasonalCard" && ${langFilter}] | order(order asc) {
-  _id, title, description
+export const FEATURED_TOURS_QUERY = groq`*[_type == "tour" && featured == true && ${langFilter}] | order(name asc) [0...3] {
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, destinations, countries
 }`
+
+export const TOUR_BY_SLUG_QUERY = groq`*[_type == "tour" && slug.current == $slug && ${langFilter}][0] {
+  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
+  duration, durationDays, price, priceNote, rating, reviewCount, badge, featured, destinations, countries, tourType, groupSize,
+  description, highlights, includes, excludes, itinerary, seo
+}`
+
+export const TOUR_SLUGS_QUERY = groq`*[_type == "tour"] { "slug": slug.current }`
 
 // Site Settings — language-specific document IDs: "siteSettings-en", "siteSettings-vi", etc.
 export const SITE_SETTINGS_QUERY = groq`coalesce(
