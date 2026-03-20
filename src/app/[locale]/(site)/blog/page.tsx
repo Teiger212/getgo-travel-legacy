@@ -1,26 +1,25 @@
+import { ArrowRight, Clock } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Link } from "@/i18n/navigation"
-import { Clock, ArrowRight } from "lucide-react"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
+  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Link } from "@/i18n/navigation"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POSTS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -94,11 +93,7 @@ const fallbackPosts = [
   },
 ]
 
-export default async function BlogPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -118,10 +113,7 @@ export default async function BlogPage({
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
-          items={[
-            { label: nt("home"), href: "/" },
-            { label: t("pageTitle") },
-          ]}
+          items={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
           locale={locale}
         />
 
@@ -130,9 +122,7 @@ export default async function BlogPage({
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("pageTitle")}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-            {t("pageDescription")}
-          </p>
+          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
         </FadeIn>
 
         {/* Blog Grid */}
@@ -140,113 +130,103 @@ export default async function BlogPage({
           {useSanity
             ? sanityPosts.map((post) => (
                 <StaggerItem key={post._id}>
-                <Card className="overflow-hidden">
-                  {post.featuredImage ? (
-                    <div className="aspect-[16/9] relative overflow-hidden">
-                      <Image
-                        src={urlFor(post.featuredImage).width(600).height(340).url()}
-                        alt={post.title}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        {...(post.featuredImageLqip ? { placeholder: "blur" as const, blurDataURL: post.featuredImageLqip } : {})}
-                      />
-                    </div>
-                  ) : (
-                    <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
-                      {t("articleCoverImage")}
-                    </div>
-                  )}
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      {post.category && (
-                        <Badge variant="secondary">{post.category}</Badge>
-                      )}
-                    </div>
-                    <CardTitle className="text-lg leading-snug">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="hover:underline"
-                      >
-                        {post.title}
-                      </Link>
-                    </CardTitle>
-                    <CardDescription className="flex items-center gap-3 text-xs">
-                      {post.publishedAt && (
-                        <span>
-                          {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                          })}
-                        </span>
-                      )}
-                      {post.readTime && (
-                        <span className="flex items-center gap-1">
-                          <Clock className="size-3" />
-                          {post.readTime}
-                        </span>
-                      )}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    {post.excerpt && (
-                      <p className="text-sm leading-relaxed text-neutral-600">
-                        {post.excerpt}
-                      </p>
+                  <Card className="overflow-hidden">
+                    {post.featuredImage ? (
+                      <div className="aspect-[16/9] relative overflow-hidden">
+                        <Image
+                          src={urlFor(post.featuredImage).width(600).height(340).url()}
+                          alt={post.title}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          {...(post.featuredImageLqip
+                            ? { placeholder: "blur" as const, blurDataURL: post.featuredImageLqip }
+                            : {})}
+                        />
+                      </div>
+                    ) : (
+                      <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
+                        {t("articleCoverImage")}
+                      </div>
                     )}
-                  </CardContent>
-                  <CardFooter>
-                    <Button variant="ghost" size="sm" asChild>
-                      <Link href={`/blog/${post.slug}`}>
-                        {tc("readMore")}
-                        <ArrowRight className="size-4" />
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
+                    <CardHeader>
+                      <div className="flex items-center gap-2">
+                        {post.category && <Badge variant="secondary">{post.category}</Badge>}
+                      </div>
+                      <CardTitle className="text-lg leading-snug">
+                        <Link href={`/blog/${post.slug}`} className="hover:underline">
+                          {post.title}
+                        </Link>
+                      </CardTitle>
+                      <CardDescription className="flex items-center gap-3 text-xs">
+                        {post.publishedAt && (
+                          <span>
+                            {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                              year: "numeric",
+                              month: "long",
+                              day: "numeric",
+                            })}
+                          </span>
+                        )}
+                        {post.readTime && (
+                          <span className="flex items-center gap-1">
+                            <Clock className="size-3" />
+                            {post.readTime}
+                          </span>
+                        )}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      {post.excerpt && (
+                        <p className="text-sm leading-relaxed text-neutral-600">{post.excerpt}</p>
+                      )}
+                    </CardContent>
+                    <CardFooter>
+                      <Button variant="ghost" size="sm" asChild>
+                        <Link href={`/blog/${post.slug}`}>
+                          {tc("readMore")}
+                          <ArrowRight className="size-4" />
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
                 </StaggerItem>
               ))
             : fallbackPosts.map((post) => (
                 <StaggerItem key={post.slug}>
-                <Card className="overflow-hidden">
-                  <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
-                    {t("articleCoverImage")}
-                  </div>
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      <Badge variant="secondary">{post.category}</Badge>
+                  <Card className="overflow-hidden">
+                    <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
+                      {t("articleCoverImage")}
                     </div>
-                    <CardTitle className="text-lg leading-snug">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="hover:underline"
-                      >
-                        {post.title}
-                      </Link>
-                    </CardTitle>
-                    <CardDescription className="flex items-center gap-3 text-xs">
-                      <span>{post.date}</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="size-3" />
-                        {post.readTime}
-                      </span>
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed text-neutral-600">
-                      {post.excerpt}
-                    </p>
-                  </CardContent>
-                  <CardFooter>
-                    <Button variant="ghost" size="sm" asChild>
-                      <Link href={`/blog/${post.slug}`}>
-                        {tc("readMore")}
-                        <ArrowRight className="size-4" />
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
+                    <CardHeader>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary">{post.category}</Badge>
+                      </div>
+                      <CardTitle className="text-lg leading-snug">
+                        <Link href={`/blog/${post.slug}`} className="hover:underline">
+                          {post.title}
+                        </Link>
+                      </CardTitle>
+                      <CardDescription className="flex items-center gap-3 text-xs">
+                        <span>{post.date}</span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="size-3" />
+                          {post.readTime}
+                        </span>
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm leading-relaxed text-neutral-600">{post.excerpt}</p>
+                    </CardContent>
+                    <CardFooter>
+                      <Button variant="ghost" size="sm" asChild>
+                        <Link href={`/blog/${post.slug}`}>
+                          {tc("readMore")}
+                          <ArrowRight className="size-4" />
+                        </Link>
+                      </Button>
+                    </CardFooter>
+                  </Card>
                 </StaggerItem>
               ))}
         </StaggerChildren>

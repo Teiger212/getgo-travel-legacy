@@ -1,6 +1,6 @@
+import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
-import { getTranslations, getLocale } from "next-intl/server"
-import { Facebook, Instagram, Youtube, MapPin, Mail, Phone } from "lucide-react"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
@@ -70,9 +70,7 @@ export async function Footer() {
     { href: "/cruises?category=family", label: t("family") },
   ]
 
-  const tourLinks = [
-    { href: "/tours", label: t("allTours") },
-  ]
+  const tourLinks = [{ href: "/tours", label: t("allTours") }]
 
   const resourceLinks = [
     { href: "/blog", label: t("blog") },
@@ -91,18 +89,12 @@ export async function Footer() {
   const contactEmail = settings?.contactEmail || fallbackContact.email
   const contactPhone = settings?.contactPhone || fallbackContact.phone
   const officeAddress = settings?.officeAddress || fallbackContact.address
-  const socialLinks =
-    settings?.socialLinks?.length
-      ? settings.socialLinks
-      : fallbackSocialLinks
+  const socialLinks = settings?.socialLinks?.length ? settings.socialLinks : fallbackSocialLinks
 
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer
-      className="bg-midnight-karst text-white"
-      role="contentinfo"
-    >
+    <footer className="bg-midnight-karst text-white" role="contentinfo">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         {/* Main footer grid */}
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -171,16 +163,10 @@ export async function Footer() {
               &copy; {currentYear} GetGo Travel. {tc("allRightsReserved")}
             </p>
             <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
-              <Link
-                href="/privacy"
-                className="transition-colors hover:text-white"
-              >
+              <Link href="/privacy" className="transition-colors hover:text-white">
                 {t("privacyPolicy")}
               </Link>
-              <Link
-                href="/terms"
-                className="transition-colors hover:text-white"
-              >
+              <Link href="/terms" className="transition-colors hover:text-white">
                 {t("termsOfService")}
               </Link>
               <span>{t("vnatLicense")}</span>

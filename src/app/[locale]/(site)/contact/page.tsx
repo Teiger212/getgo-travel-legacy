@@ -1,26 +1,19 @@
+import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import type { Metadata } from "next"
-import { Mail, Phone, MapPin, Clock } from "lucide-react"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn } from "@/components/animations"
+import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { generateLocalBusinessJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { JsonLd } from "@/components/json-ld"
-import { generateLocalBusinessJsonLd } from "@/lib/structured-data"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -96,10 +89,7 @@ const fallbackContactInfo = [
   },
 ]
 
-function buildContactInfo(
-  settings: SanitySiteSettings | null,
-  t: (key: string) => string
-) {
+function buildContactInfo(settings: SanitySiteSettings | null, t: (key: string) => string) {
   const items = [
     {
       icon: Mail,
@@ -134,11 +124,7 @@ function buildContactInfo(
   return items
 }
 
-export default async function ContactPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -155,136 +141,114 @@ export default async function ContactPage({
 
   return (
     <>
-    <JsonLd data={generateLocalBusinessJsonLd()} />
-    <main className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[
-            { label: nt("home"), href: "/" },
-            { label: nt("contact") },
-          ]}
-          locale={locale}
-        />
+      <JsonLd data={generateLocalBusinessJsonLd()} />
+      <main className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
+            locale={locale}
+          />
 
-        {/* Header */}
-        <FadeIn direction="up" className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            {t("pageTitle")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-            {t("pageDescription")}
-          </p>
-        </FadeIn>
+          {/* Header */}
+          <FadeIn direction="up" className="max-w-3xl">
+            <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
+              {t("pageTitle")}
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
+          </FadeIn>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-3">
-          {/* Contact Form */}
-          <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>{t("sendUsAMessage")}</CardTitle>
-                <CardDescription>
-                  {t("sendUsAMessageDescription")}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form className="space-y-6">
-                  <div className="grid gap-6 sm:grid-cols-2">
+          <div className="mt-12 grid gap-12 lg:grid-cols-3">
+            {/* Contact Form */}
+            <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
+              <Card>
+                <CardHeader>
+                  <CardTitle>{t("sendUsAMessage")}</CardTitle>
+                  <CardDescription>{t("sendUsAMessageDescription")}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form className="space-y-6">
+                    <div className="grid gap-6 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <Label htmlFor="name">{t("fullName")}</Label>
+                        <Input id="name" placeholder={t("namePlaceholder")} autoComplete="name" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="email">{t("email")}</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          placeholder={t("emailPlaceholder")}
+                          autoComplete="email"
+                        />
+                      </div>
+                    </div>
                     <div className="space-y-2">
-                      <Label htmlFor="name">{t("fullName")}</Label>
+                      <Label htmlFor="phone">
+                        {t("phoneWhatsApp")}{" "}
+                        <span className="text-neutral-400">({t("optional")})</span>
+                      </Label>
                       <Input
-                        id="name"
-                        placeholder={t("namePlaceholder")}
-                        autoComplete="name"
+                        id="phone"
+                        type="tel"
+                        placeholder={t("phonePlaceholder")}
+                        autoComplete="tel"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email">{t("email")}</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder={t("emailPlaceholder")}
-                        autoComplete="email"
+                      <Label htmlFor="message">{t("message")}</Label>
+                      <Textarea
+                        id="message"
+                        placeholder={t("messagePlaceholder")}
+                        className="min-h-32"
                       />
                     </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">
-                      {t("phoneWhatsApp")}{" "}
-                      <span className="text-neutral-400">({t("optional")})</span>
-                    </Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder={t("phonePlaceholder")}
-                      autoComplete="tel"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="message">{t("message")}</Label>
-                    <Textarea
-                      id="message"
-                      placeholder={t("messagePlaceholder")}
-                      className="min-h-32"
-                    />
-                  </div>
-                  <Button type="submit" size="lg">
-                    {t("sendMessage")}
-                  </Button>
-                  <p className="text-xs text-neutral-500">
-                    {t("privacyNote")}
-                  </p>
-                </form>
-              </CardContent>
-            </Card>
-          </FadeIn>
+                    <Button type="submit" size="lg">
+                      {t("sendMessage")}
+                    </Button>
+                    <p className="text-xs text-neutral-500">{t("privacyNote")}</p>
+                  </form>
+                </CardContent>
+              </Card>
+            </FadeIn>
 
-          {/* Contact Info Sidebar */}
-          <FadeIn direction="left" delay={0.2} className="space-y-8">
-            <div className="space-y-6">
-              {contactInfo.map((item) => (
-                <div key={item.label} className="flex items-start gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <item.icon className="size-5 text-primary" />
+            {/* Contact Info Sidebar */}
+            <FadeIn direction="left" delay={0.2} className="space-y-8">
+              <div className="space-y-6">
+                {contactInfo.map((item) => (
+                  <div key={item.label} className="flex items-start gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <item.icon className="size-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-neutral-900">{item.label}</p>
+                      {item.href ? (
+                        <a href={item.href} className="text-sm text-primary hover:underline">
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="text-sm text-neutral-600">{item.value}</p>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-medium text-neutral-900">
-                      {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="text-sm text-primary hover:underline"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-sm text-neutral-600">{item.value}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
 
-            {/* Map Placeholder */}
-            <div className="aspect-[4/3] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
-              <MapPin className="mr-2 size-5" />
-              {t("mapPlaceholder")}
-            </div>
+              {/* Map Placeholder */}
+              <div className="aspect-[4/3] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
+                <MapPin className="mr-2 size-5" />
+                {t("mapPlaceholder")}
+              </div>
 
-            <Card className="bg-amber-50/50">
-              <CardContent className="pt-6">
-                <p className="text-sm font-medium text-neutral-900">
-                  {t("preferToChat")}
-                </p>
-                <p className="mt-1 text-sm text-neutral-600">
-                  {t("preferToChatDescription")}
-                </p>
-              </CardContent>
-            </Card>
-          </FadeIn>
+              <Card className="bg-amber-50/50">
+                <CardContent className="pt-6">
+                  <p className="text-sm font-medium text-neutral-900">{t("preferToChat")}</p>
+                  <p className="mt-1 text-sm text-neutral-600">{t("preferToChatDescription")}</p>
+                </CardContent>
+              </Card>
+            </FadeIn>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
     </>
   )
 }

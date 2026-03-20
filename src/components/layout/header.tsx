@@ -1,19 +1,19 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
-import { usePathname as useNextPathname } from "next/navigation"
-import { Link } from "@/i18n/navigation"
-import { useTranslations } from "next-intl"
 import { Menu } from "lucide-react"
+import { usePathname as useNextPathname } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { useCallback, useEffect, useState } from "react"
+import { LanguageSwitcher } from "@/components/layout/language-switcher"
+import { MobileNav } from "@/components/layout/mobile-nav"
+import { Button } from "@/components/ui/button"
 import {
   NavigationMenu,
-  NavigationMenuList,
   NavigationMenuItem,
   NavigationMenuLink,
+  NavigationMenuList,
 } from "@/components/ui/navigation-menu"
-import { Button } from "@/components/ui/button"
-import { MobileNav } from "@/components/layout/mobile-nav"
-import { LanguageSwitcher } from "@/components/layout/language-switcher"
+import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 // Pages with dark full-bleed heroes get transparent header
@@ -61,9 +61,8 @@ export function Header() {
           ? "bg-white/95 shadow-sm backdrop-blur-sm"
           : variant === "transparent"
             ? "bg-transparent"
-            : "bg-white"
+            : "bg-white",
       )}
-      role="banner"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
@@ -71,25 +70,20 @@ export function Header() {
           href="/"
           className={cn(
             "text-xl font-bold tracking-tight transition-colors",
-            isTransparent ? "text-white" : "text-emerald-bay"
+            isTransparent ? "text-white" : "text-emerald-bay",
           )}
         >
           GetGo Travel
         </Link>
 
         {/* Desktop navigation */}
-        <NavigationMenu
-          className="hidden md:flex"
-          viewport={false}
-        >
+        <NavigationMenu className="hidden md:flex" viewport={false}>
           <NavigationMenuList>
             {navLinks.map((link) => {
               // Check if this nav link is active
               // Strip locale prefix to get the base path
               const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
-              const isActive = link.href === "/"
-                ? basePath === "/"
-                : basePath.startsWith(link.href)
+              const isActive = link.href === "/" ? basePath === "/" : basePath.startsWith(link.href)
 
               return (
                 <NavigationMenuItem key={link.href}>
@@ -102,7 +96,7 @@ export function Header() {
                           ? "bg-golden-hour/15 text-golden-hour"
                           : isTransparent
                             ? "text-white/90 hover:text-white hover:bg-white/10"
-                            : "text-foreground hover:bg-secondary hover:text-emerald-bay"
+                            : "text-foreground hover:bg-secondary hover:text-emerald-bay",
                       )}
                       aria-current={isActive ? "page" : undefined}
                     >
@@ -135,9 +129,7 @@ export function Header() {
             size="icon"
             className={cn(
               "md:hidden",
-              isTransparent
-                ? "text-white hover:bg-white/10"
-                : "text-foreground hover:bg-secondary"
+              isTransparent ? "text-white hover:bg-white/10" : "text-foreground hover:bg-secondary",
             )}
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open menu"

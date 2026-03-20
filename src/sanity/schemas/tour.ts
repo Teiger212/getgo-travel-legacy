@@ -1,5 +1,5 @@
-import { defineArrayMember, defineField, defineType } from "sanity";
-import { languageField } from "./fields/language";
+import { defineArrayMember, defineField, defineType } from "sanity"
+import { languageField } from "./fields/language"
 
 export default defineType({
   name: "tour",
@@ -34,7 +34,7 @@ export default defineType({
           const language = document?.language || "en"
           const count = await client.fetch(
             `count(*[_type == "tour" && slug.current == $slug && language == $language && !(_id in [$id, $draftId])])`,
-            { slug, language, id, draftId: `drafts.${id}` }
+            { slug, language, id, draftId: `drafts.${id}` },
           )
           return count === 0
         },
@@ -283,4 +283,4 @@ export default defineType({
       }
     },
   },
-});
+})

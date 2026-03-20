@@ -1,4 +1,4 @@
-import type { SanityCruise, SanityBlogPost } from "@/sanity/types"
+import type { SanityBlogPost, SanityCruise } from "@/sanity/types"
 
 const BASE_URL = "https://getgotravel.com.vn"
 
@@ -60,10 +60,7 @@ export function generateWebSiteJsonLd() {
   }
 }
 
-export function generateTourProductJsonLd(
-  cruise: SanityCruise,
-  locale: string
-) {
+export function generateTourProductJsonLd(cruise: SanityCruise, locale: string) {
   const url =
     locale === "en"
       ? `${BASE_URL}/cruises/${cruise.slug}`
@@ -112,12 +109,10 @@ export function generateTourProductJsonLd(
 export function generateArticleJsonLd(
   post: SanityBlogPost,
   imageUrl: string | null,
-  locale: string
+  locale: string,
 ) {
   const url =
-    locale === "en"
-      ? `${BASE_URL}/blog/${post.slug}`
-      : `${BASE_URL}/${locale}/blog/${post.slug}`
+    locale === "en" ? `${BASE_URL}/blog/${post.slug}` : `${BASE_URL}/${locale}/blog/${post.slug}`
 
   return {
     "@context": "https://schema.org",
@@ -150,15 +145,7 @@ export function generateLocalBusinessJsonLd() {
     address: ORGANIZATION.address,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       opens: "08:00",
       closes: "22:00",
     },
@@ -177,9 +164,7 @@ export function generateLocalBusinessJsonLd() {
   }
 }
 
-export function generateBreadcrumbJsonLd(
-  items: { name: string; url: string }[]
-) {
+export function generateBreadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -192,9 +177,7 @@ export function generateBreadcrumbJsonLd(
   }
 }
 
-export function generateFAQPageJsonLd(
-  faqs: { question: string; answer: string }[]
-) {
+export function generateFAQPageJsonLd(faqs: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

@@ -1,5 +1,5 @@
-import { client, isSanityConfigured } from "./client"
 import { draftMode } from "next/headers"
+import { client, isSanityConfigured } from "./client"
 
 export async function sanityFetch<T>({
   query,

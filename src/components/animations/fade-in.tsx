@@ -1,7 +1,7 @@
 "use client"
 
-import { type ReactNode } from "react"
 import { motion, type Variants } from "framer-motion"
+import type { ReactNode } from "react"
 
 type Direction = "up" | "down" | "left" | "right" | "none"
 

@@ -1,9 +1,9 @@
 "use client"
 
-import { useTranslations } from "next-intl"
-import { Link } from "@/i18n/navigation"
-import { northRegions, southRegions, type TourismRegion } from "@/data/regions"
 import { MapPin } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { northRegions, southRegions, type TourismRegion } from "@/data/regions"
+import { Link } from "@/i18n/navigation"
 
 function RegionCard({ region }: { region: TourismRegion }) {
   const t = useTranslations("explore")
@@ -16,12 +16,8 @@ function RegionCard({ region }: { region: TourismRegion }) {
       <div className="flex size-10 items-center justify-center rounded-full bg-yellow-50 text-red-600 transition-colors group-hover:bg-yellow-100">
         <MapPin className="size-5" />
       </div>
-      <span className="text-sm font-semibold text-neutral-900">
-        {t(`region_${region.id}`)}
-      </span>
-      <span className="line-clamp-2 text-xs text-neutral-500">
-        {t(`region_${region.id}_desc`)}
-      </span>
+      <span className="text-sm font-semibold text-neutral-900">{t(`region_${region.id}`)}</span>
+      <span className="line-clamp-2 text-xs text-neutral-500">{t(`region_${region.id}_desc`)}</span>
     </Link>
   )
 }

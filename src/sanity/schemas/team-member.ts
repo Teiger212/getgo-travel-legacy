@@ -1,5 +1,5 @@
-import { defineField, defineType } from "sanity";
-import { languageField } from "./fields/language";
+import { defineField, defineType } from "sanity"
+import { languageField } from "./fields/language"
 
 export default defineType({
   name: "teamMember",
@@ -51,4 +51,4 @@ export default defineType({
       }
     },
   },
-});
+})

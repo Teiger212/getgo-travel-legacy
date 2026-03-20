@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
+import { defaultLocale, locales } from "@/i18n/config"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { CRUISE_SLUGS_QUERY, BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
-import { locales, defaultLocale } from "@/i18n/config"
+import { BLOG_SLUGS_QUERY, CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 
 const BASE_URL = "https://getgotravel.com.vn"
 

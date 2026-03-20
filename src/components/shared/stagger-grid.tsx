@@ -1,19 +1,19 @@
 "use client"
 
-import { type ReactNode } from "react"
 import { motion } from "framer-motion"
+import type { ReactNode } from "react"
 
 interface StaggerGridProps {
   children: ReactNode
   className?: string
 }
 
-const containerVariants = {
+const _containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
 }
 
-const itemVariants = {
+const _itemVariants = {
   hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
@@ -24,12 +24,7 @@ const itemVariants = {
 
 export function StaggerGrid({ children, className }: StaggerGridProps) {
   return (
-    <div
-      className={
-        className ??
-        "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-      }
-    >
+    <div className={className ?? "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"}>
       {children}
     </div>
   )

@@ -1,10 +1,14 @@
 "use client"
 
+import { ArrowUpDown, Loader2, MapPin, SlidersHorizontal } from "lucide-react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
-import { useSearchParams, useRouter, usePathname } from "next/navigation"
-import { MapPin, SlidersHorizontal, ArrowUpDown, Loader2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
+import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Select,
   SelectContent,
@@ -12,17 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
-import { useTranslations } from "next-intl"
-import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
-import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
-import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { TOURS_PAGE_SIZE } from "@/lib/constants"
 
 export interface TourCardData extends ProductCardData {
@@ -74,13 +68,7 @@ function useFilteredTours(tours: TourCardData[]) {
   }, [tours, sort, duration])
 }
 
-function TourFilters({
-  totalCount,
-  filteredCount,
-}: {
-  totalCount: number
-  filteredCount: number
-}) {
+function TourFilters({ totalCount, filteredCount }: { totalCount: number; filteredCount: number }) {
   const t = useTranslations("tours")
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -90,8 +78,7 @@ function TourFilters({
   const duration = (searchParams.get("duration") as DurationFilter) ?? "all"
   const region = (searchParams.get("region") as RegionFilter) ?? "all"
 
-  const activeCount =
-    (duration !== "all" ? 1 : 0) + (region !== "all" ? 1 : 0)
+  const activeCount = (duration !== "all" ? 1 : 0) + (region !== "all" ? 1 : 0)
 
   const setParam = useCallback(
     (key: string, value: string) => {
@@ -106,7 +93,7 @@ function TourFilters({
         scroll: false,
       })
     },
-    [searchParams, router, pathname]
+    [searchParams, router, pathname],
   )
 
   const clearFilters = useCallback(() => {
@@ -239,15 +226,11 @@ function TourFilters({
           </Button>
         )}
 
-        <span className="ml-auto text-sm text-muted-foreground">
-          {resultsText}
-        </span>
+        <span className="ml-auto text-sm text-muted-foreground">{resultsText}</span>
       </div>
 
       {/* Mobile results count */}
-      <p className="mt-3 text-center text-sm text-muted-foreground md:hidden">
-        {resultsText}
-      </p>
+      <p className="mt-3 text-center text-sm text-muted-foreground md:hidden">{resultsText}</p>
     </div>
   )
 }
@@ -279,12 +262,12 @@ function TourGridInner({
         0,
         TOURS_PAGE_SIZE - 1,
         locale,
-        region
+        region,
       )
       setTours(fresh)
       setTotal(freshTotal)
     })
-  }, [region, locale, startTransition])
+  }, [region, locale])
 
   const { filtered } = useFilteredTours(tours)
   const hasMore = tours.length < total
@@ -295,7 +278,7 @@ function TourGridInner({
         tours.length,
         tours.length + TOURS_PAGE_SIZE - 1,
         locale,
-        region
+        region,
       )
       setTours((prev) => [...prev, ...more])
     })
@@ -367,11 +350,7 @@ export function TourGrid({
 }) {
   return (
     <Suspense fallback={null}>
-      <TourGridInner
-        initialTours={initialTours}
-        totalCount={totalCount}
-        locale={locale}
-      />
+      <TourGridInner initialTours={initialTours} totalCount={totalCount} locale={locale} />
     </Suspense>
   )
 }

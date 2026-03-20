@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
+import { useEffect, useRef, useState } from "react"
 
 interface CounterProps {
   /** Target number to count up to */
@@ -33,9 +33,7 @@ export function Counter({
     if (!isInView) return
 
     // Check prefers-reduced-motion
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (prefersReducedMotion) {
       setCount(target)
       return
@@ -48,7 +46,7 @@ export function Counter({
         const elapsed = (currentTime - startTime) / 1000
         const progress = Math.min(elapsed / duration, 1)
         // Ease out cubic for natural deceleration
-        const eased = 1 - Math.pow(1 - progress, 3)
+        const eased = 1 - (1 - progress) ** 3
         setCount(Math.round(eased * target))
 
         if (progress < 1) {

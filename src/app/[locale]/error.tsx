@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect } from "react"
 import { AlertTriangle } from "lucide-react"
+import { useEffect } from "react"
 import { Button } from "@/components/ui/button"
 
 export default function Error({
@@ -25,18 +25,14 @@ export default function Error({
           Something Went Wrong
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-          We hit an unexpected issue loading this page. This is usually
-          temporary — please try again.
+          We hit an unexpected issue loading this page. This is usually temporary — please try
+          again.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button size="lg" onClick={reset}>
             Try Again
           </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            onClick={() => (window.location.href = "/")}
-          >
+          <Button variant="outline" size="lg" onClick={() => (window.location.href = "/")}>
             Back to Homepage
           </Button>
         </div>

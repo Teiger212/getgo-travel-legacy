@@ -1,28 +1,21 @@
 "use server"
 
+import type { TourCardData } from "@/components/tour/tour-grid"
+import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
 import {
-  toursPaginatedQuery,
-  toursPaginatedByRegionQuery,
-  TOURS_COUNT_QUERY,
   TOURS_COUNT_BY_REGION_QUERY,
+  TOURS_COUNT_QUERY,
+  toursPaginatedByRegionQuery,
+  toursPaginatedQuery,
 } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { isSanityConfigured } from "@/sanity/lib/client"
-import type { TourCardData } from "@/components/tour/tour-grid"
 
-export async function fetchTours(
-  start: number,
-  end: number,
-  locale: string,
-  region?: string
-) {
-  const s = typeof start === "number" && !isNaN(start) ? Math.floor(start) : 0
-  const e = typeof end === "number" && !isNaN(end) ? Math.floor(end) : s + 23
-  const query = region
-    ? toursPaginatedByRegionQuery(s, e)
-    : toursPaginatedQuery(s, e)
+export async function fetchTours(start: number, end: number, locale: string, region?: string) {
+  const s = typeof start === "number" && !Number.isNaN(start) ? Math.floor(start) : 0
+  const e = typeof end === "number" && !Number.isNaN(end) ? Math.floor(end) : s + 23
+  const query = region ? toursPaginatedByRegionQuery(s, e) : toursPaginatedQuery(s, e)
 
   const params: Record<string, unknown> = {
     language: locale,

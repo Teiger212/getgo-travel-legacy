@@ -1,6 +1,6 @@
+import { Compass } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Compass } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
@@ -19,9 +19,8 @@ export default function NotFound() {
           You&apos;ve Drifted Off Course
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-          The page you are looking for does not exist — it may have been moved
-          or the link might be outdated. Let us help you find your way back to
-          the bay.
+          The page you are looking for does not exist — it may have been moved or the link might be
+          outdated. Let us help you find your way back to the bay.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button size="lg" asChild>

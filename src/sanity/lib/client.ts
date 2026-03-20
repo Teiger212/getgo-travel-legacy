@@ -1,5 +1,5 @@
 import { createClient } from "next-sanity"
-import { projectId, dataset, apiVersion } from "../env"
+import { apiVersion, dataset, projectId } from "../env"
 
 export const isSanityConfigured = !!projectId
 

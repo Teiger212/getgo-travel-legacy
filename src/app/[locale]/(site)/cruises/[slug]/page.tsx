@@ -1,52 +1,33 @@
+import { Anchor, Camera, Clock, MapPin, Ship, Star, Users, Utensils } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Link } from "@/i18n/navigation"
 import { notFound } from "next/navigation"
-import {
-  Star,
-  Clock,
-  Users,
-  Anchor,
-  MapPin,
-  Ship,
-  Utensils,
-  Camera,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn } from "@/components/animations"
+import { ImageGallery } from "@/components/cruise/image-gallery"
+import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { PortableText } from "@/components/portable-text"
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import {
-  CRUISE_BY_SLUG_QUERY,
-  CRUISE_SLUGS_QUERY,
-} from "@/sanity/lib/queries"
-import type { SanityCruise } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { isSanityConfigured } from "@/sanity/lib/client"
-import { PortableText } from "@/components/portable-text"
-import { ImageGallery } from "@/components/cruise/image-gallery"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { JsonLd } from "@/components/json-ld"
 import { generateTourProductJsonLd } from "@/lib/structured-data"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { FadeIn } from "@/components/animations"
+import { isSanityConfigured } from "@/sanity/lib/client"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
+import { CRUISE_BY_SLUG_QUERY, CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
+import type { SanityCruise } from "@/sanity/types"
 
 export const revalidate = 60
 
@@ -61,7 +42,15 @@ type FallbackCruise = {
   description: string
   badge?: string
   itinerary: { dayTitle: string; activities: { time: string; activity: string }[] }[]
-  cabinTypes: { name: string; slug: string; subtitle?: string; description: string; size?: string; price: number; amenities: string[] }[]
+  cabinTypes: {
+    name: string
+    slug: string
+    subtitle?: string
+    description: string
+    size?: string
+    price: number
+    amenities: string[]
+  }[]
   bookingFeatures: string[]
   fullDescriptionHtml: string[]
 }
@@ -82,16 +71,49 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       {
         dayTitle: "Day 1 — Ha Long Bay Cruise",
         activities: [
-          { time: "07:45–08:45", activity: "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours)." },
+          {
+            time: "07:45–08:45",
+            activity:
+              "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours).",
+          },
           { time: "09:45–10:00", activity: "Short break for breakfast and personal needs." },
-          { time: "11:15–11:30", activity: "Visit Pearl Farm Workshop — learn about Mikimoto pearl cultivation." },
-          { time: "12:00–12:30", activity: "Board cruise at Ha Long Harbor. Welcome drink and itinerary briefing." },
-          { time: "12:30", activity: "Lunch on board — set-menu buffet served while cruising among the islands of Ha Long Bay and Bai Tu Long Bay." },
-          { time: "14:00", activity: "Kayaking or sampan rowing at Luon Cave — paddle the silent waters or ride a local sampan through the cave's hidden lake." },
-          { time: "15:00", activity: "Exploring Sung Sot (Surprise) Cave — about one hour to explore this spectacular grotto." },
-          { time: "16:00", activity: "Visit Titov Island — swimming on the beach and trekking to Titov peak for panoramic photos." },
-          { time: "17:00", activity: "Sunset party on the sundeck — tea-break with fruits, snacks, and wine while watching the sunset." },
-          { time: "18:00–18:30", activity: "Disembark and limousine ride back to Ha Noi via express highway." },
+          {
+            time: "11:15–11:30",
+            activity: "Visit Pearl Farm Workshop — learn about Mikimoto pearl cultivation.",
+          },
+          {
+            time: "12:00–12:30",
+            activity: "Board cruise at Ha Long Harbor. Welcome drink and itinerary briefing.",
+          },
+          {
+            time: "12:30",
+            activity:
+              "Lunch on board — set-menu buffet served while cruising among the islands of Ha Long Bay and Bai Tu Long Bay.",
+          },
+          {
+            time: "14:00",
+            activity:
+              "Kayaking or sampan rowing at Luon Cave — paddle the silent waters or ride a local sampan through the cave's hidden lake.",
+          },
+          {
+            time: "15:00",
+            activity:
+              "Exploring Sung Sot (Surprise) Cave — about one hour to explore this spectacular grotto.",
+          },
+          {
+            time: "16:00",
+            activity:
+              "Visit Titov Island — swimming on the beach and trekking to Titov peak for panoramic photos.",
+          },
+          {
+            time: "17:00",
+            activity:
+              "Sunset party on the sundeck — tea-break with fruits, snacks, and wine while watching the sunset.",
+          },
+          {
+            time: "18:00–18:30",
+            activity: "Disembark and limousine ride back to Ha Noi via express highway.",
+          },
           { time: "21:00–21:30", activity: "Drop-off at your hotel. Service ended." },
         ],
       },
@@ -125,14 +147,33 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       {
         dayTitle: "Day 1 — Ha Long Bay Cruise",
         activities: [
-          { time: "08:00–08:30", activity: "Pick up at hotel in Ha Noi Old Quarter. Depart on the new highway (Ha Noi–Hai Phong–Quang Ninh)." },
+          {
+            time: "08:00–08:30",
+            activity:
+              "Pick up at hotel in Ha Noi Old Quarter. Depart on the new highway (Ha Noi–Hai Phong–Quang Ninh).",
+          },
           { time: "10:00", activity: "Short rest stop in Hai Duong for local food and shopping." },
-          { time: "11:45–12:00", activity: "Arrive at Tuan Chau Marina Port. Tour guide assists with boarding." },
+          {
+            time: "11:45–12:00",
+            activity: "Arrive at Tuan Chau Marina Port. Tour guide assists with boarding.",
+          },
           { time: "12:00–12:30", activity: "Board cruise, welcome drink, and safety briefing." },
-          { time: "12:30", activity: "Buffet lunch on board while cruising past the iconic limestone karsts." },
-          { time: "14:00", activity: "Kayaking at Dark and Bright Cave — explore hidden lagoons and caves." },
-          { time: "15:00", activity: "Visit Sung Sot (Surprise) Cave — guided tour of the spectacular grotto." },
-          { time: "16:00", activity: "Titov Island — swimming, beach relaxation, and panoramic hilltop views." },
+          {
+            time: "12:30",
+            activity: "Buffet lunch on board while cruising past the iconic limestone karsts.",
+          },
+          {
+            time: "14:00",
+            activity: "Kayaking at Dark and Bright Cave — explore hidden lagoons and caves.",
+          },
+          {
+            time: "15:00",
+            activity: "Visit Sung Sot (Surprise) Cave — guided tour of the spectacular grotto.",
+          },
+          {
+            time: "16:00",
+            activity: "Titov Island — swimming, beach relaxation, and panoramic hilltop views.",
+          },
           { time: "17:00", activity: "Sunset tea party on the sundeck with snacks and drinks." },
           { time: "18:00", activity: "Disembark and transfer back to Ha Noi." },
           { time: "21:00–21:30", activity: "Drop-off at your hotel." },
@@ -167,12 +208,36 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       {
         dayTitle: "Day 1 — Ha Long Bay Cruise",
         activities: [
-          { time: "08:00–08:30", activity: "Pick up at hotels in Ha Noi Old Quarter. Depart to Ha Long Bay by expressway (approx. 3 hours) with a short 15–30 min break." },
-          { time: "11:30–12:00", activity: "Arrive at the harbor. Welcome drink and start your day trip through the World Heritage sites." },
-          { time: "12:00", activity: "Deluxe buffet lunch on board while cruising past the iconic limestone karsts of Ha Long Bay." },
-          { time: "14:00", activity: "Kayaking at Luon Cave — paddle through the cave into a hidden lagoon surrounded by karst cliffs." },
-          { time: "15:00", activity: "Sung Sot (Surprise) Cave — guided tour through one of Ha Long Bay's largest and most spectacular caves." },
-          { time: "16:00", activity: "Titov Island — swim on the beach or trek to the summit for panoramic bay views." },
+          {
+            time: "08:00–08:30",
+            activity:
+              "Pick up at hotels in Ha Noi Old Quarter. Depart to Ha Long Bay by expressway (approx. 3 hours) with a short 15–30 min break.",
+          },
+          {
+            time: "11:30–12:00",
+            activity:
+              "Arrive at the harbor. Welcome drink and start your day trip through the World Heritage sites.",
+          },
+          {
+            time: "12:00",
+            activity:
+              "Deluxe buffet lunch on board while cruising past the iconic limestone karsts of Ha Long Bay.",
+          },
+          {
+            time: "14:00",
+            activity:
+              "Kayaking at Luon Cave — paddle through the cave into a hidden lagoon surrounded by karst cliffs.",
+          },
+          {
+            time: "15:00",
+            activity:
+              "Sung Sot (Surprise) Cave — guided tour through one of Ha Long Bay's largest and most spectacular caves.",
+          },
+          {
+            time: "16:00",
+            activity:
+              "Titov Island — swim on the beach or trek to the summit for panoramic bay views.",
+          },
           { time: "17:00", activity: "Sunset tea party on the sundeck with refreshments." },
           { time: "18:00–18:30", activity: "Disembark and transfer back to Ha Noi." },
           { time: "21:00–21:30", activity: "Drop-off at your hotel." },
@@ -206,22 +271,47 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       {
         dayTitle: "Day 1 — Ha Long Bay Cruise",
         activities: [
-          { time: "07:45–08:45", activity: "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours)." },
+          {
+            time: "07:45–08:45",
+            activity:
+              "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours).",
+          },
           { time: "09:45–10:00", activity: "Short break for breakfast and personal needs." },
-          { time: "11:15–11:30", activity: "Visit Pearl Farm Workshop — learn about pearl cultivation techniques." },
-          { time: "12:00–12:30", activity: "Board cruise at Ha Long Harbor. Welcome drink and itinerary briefing." },
-          { time: "12:30", activity: "Lunch on board — set-menu buffet while cruising among the islands." },
+          {
+            time: "11:15–11:30",
+            activity: "Visit Pearl Farm Workshop — learn about pearl cultivation techniques.",
+          },
+          {
+            time: "12:00–12:30",
+            activity: "Board cruise at Ha Long Harbor. Welcome drink and itinerary briefing.",
+          },
+          {
+            time: "12:30",
+            activity: "Lunch on board — set-menu buffet while cruising among the islands.",
+          },
           { time: "14:00", activity: "Kayaking or sampan rowing at Luon Cave." },
           { time: "15:00", activity: "Exploring Sung Sot (Surprise) Cave." },
-          { time: "16:00", activity: "Visit Titov Island — swimming and trekking to the panoramic viewpoint." },
-          { time: "17:00", activity: "Sunset tea party on the sundeck with fruits, snacks, and drinks." },
+          {
+            time: "16:00",
+            activity: "Visit Titov Island — swimming and trekking to the panoramic viewpoint.",
+          },
+          {
+            time: "17:00",
+            activity: "Sunset tea party on the sundeck with fruits, snacks, and drinks.",
+          },
           { time: "18:00–18:30", activity: "Disembark and transfer back to Ha Noi." },
           { time: "21:00–21:30", activity: "Drop-off at your hotel." },
         ],
       },
     ],
     cabinTypes: [],
-    bookingFeatures: ["All-inclusive lunch", "Kayaking at Luon Cave", "Sung Sot Cave exploration", "Titov Island", "Ha Noi hotel pick-up available"],
+    bookingFeatures: [
+      "All-inclusive lunch",
+      "Kayaking at Luon Cave",
+      "Sung Sot Cave exploration",
+      "Titov Island",
+      "Ha Noi hotel pick-up available",
+    ],
     fullDescriptionHtml: [
       "The Reina Cruise delivers a comprehensive day cruise through Ha Long Bay's most iconic sights. Board at Ha Long Harbor and spend the day cruising past towering limestone karsts, exploring caves, and relaxing on island beaches.",
     ],
@@ -240,12 +330,25 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       {
         dayTitle: "Day 1 — Ha Long Bay Cruise",
         activities: [
-          { time: "08:00–08:30", activity: "Pick up at hotels in Ha Noi Old Quarter. Depart via expressway (about 3 hours) with a short break." },
-          { time: "11:30–12:00", activity: "Arrive at the harbor. Welcome drink and start day trip." },
-          { time: "12:00", activity: "Buffet lunch on board while cruising past limestone karsts." },
+          {
+            time: "08:00–08:30",
+            activity:
+              "Pick up at hotels in Ha Noi Old Quarter. Depart via expressway (about 3 hours) with a short break.",
+          },
+          {
+            time: "11:30–12:00",
+            activity: "Arrive at the harbor. Welcome drink and start day trip.",
+          },
+          {
+            time: "12:00",
+            activity: "Buffet lunch on board while cruising past limestone karsts.",
+          },
           { time: "14:00", activity: "Kayaking at Luon Cave — explore hidden lagoons." },
           { time: "15:00", activity: "Sung Sot (Surprise) Cave — guided exploration." },
-          { time: "16:00", activity: "Titov Island — swimming, beach, and panoramic summit views." },
+          {
+            time: "16:00",
+            activity: "Titov Island — swimming, beach, and panoramic summit views.",
+          },
           { time: "17:00", activity: "Sunset tea party on the sundeck." },
           { time: "18:00–18:30", activity: "Disembark and transfer back to Ha Noi." },
           { time: "21:00–21:30", activity: "Drop-off at your hotel." },
@@ -253,7 +356,13 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       },
     ],
     cabinTypes: [],
-    bookingFeatures: ["All-inclusive buffet lunch", "Kayaking at Luon Cave", "Sung Sot Cave", "Titov Island beach & summit", "Multiple transfer options"],
+    bookingFeatures: [
+      "All-inclusive buffet lunch",
+      "Kayaking at Luon Cave",
+      "Sung Sot Cave",
+      "Titov Island beach & summit",
+      "Multiple transfer options",
+    ],
     fullDescriptionHtml: [
       "The Sunlight Crystal Cruise offers a modern and comfortable day cruise on Ha Long Bay with all the essential highlights. Enjoy a generous buffet lunch while cruising past iconic karst formations, kayak through hidden caves, and explore the magnificent Sung Sot Cave.",
     ],
@@ -273,14 +382,24 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       {
         dayTitle: "Day 1 — Ha Long Bay Cruise",
         activities: [
-          { time: "07:45–08:45", activity: "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours)." },
+          {
+            time: "07:45–08:45",
+            activity:
+              "Hotel pick-up in Ha Noi Old Quarter. Transfer by limousine or shuttle bus via the express highway (approx. 2.5 hours).",
+          },
           { time: "09:45–10:00", activity: "Short break for breakfast and personal needs." },
           { time: "11:15–11:30", activity: "Visit Pearl Farm Workshop." },
-          { time: "12:00–12:30", activity: "Board cruise at Ha Long Harbor. Welcome drink and briefing." },
+          {
+            time: "12:00–12:30",
+            activity: "Board cruise at Ha Long Harbor. Welcome drink and briefing.",
+          },
           { time: "12:30", activity: "Lunch on board — set-menu buffet while cruising the bay." },
           { time: "14:00", activity: "Kayaking or sampan rowing at Luon Cave's hidden lake." },
           { time: "15:00", activity: "Exploring Sung Sot (Surprise) Cave." },
-          { time: "16:00", activity: "Visit Titov Island — beach swimming and summit trek for panoramic photos." },
+          {
+            time: "16:00",
+            activity: "Visit Titov Island — beach swimming and summit trek for panoramic photos.",
+          },
           { time: "17:00", activity: "Sunset party on the sundeck with fruits, snacks, and wine." },
           { time: "18:00–18:30", activity: "Disembark and limousine ride back to Ha Noi." },
           { time: "21:00–21:30", activity: "Drop-off at your hotel." },
@@ -288,7 +407,13 @@ const fallbackCruises: Record<string, FallbackCruise> = {
       },
     ],
     cabinTypes: [],
-    bookingFeatures: ["All-inclusive lunch", "Kayaking at Luon Cave", "Sung Sot Cave exploration", "Titov Island", "Sunset party on sundeck"],
+    bookingFeatures: [
+      "All-inclusive lunch",
+      "Kayaking at Luon Cave",
+      "Sung Sot Cave exploration",
+      "Titov Island",
+      "Sunset party on sundeck",
+    ],
     fullDescriptionHtml: [
       "The Alina Cruise is one of the most popular day cruises on Ha Long Bay, known for its well-paced itinerary and excellent value. From pearl farm workshops to kayaking through hidden lagoons, every moment is packed with experiences.",
       "The day culminates with a sunset party on the sundeck as the limestone karsts turn gold — an unforgettable way to end your Ha Long Bay adventure.",
@@ -306,13 +431,9 @@ export async function generateStaticParams() {
     tags: ["cruise"],
   })
 
-  const cruiseSlugs = slugs?.length > 0
-    ? slugs.map((s) => s.slug)
-    : Object.keys(fallbackCruises)
+  const cruiseSlugs = slugs?.length > 0 ? slugs.map((s) => s.slug) : Object.keys(fallbackCruises)
 
-  return routing.locales.flatMap((locale) =>
-    cruiseSlugs.map((slug) => ({ locale, slug }))
-  )
+  return routing.locales.flatMap((locale) => cruiseSlugs.map((slug) => ({ locale, slug })))
 }
 
 export async function generateMetadata({
@@ -340,11 +461,15 @@ export async function generateMetadata({
       ? urlFor(cruise.mainImage).width(1200).height(630).url()
       : "/images/og-cruises.jpg"
 
-  const title = cruise?.seo?.metaTitle
-    || (cruise ? `${cruise.name} — ${cruise.duration} | GetGo Travel` : "Ha Long Bay Day Cruise | GetGo Travel")
-  const description = cruise?.seo?.metaDescription
-    || cruise?.description
-    || "Explore Ha Long Bay with a full-day cruise — kayaking, cave exploration, island beaches, and fresh seafood lunch on board. From $33/guest."
+  const title =
+    cruise?.seo?.metaTitle ||
+    (cruise
+      ? `${cruise.name} — ${cruise.duration} | GetGo Travel`
+      : "Ha Long Bay Day Cruise | GetGo Travel")
+  const description =
+    cruise?.seo?.metaDescription ||
+    cruise?.description ||
+    "Explore Ha Long Bay with a full-day cruise — kayaking, cave exploration, island beaches, and fresh seafood lunch on board. From $33/guest."
 
   return {
     title,
@@ -394,12 +519,8 @@ export default async function CruiseDetailPage({
     notFound()
   }
 
-  const itinerary = cruise.itinerary?.length
-    ? cruise.itinerary
-    : fallbackDefault.itinerary
-  const cabinTypes = cruise.cabinTypes?.length
-    ? cruise.cabinTypes
-    : fallbackDefault.cabinTypes
+  const itinerary = cruise.itinerary?.length ? cruise.itinerary : fallbackDefault.itinerary
+  const cabinTypes = cruise.cabinTypes?.length ? cruise.cabinTypes : fallbackDefault.cabinTypes
   const bookingFeatures = cruise.bookingFeatures?.length
     ? cruise.bookingFeatures
     : fallbackDefault.bookingFeatures
@@ -419,54 +540,57 @@ export default async function CruiseDetailPage({
 
         {/* Gallery */}
         <FadeIn>
-        {(() => {
-          const galleryImages: { url: string; alt: string; lqip?: string }[] = []
+          {(() => {
+            const galleryImages: { url: string; alt: string; lqip?: string }[] = []
 
-          if (isSanityConfigured && "mainImage" in cruise && cruise.mainImage) {
-            galleryImages.push({
-              url: urlFor(cruise.mainImage).width(1200).height(800).auto("format").quality(85).url(),
-              alt: cruise.name,
-              lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
-            })
-          }
-
-          if (isSanityConfigured && "gallery" in cruise && cruise.gallery) {
-            for (const img of cruise.gallery) {
+            if (isSanityConfigured && "mainImage" in cruise && cruise.mainImage) {
               galleryImages.push({
-                url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
+                url: urlFor(cruise.mainImage)
+                  .width(1200)
+                  .height(800)
+                  .auto("format")
+                  .quality(85)
+                  .url(),
                 alt: cruise.name,
-                lqip: "lqip" in img && img.lqip ? (img.lqip as string) : undefined,
+                lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
               })
             }
-          }
 
-          return galleryImages.length > 0 ? (
-            <ImageGallery images={galleryImages} />
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-4">
-              <div className="relative aspect-[16/10] rounded-xl bg-neutral-200 sm:col-span-2 sm:row-span-2">
-                <div className="absolute inset-0 flex items-center justify-center text-neutral-400">
-                  <Camera className="mr-2 size-6" />
-                  {t("mainCruisePhoto")}
+            if (isSanityConfigured && "gallery" in cruise && cruise.gallery) {
+              for (const img of cruise.gallery) {
+                galleryImages.push({
+                  url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
+                  alt: cruise.name,
+                  lqip: "lqip" in img && img.lqip ? (img.lqip as string) : undefined,
+                })
+              }
+            }
+
+            return galleryImages.length > 0 ? (
+              <ImageGallery images={galleryImages} />
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-4">
+                <div className="relative aspect-[16/10] rounded-xl bg-neutral-200 sm:col-span-2 sm:row-span-2">
+                  <div className="absolute inset-0 flex items-center justify-center text-neutral-400">
+                    <Camera className="mr-2 size-6" />
+                    {t("mainCruisePhoto")}
+                  </div>
+                </div>
+                <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
+                  <span className="text-sm text-neutral-400">{t("cabinInterior")}</span>
+                </div>
+                <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
+                  <span className="text-sm text-neutral-400">{t("sundeckView")}</span>
+                </div>
+                <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
+                  <span className="text-sm text-neutral-400">{t("diningArea")}</span>
+                </div>
+                <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
+                  <span className="text-sm text-neutral-400">{t("kayakingActivity")}</span>
                 </div>
               </div>
-              <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
-                <span className="text-sm text-neutral-400">{t("cabinInterior")}</span>
-              </div>
-              <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
-                <span className="text-sm text-neutral-400">{t("sundeckView")}</span>
-              </div>
-              <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
-                <span className="text-sm text-neutral-400">{t("diningArea")}</span>
-              </div>
-              <div className="hidden aspect-[4/3] rounded-xl bg-neutral-200 sm:flex sm:items-center sm:justify-center">
-                <span className="text-sm text-neutral-400">
-                  {t("kayakingActivity")}
-                </span>
-              </div>
-            </div>
-          )
-        })()}
+            )
+          })()}
         </FadeIn>
 
         {/* Cruise Header */}
@@ -502,24 +626,17 @@ export default async function CruiseDetailPage({
 
             {/* Description */}
             <div className="prose max-w-none">
-              <h2 className="text-xl font-semibold text-neutral-900">
-                {t("aboutThisCruise")}
-              </h2>
+              <h2 className="text-xl font-semibold text-neutral-900">{t("aboutThisCruise")}</h2>
               {"fullDescription" in cruise && cruise.fullDescription ? (
                 <div className="mt-4">
                   <PortableText value={cruise.fullDescription} />
                 </div>
               ) : (
-                <>
-                  {fallbackDefault.fullDescriptionHtml.map((paragraph, i) => (
-                    <p
-                      key={i}
-                      className="mt-3 leading-relaxed text-neutral-600"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </>
+                fallbackDefault.fullDescriptionHtml.map((paragraph, i) => (
+                  <p key={i} className="mt-3 leading-relaxed text-neutral-600">
+                    {paragraph}
+                  </p>
+                ))
               )}
             </div>
 
@@ -527,42 +644,35 @@ export default async function CruiseDetailPage({
 
             {/* Itinerary */}
             <FadeIn>
-            <h2 className="text-xl font-semibold text-neutral-900">
-              {t("itinerary")}
-            </h2>
-            <Accordion type="single" collapsible className="mt-4">
-              {itinerary.map((day, dayIndex) => (
-                <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
-                  <AccordionTrigger className="text-base font-medium">
-                    {day.dayTitle}
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <ul className="space-y-3 text-neutral-600">
-                      {day.activities.map((activity, actIndex) => (
-                        <li key={actIndex} className="flex items-start gap-2">
-                          <span className="mt-1 text-xs font-medium text-neutral-400">
-                            {activity.time}
-                          </span>
-                          {activity.activity}
-                        </li>
-                      ))}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+              <h2 className="text-xl font-semibold text-neutral-900">{t("itinerary")}</h2>
+              <Accordion type="single" collapsible className="mt-4">
+                {itinerary.map((day, dayIndex) => (
+                  <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
+                    <AccordionTrigger className="text-base font-medium">
+                      {day.dayTitle}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <ul className="space-y-3 text-neutral-600">
+                        {day.activities.map((activity, actIndex) => (
+                          <li key={actIndex} className="flex items-start gap-2">
+                            <span className="mt-1 text-xs font-medium text-neutral-400">
+                              {activity.time}
+                            </span>
+                            {activity.activity}
+                          </li>
+                        ))}
+                      </ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
             </FadeIn>
 
             <Separator className="my-8" />
 
             {/* Cabin Types */}
-            <h2 className="text-xl font-semibold text-neutral-900">
-              {t("cabinTypes")}
-            </h2>
-            <Tabs
-              defaultValue={cabinTypes[0]?.slug || "deluxe"}
-              className="mt-4"
-            >
+            <h2 className="text-xl font-semibold text-neutral-900">{t("cabinTypes")}</h2>
+            <Tabs defaultValue={cabinTypes[0]?.slug || "deluxe"} className="mt-4">
               <TabsList>
                 {cabinTypes.map((cabin) => (
                   <TabsTrigger key={cabin.slug} value={cabin.slug}>
@@ -585,15 +695,17 @@ export default async function CruiseDetailPage({
                       {"image" in cabin && cabin.image ? (
                         <div className="relative mb-4 aspect-[16/9] rounded-lg bg-neutral-200">
                           <Image
-                            src={urlFor(cabin.image)
-                              .width(700)
-                              .height(394)
-                              .url()}
+                            src={urlFor(cabin.image).width(700).height(394).url()}
                             alt={cabin.name}
                             fill
                             className="rounded-lg object-cover"
                             sizes="(max-width: 1024px) 100vw, 66vw"
-                            {...("imageLqip" in cabin && cabin.imageLqip ? { placeholder: "blur" as const, blurDataURL: cabin.imageLqip as string } : {})}
+                            {...("imageLqip" in cabin && cabin.imageLqip
+                              ? {
+                                  placeholder: "blur" as const,
+                                  blurDataURL: cabin.imageLqip as string,
+                                }
+                              : {})}
                           />
                         </div>
                       ) : (
@@ -634,14 +746,9 @@ export default async function CruiseDetailPage({
               <CardHeader>
                 <CardTitle className="text-2xl">
                   {tc("from")} ${cruise.price}
-                  <span className="text-sm font-normal text-neutral-500">
-                    {" "}
-                    {tc("perGuest")}
-                  </span>
+                  <span className="text-sm font-normal text-neutral-500"> {tc("perGuest")}</span>
                 </CardTitle>
-                <CardDescription>
-                  {t("allInclusive")}
-                </CardDescription>
+                <CardDescription>{t("allInclusive")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2 text-sm">
@@ -658,9 +765,7 @@ export default async function CruiseDetailPage({
                 <Button className="w-full" size="lg" asChild>
                   <Link href="/contact">{t("inquireNow")}</Link>
                 </Button>
-                <p className="text-center text-xs text-neutral-500">
-                  {t("noPaymentRequired")}
-                </p>
+                <p className="text-center text-xs text-neutral-500">{t("noPaymentRequired")}</p>
               </CardContent>
             </Card>
           </FadeIn>

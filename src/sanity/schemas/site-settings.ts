@@ -1,5 +1,5 @@
-import { defineArrayMember, defineField, defineType } from "sanity";
-import { languageField } from "./fields/language";
+import { defineArrayMember, defineField, defineType } from "sanity"
+import { languageField } from "./fields/language"
 
 export default defineType({
   name: "siteSettings",
@@ -21,7 +21,8 @@ export default defineType({
       name: "heroImage",
       title: "Hero Background Image",
       type: "image",
-      description: "Full-screen background image for the homepage hero section. Recommended: 1920×1080 or larger, landscape orientation.",
+      description:
+        "Full-screen background image for the homepage hero section. Recommended: 1920×1080 or larger, landscape orientation.",
       options: { hotspot: true },
     }),
     defineField({
@@ -86,8 +87,7 @@ export default defineType({
               name: "icon",
               title: "Icon",
               type: "string",
-              description:
-                "Enter the Lucide icon name, e.g. ShieldCheck, BadgeDollarSign",
+              description: "Enter the Lucide icon name, e.g. ShieldCheck, BadgeDollarSign",
             }),
             defineField({
               name: "title",
@@ -169,7 +169,7 @@ export default defineType({
     prepare({ language }) {
       return {
         title: `Site Settings — ${language?.toUpperCase() || "EN"}`,
-      };
+      }
     },
   },
-});
+})

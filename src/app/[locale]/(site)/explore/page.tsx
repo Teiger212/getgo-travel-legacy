@@ -1,19 +1,18 @@
+import { Compass, MapPin, Ship } from "lucide-react"
 import type { Metadata } from "next"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn } from "@/components/animations"
+import { RegionCards } from "@/components/explore/region-cards"
+import { VietnamMap } from "@/components/explore/vietnam-map"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { Link } from "@/i18n/navigation"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
 import { FEATURED_CRUISES_QUERY, TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { isSanityConfigured } from "@/sanity/lib/client"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { FadeIn } from "@/components/animations"
-import { Link } from "@/i18n/navigation"
-import { VietnamMap } from "@/components/explore/vietnam-map"
-import { RegionCards } from "@/components/explore/region-cards"
-import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
-import { Compass, Ship, MapPin } from "lucide-react"
 
 export const revalidate = 60
 
@@ -54,11 +53,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function ExplorePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function ExplorePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -114,10 +109,7 @@ export default async function ExplorePage({
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
-          items={[
-            { label: nt("home"), href: "/" },
-            { label: t("pageTitle") },
-          ]}
+          items={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
           locale={locale}
         />
 
@@ -126,16 +118,12 @@ export default async function ExplorePage({
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("pageTitle")}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-            {t("pageDescription")}
-          </p>
+          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
         </FadeIn>
 
         {/* Map Section */}
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl">
-            {t("mapTitle")}
-          </h2>
+          <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl">{t("mapTitle")}</h2>
           <p className="mt-2 text-neutral-600">{t("mapSubtitle")}</p>
 
           {/* Desktop: Interactive SVG map */}
@@ -194,10 +182,7 @@ export default async function ExplorePage({
                   {t("featuredTours")}
                 </h2>
               </div>
-              <Link
-                href="/tours"
-                className="text-sm font-medium text-teal-700 hover:text-teal-800"
-              >
+              <Link href="/tours" className="text-sm font-medium text-teal-700 hover:text-teal-800">
                 {t("viewAll")}
               </Link>
             </div>
@@ -212,12 +197,8 @@ export default async function ExplorePage({
         {/* CTA */}
         <section className="mt-20 rounded-2xl bg-teal-50 p-8 text-center sm:p-12">
           <MapPin className="mx-auto size-8 text-teal-700" />
-          <h2 className="mt-4 text-2xl font-bold text-neutral-900 sm:text-3xl">
-            {t("ctaTitle")}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-neutral-600">
-            {t("ctaDescription")}
-          </p>
+          <h2 className="mt-4 text-2xl font-bold text-neutral-900 sm:text-3xl">{t("ctaTitle")}</h2>
+          <p className="mx-auto mt-3 max-w-xl text-neutral-600">{t("ctaDescription")}</p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/cruises"

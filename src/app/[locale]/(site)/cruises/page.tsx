@@ -1,15 +1,14 @@
 import type { Metadata } from "next"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn } from "@/components/animations"
+import { CruiseGrid } from "@/components/cruise/cruise-grid"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { isSanityConfigured } from "@/sanity/lib/client"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { CruiseGrid } from "@/components/cruise/cruise-grid"
-import { FadeIn } from "@/components/animations"
 
 export const revalidate = 60
 
@@ -131,11 +130,7 @@ const fallbackCruises = [
   },
 ]
 
-export default async function CruisesPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function CruisesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -148,15 +143,15 @@ export default async function CruisesPage({
     tags: ["cruise"],
   })
 
-  const cruises =
-    sanityCruises?.length > 0 ? sanityCruises : fallbackCruises
+  const cruises = sanityCruises?.length > 0 ? sanityCruises : fallbackCruises
 
-  const cruiseCards = cruises.map(cruise => ({
+  const cruiseCards = cruises.map((cruise) => ({
     name: cruise.name,
     slug: cruise.slug,
-    imageUrl: isSanityConfigured && "mainImage" in cruise && cruise.mainImage
-      ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
-      : "/images/cruise-placeholder.jpg",
+    imageUrl:
+      isSanityConfigured && "mainImage" in cruise && cruise.mainImage
+        ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
+        : "/images/cruise-placeholder.jpg",
     lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
     duration: cruise.duration,
     price: cruise.price,
@@ -173,10 +168,7 @@ export default async function CruisesPage({
     <main className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
-          items={[
-            { label: nt("home"), href: "/" },
-            { label: t("pageTitle") },
-          ]}
+          items={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
           locale={locale}
         />
 
@@ -185,9 +177,7 @@ export default async function CruisesPage({
           <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             {t("pageTitle")}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">
-            {t("pageDescription")}
-          </p>
+          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
         </FadeIn>
 
         {/* Cruise Grid with Filters */}
