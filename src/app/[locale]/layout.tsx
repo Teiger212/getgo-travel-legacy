@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
-import { NextIntlClientProvider, hasLocale } from "next-intl"
-import { getMessages, setRequestLocale } from "next-intl/server"
-import { notFound } from "next/navigation"
 import { Plus_Jakarta_Sans } from "next/font/google"
-import { routing } from "@/i18n/routing"
+import { notFound } from "next/navigation"
+import { hasLocale, NextIntlClientProvider } from "next-intl"
+import { getMessages, setRequestLocale } from "next-intl/server"
 import { GoogleAnalytics } from "@/components/analytics"
+import { routing } from "@/i18n/routing"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -41,9 +41,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={plusJakartaSans.variable}>
       <body className="min-h-screen bg-background font-sans antialiased">
         <GoogleAnalytics />
-        <NextIntlClientProvider messages={messages}>
-          {children}
-        </NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>
   )

@@ -1,48 +1,31 @@
+import { Anchor, BadgeDollarSign, Clock, Headset, MapPin, ShieldCheck, Star } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Link } from "@/i18n/navigation"
-import {
-  ShieldCheck,
-  BadgeDollarSign,
-  MapPin,
-  Headset,
-  Star,
-  Clock,
-  Users,
-  Anchor,
-} from "lucide-react"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { JsonLd } from "@/components/json-ld"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
+  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Link } from "@/i18n/navigation"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { getIcon } from "@/lib/icon-map"
+import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
 import {
   FEATURED_CRUISES_QUERY,
   FEATURED_TESTIMONIALS_QUERY,
   SITE_SETTINGS_QUERY,
 } from "@/sanity/lib/queries"
-import type {
-  SanityCruise,
-  SanityTestimonial,
-  SanitySiteSettings,
-} from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { getIcon } from "@/lib/icon-map"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { JsonLd } from "@/components/json-ld"
-import {
-  generateOrganizationJsonLd,
-  generateWebSiteJsonLd,
-} from "@/lib/structured-data"
-import { FadeIn, StaggerChildren, StaggerItem, Counter } from "@/components/animations"
+import type { SanityCruise, SanitySiteSettings, SanityTestimonial } from "@/sanity/types"
 
 export const revalidate = 60
 
@@ -57,9 +40,7 @@ export async function generateMetadata({
   const title = t("homeTitle")
   const description = t("homeDescription")
   const canonical =
-    locale === "en"
-      ? "https://getgotravel.com.vn"
-      : `https://getgotravel.com.vn/${locale}`
+    locale === "en" ? "https://getgotravel.com.vn" : `https://getgotravel.com.vn/${locale}`
   return {
     title,
     description,
@@ -189,48 +170,36 @@ const fallbackIconMap: Record<string, typeof ShieldCheck> = {
   Headset,
 }
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
   const t = await getTranslations("home")
   const tc = await getTranslations("common")
 
-  const [sanityFeaturedCruises, sanityTestimonials, siteSettings] =
-    await Promise.all([
-      sanityFetch<SanityCruise[]>({
-        query: FEATURED_CRUISES_QUERY,
-        params: { language: locale },
-        tags: ["cruise"],
-      }),
-      sanityFetch<SanityTestimonial[]>({
-        query: FEATURED_TESTIMONIALS_QUERY,
-        params: { language: locale },
-        tags: ["testimonial"],
-      }),
-      sanityFetch<SanitySiteSettings | null>({
-        query: SITE_SETTINGS_QUERY,
-        params: { language: locale },
-        tags: ["siteSettings"],
-      }),
-    ])
+  const [sanityFeaturedCruises, sanityTestimonials, siteSettings] = await Promise.all([
+    sanityFetch<SanityCruise[]>({
+      query: FEATURED_CRUISES_QUERY,
+      params: { language: locale },
+      tags: ["cruise"],
+    }),
+    sanityFetch<SanityTestimonial[]>({
+      query: FEATURED_TESTIMONIALS_QUERY,
+      params: { language: locale },
+      tags: ["testimonial"],
+    }),
+    sanityFetch<SanitySiteSettings | null>({
+      query: SITE_SETTINGS_QUERY,
+      params: { language: locale },
+      tags: ["siteSettings"],
+    }),
+  ])
 
   const featuredCruises =
-    sanityFeaturedCruises?.length > 0
-      ? sanityFeaturedCruises
-      : fallbackFeaturedCruises
-  const testimonials =
-    sanityTestimonials?.length > 0 ? sanityTestimonials : fallbackTestimonials
-  const usps = siteSettings?.usps?.length
-    ? siteSettings.usps
-    : fallbackUsps
-  const stats = siteSettings?.stats?.length
-    ? siteSettings.stats
-    : fallbackStats
+    sanityFeaturedCruises?.length > 0 ? sanityFeaturedCruises : fallbackFeaturedCruises
+  const testimonials = sanityTestimonials?.length > 0 ? sanityTestimonials : fallbackTestimonials
+  const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
+  const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
 
   return (
     <main className="-mt-16">
@@ -242,7 +211,12 @@ export default async function HomePage({
         <Image
           src={
             siteSettings?.heroImage
-              ? urlFor(siteSettings.heroImage).width(1920).height(1080).auto("format").quality(80).url()
+              ? urlFor(siteSettings.heroImage)
+                  .width(1920)
+                  .height(1080)
+                  .auto("format")
+                  .quality(80)
+                  .url()
               : "/images/hero-fallback.jpg"
           }
           alt="Ha Long Bay limestone karsts at sunset"
@@ -260,12 +234,10 @@ export default async function HomePage({
         />
         <FadeIn direction="up" delay={0.3} className="relative z-10 mx-auto max-w-4xl text-center">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl drop-shadow-lg">
-            {siteSettings?.heroHeadline ||
-              t("heroHeadlineFallback")}
+            {siteSettings?.heroHeadline || t("heroHeadlineFallback")}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl drop-shadow-md">
-            {siteSettings?.heroSubheadline ||
-              t("heroSubheadlineFallback")}
+            {siteSettings?.heroSubheadline || t("heroSubheadlineFallback")}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
@@ -292,66 +264,62 @@ export default async function HomePage({
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {featuredCruises.map((cruise, i) => (
               <StaggerItem key={cruise.slug}>
-              <Card className="flex flex-col overflow-hidden pt-0 gap-0 h-full">
-                <div className="relative aspect-[4/3] bg-neutral-200">
-                  {"mainImage" in cruise && cruise.mainImage ? (
-                    <Image
-                      src={urlFor(cruise.mainImage)
-                        .width(600)
-                        .height(450)
-                        .quality(80)
-                        .auto("format")
-                        .url()}
-                      alt={cruise.name}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      priority={i < 3}
-                      {...("lqip" in cruise && cruise.lqip ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string } : {})}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
-                      <Anchor className="mr-2 size-5" />
-                      {tc("cruisePhoto")}
-                    </div>
-                  )}
-                  {cruise.badge && (
-                    <Badge className="absolute top-3 left-3">
-                      {cruise.badge}
-                    </Badge>
-                  )}
-                </div>
-                <CardHeader className="mt-4">
-                  <CardTitle className="text-lg">{cruise.name}</CardTitle>
-                  <CardDescription className="flex items-center gap-3 text-sm">
-                    <span className="flex items-center gap-1">
-                      <Clock className="size-3.5" />
-                      {cruise.duration}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Star className="size-3.5 fill-current text-amber-500" />
-                      {cruise.rating} ({cruise.reviewCount})
-                    </span>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex-1">
-                  <p className="text-sm leading-relaxed text-neutral-600">
-                    {cruise.description}
-                  </p>
-                </CardContent>
-                <CardFooter className="flex items-center justify-between">
-                  <div>
-                    <span className="text-sm text-neutral-500">{tc("from")} </span>
-                    <span className="text-xl font-bold text-neutral-900">
-                      ${cruise.price}
-                    </span>
-                    <span className="text-sm text-neutral-500"> {tc("perGuest")}</span>
+                <Card className="flex flex-col overflow-hidden pt-0 gap-0 h-full">
+                  <div className="relative aspect-[4/3] bg-neutral-200">
+                    {"mainImage" in cruise && cruise.mainImage ? (
+                      <Image
+                        src={urlFor(cruise.mainImage)
+                          .width(600)
+                          .height(450)
+                          .quality(80)
+                          .auto("format")
+                          .url()}
+                        alt={cruise.name}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        priority={i < 3}
+                        {...("lqip" in cruise && cruise.lqip
+                          ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string }
+                          : {})}
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
+                        <Anchor className="mr-2 size-5" />
+                        {tc("cruisePhoto")}
+                      </div>
+                    )}
+                    {cruise.badge && (
+                      <Badge className="absolute top-3 left-3">{cruise.badge}</Badge>
+                    )}
                   </div>
-                  <Button variant="outline" size="sm" asChild>
-                    <Link href={`/cruises/${cruise.slug}`}>{tc("viewDetails")}</Link>
-                  </Button>
-                </CardFooter>
-              </Card>
+                  <CardHeader className="mt-4">
+                    <CardTitle className="text-lg">{cruise.name}</CardTitle>
+                    <CardDescription className="flex items-center gap-3 text-sm">
+                      <span className="flex items-center gap-1">
+                        <Clock className="size-3.5" />
+                        {cruise.duration}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Star className="size-3.5 fill-current text-amber-500" />
+                        {cruise.rating} ({cruise.reviewCount})
+                      </span>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-sm leading-relaxed text-neutral-600">{cruise.description}</p>
+                  </CardContent>
+                  <CardFooter className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm text-neutral-500">{tc("from")} </span>
+                      <span className="text-xl font-bold text-neutral-900">${cruise.price}</span>
+                      <span className="text-sm text-neutral-500"> {tc("perGuest")}</span>
+                    </div>
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href={`/cruises/${cruise.slug}`}>{tc("viewDetails")}</Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
               </StaggerItem>
             ))}
           </StaggerChildren>
@@ -374,21 +342,19 @@ export default async function HomePage({
               {t("whyChooseDescription")}
             </p>
           </FadeIn>
-          <StaggerChildren staggerDelay={0.15} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerChildren
+            staggerDelay={0.15}
+            className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {usps.map((usp) => {
-              const Icon =
-                getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
+              const Icon = getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
               return (
                 <StaggerItem key={usp.title} className="text-center">
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
                     <Icon className="size-6 text-primary" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-neutral-900">
-                    {usp.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                    {usp.description}
-                  </p>
+                  <h3 className="mt-4 text-lg font-semibold text-neutral-900">{usp.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{usp.description}</p>
                 </StaggerItem>
               )
             })}
@@ -410,31 +376,24 @@ export default async function HomePage({
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((testimonial) => (
               <StaggerItem key={testimonial.name}>
-              <Card className="bg-amber-50/50 h-full">
-                <CardContent>
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="size-4 fill-current text-amber-500"
-                      />
-                    ))}
-                  </div>
-                  <blockquote className="mt-4 text-sm leading-relaxed text-neutral-700">
-                    &ldquo;{testimonial.text}&rdquo;
-                  </blockquote>
-                </CardContent>
-                <CardFooter>
-                  <div>
-                    <p className="text-sm font-semibold text-neutral-900">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-xs text-neutral-500">
-                      {testimonial.location}
-                    </p>
-                  </div>
-                </CardFooter>
-              </Card>
+                <Card className="bg-amber-50/50 h-full">
+                  <CardContent>
+                    <div className="flex gap-0.5">
+                      {Array.from({ length: testimonial.rating }).map((_, i) => (
+                        <Star key={i} className="size-4 fill-current text-amber-500" />
+                      ))}
+                    </div>
+                    <blockquote className="mt-4 text-sm leading-relaxed text-neutral-700">
+                      &ldquo;{testimonial.text}&rdquo;
+                    </blockquote>
+                  </CardContent>
+                  <CardFooter>
+                    <div>
+                      <p className="text-sm font-semibold text-neutral-900">{testimonial.name}</p>
+                      <p className="text-xs text-neutral-500">{testimonial.location}</p>
+                    </div>
+                  </CardFooter>
+                </Card>
               </StaggerItem>
             ))}
           </StaggerChildren>
@@ -444,7 +403,10 @@ export default async function HomePage({
       {/* Stats */}
       <section className="bg-neutral-900 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <StaggerChildren staggerDelay={0.15} className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerChildren
+            staggerDelay={0.15}
+            className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4"
+          >
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
                 <p className="text-4xl font-bold text-white">{stat.value}</p>
@@ -461,9 +423,7 @@ export default async function HomePage({
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
             {t("ctaTitle")}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-            {t("ctaDescription")}
-          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">{t("ctaDescription")}</p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
               <Link href="/cruises">{t("findYourCruise")}</Link>

@@ -1,5 +1,5 @@
-import { defineField, defineType } from "sanity";
-import { languageField } from "./fields/language";
+import { defineField, defineType } from "sanity"
+import { languageField } from "./fields/language"
 
 export default defineType({
   name: "blogPost",
@@ -26,7 +26,7 @@ export default defineType({
           const language = document?.language || "en"
           const count = await client.fetch(
             `count(*[_type == "blogPost" && slug.current == $slug && language == $language && !(_id in [$id, $draftId])])`,
-            { slug, language, id, draftId: `drafts.${id}` }
+            { slug, language, id, draftId: `drafts.${id}` },
           )
           return count === 0
         },
@@ -113,4 +113,4 @@ export default defineType({
       }
     },
   },
-});
+})

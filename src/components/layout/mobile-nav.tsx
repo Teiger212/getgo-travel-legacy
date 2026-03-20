@@ -1,18 +1,18 @@
 "use client"
 
 import { usePathname as useNextPathname } from "next/navigation"
-import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetClose,
   SheetContent,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
-  SheetFooter,
-  SheetClose,
 } from "@/components/ui/sheet"
-import { Button } from "@/components/ui/button"
+import { Link } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
 interface MobileNavProps {
   open: boolean
@@ -49,14 +49,9 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
           </SheetTitle>
         </SheetHeader>
 
-        <nav
-          className="flex flex-1 flex-col gap-1 px-4"
-          aria-label="Mobile navigation"
-        >
+        <nav className="flex flex-1 flex-col gap-1 px-4" aria-label="Mobile navigation">
           {navLinks.map((link) => {
-            const isActive = link.href === "/"
-              ? basePath === "/"
-              : basePath.startsWith(link.href)
+            const isActive = link.href === "/" ? basePath === "/" : basePath.startsWith(link.href)
 
             return (
               <SheetClose asChild key={link.href}>
@@ -66,7 +61,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
                     "rounded-md px-3 py-3 text-base font-medium transition-colors",
                     isActive
                       ? "bg-golden-hour/15 text-golden-hour"
-                      : "text-foreground hover:bg-secondary hover:text-emerald-bay"
+                      : "text-foreground hover:bg-secondary hover:text-emerald-bay",
                   )}
                   aria-current={isActive ? "page" : undefined}
                 >

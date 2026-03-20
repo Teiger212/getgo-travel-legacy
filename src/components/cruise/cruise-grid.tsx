@@ -1,11 +1,11 @@
 "use client"
 
-import { Suspense } from "react"
-import { Users, MapPin } from "lucide-react"
-import { CruiseFilters, useFilteredCruises } from "./cruise-filters"
+import { MapPin, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { Suspense } from "react"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
+import { CruiseFilters, useFilteredCruises } from "./cruise-filters"
 
 export interface CruiseCardData extends ProductCardData {
   guests?: string
@@ -23,16 +23,11 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
 
   return (
     <>
-      <CruiseFilters
-        totalCount={cruises.length}
-        filteredCount={filtered.length}
-      />
+      <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
 
       {filtered.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-lg text-muted-foreground">
-            {ct("noResults")}
-          </p>
+          <p className="text-lg text-muted-foreground">{ct("noResults")}</p>
         </div>
       ) : (
         <StaggerGrid>
@@ -56,9 +51,7 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                       </span>
                     )}
                     {cruise.cabinCount && (
-                      <span className="flex items-center gap-1">
-                        {cruise.cabinCount} cabins
-                      </span>
+                      <span className="flex items-center gap-1">{cruise.cabinCount} cabins</span>
                     )}
                   </>
                 }

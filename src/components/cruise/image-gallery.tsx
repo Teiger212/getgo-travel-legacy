@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useCallback, useEffect } from "react"
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 import Image from "next/image"
-import { ChevronLeft, ChevronRight, X, Expand } from "lucide-react"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { useCallback, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
 interface GalleryImage {
@@ -25,7 +25,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
     (index: number) => {
       setActiveIndex((index + images.length) % images.length)
     },
-    [images.length]
+    [images.length],
   )
 
   const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo])
@@ -67,9 +67,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             className="object-cover transition-transform duration-300 hover:scale-105"
             sizes="(max-width: 768px) 100vw, 50vw"
             priority
-            {...(mainImage.lqip
-              ? { placeholder: "blur", blurDataURL: mainImage.lqip }
-              : {})}
+            {...(mainImage.lqip ? { placeholder: "blur", blurDataURL: mainImage.lqip } : {})}
           />
           <div className="absolute inset-0 bg-black/0 transition-colors hover:bg-black/10" />
         </button>
@@ -81,7 +79,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             className={cn(
               "relative hidden aspect-[4/3] cursor-pointer overflow-hidden md:block",
               i === 1 && "rounded-tr-xl",
-              i === 3 && "rounded-br-xl"
+              i === 3 && "rounded-br-xl",
             )}
             onClick={() => {
               setActiveIndex(i + 1)
@@ -95,17 +93,13 @@ export function ImageGallery({ images }: ImageGalleryProps) {
               fill
               className="object-cover transition-transform duration-300 hover:scale-105"
               sizes="25vw"
-              {...(img.lqip
-                ? { placeholder: "blur", blurDataURL: img.lqip }
-                : {})}
+              {...(img.lqip ? { placeholder: "blur", blurDataURL: img.lqip } : {})}
             />
             <div className="absolute inset-0 bg-black/0 transition-colors hover:bg-black/10" />
             {/* Show remaining count on last visible thumb */}
             {i === 3 && remainingCount > 0 && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                <span className="text-lg font-semibold text-white">
-                  +{remainingCount} more
-                </span>
+                <span className="text-lg font-semibold text-white">+{remainingCount} more</span>
               </div>
             )}
           </button>
@@ -191,18 +185,12 @@ export function ImageGallery({ images }: ImageGalleryProps) {
                     "relative size-16 flex-shrink-0 overflow-hidden rounded transition-opacity",
                     i === activeIndex
                       ? "ring-2 ring-white opacity-100"
-                      : "opacity-60 hover:opacity-80"
+                      : "opacity-60 hover:opacity-80",
                   )}
                   onClick={() => setActiveIndex(i)}
                   aria-label={`Go to image ${i + 1}`}
                 >
-                  <Image
-                    src={img.url}
-                    alt={img.alt}
-                    fill
-                    className="object-cover"
-                    sizes="64px"
-                  />
+                  <Image src={img.url} alt={img.alt} fill className="object-cover" sizes="64px" />
                 </button>
               ))}
             </div>

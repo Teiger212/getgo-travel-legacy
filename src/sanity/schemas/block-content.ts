@@ -1,4 +1,4 @@
-import { defineArrayMember, defineType } from "sanity";
+import { defineArrayMember, defineType } from "sanity"
 
 export default defineType({
   title: "Block Content",
@@ -65,8 +65,7 @@ export default defineType({
           name: "url",
           type: "url",
           title: "YouTube URL",
-          validation: (Rule) =>
-            Rule.uri({ scheme: ["https"] }).required(),
+          validation: (Rule) => Rule.uri({ scheme: ["https"] }).required(),
         },
         {
           name: "title",
@@ -98,4 +97,4 @@ export default defineType({
       ],
     }),
   ],
-});
+})

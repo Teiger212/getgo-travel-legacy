@@ -1,19 +1,13 @@
 "use client"
 
-import { type ReactNode } from "react"
+import { Clock, Star } from "lucide-react"
 import Image from "next/image"
-import { Link } from "@/i18n/navigation"
-import { Star, Clock } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { useTranslations } from "next-intl"
+import type { ReactNode } from "react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Link } from "@/i18n/navigation"
 
 export interface ProductCardData {
   name: string
@@ -48,9 +42,7 @@ export function ProductCard({ item, href, meta }: ProductCardProps) {
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          {...(item.lqip
-            ? { placeholder: "blur" as const, blurDataURL: item.lqip }
-            : {})}
+          {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
         />
         {item.badge && (
           <Badge className="absolute left-3 top-3 bg-primary text-primary-foreground">
@@ -68,26 +60,20 @@ export function ProductCard({ item, href, meta }: ProductCardProps) {
           {item.rating != null && (
             <span className="flex items-center gap-1">
               <Star className="size-3.5 fill-amber-500 text-amber-500" />
-              {item.rating}{item.reviewCount != null && ` (${item.reviewCount})`}
+              {item.rating}
+              {item.reviewCount != null && ` (${item.reviewCount})`}
             </span>
           )}
           {meta}
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">
-          {item.description}
-        </p>
+        <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-sm text-muted-foreground">
-              {t("from")}{" "}
-            </span>
+            <span className="text-sm text-muted-foreground">{t("from")} </span>
             <span className="text-xl font-bold">${item.price}</span>
-            <span className="text-sm text-muted-foreground">
-              {" "}
-              {t("perGuest")}
-            </span>
+            <span className="text-sm text-muted-foreground"> {t("perGuest")}</span>
           </div>
           <Button asChild size="sm">
             <Link href={`${href}/${item.slug}`}>{t("viewDetails")}</Link>

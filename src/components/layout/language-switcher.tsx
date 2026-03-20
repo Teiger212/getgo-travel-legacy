@@ -1,15 +1,11 @@
 "use client"
 
-import { useState } from "react"
-import { useLocale } from "next-intl"
-import { usePathname, useRouter } from "@/i18n/navigation"
 import { Globe } from "lucide-react"
+import { useLocale } from "next-intl"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 const languages = [
@@ -47,7 +43,7 @@ export function LanguageSwitcher({ isTransparent = false }: LanguageSwitcherProp
             "gap-1.5",
             isTransparent
               ? "text-white hover:bg-white/10 hover:text-white"
-              : "text-foreground hover:bg-secondary"
+              : "text-foreground hover:bg-secondary",
           )}
         >
           <Globe className="size-4" />

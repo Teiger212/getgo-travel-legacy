@@ -1,18 +1,43 @@
 "use client"
 
-import { useState, useCallback, useMemo } from "react"
 import vietnamMap from "@svg-maps/vietnam"
-import { useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
-import { tourismRegions, provinceToRegion } from "@/data/regions"
+import { useCallback, useMemo, useState } from "react"
+import { provinceToRegion, tourismRegions } from "@/data/regions"
+import { useRouter } from "@/i18n/navigation"
 
 /** Province IDs that belong to the northern half (Hue and above) */
 const northProvinces = new Set([
-  "hagiang", "caobang", "laocai", "backan", "laichau", "tuyenquang",
-  "langson", "yenbai", "dienbien", "thainguyen", "bacgiang", "vinhphuc",
-  "phutho", "sonla", "quangninh", "bacninh", "hanoi", "haiduong",
-  "haiphong", "hungyen", "hoabinh", "hanam", "thaibinh", "namdinh",
-  "ninhbinh", "thanhhoa", "nghean", "hatinh", "quangbinh", "quangtri",
+  "hagiang",
+  "caobang",
+  "laocai",
+  "backan",
+  "laichau",
+  "tuyenquang",
+  "langson",
+  "yenbai",
+  "dienbien",
+  "thainguyen",
+  "bacgiang",
+  "vinhphuc",
+  "phutho",
+  "sonla",
+  "quangninh",
+  "bacninh",
+  "hanoi",
+  "haiduong",
+  "haiphong",
+  "hungyen",
+  "hoabinh",
+  "hanam",
+  "thaibinh",
+  "namdinh",
+  "ninhbinh",
+  "thanhhoa",
+  "nghean",
+  "hatinh",
+  "quangbinh",
+  "quangtri",
   "tthue",
 ])
 
@@ -32,11 +57,17 @@ export function VietnamMap({ className }: VietnamMapProps) {
 
   const locations = useMemo(
     () => (vietnamMap.locations as SvgLocation[]).filter((l) => !excluded.has(l.id)),
-    []
+    [],
   )
 
-  const northLocations = useMemo(() => locations.filter((l) => northProvinces.has(l.id)), [locations])
-  const southLocations = useMemo(() => locations.filter((l) => !northProvinces.has(l.id)), [locations])
+  const northLocations = useMemo(
+    () => locations.filter((l) => northProvinces.has(l.id)),
+    [locations],
+  )
+  const southLocations = useMemo(
+    () => locations.filter((l) => !northProvinces.has(l.id)),
+    [locations],
+  )
 
   const handleClick = useCallback(
     (provinceId: string) => {
@@ -45,7 +76,7 @@ export function VietnamMap({ className }: VietnamMapProps) {
       const region = tourismRegions.find((r) => r.id === regionId)
       if (region) router.push(region.href)
     },
-    [router]
+    [router],
   )
 
   const getFill = (provinceId: string) => {
@@ -73,9 +104,7 @@ export function VietnamMap({ className }: VietnamMapProps) {
         stroke="#DC2626"
         strokeWidth="1"
         className={
-          regionId
-            ? "cursor-pointer transition-colors duration-200"
-            : "pointer-events-none"
+          regionId ? "cursor-pointer transition-colors duration-200" : "pointer-events-none"
         }
         onMouseEnter={() => {
           if (regionId) setHoveredRegion(regionId)
@@ -83,7 +112,7 @@ export function VietnamMap({ className }: VietnamMapProps) {
         onMouseLeave={() => setHoveredRegion(null)}
         onClick={() => handleClick(location.id)}
         role={regionId ? "button" : undefined}
-        aria-label={regionId ? getRegionName(location.id) ?? undefined : undefined}
+        aria-label={regionId ? (getRegionName(location.id) ?? undefined) : undefined}
         tabIndex={regionId ? 0 : undefined}
         onKeyDown={(e) => {
           if (regionId && (e.key === "Enter" || e.key === " ")) {

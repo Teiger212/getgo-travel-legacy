@@ -1,44 +1,27 @@
+import { Check, Clock, Globe, Hotel, MapPin, Star, Users, Utensils, X } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Link } from "@/i18n/navigation"
 import { notFound } from "next/navigation"
-import {
-  Star,
-  Clock,
-  Users,
-  MapPin,
-  Globe,
-  Check,
-  X,
-  Utensils,
-  Hotel,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import {
-  TOUR_BY_SLUG_QUERY,
-  TOUR_SLUGS_QUERY,
-} from "@/sanity/lib/queries"
-import type { SanityTour } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { isSanityConfigured } from "@/sanity/lib/client"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
 import { locales } from "@/i18n/config"
+import { Link } from "@/i18n/navigation"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { isSanityConfigured } from "@/sanity/lib/client"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
+import { TOUR_BY_SLUG_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
+import type { SanityTour } from "@/sanity/types"
 
 export const revalidate = 60
 
@@ -50,9 +33,7 @@ export async function generateStaticParams() {
   })
 
   const uniqueSlugs = [...new Set((slugs ?? []).map((s) => s.slug))]
-  return locales.flatMap((locale) =>
-    uniqueSlugs.map((slug) => ({ locale, slug }))
-  )
+  return locales.flatMap((locale) => uniqueSlugs.map((slug) => ({ locale, slug })))
 }
 
 export async function generateMetadata({
@@ -204,12 +185,8 @@ export default async function TourDetailPage({
           {/* Price */}
           <div className="mt-6 flex items-baseline gap-2">
             <span className="text-sm text-neutral-500">{tc("from")}</span>
-            <span className="text-3xl font-bold text-neutral-900">
-              ${tour.price}
-            </span>
-            <span className="text-sm text-neutral-500">
-              {tour.priceNote || t("perPerson")}
-            </span>
+            <span className="text-3xl font-bold text-neutral-900">${tour.price}</span>
+            <span className="text-sm text-neutral-500">{tour.priceNote || t("perPerson")}</span>
           </div>
         </FadeIn>
 
@@ -219,18 +196,14 @@ export default async function TourDetailPage({
             {/* Description */}
             {tour.description && (
               <FadeIn direction="up">
-                <p className="text-lg leading-relaxed text-neutral-700">
-                  {tour.description}
-                </p>
+                <p className="text-lg leading-relaxed text-neutral-700">{tour.description}</p>
               </FadeIn>
             )}
 
             {/* Highlights */}
             {tour.highlights && tour.highlights.length > 0 && (
               <FadeIn direction="up">
-                <h2 className="text-2xl font-bold text-neutral-900">
-                  {t("tourHighlights")}
-                </h2>
+                <h2 className="text-2xl font-bold text-neutral-900">{t("tourHighlights")}</h2>
                 <StaggerChildren className="mt-4 grid gap-3 sm:grid-cols-2">
                   {tour.highlights.map((highlight, i) => (
                     <StaggerItem key={i}>
@@ -247,15 +220,10 @@ export default async function TourDetailPage({
             {/* Itinerary */}
             {tour.itinerary && tour.itinerary.length > 0 && (
               <FadeIn direction="up">
-                <h2 className="text-2xl font-bold text-neutral-900">
-                  {t("itinerary")}
-                </h2>
+                <h2 className="text-2xl font-bold text-neutral-900">{t("itinerary")}</h2>
                 <Accordion type="single" collapsible className="mt-4">
                   {tour.itinerary.map((day) => (
-                    <AccordionItem
-                      key={day.dayNumber}
-                      value={`day-${day.dayNumber}`}
-                    >
+                    <AccordionItem key={day.dayNumber} value={`day-${day.dayNumber}`}>
                       <AccordionTrigger className="text-left">
                         <span className="flex items-center gap-3">
                           <Badge variant="outline" className="shrink-0">
@@ -266,9 +234,7 @@ export default async function TourDetailPage({
                       </AccordionTrigger>
                       <AccordionContent>
                         {day.description && (
-                          <p className="mb-4 text-neutral-600">
-                            {day.description}
-                          </p>
+                          <p className="mb-4 text-neutral-600">{day.description}</p>
                         )}
                         <div className="flex flex-wrap gap-4 text-sm text-neutral-500">
                           {day.meals && (
@@ -350,9 +316,7 @@ export default async function TourDetailPage({
                     <Link href="/contact">{t("inquireNow")}</Link>
                   </Button>
 
-                  <p className="text-center text-xs text-neutral-500">
-                    {t("noPaymentRequired")}
-                  </p>
+                  <p className="text-center text-xs text-neutral-500">{t("noPaymentRequired")}</p>
                 </CardContent>
               </Card>
             </FadeIn>

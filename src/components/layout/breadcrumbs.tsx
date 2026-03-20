@@ -1,7 +1,5 @@
 import { Fragment } from "react"
-import { Link } from "@/i18n/navigation"
 import { JsonLd } from "@/components/json-ld"
-import { generateBreadcrumbJsonLd } from "@/lib/structured-data"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,6 +8,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { Link } from "@/i18n/navigation"
+import { generateBreadcrumbJsonLd } from "@/lib/structured-data"
 
 export interface BreadcrumbEntry {
   label: string
@@ -26,10 +26,7 @@ const BASE_URL = "https://getgotravel.com.vn"
 export function Breadcrumbs({ items, locale }: BreadcrumbsProps) {
   const jsonLdItems = items.map((item) => {
     const path = item.href ?? ""
-    const url =
-      locale === "en"
-        ? `${BASE_URL}${path}`
-        : `${BASE_URL}/${locale}${path}`
+    const url = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
     return { name: item.label, url }
   })
 

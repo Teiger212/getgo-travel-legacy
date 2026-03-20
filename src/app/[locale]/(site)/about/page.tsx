@@ -1,21 +1,20 @@
+import { Compass, Heart, ShieldCheck, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Link } from "@/i18n/navigation"
-import { ShieldCheck, Heart, Compass, Users } from "lucide-react"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { JsonLd } from "@/components/json-ld"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import { TEAM_MEMBERS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
-import type { SanityTeamMember, SanitySiteSettings } from "@/sanity/types"
-import { urlFor } from "@/sanity/lib/image"
-import { getIcon } from "@/lib/icon-map"
-import { setRequestLocale } from "next-intl/server"
-import { getTranslations } from "next-intl/server"
+import { Link } from "@/i18n/navigation"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { JsonLd } from "@/components/json-ld"
+import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd } from "@/lib/structured-data"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
+import { SITE_SETTINGS_QUERY, TEAM_MEMBERS_QUERY } from "@/sanity/lib/queries"
+import type { SanitySiteSettings, SanityTeamMember } from "@/sanity/types"
 
 export const revalidate = 60
 
@@ -121,11 +120,7 @@ const fallbackStats = [
   { value: "5.0/5", label: "TripAdvisor Rating" },
 ]
 
-export default async function AboutPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -158,19 +153,16 @@ export default async function AboutPage({
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <Breadcrumbs
-            items={[
-              { label: nt("home"), href: "/" },
-              { label: nt("about") },
-            ]}
+            items={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
             locale={locale}
           />
           <FadeIn direction="up">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            {t("heroTitle")}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600">
-            {t("heroDescription")}
-          </p>
+            <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
+              {t("heroTitle")}
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600">
+              {t("heroDescription")}
+            </p>
           </FadeIn>
         </div>
       </section>
@@ -184,21 +176,24 @@ export default async function AboutPage({
                 {t("ourStory")}
               </h2>
               <div className="mt-6 space-y-4 text-neutral-600 leading-relaxed">
-                <p>
-                  {t("storyParagraph1")}
-                </p>
-                <p>
-                  {t("storyParagraph2")}
-                </p>
-                <p>
-                  {t("storyParagraph3")}
-                </p>
+                <p>{t("storyParagraph1")}</p>
+                <p>{t("storyParagraph2")}</p>
+                <p>{t("storyParagraph3")}</p>
               </div>
             </FadeIn>
-            <FadeIn direction="left" delay={0.2} className="relative aspect-[4/3] overflow-hidden rounded-xl">
+            <FadeIn
+              direction="left"
+              delay={0.2}
+              className="relative aspect-[4/3] overflow-hidden rounded-xl"
+            >
               {settings?.aboutImage ? (
                 <Image
-                  src={urlFor(settings.aboutImage).width(800).height(600).auto("format").quality(80).url()}
+                  src={urlFor(settings.aboutImage)
+                    .width(800)
+                    .height(600)
+                    .auto("format")
+                    .quality(80)
+                    .url()}
                   alt={t("ourStory")}
                   fill
                   className="object-cover"
@@ -219,12 +214,13 @@ export default async function AboutPage({
       {/* Trust Stats */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <StaggerChildren staggerDelay={0.15} className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerChildren
+            staggerDelay={0.15}
+            className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4"
+          >
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <p className="text-4xl font-bold text-neutral-900">
-                  {stat.value}
-                </p>
+                <p className="text-4xl font-bold text-neutral-900">{stat.value}</p>
                 <p className="mt-2 text-sm text-neutral-500">{stat.label}</p>
               </StaggerItem>
             ))}
@@ -293,7 +289,10 @@ export default async function AboutPage({
               {t("meetTheTeamDescription")}
             </p>
           </FadeIn>
-          <StaggerChildren staggerDelay={0.15} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerChildren
+            staggerDelay={0.15}
+            className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {team
               ? team.map((member) => (
                   <div key={member._id} className="text-center">
@@ -305,7 +304,9 @@ export default async function AboutPage({
                           fill
                           className="object-cover"
                           sizes="128px"
-                          {...(member.photoLqip ? { placeholder: "blur" as const, blurDataURL: member.photoLqip } : {})}
+                          {...(member.photoLqip
+                            ? { placeholder: "blur" as const, blurDataURL: member.photoLqip }
+                            : {})}
                         />
                       </div>
                     ) : (
@@ -313,13 +314,9 @@ export default async function AboutPage({
                         {tc("photo")}
                       </div>
                     )}
-                    <h3 className="mt-4 text-base font-semibold text-neutral-900">
-                      {member.name}
-                    </h3>
+                    <h3 className="mt-4 text-base font-semibold text-neutral-900">{member.name}</h3>
                     <p className="text-sm text-primary">{member.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                      {member.bio}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{member.bio}</p>
                   </div>
                 ))
               : fallbackTeam.map((member) => (
@@ -327,13 +324,9 @@ export default async function AboutPage({
                     <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
                       {tc("photo")}
                     </div>
-                    <h3 className="mt-4 text-base font-semibold text-neutral-900">
-                      {member.name}
-                    </h3>
+                    <h3 className="mt-4 text-base font-semibold text-neutral-900">{member.name}</h3>
                     <p className="text-sm text-primary">{member.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                      {member.bio}
-                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{member.bio}</p>
                   </div>
                 ))}
           </StaggerChildren>
@@ -343,12 +336,8 @@ export default async function AboutPage({
       {/* CTA */}
       <section className="bg-neutral-50 py-16 sm:py-24">
         <FadeIn direction="up" className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
-            {t("ctaTitle")}
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-            {t("ctaDescription")}
-          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-neutral-900">{t("ctaTitle")}</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">{t("ctaDescription")}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
               <Link href="/contact">{t("ctaTitle")}</Link>

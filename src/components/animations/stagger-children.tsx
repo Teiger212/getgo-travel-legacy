@@ -1,7 +1,7 @@
 "use client"
 
-import { type ReactNode } from "react"
 import { motion, type Variants } from "framer-motion"
+import type { ReactNode } from "react"
 
 type Direction = "up" | "down" | "left" | "right" | "none"
 
@@ -53,7 +53,7 @@ export function StaggerChildren({
     },
   }
 
-  const itemVariants: Variants = {
+  const _itemVariants: Variants = {
     hidden: {
       opacity: 0,
       x: offset.x * distance,

@@ -1,10 +1,12 @@
 "use client"
 
-import { useSearchParams, useRouter, usePathname } from "next/navigation"
+import { ArrowUpDown, SlidersHorizontal } from "lucide-react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { VisuallyHidden } from "radix-ui"
 import { useCallback, useMemo } from "react"
-import { SlidersHorizontal, ArrowUpDown } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Select,
   SelectContent,
@@ -12,15 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
-import { VisuallyHidden } from "radix-ui"
-import { useTranslations } from "next-intl"
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
 export type SortOption = "price-asc" | "price-desc" | "rating" | "name"
 export type DurationFilter = "all" | "day" | "overnight" | "multi"
@@ -51,7 +45,7 @@ function parseLocation(filter: LocationFilter, location?: string): boolean {
 }
 
 export function useFilteredCruises<
-  T extends { price: number; rating?: number; name: string; duration: string; location?: string }
+  T extends { price: number; rating?: number; name: string; duration: string; location?: string },
 >(cruises: T[]) {
   const searchParams = useSearchParams()
   const sort = (searchParams.get("sort") as SortOption) ?? "rating"
@@ -80,10 +74,7 @@ export function useFilteredCruises<
   }, [cruises, sort, duration, rating, location])
 }
 
-export function CruiseFilters({
-  totalCount,
-  filteredCount,
-}: CruiseFiltersProps) {
+export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps) {
   const t = useTranslations("cruises")
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -110,7 +101,7 @@ export function CruiseFilters({
         scroll: false,
       })
     },
-    [searchParams, router, pathname]
+    [searchParams, router, pathname],
   )
 
   const clearFilters = useCallback(() => {
@@ -139,10 +130,7 @@ export function CruiseFilters({
         <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
           {t("duration")}
         </label>
-        <Select
-          value={duration}
-          onValueChange={(v) => setParam("duration", v)}
-        >
+        <Select value={duration} onValueChange={(v) => setParam("duration", v)}>
           <SelectTrigger className="h-12 w-full text-sm">
             <SelectValue />
           </SelectTrigger>
@@ -209,7 +197,11 @@ export function CruiseFilters({
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="!gap-0 !rounded-t-2xl !p-0" showCloseButton={false}>
+          <SheetContent
+            side="bottom"
+            className="!gap-0 !rounded-t-2xl !p-0"
+            showCloseButton={false}
+          >
             <VisuallyHidden.Root>
               <SheetTitle>{t("filterCruises")}</SheetTitle>
             </VisuallyHidden.Root>
@@ -257,10 +249,7 @@ export function CruiseFilters({
           </SelectContent>
         </Select>
 
-        <Select
-          value={duration}
-          onValueChange={(v) => setParam("duration", v)}
-        >
+        <Select value={duration} onValueChange={(v) => setParam("duration", v)}>
           <SelectTrigger className="h-11 w-[180px]">
             <SelectValue placeholder={t("duration")} />
           </SelectTrigger>
@@ -311,15 +300,11 @@ export function CruiseFilters({
         )}
 
         {/* Results count */}
-        <span className="ml-auto text-sm text-muted-foreground">
-          {resultsText}
-        </span>
+        <span className="ml-auto text-sm text-muted-foreground">{resultsText}</span>
       </div>
 
       {/* Mobile results count */}
-      <p className="mt-3 text-center text-sm text-muted-foreground md:hidden">
-        {resultsText}
-      </p>
+      <p className="mt-3 text-center text-sm text-muted-foreground md:hidden">{resultsText}</p>
     </div>
   )
 }
