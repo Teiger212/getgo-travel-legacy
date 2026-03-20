@@ -87,11 +87,14 @@ export const tourismRegions: TourismRegion[] = [
   },
 ]
 
-/** Region IDs that belong to the northern half (Hue and above) */
-export const northRegionIds = new Set(["halong", "hanoi", "sapa", "ninhbinh", "hue"])
+/** Region IDs by geographic section */
+export const northRegionIds = new Set(["halong", "hanoi", "sapa", "ninhbinh"])
+export const centralRegionIds = new Set(["hue", "hoian", "centralHighlands"])
+export const southRegionIds = new Set(["hochiminh", "mekong"])
 
 export const northRegions = tourismRegions.filter((r) => northRegionIds.has(r.id))
-export const southRegions = tourismRegions.filter((r) => !northRegionIds.has(r.id))
+export const centralRegions = tourismRegions.filter((r) => centralRegionIds.has(r.id))
+export const southRegions = tourismRegions.filter((r) => southRegionIds.has(r.id))
 
 /** Lookup: province ID → tourism region ID */
 export const provinceToRegion: Record<string, string> = {}

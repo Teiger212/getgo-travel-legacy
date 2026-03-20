@@ -123,9 +123,6 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
 
         {/* Map Section */}
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl">{t("mapTitle")}</h2>
-          <p className="mt-2 text-neutral-600">{t("mapSubtitle")}</p>
-
           {/* Desktop: Interactive SVG map */}
           <div className="mt-8 hidden lg:block">
             <VietnamMap />

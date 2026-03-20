@@ -58,6 +58,9 @@ docs/
 # MCP config
 .mcp.json
 
+# Generated map PNGs (only webp served)
+public/images/map/**/*.png
+
 # Misc
 __pycache__/
 *.pyc
