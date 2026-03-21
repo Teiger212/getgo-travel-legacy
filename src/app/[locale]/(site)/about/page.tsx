@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
-import { JsonLd } from "@/components/json-ld"
+import { JsonLdScript } from "next-seo"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,6 +11,7 @@ import { Link } from "@/i18n/navigation"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd } from "@/lib/structured-data"
+
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { SITE_SETTINGS_QUERY, TEAM_MEMBERS_QUERY } from "@/sanity/lib/queries"
@@ -147,7 +148,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main>
-      <JsonLd data={generateOrganizationJsonLd()} />
+      <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
 
       {/* Hero */}
       <section className="py-16 sm:py-24">

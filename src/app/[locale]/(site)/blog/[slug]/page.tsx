@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations"
-import { JsonLd } from "@/components/json-ld"
+import { ArticleJsonLd } from "next-seo"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/portable-text"
 import { Badge } from "@/components/ui/badge"
@@ -12,7 +12,6 @@ import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -132,7 +131,22 @@ export default async function BlogPostPage({
 
   return (
     <main className="py-16 sm:py-24">
-      {post && <JsonLd data={generateArticleJsonLd(post, imageUrl, locale)} />}
+      {post && (
+        <ArticleJsonLd
+          type="Article"
+          headline={post.title}
+          description={post.excerpt}
+          url={
+            locale === "en"
+              ? `https://getgotravel.com.vn/blog/${post.slug}`
+              : `https://getgotravel.com.vn/${locale}/blog/${post.slug}`
+          }
+          datePublished={post.publishedAt}
+          author={{ name: post.author?.name ?? post.authorName ?? "GetGo Travel" }}
+          publisher={{ name: "GetGo Travel", url: "https://getgotravel.com.vn" }}
+          image={imageUrl ?? undefined}
+        />
+      )}
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[

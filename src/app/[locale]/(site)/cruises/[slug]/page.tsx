@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations"
 import { ImageGallery } from "@/components/cruise/image-gallery"
-import { JsonLd } from "@/components/json-ld"
+import { JsonLdScript } from "next-seo"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/portable-text"
 import {
@@ -527,7 +527,10 @@ export default async function CruiseDetailPage({
 
   return (
     <main className="py-16 sm:py-24">
-      <JsonLd data={generateTourProductJsonLd(cruise as SanityCruise, locale)} />
+      <JsonLdScript
+        data={generateTourProductJsonLd(cruise as SanityCruise, locale)}
+        scriptKey="tourist-trip"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[

@@ -2,7 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations"
-import { JsonLd } from "@/components/json-ld"
+import { LocalBusinessJsonLd } from "next-seo"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { generateLocalBusinessJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
@@ -141,7 +140,34 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <JsonLd data={generateLocalBusinessJsonLd()} />
+      <LocalBusinessJsonLd
+        type="TravelAgency"
+        name="GetGo Travel"
+        url="https://getgotravel.com.vn"
+        email="info@getgotravel.com"
+        telephone="+84-862-522-029"
+        address={{
+          streetAddress: "17D Hang Da",
+          addressLocality: "Hoan Kiem, Hanoi",
+          addressCountry: "VN",
+        }}
+        geo={{ latitude: 21.0285, longitude: 105.8542 }}
+        openingHoursSpecification={{
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "08:00",
+          closes: "22:00",
+        }}
+        priceRange="$$"
+        aggregateRating={{ ratingValue: 5.0, ratingCount: 500, bestRating: 5 }}
+      />
       <main className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs

@@ -1,4 +1,4 @@
-import type { SanityBlogPost, SanityCruise } from "@/sanity/types"
+import type { SanityCruise } from "@/sanity/types"
 
 const BASE_URL = "https://getgotravel.com.vn"
 
@@ -15,6 +15,11 @@ const ORGANIZATION = {
   },
 }
 
+/**
+ * TravelAgency schema — not supported by next-seo's OrganizationJsonLd
+ * (which only accepts "Organization" | "OnlineStore").
+ * Render via `<JsonLdScript>` from next-seo.
+ */
 export function generateOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -40,6 +45,10 @@ export function generateOrganizationJsonLd() {
   }
 }
 
+/**
+ * WebSite schema — no dedicated next-seo component.
+ * Render via `<JsonLdScript>` from next-seo.
+ */
 export function generateWebSiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -60,6 +69,10 @@ export function generateWebSiteJsonLd() {
   }
 }
 
+/**
+ * TouristTrip schema — not supported by next-seo (no TouristTripJsonLd).
+ * Render via `<JsonLdScript>` from next-seo.
+ */
 export function generateTourProductJsonLd(cruise: SanityCruise, locale: string) {
   const url =
     locale === "en"
@@ -103,91 +116,5 @@ export function generateTourProductJsonLd(cruise: SanityCruise, locale: string) 
           name: day.dayTitle,
         })) ?? [],
     },
-  }
-}
-
-export function generateArticleJsonLd(
-  post: SanityBlogPost,
-  imageUrl: string | null,
-  locale: string,
-) {
-  const url =
-    locale === "en" ? `${BASE_URL}/blog/${post.slug}` : `${BASE_URL}/${locale}/blog/${post.slug}`
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt,
-    url,
-    datePublished: post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: post.author?.name ?? post.authorName ?? "GetGo Travel",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "GetGo Travel",
-      url: BASE_URL,
-    },
-    ...(imageUrl && { image: imageUrl }),
-  }
-}
-
-export function generateLocalBusinessJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    name: ORGANIZATION.name,
-    url: ORGANIZATION.url,
-    email: ORGANIZATION.email,
-    telephone: ORGANIZATION.telephone,
-    address: ORGANIZATION.address,
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "08:00",
-      closes: "22:00",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 21.0285,
-      longitude: 105.8542,
-    },
-    priceRange: "$$",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5.0",
-      bestRating: "5",
-      ratingCount: "500",
-    },
-  }
-}
-
-export function generateBreadcrumbJsonLd(items: { name: string; url: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  }
-}
-
-export function generateFAQPageJsonLd(faqs: { question: string; answer: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
   }
 }

@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
-import { JsonLd } from "@/components/json-ld"
+import { JsonLdScript } from "next-seo"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -203,8 +203,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="-mt-16">
-      <JsonLd data={generateOrganizationJsonLd()} />
-      <JsonLd data={generateWebSiteJsonLd()} />
+      <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
+      <JsonLdScript data={generateWebSiteJsonLd()} scriptKey="website" />
 
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center px-4">
