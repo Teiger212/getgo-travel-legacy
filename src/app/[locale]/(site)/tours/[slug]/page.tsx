@@ -24,7 +24,6 @@ import { urlFor } from "@/sanity/lib/image"
 import { TOUR_BY_SLUG_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
 
-export const revalidate = 60
 
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({

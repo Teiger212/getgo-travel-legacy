@@ -4,7 +4,7 @@ import { client, isSanityConfigured } from "./client"
 export async function sanityFetch<T>({
   query,
   params = {},
-  revalidate = 60,
+  revalidate = false,
   tags = [],
 }: {
   query: string

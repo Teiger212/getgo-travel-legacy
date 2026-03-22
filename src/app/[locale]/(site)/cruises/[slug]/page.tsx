@@ -30,7 +30,6 @@ import { urlFor } from "@/sanity/lib/image"
 import { CRUISE_BY_SLUG_QUERY, CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
-export const revalidate = 60
 
 const bookingFeatureIcons = [Ship, Utensils, MapPin, Anchor]
 

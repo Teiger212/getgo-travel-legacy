@@ -12,7 +12,6 @@ import { urlFor } from "@/sanity/lib/image"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
-export const revalidate = 60
 
 export async function generateMetadata({
   params,

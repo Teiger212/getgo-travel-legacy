@@ -28,7 +28,6 @@ import {
 } from "@/sanity/lib/queries"
 import type { SanityCruise, SanitySiteSettings, SanityTestimonial } from "@/sanity/types"
 
-export const revalidate = 60
 
 export async function generateMetadata({
   params,

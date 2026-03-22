@@ -15,7 +15,6 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
 
-export const revalidate = 60
 
 export async function generateMetadata({
   params,
