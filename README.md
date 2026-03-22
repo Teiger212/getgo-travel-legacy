@@ -1,6 +1,6 @@
 # GetGo Travel
 
-Vietnam travel agency website helping international travelers discover, compare, and book cruises, tours, and travel packages across Vietnam.
+Vietnam travel agency website -- helping international travelers discover, compare, and confidently book cruises, tours, and travel experiences across Vietnam.
 
 ## Quick Start
 
@@ -15,73 +15,70 @@ Vietnam travel agency website helping international travelers discover, compare,
 git clone https://github.com/your-org/getgo-travel.git
 cd getgo-travel
 npm install
-cp .env.example .env.local    # Fill in Sanity credentials (required for CMS content)
+cp .env.example .env.local
+# Fill in Sanity env vars (required for CMS content)
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to see the site.
 
-Sanity Studio is available at [http://localhost:3000/studio](http://localhost:3000/studio).
-
 ## Tech Stack
 
 | Category | Technology | Purpose |
 |---|---|---|
-| Framework | Next.js 16 (App Router) | SSR, file-based routing, React Server Components |
-| UI | React 19, TypeScript 5 | Component library, type safety |
-| Styling | Tailwind CSS 4 (OKLch color system) | Utility-first CSS |
-| Components | shadcn/ui (Radix UI) | Accessible, composable UI primitives |
-| CMS | Sanity v3 (Studio at `/studio`) | Structured content, GROQ queries, real-time preview |
-| i18n | next-intl | 5 locales (en, vi, zh, ko, ja), URL prefix strategy |
-| Animation | Framer Motion | Declarative scroll and transition animations |
-| Forms | React Hook Form + Zod | Form handling and schema validation |
-| SEO | next-seo | JSON-LD structured data, Open Graph, Twitter Cards |
-| Testing | Playwright | End-to-end browser testing |
-| Code Quality | Biome | Unified formatter + linter (replaced ESLint) |
-| Images | sharp | Image optimization, LQIP placeholder generation |
-| Typography | Plus Jakarta Sans | Primary typeface via `next/font/google` |
-| Icons | Lucide React | Icon library |
-| Carousel | Embla Carousel | Slider/carousel component |
-| Maps | @svg-maps/vietnam | SVG regional boundaries for interactive map |
-| Dates | date-fns | Date manipulation utilities |
+| Framework | [Next.js](https://nextjs.org/) 16 (App Router) | SSR, static generation, file-based routing |
+| UI | [React](https://react.dev/) 19, [TypeScript](https://www.typescriptlang.org/) 5 | Component library and type safety |
+| Styling | [Tailwind CSS](https://tailwindcss.com/) 4 (OKLch color system) | Utility-first CSS |
+| Components | [shadcn/ui](https://ui.shadcn.com/) (Radix UI primitives) | Accessible, composable UI components |
+| CMS | [Sanity](https://www.sanity.io/) v3 | Structured content, Studio at `/studio`, GROQ queries, draft preview |
+| i18n | [next-intl](https://next-intl-docs.vercel.app/) | 5 locales (en, vi, zh, ko, ja) with URL prefix strategy |
+| Animation | [Framer Motion](https://www.framer.com/motion/) | Declarative animations and scroll effects |
+| Forms | [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) | Form handling and schema validation |
+| Carousel | [Embla Carousel](https://www.embla-carousel.com/) | Image galleries and sliders |
+| SEO | [next-seo](https://github.com/garmeeh/next-seo) | JSON-LD, Open Graph, Twitter Cards |
+| Testing | [Playwright](https://playwright.dev/) | End-to-end browser testing |
+| Code Quality | [Biome](https://biomejs.dev/) | Unified linter and formatter (replaced ESLint) |
+| Image Processing | [sharp](https://sharp.pixelplumbing.com/) | Image optimization, LQIP generation |
+| Icons | [Lucide React](https://lucide.dev/) | Icon library |
+| Typography | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | Primary typeface via `next/font/google` |
 
 ## Project Structure
 
 ```
 src/
   app/
-    [locale]/(site)/           # Locale-aware pages
-      cruises/                 # Cruise listings + [slug] detail
-      tours/                   # Tour listings + [slug] detail
-      blog/                    # Blog posts + [slug] detail
-      explore/                 # Interactive Vietnam map
-      about/                   # About page
-      contact/                 # Contact form
-    api/                       # API routes (draft mode, revalidation)
-    studio/                    # Sanity Studio
+    [locale]/(site)/             # Locale-aware pages
+      cruises/                   # Cruise listings + [slug] detail
+      tours/                     # Tour listings + [slug] detail
+      blog/                      # Blog posts + [slug] detail
+      explore/                   # Interactive Vietnam map
+      about/                     # About page
+      contact/                   # Contact form
+    api/                         # API routes (draft mode, revalidation)
+    studio/                      # Sanity Studio
   components/
-    animations/                # Framer Motion (FadeIn, StaggerChildren)
-    cruise/                    # Cruise-specific (filters, grid, gallery)
-    tour/                      # Tour-specific (grid, card)
-    explore/                   # Map components
-    layout/                    # Header, footer, nav, breadcrumbs
-    shared/                    # Reusable (ProductCard, StaggerGrid)
-    ui/                        # shadcn/ui primitives
+    animations/                  # Framer Motion (FadeIn, StaggerChildren)
+    cruise/                      # Cruise-specific (filters, grid, gallery)
+    tour/                        # Tour-specific (grid, card)
+    explore/                     # Map components
+    layout/                      # Header, footer, nav, breadcrumbs
+    shared/                      # Reusable (ProductCard, StaggerGrid)
+    ui/                          # shadcn/ui primitives
   sanity/
-    schemas/                   # Content type definitions
-    lib/                       # Client, queries, fetch, image helpers
-  i18n/                        # Routing, navigation, request config
-  lib/                         # Utilities (cn, icon-map, structured-data)
-  data/                        # Static data (regions, map manifest)
-messages/                      # Translation files (en, vi, zh, ko, ja)
-scripts/                       # Build scripts (map generation, audits)
-docs/                          # Design documentation
-.planning/                     # GSD workflow artifacts
+    schemas/                     # Content type definitions
+    lib/                         # Client, queries, fetch, image helpers
+  i18n/                          # Routing, navigation, request config
+  lib/                           # Utilities (cn, icon-map, structured-data)
+  data/                          # Static data (regions, map manifest)
+messages/                        # Translation files (en, vi, zh, ko, ja)
+scripts/                         # Build scripts (map generation, etc.)
+docs/                            # Design documentation
+.planning/                       # GSD workflow artifacts
 ```
 
 ## Commands
 
-| Command | Description |
+| Command | Purpose |
 |---|---|
 | `npm run dev` | Start dev server (port 3000) |
 | `npm run build` | Production build (type-checks + generates static pages) |
@@ -98,62 +95,61 @@ docs/                          # Design documentation
 
 Copy `.env.example` to `.env.local` and fill in your values.
 
-| Variable | Service | Required | Description |
-|---|---|---|---|
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity | Yes | Project ID from sanity.io/manage |
-| `NEXT_PUBLIC_SANITY_DATASET` | Sanity | Yes | Dataset name (default: `production`) |
-| `SANITY_API_TOKEN` | Sanity | Yes | API token for server-side queries |
-| `NEXT_PUBLIC_SANITY_API_VERSION` | Sanity | Yes | API version (default: `2024-01-01`) |
-| `SANITY_PREVIEW_SECRET` | Sanity | No | Secret for draft mode preview |
-| `SANITY_REVALIDATE_SECRET` | Sanity | No | Webhook secret for cache revalidation |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Analytics | No | Google Analytics 4 Measurement ID |
-| `NEXT_PUBLIC_SITE_URL` | Site | No | Public URL (default: `http://localhost:3000`) |
-| `ZOHO_CLIENT_ID` | Zoho | No | CRM integration (deferred) |
-| `ZOHO_CLIENT_SECRET` | Zoho | No | CRM integration (deferred) |
-| `ZOHO_REFRESH_TOKEN` | Zoho | No | CRM integration (deferred) |
+| Variable | Required | Purpose |
+|---|---|---|
+| **Sanity CMS** | | |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Yes | Sanity project ID (from sanity.io/manage) |
+| `NEXT_PUBLIC_SANITY_DATASET` | Yes | Dataset name (default: `production`) |
+| `SANITY_API_TOKEN` | Yes | API token for server-side queries |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Yes | API version (default: `2024-01-01`) |
+| `SANITY_PREVIEW_SECRET` | No | Secret for draft mode preview |
+| `SANITY_REVALIDATE_SECRET` | No | Secret for webhook-triggered revalidation |
+| **Analytics** | | |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | No | Google Analytics 4 measurement ID |
+| **AI** | | |
+| `GOOGLE_API_KEY` | No | Google AI Studio API key |
+| **Site Config** | | |
+| `NEXT_PUBLIC_SITE_URL` | No | Public URL (default: `http://localhost:3000`) |
+
+Note: Zoho CRM variables exist in `.env.example` but the integration is deferred pending business decisions.
 
 ## Development Workflow
 
-This project uses **Claude Code** with the **GSD (Get Shit Done) workflow** for structured task execution. See `CLAUDE.md` for available GSD commands.
+This project uses [Claude Code](https://claude.ai/claude-code) with the **GSD (Get Shit Done)** workflow for structured task execution. See `CLAUDE.md` for available commands.
 
 Key tooling:
 
-- **Biome** for linting and formatting (not ESLint). Run `npm run lint` and `npm run format`.
-- **Playwright** for E2E testing. Run `npx playwright test`.
-- **Sanity Studio** at `/studio` for content management, with MCP server integration for Claude Code.
-- **TypeGen** regenerates TypeScript types from Sanity schemas: `npm run typegen`.
+- **Biome** for linting and formatting (not ESLint)
+- **Playwright** for E2E testing
+- **Sanity MCP server** for content management integration
 
-### Where to find things
+For detailed coding conventions, do-not rules, and architectural patterns, see **[CLAUDE.md](./CLAUDE.md)**.
 
-| What | Where |
-|---|---|
-| Coding conventions, do-not rules, detailed patterns | [`CLAUDE.md`](CLAUDE.md) |
-| Brand guidelines, design principles, color palette | [`docs/DESIGN.md`](docs/DESIGN.md) |
-| Project roadmap, execution state | [`.planning/`](.planning/) |
-| Translation files | [`messages/`](messages/) |
-| Sanity schema definitions | [`src/sanity/schemas/`](src/sanity/schemas/) |
+For brand guidelines, design principles, and color palette, see **[docs/DESIGN.md](./docs/DESIGN.md)**.
+
+For project roadmap and current state, see **[.planning/](./.planning/)**.
 
 ## Architecture Decisions
 
 ### Why Next.js 16 (App Router)?
 
-Server-side rendering is critical for SEO -- travel searches drive organic traffic. The App Router provides React Server Components for fast initial loads, built-in image optimization for cruise photography, and file-based routing that scales cleanly as we add pages and content types.
+Server-side rendering is critical for SEO -- travel searches drive organic traffic. The App Router provides React Server Components for fast initial loads, built-in image optimization for cruise photography, and file-based routing that scales cleanly as we add detail pages, booking flows, and blog content.
 
 ### Why shadcn/ui?
 
-Unlike a component library you install as a dependency, shadcn/ui copies components directly into your codebase. This gives full control over styling and behavior -- important for a brand with an editorial + organic design aesthetic. Components are built on Radix UI primitives, so accessibility is handled correctly from the start.
+Unlike a component library you install as a dependency, shadcn/ui copies components directly into your codebase. This gives full control over styling and behavior -- important for a brand with an editorial + organic design aesthetic that doesn't fit a generic component library's look. Components are built on Radix UI primitives, so accessibility is handled correctly from the start.
 
 ### Why Sanity.io?
 
-Cruise and tour content changes frequently -- pricing, availability, seasonal itineraries, and partner updates. Sanity provides a structured content model with per-locale translations, GROQ queries for flexible data fetching, and real-time preview via draft mode. The Studio runs at `/studio` within the app, and content is typed via auto-generated TypeScript interfaces (`npm run typegen`).
+Travel content changes frequently -- pricing, availability, seasonal itineraries, and partner updates. Sanity provides a structured content model with per-locale translations (5 languages), a Studio UI at `/studio` for content editing, GROQ queries for flexible data fetching, and draft mode for real-time content preview before publishing.
 
 ### Why next-intl?
 
-The site serves 5 locales (en, vi, zh, ko, ja) with URL prefix strategy -- English has no prefix, others get `/vi/`, `/zh/`, etc. next-intl integrates cleanly with the App Router, supports both server and client components, and handles locale-aware routing, metadata generation, and static param generation.
+Five-locale i18n (en, vi, zh, ko, ja) with a URL prefix strategy (`/vi/`, `/zh/`, etc., English unprefixed). next-intl integrates cleanly with Next.js App Router, supporting both server and client components, with locale-aware routing and metadata generation.
 
 ### Why Biome?
 
-Biome replaced ESLint and Prettier as a single, faster tool for both linting and formatting. One config file (`biome.json`), consistent rules, and significantly faster execution.
+Replaced ESLint and Prettier with a single tool that handles both linting and formatting. Biome is significantly faster, requires a single configuration file, and provides consistent behavior without the complexity of managing ESLint plugins and Prettier conflicts.
 
 ### Why Mobile-First?
 
@@ -161,14 +157,14 @@ Analytics from competing travel sites show 60-70% of Ha Long Bay cruise searches
 
 ## Key Conventions
 
-These are the most common gotchas for new developers. See [`CLAUDE.md`](CLAUDE.md) for the full list.
+These are the most critical gotchas for new developers. See **[CLAUDE.md](./CLAUDE.md)** for the full list.
 
-- Use `Link`, `useRouter`, `usePathname` from `@/i18n/navigation` -- NOT from `next/link` or `next/navigation`
-- Use `proxy.ts` for middleware (NOT `middleware.ts`) -- Next.js 16 convention
-- Always "Ha Long" (two words, capitalized) and "travelers/guests" (not "tourists/customers")
+- Use `Link`, `useRouter`, `usePathname` from `@/i18n/navigation` -- **not** from `next/link` or `next/navigation`
+- Use `proxy.ts` for middleware -- **not** `middleware.ts` (Next.js 16 convention)
+- Always "Ha Long" (two words, capitalized) -- never "Halong" or "Ha long"
+- Always "travelers/guests" -- never "tourists/customers"
 - Light mode only -- no dark mode styles
-- All pages must call `setRequestLocale(locale)` before rendering
-- Metadata must use `export async function generateMetadata()` (never `export const metadata`)
+- All page components must call `setRequestLocale(locale)` before rendering
 
 ## License
 
