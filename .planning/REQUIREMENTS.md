@@ -48,7 +48,7 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 - [ ] **INFR-01**: blogPost Sanity schema migrated from per-locale docs to parent+child translation pattern
 - [x] **INFR-02**: Testing foundation in place — Vitest + Testing Library covering critical paths (Sanity fetch, i18n routing, utilities, key components)
 - [ ] **INFR-03**: CI/CD pipeline via GitHub Actions — lint (Biome), typecheck (tsc), test (Vitest), build (next build)
-- [ ] **INFR-04**: Locale-aware 404 page within [locale] segment respects current locale context
+- [x] **INFR-04**: Locale-aware 404 page within [locale] segment respects current locale context
 
 ## v2 Requirements
 

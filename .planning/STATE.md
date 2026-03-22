@@ -3,12 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-22T17:48:49.021Z"
+stopped_at: Completed 01-ci-cd-infrastructure-foundation/01-03-PLAN.md
+last_updated: "2026-03-22T18:27:42.425Z"
 progress:
   total_phases: 9
   completed_phases: 1
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # STATE.md — GetGo Travel
@@ -16,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-22
 **Session:** Phase 01 Plan 01 execution
-**Stopped at:** Completed 01-ci-cd-infrastructure-foundation/01-01-PLAN.md
+**Stopped at:** Completed 01-ci-cd-infrastructure-foundation/01-03-PLAN.md
 
 ---
 
 ## Current Position
 
 Phase: 01 (ci-cd-infrastructure-foundation) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 
 ## Phase Status
 
@@ -78,6 +79,17 @@ Plan: 2 of 3
 - New Phase 7 "Blog Infrastructure" added: categories, reading time, JSON-LD (moved from old Phase 5)
 - REQUIREMENTS.md: PROD-03 description updated to booking stub + content audit; INFR-01 phase label updated
 - Total phases: 7
+
+**2026-03-23 — Phase 01 Plan 03 execution**
+
+- Created locale-aware 404 page at `src/app/[locale]/not-found.tsx` with header-based locale detection
+- Added catch-all `[locale]/(site)/[...slug]/page.tsx` to trigger locale not-found boundary for unmatched routes
+- Fixed pre-existing bug: root `not-found.tsx` used `@/i18n/navigation` Link (requires IntlContext) — changed to `next/link`
+- Added notFound translations to all 5 locale files (en, vi, zh, ko, ja)
+- 4 E2E tests passing: English/Vietnamese/Korean 404 content + homepage navigation
+- Decision: not-found.tsx at `[locale]/` level (not inside route group) — App Router boundary scope requires this
+- Decision: special files (not-found.tsx) must read locale from X-NEXT-INTL-LOCALE header, params unavailable
+- INFR-04 requirement marked complete
 
 ---
 

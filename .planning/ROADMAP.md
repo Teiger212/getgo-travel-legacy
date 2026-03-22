@@ -11,7 +11,7 @@
 | # | Phase | Requirements | Status |
 |---|-------|-------------|--------|
 | 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Not Started |
-| 1 | CI/CD + Infrastructure Foundation | INFR-02, INFR-03, INFR-04 | Not Started |
+| 1 | 2/3 | In Progress|  |
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Not Started |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
@@ -104,12 +104,12 @@ Fix MEDIUM-severity convention gaps:
 
 **Requirements covered:** INFR-02, INFR-03, INFR-04
 
-**Plans:** 3 plans
+**Plans:** 2/3 plans executed
 
 Plans:
 - [x] 01-01-PLAN.md — Vitest testing foundation + unit tests (INFR-02)
 - [ ] 01-02-PLAN.md — GitHub Actions CI pipeline + Dependabot (INFR-03)
-- [ ] 01-03-PLAN.md — Locale-aware 404 page (INFR-04)
+- [x] 01-03-PLAN.md — Locale-aware 404 page (INFR-04)
 
 ### Success Criteria
 - A PR with a TypeScript error cannot merge — CI blocks it before review
