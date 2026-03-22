@@ -1,7 +1,7 @@
+import Link from "next/link"
 import { Compass } from "lucide-react"
 import type { Metadata } from "next"
 import { Button } from "@/components/ui/button"
-import { Link } from "@/i18n/navigation"
 
 export const metadata: Metadata = {
   title: "Page Not Found | GetGo Travel",

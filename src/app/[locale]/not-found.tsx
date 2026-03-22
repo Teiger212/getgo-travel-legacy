@@ -1,28 +1,20 @@
+import { headers } from "next/headers"
 import { Compass } from "lucide-react"
-import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
+import { locales, type Locale } from "@/i18n/config"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
-  const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("notFound")
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-  }
+async function getLocaleFromHeaders(): Promise<Locale> {
+  const headersList = await headers()
+  const locale = headersList.get("X-NEXT-INTL-LOCALE") as Locale | null
+  return locale && locales.includes(locale) ? locale : "en"
 }
 
-export default async function NotFound({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
+export default async function NotFound() {
+  const locale = await getLocaleFromHeaders()
   setRequestLocale(locale)
-
-  const t = await getTranslations("notFound")
+  const t = await getTranslations({ locale, namespace: "notFound" })
 
   return (
     <main className="flex min-h-[70vh] items-center justify-center px-4">
