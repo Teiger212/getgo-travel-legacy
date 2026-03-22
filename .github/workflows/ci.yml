@@ -19,28 +19,8 @@ env:
   NEXT_PUBLIC_SITE_URL: "https://getgotravel.com.vn"
 
 jobs:
-  install:
-    name: Install
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: "npm"
-      - name: Cache node_modules
-        id: cache-modules
-        uses: actions/cache@v5
-        with:
-          path: node_modules
-          key: modules-v2-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Install dependencies
-        if: steps.cache-modules.outputs.cache-hit != 'true'
-        run: npm ci --include=optional
-
   lint:
     name: Biome Lint
-    needs: [install]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -48,16 +28,11 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
-      - name: Restore node_modules
-        uses: actions/cache@v5
-        with:
-          path: node_modules
-          key: modules-v2-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
       - run: npm run lint
 
   typecheck:
     name: TypeScript Check
-    needs: [install]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -65,11 +40,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
-      - name: Restore node_modules
-        uses: actions/cache@v5
-        with:
-          path: node_modules
-          key: modules-v2-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
       - run: npx tsc --noEmit
 
   test:
@@ -82,11 +53,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
-      - name: Restore node_modules
-        uses: actions/cache@v5
-        with:
-          path: node_modules
-          key: modules-v2-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
       - run: npm run test:coverage -- --reporter=verbose
       - name: Upload coverage
         if: always()
@@ -105,11 +72,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
-      - name: Restore node_modules
-        uses: actions/cache@v5
-        with:
-          path: node_modules
-          key: modules-v2-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
       - name: Cache Next.js build
         uses: actions/cache@v5
         with:
@@ -136,11 +99,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
-      - name: Restore node_modules
-        uses: actions/cache@v5
-        with:
-          path: node_modules
-          key: modules-v2-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
       - name: Cache Playwright browsers
         id: playwright-cache
         uses: actions/cache@v5
