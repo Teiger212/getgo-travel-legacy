@@ -61,6 +61,46 @@ docs/
 # Generated map PNGs (only webp served)
 public/images/map/**/*.png
 
+# AI tool skill directories
+.adal/
+.agent/
+.agents/
+.augment/
+.codebuddy/
+.commandcode/
+.continue/
+.cortex/
+.crush/
+.factory/
+.goose/
+.iflow/
+.junie/
+.kilocode/
+.kiro/
+.kode/
+.mcpjam/
+.mux/
+.neovate/
+.openhands/
+.pi/
+.pochi/
+.qoder/
+.qwen/
+.roo/
+.trae/
+.vibe/
+.windsurf/
+.zencoder/
+.claude/skills/
+skills/
+skills-lock.json
+
+# Transcripts
+.transcripts/
+
+# Backups
+*.tar.gz
+
 # Misc
 __pycache__/
 *.pyc
