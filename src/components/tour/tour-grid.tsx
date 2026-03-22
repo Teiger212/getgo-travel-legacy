@@ -33,10 +33,12 @@ const REGIONS = [
   "halong",
   "hanoi",
   "sapa",
+  "northeast",
   "ninhbinh",
   "hue",
   "hoian",
   "centralHighlands",
+  "southCoast",
   "hochiminh",
   "mekong",
 ] as const
