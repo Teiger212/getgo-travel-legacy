@@ -279,6 +279,12 @@ End-to-end review of all pages in production-like build. Fix any visual regressi
 
 ### Plans
 
+#### Plan 7.0 — Blog Rendering Fix (static-to-dynamic error)
+Fix blog `[slug]` page "Page changed from static to dynamic at runtime, reason: headers" error. Root cause: `sanityFetch()` calls `draftMode()`/`headers()` unconditionally, but blog pages are SSG. With 0 blog posts, `generateStaticParams` returns empty, so on-demand runtime rendering triggers the conflict. Fix: create `sanityFetchStatic()` (no `draftMode()` call) for SSG pages, or add `export const dynamic = 'force-dynamic'` to blog `[slug]/page.tsx`. Re-enable skipped E2E test `smoke.spec.ts:103` ("blog post page loads via navigation"). Research: `.planning/quick/260323-blog-static-dynamic/RESEARCH.md`.
+
+#### Plan 7.3 — Empty-State Handling for Sanity-Backed Pages
+Add consistent "no results found" empty states for all Sanity-backed listing and detail pages. Currently, pages with 0 CMS results either show broken layouts, hardcoded fallback content, or crash (blog detail). Surfaced by the blog static-to-dynamic error (Plan 7.0) but applies to all content types. Audit all pages that call `sanityFetch`: cruises listing, tours listing, blog listing, blog detail, cruise detail, tour detail, explore. For listings: show a friendly empty state with illustration/message. For detail pages: return `notFound()` gracefully when slug doesn't match any content.
+
 #### Plan 7.1 — Blog Categories + Filtering
 Add `categories` array field to the `blogPost` parent schema. Implement category filter on the blog listing page (matching the region filter pattern on tours). Update GROQ queries to support category-filtered listing.
 
@@ -286,6 +292,10 @@ Add `categories` array field to the `blogPost` parent schema. Implement category
 Add `readingTime` computed field (word count / 200, rounded) — computed at query time or render time, not stored in CMS. Ensure blog detail pages have correct JSON-LD (`BlogPosting` schema) for SEO: `headline`, `datePublished`, `dateModified`, `author`, `image`. Verify ISR revalidation works for `blogPostTranslation` documents after Phase 5 migration.
 
 ### Success Criteria
+- Blog detail page renders without static-to-dynamic runtime error (with or without blog posts in Sanity)
+- E2E test "blog post page loads via navigation" passes (currently skipped)
+- All listing pages (cruises, tours, blog) show a user-friendly empty state when Sanity returns 0 results
+- All detail pages return 404 gracefully when a slug doesn't match any CMS content
 - Blog listing page shows category filters that correctly filter posts
 - Each blog post detail page displays an estimated reading time
 - Google Rich Results Test returns valid `BlogPosting` structured data on blog detail pages

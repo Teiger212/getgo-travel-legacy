@@ -107,7 +107,7 @@ Plan: Not started
 - 11 regions exist (expanded from 9 on 2026-03-22): includes `northeast` and `southCoast`.
 - Blog migration (INFR-01 / Phase 5.1) must be done before blog content volume exceeds ~10 posts — currently low risk.
 - `bestFor` tags (PROD-02) require translations in all 5 locale files — set aside time for translation coordination.
-- Blog detail E2E test skipped (2026-03-23): 0 blog posts in Sanity causes Next.js "static to dynamic at runtime" error. `sanityFetch` calls `draftMode()`/`headers()` on SSG pages with no pre-rendered params. Fix needed in Phase 7 (Blog Infrastructure): either add `export const dynamic = "force-dynamic"` to blog `[slug]/page.tsx`, or add empty-state handling for all Sanity-backed pages.
+- Blog detail E2E test skipped (2026-03-23): 0 blog posts → SSG page never pre-rendered → `sanityFetch`'s `draftMode()` call triggers static-to-dynamic error at runtime. Fix tracked as Plan 7.0 in ROADMAP.md. Research: `.planning/quick/260323-blog-static-dynamic/RESEARCH.md`.
 
 ---
 *STATE.md initialized: 2026-03-22*
