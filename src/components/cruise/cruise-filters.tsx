@@ -1,7 +1,8 @@
 "use client"
 
 import { ArrowUpDown, SlidersHorizontal } from "lucide-react"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { VisuallyHidden } from "radix-ui"
 import { useCallback, useMemo } from "react"

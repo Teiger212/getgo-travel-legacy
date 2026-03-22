@@ -1,7 +1,8 @@
 "use client"
 
 import { ArrowUpDown, Loader2, MapPin, SlidersHorizontal } from "lucide-react"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
