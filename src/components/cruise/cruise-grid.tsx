@@ -4,6 +4,7 @@ import { MapPin, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Suspense } from "react"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { useFilteredCruises } from "@/hooks/use-filtered-cruises"
 import { CruiseFilters } from "./cruise-filters"
@@ -67,7 +68,7 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
 
 export function CruiseGrid({ cruises }: CruiseGridProps) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<ProductGridSkeleton />}>
       <CruiseGridInner cruises={cruises} />
     </Suspense>
   )

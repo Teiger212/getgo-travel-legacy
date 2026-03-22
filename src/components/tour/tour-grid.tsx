@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl"
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -352,7 +353,7 @@ export function TourGrid({
   locale: string
 }) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<ProductGridSkeleton />}>
       <TourGridInner initialTours={initialTours} totalCount={totalCount} locale={locale} />
     </Suspense>
   )
