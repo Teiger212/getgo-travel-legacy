@@ -61,12 +61,16 @@ Address HIGH-severity architecture and maintainability issues:
 9. **Split oversized files:** Break `cruises/[slug]/page.tsx` (780 lines) and `vietnam-map.tsx` (579 lines) into focused sub-components
 10. **Consolidate region data:** Single source for region/province definitions used by map, tours filter, and region cards
 11. **Fix sitemap:** Add tour detail pages, explore page, and any other missing routes
+12. **Switch to on-demand ISR:** Change default `revalidate` from `60` → `3600` in `sanityFetch`, switch webhook from `revalidatePath()` → `revalidateTag()`, remove `export const revalidate = 60` from all 10 page files. Eliminates ~2M+ unnecessary origin hits/day.
+13. **Extract `useFilteredCruises` hook** from `cruise-filters.tsx` to its own file
+14. **Move misplaced files:** `analytics.tsx` → `layout/`, `portable-text.tsx` → `shared/`, `lib/i18n-metadata.ts` → `i18n/metadata.ts`
+15. **Remove unused remote pattern:** `api.getgotravel.com.vn` from `next.config.ts` (nothing references it)
 
 #### Plan 0.3 — Convention Alignment (QUAL-03)
 Fix MEDIUM-severity convention gaps:
 1. **Extract all hardcoded English:** image-gallery strings, cruise-grid strings, loading.tsx, "Day {number}" in tour itinerary — all to translation files across 5 locales
 2. **Replace `<img>` with `next/image`** in `portable-text.tsx`
-3. **Add Suspense skeletons:** Replace `fallback={null}` with loading skeletons in grid wrappers
+3. **Add Suspense skeletons:** Replace `fallback={null}` with loading skeletons in grid wrappers; add Suspense boundaries around below-fold homepage sections (testimonials, stats) for streaming
 4. **Fix explore over-fetching:** Query for featured tours instead of fetching all then `.slice(0, 3)`
 5. **Fix duplicate `"haiduong"` province ID** in region data
 6. **Fix `about/page.tsx` `blurDataURL={undefined as string}`** — proper null check
@@ -84,11 +88,13 @@ Fix MEDIUM-severity convention gaps:
 - `BaseProduct` type exists with cruise/tour discriminated union; `ProductCard` accepts it
 - `npm run lint` returns 0 errors
 - `npx tsc --noEmit` passes with no `as string` casts on LQIP data
-- Editing a `cruiseTranslation` in Sanity triggers revalidation of `/cruises` pages
+- Editing a `cruiseTranslation` in Sanity triggers tag-based revalidation (not path-based)
+- No `export const revalidate = 60` in any page file — caching controlled by `sanityFetch` + webhook
 - YouTube embeds render in blog posts (CSP `frame-src` allows them)
 - Server action validates `locale` against known locale list before query execution
 - Sitemap includes all tour detail pages and `/explore`
 - No nested `<main>` elements in rendered HTML
+- `api.getgotravel.com.vn` not referenced anywhere in the codebase
 
 ---
 
