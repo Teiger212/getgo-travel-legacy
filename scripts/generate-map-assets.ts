@@ -218,6 +218,10 @@ const REGION_THUMBNAILS: { id: string; prompt: string }[] = [
     prompt: `A small watercolor vignette of Sapa: sweeping terraced rice paddies cascading down a steep mountainside, rendered as rhythmic curving parallel lines in alternating viridian green and golden-ochre washes. Misty indigo mountain peaks dissolve into wet-on-wet atmospheric washes in the background. A few tiny traditional houses with dark roofs nestle in a valley fold. The terraces dominate the composition with their hypnotic layered pattern. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
   },
   {
+    id: "northeast",
+    prompt: `A small watercolor vignette of Northeast Vietnam: the majestic Ban Gioc waterfall cascading in wide tiers over dark limestone ledges, white water left as negative paper with cerulean spray mist rising at the base. Lush tropical forest in deep viridian and sap green clings to the karst cliffs on either side. A traditional bamboo raft floats on the turquoise pool below the falls, a tiny figure with a conical hat providing scale. Distant layered mountain ridges fade into atmospheric indigo wet-on-wet washes suggesting the remote frontier landscape. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
     id: "ninhbinh",
     prompt: `A small watercolor vignette of Ninh Binh: a traditional wooden sampan boat gliding through still water that perfectly mirrors the tall limestone karst cliffs on either side, creating a symmetrical reflection composition. The water is rendered in transparent teal wash, the karsts in layered grey-green and raw umber. Bright green rice paddies peek through a gap between the cliffs. A single figure with a conical hat paddles the sampan. Tam Coc valley atmosphere — serene and enclosed. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
   },
@@ -232,6 +236,10 @@ const REGION_THUMBNAILS: { id: string; prompt: string }[] = [
   {
     id: "centralHighlands",
     prompt: `A small watercolor vignette of the Central Highlands: a dramatic multi-tiered waterfall cascading down dark basalt rocks, the white water left as negative paper with cerulean mist spray at the base. Surrounding lush tropical forest rendered in deep sap green and viridian wet-on-wet washes. Rich terracotta volcanic red soil visible on an exposed bank. Coffee plant branches with red berries frame one edge. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "southCoast",
+    prompt: `A small watercolor vignette of Vietnam's South Coast: a sweeping crescent of white sand beach curving around a turquoise bay, the sand rendered as bare warm-toned paper with the faintest raw sienna wash. Several traditional round basket boats (thung chai) dot the nearshore shallows in burnt umber ink. Coconut palms lean from a rocky headland in loose sap-green brushstrokes. In the background, green-forested islands rise from the sea in layered cerulean atmospheric perspective. Warm golden tropical light bathes the entire scene. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
   },
   {
     id: "hochiminh",
@@ -257,6 +265,10 @@ const REGION_THUMBNAILS_SQUARE: { id: string; prompt: string }[] = [
     prompt: `A small watercolor vignette of Sapa in square 1:1 composition — the scene fills a perfect square canvas. Sweeping terraced rice paddies cascading down a steep mountainside, rendered as rhythmic curving parallel lines in alternating viridian green and golden-ochre washes. Misty indigo mountain peaks dissolve into wet-on-wet atmospheric washes in the background. A few tiny traditional houses with dark roofs nestle in a valley fold. The terraces dominate the composition with their hypnotic layered pattern. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
   },
   {
+    id: "northeast",
+    prompt: `A small watercolor vignette of Northeast Vietnam in square 1:1 composition — the scene fills a perfect square canvas. The majestic Ban Gioc waterfall cascading in wide tiers over dark limestone ledges, white water left as negative paper with cerulean spray mist rising at the base. Lush tropical forest in deep viridian and sap green clings to the karst cliffs on either side. A traditional bamboo raft floats on the turquoise pool below the falls, a tiny figure with a conical hat providing scale. Distant layered mountain ridges fade into atmospheric indigo wet-on-wet washes suggesting the remote frontier landscape. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
     id: "ninhbinh",
     prompt: `A small watercolor vignette of Ninh Binh in square 1:1 composition — the scene fills a perfect square canvas. A traditional wooden sampan boat gliding through still water that perfectly mirrors the tall limestone karst cliffs on either side, creating a symmetrical reflection composition. The water is rendered in transparent teal wash, the karsts in layered grey-green and raw umber. Bright green rice paddies peek through a gap between the cliffs. A single figure with a conical hat paddles the sampan. Tam Coc valley atmosphere — serene and enclosed. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
   },
@@ -271,6 +283,10 @@ const REGION_THUMBNAILS_SQUARE: { id: string; prompt: string }[] = [
   {
     id: "centralHighlands",
     prompt: `A small watercolor vignette of the Central Highlands in square 1:1 composition — the scene fills a perfect square canvas. A dramatic multi-tiered waterfall cascading down dark basalt rocks, the white water left as negative paper with cerulean mist spray at the base. Surrounding lush tropical forest rendered in deep sap green and viridian wet-on-wet washes. Rich terracotta volcanic red soil visible on an exposed bank. Coffee plant branches with red berries frame one edge. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "southCoast",
+    prompt: `A small watercolor vignette of Vietnam's South Coast in square 1:1 composition — the scene fills a perfect square canvas. A sweeping crescent of white sand beach curving around a turquoise bay, the sand rendered as bare warm-toned paper with the faintest raw sienna wash. Several traditional round basket boats (thung chai) dot the nearshore shallows in burnt umber ink. Coconut palms lean from a rocky headland in loose sap-green brushstrokes. In the background, green-forested islands rise from the sea in layered cerulean atmospheric perspective. Warm golden tropical light bathes the entire scene. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
   },
   {
     id: "hochiminh",
