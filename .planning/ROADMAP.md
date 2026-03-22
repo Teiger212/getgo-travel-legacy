@@ -1,7 +1,7 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
-**Granularity:** standard (5–8 phases, 3–5 plans each)
+**Granularity:** standard (5-8 phases, 3-5 plans each)
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
 ---
@@ -43,7 +43,7 @@ Fix all 11 bugs found across audits:
 5. **CSP vulnerability:** Remove `'unsafe-eval'` from production CSP; add `frame-src` for YouTube embeds
 6. **GROQ injection risk:** Validate `locale` and `region` params in server action `fetchTours` before passing to queries (allowlist against known values)
 7. **Blog dates:** Replace hardcoded `"en-US"` locale in date formatting with page locale
-8. **`not-found.tsx`:** Fix `next/link` import → `@/i18n/navigation`, replace `export const metadata` with `generateMetadata()`, extract English strings to translations
+8. **`not-found.tsx`:** Fix `next/link` import -> `@/i18n/navigation`, replace `export const metadata` with `generateMetadata()`, extract English strings to translations
 9. **`error.tsx`:** Extract hardcoded English strings to translation files
 10. **Blog slugs query:** Fix `BLOG_SLUGS_QUERY` to include language filter, preventing duplicate `generateStaticParams` entries
 11. **Nested `<main>`:** Remove `<main>` from site layout OR from individual pages — not both
@@ -51,7 +51,7 @@ Fix all 11 bugs found across audits:
 #### Plan 0.2 — Architecture & DRY (QUAL-02)
 Address HIGH-severity architecture and maintainability issues:
 1. **Create Product abstraction:** Define `BaseProduct` type (discriminated union: cruise | tour) with shared fields. Create mapper functions (`sanityTourToProduct`, `sanityCruiseToProduct`) so `ProductCard` receives a typed product, not raw Sanity shapes. This is the foundation for adding Packages later.
-2. **Set up `sanity-typegen`:** Auto-generate TypeScript types from Sanity schemas + GROQ queries. Eliminates manual type maintenance and prevents schema↔type drift. Create separate list and detail type interfaces.
+2. **Set up `sanity-typegen`:** Auto-generate TypeScript types from Sanity schemas + GROQ queries. Eliminates manual type maintenance and prevents schema<->type drift. Create separate list and detail type interfaces.
 3. **Extract `getCanonicalUrl()` and `BASE_URL`:** Single source of truth in `src/lib/i18n-metadata.ts`, replace 18+ hardcoded domain strings
 4. **Consolidate configuration:** Single `navLinks` array, single `revalidate` constant, single contact email source
 5. **Extract fallback data:** Move 745 lines of hardcoded fallback objects to `src/data/fallback-*.ts` with a coherent strategy (fallback OR 404, not both)
@@ -61,9 +61,9 @@ Address HIGH-severity architecture and maintainability issues:
 9. **Split oversized files:** Break `cruises/[slug]/page.tsx` (780 lines) and `vietnam-map.tsx` (579 lines) into focused sub-components
 10. **Consolidate region data:** Single source for region/province definitions used by map, tours filter, and region cards
 11. **Fix sitemap:** Add tour detail pages, explore page, and any other missing routes
-12. **Switch to on-demand ISR:** Change default `revalidate` from `60` → `3600` in `sanityFetch`, switch webhook from `revalidatePath()` → `revalidateTag()`, remove `export const revalidate = 60` from all 10 page files. Eliminates ~2M+ unnecessary origin hits/day.
+12. **Switch to on-demand ISR:** Change default `revalidate` from `60` -> `3600` in `sanityFetch`, switch webhook from `revalidatePath()` -> `revalidateTag()`, remove `export const revalidate = 60` from all 10 page files. Eliminates ~2M+ unnecessary origin hits/day.
 13. **Extract `useFilteredCruises` hook** from `cruise-filters.tsx` to its own file
-14. **Move misplaced files:** `analytics.tsx` → `layout/`, `portable-text.tsx` → `shared/`, `lib/i18n-metadata.ts` → `i18n/metadata.ts`
+14. **Move misplaced files:** `analytics.tsx` -> `layout/`, `portable-text.tsx` -> `shared/`, `lib/i18n-metadata.ts` -> `i18n/metadata.ts`
 15. **Remove unused remote pattern:** `api.getgotravel.com.vn` from `next.config.ts` (nothing references it)
 
 #### Plan 0.3 — Convention Alignment (QUAL-03)
@@ -104,18 +104,12 @@ Fix MEDIUM-severity convention gaps:
 
 **Requirements covered:** INFR-02, INFR-03, INFR-04
 
-### Plans
+**Plans:** 3 plans
 
-#### Plan 1.1 — GitHub Actions CI Pipeline (INFR-03)
-Set up `.github/workflows/ci.yml` with five jobs in dependency order: Biome lint → `tsc --noEmit` → Vitest unit tests → `next build` → Playwright E2E smoke. PR triggers on all branches; E2E smoke run only on pushes to `main`. Cache `node_modules` and `.next/cache` via `actions/cache`. Playwright uses Chromium only for CI speed.
-
-#### Plan 1.2 — Vitest + Playwright Testing Foundation (INFR-02)
-**Unit tests:** Install Vitest + `@testing-library/react` v16 + `msw` v2. Configure `vitest.config.ts` for Next.js App Router (jsdom environment, path aliases). Write initial test coverage for: `sanityFetch` utility (mock fetch), `i18n/navigation` routing helpers, `cn` utility, and one smoke test per key component (ProductCard, FadeIn). Add `npm run test` and `npm run test:coverage` scripts.
-
-**E2E tests:** Configure `playwright.config.ts` for the project (baseURL: localhost:3000, Chromium only, webServer auto-start). Write initial E2E smoke tests: homepage loads with correct title across locales, cruise listing renders cards, navigation works, locale switching preserves path. Add `npm run test:e2e` script. Playwright is already installed as a dev dependency with Chromium browser.
-
-#### Plan 1.3 — Locale-Aware 404 Page (INFR-04)
-Create `src/app/[locale]/(site)/not-found.tsx` that calls `setRequestLocale(locale)` and renders a translated 404 page within the locale segment. Add `notFound` translations to all 5 `messages/{locale}.json` files. Verify that `/vi/nonexistent` serves a Vietnamese 404 and `/en/nonexistent` serves English.
+Plans:
+- [ ] 01-01-PLAN.md — Vitest testing foundation + unit tests (INFR-02)
+- [ ] 01-02-PLAN.md — GitHub Actions CI pipeline + Dependabot (INFR-03)
+- [ ] 01-03-PLAN.md — Locale-aware 404 page (INFR-04)
 
 ### Success Criteria
 - A PR with a TypeScript error cannot merge — CI blocks it before review
@@ -152,14 +146,14 @@ Add logo asset to header and navigation. Wire to home route via `Link` from `@/i
 - DESIGN.md and CLAUDE.md describe a Vietnam travel agency with Ha Long Bay cruises as a product category
 - The cruises page, Ha Long Bay landing page, and all cruise product content retain their Ha Long Bay references unchanged
 - A non-technical observer reviewing all pages at 375px mobile finds no broken layouts or truncated content
-- All tap targets on mobile detail pages measure ≥44px height
+- All tap targets on mobile detail pages measure >=44px height
 - The site logo renders correctly in both transparent and solid header states
 
 ---
 
 ## Phase 3: Explore / Interactive Map (Complete)
 
-**Rationale:** Already in progress on the current branch (`feature/explore-interactive-map`). The core map interaction is being built; this phase completes it to launch quality with full accessibility, performance hardening, and end-to-end region → product deep-linking. Completing this now prevents branch staleness and merges a high-value discovery feature.
+**Rationale:** Already in progress on the current branch (`feature/explore-interactive-map`). The core map interaction is being built; this phase completes it to launch quality with full accessibility, performance hardening, and end-to-end region -> product deep-linking. Completing this now prevents branch staleness and merges a high-value discovery feature.
 
 **Requirements covered:** EXPL-01, EXPL-02, EXPL-03
 
@@ -168,7 +162,7 @@ Add logo asset to header and navigation. Wire to home route via `Link` from `@/i
 #### Plan 3.1 — Map Interaction Completeness (EXPL-01)
 Complete the Vietnam SVG map region selection flow. Each of the 11 regions (`northeast`, `southCoast`, etc.) must be individually selectable with clear visual feedback (hover, active, selected states). Region drill-down panel shows region name, description, thumbnail image, and a count of available tours + cruises. Map state is URL-driven (`?region=northeast`) for shareable links and browser back/forward support.
 
-#### Plan 3.2 — Region → Product Deep-Link (EXPL-02)
+#### Plan 3.2 — Region -> Product Deep-Link (EXPL-02)
 Clicking "See tours in [region]" or "See cruises in [region]" from the region detail panel navigates to `/tours?region=northeast` or `/cruises?region=northeast` and pre-applies the region filter. Verify the filter is active on arrival and the listing shows only matching products. Ensure this works for both tours and cruises (two separate product types with separate listing pages).
 
 #### Plan 3.3 — SEO Markup + Performance (EXPL-03)
@@ -289,7 +283,7 @@ End-to-end review of all pages in production-like build. Fix any visual regressi
 Add `categories` array field to the `blogPost` parent schema. Implement category filter on the blog listing page (matching the region filter pattern on tours). Update GROQ queries to support category-filtered listing.
 
 #### Plan 7.2 — Reading Time + JSON-LD
-Add `readingTime` computed field (word count ÷ 200, rounded) — computed at query time or render time, not stored in CMS. Ensure blog detail pages have correct JSON-LD (`BlogPosting` schema) for SEO: `headline`, `datePublished`, `dateModified`, `author`, `image`. Verify ISR revalidation works for `blogPostTranslation` documents after Phase 5 migration.
+Add `readingTime` computed field (word count / 200, rounded) — computed at query time or render time, not stored in CMS. Ensure blog detail pages have correct JSON-LD (`BlogPosting` schema) for SEO: `headline`, `datePublished`, `dateModified`, `author`, `image`. Verify ISR revalidation works for `blogPostTranslation` documents after Phase 5 migration.
 
 ### Success Criteria
 - Blog listing page shows category filters that correctly filter posts
@@ -306,9 +300,9 @@ Add `readingTime` computed field (word count ÷ 200, rounded) — computed at qu
 | QUAL-01 | 0 | 0.1 |
 | QUAL-02 | 0 | 0.2 |
 | QUAL-03 | 0 | 0.3 |
-| INFR-02 | 1 | 1.2 |
-| INFR-03 | 1 | 1.1 |
-| INFR-04 | 1 | 1.3 |
+| INFR-02 | 1 | 01-01 |
+| INFR-03 | 1 | 01-02 |
+| INFR-04 | 1 | 01-03 |
 | REPO-01 | 2 | 2.1 |
 | REPO-02 | 2 | 2.1 |
 | DSGN-01 | 2 | 2.2 |
@@ -326,7 +320,7 @@ Add `readingTime` computed field (word count ÷ 200, rounded) — computed at qu
 | INFR-01 | 6 | 6.1 |
 | DSGN-05 | 7 | 7.1 |
 
-**Coverage:** 21 / 21 (100%) ✓
+**Coverage:** 21 / 21 (100%)
 
 ---
 
@@ -336,7 +330,7 @@ Add `readingTime` computed field (word count ÷ 200, rounded) — computed at qu
 1. **CI/CD second (Phase 1)** — Gate prevents regressions in all subsequent high-velocity phases. The 404 page is a quick win.
 2. **Repositioning + design third (Phase 2)** — Brand identity and visual consistency must be correct before new pages/features launch. Polish woven in early so it benefits all later phases.
 3. **Explore map fourth (Phase 3)** — Already in progress on the active branch. Completing it prevents branch staleness and merges a foundational discovery feature.
-4. **Product enhancements fifth (Phase 4)** — Self-contained CMS + UI additions. Builds on stable pages from Phases 0–3.
+4. **Product enhancements fifth (Phase 4)** — Self-contained CMS + UI additions. Builds on stable pages from Phases 0-3.
 5. **Content sourcing sixth (Phase 5)** — Ingest new tours/destinations from external source. Schema is stable after Phase 4. Details TBD when user provides source.
 6. **Blog schema migration seventh (Phase 6)** — Last legacy content type. Benefits from stable CI. Scoped to migration only.
 7. **Homepage hero eighth (Phase 7)** — Creative/visual work benefits from all other pages being in final state. Highest design iteration risk.
@@ -381,12 +375,12 @@ External skills augment the GSD workflow at specific points. Use these during `/
 The recommended skill sequence during each phase:
 
 ```
-Discussion:    /grill-me → /write-prd → /prd-to-issues
+Discussion:    /grill-me -> /write-prd -> /prd-to-issues
 Planning:      /gsd:plan-phase (uses /plan internally)
 Before build:  /impeccable:critique (evaluate current state)
 Execution:     /gsd:execute-phase (uses /tdd where applicable)
                /impeccable:frontend-design (new components)
-After build:   /impeccable:normalize → /impeccable:adapt → /impeccable:polish
+After build:   /impeccable:normalize -> /impeccable:adapt -> /impeccable:polish
                /impeccable:clarify (copy review)
                /impeccable:harden (edge cases)
 Phase end:     /impeccable:audit (comprehensive check on final phase only)
@@ -395,4 +389,4 @@ Architecture:  /improve-architecture (when patterns emerge across phases)
 
 ---
 *Roadmap created: 2026-03-22*
-*Last updated: 2026-03-22 — Phase 0 code quality sweep added, Phase 5 content sourcing added, phases renumbered 0-8, skill integration guide with subagent recommendations*
+*Last updated: 2026-03-23 — Phase 1 plans finalized (01-01, 01-02, 01-03)*
