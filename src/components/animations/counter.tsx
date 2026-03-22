@@ -39,6 +39,7 @@ export function Counter({
       return
     }
 
+    let rafId = 0
     const timeout = setTimeout(() => {
       const startTime = performance.now()
 
@@ -50,14 +51,17 @@ export function Counter({
         setCount(Math.round(eased * target))
 
         if (progress < 1) {
-          requestAnimationFrame(update)
+          rafId = requestAnimationFrame(update)
         }
       }
 
-      requestAnimationFrame(update)
+      rafId = requestAnimationFrame(update)
     }, delay * 1000)
 
-    return () => clearTimeout(timeout)
+    return () => {
+      clearTimeout(timeout)
+      cancelAnimationFrame(rafId)
+    }
   }, [isInView, target, duration, delay])
 
   return (
