@@ -18,11 +18,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
-  title: "GetGo Travel | Ha Long Bay Cruises",
-  description:
-    "Discover unforgettable Ha Long Bay cruise tours. Compare trusted vessels, explore stunning limestone karsts, and book your perfect Vietnam cruise experience with GetGo Travel.",
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(BASE_URL),
+  }
 }
 
 export default async function LocaleLayout({
