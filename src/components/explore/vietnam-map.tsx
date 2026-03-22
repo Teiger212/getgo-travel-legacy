@@ -163,10 +163,12 @@ const regionColors: Record<string, { fill: string; hover: string }> = {
   halong: { fill: "#99f6e4", hover: "#5eead4" },
   hanoi: { fill: "#fde68a", hover: "#fcd34d" },
   sapa: { fill: "#a7f3d0", hover: "#6ee7b7" },
+  northeast: { fill: "#fecaca", hover: "#fca5a5" },
   ninhbinh: { fill: "#bfdbfe", hover: "#93bbfd" },
   hue: { fill: "#c7d2fe", hover: "#a5b4fc" },
   hoian: { fill: "#fbcfe8", hover: "#f9a8d4" },
   centralHighlands: { fill: "#d9f99d", hover: "#bef264" },
+  southCoast: { fill: "#e9d5ff", hover: "#d8b4fe" },
   hochiminh: { fill: "#fed7aa", hover: "#fdba74" },
   mekong: { fill: "#a5f3fc", hover: "#67e8f9" },
 }
