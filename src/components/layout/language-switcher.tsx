@@ -53,6 +53,7 @@ export function LanguageSwitcher({ isTransparent = false }: LanguageSwitcherProp
       <PopoverContent align="end" className="w-44 p-1">
         {languages.map((lang) => (
           <button
+            type="button"
             key={lang.code}
             onClick={() => onSelectLocale(lang.code)}
             className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-sm transition-colors hover:bg-secondary ${

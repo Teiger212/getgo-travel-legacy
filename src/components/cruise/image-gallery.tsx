@@ -53,6 +53,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
       <div className="grid grid-cols-1 gap-2 md:grid-cols-4 md:grid-rows-2">
         {/* Main image */}
         <button
+          type="button"
           className="relative col-span-1 row-span-2 aspect-[4/3] cursor-pointer overflow-hidden rounded-l-xl md:col-span-2"
           onClick={() => {
             setActiveIndex(0)
@@ -75,6 +76,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
         {/* Thumbnail images */}
         {thumbImages.map((img, i) => (
           <button
+            type="button"
             key={i}
             className={cn(
               "relative hidden aspect-[4/3] cursor-pointer overflow-hidden md:block",
@@ -107,6 +109,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
 
         {/* Mobile: Show all button */}
         <button
+          type="button"
           className="flex items-center justify-center gap-2 rounded-lg border border-border bg-muted py-3 text-sm font-medium text-muted-foreground md:hidden"
           onClick={() => {
             setActiveIndex(0)
@@ -180,6 +183,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             <div className="absolute bottom-4 flex gap-2 overflow-x-auto rounded-lg bg-black/60 p-2">
               {images.map((img, i) => (
                 <button
+                  type="button"
                   key={i}
                   className={cn(
                     "relative size-16 flex-shrink-0 overflow-hidden rounded transition-opacity",

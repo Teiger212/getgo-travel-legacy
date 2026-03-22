@@ -163,6 +163,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
               <span className="text-lg font-semibold">{t("filterCruises")}</span>
               {activeCount > 0 && (
                 <button
+                  type="button"
                   onClick={clearFilters}
                   className="text-sm font-medium text-teal-700 active:text-teal-900"
                 >
