@@ -22,7 +22,7 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 
 - [ ] **PROD-01**: Cruise detail pages include inclusions/exclusions section (parity with tour detail pages)
 - [ ] **PROD-02**: Product cards display "Best for" traveler type tags (Sanity field + rendered badge)
-- [ ] **PROD-03**: Cruise cabin type selection logic and UI/UX is complete and functional
+- [ ] **PROD-03**: Cruise booking stub UI (date picker, guest count, cabin type selector) implemented as placeholder — no backend wiring; booking flow is v2 (BOOK-01). Cruise CMS content completeness audited: all cruises have photos, cabin photos, and descriptions in Sanity.
 
 ### Design & UX
 
@@ -84,32 +84,34 @@ Explicitly excluded. Documented to prevent scope creep.
 
 Which phases cover which requirements. Updated during roadmap creation.
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| REPO-01 | — | Pending |
-| REPO-02 | — | Pending |
-| EXPL-01 | — | Pending |
-| EXPL-02 | — | Pending |
-| EXPL-03 | — | Pending |
-| PROD-01 | — | Pending |
-| PROD-02 | — | Pending |
-| PROD-03 | — | Pending |
-| DSGN-01 | — | Pending |
-| DSGN-02 | — | Pending |
-| DSGN-03 | — | Pending |
-| DSGN-04 | — | Pending |
-| DSGN-05 | — | Pending |
-| DSGN-06 | — | Pending |
-| INFR-01 | — | Pending |
-| INFR-02 | — | Pending |
-| INFR-03 | — | Pending |
-| INFR-04 | — | Pending |
+| Requirement | Phase | Plan | Status |
+|-------------|-------|------|--------|
+| REPO-01 | 2 — Repositioning + Design | 2.1 | Pending |
+| REPO-02 | 2 — Repositioning + Design | 2.1 | Pending |
+| EXPL-01 | 3 — Explore / Interactive Map | 3.1 | In Progress |
+| EXPL-02 | 3 — Explore / Interactive Map | 3.2 | In Progress |
+| EXPL-03 | 3 — Explore / Interactive Map | 3.3 | In Progress |
+| PROD-01 | 4 — Product Enhancements | 4.1 | Pending |
+| PROD-02 | 4 — Product Enhancements | 4.2 | Pending |
+| PROD-03 | 4 — Product Enhancements | 4.3 | Pending |
+| DSGN-01 | 2 — Repositioning + Design | 2.2 | Pending |
+| DSGN-02 | 2 — Repositioning + Design | 2.2 | Pending |
+| DSGN-03 | 2 — Repositioning + Design | 2.3 | Pending |
+| DSGN-04 | 2 — Repositioning + Design | 2.4 | Pending |
+| DSGN-05 | 6 — Homepage Hero + Visual Polish | 6.1 | Pending |
+| DSGN-06 | 2 — Repositioning + Design | 2.2 | Pending |
+| INFR-01 | 5 — Blog Schema Migration | 5.1 | Pending |
+| INFR-02 | 1 — CI/CD + Infrastructure | 1.2 | Pending |
+| INFR-03 | 1 — CI/CD + Infrastructure | 1.1 | Pending |
+| INFR-04 | 1 — CI/CD + Infrastructure | 1.3 | Pending |
 
 **Coverage:**
 - v1 requirements: 18 total
-- Mapped to phases: 0
-- Unmapped: 18 ⚠️
+- Mapped to phases: 18
+- Unmapped: 0 ✓
+
+_Note: Phase 7 (Blog Infrastructure) contains no new v1 requirements — it extends the scope of INFR-01 with improvements that depend on the Phase 5 schema migration._
 
 ---
 *Requirements defined: 2026-03-22*
-*Last updated: 2026-03-22 after initial definition*
+*Last updated: 2026-03-22 — PROD-03 reframed as booking stub + content completeness; INFR-01 phase label updated to Phase 5 Blog Schema Migration*
