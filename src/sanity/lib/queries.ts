@@ -69,7 +69,7 @@ export const BLOG_POST_BY_SLUG_QUERY = groq`*[_type == "blogPost" && slug.curren
   }
 }`
 
-export const BLOG_SLUGS_QUERY = groq`*[_type == "blogPost"] { "slug": slug.current }`
+export const BLOG_SLUGS_QUERY = groq`*[_type == "blogPost"] { "slug": slug.current, language }`
 
 // ---------------------------------------------------------------------------
 // Team Members — parent (teamMember) + child (teamMemberTranslation)

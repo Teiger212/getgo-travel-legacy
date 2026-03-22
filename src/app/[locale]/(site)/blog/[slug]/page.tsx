@@ -29,14 +29,15 @@ import type { SanityBlogPost } from "@/sanity/types"
 export const revalidate = 60
 
 export async function generateStaticParams() {
-  const slugs = await sanityFetch<{ slug: string }[]>({
+  const posts = await sanityFetch<{ slug: string; language?: string }[]>({
     query: BLOG_SLUGS_QUERY,
     tags: ["blogPost"],
   })
 
-  const blogSlugs = (slugs || []).map((s) => s.slug)
-
-  return routing.locales.flatMap((locale) => blogSlugs.map((slug) => ({ locale, slug })))
+  return (posts || []).map((post) => ({
+    locale: post.language || "en",
+    slug: post.slug,
+  }))
 }
 
 export async function generateMetadata({
