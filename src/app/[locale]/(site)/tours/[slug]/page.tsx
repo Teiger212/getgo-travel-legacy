@@ -227,7 +227,7 @@ export default async function TourDetailPage({
                       <AccordionTrigger className="text-left">
                         <span className="flex items-center gap-3">
                           <Badge variant="outline" className="shrink-0">
-                            Day {day.dayNumber}
+                            {t("day")} {day.dayNumber}
                           </Badge>
                           <span className="font-medium">{day.title}</span>
                         </span>
