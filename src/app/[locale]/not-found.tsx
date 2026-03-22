@@ -1,9 +1,9 @@
-import { headers } from "next/headers"
 import { Compass } from "lucide-react"
+import { headers } from "next/headers"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Button } from "@/components/ui/button"
+import { type Locale, locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
-import { locales, type Locale } from "@/i18n/config"
 
 async function getLocaleFromHeaders(): Promise<Locale> {
   const headersList = await headers()

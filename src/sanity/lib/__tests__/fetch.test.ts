@@ -63,11 +63,7 @@ describe("sanityFetch()", () => {
       const params = { language: "en" }
       await sanityFetch({ query, params, tags: ["cruise"] })
 
-      expect(mockClientState.fetchFn).toHaveBeenCalledWith(
-        query,
-        params,
-        expect.any(Object),
-      )
+      expect(mockClientState.fetchFn).toHaveBeenCalledWith(query, params, expect.any(Object))
     })
 
     it("passes revalidate and tags through to next options", async () => {
