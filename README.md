@@ -36,8 +36,11 @@ Open [http://localhost:3000](http://localhost:3000) to see the site.
 | Forms | [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) | Form handling and schema validation |
 | Carousel | [Embla Carousel](https://www.embla-carousel.com/) | Image galleries and sliders |
 | SEO | [next-seo](https://github.com/garmeeh/next-seo) | JSON-LD, Open Graph, Twitter Cards |
-| Testing | [Playwright](https://playwright.dev/) | End-to-end browser testing |
+| Unit Testing | [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) | Unit tests with jsdom environment |
+| E2E Testing | [Playwright](https://playwright.dev/) | End-to-end browser testing (Chromium) |
+| CI/CD | [GitHub Actions](https://github.com/features/actions) | 5-gate pipeline: lint → typecheck → test → build → E2E |
 | Code Quality | [Biome](https://biomejs.dev/) | Unified linter and formatter (replaced ESLint) |
+| Dependencies | [Dependabot](https://github.com/dependabot) | Automated security updates and version bumps |
 | Image Processing | [sharp](https://sharp.pixelplumbing.com/) | Image optimization, LQIP generation |
 | Icons | [Lucide React](https://lucide.dev/) | Icon library |
 | Typography | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | Primary typeface via `next/font/google` |
@@ -83,6 +86,8 @@ docs/                            # Design documentation
 | `npm run dev` | Start dev server (port 3000) |
 | `npm run build` | Production build (type-checks + generates static pages) |
 | `npm start` | Serve production build |
+| `npm run test` | Run Vitest unit tests |
+| `npm run test:coverage` | Unit tests with v8 coverage report |
 | `npm run lint` | Run Biome linter (`biome check src/`) |
 | `npm run lint:fix` | Auto-fix lint issues |
 | `npm run format` | Format code with Biome |
@@ -120,8 +125,21 @@ This project uses [Claude Code](https://claude.ai/claude-code) with the **GSD (G
 Key tooling:
 
 - **Biome** for linting and formatting (not ESLint)
-- **Playwright** for E2E testing
+- **Vitest** for unit tests, **Playwright** for E2E tests
+- **GitHub Actions** CI runs on every PR to main (5 gates, all must pass)
+- **Dependabot** for automated dependency updates
 - **Sanity MCP server** for content management integration
+
+### CI Pipeline
+
+Every PR to `main` runs 5 sequential gates via GitHub Actions:
+
+1. **Biome Lint** + **TypeScript Check** (parallel)
+2. **Vitest Unit Tests** (with Codecov coverage upload)
+3. **Next.js Build**
+4. **Playwright E2E** (uses build artifact from step 3)
+
+All gates must pass before merging. Vercel handles deploys automatically (preview on PR, production on main merge).
 
 For detailed coding conventions, do-not rules, and architectural patterns, see **[CLAUDE.md](./CLAUDE.md)**.
 
