@@ -1,0 +1,202 @@
+[
+  {
+    "_id": "tour-central-vietnam-to-angkor-wat-7-day-en",
+    "name": "Central Vietnam to Angkor Wat 7 Days",
+    "currentRegion": null,
+    "newRegion": "hoian",
+    "confidence": "high",
+    "status": "declined"
+  },
+  {
+    "_id": "tour-viator-day-trip-explore-nha-trang-countryside-ba-ho-waterfall-en",
+    "name": "Day Trip - Explore Nha Trang Countryside & Ba Ho Waterfall",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-central-vietnam-to-angkor-wat-7-day-vi",
+    "name": "Miền Trung Việt Nam đến Angkor Wat 7 Ngày",
+    "currentRegion": null,
+    "newRegion": "hoian",
+    "confidence": "high",
+    "status": "declined"
+  },
+  {
+    "_id": "tour-viator-nha-trang-3-islands-paradise-explore-en",
+    "name": "Nha Trang 3 Islands Paradise Explore",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-3-islands-paradise-explore-vi",
+    "name": "Nha Trang khám phá thiên đường 3 đảo",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-half-day-city-tour-en",
+    "name": "Nha Trang: Half Day City Tour",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-half-day-city-tour-vi",
+    "name": "Nha Trang: Tour thành phố nửa ngày",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-sensational-ninh-binh-day-trip-departs-from-ninh-binh-en",
+    "name": "Sensational Ninh Binh Day Trip & Departs from Ninh Binh",
+    "currentRegion": "sapa",
+    "newRegion": "ninhbinh",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-sensational-ninh-binh-day-trip-departs-from-ninh-binh-vi",
+    "name": "Tour trong ngày Ninh Bình đặc sắc - Khởi hành từ Ninh Bình",
+    "currentRegion": "sapa",
+    "newRegion": "ninhbinh",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-day-trip-explore-nha-trang-countryside-ba-ho-waterfall-vi",
+    "name": "Tour trong ngày khám phá ngoại ô Nha Trang và thác Ba Hồ",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-3-islands-paradise-explore-ja",
+    "name": "ニャチャン3島パラダイス探索",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-day-trip-explore-nha-trang-countryside-ba-ho-waterfall-ja",
+    "name": "ニャチャン田園地帯＆バホー滝デイトリップ",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-half-day-city-tour-ja",
+    "name": "ニャチャン：半日シティツアー",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-3-day-cao-bang-loop-motorbike-adventure-ethnic-life-from-hanoi-ja",
+    "name": "ハノイ発カオバン3日間バイクアドベンチャー、少数民族の暮らし体験",
+    "currentRegion": "sapa",
+    "newRegion": "northeast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-central-vietnam-to-angkor-wat-7-day-ja",
+    "name": "中部ベトナムからアンコールワット7日間",
+    "currentRegion": null,
+    "newRegion": "hoian",
+    "confidence": "high",
+    "status": "declined"
+  },
+  {
+    "_id": "tour-viator-3-day-cao-bang-loop-motorbike-adventure-ethnic-life-from-hanoi-zh",
+    "name": "河内出发3天高平环线摩托车探险之旅，体验少数民族生活",
+    "currentRegion": "sapa",
+    "newRegion": "northeast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-3-islands-paradise-explore-zh",
+    "name": "芽庄3岛天堂探索",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-day-trip-explore-nha-trang-countryside-ba-ho-waterfall-zh",
+    "name": "芽庄乡村与巴河瀑布一日游",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-half-day-city-tour-zh",
+    "name": "芽庄半天城市游",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-central-vietnam-to-angkor-wat-7-day-zh",
+    "name": "越南中部至吴哥窟7日游",
+    "currentRegion": null,
+    "newRegion": "hoian",
+    "confidence": "high",
+    "status": "declined"
+  },
+  {
+    "_id": "tour-viator-nha-trang-3-islands-paradise-explore-ko",
+    "name": "나트랑 3섬 파라다이스 탐험",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-day-trip-explore-nha-trang-countryside-ba-ho-waterfall-ko",
+    "name": "나트랑 시골 & 바호 폭포 당일 여행",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-viator-nha-trang-half-day-city-tour-ko",
+    "name": "나트랑: 반나절 시티투어",
+    "currentRegion": "centralHighlands",
+    "newRegion": "southCoast",
+    "confidence": "high",
+    "status": "approved"
+  },
+  {
+    "_id": "tour-central-vietnam-to-angkor-wat-7-day-ko",
+    "name": "중부 베트남에서 앙코르 와트 7일",
+    "currentRegion": null,
+    "newRegion": "hoian",
+    "confidence": "high",
+    "status": "declined"
+  },
+  {
+    "_id": "tour-viator-3-day-cao-bang-loop-motorbike-adventure-ethnic-life-from-hanoi-ko",
+    "name": "하노이 출발 3일 까오방 루프 오토바이 모험, 소수민족 생활 체험",
+    "currentRegion": "sapa",
+    "newRegion": "northeast",
+    "confidence": "high",
+    "status": "approved"
+  }
+]
