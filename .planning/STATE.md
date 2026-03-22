@@ -3,25 +3,27 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-03-22T10:57:42.615Z"
+stopped_at: "Checkpoint: 01-02 Task 2 — awaiting CI verification and branch protection setup"
+last_updated: "2026-03-22T18:38:32.127Z"
 progress:
   total_phases: 9
-  completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  completed_phases: 2
+  total_plans: 6
+  completed_plans: 6
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-22
-**Session:** Roadmap creation
+**Session:** Phase 01 Plan 01 execution
+**Stopped at:** Checkpoint: 01-02 Task 2 — awaiting CI verification and branch protection setup
 
 ---
 
 ## Current Position
 
-Phase: 1
+Phase: 2
 Plan: Not started
 
 ## Phase Status
@@ -58,6 +60,15 @@ Plan: Not started
 - STATE.md initialized
 - REQUIREMENTS.md traceability table to be updated
 
+**2026-03-22 — Phase 01 Plan 01 execution**
+
+- Installed Vitest 4.x with @testing-library/react, jsdom, v8 coverage
+- Wrote 36 unit tests across 6 files: cn(), getIcon(), getAlternateLanguages(), JSON-LD generators, sanityFetch (mocked), i18n config
+- Decision: Vitest 4.x requires @vitest/coverage-v8 as explicit peer dependency (differs from 3.x)
+- Decision: Mutable mock state pattern for vi.mock() factories to avoid hoisting issues
+- lcov.info produced in ./coverage/ — ready for Plan 02 CI integration
+- Plan counter: 1 of 3 complete in Phase 01
+
 **2026-03-22 — Roadmap revision session**
 
 - Phase 2 repositioning clarified: broadening identity from Ha Long Bay cruise agency to Vietnam travel agency; Ha Long Bay content preserved
@@ -68,6 +79,17 @@ Plan: Not started
 - New Phase 7 "Blog Infrastructure" added: categories, reading time, JSON-LD (moved from old Phase 5)
 - REQUIREMENTS.md: PROD-03 description updated to booking stub + content audit; INFR-01 phase label updated
 - Total phases: 7
+
+**2026-03-23 — Phase 01 Plan 03 execution**
+
+- Created locale-aware 404 page at `src/app/[locale]/not-found.tsx` with header-based locale detection
+- Added catch-all `[locale]/(site)/[...slug]/page.tsx` to trigger locale not-found boundary for unmatched routes
+- Fixed pre-existing bug: root `not-found.tsx` used `@/i18n/navigation` Link (requires IntlContext) — changed to `next/link`
+- Added notFound translations to all 5 locale files (en, vi, zh, ko, ja)
+- 4 E2E tests passing: English/Vietnamese/Korean 404 content + homepage navigation
+- Decision: not-found.tsx at `[locale]/` level (not inside route group) — App Router boundary scope requires this
+- Decision: special files (not-found.tsx) must read locale from X-NEXT-INTL-LOCALE header, params unavailable
+- INFR-04 requirement marked complete
 
 ---
 
@@ -85,6 +107,7 @@ Plan: Not started
 - 11 regions exist (expanded from 9 on 2026-03-22): includes `northeast` and `southCoast`.
 - Blog migration (INFR-01 / Phase 5.1) must be done before blog content volume exceeds ~10 posts — currently low risk.
 - `bestFor` tags (PROD-02) require translations in all 5 locale files — set aside time for translation coordination.
+- Blog detail E2E test skipped (2026-03-23): 0 blog posts → SSG page never pre-rendered → `sanityFetch`'s `draftMode()` call triggers static-to-dynamic error at runtime. Fix tracked as Plan 7.0 in ROADMAP.md. Research: `.planning/quick/260323-blog-static-dynamic/RESEARCH.md`.
 
 ---
 *STATE.md initialized: 2026-03-22*

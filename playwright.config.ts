@@ -22,7 +22,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "npm run dev",
+    command: process.env.CI ? "pnpm start" : "pnpm dev",
     port: 3000,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

@@ -2,12 +2,12 @@
  * Migrate cruise, teamMember, and testimonial from per-locale docs to parent+child.
  *
  * Usage:
- *   npx tsx scripts/migrate-remaining-parent-child.ts              # dry-run (default)
- *   npx tsx scripts/migrate-remaining-parent-child.ts --commit     # execute migration
- *   npx tsx scripts/migrate-remaining-parent-child.ts --force      # skip unpublished draft check
+ *   pnpm tsx scripts/migrate-remaining-parent-child.ts              # dry-run (default)
+ *   pnpm tsx scripts/migrate-remaining-parent-child.ts --commit     # execute migration
+ *   pnpm tsx scripts/migrate-remaining-parent-child.ts --force      # skip unpublished draft check
  *
  * Before running --commit:
- *   npx sanity dataset export production backup-pre-remaining-migration.tar.gz --project-id d5dxb0ck
+ *   pnpm exec sanity dataset export production backup-pre-remaining-migration.tar.gz --project-id d5dxb0ck
  */
 import dotenv from "dotenv"
 dotenv.config({ path: ".env.local" })

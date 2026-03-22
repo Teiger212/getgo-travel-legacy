@@ -2,12 +2,12 @@
  * Migrate tours from per-locale documents to parent + child (translation) structure.
  *
  * Usage:
- *   npx tsx scripts/migrate-tours-parent-child.ts              # dry-run (default)
- *   npx tsx scripts/migrate-tours-parent-child.ts --commit     # execute migration
- *   npx tsx scripts/migrate-tours-parent-child.ts --force      # skip unpublished draft check
+ *   pnpm tsx scripts/migrate-tours-parent-child.ts              # dry-run (default)
+ *   pnpm tsx scripts/migrate-tours-parent-child.ts --commit     # execute migration
+ *   pnpm tsx scripts/migrate-tours-parent-child.ts --force      # skip unpublished draft check
  *
  * Before running --commit:
- *   npx sanity dataset export production backup-pre-migration.tar.gz
+ *   pnpm exec sanity dataset export production backup-pre-migration.tar.gz
  */
 import dotenv from "dotenv"
 dotenv.config({ path: ".env.local" })
@@ -193,7 +193,7 @@ async function main() {
   if (!shouldCommit) {
     console.log(`\nDRY RUN complete. Use --commit to execute.`)
     console.log(`Recommended: back up first with:`)
-    console.log(`  npx sanity dataset export production backup-pre-migration.tar.gz`)
+    console.log(`  pnpm exec sanity dataset export production backup-pre-migration.tar.gz`)
     return
   }
 

@@ -1,0 +1,9 @@
+packages: []
+
+onlyBuiltDependencies:
+  - sharp
+  - "@biomejs/biome"
+  - esbuild
+  - "@parcel/watcher"
+  - "@swc/core"
+  - msw

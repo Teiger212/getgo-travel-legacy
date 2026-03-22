@@ -72,12 +72,12 @@ Updated in:
 ## Execution (for re-runs)
 
 ```
-npx tsx scripts/audit-tour-regions.ts          → input.json
-npx tsx scripts/crosscheck-tour-regions.ts     → crosscheck.json
-npx tsx scripts/research-tour-regions.ts       → research/{slug}.json
-npx tsx scripts/synthesize-tour-audit.ts       → REPORT.md + migrations.json
+pnpm tsx scripts/audit-tour-regions.ts          → input.json
+pnpm tsx scripts/crosscheck-tour-regions.ts     → crosscheck.json
+pnpm tsx scripts/research-tour-regions.ts       → research/{slug}.json
+pnpm tsx scripts/synthesize-tour-audit.ts       → REPORT.md + migrations.json
 # Review REPORT.md, approve in migrations.json
-npx tsx scripts/apply-region-fixes.ts          → Sanity updated
+pnpm tsx scripts/apply-region-fixes.ts          → Sanity updated
 ```
 
 Env required: `FIRECRAWL_API_KEY`, `ANTHROPIC_API_KEY` (optional), `SANITY_API_TOKEN` (for apply step)
