@@ -7,11 +7,11 @@
     "about": "私たちについて",
     "blog": "ブログ",
     "contact": "お問い合わせ",
-    "bookNow": "今すぐ予約"
+    "talkToUs": "お問い合わせ"
   },
   "home": {
     "heroHeadlineFallback": "エメラルドグリーンの海から立ち上がる石灰岩の峰々とともに目覚める",
-    "heroSubheadlineFallback": "すべての洞窟、入り江、水上集落を知り尽くした地元スタッフが厳選したクルーズで、ハロン湾を発見してください。透明な価格設定、正直なレビュー、そして私たちがおすすめするすべてのルートを実際に航行したチームがお待ちしています。",
+    "heroSubheadlineFallback": "ベトナム全土のクルーズ、ツアー、体験 — 地元のプロが厳選。",
     "exploreCruises": "クルーズを探す",
     "watchOurStory": "私たちのストーリーを見る",
     "popularCruisesTitle": "人気のクルーズ",
@@ -19,8 +19,8 @@
     "whyChooseTitle": "GetGo が選ばれる理由",
     "whyChooseDescription": "私たちは顔の見えない予約サイトではありません。おすすめするすべてのクルーズを実際に体験した、地元の小さなチームです。",
     "testimonialsTitle": "お客様の声",
-    "testimonialsDescription": "GetGo Travel でハロン湾を旅した方々の、リアルな体験談をご紹介します。",
-    "ctaTitle": "ハロン湾を探検する準備はできましたか？",
+    "testimonialsDescription": "私たちと一緒にベトナムを探検した旅行者の本当の物語。",
+    "ctaTitle": "ベトナムを探検する準備はできましたか？",
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
     "findYourCruise": "クルーズを見つける",
     "talkToOurTeam": "スタッフに相談する",
@@ -29,12 +29,12 @@
   "common": {
     "from": "料金",
     "perGuest": "/ 1名様",
-    "viewDetails": "詳細を見る",
+    "viewDetails": "詳しく見る",
     "cruisePhoto": "クルーズ写真",
     "readMore": "続きを読む",
     "photo": "写真",
     "getgoTravel": "GetGo Travel",
-    "allRightsReserved": "All rights reserved.",
+    "allRightsReserved": "全著作権所有。",
     "reviews": "件のレビュー",
     "verified": "認証済み"
   },
@@ -144,6 +144,7 @@
     "meetTheTeam": "チーム紹介",
     "meetTheTeamDescription": "ハノイを拠点に、地元の深い知識と、ベトナムへの真の愛情を持つ少人数のチームです。",
     "ctaTitle": "ご質問がありますか？お気軽にどうぞ。",
+    "ctaButton": "計画を始める",
     "ctaDescription": "ベトナムの旅を夢見始めたばかりの方も、ご予約の準備ができている方も、私たちのチームがお手伝いいたします。無理な勧誘は一切ありません。",
     "browseCruises": "クルーズを見る"
   },
@@ -163,7 +164,7 @@
   },
   "contact": {
     "pageTitle": "スタッフに相談する",
-    "pageDescription": "ハロン湾クルーズについてのご質問、グループに合った体験選びのお手伝い、あるいはご挨拶だけでも。私たちはハロンに暮らすリアルなスタッフです — コールセンターではありません。通常2時間以内にご返信いたします。",
+    "pageDescription": "ベトナム旅行についてのご質問、グループに合った体験選びのお手伝い、あるいはご挨拶だけでも。私たちはハノイを拠点とするリアルなスタッフです — コールセンターではありません。通常2時間以内にご返信いたします。",
     "sendUsAMessage": "メッセージを送る",
     "sendUsAMessageDescription": "ご旅行の内容をお聞かせください。最適なクルーズをお探しいたします。",
     "fullName": "お名前",
@@ -176,7 +177,7 @@
     "message": "メッセージ",
     "messagePlaceholder": "ご旅行のご予定をお聞かせください — 日程、人数、ご興味、ご予算、ご質問など何でもどうぞ。",
     "sendMessage": "メッセージを送信",
-    "privacyNote": "お客様の情報を第三者と共有することは一切ありません。お問い合わせはハロンの旅行スペシャリストに直接届きます。",
+    "privacyNote": "お客様の情報を第三者と共有することは一切ありません。お問い合わせはハノイの旅行スペシャリストに直接届きます。",
     "emailLabel": "メールアドレス",
     "phoneLabel": "電話番号 / WhatsApp",
     "officeLabel": "オフィス",
@@ -202,12 +203,12 @@
     "vnatLicense": "VNATライセンス: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | ハロン湾クルーズ — 確認済み＆信頼の実績",
-    "homeDescription": "GetGo Travel で理想のハロン湾クルーズを見つけましょう。すべての船をスタッフが直接確認、透明な価格設定、この海を知り尽くした地元チームの専門知識でご案内いたします。",
+    "homeTitle": "GetGo Travel | ベトナム旅行 — クルーズ、ツアー＆体験",
+    "homeDescription": "GetGo Travelでベトナムを発見。厳選されたハロン湾クルーズ、ガイドツアー、旅行体験 — 現地チームが直接検証し、透明な価格設定。",
     "cruisesTitle": "ハロン湾クルーズ | GetGo Travel",
     "cruisesDescription": "確認済みのハロン湾クルーズを比較 — 日帰り、宿泊付き、ラグジュアリー体験。透明な価格設定、正直なレビュー、地元の専門知識。",
     "aboutTitle": "私たちについて | GetGo Travel",
-    "aboutDescription": "GetGo Travel の地元チームをご紹介します。ハロンを拠点に、おすすめするすべてのクルーズに乗船済み。正直さと心を込めて、最適なハロン湾体験をお届けすることが私たちの使命です。",
+    "aboutDescription": "GetGo Travelのチームをご紹介。ハノイを拠点に、ベトナム全土のクルーズとツアーを直接検証しています。",
     "blogTitle": "トラベルジャーナル | GetGo Travel",
     "blogDescription": "ハロン湾を楽しむための正直な旅の体験談、ガイド、ヒント。すべての洞窟、入り江、水上集落を知り尽くした地元スタッフが執筆しています。",
     "toursTitle": "ベトナム＆カンボジアツアー | GetGo Travel",
@@ -281,7 +282,7 @@
   "languageSwitcher": {
     "label": "言語",
     "en": "English",
-    "vi": "Tieng Viet",
+    "vi": "Tiếng Việt",
     "zh": "中文",
     "ko": "한국어",
     "ja": "日本語"
@@ -293,5 +294,11 @@
     "browseCruises": "クルーズを見る",
     "metaTitle": "ページが見つかりません | GetGo Travel",
     "metaDescription": "お探しのページは存在しないか、移動されています。"
+  },
+  "imageGallery": {
+    "viewAllPhotos": "全{count}枚の写真を見る",
+    "viewFullGallery": "ギャラリー全体を見る",
+    "viewImage": "{number}枚目の写真を見る",
+    "goToImage": "{number}枚目の写真へ移動"
   }
 }

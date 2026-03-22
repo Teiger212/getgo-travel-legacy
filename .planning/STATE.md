@@ -2,36 +2,35 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-22T20:27:53.562Z"
+status: in_progress
+stopped_at: "Completed 02-01-PLAN.md — Site Identity Repositioning"
+last_updated: "2026-03-22T21:44:53Z"
 progress:
-  total_phases: 9
-  completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_phases: 7
+  completed_phases: 0
+  total_plans: 18
+  completed_plans: 7
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
-**Last updated:** 2026-03-22
-**Session:** Phase 01 Plan 01 execution
-**Stopped at:** Phase 2 context gathered
+**Last updated:** 2026-03-22**Session:** Phase 02 Plan 01 execution
+**Stopped at:** Completed 02-01-PLAN.md — Site Identity Repositioning
 
 ---
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
+Phase: 02 (repositioning-design-consistency-pass)
+Plan: 2 of 4
 
 ## Phase Status
 
 | # | Phase | Status | Plans Done |
 |---|-------|--------|-----------|
 | 1 | CI/CD + Infrastructure Foundation | Not Started | 0/3 |
-| 2 | Repositioning + Design Consistency Pass | Not Started | 0/4 |
+| 2 | Repositioning + Design Consistency Pass | **In Progress** | 1/4 |
 | 3 | Explore / Interactive Map (Complete) | **In Progress** | 0/3 |
 | 4 | Product Enhancements | Not Started | 0/3 |
 | 5 | Blog Schema Migration | Not Started | 0/1 |
@@ -79,6 +78,24 @@ Plan: Not started
 - New Phase 7 "Blog Infrastructure" added: categories, reading time, JSON-LD (moved from old Phase 5)
 - REQUIREMENTS.md: PROD-03 description updated to booking stub + content audit; INFR-01 phase label updated
 - Total phases: 7
+
+**2026-03-23 — Phase 02 Plan 01 execution**
+
+- Updated JSON-LD structured data: TravelAgency + WebSite descriptions now frame as Vietnam travel agency
+- Updated TDD tests: new assertions for Vietnam framing in both JSON-LD generators
+- Updated manifest: "GetGo Travel - Vietnam Travel Agency"
+- Updated all 5 locale files: Vietnam identity, nav.talkToUs (removed bookNow), hero subheadline, ctaTitle, testimonialsDescription, common.viewDetails, imageGallery keys (4), about.ctaButton
+- Fixed P0 location: standardized on Hanoi (not Ha Long) in contact/about/privacyNote across all locales
+- Fixed P0 diacritics: "Tiếng Việt" (was "Tieng Viet") in ko.json and ja.json
+- Fixed P1 #45: allRightsReserved now translated in ko.json ("모든 권리 보유.") and ja.json ("全著作権所有。")
+- Fixed audit #1: about/page.tsx Button uses t("ctaButton") — distinct from t("ctaTitle") heading
+- Added imageGallery i18n keys to all 5 locales (audit #21 and #33 prep — gallery component wiring in later plan)
+- Updated CLAUDE.md: Vietnam travel agency positioning
+- Updated docs/DESIGN.md: Users section Vietnam travel experiences
+- Decision: zh.json tours.day stays "第" (suffix fix needs component change — deferred)
+- REPO-01, REPO-02 requirements marked complete
+- Task 1 commit: 6a80f6f
+- Task 2 commit: [pending — sandbox blocked git commit, files staged]
 
 **2026-03-23 — Phase 01 Plan 03 execution**
 

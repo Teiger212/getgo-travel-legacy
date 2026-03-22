@@ -7,11 +7,11 @@
     "about": "关于我们",
     "blog": "博客",
     "contact": "联系我们",
-    "bookNow": "立即预订"
+    "talkToUs": "联系我们"
   },
   "home": {
     "heroHeadlineFallback": "在翡翠般的碧水中醒来，石灰岩峰峦尽收眼底",
-    "heroSubheadlineFallback": "与熟悉每一个洞穴、海湾和水上渔村的当地人一起，发现最适合您的下龙湾邮轮。透明定价、真实评价，我们的团队亲自体验过每一条推荐航线。",
+    "heroSubheadlineFallback": "游轮、旅行团和体验遍布越南——由当地人精心挑选。",
     "exploreCruises": "探索邮轮",
     "watchOurStory": "观看我们的故事",
     "popularCruisesTitle": "热门邮轮",
@@ -19,8 +19,8 @@
     "whyChooseTitle": "为什么旅行者选择 GetGo",
     "whyChooseDescription": "我们不是冷冰冰的预订平台，而是一支亲自体验过每条推荐航线的本地团队。",
     "testimonialsTitle": "旅行者的真实评价",
-    "testimonialsDescription": "来自与我们一起探索下龙湾的真实旅行者的真实故事。",
-    "ctaTitle": "准备好探索下龙湾了吗？",
+    "testimonialsDescription": "与我们一起探索越南的真实旅行者的真实故事。",
+    "ctaTitle": "准备好探索越南了吗？",
     "ctaDescription": "告诉我们您的出行日期、团队人数和预算，我们的旅行顾问将为您量身定制完美行程——无需预付，没有任何压力。",
     "findYourCruise": "寻找您的邮轮",
     "talkToOurTeam": "联系我们的团队",
@@ -29,7 +29,7 @@
   "common": {
     "from": "起价",
     "perGuest": "/ 每人",
-    "viewDetails": "查看详情",
+    "viewDetails": "了解更多",
     "cruisePhoto": "邮轮照片",
     "readMore": "阅读更多",
     "photo": "照片",
@@ -144,6 +144,7 @@
     "meetTheTeam": "认识我们的团队",
     "meetTheTeamDescription": "一支位于河内、拥有丰富本地知识、真心热爱越南的小团队。",
     "ctaTitle": "有任何问题？欢迎随时联系我们。",
+    "ctaButton": "开始规划",
     "ctaDescription": "无论您是刚开始憧憬越南之旅还是准备预订，我们的团队都随时为您服务——没有压力，没有义务。",
     "browseCruises": "浏览邮轮"
   },
@@ -163,7 +164,7 @@
   },
   "contact": {
     "pageTitle": "联系我们的团队",
-    "pageDescription": "对下龙湾邮轮有疑问？需要帮助为您的团队选择合适的体验？或者只是想打个招呼？我们是生活在下龙的真实团队——不是呼叫中心。我们通常在2小时内回复。",
+    "pageDescription": "对越南旅游有疑问？需要帮助为您的团队选择合适的体验？或者只是想打个招呼？我们是位于河内的真实团队——不是呼叫中心。我们通常在2小时内回复。",
     "sendUsAMessage": "给我们留言",
     "sendUsAMessageDescription": "告诉我们您的旅行计划，我们将帮您找到最合适的邮轮。",
     "fullName": "姓名",
@@ -176,7 +177,7 @@
     "message": "留言",
     "messagePlaceholder": "告诉我们您的旅行计划——出行日期、人数、兴趣、预算或任何问题。",
     "sendMessage": "发送留言",
-    "privacyNote": "我们绝不会将您的信息分享给第三方。您的咨询将直接发送给我们在下龙的旅行顾问。",
+    "privacyNote": "我们绝不会将您的信息分享给第三方。您的咨询将直接发送给我们在河内的旅行顾问。",
     "emailLabel": "邮箱",
     "phoneLabel": "电话 / WhatsApp",
     "officeLabel": "办公地址",
@@ -202,12 +203,12 @@
     "vnatLicense": "VNAT 许可证：XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | 下龙湾邮轮 — 认证信赖之选",
-    "homeDescription": "与 GetGo Travel 一起找到您理想的下龙湾邮轮。每艘邮轮均经亲自审核，透明定价，由深谙这片水域的本地团队提供专业服务。",
+    "homeTitle": "GetGo Travel | 越南旅行 — 游轮、旅游和体验",
+    "homeDescription": "与GetGo Travel一起发现越南。精选下龙湾游轮、导游旅行和旅游体验——由当地团队亲自审核，价格透明。",
     "cruisesTitle": "下龙湾邮轮 | GetGo Travel",
     "cruisesDescription": "比较经过认证的下龙湾邮轮——一日游、过夜航程和豪华体验。透明定价、真实评价和本地专业服务。",
     "aboutTitle": "关于我们 | GetGo Travel",
-    "aboutDescription": "认识 GetGo Travel 背后的本地团队。我们扎根下龙，亲自体验过每一条推荐航线。我们的使命：以真诚和用心帮助旅行者找到最合适的下龙湾体验。",
+    "aboutDescription": "认识GetGo Travel背后的团队。总部位于河内，我们亲自审核越南各地的每一个游轮和旅游项目。",
     "blogTitle": "旅行日志 | GetGo Travel",
     "blogDescription": "关于下龙湾的真实旅行故事、攻略和贴士。由熟悉每一个洞穴、海湾和水上渔村的当地人撰写。",
     "toursTitle": "越南与柬埔寨旅游线路 | GetGo Travel",
@@ -293,5 +294,11 @@
     "browseCruises": "浏览游轮",
     "metaTitle": "页面未找到 | GetGo Travel",
     "metaDescription": "您正在寻找的页面不存在或已被移动。"
+  },
+  "imageGallery": {
+    "viewAllPhotos": "查看全部{count}张照片",
+    "viewFullGallery": "查看完整相册",
+    "viewImage": "查看第{number}张照片",
+    "goToImage": "前往第{number}张照片"
   }
 }

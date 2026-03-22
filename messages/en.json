@@ -5,13 +5,13 @@
     "about": "About",
     "blog": "Blog",
     "contact": "Contact",
-    "bookNow": "Book Now",
+    "talkToUs": "Talk to Us",
     "tours": "Tours",
     "explore": "Explore"
   },
   "home": {
     "heroHeadlineFallback": "Wake Up to Limestone Peaks Rising from Emerald Waters",
-    "heroSubheadlineFallback": "Discover Ha Long Bay with a cruise handpicked by locals who know every cave, cove, and floating village. Transparent pricing, honest reviews, and a team that has sailed every route we recommend.",
+    "heroSubheadlineFallback": "Cruises, tours and experiences across Vietnam — handpicked by locals.",
     "exploreCruises": "Explore Cruises",
     "watchOurStory": "Watch Our Story",
     "popularCruisesTitle": "Popular Cruises",
@@ -19,8 +19,8 @@
     "whyChooseTitle": "Why Travelers Choose GetGo",
     "whyChooseDescription": "We are not a faceless booking engine. We are a small team of locals who have sailed every cruise we recommend.",
     "testimonialsTitle": "What Our Travelers Say",
-    "testimonialsDescription": "Real stories from real travelers who explored Ha Long Bay with us.",
-    "ctaTitle": "Ready to Explore Ha Long Bay?",
+    "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
+    "ctaTitle": "Ready to Explore Vietnam?",
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
     "findYourCruise": "Find Your Cruise",
     "talkToOurTeam": "Talk to Our Team",
@@ -29,7 +29,7 @@
   "common": {
     "from": "From",
     "perGuest": "/ guest",
-    "viewDetails": "View Details",
+    "viewDetails": "Learn More",
     "cruisePhoto": "Cruise photo",
     "readMore": "Read More",
     "photo": "Photo",
@@ -144,6 +144,7 @@
     "meetTheTeam": "Meet the Team",
     "meetTheTeamDescription": "A small team based in Hanoi with deep local knowledge and a genuine love for Vietnam.",
     "ctaTitle": "Have Questions? We Love to Chat.",
+    "ctaButton": "Start Planning",
     "ctaDescription": "Whether you are just starting to dream about Vietnam or ready to book, our team is here to help — no pressure, no obligation.",
     "browseCruises": "Browse Cruises"
   },
@@ -163,7 +164,7 @@
   },
   "contact": {
     "pageTitle": "Talk to Our Team",
-    "pageDescription": "Have a question about Ha Long Bay cruises? Want help choosing the right experience for your group? Or just want to say hello? We are real people who live in Ha Long — not a call center. We typically reply within 2 hours.",
+    "pageDescription": "Have a question about Vietnam travel? Want help choosing the right experience for your group? Or just want to say hello? We are real people based in Hanoi — not a call center. We typically reply within 2 hours.",
     "sendUsAMessage": "Send Us a Message",
     "sendUsAMessageDescription": "Tell us about your trip and we will help you find the perfect cruise.",
     "fullName": "Full Name",
@@ -176,7 +177,7 @@
     "message": "Message",
     "messagePlaceholder": "Tell us about your travel plans — dates, group size, interests, budget, or any questions you have.",
     "sendMessage": "Send Message",
-    "privacyNote": "We will never share your information with third parties. Your inquiry goes directly to our travel specialists in Ha Long.",
+    "privacyNote": "We will never share your information with third parties. Your inquiry goes directly to our travel specialists in Hanoi.",
     "emailLabel": "Email",
     "phoneLabel": "Phone / WhatsApp",
     "officeLabel": "Office",
@@ -202,12 +203,12 @@
     "vnatLicense": "VNAT License: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | Ha Long Bay Cruises — Verified & Trusted",
-    "homeDescription": "Find your perfect Ha Long Bay cruise with GetGo Travel. Every vessel personally vetted, transparent pricing, and local expertise from a team that knows these waters by heart.",
+    "homeTitle": "GetGo Travel | Vietnam Travel — Cruises, Tours & Experiences",
+    "homeDescription": "Discover Vietnam with GetGo Travel. Curated Ha Long Bay cruises, guided tours, and travel experiences — personally vetted by a local team with transparent pricing.",
     "cruisesTitle": "Ha Long Bay Cruises | GetGo Travel",
     "cruisesDescription": "Compare verified Ha Long Bay cruises — day trips, overnight voyages, and luxury experiences. Transparent pricing, honest reviews, and local expertise.",
     "aboutTitle": "About Us | GetGo Travel",
-    "aboutDescription": "Meet the local team behind GetGo Travel. Based in Ha Long, we have sailed every cruise we recommend. Our mission: help travelers find the right Ha Long Bay experience with honesty and care.",
+    "aboutDescription": "Meet the local team behind GetGo Travel. Based in Hanoi, we personally vet every cruise and tour we recommend across Vietnam.",
     "blogTitle": "Travel Journal | GetGo Travel",
     "blogDescription": "Honest travel stories, guides, and tips for exploring Ha Long Bay. Written by locals who know every cave, cove, and floating village.",
     "toursTitle": "Vietnam & Cambodia Tours | GetGo Travel",
@@ -281,7 +282,7 @@
   "languageSwitcher": {
     "label": "Language",
     "en": "English",
-    "vi": "Tieng Viet",
+    "vi": "Tiếng Việt",
     "zh": "中文",
     "ko": "한국어",
     "ja": "日本語"
@@ -293,5 +294,11 @@
     "browseCruises": "Browse Cruises",
     "metaTitle": "Page Not Found | GetGo Travel",
     "metaDescription": "The page you are looking for does not exist or has been moved."
+  },
+  "imageGallery": {
+    "viewAllPhotos": "View all {count} photos",
+    "viewFullGallery": "View full gallery",
+    "viewImage": "View image {number}",
+    "goToImage": "Go to image {number}"
   }
 }

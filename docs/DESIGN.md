@@ -1,7 +1,7 @@
 # Design Context
 
 ## Users
-International travelers (Western, Asian) researching and booking Ha Long Bay cruise experiences. They arrive via search engines, typically on mobile, in a dreaming/research phase. The job to be done: confidently choose the right cruise without fear of scams or quality mismatch. Decision cycle spans 14-60 days across multiple sessions.
+International travelers (Western, Asian) researching and booking Vietnam travel experiences — from Ha Long Bay cruises to guided tours and multi-destination packages. They arrive via search engines, typically on mobile, in a dreaming/research phase. The job to be done: confidently choose the right Vietnam travel experience without fear of scams or quality mismatch. Decision cycle spans 14-60 days across multiple sessions.
 
 ## Brand Personality
 **Friendly, Authentic, Expert** — an approachable local guide who has sailed every vessel they recommend. Not a faceless booking engine, not a luxury concierge — a knowledgeable friend in Vietnam.
