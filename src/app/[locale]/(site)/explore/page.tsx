@@ -12,7 +12,7 @@ import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { FEATURED_CRUISES_QUERY, TOURS_QUERY } from "@/sanity/lib/queries"
+import { FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
 
@@ -67,7 +67,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       tags: ["cruise"],
     }),
     sanityFetch<SanityTour[]>({
-      query: TOURS_QUERY,
+      query: FEATURED_TOURS_QUERY,
       params: { language: locale },
       tags: ["tour"],
     }),
@@ -89,7 +89,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
     badge: c.badge,
   }))
 
-  const featuredTours: ProductCardData[] = (tours ?? []).slice(0, 3).map((tour) => ({
+  const featuredTours: ProductCardData[] = (tours ?? []).map((tour) => ({
     name: tour.name,
     slug: tour.slug,
     imageUrl:
