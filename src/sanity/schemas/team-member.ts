@@ -1,28 +1,16 @@
 import { defineField, defineType } from "sanity"
-import { languageField } from "./fields/language"
 
 export default defineType({
   name: "teamMember",
   title: "Team Member",
   type: "document",
   fields: [
-    languageField,
     defineField({
-      name: "name",
-      title: "Name",
+      name: "internalName",
+      title: "Internal Name",
       type: "string",
+      description: "For Studio identification only — translations have the localized name.",
       validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "role",
-      title: "Role",
-      type: "string",
-    }),
-    defineField({
-      name: "bio",
-      title: "Bio",
-      type: "text",
-      rows: 4,
     }),
     defineField({
       name: "photo",
@@ -38,15 +26,12 @@ export default defineType({
   ],
   preview: {
     select: {
-      title: "name",
-      subtitle: "role",
+      title: "internalName",
       media: "photo",
-      language: "language",
     },
-    prepare({ title, subtitle, media, language }) {
+    prepare({ title, media }) {
       return {
-        title,
-        subtitle: `${language?.toUpperCase() || "EN"} — ${subtitle || ""}`,
+        title: title || "(untitled)",
         media,
       }
     },

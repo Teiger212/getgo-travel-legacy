@@ -1,58 +1,106 @@
 import { groq } from "next-sanity"
 
-// Language filter: match requested language, fall back to "en" or docs without language set (backward compat)
+// Language filter for types still using per-locale documents (blogPost)
+// TODO: Remove once blogPost is migrated to parent+child pattern
 const langFilter = `(language == $language || (!defined(language) && $language == "en"))`
 
-// Cruises
-export const CRUISES_QUERY = groq`*[_type == "cruise" && ${langFilter}] | order(featured desc, name asc) {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, location, launchYear, cabinCount, price, rating, reviewCount, guests, description, badge, featured
+// ---------------------------------------------------------------------------
+// Cruises — parent (cruise) + child (cruiseTranslation)
+// ---------------------------------------------------------------------------
+
+const cruiseListTranslation = `...coalesce(
+  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests },
+  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests }
+)`
+
+const cruiseFullTranslation = `...coalesce(
+  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
+    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,
+    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
+  },
+  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {
+    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,
+    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
+  }
+)`
+
+export const CRUISES_QUERY = groq`*[_type == "cruise"] | order(featured desc, internalName asc) {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  location, launchYear, cabinCount, price, rating, reviewCount, featured,
+  ${cruiseListTranslation}
 }`
 
-export const FEATURED_CRUISES_QUERY = groq`*[_type == "cruise" && featured == true && ${langFilter}] | order(name asc) [0...3] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, price, rating, reviewCount, description, badge
+export const FEATURED_CRUISES_QUERY = groq`*[_type == "cruise" && featured == true] | order(internalName asc) [0...3] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  location, price, rating, reviewCount,
+  ${cruiseListTranslation}
 }`
 
-export const CRUISE_BY_SLUG_QUERY = groq`*[_type == "cruise" && slug.current == $slug && ${langFilter}][0] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip }, duration, location, launchYear, cabinCount, price, rating, reviewCount, guests,
-  description, fullDescription, badge, itinerary, cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, bookingFeatures, seo
+export const CRUISE_BY_SLUG_QUERY = groq`*[_type == "cruise" && slug.current == $slug][0] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  gallery[]{ ..., "lqip": asset->metadata.lqip },
+  location, launchYear, cabinCount, price, rating, reviewCount, featured,
+  ${cruiseFullTranslation}
 }`
 
 export const CRUISE_SLUGS_QUERY = groq`*[_type == "cruise"] { "slug": slug.current }`
 
-// Blog
+// ---------------------------------------------------------------------------
+// Blog — still per-locale (deferred for parent+child migration)
+// Author dereferencing joins through teamMemberTranslation for name/role/bio
+// ---------------------------------------------------------------------------
+
 export const BLOG_POSTS_QUERY = groq`*[_type == "blogPost" && ${langFilter}] | order(publishedAt desc) {
   _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
-  "authorName": author->name
+  "authorName": coalesce(
+    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,
+    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name
+  )
 }`
 
 export const BLOG_POST_BY_SLUG_QUERY = groq`*[_type == "blogPost" && slug.current == $slug && ${langFilter}][0] {
   _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
   body, seo,
-  "author": author->{ name, role, bio, photo, "photoLqip": photo.asset->metadata.lqip }
+  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,
+    ...coalesce(
+      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },
+      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }
+    )
+  }
 }`
 
 export const BLOG_SLUGS_QUERY = groq`*[_type == "blogPost"] { "slug": slug.current }`
 
-// Team
-export const TEAM_MEMBERS_QUERY = groq`*[_type == "teamMember" && ${langFilter}] | order(order asc) {
-  _id, name, role, bio, photo, "photoLqip": photo.asset->metadata.lqip
-}`
+// ---------------------------------------------------------------------------
+// Team Members — parent (teamMember) + child (teamMemberTranslation)
+// ---------------------------------------------------------------------------
 
-// Testimonials
-export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && featured == true && ${langFilter}] | order(order asc) {
-  _id, name, location, text, rating
+export const TEAM_MEMBERS_QUERY = groq`*[_type == "teamMember"] | order(order asc, internalName asc) {
+  _id, photo, "photoLqip": photo.asset->metadata.lqip,
+  ...coalesce(
+    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },
+    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }
+  )
 }`
 
 // ---------------------------------------------------------------------------
-// Tours — parent (tour) + child (tourTranslation) join queries
-//
-// Translation subquery uses explicit field listing to avoid _id/_type collision.
-// Falls back to EN translation when the requested locale is missing.
+// Testimonials — parent (testimonial) + child (testimonialTranslation)
+// ---------------------------------------------------------------------------
+
+export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {
+  _id, location, rating,
+  ...coalesce(
+    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },
+    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text }
+  )
+}`
+
+// ---------------------------------------------------------------------------
+// Tours — parent (tour) + child (tourTranslation)
 // ---------------------------------------------------------------------------
 
 const tourTranslationFields = `name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, seo`
 
-// Subquery: resolve translation for a tour parent, with EN fallback
 const translationSubquery = (fields: string) =>
   `...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${fields} },
@@ -92,7 +140,10 @@ export const TOUR_BY_SLUG_QUERY = groq`*[_type == "tour" && slug.current == $slu
 
 export const TOUR_SLUGS_QUERY = groq`*[_type == "tour"] { "slug": slug.current }`
 
-// Site Settings — language-specific document IDs: "siteSettings-en", "siteSettings-vi", etc.
+// ---------------------------------------------------------------------------
+// Site Settings
+// ---------------------------------------------------------------------------
+
 export const SITE_SETTINGS_QUERY = groq`coalesce(
   *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],
   *[_type == "siteSettings" && _id == "siteSettings-en"][0],

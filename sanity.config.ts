@@ -15,15 +15,54 @@ const LANGUAGES = [
   { id: "ja", title: "🇯🇵 日本語" },
 ]
 
-// Content types that have the language field
+// Content types still using per-locale documents (not yet migrated to parent+child)
+// TODO: blogPost deferred for parent+child migration (see 260322-h7m CONTEXT.md)
 const LOCALIZED_TYPES = [
-  { type: "cruise", title: "Cruises", icon: "🚢" },
   { type: "blogPost", title: "Blog Posts", icon: "📝" },
-  { type: "teamMember", title: "Team Members", icon: "👥" },
-  { type: "testimonial", title: "Testimonials", icon: "⭐" },
-  { type: "destinationHighlight", title: "Destination Highlights", icon: "🏔️" },
-  { type: "seasonalCard", title: "Seasonal Cards", icon: "🗓️" },
 ]
+
+// Helper: create a parent+child drill-down structure for a given type
+function parentChildStructure(
+  S: any,
+  { parentType, parentTitle, icon, childType, childRefField }: {
+    parentType: string
+    parentTitle: string
+    icon: string
+    childType: string
+    childRefField: string
+  },
+) {
+  return S.listItem()
+    .title(`${icon} ${parentTitle}`)
+    .id(parentType)
+    .child(
+      S.documentTypeList(parentType)
+        .title(parentTitle)
+        .child((docId: string) =>
+          S.list()
+            .title(parentTitle.replace(/s$/, ""))
+            .items([
+              S.listItem()
+                .title(`${parentTitle.replace(/s$/, "")} Details`)
+                .id(`${parentType}-details`)
+                .child(S.document().schemaType(parentType).documentId(docId)),
+              S.divider(),
+              ...LANGUAGES.map((lang) =>
+                S.listItem()
+                  .title(`${lang.title} Translation`)
+                  .id(`translation-${lang.id}`)
+                  .child(
+                    S.documentList()
+                      .title(`Translation — ${lang.title}`)
+                      .schemaType(childType)
+                      .filter(`_type == "${childType}" && ${childRefField}._ref == $docId && language == $language`)
+                      .params({ docId, language: lang.id })
+                  )
+              ),
+            ])
+        )
+    )
+}
 
 export default defineConfig({
   basePath: "/studio",
@@ -59,7 +98,7 @@ export default defineConfig({
                   )
               ),
             S.divider(),
-            // Each content type → subfolders by language
+            // Localized types still using per-locale docs
             ...LOCALIZED_TYPES.map(({ type, title, icon }) =>
               S.listItem()
                 .title(`${icon} ${title}`)
@@ -83,37 +122,11 @@ export default defineConfig({
                     )
                 )
             ),
-            // Tours — parent/child structure (structural fields on parent, translations as children)
-            S.listItem()
-              .title("🗺️ Tours")
-              .id("tours")
-              .child(
-                S.documentTypeList("tour")
-                  .title("Tours")
-                  .child((tourId) =>
-                    S.list()
-                      .title("Tour")
-                      .items([
-                        S.listItem()
-                          .title("Tour Details")
-                          .id("tour-details")
-                          .child(S.document().schemaType("tour").documentId(tourId)),
-                        S.divider(),
-                        ...LANGUAGES.map((lang) =>
-                          S.listItem()
-                            .title(`${lang.title} Translation`)
-                            .id(`translation-${lang.id}`)
-                            .child(
-                              S.documentList()
-                                .title(`Translation — ${lang.title}`)
-                                .schemaType("tourTranslation")
-                                .filter('_type == "tourTranslation" && tour._ref == $tourId && language == $language')
-                                .params({ tourId, language: lang.id })
-                            )
-                        ),
-                      ])
-                  )
-              ),
+            // Parent+child types
+            parentChildStructure(S, { parentType: "cruise", parentTitle: "Cruises", icon: "🚢", childType: "cruiseTranslation", childRefField: "cruise" }),
+            parentChildStructure(S, { parentType: "tour", parentTitle: "Tours", icon: "🗺️", childType: "tourTranslation", childRefField: "tour" }),
+            parentChildStructure(S, { parentType: "teamMember", parentTitle: "Team Members", icon: "👥", childType: "teamMemberTranslation", childRefField: "teamMember" }),
+            parentChildStructure(S, { parentType: "testimonial", parentTitle: "Testimonials", icon: "⭐", childType: "testimonialTranslation", childRefField: "testimonial" }),
           ]),
     }),
     visionTool({ defaultApiVersion: "2024-01-01" }),
