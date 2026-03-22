@@ -285,5 +285,13 @@
     "zh": "中文",
     "ko": "한국어",
     "ja": "日本語"
+  },
+  "notFound": {
+    "heading": "Trang Không Tìm Thấy",
+    "description": "Trang bạn đang tìm không tồn tại — có thể đã bị di chuyển hoặc liên kết đã hết hạn. Hãy để chúng tôi giúp bạn quay lại.",
+    "backHome": "Về Trang Chủ",
+    "browseCruises": "Xem Các Tour Du Thuyền",
+    "metaTitle": "Không Tìm Thấy Trang | GetGo Travel",
+    "metaDescription": "Trang bạn đang tìm không tồn tại hoặc đã bị di chuyển."
   }
 }
