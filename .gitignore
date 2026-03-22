@@ -104,6 +104,11 @@ skills-lock.json
 # Backups
 *.tar.gz
 
+# Test output
+coverage/
+test-results/
+playwright-report/
+
 # Misc
 __pycache__/
 *.pyc
