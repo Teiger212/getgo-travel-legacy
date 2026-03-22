@@ -1,4 +1,11 @@
 import { defineCliConfig } from "sanity/cli"
 import { projectId, dataset } from "./src/sanity/env"
 
-export default defineCliConfig({ api: { projectId, dataset } })
+export default defineCliConfig({
+  api: { projectId, dataset },
+  typegen: {
+    path: "src/sanity/lib/queries.ts",
+    schema: "schema.json",
+    generates: "src/sanity/types.generated.ts",
+  },
+})

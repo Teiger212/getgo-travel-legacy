@@ -7,6 +7,9 @@ node_modules/
 .next/
 out/
 
+# Sanity typegen (generated)
+schema.json
+
 # Production
 build/
 dist/

@@ -1,5 +1,0 @@
-{
-  "path": "src/sanity/lib/queries.ts",
-  "schema": "schema.json",
-  "generates": "src/sanity/types.generated.ts"
-}
