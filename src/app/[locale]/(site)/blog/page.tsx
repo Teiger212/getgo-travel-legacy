@@ -1,4 +1,12 @@
 import { ArrowRight, Clock } from "lucide-react"
+
+const localeToBcp47: Record<string, string> = {
+  en: "en-US",
+  vi: "vi-VN",
+  zh: "zh-CN",
+  ko: "ko-KR",
+  ja: "ja-JP",
+}
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -161,7 +169,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                       <CardDescription className="flex items-center gap-3 text-xs">
                         {post.publishedAt && (
                           <span>
-                            {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                            {new Date(post.publishedAt).toLocaleDateString(localeToBcp47[locale] || "en-US", {
                               year: "numeric",
                               month: "long",
                               day: "numeric",
