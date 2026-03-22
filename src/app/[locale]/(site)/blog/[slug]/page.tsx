@@ -7,11 +7,12 @@ const localeToBcp47: Record<string, string> = {
   ko: "ko-KR",
   ja: "ja-JP",
 }
+
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations"
 import { ArticleJsonLd } from "next-seo"
+import { FadeIn } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
@@ -26,7 +27,6 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POST_BY_SLUG_QUERY, BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
-
 
 export async function generateStaticParams() {
   const posts = await sanityFetch<{ slug: string; language?: string }[]>({
@@ -55,10 +55,7 @@ export async function generateMetadata({
   })
 
   const path = `/blog/${slug}`
-  const canonical =
-    locale === "en"
-      ? `${BASE_URL}${path}`
-      : `${BASE_URL}/${locale}${path}`
+  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
 
   const ogImage =
     isSanityConfigured && post?.featuredImage

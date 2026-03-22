@@ -24,7 +24,6 @@ import { urlFor } from "@/sanity/lib/image"
 import { TOUR_BY_SLUG_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
 
-
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({
     query: TOUR_SLUGS_QUERY,
@@ -53,9 +52,7 @@ export async function generateMetadata({
   const title = tour.seo?.metaTitle || `${tour.name} | GetGo Travel`
   const description = tour.seo?.metaDescription || tour.description
   const canonical =
-    locale === "en"
-      ? `${BASE_URL}/tours/${slug}`
-      : `${BASE_URL}/${locale}/tours/${slug}`
+    locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
 
   return {
     title,

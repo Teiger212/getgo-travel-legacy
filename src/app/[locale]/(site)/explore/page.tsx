@@ -14,7 +14,6 @@ import { urlFor } from "@/sanity/lib/image"
 import { FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
-
 export async function generateMetadata({
   params,
 }: {

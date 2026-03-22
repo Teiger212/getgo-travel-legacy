@@ -150,12 +150,8 @@ export async function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
               {/* TODO: v2 — add /privacy and /terms pages */}
-              <span className="transition-colors hover:text-white">
-                {t("privacyPolicy")}
-              </span>
-              <span className="transition-colors hover:text-white">
-                {t("termsOfService")}
-              </span>
+              <span className="transition-colors hover:text-white">{t("privacyPolicy")}</span>
+              <span className="transition-colors hover:text-white">{t("termsOfService")}</span>
               <span>{t("vnatLicense")}</span>
             </div>
           </div>

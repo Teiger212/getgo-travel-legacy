@@ -1,10 +1,16 @@
 "use client"
 
+import { motion } from "framer-motion"
 import Image from "next/image"
 import type { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
 import { mapSegments } from "@/data/map-manifest"
-import { type SectionId, sectionAriaKey, sectionLabelKey, sectionOrder, sectionSegmentKey } from "./map-data"
+import {
+  type SectionId,
+  sectionAriaKey,
+  sectionLabelKey,
+  sectionOrder,
+  sectionSegmentKey,
+} from "./map-data"
 
 export function MasterView({
   t,

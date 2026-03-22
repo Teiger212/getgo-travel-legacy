@@ -7,7 +7,6 @@ import { TOURS_PAGE_SIZE } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { fetchTours } from "./actions"
 
-
 export async function generateMetadata({
   params,
 }: {

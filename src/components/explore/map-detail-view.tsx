@@ -1,19 +1,19 @@
 "use client"
 
 import vietnamMapData from "@svg-maps/vietnam"
+import { AnimatePresence, motion } from "framer-motion"
 import Image from "next/image"
 import type { useTranslations } from "next-intl"
 import { useCallback } from "react"
-import { AnimatePresence, motion } from "framer-motion"
 import { regionSquareImages } from "@/data/map-manifest"
 import { provinceToRegion, type TourismRegion, tourismRegions } from "@/data/regions"
 import { Link } from "@/i18n/navigation"
 import {
-  type SectionId,
-  type SvgMapLocation,
   defaultColor,
   getFill,
   regionColors,
+  type SectionId,
+  type SvgMapLocation,
   sectionAriaKey,
   sectionIslandInset,
   sectionLabelKey,
@@ -67,8 +67,18 @@ export function DetailView({
         onClick={onBack}
         className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
-          <path fillRule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l3.96 3.96a.75.75 0 1 1-1.06 1.06l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 1 1 1.06 1.06l-3.96 3.96h10.638A.75.75 0 0 1 17 10Z" clipRule="evenodd" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            d="M17 10a.75.75 0 0 1-.75.75H5.612l3.96 3.96a.75.75 0 1 1-1.06 1.06l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 1 1 1.06 1.06l-3.96 3.96h10.638A.75.75 0 0 1 17 10Z"
+            clipRule="evenodd"
+          />
         </svg>
         {t("mapBackToOverview")}
       </button>
@@ -104,12 +114,44 @@ export function DetailView({
 
             {inset && islandLoc && (
               <g>
-                <rect x={inset.x} y={inset.y} width={inset.size} height={inset.size} fill="#dbeafe" fillOpacity={0.4} stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 2" rx={2} />
-                <svg x={inset.x} y={inset.y} width={inset.size} height={inset.size} viewBox={inset.srcBox}>
+                <rect
+                  x={inset.x}
+                  y={inset.y}
+                  width={inset.size}
+                  height={inset.size}
+                  fill="#dbeafe"
+                  fillOpacity={0.4}
+                  stroke="#94a3b8"
+                  strokeWidth={1}
+                  strokeDasharray="3 2"
+                  rx={2}
+                />
+                <svg
+                  x={inset.x}
+                  y={inset.y}
+                  width={inset.size}
+                  height={inset.size}
+                  viewBox={inset.srcBox}
+                >
                   <path d={islandLoc.path} fill="#e2b86e" stroke="#c49a4a" strokeWidth={1} />
                 </svg>
-                <text x={inset.x + inset.size / 2} y={inset.y + inset.size + 12} textAnchor="middle" fontSize={10} fill="#64748b" fontWeight={500}>{inset.label}</text>
-                <text x={inset.x + inset.size / 2} y={inset.y + inset.size + 22} textAnchor="middle" fontSize={8} fill="#94a3b8">
+                <text
+                  x={inset.x + inset.size / 2}
+                  y={inset.y + inset.size + 12}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fill="#64748b"
+                  fontWeight={500}
+                >
+                  {inset.label}
+                </text>
+                <text
+                  x={inset.x + inset.size / 2}
+                  y={inset.y + inset.size + 22}
+                  textAnchor="middle"
+                  fontSize={8}
+                  fill="#94a3b8"
+                >
                   1:{Math.round(Number(inset.srcBox.split(" ")[2]) / inset.size)}
                 </text>
               </g>

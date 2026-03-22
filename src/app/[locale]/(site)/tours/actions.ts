@@ -1,6 +1,8 @@
 "use server"
 
 import type { TourCardData } from "@/components/tour/tour-grid"
+import { tourismRegions } from "@/data/regions"
+import { locales } from "@/i18n/config"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -11,8 +13,6 @@ import {
   toursPaginatedQuery,
 } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
-import { locales } from "@/i18n/config"
-import { tourismRegions } from "@/data/regions"
 
 const validLocales: readonly string[] = locales
 const validRegionIds = tourismRegions.map((r) => r.id)

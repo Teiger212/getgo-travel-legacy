@@ -1,8 +1,8 @@
 "use client"
 
+import { AnimatePresence } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
-import { AnimatePresence } from "framer-motion"
 import type { SectionId } from "./map-data"
 import { DetailView } from "./map-detail-view"
 import { MasterView } from "./map-section-picker"

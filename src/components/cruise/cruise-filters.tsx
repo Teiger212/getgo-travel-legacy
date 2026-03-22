@@ -2,11 +2,9 @@
 
 import { ArrowUpDown, SlidersHorizontal } from "lucide-react"
 import { useSearchParams } from "next/navigation"
-import { usePathname, useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { VisuallyHidden } from "radix-ui"
 import { useCallback } from "react"
-import type { DurationFilter, LocationFilter, RatingFilter, SortOption } from "@/hooks/use-filtered-cruises"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,6 +15,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import type {
+  DurationFilter,
+  LocationFilter,
+  RatingFilter,
+  SortOption,
+} from "@/hooks/use-filtered-cruises"
+import { usePathname, useRouter } from "@/i18n/navigation"
 
 interface CruiseFiltersProps {
   totalCount: number

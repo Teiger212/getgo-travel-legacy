@@ -2,9 +2,12 @@
 
 import dynamic from "next/dynamic"
 import type { ComponentProps } from "react"
-import type { FadeIn as FadeInType } from "./fade-in"
-import type { StaggerChildren as StaggerChildrenType, StaggerItem as StaggerItemType } from "./stagger-children"
 import type { Counter as CounterType } from "./counter"
+import type { FadeIn as FadeInType } from "./fade-in"
+import type {
+  StaggerChildren as StaggerChildrenType,
+  StaggerItem as StaggerItemType,
+} from "./stagger-children"
 
 export const FadeIn = dynamic<ComponentProps<typeof FadeInType>>(
   () => import("./fade-in").then((mod) => ({ default: mod.FadeIn })),

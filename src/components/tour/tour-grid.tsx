@@ -2,7 +2,6 @@
 
 import { ArrowUpDown, Loader2, MapPin, SlidersHorizontal } from "lucide-react"
 import { useSearchParams } from "next/navigation"
-import { usePathname, useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
@@ -19,6 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { TOURS_PAGE_SIZE } from "@/lib/constants"
 
 export interface TourCardData extends ProductCardData {

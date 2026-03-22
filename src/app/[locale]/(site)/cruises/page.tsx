@@ -2,15 +2,14 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
-import { fallbackCruises } from "@/data/fallback-cruises"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { fallbackCruises } from "@/data/fallback-cruises"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
-
 
 export async function generateMetadata({
   params,

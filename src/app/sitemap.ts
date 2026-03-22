@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { defaultLocale, locales } from "@/i18n/config"
-import { sanityFetch } from "@/sanity/lib/fetch"
 import { BASE_URL } from "@/lib/constants"
+import { sanityFetch } from "@/sanity/lib/fetch"
 import { BLOG_SLUGS_QUERY, CRUISE_SLUGS_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 
 function localizedUrl(path: string, locale: string): string {

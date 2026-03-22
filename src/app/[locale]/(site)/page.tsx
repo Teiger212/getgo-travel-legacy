@@ -2,8 +2,8 @@ import { Anchor, BadgeDollarSign, Clock, Headset, MapPin, ShieldCheck, Star } fr
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { JsonLdScript } from "next-seo"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -28,7 +28,6 @@ import {
 } from "@/sanity/lib/queries"
 import type { SanityCruise, SanitySiteSettings, SanityTestimonial } from "@/sanity/types"
 
-
 export async function generateMetadata({
   params,
 }: {
@@ -39,8 +38,7 @@ export async function generateMetadata({
   const t = await getTranslations("metadata")
   const title = t("homeTitle")
   const description = t("homeDescription")
-  const canonical =
-    locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
+  const canonical = locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
   return {
     title,
     description,

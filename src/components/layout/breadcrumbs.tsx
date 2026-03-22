@@ -1,5 +1,5 @@
-import { Fragment } from "react"
 import { BreadcrumbJsonLd } from "next-seo"
+import { Fragment } from "react"
 import {
   Breadcrumb,
   BreadcrumbItem,

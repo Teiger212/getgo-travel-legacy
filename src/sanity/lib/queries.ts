@@ -32,7 +32,8 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 // ---------------------------------------------------------------------------
 
 const cruiseListTranslation = translationJoin(
-  "cruiseTranslation", "cruise",
+  "cruiseTranslation",
+  "cruise",
   "name, description, duration, badge, guests",
 )
 
@@ -124,8 +125,7 @@ export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && feat
 
 const tourTranslationFields = `name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, seo`
 
-const translationSubquery = (fields: string) =>
-  translationJoin("tourTranslation", "tour", fields)
+const translationSubquery = (fields: string) => translationJoin("tourTranslation", "tour", fields)
 
 const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge")}`
 

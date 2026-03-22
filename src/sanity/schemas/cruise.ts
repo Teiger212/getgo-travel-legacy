@@ -14,7 +14,8 @@ export default defineType({
       title: "Internal Name",
       type: "string",
       group: "details",
-      description: "For Studio identification only — not shown on the site. Translations have the localized cruise name.",
+      description:
+        "For Studio identification only — not shown on the site. Translations have the localized cruise name.",
       validation: (rule) => rule.required(),
     }),
     defineField({

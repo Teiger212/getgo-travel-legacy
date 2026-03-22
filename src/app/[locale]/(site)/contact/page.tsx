@@ -1,8 +1,8 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations"
 import { LocalBusinessJsonLd } from "next-seo"
+import { FadeIn } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -15,7 +15,6 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
 
-
 export async function generateMetadata({
   params,
 }: {
@@ -26,10 +25,7 @@ export async function generateMetadata({
   const t = await getTranslations("metadata")
   const title = t("contactTitle")
   const description = t("contactDescription")
-  const canonical =
-    locale === "en"
-      ? `${BASE_URL}/contact`
-      : `${BASE_URL}/${locale}/contact`
+  const canonical = locale === "en" ? `${BASE_URL}/contact` : `${BASE_URL}/${locale}/contact`
   return {
     title,
     description,
@@ -153,15 +149,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         }}
         geo={{ latitude: 21.0285, longitude: 105.8542 }}
         openingHoursSpecification={{
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           opens: "08:00",
           closes: "22:00",
         }}

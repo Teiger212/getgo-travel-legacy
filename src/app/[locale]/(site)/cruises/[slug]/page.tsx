@@ -3,9 +3,9 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations"
 import { ImageGallery } from "@/components/cruise/image-gallery"
-import { JsonLdScript } from "next-seo"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/shared/portable-text"
 import {
@@ -29,7 +29,6 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { CRUISE_BY_SLUG_QUERY, CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
-
 
 const bookingFeatureIcons = [Ship, Utensils, MapPin, Anchor]
 
@@ -59,10 +58,7 @@ export async function generateMetadata({
   })
 
   const path = `/cruises/${slug}`
-  const canonical =
-    locale === "en"
-      ? `${BASE_URL}${path}`
-      : `${BASE_URL}/${locale}${path}`
+  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
 
   const ogImage =
     isSanityConfigured && cruise?.mainImage
@@ -245,104 +241,106 @@ export default async function CruiseDetailPage({
 
             {/* Itinerary */}
             {cruise.itinerary && cruise.itinerary.length > 0 && (
-            <FadeIn>
-              <h2 className="text-xl font-semibold text-neutral-900">{t("itinerary")}</h2>
-              <Accordion type="single" collapsible className="mt-4">
-                {cruise.itinerary.map((day, dayIndex) => (
-                  <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
-                    <AccordionTrigger className="text-base font-medium">
-                      {day.dayTitle}
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <ul className="space-y-3 text-neutral-600">
-                        {day.activities.map((activity, actIndex) => (
-                          <li key={actIndex} className="flex items-start gap-2">
-                            <span className="mt-1 text-xs font-medium text-neutral-400">
-                              {activity.time}
-                            </span>
-                            {activity.activity}
-                          </li>
-                        ))}
-                      </ul>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </FadeIn>
+              <FadeIn>
+                <h2 className="text-xl font-semibold text-neutral-900">{t("itinerary")}</h2>
+                <Accordion type="single" collapsible className="mt-4">
+                  {cruise.itinerary.map((day, dayIndex) => (
+                    <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
+                      <AccordionTrigger className="text-base font-medium">
+                        {day.dayTitle}
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <ul className="space-y-3 text-neutral-600">
+                          {day.activities.map((activity, actIndex) => (
+                            <li key={actIndex} className="flex items-start gap-2">
+                              <span className="mt-1 text-xs font-medium text-neutral-400">
+                                {activity.time}
+                              </span>
+                              {activity.activity}
+                            </li>
+                          ))}
+                        </ul>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </FadeIn>
             )}
 
             <Separator className="my-8" />
 
             {/* Cabin Types */}
-            {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (<>
-            <h2 className="text-xl font-semibold text-neutral-900">{t("cabinTypes")}</h2>
-            <Tabs defaultValue={cruise.cabinTypes[0]?.slug || "deluxe"} className="mt-4">
-              <TabsList>
-                {cruise.cabinTypes.map((cabin) => (
-                  <TabsTrigger key={cabin.slug} value={cabin.slug}>
-                    {cabin.name}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-              {cruise.cabinTypes.map((cabin) => (
-                <TabsContent key={cabin.slug} value={cabin.slug}>
-                  <Card className="mt-4">
-                    <CardHeader>
-                      <CardTitle>{cabin.name}</CardTitle>
-                      <CardDescription>
-                        {cabin.size
-                          ? `${cabin.size} with ${cabin.subtitle || "private balcony"}`
-                          : cabin.subtitle || ""}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      {"image" in cabin && cabin.image ? (
-                        <div className="relative mb-4 aspect-[16/9] rounded-lg bg-neutral-200">
-                          <Image
-                            src={urlFor(cabin.image).width(700).height(394).url()}
-                            alt={cabin.name}
-                            fill
-                            className="rounded-lg object-cover"
-                            sizes="(max-width: 1024px) 100vw, 66vw"
-                            {...("imageLqip" in cabin && cabin.imageLqip
-                              ? {
-                                  placeholder: "blur" as const,
-                                  blurDataURL: cabin.imageLqip as string,
-                                }
-                              : {})}
-                          />
-                        </div>
-                      ) : (
-                        <div className="mb-4 flex aspect-[16/9] items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
-                          {cabin.name} {tc("photo")}
-                        </div>
-                      )}
-                      <p className="text-sm leading-relaxed text-neutral-600">
-                        {cabin.description}
-                      </p>
-                      {cabin.amenities?.length > 0 && (
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {cabin.amenities.map((amenity) => (
-                            <li key={amenity}>
-                              <Badge variant="outline" className="text-xs">
-                                {amenity}
-                              </Badge>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <p className="mt-4 text-lg font-bold text-neutral-900">
-                        {tc("from")} ${cabin.price}{" "}
-                        <span className="text-sm font-normal text-neutral-500">
-                          {tc("perGuest")}
-                        </span>
-                      </p>
-                    </CardContent>
-                  </Card>
-                </TabsContent>
-              ))}
-            </Tabs>
-            </>)}
+            {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
+              <>
+                <h2 className="text-xl font-semibold text-neutral-900">{t("cabinTypes")}</h2>
+                <Tabs defaultValue={cruise.cabinTypes[0]?.slug || "deluxe"} className="mt-4">
+                  <TabsList>
+                    {cruise.cabinTypes.map((cabin) => (
+                      <TabsTrigger key={cabin.slug} value={cabin.slug}>
+                        {cabin.name}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                  {cruise.cabinTypes.map((cabin) => (
+                    <TabsContent key={cabin.slug} value={cabin.slug}>
+                      <Card className="mt-4">
+                        <CardHeader>
+                          <CardTitle>{cabin.name}</CardTitle>
+                          <CardDescription>
+                            {cabin.size
+                              ? `${cabin.size} with ${cabin.subtitle || "private balcony"}`
+                              : cabin.subtitle || ""}
+                          </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                          {"image" in cabin && cabin.image ? (
+                            <div className="relative mb-4 aspect-[16/9] rounded-lg bg-neutral-200">
+                              <Image
+                                src={urlFor(cabin.image).width(700).height(394).url()}
+                                alt={cabin.name}
+                                fill
+                                className="rounded-lg object-cover"
+                                sizes="(max-width: 1024px) 100vw, 66vw"
+                                {...("imageLqip" in cabin && cabin.imageLqip
+                                  ? {
+                                      placeholder: "blur" as const,
+                                      blurDataURL: cabin.imageLqip as string,
+                                    }
+                                  : {})}
+                              />
+                            </div>
+                          ) : (
+                            <div className="mb-4 flex aspect-[16/9] items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
+                              {cabin.name} {tc("photo")}
+                            </div>
+                          )}
+                          <p className="text-sm leading-relaxed text-neutral-600">
+                            {cabin.description}
+                          </p>
+                          {cabin.amenities?.length > 0 && (
+                            <ul className="mt-3 flex flex-wrap gap-2">
+                              {cabin.amenities.map((amenity) => (
+                                <li key={amenity}>
+                                  <Badge variant="outline" className="text-xs">
+                                    {amenity}
+                                  </Badge>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          <p className="mt-4 text-lg font-bold text-neutral-900">
+                            {tc("from")} ${cabin.price}{" "}
+                            <span className="text-sm font-normal text-neutral-500">
+                              {tc("perGuest")}
+                            </span>
+                          </p>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+                  ))}
+                </Tabs>
+              </>
+            )}
           </div>
 
           {/* Booking Sidebar */}
@@ -357,17 +355,17 @@ export default async function CruiseDetailPage({
               </CardHeader>
               <CardContent className="space-y-4">
                 {cruise.bookingFeatures && cruise.bookingFeatures.length > 0 && (
-                <div className="space-y-2 text-sm">
-                  {cruise.bookingFeatures.map((feature, i) => {
-                    const Icon = bookingFeatureIcons[i] || Anchor
-                    return (
-                      <div key={i} className="flex items-center gap-2">
-                        <Icon className="size-4 text-neutral-500" />
-                        <span>{feature}</span>
-                      </div>
-                    )
-                  })}
-                </div>
+                  <div className="space-y-2 text-sm">
+                    {cruise.bookingFeatures.map((feature, i) => {
+                      const Icon = bookingFeatureIcons[i] || Anchor
+                      return (
+                        <div key={i} className="flex items-center gap-2">
+                          <Icon className="size-4 text-neutral-500" />
+                          <span>{feature}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
                 )}
                 <Button className="w-full" size="lg" asChild>
                   <Link href="/contact">{t("inquireNow")}</Link>

@@ -2,8 +2,8 @@ import { Compass, Heart, ShieldCheck, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { JsonLdScript } from "next-seo"
+import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -18,7 +18,6 @@ import { urlFor } from "@/sanity/lib/image"
 import { SITE_SETTINGS_QUERY, TEAM_MEMBERS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings, SanityTeamMember } from "@/sanity/types"
 
-
 export async function generateMetadata({
   params,
 }: {
@@ -29,10 +28,7 @@ export async function generateMetadata({
   const t = await getTranslations("metadata")
   const title = t("aboutTitle")
   const description = t("aboutDescription")
-  const canonical =
-    locale === "en"
-      ? `${BASE_URL}/about`
-      : `${BASE_URL}/${locale}/about`
+  const canonical = locale === "en" ? `${BASE_URL}/about` : `${BASE_URL}/${locale}/about`
   return {
     title,
     description,
@@ -199,7 +195,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  {...(settings.aboutLqip ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip } : {})}
+                  {...(settings.aboutLqip
+                    ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip }
+                    : {})}
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">

@@ -1,8 +1,8 @@
-import { cache } from "react"
 import { draftMode } from "next/headers"
+import { cache } from "react"
+import type { SanitySiteSettings } from "../types"
 import { client, isSanityConfigured } from "./client"
 import { SITE_SETTINGS_QUERY } from "./queries"
-import type { SanitySiteSettings } from "../types"
 
 export async function sanityFetch<T>({
   query,
