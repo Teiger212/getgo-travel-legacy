@@ -21,6 +21,7 @@ import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { generateTourProductJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -61,8 +62,8 @@ export async function generateMetadata({
   const path = `/cruises/${slug}`
   const canonical =
     locale === "en"
-      ? `https://getgotravel.com.vn${path}`
-      : `https://getgotravel.com.vn/${locale}${path}`
+      ? `${BASE_URL}${path}`
+      : `${BASE_URL}/${locale}${path}`
 
   const ogImage =
     isSanityConfigured && cruise?.mainImage

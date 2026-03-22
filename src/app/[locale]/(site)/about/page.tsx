@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd } from "@/lib/structured-data"
@@ -31,8 +32,8 @@ export async function generateMetadata({
   const description = t("aboutDescription")
   const canonical =
     locale === "en"
-      ? "https://getgotravel.com.vn/about"
-      : `https://getgotravel.com.vn/${locale}/about`
+      ? `${BASE_URL}/about`
+      : `${BASE_URL}/${locale}/about`
   return {
     title,
     description,
@@ -49,7 +50,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://getgotravel.com.vn/images/og-about.jpg",
+          url: `${BASE_URL}/images/og-about.jpg`,
           width: 1200,
           height: 630,
           alt: title,

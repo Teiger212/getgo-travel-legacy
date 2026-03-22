@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { GoogleAnalytics } from "@/components/analytics"
+import { BASE_URL } from "@/lib/constants"
 import { routing } from "@/i18n/routing"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://getgotravel.com.vn"),
+  metadataBase: new URL(BASE_URL),
   title: "GetGo Travel | Ha Long Bay Cruises",
   description:
     "Discover unforgettable Ha Long Bay cruise tours. Compare trusted vessels, explore stunning limestone karsts, and book your perfect Vietnam cruise experience with GetGo Travel.",

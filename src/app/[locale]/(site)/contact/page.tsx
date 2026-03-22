@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
@@ -28,8 +29,8 @@ export async function generateMetadata({
   const description = t("contactDescription")
   const canonical =
     locale === "en"
-      ? "https://getgotravel.com.vn/contact"
-      : `https://getgotravel.com.vn/${locale}/contact`
+      ? `${BASE_URL}/contact`
+      : `${BASE_URL}/${locale}/contact`
   return {
     title,
     description,
@@ -46,7 +47,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://getgotravel.com.vn/images/og-contact.jpg",
+          url: `${BASE_URL}/images/og-contact.jpg`,
           width: 1200,
           height: 630,
           alt: title,
@@ -143,7 +144,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <LocalBusinessJsonLd
         type="TravelAgency"
         name="GetGo Travel"
-        url="https://getgotravel.com.vn"
+        url={BASE_URL}
         email="info@getgotravel.com"
         telephone="+84-862-522-029"
         address={{

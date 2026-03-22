@@ -9,6 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 
 export interface BreadcrumbEntry {
   label: string
@@ -19,8 +20,6 @@ interface BreadcrumbsProps {
   items: BreadcrumbEntry[]
   locale: string
 }
-
-const BASE_URL = "https://getgotravel.com.vn"
 
 export function Breadcrumbs({ items, locale }: BreadcrumbsProps) {
   const jsonLdItems = items.map((item) => {

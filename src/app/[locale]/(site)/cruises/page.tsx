@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -24,8 +25,8 @@ export async function generateMetadata({
   const description = t("cruisesDescription")
   const canonical =
     locale === "en"
-      ? "https://getgotravel.com.vn/cruises"
-      : `https://getgotravel.com.vn/${locale}/cruises`
+      ? `${BASE_URL}/cruises`
+      : `${BASE_URL}/${locale}/cruises`
   return {
     title,
     description,
@@ -42,7 +43,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://getgotravel.com.vn/images/og-cruises.jpg",
+          url: `${BASE_URL}/images/og-cruises.jpg`,
           width: 1200,
           height: 630,
           alt: title,

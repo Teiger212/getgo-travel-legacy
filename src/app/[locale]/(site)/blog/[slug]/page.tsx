@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -57,8 +58,8 @@ export async function generateMetadata({
   const path = `/blog/${slug}`
   const canonical =
     locale === "en"
-      ? `https://getgotravel.com.vn${path}`
-      : `https://getgotravel.com.vn/${locale}${path}`
+      ? `${BASE_URL}${path}`
+      : `${BASE_URL}/${locale}${path}`
 
   const ogImage =
     isSanityConfigured && post?.featuredImage
@@ -147,12 +148,12 @@ export default async function BlogPostPage({
           description={post.excerpt}
           url={
             locale === "en"
-              ? `https://getgotravel.com.vn/blog/${post.slug}`
-              : `https://getgotravel.com.vn/${locale}/blog/${post.slug}`
+              ? `${BASE_URL}/blog/${post.slug}`
+              : `${BASE_URL}/${locale}/blog/${post.slug}`
           }
           datePublished={post.publishedAt}
           author={{ name: post.author?.name ?? post.authorName ?? "GetGo Travel" }}
-          publisher={{ name: "GetGo Travel", url: "https://getgotravel.com.vn" }}
+          publisher={{ name: "GetGo Travel", url: BASE_URL }}
           image={imageUrl ?? undefined}
         />
       )}

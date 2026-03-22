@@ -1,6 +1,5 @@
 import { routing } from "@/i18n/routing"
-
-const BASE_URL = "https://getgotravel.com.vn"
+import { BASE_URL } from "@/lib/constants"
 
 export function getAlternateLanguages(path: string) {
   const languages: Record<string, string> = {}

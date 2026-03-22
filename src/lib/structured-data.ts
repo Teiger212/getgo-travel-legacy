@@ -1,6 +1,5 @@
+import { BASE_URL } from "@/lib/constants"
 import type { SanityCruise } from "@/sanity/types"
-
-const BASE_URL = "https://getgotravel.com.vn"
 
 const ORGANIZATION = {
   name: "GetGo Travel",

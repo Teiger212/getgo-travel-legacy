@@ -7,6 +7,7 @@ import { VietnamMap } from "@/components/explore/vietnam-map"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -28,8 +29,8 @@ export async function generateMetadata({
   const description = t("exploreDescription")
   const canonical =
     locale === "en"
-      ? "https://getgotravel.com.vn/explore"
-      : `https://getgotravel.com.vn/${locale}/explore`
+      ? `${BASE_URL}/explore`
+      : `${BASE_URL}/${locale}/explore`
   return {
     title,
     description,

@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { TourGrid } from "@/components/tour/tour-grid"
-import { TOURS_PAGE_SIZE } from "@/lib/constants"
+import { BASE_URL, TOURS_PAGE_SIZE } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { fetchTours } from "./actions"
 
@@ -21,8 +21,8 @@ export async function generateMetadata({
   const description = t("toursDescription")
   const canonical =
     locale === "en"
-      ? "https://getgotravel.com.vn/tours"
-      : `https://getgotravel.com.vn/${locale}/tours`
+      ? `${BASE_URL}/tours`
+      : `${BASE_URL}/${locale}/tours`
   return {
     title,
     description,
@@ -39,7 +39,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://getgotravel.com.vn/images/og-tours.jpg",
+          url: `${BASE_URL}/images/og-tours.jpg`,
           width: 1200,
           height: 630,
           alt: title,

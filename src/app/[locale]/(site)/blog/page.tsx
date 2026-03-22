@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -44,8 +45,8 @@ export async function generateMetadata({
   const path = "/blog"
   const canonical =
     locale === "en"
-      ? `https://getgotravel.com.vn${path}`
-      : `https://getgotravel.com.vn/${locale}${path}`
+      ? `${BASE_URL}${path}`
+      : `${BASE_URL}/${locale}${path}`
 
   return {
     title,

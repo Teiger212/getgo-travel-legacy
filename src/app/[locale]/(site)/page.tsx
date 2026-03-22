@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
@@ -40,7 +41,7 @@ export async function generateMetadata({
   const title = t("homeTitle")
   const description = t("homeDescription")
   const canonical =
-    locale === "en" ? "https://getgotravel.com.vn" : `https://getgotravel.com.vn/${locale}`
+    locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
   return {
     title,
     description,
@@ -57,7 +58,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://getgotravel.com.vn/images/og-home.jpg",
+          url: `${BASE_URL}/images/og-home.jpg`,
           width: 1200,
           height: 630,
           alt: title,

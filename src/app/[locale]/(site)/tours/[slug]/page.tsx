@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -54,8 +55,8 @@ export async function generateMetadata({
   const description = tour.seo?.metaDescription || tour.description
   const canonical =
     locale === "en"
-      ? `https://getgotravel.com.vn/tours/${slug}`
-      : `https://getgotravel.com.vn/${locale}/tours/${slug}`
+      ? `${BASE_URL}/tours/${slug}`
+      : `${BASE_URL}/${locale}/tours/${slug}`
 
   return {
     title,
