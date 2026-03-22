@@ -13,6 +13,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
+import { navLinks } from "@/data/navigation"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
@@ -29,15 +30,7 @@ export function Header() {
   const variant = TRANSPARENT_PATHS.includes(pathname) ? "transparent" : "solid"
   const isTransparent = variant === "transparent" && !scrolled
 
-  const navLinks = [
-    { href: "/", label: t("home") },
-    { href: "/cruises", label: t("cruises") },
-    { href: "/tours", label: t("tours") },
-    { href: "/explore", label: t("explore") },
-    { href: "/about", label: t("about") },
-    { href: "/blog", label: t("blog") },
-    { href: "/contact", label: t("contact") },
-  ]
+  const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
   useEffect(() => {
     function handleScroll() {
@@ -79,7 +72,7 @@ export function Header() {
         {/* Desktop navigation */}
         <NavigationMenu className="hidden md:flex" viewport={false}>
           <NavigationMenuList>
-            {navLinks.map((link) => {
+            {links.map((link) => {
               // Check if this nav link is active
               // Strip locale prefix to get the base path
               const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")

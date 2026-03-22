@@ -11,6 +11,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet"
+import { navLinks } from "@/data/navigation"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
@@ -24,15 +25,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const pathname = useNextPathname()
   const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
 
-  const navLinks = [
-    { href: "/", label: t("home") },
-    { href: "/cruises", label: t("cruises") },
-    { href: "/tours", label: t("tours") },
-    { href: "/explore", label: t("explore") },
-    { href: "/about", label: t("about") },
-    { href: "/blog", label: t("blog") },
-    { href: "/contact", label: t("contact") },
-  ]
+  const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -50,7 +43,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         </SheetHeader>
 
         <nav className="flex flex-1 flex-col gap-1 px-4" aria-label="Mobile navigation">
-          {navLinks.map((link) => {
+          {links.map((link) => {
             const isActive = link.href === "/" ? basePath === "/" : basePath.startsWith(link.href)
 
             return (
