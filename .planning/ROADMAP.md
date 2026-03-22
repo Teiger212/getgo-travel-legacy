@@ -127,7 +127,15 @@ Plans:
 
 **Requirements covered:** REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06
 
-### Plans
+**Plans:** 4 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Site repositioning: identity strings, JSON-LD, manifest, locales, docs (REPO-01, REPO-02)
+- [ ] 02-02-PLAN.md — Visual consistency: spacing, color tokens, heading hierarchy (DSGN-01, DSGN-02, DSGN-06)
+- [ ] 02-03-PLAN.md — Mobile responsiveness: touch targets, safe-area insets, layout audit (DSGN-03)
+- [ ] 02-04-PLAN.md — Site logo: placeholder PNGs, header/mobile-nav Image swap (DSGN-04)
+
+### Plans Detail
 
 #### Plan 2.1 — Site Repositioning (REPO-01, REPO-02)
 Audit site-level identity touchpoints: JSON-LD structured data in `layout.tsx` (TravelAgency schema — description, name), Open Graph descriptions in `generateMetadata()` calls on the homepage and top-level pages, and hreflang descriptions. Update framing from "Ha Long Bay cruise agency" to "Vietnam travel agency" — Ha Long Bay cruises remain intact as a product category with their own dedicated page. Update `CLAUDE.md` and `DESIGN.md` to reflect the broader Vietnam travel positioning. Verify all 5 locale message files have correct site-level identity strings. Do NOT remove Ha Long Bay references from the cruises page, the Ha Long Bay landing page, or product content.
@@ -313,13 +321,13 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 | INFR-02 | 1 | 01-01 |
 | INFR-03 | 1 | 01-02 |
 | INFR-04 | 1 | 01-03 |
-| REPO-01 | 2 | 2.1 |
-| REPO-02 | 2 | 2.1 |
-| DSGN-01 | 2 | 2.2 |
-| DSGN-02 | 2 | 2.2 |
-| DSGN-03 | 2 | 2.3 |
-| DSGN-04 | 2 | 2.4 |
-| DSGN-06 | 2 | 2.2 |
+| REPO-01 | 2 | 02-01 |
+| REPO-02 | 2 | 02-01 |
+| DSGN-01 | 2 | 02-02 |
+| DSGN-02 | 2 | 02-02 |
+| DSGN-03 | 2 | 02-03 |
+| DSGN-04 | 2 | 02-04 |
+| DSGN-06 | 2 | 02-02 |
 | EXPL-01 | 3 | 3.1 |
 | EXPL-02 | 3 | 3.2 |
 | EXPL-03 | 3 | 3.3 |
@@ -399,4 +407,4 @@ Architecture:  /improve-architecture (when patterns emerge across phases)
 
 ---
 *Roadmap created: 2026-03-22*
-*Last updated: 2026-03-23 — Phase 1 plans finalized (01-01, 01-02, 01-03)*
+*Last updated: 2026-03-23 — Phase 2 plans finalized (02-01, 02-02, 02-03, 02-04)*
