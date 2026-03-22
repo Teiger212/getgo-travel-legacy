@@ -4,7 +4,7 @@ import vietnamMapData from "@svg-maps/vietnam"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
-import { mapSegments, regionImages } from "@/data/map-manifest"
+import { mapSegments, regionSquareImages } from "@/data/map-manifest"
 import {
   centralRegionIds,
   northRegionIds,
@@ -536,7 +536,7 @@ function RegionCard({
   onHover: () => void
   onLeave: () => void
 }) {
-  const thumb = regionImages[region.id]
+  const thumb = regionSquareImages[region.id]
   const colors = regionColors[region.id] ?? defaultColor
 
   return (
@@ -555,12 +555,12 @@ function RegionCard({
           src={thumb.src}
           alt=""
           width={120}
-          height={90}
+          height={120}
           className="flex-shrink-0 rounded-lg object-cover"
         />
       ) : (
         <div
-          className="h-[90px] w-[120px] flex-shrink-0 rounded-lg"
+          className="h-[120px] w-[120px] flex-shrink-0 rounded-lg"
           style={{ backgroundColor: colors.fill }}
         />
       )}

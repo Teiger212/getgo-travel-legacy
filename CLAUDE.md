@@ -17,6 +17,20 @@ Ha Long Bay cruise travel agency website.
 - `npm run build` — production build (verifies types + generates static pages)
 - `npx tsc --noEmit` — type check only
 
+## Workflow
+Use GSD (Get Shit Done) for structured task execution. Default to `/gsd:quick` — only skip it for truly trivial work.
+
+- `/gsd:fast` — Trivial: typo fixes, config tweaks, ≤3 files, <1 min
+- `/gsd:quick` — Default for everything else: features, refactors, bug fixes, multi-file changes
+- `/gsd:quick --discuss` — When requirements have gray areas worth resolving first
+- `/gsd:quick --research` — When unsure about approach, libraries, or patterns
+- `/gsd:quick --full` — When quality matters: adds plan-checking + post-execution verification
+- `/gsd:new-project` — Large greenfield features needing multi-phase roadmaps
+
+Flags are composable: `--discuss --research --full` gives the full treatment.
+
+GSD guarantees: atomic commits per task, STATE.md continuity across sessions, `.planning/` paper trail.
+
 ## Conventions
 
 ### i18n

@@ -3,18 +3,18 @@
 import { MapPin } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
-import { regionImages } from "@/data/map-manifest"
+import { regionSquareImages } from "@/data/map-manifest"
 import { centralRegions, northRegions, southRegions, type TourismRegion } from "@/data/regions"
 import { Link } from "@/i18n/navigation"
 
 function RegionCard({ region }: { region: TourismRegion }) {
   const t = useTranslations("explore")
-  const thumb = regionImages[region.id]
+  const thumb = regionSquareImages[region.id]
 
   if (thumb) {
     return (
       <Link href={region.href} className="group relative overflow-hidden rounded-xl">
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-square overflow-hidden">
           <Image
             src={thumb.src}
             alt={t(`region_${region.id}`)}

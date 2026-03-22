@@ -8,6 +8,7 @@ export interface MapImageData {
 interface MapManifest {
   segments: Record<string, MapImageData>
   regions: Record<string, MapImageData>
+  regionsSquare: Record<string, MapImageData>
 }
 
 let manifest: MapManifest | null = null
@@ -21,3 +22,4 @@ try {
 
 export const mapSegments = manifest?.segments ?? {}
 export const regionImages = manifest?.regions ?? {}
+export const regionSquareImages = manifest?.regionsSquare ?? {}

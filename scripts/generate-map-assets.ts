@@ -6,12 +6,14 @@
  *   npx tsx scripts/generate-map-assets.ts --force                            # regenerate all
  *   npx tsx scripts/generate-map-assets.ts --force --only-segments            # segments only
  *   npx tsx scripts/generate-map-assets.ts --force --only-regions             # thumbnails only
+ *   npx tsx scripts/generate-map-assets.ts --force --only-regions-square      # square thumbnails only
  *   npx tsx scripts/generate-map-assets.ts --force --only-segments --variant=outlined
  *
  * Flags:
  *   --force              Regenerate even if files exist
  *   --only-segments      Skip region thumbnails
- *   --only-regions       Skip map segments
+ *   --only-regions       Skip map segments and square thumbnails
+ *   --only-regions-square  Generate only square region thumbnails
  *   --variant=NAME       watercolor|outlined|aerial|tiltshift|satellite|lowpoly|digital|all
  *   --model=NAME         Gemini model ID (default: gemini-3.1-flash-image-preview)
  *
@@ -33,12 +35,14 @@ const MODEL = modelArg?.split("=")[1] ?? DEFAULT_MODEL
 
 const OUT_DIR = path.resolve(__dirname, "../public/images/map")
 const REGIONS_DIR = path.join(OUT_DIR, "regions")
+const REGIONS_SQUARE_DIR = path.join(OUT_DIR, "regions-square")
 const MANIFEST_PATH = path.join(OUT_DIR, "manifest.json")
 const DELAY_MS = 1500 // pause between API calls
 
 const force = process.argv.includes("--force")
 const onlySegments = process.argv.includes("--only-segments")
 const onlyRegions = process.argv.includes("--only-regions")
+const onlyRegionsSquare = process.argv.includes("--only-regions-square")
 const variantArg = process.argv.find((a) => a.startsWith("--variant="))
 const variant = variantArg?.split("=")[1] ?? "all" // watercolor | outlined | aerial | tiltshift | satellite | lowpoly | digital | all
 
@@ -236,6 +240,45 @@ const REGION_THUMBNAILS: { id: string; prompt: string }[] = [
   {
     id: "mekong",
     prompt: `A small watercolor vignette of the Mekong Delta: a floating market scene viewed from slightly above, with several wooden boats clustered together on teal-brown river water. Each boat is heaped with a different tropical fruit — painted as bright cadmium yellow, orange, and green mounds. Tall poles with sample fruits hung from them rise above the boats (the traditional market signals). Coconut palms lean in from the edges. Warm golden sunset light reflecting off the water in horizontal burnt sienna strokes. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+]
+
+const REGION_THUMBNAILS_SQUARE: { id: string; prompt: string }[] = [
+  {
+    id: "halong",
+    prompt: `A small watercolor vignette of Ha Long Bay in square 1:1 composition — the scene fills a perfect square canvas. Three or four towering limestone karst pillars rising from perfectly calm emerald-teal water, their craggy surfaces rendered with dry brush texture in raw umber and moss green. A single traditional wooden junk boat with burnt sienna sails sits tiny between the formations, giving dramatic scale. Soft morning mist painted as diluted cerulean wet-on-wet wash drifts between the karsts. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "hanoi",
+    prompt: `A small watercolor vignette of Hanoi in square 1:1 composition — the scene fills a perfect square canvas. The iconic red Huc Bridge arcing gracefully over jade-green Hoan Kiem Lake toward Ngoc Son Temple, which is suggested with a few confident ink strokes showing its traditional curved roofline. Ancient banyan trees frame the scene with loose sap-green canopy washes. The red of the bridge is the focal point — a bold vermillion against the cool greens. Warm golden late-afternoon light washes across the scene. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "sapa",
+    prompt: `A small watercolor vignette of Sapa in square 1:1 composition — the scene fills a perfect square canvas. Sweeping terraced rice paddies cascading down a steep mountainside, rendered as rhythmic curving parallel lines in alternating viridian green and golden-ochre washes. Misty indigo mountain peaks dissolve into wet-on-wet atmospheric washes in the background. A few tiny traditional houses with dark roofs nestle in a valley fold. The terraces dominate the composition with their hypnotic layered pattern. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "ninhbinh",
+    prompt: `A small watercolor vignette of Ninh Binh in square 1:1 composition — the scene fills a perfect square canvas. A traditional wooden sampan boat gliding through still water that perfectly mirrors the tall limestone karst cliffs on either side, creating a symmetrical reflection composition. The water is rendered in transparent teal wash, the karsts in layered grey-green and raw umber. Bright green rice paddies peek through a gap between the cliffs. A single figure with a conical hat paddles the sampan. Tam Coc valley atmosphere — serene and enclosed. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "hue",
+    prompt: `A small watercolor vignette of Hue in square 1:1 composition — the scene fills a perfect square canvas. The grand Ngo Mon Gate of the Imperial Citadel, its layered traditional Vietnamese roofline rendered in burnt sienna and gold ink detail, rising above a thick fortification wall in weathered ochre wash. The Perfume River flows across the foreground in soft blue-grey transparent washes. A single ornate dragon boat floats on the river. Purple-blue mountains suggested faintly in the far background. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "hoian",
+    prompt: `A small watercolor vignette of Hoi An in square 1:1 composition — the scene fills a perfect square canvas. A narrow canal-side street with golden-yellow merchant houses reflected in the Thu Bon River below, and dozens of colorful silk lanterns strung overhead — painted as small glowing dots of cadmium orange, vermillion, magenta, and warm yellow against the deepening dusk sky. The Japanese Covered Bridge suggested at the far end. Warm amber evening glow suffuses the entire scene. The lanterns are the hero element. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "centralHighlands",
+    prompt: `A small watercolor vignette of the Central Highlands in square 1:1 composition — the scene fills a perfect square canvas. A dramatic multi-tiered waterfall cascading down dark basalt rocks, the white water left as negative paper with cerulean mist spray at the base. Surrounding lush tropical forest rendered in deep sap green and viridian wet-on-wet washes. Rich terracotta volcanic red soil visible on an exposed bank. Coffee plant branches with red berries frame one edge. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "hochiminh",
+    prompt: `A small watercolor vignette of Ho Chi Minh City in square 1:1 composition — the scene fills a perfect square canvas. The twin red-brick spires of Notre-Dame Cathedral rendered in detailed burnt sienna ink, standing in the foreground against a backdrop of modern glass tower silhouettes painted in cool blue-grey transparent washes. A stream of tiny colorful motorbike dots flows along the boulevard in front. Tropical green trees soften the urban scene. The contrast of colonial detail against modern skyline is the hero element. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
+  },
+  {
+    id: "mekong",
+    prompt: `A small watercolor vignette of the Mekong Delta in square 1:1 composition — the scene fills a perfect square canvas. A floating market scene viewed from slightly above, with several wooden boats clustered together on teal-brown river water. Each boat is heaped with a different tropical fruit — painted as bright cadmium yellow, orange, and green mounds. Tall poles with sample fruits hung from them rise above the boats (the traditional market signals). Coconut palms lean in from the edges. Warm golden sunset light reflecting off the water in horizontal burnt sienna strokes. Centered, tighter crop, equal width and height — no wasted horizontal space. Simple, iconic, immediately recognizable. ${STYLE_SUFFIX}`,
   },
 ]
 
@@ -491,22 +534,29 @@ async function processImage(
 async function main() {
   await loadEnv()
   await mkdir(REGIONS_DIR, { recursive: true })
+  await mkdir(REGIONS_SQUARE_DIR, { recursive: true })
 
   const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!)
   const model = genAI.getGenerativeModel({ model: MODEL })
 
-  // Load existing manifest so --only-segments / --only-regions don't wipe the other half
-  let existing: { segments: Record<string, any>; regions: Record<string, any> } = { segments: {}, regions: {} }
+  // Load existing manifest so --only-* flags don't wipe other sections
+  let existing: { segments: Record<string, any>; regions: Record<string, any>; regionsSquare: Record<string, any> } = { segments: {}, regions: {}, regionsSquare: {} }
   try {
     existing = JSON.parse(await readFile(MANIFEST_PATH, "utf-8"))
   } catch { /* first run */ }
 
+  const skipSegments = onlyRegions || onlyRegionsSquare
+  const skipRegions = onlySegments || onlyRegionsSquare
+  const skipRegionsSquare = onlySegments || onlyRegions
+
   const manifest: {
     segments: Record<string, { src: string; width: number; height: number; lqip: string }>
     regions: Record<string, { src: string; width: number; height: number; lqip: string }>
+    regionsSquare: Record<string, { src: string; width: number; height: number; lqip: string }>
   } = {
-    segments: onlyRegions ? existing.segments : {},
-    regions: onlySegments ? existing.regions : {},
+    segments: skipSegments ? (existing.segments ?? {}) : {},
+    regions: skipRegions ? (existing.regions ?? {}) : {},
+    regionsSquare: skipRegionsSquare ? (existing.regionsSquare ?? {}) : {},
   }
 
   // Build segment list based on --variant flag
@@ -521,7 +571,7 @@ async function main() {
   ]
 
   // Generate map segments
-  if (!onlyRegions) {
+  if (!skipSegments) {
   console.log("\n--- Generating map segments ---\n")
   for (const seg of allSegments) {
     const pngPath = path.join(OUT_DIR, `${seg.id}.png`)
@@ -549,7 +599,7 @@ async function main() {
   }
 
   // Generate region thumbnails
-  if (!onlySegments) {
+  if (!skipRegions) {
   console.log("\n--- Generating region thumbnails ---\n")
   for (const reg of REGION_THUMBNAILS) {
     const pngPath = path.join(REGIONS_DIR, `${reg.id}.png`)
@@ -568,6 +618,34 @@ async function main() {
       await writeFile(pngPath, buf)
       const info = await processImage(buf, pngPath)
       manifest.regions[reg.id] = { src: webpSrc, ...info }
+      console.log(`         -> ${info.width}x${info.height}`)
+    } catch (err) {
+      console.error(`  [err]  ${reg.id}: ${err}`)
+    }
+    await sleep(DELAY_MS)
+  }
+  }
+
+  // Generate square region thumbnails
+  if (!skipRegionsSquare) {
+  console.log("\n--- Generating square region thumbnails ---\n")
+  for (const reg of REGION_THUMBNAILS_SQUARE) {
+    const pngPath = path.join(REGIONS_SQUARE_DIR, `${reg.id}.png`)
+    const webpSrc = `/images/map/regions-square/${reg.id}.webp`
+
+    if (!force && (await fileExists(pngPath))) {
+      console.log(`  [skip] ${reg.id} (exists, use --force to regenerate)`)
+      const info = await processImage(await readFile(pngPath), pngPath)
+      manifest.regionsSquare[reg.id] = { src: webpSrc, ...info }
+      continue
+    }
+
+    console.log(`  [gen]  ${reg.id}...`)
+    try {
+      const buf = await generateImage(model, reg.prompt)
+      await writeFile(pngPath, buf)
+      const info = await processImage(buf, pngPath)
+      manifest.regionsSquare[reg.id] = { src: webpSrc, ...info }
       console.log(`         -> ${info.width}x${info.height}`)
     } catch (err) {
       console.error(`  [err]  ${reg.id}: ${err}`)
