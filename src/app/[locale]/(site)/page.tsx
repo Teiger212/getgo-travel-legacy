@@ -2,8 +2,8 @@ import { Anchor, BadgeDollarSign, Clock, Headset, MapPin, ShieldCheck, Star } fr
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
-import { JsonLd } from "@/components/json-ld"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
@@ -27,8 +28,6 @@ import {
 } from "@/sanity/lib/queries"
 import type { SanityCruise, SanitySiteSettings, SanityTestimonial } from "@/sanity/types"
 
-export const revalidate = 60
-
 export async function generateMetadata({
   params,
 }: {
@@ -39,8 +38,7 @@ export async function generateMetadata({
   const t = await getTranslations("metadata")
   const title = t("homeTitle")
   const description = t("homeDescription")
-  const canonical =
-    locale === "en" ? "https://getgotravel.com.vn" : `https://getgotravel.com.vn/${locale}`
+  const canonical = locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
   return {
     title,
     description,
@@ -57,7 +55,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://getgotravel.com.vn/images/og-home.jpg",
+          url: `${BASE_URL}/images/og-home.jpg`,
           width: 1200,
           height: 630,
           alt: title,
@@ -203,8 +201,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="-mt-16">
-      <JsonLd data={generateOrganizationJsonLd()} />
-      <JsonLd data={generateWebSiteJsonLd()} />
+      <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
+      <JsonLdScript data={generateWebSiteJsonLd()} scriptKey="website" />
 
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center px-4">

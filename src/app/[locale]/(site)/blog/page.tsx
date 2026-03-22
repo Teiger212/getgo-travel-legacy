@@ -1,4 +1,13 @@
 import { ArrowRight, Clock } from "lucide-react"
+
+const localeToBcp47: Record<string, string> = {
+  en: "en-US",
+  vi: "vi-VN",
+  zh: "zh-CN",
+  ko: "ko-KR",
+  ja: "ja-JP",
+}
+
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -15,13 +24,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POSTS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
-
-export const revalidate = 60
 
 export async function generateMetadata({
   params,
@@ -34,10 +42,7 @@ export async function generateMetadata({
   const title = t("blogTitle")
   const description = t("blogDescription")
   const path = "/blog"
-  const canonical =
-    locale === "en"
-      ? `https://getgotravel.com.vn${path}`
-      : `https://getgotravel.com.vn/${locale}${path}`
+  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
 
   return {
     title,
@@ -161,11 +166,14 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                       <CardDescription className="flex items-center gap-3 text-xs">
                         {post.publishedAt && (
                           <span>
-                            {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            })}
+                            {new Date(post.publishedAt).toLocaleDateString(
+                              localeToBcp47[locale] || "en-US",
+                              {
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                              },
+                            )}
                           </span>
                         )}
                         {post.readTime && (

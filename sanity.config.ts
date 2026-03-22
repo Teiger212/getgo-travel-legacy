@@ -3,6 +3,7 @@
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
 import { visionTool } from "@sanity/vision"
+import { viVNLocale } from "@sanity/locale-vi-vn"
 import { schemaTypes } from "./src/sanity/schemas/index"
 import { projectId, dataset } from "./src/sanity/env"
 
@@ -14,16 +15,54 @@ const LANGUAGES = [
   { id: "ja", title: "🇯🇵 日本語" },
 ]
 
-// Content types that have the language field
+// Content types still using per-locale documents (not yet migrated to parent+child)
+// TODO: blogPost deferred for parent+child migration (see 260322-h7m CONTEXT.md)
 const LOCALIZED_TYPES = [
-  { type: "cruise", title: "Cruises", icon: "🚢" },
   { type: "blogPost", title: "Blog Posts", icon: "📝" },
-  { type: "teamMember", title: "Team Members", icon: "👥" },
-  { type: "testimonial", title: "Testimonials", icon: "⭐" },
-  { type: "destinationHighlight", title: "Destination Highlights", icon: "🏔️" },
-  { type: "seasonalCard", title: "Seasonal Cards", icon: "🗓️" },
-  { type: "tour", title: "Tours", icon: "🗺️" },
 ]
+
+// Helper: create a parent+child drill-down structure for a given type
+function parentChildStructure(
+  S: any,
+  { parentType, parentTitle, icon, childType, childRefField }: {
+    parentType: string
+    parentTitle: string
+    icon: string
+    childType: string
+    childRefField: string
+  },
+) {
+  return S.listItem()
+    .title(`${icon} ${parentTitle}`)
+    .id(parentType)
+    .child(
+      S.documentTypeList(parentType)
+        .title(parentTitle)
+        .child((docId: string) =>
+          S.list()
+            .title(parentTitle.replace(/s$/, ""))
+            .items([
+              S.listItem()
+                .title(`${parentTitle.replace(/s$/, "")} Details`)
+                .id(`${parentType}-details`)
+                .child(S.document().schemaType(parentType).documentId(docId)),
+              S.divider(),
+              ...LANGUAGES.map((lang) =>
+                S.listItem()
+                  .title(`${lang.title} Translation`)
+                  .id(`translation-${lang.id}`)
+                  .child(
+                    S.documentList()
+                      .title(`Translation — ${lang.title}`)
+                      .schemaType(childType)
+                      .filter(`_type == "${childType}" && ${childRefField}._ref == $docId && language == $language`)
+                      .params({ docId, language: lang.id })
+                  )
+              ),
+            ])
+        )
+    )
+}
 
 export default defineConfig({
   basePath: "/studio",
@@ -59,7 +98,7 @@ export default defineConfig({
                   )
               ),
             S.divider(),
-            // Each content type → subfolders by language
+            // Localized types still using per-locale docs
             ...LOCALIZED_TYPES.map(({ type, title, icon }) =>
               S.listItem()
                 .title(`${icon} ${title}`)
@@ -83,8 +122,14 @@ export default defineConfig({
                     )
                 )
             ),
+            // Parent+child types
+            parentChildStructure(S, { parentType: "cruise", parentTitle: "Cruises", icon: "🚢", childType: "cruiseTranslation", childRefField: "cruise" }),
+            parentChildStructure(S, { parentType: "tour", parentTitle: "Tours", icon: "🗺️", childType: "tourTranslation", childRefField: "tour" }),
+            parentChildStructure(S, { parentType: "teamMember", parentTitle: "Team Members", icon: "👥", childType: "teamMemberTranslation", childRefField: "teamMember" }),
+            parentChildStructure(S, { parentType: "testimonial", parentTitle: "Testimonials", icon: "⭐", childType: "testimonialTranslation", childRefField: "testimonial" }),
           ]),
     }),
     visionTool({ defaultApiVersion: "2024-01-01" }),
+    viVNLocale(),
   ],
 })

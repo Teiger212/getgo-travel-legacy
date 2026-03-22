@@ -7,14 +7,12 @@ import { VietnamMap } from "@/components/explore/vietnam-map"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { Link } from "@/i18n/navigation"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { FEATURED_CRUISES_QUERY, TOURS_QUERY } from "@/sanity/lib/queries"
+import { FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
-
-export const revalidate = 60
 
 export async function generateMetadata({
   params,
@@ -22,35 +20,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("exploreTitle")
-  const description = t("exploreDescription")
-  const canonical =
-    locale === "en"
-      ? "https://getgotravel.com.vn/explore"
-      : `https://getgotravel.com.vn/${locale}/explore`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/explore"),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/explore",
+    locale,
+    titleKey: "exploreTitle",
+    descriptionKey: "exploreDescription",
+  })
 }
 
 export default async function ExplorePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -67,7 +42,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       tags: ["cruise"],
     }),
     sanityFetch<SanityTour[]>({
-      query: TOURS_QUERY,
+      query: FEATURED_TOURS_QUERY,
       params: { language: locale },
       tags: ["tour"],
     }),
@@ -89,7 +64,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
     badge: c.badge,
   }))
 
-  const featuredTours: ProductCardData[] = (tours ?? []).slice(0, 3).map((tour) => ({
+  const featuredTours: ProductCardData[] = (tours ?? []).map((tour) => ({
     name: tour.name,
     slug: tour.slug,
     imageUrl:
@@ -123,9 +98,6 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
 
         {/* Map Section */}
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl">{t("mapTitle")}</h2>
-          <p className="mt-2 text-neutral-600">{t("mapSubtitle")}</p>
-
           {/* Desktop: Interactive SVG map */}
           <div className="mt-8 hidden lg:block">
             <VietnamMap />

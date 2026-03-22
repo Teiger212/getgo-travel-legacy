@@ -8,6 +8,9 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import type { BaseProduct } from "@/sanity/types"
+
+export type { BaseProduct }
 
 export interface ProductCardData {
   name: string

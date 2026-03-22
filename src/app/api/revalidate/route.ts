@@ -1,13 +1,17 @@
-import { revalidatePath } from "next/cache"
+import { revalidateTag } from "next/cache"
 import { type NextRequest, NextResponse } from "next/server"
 
-const typeToPath: Record<string, string[]> = {
-  cruise: ["/cruises", "/"],
-  blogPost: ["/blog", "/"],
-  teamMember: ["/about"],
-  testimonial: ["/"],
-  tour: ["/tours", "/"],
-  siteSettings: ["/", "/about", "/contact"],
+const typeToTag: Record<string, string[]> = {
+  cruise: ["cruise"],
+  cruiseTranslation: ["cruise"],
+  tour: ["tour"],
+  tourTranslation: ["tour"],
+  blogPost: ["blogPost"],
+  teamMember: ["teamMember"],
+  teamMemberTranslation: ["teamMember"],
+  testimonial: ["testimonial"],
+  testimonialTranslation: ["testimonial"],
+  siteSettings: ["siteSettings"],
 }
 
 export async function POST(request: NextRequest) {
@@ -22,11 +26,11 @@ export async function POST(request: NextRequest) {
   const type = body?._type as string
 
   if (type) {
-    const paths = typeToPath[type] || ["/"]
-    for (const path of paths) {
-      revalidatePath(path)
+    const tags = typeToTag[type] || ["all"]
+    for (const tag of tags) {
+      revalidateTag(tag, "default")
     }
-    return NextResponse.json({ revalidated: true })
+    return NextResponse.json({ revalidated: true, tags })
   }
 
   return NextResponse.json({ revalidated: false })

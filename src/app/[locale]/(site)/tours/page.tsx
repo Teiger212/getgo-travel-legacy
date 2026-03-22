@@ -4,10 +4,8 @@ import { FadeIn } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { TourGrid } from "@/components/tour/tour-grid"
 import { TOURS_PAGE_SIZE } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { fetchTours } from "./actions"
-
-export const revalidate = 60
 
 export async function generateMetadata({
   params,
@@ -15,43 +13,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("toursTitle")
-  const description = t("toursDescription")
-  const canonical =
-    locale === "en"
-      ? "https://getgotravel.com.vn/tours"
-      : `https://getgotravel.com.vn/${locale}/tours`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/tours"),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale,
-      type: "website",
-      images: [
-        {
-          url: "https://getgotravel.com.vn/images/og-tours.jpg",
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/tours",
+    locale,
+    titleKey: "toursTitle",
+    descriptionKey: "toursDescription",
+    ogImagePath: "/images/og-tours.jpg",
+  })
 }
 
 export default async function ToursPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -1,35 +1,42 @@
 import { Calendar, Clock, User } from "lucide-react"
+
+const localeToBcp47: Record<string, string> = {
+  en: "en-US",
+  vi: "vi-VN",
+  zh: "zh-CN",
+  ko: "ko-KR",
+  ja: "ja-JP",
+}
+
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { ArticleJsonLd } from "next-seo"
 import { FadeIn } from "@/components/animations"
-import { JsonLd } from "@/components/json-ld"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { PortableText } from "@/components/portable-text"
+import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
-import { routing } from "@/i18n/routing"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POST_BY_SLUG_QUERY, BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
-export const revalidate = 60
-
 export async function generateStaticParams() {
-  const slugs = await sanityFetch<{ slug: string }[]>({
+  const posts = await sanityFetch<{ slug: string; language?: string }[]>({
     query: BLOG_SLUGS_QUERY,
     tags: ["blogPost"],
   })
 
-  const blogSlugs = (slugs || []).map((s) => s.slug)
-
-  return routing.locales.flatMap((locale) => blogSlugs.map((slug) => ({ locale, slug })))
+  return (posts || []).map((post) => ({
+    locale: post.language || "en",
+    slug: post.slug,
+  }))
 }
 
 export async function generateMetadata({
@@ -47,10 +54,7 @@ export async function generateMetadata({
   })
 
   const path = `/blog/${slug}`
-  const canonical =
-    locale === "en"
-      ? `https://getgotravel.com.vn${path}`
-      : `https://getgotravel.com.vn/${locale}${path}`
+  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
 
   const ogImage =
     isSanityConfigured && post?.featuredImage
@@ -117,7 +121,7 @@ export default async function BlogPostPage({
     post?.author?.bio ||
     "Founder & Lead Travel Specialist at GetGo Travel. Born in Quang Ninh province and still happiest on the water."
   const date = post?.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString("en-US", {
+    ? new Date(post.publishedAt).toLocaleDateString(localeToBcp47[locale] || "en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -132,7 +136,22 @@ export default async function BlogPostPage({
 
   return (
     <main className="py-16 sm:py-24">
-      {post && <JsonLd data={generateArticleJsonLd(post, imageUrl, locale)} />}
+      {post && (
+        <ArticleJsonLd
+          type="Article"
+          headline={post.title}
+          description={post.excerpt}
+          url={
+            locale === "en"
+              ? `${BASE_URL}/blog/${post.slug}`
+              : `${BASE_URL}/${locale}/blog/${post.slug}`
+          }
+          datePublished={post.publishedAt}
+          author={{ name: post.author?.name ?? post.authorName ?? "GetGo Travel" }}
+          publisher={{ name: "GetGo Travel", url: BASE_URL }}
+          image={imageUrl ?? undefined}
+        />
+      )}
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[

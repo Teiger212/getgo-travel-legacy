@@ -117,6 +117,38 @@ export interface SanityTour {
   seo?: { metaTitle?: string; metaDescription?: string }
 }
 
+/* ─── BaseProduct discriminated union ─────────────────────────── */
+
+interface BaseProductFields {
+  _id: string
+  slug: string
+  name: string
+  description?: string
+  image?: SanityImage
+  lqip?: string
+  rating?: number
+  reviewCount?: number
+  region?: string
+  featured?: boolean
+}
+
+interface CruiseProduct extends BaseProductFields {
+  type: "cruise"
+  duration: string
+  startingPrice: number
+  guests?: string
+}
+
+interface TourProduct extends BaseProductFields {
+  type: "tour"
+  duration: string
+  durationDays: number
+  startingPrice: number
+  destinations?: string[]
+}
+
+export type BaseProduct = CruiseProduct | TourProduct
+
 export interface SanitySiteSettings {
   heroHeadline?: string
   heroSubheadline?: string

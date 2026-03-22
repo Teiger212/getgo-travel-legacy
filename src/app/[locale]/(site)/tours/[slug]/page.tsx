@@ -16,14 +16,13 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { TOUR_BY_SLUG_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
-
-export const revalidate = 60
 
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({
@@ -53,9 +52,7 @@ export async function generateMetadata({
   const title = tour.seo?.metaTitle || `${tour.name} | GetGo Travel`
   const description = tour.seo?.metaDescription || tour.description
   const canonical =
-    locale === "en"
-      ? `https://getgotravel.com.vn/tours/${slug}`
-      : `https://getgotravel.com.vn/${locale}/tours/${slug}`
+    locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
 
   return {
     title,
@@ -227,7 +224,7 @@ export default async function TourDetailPage({
                       <AccordionTrigger className="text-left">
                         <span className="flex items-center gap-3">
                           <Badge variant="outline" className="shrink-0">
-                            Day {day.dayNumber}
+                            {t("day")} {day.dayNumber}
                           </Badge>
                           <span className="font-medium">{day.title}</span>
                         </span>

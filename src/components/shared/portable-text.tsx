@@ -1,5 +1,6 @@
 import { type PortableTextComponents, PortableText as PortableTextReact } from "@portabletext/react"
 import type { PortableTextBlock } from "@portabletext/types"
+import Image from "next/image"
 import { urlFor } from "@/sanity/lib/image"
 
 function extractYouTubeId(url: string): string | null {
@@ -55,11 +56,13 @@ const components: PortableTextComponents = {
       if (!value?.asset) return null
       return (
         <figure className="my-8">
-          <img
+          <Image
             src={urlFor(value).width(800).auto("format").quality(80).url()}
             alt={value.alt || ""}
+            width={800}
+            height={450}
             className="rounded-lg w-full"
-            loading="lazy"
+            sizes="(max-width: 768px) 100vw, 800px"
           />
           {value.caption && (
             <figcaption className="text-sm text-neutral-500 mt-2 text-center">
@@ -95,11 +98,13 @@ const components: PortableTextComponents = {
               if (!img.asset) return null
               return (
                 <figure key={i}>
-                  <img
+                  <Image
                     src={urlFor(img).width(400).auto("format").quality(80).url()}
                     alt={img.alt || ""}
+                    width={400}
+                    height={300}
                     className="rounded-lg w-full aspect-[4/3] object-cover"
-                    loading="lazy"
+                    sizes="(max-width: 768px) 50vw, 33vw"
                   />
                   {img.caption && (
                     <figcaption className="text-xs text-neutral-500 mt-1">{img.caption}</figcaption>

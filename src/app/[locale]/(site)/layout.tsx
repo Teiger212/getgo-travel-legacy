@@ -9,7 +9,7 @@ export default function SiteLayout({
   return (
     <>
       <Header />
-      <main className="pt-16">{children}</main>
+      <div className="pt-16">{children}</div>
       <Footer />
     </>
   )

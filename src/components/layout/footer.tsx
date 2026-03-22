@@ -1,9 +1,7 @@
 import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
-import type { SanitySiteSettings } from "@/sanity/types"
+import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
 const fallbackSocialLinks = [
   { platform: "Facebook", url: "https://facebook.com" },
@@ -60,31 +58,19 @@ export async function Footer() {
   const companyLinks = [
     { href: "/about", label: t("about") },
     { href: "/about#team", label: t("team") },
-    { href: "/careers", label: t("careers") },
   ]
 
-  const cruiseLinks = [
-    { href: "/cruises", label: t("allCruises") },
-    { href: "/cruises?category=luxury", label: t("luxury") },
-    { href: "/cruises?category=budget", label: t("budget") },
-    { href: "/cruises?category=family", label: t("family") },
-  ]
+  const cruiseLinks = [{ href: "/cruises", label: t("allCruises") }]
 
   const tourLinks = [{ href: "/tours", label: t("allTours") }]
 
   const resourceLinks = [
     { href: "/blog", label: t("blog") },
-    { href: "/ha-long-bay-guide", label: t("haLongBayGuide") },
-    { href: "/faq", label: t("faq") },
-    { href: "/travel-tips", label: t("travelTips") },
+    { href: "/explore", label: t("explore") },
   ]
 
   const locale = await getLocale()
-  const settings = await sanityFetch<SanitySiteSettings | null>({
-    query: SITE_SETTINGS_QUERY,
-    params: { language: locale },
-    tags: ["siteSettings"],
-  })
+  const settings = await getCachedSiteSettings(locale)
 
   const contactEmail = settings?.contactEmail || fallbackContact.email
   const contactPhone = settings?.contactPhone || fallbackContact.phone
@@ -163,12 +149,9 @@ export async function Footer() {
               &copy; {currentYear} GetGo Travel. {tc("allRightsReserved")}
             </p>
             <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
-              <Link href="/privacy" className="transition-colors hover:text-white">
-                {t("privacyPolicy")}
-              </Link>
-              <Link href="/terms" className="transition-colors hover:text-white">
-                {t("termsOfService")}
-              </Link>
+              {/* TODO: v2 — add /privacy and /terms pages */}
+              <span className="transition-colors hover:text-white">{t("privacyPolicy")}</span>
+              <span className="transition-colors hover:text-white">{t("termsOfService")}</span>
               <span>{t("vnatLicense")}</span>
             </div>
           </div>

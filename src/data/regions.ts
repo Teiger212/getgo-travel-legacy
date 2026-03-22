@@ -14,7 +14,7 @@ export interface TourismRegion {
 }
 
 /**
- * 9 tourism regions covering all of Vietnam.
+ * 11 tourism regions covering all of Vietnam.
  * Translation keys: explore.region_{id}, explore.region_{id}_desc
  */
 export const tourismRegions: TourismRegion[] = [
@@ -26,15 +26,21 @@ export const tourismRegions: TourismRegion[] = [
   },
   {
     id: "hanoi",
-    provinceIds: ["hanoi", "haiduong", "haiphong", "bacninh", "hungyen", "vinhphuc", "haiduong"],
+    provinceIds: ["hanoi", "haiduong", "haiphong", "bacninh", "hungyen", "vinhphuc"],
     href: "/tours?region=hanoi",
     image: "/images/regions/hanoi.jpg",
   },
   {
     id: "sapa",
-    provinceIds: ["laocai", "hagiang", "laichau", "yenbai", "sonla", "dienbien"],
+    provinceIds: ["laocai", "laichau", "yenbai", "sonla", "dienbien"],
     href: "/tours?region=sapa",
     image: "/images/regions/sapa.jpg",
+  },
+  {
+    id: "northeast",
+    provinceIds: ["caobang", "backan", "langson", "thainguyen", "hagiang", "tuyenquang", "phutho"],
+    href: "/tours?region=northeast",
+    image: "/images/regions/northeast.jpg",
   },
   {
     id: "ninhbinh",
@@ -59,6 +65,12 @@ export const tourismRegions: TourismRegion[] = [
     provinceIds: ["daklak", "daknong", "gialai", "kontum", "lamdong"],
     href: "/tours?region=centralHighlands",
     image: "/images/regions/central-highlands.jpg",
+  },
+  {
+    id: "southCoast",
+    provinceIds: ["khanhhoa", "binhdinh", "phuyen", "ninhthuan", "binhthuan"],
+    href: "/tours?region=southCoast",
+    image: "/images/regions/south-coast.jpg",
   },
   {
     id: "hochiminh",
@@ -87,11 +99,14 @@ export const tourismRegions: TourismRegion[] = [
   },
 ]
 
-/** Region IDs that belong to the northern half (Hue and above) */
-export const northRegionIds = new Set(["halong", "hanoi", "sapa", "ninhbinh", "hue"])
+/** Region IDs by geographic section */
+export const northRegionIds = new Set(["halong", "hanoi", "sapa", "northeast", "ninhbinh"])
+export const centralRegionIds = new Set(["hue", "hoian", "centralHighlands", "southCoast"])
+export const southRegionIds = new Set(["hochiminh", "mekong"])
 
 export const northRegions = tourismRegions.filter((r) => northRegionIds.has(r.id))
-export const southRegions = tourismRegions.filter((r) => !northRegionIds.has(r.id))
+export const centralRegions = tourismRegions.filter((r) => centralRegionIds.has(r.id))
+export const southRegions = tourismRegions.filter((r) => southRegionIds.has(r.id))
 
 /** Lookup: province ID → tourism region ID */
 export const provinceToRegion: Record<string, string> = {}

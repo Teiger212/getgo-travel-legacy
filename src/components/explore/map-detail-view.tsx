@@ -1,0 +1,292 @@
+"use client"
+
+import vietnamMapData from "@svg-maps/vietnam"
+import { AnimatePresence, motion } from "framer-motion"
+import Image from "next/image"
+import type { useTranslations } from "next-intl"
+import { useCallback } from "react"
+import { regionSquareImages } from "@/data/map-manifest"
+import { provinceToRegion, type TourismRegion, tourismRegions } from "@/data/regions"
+import { Link } from "@/i18n/navigation"
+import {
+  defaultColor,
+  getFill,
+  regionColors,
+  type SectionId,
+  type SvgMapLocation,
+  sectionAriaKey,
+  sectionIslandInset,
+  sectionLabelKey,
+  sectionProvinces,
+  sectionRegionIds,
+  sectionViewBox,
+} from "./map-data"
+
+export function DetailView({
+  section,
+  t,
+  hoveredRegion,
+  hoveredProvince,
+  onHoverRegion,
+  onHoverProvince,
+  onBack,
+}: {
+  section: SectionId
+  t: ReturnType<typeof useTranslations<"explore">>
+  hoveredRegion: string | null
+  hoveredProvince: string | null
+  onHoverRegion: (id: string | null) => void
+  onHoverProvince: (id: string | null) => void
+  onBack: () => void
+}) {
+  const provinces = sectionProvinces[section]
+  const regionIds = sectionRegionIds[section]
+  const regions = tourismRegions.filter((r) => regionIds.has(r.id))
+  const inset = sectionIslandInset[section]
+  const islandId = inset?.id
+  const locations = (vietnamMapData.locations as SvgMapLocation[]).filter(
+    (loc) => provinces.has(loc.id) && loc.id !== islandId,
+  )
+  const islandLoc = islandId
+    ? (vietnamMapData.locations as SvgMapLocation[]).find((loc) => loc.id === islandId)
+    : null
+
+  const tooltipRegionId = hoveredProvince ? provinceToRegion[hoveredProvince] : null
+  const tooltipText = tooltipRegionId ? t(`region_${tooltipRegionId}`) : null
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className="mx-auto max-w-6xl"
+    >
+      <button
+        type="button"
+        onClick={onBack}
+        className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            d="M17 10a.75.75 0 0 1-.75.75H5.612l3.96 3.96a.75.75 0 1 1-1.06 1.06l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 1 1 1.06 1.06l-3.96 3.96h10.638A.75.75 0 0 1 17 10Z"
+            clipRule="evenodd"
+          />
+        </svg>
+        {t("mapBackToOverview")}
+      </button>
+
+      <h3 className="mb-6 text-2xl font-bold text-neutral-900">{t(sectionLabelKey[section])}</h3>
+
+      <div className="flex flex-col gap-8 md:flex-row md:gap-10 lg:gap-12">
+        <div className="relative flex-shrink-0 md:sticky md:top-24 md:w-[280px] md:self-start lg:w-[380px]">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox={sectionViewBox[section]}
+            className="h-auto w-full"
+            role="img"
+            aria-label={t(sectionAriaKey[section])}
+          >
+            {locations.map((loc) => {
+              const regionId = provinceToRegion[loc.id]
+              const isClickable = !!regionId
+              const region = isClickable ? tourismRegions.find((r) => r.id === regionId) : null
+              return (
+                <ProvinceShape
+                  key={loc.id}
+                  id={loc.id}
+                  path={loc.path}
+                  fill={getFill(loc.id, hoveredRegion)}
+                  regionId={regionId}
+                  href={region?.href}
+                  onHoverRegion={onHoverRegion}
+                  onHoverProvince={onHoverProvince}
+                />
+              )
+            })}
+
+            {inset && islandLoc && (
+              <g>
+                <rect
+                  x={inset.x}
+                  y={inset.y}
+                  width={inset.size}
+                  height={inset.size}
+                  fill="#dbeafe"
+                  fillOpacity={0.4}
+                  stroke="#94a3b8"
+                  strokeWidth={1}
+                  strokeDasharray="3 2"
+                  rx={2}
+                />
+                <svg
+                  x={inset.x}
+                  y={inset.y}
+                  width={inset.size}
+                  height={inset.size}
+                  viewBox={inset.srcBox}
+                >
+                  <path d={islandLoc.path} fill="#e2b86e" stroke="#c49a4a" strokeWidth={1} />
+                </svg>
+                <text
+                  x={inset.x + inset.size / 2}
+                  y={inset.y + inset.size + 12}
+                  textAnchor="middle"
+                  fontSize={10}
+                  fill="#64748b"
+                  fontWeight={500}
+                >
+                  {inset.label}
+                </text>
+                <text
+                  x={inset.x + inset.size / 2}
+                  y={inset.y + inset.size + 22}
+                  textAnchor="middle"
+                  fontSize={8}
+                  fill="#94a3b8"
+                >
+                  1:{Math.round(Number(inset.srcBox.split(" ")[2]) / inset.size)}
+                </text>
+              </g>
+            )}
+          </svg>
+
+          <AnimatePresence>
+            {tooltipText && (
+              <motion.div
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.15 }}
+                className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-lg bg-neutral-900/90 px-3 py-1.5 text-sm font-medium text-white shadow-lg"
+              >
+                {tooltipText}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="flex-1">
+          <div className="grid grid-cols-1 gap-4">
+            {regions.map((region) => (
+              <RegionCard
+                key={region.id}
+                region={region}
+                t={t}
+                isHighlighted={hoveredRegion === region.id}
+                onHover={() => onHoverRegion(region.id)}
+                onLeave={() => onHoverRegion(null)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+function ProvinceShape({
+  id,
+  path,
+  fill,
+  regionId,
+  href,
+  onHoverRegion,
+  onHoverProvince,
+}: {
+  id: string
+  path: string
+  fill: string
+  regionId: string | undefined
+  href: string | undefined
+  onHoverRegion: (id: string | null) => void
+  onHoverProvince: (id: string | null) => void
+}) {
+  const handleMouseEnter = useCallback(() => {
+    onHoverProvince(id)
+    if (regionId) onHoverRegion(regionId)
+  }, [id, regionId, onHoverProvince, onHoverRegion])
+
+  const handleMouseLeave = useCallback(() => {
+    onHoverProvince(null)
+    onHoverRegion(null)
+  }, [onHoverProvince, onHoverRegion])
+
+  const pathEl = (
+    <path
+      d={path}
+      fill={fill}
+      stroke="#fff"
+      strokeWidth={1.5}
+      className="transition-colors duration-150"
+      style={{ cursor: regionId ? "pointer" : "default" }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    />
+  )
+
+  if (href && regionId) {
+    return <Link href={href}>{pathEl}</Link>
+  }
+
+  return pathEl
+}
+
+function RegionCard({
+  region,
+  t,
+  isHighlighted,
+  onHover,
+  onLeave,
+}: {
+  region: TourismRegion
+  t: ReturnType<typeof useTranslations<"explore">>
+  isHighlighted: boolean
+  onHover: () => void
+  onLeave: () => void
+}) {
+  const thumb = regionSquareImages[region.id]
+  const colors = regionColors[region.id] ?? defaultColor
+
+  return (
+    <Link
+      href={region.href}
+      className={`group flex items-start gap-5 rounded-xl border p-5 transition-all duration-200 ${
+        isHighlighted
+          ? "border-teal-300 bg-teal-50/60 shadow-md"
+          : "border-neutral-200 bg-white hover:border-teal-200 hover:bg-teal-50/30 hover:shadow-sm"
+      }`}
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
+    >
+      {thumb ? (
+        <Image
+          src={thumb.src}
+          alt=""
+          width={120}
+          height={120}
+          className="flex-shrink-0 rounded-lg object-cover"
+        />
+      ) : (
+        <div
+          className="h-[120px] w-[120px] flex-shrink-0 rounded-lg"
+          style={{ backgroundColor: colors.fill }}
+        />
+      )}
+      <div className="min-w-0">
+        <p className="text-base font-semibold text-neutral-900">{t(`region_${region.id}`)}</p>
+        <p className="mt-0.5 text-sm text-neutral-500">{t(`region_${region.id}_desc`)}</p>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+          {t(`region_${region.id}_detail`)}
+        </p>
+      </div>
+    </Link>
+  )
+}

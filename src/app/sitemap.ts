@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next"
 import { defaultLocale, locales } from "@/i18n/config"
+import { BASE_URL } from "@/lib/constants"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { BLOG_SLUGS_QUERY, CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
-
-const BASE_URL = "https://getgotravel.com.vn"
+import { BLOG_SLUGS_QUERY, CRUISE_SLUGS_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 
 function localizedUrl(path: string, locale: string): string {
   if (locale === defaultLocale) return `${BASE_URL}${path}`
@@ -27,6 +26,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       tags: ["cruise"],
     })) ?? []
 
+  const tourSlugs =
+    (await sanityFetch<{ slug: string }[]>({
+      query: TOUR_SLUGS_QUERY,
+      revalidate: 3600,
+      tags: ["tour"],
+    })) ?? []
+
   const blogSlugs =
     (await sanityFetch<{ slug: string }[]>({
       query: BLOG_SLUGS_QUERY,
@@ -38,6 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/", changeFrequency: "weekly" as const, priority: 1.0 },
     { path: "/cruises", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/tours", changeFrequency: "weekly" as const, priority: 0.8 },
+    { path: "/explore", changeFrequency: "weekly" as const, priority: 0.7 },
     { path: "/blog", changeFrequency: "weekly" as const, priority: 0.7 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.5 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.5 },
@@ -64,6 +71,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
+      alternates: alternates(path),
+    })
+  }
+
+  // Tour detail pages
+  for (const { slug } of tourSlugs) {
+    const path = `/tours/${slug}`
+    entries.push({
+      url: localizedUrl(path, defaultLocale),
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
       alternates: alternates(path),
     })
   }

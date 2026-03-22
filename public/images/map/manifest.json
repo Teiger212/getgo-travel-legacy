@@ -1,0 +1,158 @@
+{
+  "segments": {
+    "vietnam-north-outlined": {
+      "src": "/images/map/vietnam-north-outlined.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoUAAsAPzmMvlUvKaajMAgB4CcJYwC2yCHdWH/KrcIHiUAA/scHSFQt6c36G/AE6/ujsE967p1pKIAA"
+    },
+    "vietnam-central-outlined": {
+      "src": "/images/map/vietnam-central-outlined.webp",
+      "width": 1376,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoUAAsAPzmGu1OvKSYisAgB4CcJZQAAUzKqrx4SFkAAAP7GtzGZDyOnyK+My8V+yEN4D/QHC4AAAA=="
+    },
+    "vietnam-south-outlined": {
+      "src": "/images/map/vietnam-south-outlined.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAwCdASoUAAsAPzmMu1SvKaYjMAgB4CcJYwDE2B5vHGfus4j5QAD+3uw0p6f0z8xTmqDSVqaaNrhdoAA="
+    }
+  },
+  "regions": {
+    "halong": {
+      "src": "/images/map/regions/halong.webp",
+      "width": 1376,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoUAAsAPzmMu1SvKaYjMAgB4CcJZQDA3B6HU2rFshV4wAAA/t7blR5NhOjCpGlbtNet4qUNMCjNAAAA"
+    },
+    "hanoi": {
+      "src": "/images/map/regions/hanoi.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAwCdASoUAAsAPzmKulOvKaWisAgB4CcJZQAAW8r1NaEx4ljAAP7V18FZ8yi69k8Z7H6f21RmACAA"
+    },
+    "sapa": {
+      "src": "/images/map/regions/sapa.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAwCdASoUAAsAPzmIulOvKSWisAgB4CcJZQDA3CHfv+Pn21oIAP7Vyi6ErBqARPhWH8JhhpqazbgA"
+    },
+    "northeast": {
+      "src": "/images/map/regions/northeast.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAwCdASoUAAsAPzmMu1SvKaYjMAgB4CcJYwDCgCHHQ+X+evWaqQAA/rON8eFT6deEnCL2N39+js86qeTpXPt8gAA="
+    },
+    "ninhbinh": {
+      "src": "/images/map/regions/ninhbinh.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoUAAsAPzmIvlSvKSajMAgB4CcJZQDE2CHe2hSvVSCbYQAA/scR42EhFp2AwLvoXT+qbUox38AAAA=="
+    },
+    "hue": {
+      "src": "/images/map/regions/hue.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASoUAAsAPzmEuVOvKKWisAgB4CcJZwAAUbdfQYt3XQAA/t9cLtCdvbJtPak701Z3UcpFEEqblFAAAA=="
+    },
+    "hoian": {
+      "src": "/images/map/regions/hoian.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoUAAsAPzmIulQvKSWjMAgB4CcJYwAAUqkHHVAtrKvAAP7HCAKyYkdZEj703i28PklHh8PBjgAAAA=="
+    },
+    "centralHighlands": {
+      "src": "/images/map/regions/centralHighlands.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAwCdASoUAAsAPzmMu1SvKaYjMAgB4CcJYwDG9CHRep7JbXchmQAA/scR3gytQq22ffciO+1UXmPQn2AgAA=="
+    },
+    "southCoast": {
+      "src": "/images/map/regions/southCoast.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoUAAsAPzmIvlSvKSajMAgB4CcJYwC06B7CzZy9QpAA/t7nr77UT7th1H6QzyE2tdKkGLcUo8uuDAAA"
+    },
+    "hochiminh": {
+      "src": "/images/map/regions/hochiminh.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAwCdASoUAAsAPzmMu1SvKaYjMAgB4CcJZQAASrezR29CHwoCyAAA/udAj0YHMp3EwKWffOzDwyQAAAA="
+    },
+    "mekong": {
+      "src": "/images/map/regions/mekong.webp",
+      "width": 1408,
+      "height": 768,
+      "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAwCdASoUAAsAPzmKulQvKaWjMAgB4CcJQBdgBDv8xnTR8900AAD+xwWCCzJMljYXbfaqxKHEBMku9jgzAAAA"
+    }
+  },
+  "regionsSquare": {
+    "halong": {
+      "src": "/images/map/regions-square/halong.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoUABQAPzmOulavKiWjqA1R4CcJZQDI1BEYSKbzUF01cwELlG/YoAD+1dZkJqC1K5WWUyeJaJ0wsPQy4/QU+bcdH6F6HYpvjQlbgAAA"
+    },
+    "hanoi": {
+      "src": "/images/map/regions-square/hanoi.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwBACdASoUABQAPzV+t1OvJ6Uit/VYAeAmiUAX/YHpcOeP1UEI1HN5SPEAgAD+31/OVx9/mNBsMdICSms5BBc8VIm9RJeURTPy7iU1c/AAAA=="
+    },
+    "sapa": {
+      "src": "/images/map/regions-square/sapa.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABwBACdASoUABQAPzmOuVavKiUjqA1R4CcJYwAALmgTdnmj+TuS18uw16OUAAD+3pkr2ML9DHn+UwbMdFD8k9KUydRI+x7A5t0Zcg/rf4EhgAAA"
+    },
+    "northeast": {
+      "src": "/images/map/regions-square/northeast.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwBACdASoUABQAPzl8uVOvJyWit/VYAeAnCWUAzYQPRIJsiDf7GuQ93Dd0OPJONAAA/t7sME+1pmV7Njtai8scqpsmaTHSoH6MwrZD9u5EenAAAAA="
+    },
+    "ninhbinh": {
+      "src": "/images/map/regions-square/ninhbinh.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwBACdASoUABQAPzmAt1UvJyUjMBgMAeAnCWUAAC52Zl8FcLSiPhiNRR7JAAD+1dFoWvFDeCjg+m6aWpmDwJNBaoD8IIJUwOuR2wAAAAA="
+    },
+    "hue": {
+      "src": "/images/map/regions-square/hue.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwBACdASoUABQAPzmKu1UvKaYjKA1R4CcJZwDOdBEYXooBUbcqdED4GF6IVbUAAP7nHqIt7uwfFW5oKO1zAoAGRZfpvgbJKV16fFqQNAA="
+    },
+    "hoian": {
+      "src": "/images/map/regions-square/hoian.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQBACdASoUABQAPzmSvVgvKiYjqAqp4CcJYwAAKc+0dYFuQ3XSpHnRIAD+s5Uub34D4jkCkAUYCtC42ENCpIP1swtKHRPjSAAAAA=="
+    },
+    "centralHighlands": {
+      "src": "/images/map/regions-square/centralHighlands.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQBACdASoUABQAPzmEtVQvKCSjMBgMAeAnCWUAxNgPQguAEHhsxaW0rNotk6xqgAD+xwinwDhq3y6q05FHjRAd7Shg0zocU6xbZrk1AzRrpd6FgLvgAAAA"
+    },
+    "southCoast": {
+      "src": "/images/map/regions-square/southCoast.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwBACdASoUABQAPyl6tFOuJ6Uit/qoAcAlCWUAygAh12bmZ7zi1vSBSAAA/ucTRd9RnI60sw7nsW3pz0dcK2GUEYAAAA=="
+    },
+    "hochiminh": {
+      "src": "/images/map/regions-square/hochiminh.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwBACdASoUABQAPzmKu1SvKaYjKA1R4CcJZQDL4BEd5TAa1AZBUd6fTm387OUAAP7nMa667yEhsJd9c08h3iPQ1K0vQS23+AA="
+    },
+    "mekong": {
+      "src": "/images/map/regions-square/mekong.webp",
+      "width": 1024,
+      "height": 1024,
+      "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwBACdASoUABQAPzmKvVUvKSajKA1R4CcJYwDOOBEc7Ov5HA2vH7HRTicxF4tgAP7V0Weoi6V5qtTvde+R9cjSPoLuulHae4/WAAAA"
+    }
+  }
+}

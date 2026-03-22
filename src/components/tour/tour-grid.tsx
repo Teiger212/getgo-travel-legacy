@@ -1,11 +1,12 @@
 "use client"
 
 import { ArrowUpDown, Loader2, MapPin, SlidersHorizontal } from "lucide-react"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -17,6 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { TOURS_PAGE_SIZE } from "@/lib/constants"
 
 export interface TourCardData extends ProductCardData {
@@ -33,10 +35,12 @@ const REGIONS = [
   "halong",
   "hanoi",
   "sapa",
+  "northeast",
   "ninhbinh",
   "hue",
   "hoian",
   "centralHighlands",
+  "southCoast",
   "hochiminh",
   "mekong",
 ] as const
@@ -349,7 +353,7 @@ export function TourGrid({
   locale: string
 }) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<ProductGridSkeleton />}>
       <TourGridInner initialTours={initialTours} totalCount={totalCount} locale={locale} />
     </Suspense>
   )

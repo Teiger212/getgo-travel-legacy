@@ -3,8 +3,9 @@ import { Plus_Jakarta_Sans } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
-import { GoogleAnalytics } from "@/components/analytics"
+import { GoogleAnalytics } from "@/components/layout/analytics"
 import { routing } from "@/i18n/routing"
+import { BASE_URL } from "@/lib/constants"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -17,11 +18,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://getgotravel.com.vn"),
-  title: "GetGo Travel | Ha Long Bay Cruises",
-  description:
-    "Discover unforgettable Ha Long Bay cruise tours. Compare trusted vessels, explore stunning limestone karsts, and book your perfect Vietnam cruise experience with GetGo Travel.",
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(BASE_URL),
+  }
 }
 
 export default async function LocaleLayout({
