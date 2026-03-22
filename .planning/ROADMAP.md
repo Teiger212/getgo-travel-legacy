@@ -107,10 +107,12 @@ Fix MEDIUM-severity convention gaps:
 ### Plans
 
 #### Plan 1.1 — GitHub Actions CI Pipeline (INFR-03)
-Set up `.github/workflows/ci.yml` with four jobs in dependency order: Biome lint → `tsc --noEmit` → Vitest unit tests → `next build`. PR triggers on all branches; E2E smoke run only on pushes to `main`. Cache `node_modules` and `.next/cache` via `actions/cache`.
+Set up `.github/workflows/ci.yml` with five jobs in dependency order: Biome lint → `tsc --noEmit` → Vitest unit tests → `next build` → Playwright E2E smoke. PR triggers on all branches; E2E smoke run only on pushes to `main`. Cache `node_modules` and `.next/cache` via `actions/cache`. Playwright uses Chromium only for CI speed.
 
-#### Plan 1.2 — Vitest Testing Foundation (INFR-02)
-Install Vitest + `@testing-library/react` v16 + `msw` v2. Configure `vitest.config.ts` for Next.js App Router (jsdom environment, path aliases). Write initial test coverage for: `sanityFetch` utility (mock fetch), `i18n/navigation` routing helpers, `cn` utility, and one smoke test per key component (ProductCard, FadeIn). Add `npm run test` and `npm run test:coverage` scripts.
+#### Plan 1.2 — Vitest + Playwright Testing Foundation (INFR-02)
+**Unit tests:** Install Vitest + `@testing-library/react` v16 + `msw` v2. Configure `vitest.config.ts` for Next.js App Router (jsdom environment, path aliases). Write initial test coverage for: `sanityFetch` utility (mock fetch), `i18n/navigation` routing helpers, `cn` utility, and one smoke test per key component (ProductCard, FadeIn). Add `npm run test` and `npm run test:coverage` scripts.
+
+**E2E tests:** Configure `playwright.config.ts` for the project (baseURL: localhost:3000, Chromium only, webServer auto-start). Write initial E2E smoke tests: homepage loads with correct title across locales, cruise listing renders cards, navigation works, locale switching preserves path. Add `npm run test:e2e` script. Playwright is already installed as a dev dependency with Chromium browser.
 
 #### Plan 1.3 — Locale-Aware 404 Page (INFR-04)
 Create `src/app/[locale]/(site)/not-found.tsx` that calls `setRequestLocale(locale)` and renders a translated 404 page within the locale segment. Add `notFound` translations to all 5 `messages/{locale}.json` files. Verify that `/vi/nonexistent` serves a Vietnamese 404 and `/en/nonexistent` serves English.
@@ -119,6 +121,7 @@ Create `src/app/[locale]/(site)/not-found.tsx` that calls `setRequestLocale(loca
 - A PR with a TypeScript error cannot merge — CI blocks it before review
 - A PR with a Biome lint violation cannot merge
 - `npm run test` passes locally and in CI with >0 test files
+- `npx playwright test` passes E2E smoke tests against localhost
 - `/ko/nonexistent-route` renders a Korean-language 404 with correct header/footer locale context
 - `next build` completes without errors in CI on every PR
 
@@ -354,6 +357,8 @@ External skills augment the GSD workflow at specific points. Use these during `/
 | `/prd-to-issues` | After PRD is written. Breaks phase into vertical-slice implementation issues with dependencies. | Phase 2 (multi-plan), Phase 4 (multi-plan) |
 | `/plan` | During `/gsd:plan-phase`. Creates file-level implementation plan grounded in actual codebase. | All phases |
 | `/tdd` | During `/gsd:execute-phase` for features with clear testable behavior. Write failing test first, then implement. | Phase 1 (testing foundation — use TDD to write the initial tests themselves), Phase 3 (map interaction logic), Phase 4 (cabin selector state), Phase 6 (migration script verification) |
+| `playwright-best-practices` | When writing Playwright E2E tests. Provides Currents.dev best practices for test structure, selectors, and reliability. | Phase 1 (E2E foundation), Phase 3 (map E2E), Phase 7 (final E2E pass) |
+| `playwright-cli` | When running or debugging Playwright tests via CLI. Microsoft's official CLI workflow. | Phase 1 (E2E setup), any phase with E2E test work |
 | `/improve-architecture` | When codebase complexity reveals shallow modules or repeated patterns. Produces an RFC as a GitHub issue. | After Phase 4 (shared product patterns across cruises/tours), after Phase 8 (content type patterns) |
 
 ### Impeccable Skills (`impeccable` plugin)

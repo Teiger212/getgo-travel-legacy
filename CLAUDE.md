@@ -16,6 +16,9 @@ Ha Long Bay cruise travel agency website.
 - `npm run dev` — start dev server (port 3000)
 - `npm run build` — production build (verifies types + generates static pages)
 - `npx tsc --noEmit` — type check only
+- `npm run typegen` — regenerate Sanity types from schema + GROQ queries
+- `npx playwright test` — run E2E tests
+- `npx playwright test --ui` — run E2E tests with interactive UI
 
 ## Workflow
 Use GSD (Get Shit Done) for structured task execution. Default to `/gsd:quick` — only skip it for truly trivial work.
@@ -135,9 +138,15 @@ A Vietnam travel agency website helping international travelers confidently choo
 - **Web Crawling**: @mendable/firecrawl-js v1.21.1 (reserved for future use)
 ## Image Processing
 - **sharp**: v0.34.5 (image optimization, LQIP generation)
+## Testing
+- **E2E Testing**: @playwright/test v1.58.2 (browser automation, E2E tests)
+- **Playwright MCP**: Registered as MCP server for browser automation in Claude Code
+- **Playwright Skills**: `playwright-best-practices` + `playwright-cli` installed globally
+- **Browsers**: Chromium headless shell installed via `npx playwright install chromium`
 ## Code Quality & Tooling
 - **Formatter & Linter**: Biome v2.4.8 (replaces ESLint as of recent commit)
 - **TypeScript Checker**: `npx tsc --noEmit` (no emit type checking)
+- **Sanity TypeGen**: `npm run typegen` — auto-generates types from Sanity schemas + GROQ queries
 - **Task Runner**: tsx v4.21.0 (TypeScript script executor for `scripts/*.ts`)
 ## Date & Time
 - **date-fns**: v4.1.0 (date manipulation utilities)
