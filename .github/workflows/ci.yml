@@ -54,7 +54,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
       - run: npm ci
-      - run: npm run test -- --reporter=verbose
+      - run: npm run test:coverage -- --reporter=verbose
       - name: Upload coverage
         if: always()
         uses: codecov/codecov-action@v5

@@ -69,7 +69,7 @@ describe("generateTourProductJsonLd()", () => {
   it("includes aggregateRating when rating is set", () => {
     const result = generateTourProductJsonLd(mockCruise, "en")
     expect(result.aggregateRating).toBeDefined()
-    expect(result.aggregateRating["@type"]).toBe("AggregateRating")
+    expect(result.aggregateRating?.["@type"]).toBe("AggregateRating")
   })
 
   it("itinerary has correct number of items", () => {
