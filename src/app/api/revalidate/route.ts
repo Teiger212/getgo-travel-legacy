@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
   if (type) {
     const tags = typeToTag[type] || ["all"]
     for (const tag of tags) {
-      revalidateTag(tag)
+      revalidateTag(tag, "default")
     }
     return NextResponse.json({ revalidated: true, tags })
   }

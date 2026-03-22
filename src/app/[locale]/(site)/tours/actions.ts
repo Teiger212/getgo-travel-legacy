@@ -11,10 +11,24 @@ import {
   toursPaginatedQuery,
 } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
+import { locales } from "@/i18n/config"
+import { tourismRegions } from "@/data/regions"
+
+const validLocales: readonly string[] = locales
+const validRegionIds = tourismRegions.map((r) => r.id)
 
 export async function fetchTours(start: number, end: number, locale: string, region?: string) {
   const s = typeof start === "number" && !Number.isNaN(start) ? Math.floor(start) : 0
   const e = typeof end === "number" && !Number.isNaN(end) ? Math.floor(end) : s + 23
+
+  if (!validLocales.includes(locale)) {
+    return { tours: [], totalCount: 0 }
+  }
+
+  if (region && !validRegionIds.includes(region)) {
+    return { tours: [], totalCount: 0 }
+  }
+
   const query = region ? toursPaginatedByRegionQuery(s, e) : toursPaginatedQuery(s, e)
 
   const params: Record<string, unknown> = {
