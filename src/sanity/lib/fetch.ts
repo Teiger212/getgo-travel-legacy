@@ -1,5 +1,8 @@
+import { cache } from "react"
 import { draftMode } from "next/headers"
 import { client, isSanityConfigured } from "./client"
+import { SITE_SETTINGS_QUERY } from "./queries"
+import type { SanitySiteSettings } from "../types"
 
 export async function sanityFetch<T>({
   query,
@@ -42,3 +45,11 @@ export async function sanityFetch<T>({
     },
   })
 }
+
+export const getCachedSiteSettings = cache(async (locale: string) => {
+  return sanityFetch<SanitySiteSettings | null>({
+    query: SITE_SETTINGS_QUERY,
+    params: { language: locale },
+    tags: ["siteSettings"],
+  })
+})

@@ -1,9 +1,7 @@
 import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
-import { sanityFetch } from "@/sanity/lib/fetch"
-import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
-import type { SanitySiteSettings } from "@/sanity/types"
+import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
 const fallbackSocialLinks = [
   { platform: "Facebook", url: "https://facebook.com" },
@@ -80,11 +78,7 @@ export async function Footer() {
   ]
 
   const locale = await getLocale()
-  const settings = await sanityFetch<SanitySiteSettings | null>({
-    query: SITE_SETTINGS_QUERY,
-    params: { language: locale },
-    tags: ["siteSettings"],
-  })
+  const settings = await getCachedSiteSettings(locale)
 
   const contactEmail = settings?.contactEmail || fallbackContact.email
   const contactPhone = settings?.contactPhone || fallbackContact.phone
