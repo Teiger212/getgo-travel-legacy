@@ -26,7 +26,7 @@ export const tourismRegions: TourismRegion[] = [
   },
   {
     id: "hanoi",
-    provinceIds: ["hanoi", "haiduong", "haiphong", "bacninh", "hungyen", "vinhphuc", "haiduong"],
+    provinceIds: ["hanoi", "haiduong", "haiphong", "bacninh", "hungyen", "vinhphuc"],
     href: "/tours?region=hanoi",
     image: "/images/regions/hanoi.jpg",
   },
