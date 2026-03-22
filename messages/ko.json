@@ -277,6 +277,12 @@
     "ctaCruises": "크루즈 둘러보기",
     "ctaTours": "투어 둘러보기"
   },
+  "error": {
+    "title": "문제가 발생했습니다",
+    "description": "이 페이지를 로드하는 중 예기치 않은 문제가 발생했습니다. 보통 일시적입니다 — 다시 시도해 주세요.",
+    "tryAgain": "다시 시도",
+    "backToHomepage": "홈페이지로 돌아가기"
+  },
   "languageSwitcher": {
     "label": "언어",
     "en": "English",

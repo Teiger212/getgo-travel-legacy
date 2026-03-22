@@ -277,6 +277,12 @@
     "ctaCruises": "Xem du thuyền",
     "ctaTours": "Xem tour"
   },
+  "error": {
+    "title": "Đã xảy ra lỗi",
+    "description": "Chúng tôi gặp sự cố bất ngờ khi tải trang này. Đây thường là tạm thời — vui lòng thử lại.",
+    "tryAgain": "Thử lại",
+    "backToHomepage": "Về trang chủ"
+  },
   "languageSwitcher": {
     "label": "Ngôn ngữ",
     "en": "English",

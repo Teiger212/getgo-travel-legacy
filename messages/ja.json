@@ -277,6 +277,12 @@
     "ctaCruises": "クルーズを見る",
     "ctaTours": "ツアーを見る"
   },
+  "error": {
+    "title": "問題が発生しました",
+    "description": "このページの読み込み中に予期しない問題が発生しました。通常は一時的なものです — もう一度お試しください。",
+    "tryAgain": "再試行",
+    "backToHomepage": "ホームページに戻る"
+  },
   "languageSwitcher": {
     "label": "言語",
     "en": "English",

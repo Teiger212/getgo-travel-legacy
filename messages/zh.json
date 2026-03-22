@@ -277,6 +277,12 @@
     "ctaCruises": "浏览邮轮",
     "ctaTours": "浏览线路"
   },
+  "error": {
+    "title": "出现了问题",
+    "description": "加载此页面时遇到意外问题。这通常是暂时的——请重试。",
+    "tryAgain": "重试",
+    "backToHomepage": "返回首页"
+  },
   "languageSwitcher": {
     "label": "语言",
     "en": "English",
