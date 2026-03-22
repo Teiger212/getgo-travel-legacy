@@ -10,15 +10,85 @@
 
 | # | Phase | Requirements | Status |
 |---|-------|-------------|--------|
+| 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Not Started |
 | 1 | CI/CD + Infrastructure Foundation | INFR-02, INFR-03, INFR-04 | Not Started |
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Not Started |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
-| 5 | Blog Schema Migration | INFR-01 | Not Started |
-| 6 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
-| 7 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
+| 5 | Content Sourcing | CONT-01 | Not Started |
+| 6 | Blog Schema Migration | INFR-01 | Not Started |
+| 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
+| 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
 
-**Coverage:** 18 / 18 v1 requirements mapped (100%)
+**Coverage:** 21 / 21 v1 requirements mapped (100%)
+
+---
+
+## Phase 0: Code Quality Sweep
+
+**Rationale:** Five audit passes (3 general + Code Reviewer + Software Architect) found 11 functional bugs, 8 HIGH-severity architecture issues, and 11 MEDIUM convention gaps. Fixing these before CI/CD means Phase 1's pipeline starts green, the Product abstraction is in place before Packages (Phase 5), and types are trustworthy. Full audit reports: `.planning/research/CODE-QUALITY-*.md`.
+
+**Requirements covered:** QUAL-01, QUAL-02, QUAL-03
+
+**Subagents:** Spawn `Code Reviewer` subagent to verify fixes. Spawn `Software Architect` subagent for extraction decisions.
+
+### Plans
+
+#### Plan 0.1 — Fix Functional Bugs (QUAL-01)
+Fix all 11 bugs found across audits:
+1. **Locale-stripping imports:** Replace `useRouter`/`usePathname` from `next/navigation` with `@/i18n/navigation` in `cruise-filters.tsx` and `tour-grid.tsx`
+2. **Relative OG image URLs:** Change to absolute URLs using a `getCanonicalUrl()` helper
+3. **Silent fallback data:** If Sanity returns null for a cruise/tour, show 404 instead of rendering another product's data
+4. **Revalidation webhook gaps:** Add all translation child doc types to `typeToPath`; switch from `revalidatePath` to `revalidateTag` for precise invalidation
+5. **CSP vulnerability:** Remove `'unsafe-eval'` from production CSP; add `frame-src` for YouTube embeds
+6. **GROQ injection risk:** Validate `locale` and `region` params in server action `fetchTours` before passing to queries (allowlist against known values)
+7. **Blog dates:** Replace hardcoded `"en-US"` locale in date formatting with page locale
+8. **`not-found.tsx`:** Fix `next/link` import → `@/i18n/navigation`, replace `export const metadata` with `generateMetadata()`, extract English strings to translations
+9. **`error.tsx`:** Extract hardcoded English strings to translation files
+10. **Blog slugs query:** Fix `BLOG_SLUGS_QUERY` to include language filter, preventing duplicate `generateStaticParams` entries
+11. **Nested `<main>`:** Remove `<main>` from site layout OR from individual pages — not both
+
+#### Plan 0.2 — Architecture & DRY (QUAL-02)
+Address HIGH-severity architecture and maintainability issues:
+1. **Create Product abstraction:** Define `BaseProduct` type (discriminated union: cruise | tour) with shared fields. Create mapper functions (`sanityTourToProduct`, `sanityCruiseToProduct`) so `ProductCard` receives a typed product, not raw Sanity shapes. This is the foundation for adding Packages later.
+2. **Set up `sanity-typegen`:** Auto-generate TypeScript types from Sanity schemas + GROQ queries. Eliminates manual type maintenance and prevents schema↔type drift. Create separate list and detail type interfaces.
+3. **Extract `getCanonicalUrl()` and `BASE_URL`:** Single source of truth in `src/lib/i18n-metadata.ts`, replace 18+ hardcoded domain strings
+4. **Consolidate configuration:** Single `navLinks` array, single `revalidate` constant, single contact email source
+5. **Extract fallback data:** Move 745 lines of hardcoded fallback objects to `src/data/fallback-*.ts` with a coherent strategy (fallback OR 404, not both)
+6. **Extract shared filter bar:** Create `src/components/shared/product-filters.tsx` from duplicated ~160-line filter/sort UI
+7. **Wrap Sanity fetches with `React.cache()`:** Eliminate double-fetching in `generateMetadata` + page function
+8. **Standardize translation fallback pattern:** One helper function in `queries.ts` for all content types
+9. **Split oversized files:** Break `cruises/[slug]/page.tsx` (780 lines) and `vietnam-map.tsx` (579 lines) into focused sub-components
+10. **Consolidate region data:** Single source for region/province definitions used by map, tours filter, and region cards
+11. **Fix sitemap:** Add tour detail pages, explore page, and any other missing routes
+
+#### Plan 0.3 — Convention Alignment (QUAL-03)
+Fix MEDIUM-severity convention gaps:
+1. **Extract all hardcoded English:** image-gallery strings, cruise-grid strings, loading.tsx, "Day {number}" in tour itinerary — all to translation files across 5 locales
+2. **Replace `<img>` with `next/image`** in `portable-text.tsx`
+3. **Add Suspense skeletons:** Replace `fallback={null}` with loading skeletons in grid wrappers
+4. **Fix explore over-fetching:** Query for featured tours instead of fetching all then `.slice(0, 3)`
+5. **Fix duplicate `"haiduong"` province ID** in region data
+6. **Fix `about/page.tsx` `blurDataURL={undefined as string}`** — proper null check
+7. **Lazy-load Framer Motion:** Dynamic import animation wrappers so ~30-40KB isn't loaded on pages without animations
+8. **Fix `counter.tsx` `requestAnimationFrame` leak** on unmount
+9. **Remove dead links:** Footer links to non-existent pages, `/book` CTA to non-existent page
+10. **Create shared `generateMetadata` builder:** Reduce boilerplate across 9 page files
+11. **Run `biome check --write`:** Auto-fix formatting and import organization
+
+### Success Criteria
+- Zero `next/navigation` imports outside of `src/i18n/` — all routing uses `@/i18n/navigation`
+- `grep -r "getgotravel.com.vn" src/` returns only `src/lib/i18n-metadata.ts` (single source)
+- No page file exceeds 400 lines
+- `sanity-typegen` generates types automatically — no manual `SanityCruise`/`SanityTour` type maintenance
+- `BaseProduct` type exists with cruise/tour discriminated union; `ProductCard` accepts it
+- `npm run lint` returns 0 errors
+- `npx tsc --noEmit` passes with no `as string` casts on LQIP data
+- Editing a `cruiseTranslation` in Sanity triggers revalidation of `/cruises` pages
+- YouTube embeds render in blog posts (CSP `frame-src` allows them)
+- Server action validates `locale` against known locale list before query execution
+- Sitemap includes all tour detail pages and `/explore`
+- No nested `<main>` elements in rendered HTML
 
 ---
 
@@ -134,7 +204,26 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 ---
 
-## Phase 5: Blog Schema Migration
+## Phase 5: Content Sourcing
+
+**Rationale:** The site needs more tours and destinations to be credible as a Vietnam-wide travel agency. The user has a content source ready to share. This phase ingests new tour/destination data into Sanity CMS — schema may need extension for new destination types. Placed after product enhancements so the schema is stable, and before blog migration so new content can be referenced in blog posts.
+
+**Requirements covered:** CONT-01
+
+### Plans
+
+#### Plan 5.1 — Content Source Integration (CONT-01)
+Details TBD — user will provide the content source. This plan covers: evaluating the source format, mapping fields to existing Sanity schemas (or extending schemas if needed), writing an import script, validating imported content across all 5 locales, and verifying the site renders new tours/destinations correctly.
+
+### Success Criteria
+- New tours/destinations from the provided source are live on the site
+- All imported content has correct locale variants (at minimum English)
+- Listing and detail pages render imported content without errors
+- Region filtering includes new destinations where applicable
+
+---
+
+## Phase 6: Blog Schema Migration
 
 **Rationale:** The `blogPost` schema is the last legacy content type still on the per-locale docs pattern. Migrating to parent+child before blog content volume grows is essential — migration complexity scales linearly with post count. This phase is scoped to the schema migration only; blog infrastructure improvements (categories, reading time, JSON-LD) are deferred to Phase 7 so they don't delay the schema migration or the hero work in Phase 6.
 
@@ -142,7 +231,7 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 ### Plans
 
-#### Plan 5.1 — blogPost Schema Migration (INFR-01)
+#### Plan 6.1 — blogPost Schema Migration (INFR-01)
 Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.) to the parent+child translation pattern used by `cruise`, `tour`, `teamMember`, and `testimonial`. Create `blogPost` parent schema (slug, publishedAt, featuredImage) and `blogPostTranslation` child schema (title, excerpt, body, locale, parent reference). Write a one-time migration script in `scripts/` to transform existing Sanity documents. Update GROQ queries in `queries.ts`, update TypeScript types, update `typeToPath` in the revalidate route handler. Verify blog listing and detail pages render correctly post-migration.
 
 ### Success Criteria
@@ -153,9 +242,9 @@ Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.
 
 ---
 
-## Phase 6: Homepage Hero + Visual Polish
+## Phase 7: Homepage Hero + Visual Polish
 
-**Rationale:** The Remotion-powered homepage hero video/animation is the highest-impact visual differentiator — it immediately signals "this is not a cheap Vietnamese tour site." It's placed last because it's a self-contained creative addition that doesn't block any other feature, requires the most design iteration, and benefits from all other pages being in their final state so the homepage tone can be set last.
+**Rationale:** The Remotion-powered homepage hero video/animation is the highest-impact visual differentiator — it immediately signals "this is not a cheap Vietnamese tour site." Placed late because it's a self-contained creative addition that doesn't block any other feature, requires the most design iteration, and benefits from all other pages being in their final state so the homepage tone can be set last.
 
 **Requirements covered:** DSGN-05
 
@@ -179,9 +268,9 @@ End-to-end review of all pages in production-like build. Fix any visual regressi
 
 ---
 
-## Phase 7: Blog Infrastructure
+## Phase 8: Blog Infrastructure
 
-**Rationale:** Blog infrastructure improvements (category filtering, reading time, JSON-LD structured data) are deferred here from Phase 5 to keep the schema migration focused and unblocked. These improvements require the Phase 5 parent+child schema to be in place first. JSON-LD for blog posts has SEO value and is included here as the natural follow-on to the schema migration.
+**Rationale:** Blog infrastructure improvements (category filtering, reading time, JSON-LD structured data) deferred to keep the Phase 6 schema migration focused. These require the parent+child schema to be in place first. JSON-LD for blog posts has SEO value and is included here as the natural follow-on.
 
 **Requirements covered:** _(no new v1 requirements — improvements to INFR-01 scope)_
 
@@ -205,38 +294,44 @@ Add `readingTime` computed field (word count ÷ 200, rounded) — computed at qu
 
 | Requirement | Phase | Plan |
 |-------------|-------|------|
+| QUAL-01 | 0 | 0.1 |
+| QUAL-02 | 0 | 0.2 |
+| QUAL-03 | 0 | 0.3 |
+| INFR-02 | 1 | 1.2 |
+| INFR-03 | 1 | 1.1 |
+| INFR-04 | 1 | 1.3 |
 | REPO-01 | 2 | 2.1 |
 | REPO-02 | 2 | 2.1 |
+| DSGN-01 | 2 | 2.2 |
+| DSGN-02 | 2 | 2.2 |
+| DSGN-03 | 2 | 2.3 |
+| DSGN-04 | 2 | 2.4 |
+| DSGN-06 | 2 | 2.2 |
 | EXPL-01 | 3 | 3.1 |
 | EXPL-02 | 3 | 3.2 |
 | EXPL-03 | 3 | 3.3 |
 | PROD-01 | 4 | 4.1 |
 | PROD-02 | 4 | 4.2 |
 | PROD-03 | 4 | 4.3 |
-| DSGN-01 | 2 | 2.2 |
-| DSGN-02 | 2 | 2.2 |
-| DSGN-03 | 2 | 2.3 |
-| DSGN-04 | 2 | 2.4 |
-| DSGN-05 | 6 | 6.1 |
-| DSGN-06 | 2 | 2.2 |
-| INFR-01 | 5 | 5.1 |
-| INFR-02 | 1 | 1.2 |
-| INFR-03 | 1 | 1.1 |
-| INFR-04 | 1 | 1.3 |
+| CONT-01 | 5 | 5.1 |
+| INFR-01 | 6 | 6.1 |
+| DSGN-05 | 7 | 7.1 |
 
-**Coverage:** 18 / 18 (100%) ✓
+**Coverage:** 21 / 21 (100%) ✓
 
 ---
 
 ## Phase Sequencing Rationale
 
-1. **Infrastructure first (Phase 1)** — CI/CD gate prevents regressions in all subsequent high-velocity phases. The 404 page is a quick win that needs no dependencies.
-2. **Repositioning + design pass second (Phase 2)** — Brand identity and visual consistency must be correct before new pages/features launch under the wrong positioning. Polish woven in early so it benefits all later phases.
-3. **Explore map third (Phase 3)** — Already in progress on the active branch. Completing it before starting other features prevents branch staleness and merges a foundational discovery feature that subsequent phases (product links) depend on.
-4. **Product enhancements fourth (Phase 4)** — Self-contained CMS + UI additions. Builds on stable pages from Phases 1–3. Completing these before content migration avoids doing migration twice.
-5. **Blog schema migration fifth (Phase 5)** — Schema migration only, before content volume grows. Benefits from stable CI from Phase 1. Scoped narrowly to avoid delaying Phase 6.
-6. **Homepage hero sixth (Phase 6)** — Creative/visual work benefits from all other pages being in final state. Highest design iteration risk; placed where it can't delay launch-critical features.
-7. **Blog infrastructure last (Phase 7)** — Depends on Phase 5 schema migration. Lower urgency than hero; deferred here so blog improvements don't gate the launch milestone.
+0. **Code quality sweep first (Phase 0)** — Fix bugs and clean up the codebase before adding CI gates. Phase 1's pipeline starts green, and all subsequent phases build on clean foundations.
+1. **CI/CD second (Phase 1)** — Gate prevents regressions in all subsequent high-velocity phases. The 404 page is a quick win.
+2. **Repositioning + design third (Phase 2)** — Brand identity and visual consistency must be correct before new pages/features launch. Polish woven in early so it benefits all later phases.
+3. **Explore map fourth (Phase 3)** — Already in progress on the active branch. Completing it prevents branch staleness and merges a foundational discovery feature.
+4. **Product enhancements fifth (Phase 4)** — Self-contained CMS + UI additions. Builds on stable pages from Phases 0–3.
+5. **Content sourcing sixth (Phase 5)** — Ingest new tours/destinations from external source. Schema is stable after Phase 4. Details TBD when user provides source.
+6. **Blog schema migration seventh (Phase 6)** — Last legacy content type. Benefits from stable CI. Scoped to migration only.
+7. **Homepage hero eighth (Phase 7)** — Creative/visual work benefits from all other pages being in final state. Highest design iteration risk.
+8. **Blog infrastructure last (Phase 8)** — Depends on Phase 6 schema migration. Lower urgency; deferred so blog improvements don't gate launch.
 
 ---
 
@@ -248,27 +343,27 @@ External skills augment the GSD workflow at specific points. Use these during `/
 
 | Skill | When to invoke | Phases |
 |-------|----------------|--------|
-| `/grill-me` | Before planning any phase with open PM decisions or ambiguous scope. Use to stress-test approach before committing. | Phase 4 (booking stub UX, cabin selection design), Phase 6 (hero creative direction) |
+| `/grill-me` | Before planning any phase with open PM decisions or ambiguous scope. Use to stress-test approach before committing. | Phase 4 (booking stub UX, cabin selection design), Phase 5 (content source evaluation), Phase 7 (hero creative direction) |
 | `/write-prd` | After `/grill-me` reaches shared understanding. Formalizes the phase scope as a GitHub issue. | Any phase with scope that emerged from discussion |
 | `/prd-to-issues` | After PRD is written. Breaks phase into vertical-slice implementation issues with dependencies. | Phase 2 (multi-plan), Phase 4 (multi-plan) |
 | `/plan` | During `/gsd:plan-phase`. Creates file-level implementation plan grounded in actual codebase. | All phases |
-| `/tdd` | During `/gsd:execute-phase` for features with clear testable behavior. Write failing test first, then implement. | Phase 1 (testing foundation — use TDD to write the initial tests themselves), Phase 3 (map interaction logic), Phase 4 (cabin selector state), Phase 5 (migration script verification) |
-| `/improve-architecture` | When codebase complexity reveals shallow modules or repeated patterns. Produces an RFC as a GitHub issue. | After Phase 4 (shared product patterns across cruises/tours), after Phase 7 (content type patterns) |
+| `/tdd` | During `/gsd:execute-phase` for features with clear testable behavior. Write failing test first, then implement. | Phase 1 (testing foundation — use TDD to write the initial tests themselves), Phase 3 (map interaction logic), Phase 4 (cabin selector state), Phase 6 (migration script verification) |
+| `/improve-architecture` | When codebase complexity reveals shallow modules or repeated patterns. Produces an RFC as a GitHub issue. | After Phase 4 (shared product patterns across cruises/tours), after Phase 8 (content type patterns) |
 
 ### Impeccable Skills (`impeccable` plugin)
 
 | Skill | When to invoke | Phases |
 |-------|----------------|--------|
-| `/impeccable:critique` | Before starting design changes. Evaluate current design effectiveness to identify highest-impact fixes. | Phase 2 (before 2.2 visual consistency), Phase 6 (before 6.3 final polish) |
-| `/impeccable:frontend-design` | When building new UI components or pages that need high design quality. | Phase 3 (map region panel), Phase 4 (cabin selector, booking stub), Phase 6 (hero section) |
-| `/impeccable:polish` | After feature implementation. Fix alignment, spacing, consistency, and detail issues. | Phase 2 (after 2.2), Phase 4 (after 4.3), Phase 6 (6.3 final pass) |
+| `/impeccable:critique` | Before starting design changes. Evaluate current design effectiveness to identify highest-impact fixes. | Phase 2 (before 2.2 visual consistency), Phase 7 (before 7.3 final polish) |
+| `/impeccable:frontend-design` | When building new UI components or pages that need high design quality. | Phase 3 (map region panel), Phase 4 (cabin selector, booking stub), Phase 7 (hero section) |
+| `/impeccable:polish` | After feature implementation. Fix alignment, spacing, consistency, and detail issues. | Phase 2 (after 2.2), Phase 4 (after 4.3), Phase 7 (7.3 final pass) |
 | `/impeccable:normalize` | Ensure new components match existing design system. | Phase 3 (explore components), Phase 4 (new product components) |
 | `/impeccable:adapt` | After building desktop UI. Verify and fix responsive behavior across breakpoints. | Phase 2 (2.3 mobile audit), Phase 3 (map on mobile), Phase 4 (booking stub on mobile) |
 | `/impeccable:clarify` | When UX copy, labels, or microcopy needs improvement. | Phase 2 (repositioned copy), Phase 4 (booking stub labels, inclusion/exclusion wording) |
-| `/impeccable:audit` | Comprehensive quality audit before milestone completion. | Phase 6 (6.3 — final audit before launch milestone) |
-| `/impeccable:animate` | Add purposeful micro-interactions to enhance usability. | Phase 3 (map hover/select transitions), Phase 6 (hero entry animation) |
+| `/impeccable:audit` | Comprehensive quality audit before milestone completion. | Phase 7 (7.3 — final audit before launch milestone) |
+| `/impeccable:animate` | Add purposeful micro-interactions to enhance usability. | Phase 3 (map hover/select transitions), Phase 7 (hero entry animation) |
 | `/impeccable:harden` | Improve resilience: text overflow, i18n edge cases, error states. | Phase 2 (5-locale text overflow), Phase 4 (empty cabin data handling) |
-| `/impeccable:distill` | Strip unnecessary complexity from overbuilt UI. | Phase 6 (6.3 — simplify before shipping) |
+| `/impeccable:distill` | Strip unnecessary complexity from overbuilt UI. | Phase 7 (7.3 — simplify before shipping) |
 
 ### Skill Pipeline Per Phase
 
@@ -289,4 +384,4 @@ Architecture:  /improve-architecture (when patterns emerge across phases)
 
 ---
 *Roadmap created: 2026-03-22*
-*Last updated: 2026-03-22 — revised per feedback: Phase 2 repositioning clarification, Phase 3 SEO-only accessibility, Phase 4 content completeness + booking stub, Phase 5 schema migration split, new Phase 7 blog infrastructure, skill integration guide added*
+*Last updated: 2026-03-22 — Phase 0 code quality sweep added, Phase 5 content sourcing added, phases renumbered 0-8, skill integration guide with subagent recommendations*

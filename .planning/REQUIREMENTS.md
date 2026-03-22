@@ -7,6 +7,16 @@
 
 Requirements for launch-ready release. Each maps to roadmap phases.
 
+### Code Quality
+
+- [ ] **QUAL-01**: All 11 functional bugs fixed — locale-stripping imports, relative OG URLs, silent fallback data, revalidation webhook gaps, CSP vulnerability + missing frame-src, GROQ injection in server action, hardcoded en-US dates, not-found.tsx conventions, blog slugs query, nested main elements
+- [ ] **QUAL-02**: Architecture cleaned — Product abstraction (BaseProduct discriminated union) for cruise/tour extensibility, sanity-typegen for auto-generated types, no page >400 lines, shared filter bar, single BASE_URL, React.cache() dedup, standardized GROQ fallback, consolidated region data, complete sitemap
+- [ ] **QUAL-03**: Convention alignment — all English strings extracted to i18n, next/image in portable-text, Suspense skeletons, lazy-loaded Framer Motion, dead links removed, shared generateMetadata builder, Biome clean
+
+### Content
+
+- [ ] **CONT-01**: New tours/destinations ingested from external source into Sanity CMS, rendering correctly across all pages and locales
+
 ### Repositioning
 
 - [ ] **REPO-01**: Site copy, structured data (JSON-LD), Open Graph tags, and hreflang updated from "Ha Long Bay cruise agency" to "Vietnam travel agency" across all 5 locales (en, vi, zh, ko, ja)
@@ -86,32 +96,36 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Plan | Status |
 |-------------|-------|------|--------|
+| QUAL-01 | 0 — Code Quality Sweep | 0.1 | Pending |
+| QUAL-02 | 0 — Code Quality Sweep | 0.2 | Pending |
+| QUAL-03 | 0 — Code Quality Sweep | 0.3 | Pending |
+| INFR-02 | 1 — CI/CD + Infrastructure | 1.2 | Pending |
+| INFR-03 | 1 — CI/CD + Infrastructure | 1.1 | Pending |
+| INFR-04 | 1 — CI/CD + Infrastructure | 1.3 | Pending |
 | REPO-01 | 2 — Repositioning + Design | 2.1 | Pending |
 | REPO-02 | 2 — Repositioning + Design | 2.1 | Pending |
+| DSGN-01 | 2 — Repositioning + Design | 2.2 | Pending |
+| DSGN-02 | 2 — Repositioning + Design | 2.2 | Pending |
+| DSGN-03 | 2 — Repositioning + Design | 2.3 | Pending |
+| DSGN-04 | 2 — Repositioning + Design | 2.4 | Pending |
+| DSGN-06 | 2 — Repositioning + Design | 2.2 | Pending |
 | EXPL-01 | 3 — Explore / Interactive Map | 3.1 | In Progress |
 | EXPL-02 | 3 — Explore / Interactive Map | 3.2 | In Progress |
 | EXPL-03 | 3 — Explore / Interactive Map | 3.3 | In Progress |
 | PROD-01 | 4 — Product Enhancements | 4.1 | Pending |
 | PROD-02 | 4 — Product Enhancements | 4.2 | Pending |
 | PROD-03 | 4 — Product Enhancements | 4.3 | Pending |
-| DSGN-01 | 2 — Repositioning + Design | 2.2 | Pending |
-| DSGN-02 | 2 — Repositioning + Design | 2.2 | Pending |
-| DSGN-03 | 2 — Repositioning + Design | 2.3 | Pending |
-| DSGN-04 | 2 — Repositioning + Design | 2.4 | Pending |
-| DSGN-05 | 6 — Homepage Hero + Visual Polish | 6.1 | Pending |
-| DSGN-06 | 2 — Repositioning + Design | 2.2 | Pending |
-| INFR-01 | 5 — Blog Schema Migration | 5.1 | Pending |
-| INFR-02 | 1 — CI/CD + Infrastructure | 1.2 | Pending |
-| INFR-03 | 1 — CI/CD + Infrastructure | 1.1 | Pending |
-| INFR-04 | 1 — CI/CD + Infrastructure | 1.3 | Pending |
+| CONT-01 | 5 — Content Sourcing | 5.1 | Pending |
+| INFR-01 | 6 — Blog Schema Migration | 6.1 | Pending |
+| DSGN-05 | 7 — Homepage Hero + Visual Polish | 7.1 | Pending |
 
 **Coverage:**
-- v1 requirements: 18 total
-- Mapped to phases: 18
+- v1 requirements: 21 total
+- Mapped to phases: 21
 - Unmapped: 0 ✓
 
-_Note: Phase 7 (Blog Infrastructure) contains no new v1 requirements — it extends the scope of INFR-01 with improvements that depend on the Phase 5 schema migration._
+_Note: Phase 8 (Blog Infrastructure) contains no new v1 requirements — it extends the scope of INFR-01 with improvements that depend on the Phase 6 schema migration._
 
 ---
 *Requirements defined: 2026-03-22*
-*Last updated: 2026-03-22 — PROD-03 reframed as booking stub + content completeness; INFR-01 phase label updated to Phase 5 Blog Schema Migration*
+*Last updated: 2026-03-22 — QUAL-01/02/03 and CONT-01 added, phases renumbered 0-8*
