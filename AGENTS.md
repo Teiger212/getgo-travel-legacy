@@ -72,6 +72,6 @@ Project-specific automation scripts in `scripts/`:
 
 - **Default to `/gsd:quick`** for any work beyond trivial edits. Only skip GSD for truly trivial changes.
 - **Commit messages**: no Claude co-authoring or attribution lines. Write them as if a human wrote them.
-- **Sanity migrations**: always `--dry-run` first, back up with `npx sanity dataset export` before `--commit`.
+- **Sanity migrations**: always `--dry-run` first, back up with `pnpm exec sanity dataset export` before `--commit`.
 - **API credits**: use Anthropic API sparingly; prefer local approaches where possible.
 - **Tours in Sanity**: parent+child architecture (`tour` + `tourTranslation`). Structural changes go on the parent doc only.

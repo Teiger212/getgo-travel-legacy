@@ -2,12 +2,12 @@
  * Generate illustrated map assets using Google's image generation models.
  *
  * Usage:
- *   npx tsx scripts/generate-map-assets.ts                                    # skip existing
- *   npx tsx scripts/generate-map-assets.ts --force                            # regenerate all
- *   npx tsx scripts/generate-map-assets.ts --force --only-segments            # segments only
- *   npx tsx scripts/generate-map-assets.ts --force --only-regions             # thumbnails only
- *   npx tsx scripts/generate-map-assets.ts --force --only-regions-square      # square thumbnails only
- *   npx tsx scripts/generate-map-assets.ts --force --only-segments --variant=outlined
+ *   pnpm tsx scripts/generate-map-assets.ts                                    # skip existing
+ *   pnpm tsx scripts/generate-map-assets.ts --force                            # regenerate all
+ *   pnpm tsx scripts/generate-map-assets.ts --force --only-segments            # segments only
+ *   pnpm tsx scripts/generate-map-assets.ts --force --only-regions             # thumbnails only
+ *   pnpm tsx scripts/generate-map-assets.ts --force --only-regions-square      # square thumbnails only
+ *   pnpm tsx scripts/generate-map-assets.ts --force --only-segments --variant=outlined
  *
  * Flags:
  *   --force              Regenerate even if files exist

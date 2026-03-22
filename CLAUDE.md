@@ -13,12 +13,12 @@ Ha Long Bay cruise travel agency website.
 - Plus Jakarta Sans via `next/font/google`
 
 ## Commands
-- `npm run dev` — start dev server (port 3000)
-- `npm run build` — production build (verifies types + generates static pages)
-- `npx tsc --noEmit` — type check only
-- `npm run typegen` — regenerate Sanity types from schema + GROQ queries
-- `npx playwright test` — run E2E tests
-- `npx playwright test --ui` — run E2E tests with interactive UI
+- `pnpm dev` — start dev server (port 3000)
+- `pnpm build` — production build (verifies types + generates static pages)
+- `pnpm exec tsc --noEmit` — type check only
+- `pnpm typegen` — regenerate Sanity types from schema + GROQ queries
+- `pnpm exec playwright test` — run E2E tests
+- `pnpm exec playwright test --ui` — run E2E tests with interactive UI
 
 ## Workflow
 Use GSD (Get Shit Done) for structured task execution. Default to `/gsd:quick` — only skip it for truly trivial work.
@@ -142,11 +142,11 @@ A Vietnam travel agency website helping international travelers confidently choo
 - **E2E Testing**: @playwright/test v1.58.2 (browser automation, E2E tests)
 - **Playwright MCP**: Registered as MCP server for browser automation in Claude Code
 - **Playwright Skills**: `playwright-best-practices` + `playwright-cli` installed globally
-- **Browsers**: Chromium headless shell installed via `npx playwright install chromium`
+- **Browsers**: Chromium headless shell installed via `pnpm exec playwright install chromium`
 ## Code Quality & Tooling
 - **Formatter & Linter**: Biome v2.4.8 (replaces ESLint as of recent commit)
-- **TypeScript Checker**: `npx tsc --noEmit` (no emit type checking)
-- **Sanity TypeGen**: `npm run typegen` — auto-generates types from Sanity schemas + GROQ queries
+- **TypeScript Checker**: `pnpm exec tsc --noEmit` (no emit type checking)
+- **Sanity TypeGen**: `pnpm typegen` — auto-generates types from Sanity schemas + GROQ queries
 - **Task Runner**: tsx v4.21.0 (TypeScript script executor for `scripts/*.ts`)
 ## Date & Time
 - **date-fns**: v4.1.0 (date manipulation utilities)
@@ -426,8 +426,8 @@ A Vietnam travel agency website helping international travelers confidently choo
 - Pages like cruise detail include JS fallback data for demo/offline
 - Example: hardcoded `fallbackCruises` in `/cruises/[slug]/page.tsx`
 ## Build & Deployment
-- `npm run build` — Next.js build (type checking + static generation)
-- Type checking: `npx tsc --noEmit`
+- `pnpm build` — Next.js build (type checking + static generation)
+- Type checking: `pnpm exec tsc --noEmit`
 - Linting: Biome (migrated from ESLint)
 - Requires: `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SANITY_API_TOKEN`
 - CDN: Images from `cdn.sanity.io`, external sources via `next/image` optimization

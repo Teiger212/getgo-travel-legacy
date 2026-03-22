@@ -7,17 +7,17 @@ Vietnam travel agency website -- helping international travelers discover, compa
 ### Prerequisites
 
 - **Node.js** 20 or later
-- **npm** 10 or later
+- **pnpm** 10 or later (`npm install -g pnpm` or use [Corepack](https://pnpm.io/installation#using-corepack))
 
 ### Setup
 
 ```bash
 git clone https://github.com/your-org/getgo-travel.git
 cd getgo-travel
-npm install
+pnpm install
 cp .env.example .env.local
 # Fill in Sanity env vars (required for CMS content)
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to see the site.
@@ -83,18 +83,18 @@ docs/                            # Design documentation
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start dev server (port 3000) |
-| `npm run build` | Production build (type-checks + generates static pages) |
-| `npm start` | Serve production build |
-| `npm run test` | Run Vitest unit tests |
-| `npm run test:coverage` | Unit tests with v8 coverage report |
-| `npm run lint` | Run Biome linter (`biome check src/`) |
-| `npm run lint:fix` | Auto-fix lint issues |
-| `npm run format` | Format code with Biome |
-| `npm run typegen` | Regenerate Sanity types from schema + GROQ queries |
-| `npx tsc --noEmit` | Type-check without emitting |
-| `npx playwright test` | Run E2E tests |
-| `npx playwright test --ui` | Run E2E tests with interactive UI |
+| `pnpm dev` | Start dev server (port 3000) |
+| `pnpm build` | Production build (type-checks + generates static pages) |
+| `pnpm start` | Serve production build |
+| `pnpm test` | Run Vitest unit tests |
+| `pnpm test:coverage` | Unit tests with v8 coverage report |
+| `pnpm lint` | Run Biome linter (`biome check src/`) |
+| `pnpm lint:fix` | Auto-fix lint issues |
+| `pnpm format` | Format code with Biome |
+| `pnpm typegen` | Regenerate Sanity types from schema + GROQ queries |
+| `pnpm exec tsc --noEmit` | Type-check without emitting |
+| `pnpm exec playwright test` | Run E2E tests |
+| `pnpm exec playwright test --ui` | Run E2E tests with interactive UI |
 
 ## Environment Variables
 
