@@ -5,13 +5,36 @@ import { groq } from "next-sanity"
 const langFilter = `(language == $language || (!defined(language) && $language == "en"))`
 
 // ---------------------------------------------------------------------------
+// TRANSLATION FALLBACK PATTERN
+// ---------------------------------------------------------------------------
+// All parent+child content types (cruise, tour, teamMember, testimonial) use:
+//
+//   ...coalesce(
+//     *[_type == "{childType}" && {parentType}._ref == ^._id && language == $language][0] { fields },
+//     *[_type == "{childType}" && {parentType}._ref == ^._id && language == "en"][0] { fields }
+//   )
+//
+// This resolves: requested locale → English fallback → parent fields.
+// Use translationSubquery() for tours. Cruises use inline fragments because
+// they need different field sets for list vs detail views.
+// ---------------------------------------------------------------------------
+
+/** Reusable translation subquery for parent+child content types. */
+function translationJoin(childType: string, parentRef: string, fields: string): string {
+  return `...coalesce(
+    *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == $language][0] { ${fields} },
+    *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == "en"][0] { ${fields} }
+  )`
+}
+
+// ---------------------------------------------------------------------------
 // Cruises — parent (cruise) + child (cruiseTranslation)
 // ---------------------------------------------------------------------------
 
-const cruiseListTranslation = `...coalesce(
-  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests },
-  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests }
-)`
+const cruiseListTranslation = translationJoin(
+  "cruiseTranslation", "cruise",
+  "name, description, duration, badge, guests",
+)
 
 const cruiseFullTranslation = `...coalesce(
   *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
@@ -102,10 +125,7 @@ export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && feat
 const tourTranslationFields = `name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, seo`
 
 const translationSubquery = (fields: string) =>
-  `...coalesce(
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${fields} },
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${fields} }
-  )`
+  translationJoin("tourTranslation", "tour", fields)
 
 const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge")}`
 
