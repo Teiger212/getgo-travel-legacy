@@ -72,7 +72,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               size="lg"
               className="w-full bg-golden-hour text-white hover:bg-golden-hour/90"
             >
-              <Link href="/book">{t("bookNow")}</Link>
+              <Link href="/contact">{t("contact")}</Link>
             </Button>
           </SheetClose>
         </SheetFooter>

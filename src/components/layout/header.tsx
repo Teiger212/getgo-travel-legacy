@@ -107,13 +107,13 @@ export function Header() {
           {/* Language switcher */}
           <LanguageSwitcher isTransparent={isTransparent} />
 
-          {/* Book Now CTA (desktop) */}
+          {/* Contact CTA (desktop) */}
           <Button
             asChild
             size="sm"
             className="hidden bg-golden-hour text-white hover:bg-golden-hour/90 md:inline-flex"
           >
-            <Link href="/book">{t("bookNow")}</Link>
+            <Link href="/contact">{t("contact")}</Link>
           </Button>
 
           {/* Mobile hamburger */}
