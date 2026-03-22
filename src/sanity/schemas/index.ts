@@ -7,6 +7,7 @@ import siteSettings from "./site-settings"
 import teamMember from "./team-member"
 import testimonial from "./testimonial"
 import tour from "./tour"
+import tourTranslation from "./tour-translation"
 
 export const schemaTypes = [
   cruise,
@@ -18,4 +19,5 @@ export const schemaTypes = [
   siteSettings,
   blockContent,
   tour,
+  tourTranslation,
 ]

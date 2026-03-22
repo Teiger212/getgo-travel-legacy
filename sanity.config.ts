@@ -3,6 +3,7 @@
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
 import { visionTool } from "@sanity/vision"
+import { viVNLocale } from "@sanity/locale-vi-vn"
 import { schemaTypes } from "./src/sanity/schemas/index"
 import { projectId, dataset } from "./src/sanity/env"
 
@@ -22,7 +23,6 @@ const LOCALIZED_TYPES = [
   { type: "testimonial", title: "Testimonials", icon: "⭐" },
   { type: "destinationHighlight", title: "Destination Highlights", icon: "🏔️" },
   { type: "seasonalCard", title: "Seasonal Cards", icon: "🗓️" },
-  { type: "tour", title: "Tours", icon: "🗺️" },
 ]
 
 export default defineConfig({
@@ -83,8 +83,40 @@ export default defineConfig({
                     )
                 )
             ),
+            // Tours — parent/child structure (structural fields on parent, translations as children)
+            S.listItem()
+              .title("🗺️ Tours")
+              .id("tours")
+              .child(
+                S.documentTypeList("tour")
+                  .title("Tours")
+                  .child((tourId) =>
+                    S.list()
+                      .title("Tour")
+                      .items([
+                        S.listItem()
+                          .title("Tour Details")
+                          .id("tour-details")
+                          .child(S.document().schemaType("tour").documentId(tourId)),
+                        S.divider(),
+                        ...LANGUAGES.map((lang) =>
+                          S.listItem()
+                            .title(`${lang.title} Translation`)
+                            .id(`translation-${lang.id}`)
+                            .child(
+                              S.documentList()
+                                .title(`Translation — ${lang.title}`)
+                                .schemaType("tourTranslation")
+                                .filter('_type == "tourTranslation" && tour._ref == $tourId && language == $language')
+                                .params({ tourId, language: lang.id })
+                            )
+                        ),
+                      ])
+                  )
+              ),
           ]),
     }),
     visionTool({ defaultApiVersion: "2024-01-01" }),
+    viVNLocale(),
   ],
 })

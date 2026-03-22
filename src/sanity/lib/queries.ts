@@ -43,33 +43,51 @@ export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && feat
   _id, name, location, text, rating
 }`
 
-// Tours
-export const TOURS_QUERY = groq`*[_type == "tour" && ${langFilter}] | order(featured desc, durationDays asc, name asc) {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize
+// ---------------------------------------------------------------------------
+// Tours — parent (tour) + child (tourTranslation) join queries
+//
+// Translation subquery uses explicit field listing to avoid _id/_type collision.
+// Falls back to EN translation when the requested locale is missing.
+// ---------------------------------------------------------------------------
+
+const tourTranslationFields = `name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, seo`
+
+// Subquery: resolve translation for a tour parent, with EN fallback
+const translationSubquery = (fields: string) =>
+  `...coalesce(
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${fields} },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${fields} }
+  )`
+
+const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge")}`
+
+export const TOURS_QUERY = groq`*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) {
+  ${TOURS_LIST_FIELDS}
 }`
 
-const TOURS_PAGINATED_FIELDS = `_id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, featured, destinations, countries, tourType, region, groupSize`
+const TOURS_PAGINATED_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge")}`
 
 export function toursPaginatedQuery(start: number, end: number) {
-  return `*[_type == "tour" && ${langFilter}] | order(featured desc, durationDays asc, name asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
+  return `*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
 }
 
-export const TOURS_COUNT_QUERY = groq`count(*[_type == "tour" && ${langFilter}])`
+export const TOURS_COUNT_QUERY = groq`count(*[_type == "tour"])`
 
 export function toursPaginatedByRegionQuery(start: number, end: number) {
-  return `*[_type == "tour" && region == $region && ${langFilter}] | order(featured desc, price asc, name asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
+  return `*[_type == "tour" && region == $region] | order(featured desc, price asc, internalName asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
 }
 
-export const TOURS_COUNT_BY_REGION_QUERY = groq`count(*[_type == "tour" && region == $region && ${langFilter}])`
+export const TOURS_COUNT_BY_REGION_QUERY = groq`count(*[_type == "tour" && region == $region])`
 
-export const FEATURED_TOURS_QUERY = groq`*[_type == "tour" && featured == true && ${langFilter}] | order(name asc) [0...3] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, duration, durationDays, price, rating, reviewCount, description, badge, destinations, countries, region
+export const FEATURED_TOURS_QUERY = groq`*[_type == "tour" && featured == true] | order(internalName asc) [0...3] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, destinations, countries, region,
+  ${translationSubquery("name, description, duration, badge")}
 }`
 
-export const TOUR_BY_SLUG_QUERY = groq`*[_type == "tour" && slug.current == $slug && ${langFilter}][0] {
-  _id, name, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
-  duration, durationDays, price, priceNote, rating, reviewCount, badge, featured, destinations, countries, tourType, groupSize,
-  description, highlights, includes, excludes, itinerary, region, seo
+export const TOUR_BY_SLUG_QUERY = groq`*[_type == "tour" && slug.current == $slug][0] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
+  durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, groupSize, region,
+  ${translationSubquery(tourTranslationFields)}
 }`
 
 export const TOUR_SLUGS_QUERY = groq`*[_type == "tour"] { "slug": slug.current }`
