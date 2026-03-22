@@ -107,7 +107,7 @@ Fix MEDIUM-severity convention gaps:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Vitest testing foundation + unit tests (INFR-02)
+- [x] 01-01-PLAN.md — Vitest testing foundation + unit tests (INFR-02)
 - [ ] 01-02-PLAN.md — GitHub Actions CI pipeline + Dependabot (INFR-03)
 - [ ] 01-03-PLAN.md — Locale-aware 404 page (INFR-04)
 
