@@ -28,6 +28,11 @@ Set up GitHub Actions CI pipeline with quality gates (Biome lint, TypeScript typ
 ### Deployment
 - **D-09:** Site is deployed on Vercel with native GitHub integration active — CI focuses purely on quality gates
 
+### CI Tooling (from research)
+- **D-10:** Add Dependabot config (`.github/dependabot.yml`) for automatic dependency vulnerability alerts and update PRs — zero maintenance, free
+- **D-11:** Add Codecov integration for coverage visibility on PRs — free for small teams, aligns with D-08 (track but don't enforce)
+- **D-12:** Use `actions/upload-artifact` to share `.next` build output from the build job to the Playwright E2E job — avoids rebuilding Next.js twice in CI
+
 ### Claude's Discretion
 - Vitest config details (jsdom vs happy-dom, setup files, path alias resolution)
 - CI caching strategy (node_modules, .next/cache, Playwright browsers)
@@ -54,6 +59,9 @@ Set up GitHub Actions CI pipeline with quality gates (Biome lint, TypeScript typ
 - `.planning/codebase/TESTING.md` — Current testing state analysis with Vitest setup recommendations
 - `.planning/codebase/CONVENTIONS.md` — Biome config, TypeScript settings, code style rules
 
+### Research
+- `.planning/phases/01-ci-cd-infrastructure-foundation/01-RESEARCH.md` — CI/CD tool evaluation (Dependabot, Codecov, artifact sharing, and tools evaluated but skipped)
+
 ### Prior Phase Context
 - `.planning/phases/00-code-quality-sweep/00-CONTEXT.md` — Phase 0 decisions (Biome as linter, i18n navigation patterns, ISR strategy)
 
@@ -76,6 +84,7 @@ Set up GitHub Actions CI pipeline with quality gates (Biome lint, TypeScript typ
 
 ### Integration Points
 - `.github/workflows/ci.yml` — New file, no existing CI config
+- `.github/dependabot.yml` — New file for dependency update automation
 - `package.json` scripts — Need `test`, `test:coverage`, `test:e2e` scripts added
 - `vitest.config.ts` — New file, needs `@/*` path alias to match `tsconfig.json`
 - `messages/{locale}.json` — Need `notFound` namespace translations for all 5 locales
