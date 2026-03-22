@@ -199,8 +199,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  placeholder={settings.aboutLqip ? "blur" : "empty"}
-                  blurDataURL={settings.aboutLqip as string}
+                  {...(settings.aboutLqip ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip } : {})}
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
