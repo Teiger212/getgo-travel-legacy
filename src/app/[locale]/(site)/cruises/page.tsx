@@ -4,8 +4,7 @@ import { FadeIn } from "@/components/animations"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { fallbackCruises } from "@/data/fallback-cruises"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { BASE_URL } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -19,43 +18,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("cruisesTitle")
-  const description = t("cruisesDescription")
-  const canonical =
-    locale === "en"
-      ? `${BASE_URL}/cruises`
-      : `${BASE_URL}/${locale}/cruises`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/cruises"),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale,
-      type: "website",
-      images: [
-        {
-          url: `${BASE_URL}/images/og-cruises.jpg`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/cruises",
+    locale,
+    titleKey: "cruisesTitle",
+    descriptionKey: "cruisesDescription",
+    ogImagePath: "/images/og-cruises.jpg",
+  })
 }
 
 export default async function CruisesPage({ params }: { params: Promise<{ locale: string }> }) {

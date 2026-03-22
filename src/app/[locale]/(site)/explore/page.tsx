@@ -7,8 +7,7 @@ import { VietnamMap } from "@/components/explore/vietnam-map"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -22,35 +21,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("exploreTitle")
-  const description = t("exploreDescription")
-  const canonical =
-    locale === "en"
-      ? `${BASE_URL}/explore`
-      : `${BASE_URL}/${locale}/explore`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/explore"),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/explore",
+    locale,
+    titleKey: "exploreTitle",
+    descriptionKey: "exploreDescription",
+  })
 }
 
 export default async function ExplorePage({ params }: { params: Promise<{ locale: string }> }) {
