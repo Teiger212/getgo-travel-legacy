@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
-import { GoogleAnalytics } from "@/components/analytics"
+import { GoogleAnalytics } from "@/components/layout/analytics"
 import { BASE_URL } from "@/lib/constants"
 import { routing } from "@/i18n/routing"
 

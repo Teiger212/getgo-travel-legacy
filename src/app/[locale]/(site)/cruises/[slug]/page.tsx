@@ -7,7 +7,7 @@ import { FadeIn } from "@/components/animations"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { JsonLdScript } from "next-seo"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { PortableText } from "@/components/portable-text"
+import { PortableText } from "@/components/shared/portable-text"
 import {
   Accordion,
   AccordionContent,
