@@ -71,6 +71,12 @@ Plan: Not started
 
 ---
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260322-v6d | Phase 0 follow-up: Biome warnings + typegen fix | 2026-03-22 | fe0e12d, 65de7c5 | [260322-v6d](./quick/260322-v6d-phase-0-follow-up-fix-biome-warnings-ret/) |
+
 ## Continuity Notes
 
 - The `feature/explore-interactive-map` branch is active and has real work in progress. Do not abandon or rebase carelessly.
