@@ -25,7 +25,7 @@ export function generateOrganizationJsonLd() {
     "@type": "TravelAgency",
     ...ORGANIZATION,
     description:
-      "Trusted Ha Long Bay cruise booking agency. Personally vetted cruises, transparent pricing, and local expertise since 2023.",
+      "Vietnam travel agency based in Hanoi. Curated Ha Long Bay cruises, guided tours, and travel experiences across Vietnam — personally vetted by a local team since 2023.",
     foundingDate: "2023",
     founder: [
       { "@type": "Person", name: "Hinh Dang" },
@@ -55,7 +55,7 @@ export function generateWebSiteJsonLd() {
     name: "GetGo Travel",
     url: BASE_URL,
     description:
-      "Find and book personally vetted Ha Long Bay cruises with transparent pricing and local expertise.",
+      "Discover Vietnam with GetGo Travel — curated Ha Long Bay cruises, guided tours, and multi-destination experiences with transparent pricing and local expertise.",
     publisher: {
       "@type": "Organization",
       name: "GetGo Travel",

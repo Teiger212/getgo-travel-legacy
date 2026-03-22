@@ -31,6 +31,12 @@ describe("generateOrganizationJsonLd()", () => {
     const result = generateOrganizationJsonLd()
     expect(result.name).toBe("GetGo Travel")
   })
+
+  it("description frames as Vietnam travel agency", () => {
+    const result = generateOrganizationJsonLd()
+    expect(result.description).toContain("Vietnam")
+    expect(result.description).not.toContain("Ha Long Bay cruise booking agency")
+  })
 })
 
 describe("generateWebSiteJsonLd()", () => {
@@ -47,6 +53,11 @@ describe("generateWebSiteJsonLd()", () => {
   it("has @context https://schema.org", () => {
     const result = generateWebSiteJsonLd()
     expect(result["@context"]).toBe("https://schema.org")
+  })
+
+  it("description frames as Vietnam travel agency", () => {
+    const result = generateWebSiteJsonLd()
+    expect(result.description).toContain("Vietnam")
   })
 })
 
