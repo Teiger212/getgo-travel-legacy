@@ -338,7 +338,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">{t("ctaDescription")}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button size="lg" asChild>
-              <Link href="/contact">{t("ctaTitle")}</Link>
+              <Link href="/contact">{t("ctaButton")}</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <Link href="/cruises">{t("browseCruises")}</Link>

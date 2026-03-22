@@ -1,6 +1,6 @@
 # GetGo Travel
 
-Ha Long Bay cruise travel agency website.
+Vietnam travel agency website. Ha Long Bay cruises, guided tours, and curated travel experiences across Vietnam.
 
 @docs/DESIGN.md
 

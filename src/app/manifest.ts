@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "GetGo Travel - Ha Long Bay Cruises",
+    name: "GetGo Travel - Vietnam Travel Agency",
     short_name: "GetGo Travel",
     description:
-      "Discover and book personally vetted Ha Long Bay cruises with transparent pricing and local expertise.",
+      "Discover Vietnam with GetGo Travel — curated cruises, guided tours, and travel experiences with transparent pricing and local expertise.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

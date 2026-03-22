@@ -7,11 +7,11 @@
     "about": "Về chúng tôi",
     "blog": "Blog",
     "contact": "Liên hệ",
-    "bookNow": "Đặt ngay"
+    "talkToUs": "Nói chuyện với chúng tôi"
   },
   "home": {
     "heroHeadlineFallback": "Thức dậy giữa những đỉnh núi đá vôi vươn lên từ làn nước xanh ngọc",
-    "heroSubheadlineFallback": "Khám phá vịnh Hạ Long cùng những chuyến du thuyền được chọn lọc bởi người địa phương — am hiểu từng hang động, vũng vịnh và làng chài nổi. Giá minh bạch, đánh giá chân thực, và đội ngũ đã đi qua mọi tuyến mà chúng tôi giới thiệu.",
+    "heroSubheadlineFallback": "Du thuyền, tour và trải nghiệm khắp Việt Nam — được lựa chọn bởi người địa phương.",
     "exploreCruises": "Khám phá du thuyền",
     "watchOurStory": "Xem câu chuyện của chúng tôi",
     "popularCruisesTitle": "Du thuyền phổ biến",
@@ -19,8 +19,8 @@
     "whyChooseTitle": "Vì sao du khách chọn GetGo",
     "whyChooseDescription": "Chúng tôi không phải một hệ thống đặt chỗ vô danh. Chúng tôi là một đội ngũ nhỏ gồm những người địa phương đã trải nghiệm mọi du thuyền mà chúng tôi giới thiệu.",
     "testimonialsTitle": "Du khách nói gì về chúng tôi",
-    "testimonialsDescription": "Những câu chuyện thật từ những du khách thật đã khám phá vịnh Hạ Long cùng chúng tôi.",
-    "ctaTitle": "Sẵn sàng khám phá vịnh Hạ Long?",
+    "testimonialsDescription": "Câu chuyện thật từ du khách thật đã khám phá Việt Nam cùng chúng tôi.",
+    "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
     "findYourCruise": "Tìm du thuyền của bạn",
     "talkToOurTeam": "Liên hệ đội ngũ",
@@ -29,7 +29,7 @@
   "common": {
     "from": "Từ",
     "perGuest": "/ khách",
-    "viewDetails": "Xem chi tiết",
+    "viewDetails": "Tìm hiểu thêm",
     "cruisePhoto": "Ảnh du thuyền",
     "readMore": "Đọc thêm",
     "photo": "Ảnh",
@@ -144,6 +144,7 @@
     "meetTheTeam": "Gặp gỡ đội ngũ",
     "meetTheTeamDescription": "Một đội ngũ nhỏ đặt tại Hà Nội với kiến thức sâu về địa phương và tình yêu chân thành dành cho Việt Nam.",
     "ctaTitle": "Có câu hỏi? Chúng tôi rất vui được trò chuyện.",
+    "ctaButton": "Bắt đầu lên kế hoạch",
     "ctaDescription": "Dù bạn chỉ mới bắt đầu mơ về Việt Nam hay đã sẵn sàng đặt chuyến, đội ngũ chúng tôi luôn sẵn lòng hỗ trợ — không áp lực, không ràng buộc.",
     "browseCruises": "Xem du thuyền"
   },
@@ -202,12 +203,12 @@
     "vnatLicense": "Giấy phép VNAT: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | Du thuyền vịnh Hạ Long — Uy tín & Đáng tin cậy",
-    "homeDescription": "Tìm chuyến du thuyền vịnh Hạ Long hoàn hảo cùng GetGo Travel. Mỗi du thuyền được kiểm tra trực tiếp, giá minh bạch và chuyên môn địa phương từ đội ngũ am hiểu từng con nước nơi đây.",
+    "homeTitle": "GetGo Travel | Du Lịch Việt Nam — Du Thuyền, Tour & Trải Nghiệm",
+    "homeDescription": "Khám phá Việt Nam cùng GetGo Travel. Du thuyền Vịnh Hạ Long, tour du lịch và trải nghiệm — được đội ngũ địa phương tuyển chọn với giá minh bạch.",
     "cruisesTitle": "Du thuyền vịnh Hạ Long | GetGo Travel",
     "cruisesDescription": "So sánh các du thuyền vịnh Hạ Long đã được xác minh — chuyến trong ngày, hành trình qua đêm và trải nghiệm hạng sang. Giá minh bạch, đánh giá chân thực và chuyên môn địa phương.",
     "aboutTitle": "Về chúng tôi | GetGo Travel",
-    "aboutDescription": "Gặp gỡ đội ngũ địa phương đằng sau GetGo Travel. Có mặt tại Hạ Long, chúng tôi đã trải nghiệm mọi du thuyền mà mình giới thiệu. Sứ mệnh của chúng tôi: giúp du khách tìm được trải nghiệm vịnh Hạ Long phù hợp với sự trung thực và tận tâm.",
+    "aboutDescription": "Gặp gỡ đội ngũ đứng sau GetGo Travel. Có trụ sở tại Hà Nội, chúng tôi đích thân kiểm tra mọi du thuyền và tour trên khắp Việt Nam.",
     "blogTitle": "Nhật ký du lịch | GetGo Travel",
     "blogDescription": "Những câu chuyện du lịch chân thực, hướng dẫn và mẹo để khám phá vịnh Hạ Long. Viết bởi người địa phương am hiểu từng hang động, vũng vịnh và làng chài nổi.",
     "toursTitle": "Tour Việt Nam & Campuchia | GetGo Travel",
@@ -293,5 +294,11 @@
     "browseCruises": "Xem Các Tour Du Thuyền",
     "metaTitle": "Không Tìm Thấy Trang | GetGo Travel",
     "metaDescription": "Trang bạn đang tìm không tồn tại hoặc đã bị di chuyển."
+  },
+  "imageGallery": {
+    "viewAllPhotos": "Xem tất cả {count} ảnh",
+    "viewFullGallery": "Xem toàn bộ bộ sưu tập",
+    "viewImage": "Xem ảnh {number}",
+    "goToImage": "Đến ảnh {number}"
   }
 }
