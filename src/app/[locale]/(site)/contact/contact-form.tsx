@@ -7,7 +7,8 @@ import { useTranslations } from "next-intl"
 import { useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { type ContactFormData, contactSchema, sendContactEmail } from "@/app/actions/contact"
+import { sendContactEmail } from "@/app/actions/contact"
+import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -47,7 +48,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
+    <form className="space-y-6" noValidate onSubmit={handleSubmit(onSubmit)}>
       {product && (
         <div className="bg-muted rounded-lg p-4 mb-6">
           <p className="text-sm font-medium">

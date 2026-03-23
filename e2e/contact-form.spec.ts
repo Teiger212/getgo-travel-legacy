@@ -11,17 +11,10 @@ test.describe("Contact Form", () => {
   })
 
   test.afterEach(async () => {
-    // Filter out known pre-existing resolver error (standardSchemaResolver + zod v4 compat)
-    const unexpected = pageErrors.filter(
-      (e) => !e.message.includes("Cannot read properties of undefined (reading 'validate')"),
-    )
-    expect(unexpected, "Expected no uncaught JS errors").toHaveLength(0)
+    expect(pageErrors, "Expected no uncaught JS errors").toHaveLength(0)
   })
 
-  // TODO: Re-enable when standardSchemaResolver + zod v4 compatibility is fixed.
-  // Currently, clicking submit triggers a TypeError because @hookform/resolvers/standard-schema
-  // cannot find zod v4's .validate method. Client-side validation errors never render.
-  test.skip("shows validation errors on empty submission", async ({ page }) => {
+  test("shows validation errors on empty submission", async ({ page }) => {
     await page.goto("/contact")
     await expect(page.locator("main")).toBeVisible()
 
@@ -34,7 +27,7 @@ test.describe("Contact Form", () => {
     await expect(page.getByText("Name is required")).toBeVisible()
   })
 
-  test.skip("shows invalid email error", async ({ page }) => {
+  test("shows invalid email error", async ({ page }) => {
     await page.goto("/contact")
     await expect(page.locator("main")).toBeVisible()
 
@@ -48,7 +41,7 @@ test.describe("Contact Form", () => {
     await expect(page.getByText("Invalid email address")).toBeVisible()
   })
 
-  test.skip("shows message length error", async ({ page }) => {
+  test("shows message length error", async ({ page }) => {
     await page.goto("/contact")
     await expect(page.locator("main")).toBeVisible()
 

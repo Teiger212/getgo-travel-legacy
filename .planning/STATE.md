@@ -16,8 +16,8 @@ progress:
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-23
-**Session:** Roadmap restructure — Phase 2 closed, 2.1-2.3 inserted
-**Stopped at:** Completed 02.3-03-PLAN.md
+**Session:** E2E test expansion — 22 new tests added
+**Stopped at:** Completed quick task 260323-nso
 
 ---
 
@@ -254,7 +254,7 @@ Plan: Not started
 - Blog migration (INFR-01 / Phase 5.1) must be done before blog content volume exceeds ~10 posts — currently low risk.
 - `bestFor` tags (PROD-02) require translations in all 5 locale files — set aside time for translation coordination.
 - Blog detail E2E test skipped (2026-03-23): 0 blog posts → SSG page never pre-rendered → `sanityFetch`'s `draftMode()` call triggers static-to-dynamic error at runtime. Fix tracked as Plan 7.0 in ROADMAP.md. Research: `.planning/quick/260323-blog-static-dynamic/RESEARCH.md`.
-- Contact form client-side validation broken (2026-03-23): `@hookform/resolvers/standard-schema` incompatible with zod v4 (missing `.validate` method). 3 E2E validation tests skipped. Fix: switch to `zodResolver` from `@hookform/resolvers/zod`.
+- Contact form resolver fixed (2026-03-23): Schema was in `"use server"` file, losing methods during serialization. Extracted to `src/lib/schemas/contact.ts` shared module. Using `zodResolver` from `@hookform/resolvers/zod` (v5 supports both zod v3 and v4 natively). All 7 validation tests pass.
 
 ---
 *STATE.md initialized: 2026-03-22*

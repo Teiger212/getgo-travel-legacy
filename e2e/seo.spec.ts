@@ -78,16 +78,15 @@ test.describe("SEO Metadata", () => {
     await page.goto("/cruises")
     await expect(page.locator("main")).toBeVisible()
 
-    const detailLink = page.locator("a").filter({ hasText: /view details/i }).first()
-    await expect(detailLink).toBeVisible()
-    await detailLink.click()
+    const cardLink = page.locator("a[href*='/cruises/']").first()
+    await expect(cardLink).toBeVisible()
+    await cardLink.click()
 
     await page.waitForURL(/\/cruises\//)
     await expect(page.locator("h1")).toBeVisible()
 
-    // Title should not be empty or generic
-    const title = await page.title()
-    expect(title).toBeTruthy()
+    // Title may be set after streaming completes — wait for it
+    await expect(page).toHaveTitle(/.+/)
 
     // OG type should be present
     const ogType = await page.locator('meta[property="og:type"]').getAttribute("content")
