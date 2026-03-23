@@ -36,7 +36,11 @@
     "getgoTravel": "GetGo Travel",
     "allRightsReserved": "Bảo lưu mọi quyền.",
     "reviews": "đánh giá",
-    "verified": "Đã xác minh"
+    "verified": "Đã xác minh",
+    "emptyStateBody": "Try adjusting your filters to see more options.",
+    "clearFilters": "Clear filters",
+    "youMightAlsoLike": "You Might Also Like",
+    "inquireNow": "Inquire Now"
   },
   "cruises": {
     "pageTitle": "Du thuyền vịnh Hạ Long",
@@ -67,7 +71,7 @@
     "filtersAndSort": "Bộ lọc & Sắp xếp",
     "cruisesCount": "{count} du thuyền",
     "cruisesFiltered": "{filtered} trong {total} du thuyền",
-    "noResults": "Không có du thuyền phù hợp với bộ lọc. Hãy thử điều chỉnh tiêu chí."
+    "noResults": "No matching experiences found"
   },
   "tours": {
     "day": "Ngày",
@@ -107,7 +111,7 @@
     "loadMore": "Xem thêm tour",
     "loadingMore": "Đang tải...",
     "showingOf": "Hiển thị {loaded} / {total}",
-    "noResults": "Không có tour phù hợp với bộ lọc. Hãy thử điều chỉnh tiêu chí.",
+    "noResults": "No matching experiences found",
     "destinations": "điểm đến",
     "tourHighlights": "Điểm nổi bật",
     "itinerary": "Lịch trình từng ngày",

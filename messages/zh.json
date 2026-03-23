@@ -36,7 +36,11 @@
     "getgoTravel": "GetGo Travel",
     "allRightsReserved": "版权所有。",
     "reviews": "条评价",
-    "verified": "已认证"
+    "verified": "已认证",
+    "emptyStateBody": "Try adjusting your filters to see more options.",
+    "clearFilters": "Clear filters",
+    "youMightAlsoLike": "You Might Also Like",
+    "inquireNow": "Inquire Now"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
@@ -67,7 +71,7 @@
     "filtersAndSort": "筛选与排序",
     "cruisesCount": "{count} 艘邮轮",
     "cruisesFiltered": "{total} 艘邮轮中的 {filtered} 艘",
-    "noResults": "没有符合筛选条件的邮轮，请尝试调整条件。"
+    "noResults": "No matching experiences found"
   },
   "tours": {
     "day": "第",
@@ -107,7 +111,7 @@
     "loadMore": "加载更多线路",
     "loadingMore": "加载中...",
     "showingOf": "显示 {loaded} / {total}",
-    "noResults": "没有符合筛选条件的线路，请尝试调整条件。",
+    "noResults": "No matching experiences found",
     "destinations": "个目的地",
     "tourHighlights": "线路亮点",
     "itinerary": "逐日行程",

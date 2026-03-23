@@ -149,9 +149,12 @@ export async function Footer() {
               &copy; {currentYear} GetGo Travel. {tc("allRightsReserved")}
             </p>
             <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
-              {/* TODO: v2 — add /privacy and /terms pages */}
-              <span className="transition-colors hover:text-white">{t("privacyPolicy")}</span>
-              <span className="transition-colors hover:text-white">{t("termsOfService")}</span>
+              <Link href="/privacy" className="transition-colors hover:text-white">
+                {t("privacyPolicy")}
+              </Link>
+              <Link href="/terms" className="transition-colors hover:text-white">
+                {t("termsOfService")}
+              </Link>
               <span>{t("vnatLicense")}</span>
             </div>
           </div>

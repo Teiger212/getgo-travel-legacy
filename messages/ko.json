@@ -36,7 +36,11 @@
     "getgoTravel": "GetGo Travel",
     "allRightsReserved": "All rights reserved.",
     "reviews": "후기",
-    "verified": "인증됨"
+    "verified": "인증됨",
+    "emptyStateBody": "Try adjusting your filters to see more options.",
+    "clearFilters": "Clear filters",
+    "youMightAlsoLike": "You Might Also Like",
+    "inquireNow": "Inquire Now"
   },
   "cruises": {
     "pageTitle": "하롱베이 크루즈",
@@ -67,7 +71,7 @@
     "filtersAndSort": "필터 및 정렬",
     "cruisesCount": "{count}개 크루즈",
     "cruisesFiltered": "{total}개 중 {filtered}개 크루즈",
-    "noResults": "필터 조건에 맞는 크루즈가 없습니다. 조건을 조정해 보세요."
+    "noResults": "No matching experiences found"
   },
   "tours": {
     "day": "일차",
@@ -107,7 +111,7 @@
     "loadMore": "더 많은 투어 보기",
     "loadingMore": "로딩 중...",
     "showingOf": "{total}개 중 {loaded}개 표시",
-    "noResults": "필터 조건에 맞는 투어가 없습니다. 조건을 조정해 보세요.",
+    "noResults": "No matching experiences found",
     "destinations": "개 목적지",
     "tourHighlights": "투어 하이라이트",
     "itinerary": "일일 일정",
