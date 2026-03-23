@@ -15,7 +15,7 @@
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Complete |
 | 2.1 | 1/3 | In Progress|  |
 | 2.2 | 2/3 | In Progress|  |
-| 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Not Started |
+| 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Planned (4 plans) |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
 | 5 | Content Sourcing | CONT-01 | Not Started |
@@ -307,6 +307,19 @@ Plans:
 - Auto-expand single-day itinerary
 - Related products section on detail pages
 - Warm header treatment on listing pages
+
+**Phase 2.1 UI Audit Carryover:**
+- Replace raw `text-neutral-900/600/500` with semantic tokens in `error.tsx`, `not-found.tsx` (x2), `loading.tsx`
+- Replace `bg-white` with `bg-background` in `region-cards.tsx` and `map-detail-view.tsx`
+
+
+**Plans:** 4 plans
+
+Plans:
+- [ ] 02.3-01-PLAN.md — ProductCard, EmptyState, ListingPageLayout warm header, tour card improvements, CTA copy fixes, token carryovers
+- [ ] 02.3-02-PLAN.md — Contact form Resend wiring + privacy/terms placeholder pages
+- [ ] 02.3-03-PLAN.md — StickyMobileCTA, RelatedProducts, detail page null guards, accordion fix, price dedup
+- [ ] 02.3-04-PLAN.md — Explore layout fix, blog card heights, testimonial padding, hero alt i18n, icon fixes
 
 ### Success Criteria
 - Mobile cruise/tour detail pages show sticky bottom CTA bar with price + "Inquire Now" after scrolling past hero
