@@ -181,7 +181,7 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
               <SheetTitle>{t("filterTours")}</SheetTitle>
             </SheetHeader>
             <div className="px-6 py-4">{filterControls}</div>
-            <div className="px-6 py-4">
+            <div className="px-6 pb-8 pt-4">
               <SheetClose asChild>
                 <Button size="lg" className="w-full">
                   {filteredCount === totalCount

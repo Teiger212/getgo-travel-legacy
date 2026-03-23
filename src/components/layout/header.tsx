@@ -135,7 +135,7 @@ export function Header() {
             size="sm"
             className="hidden bg-golden-hour text-white hover:bg-golden-hour/90 md:inline-flex"
           >
-            <Link href="/contact">{t("contact")}</Link>
+            <Link href="/contact">{t("talkToUs")}</Link>
           </Button>
 
           {/* Mobile hamburger */}
