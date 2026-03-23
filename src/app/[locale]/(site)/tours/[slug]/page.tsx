@@ -18,9 +18,9 @@ import { locales } from "@/i18n/config"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedTour, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { TOUR_BY_SLUG_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
+import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
 
 export async function generateStaticParams() {
@@ -41,11 +41,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const tour = await sanityFetch<SanityTour | null>({
-    query: TOUR_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["tour"],
-  })
+  const tour = await getCachedTour(slug, locale)
   if (!tour) return { title: "Tour Not Found" }
 
   const title = tour.seo?.metaTitle || `${tour.name} | GetGo Travel`
@@ -95,11 +91,7 @@ export default async function TourDetailPage({
   const nt = await getTranslations("nav")
   const tc = await getTranslations("common")
 
-  const tour = await sanityFetch<SanityTour | null>({
-    query: TOUR_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["tour"],
-  })
+  const tour = await getCachedTour(slug, locale)
 
   if (!tour) notFound()
 

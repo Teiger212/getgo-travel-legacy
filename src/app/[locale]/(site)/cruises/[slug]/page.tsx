@@ -25,9 +25,9 @@ import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { generateTourProductJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedCruise, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { CRUISE_BY_SLUG_QUERY, CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
+import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
 const bookingFeatureIcons = [Ship, Utensils, MapPin, Anchor]
@@ -51,11 +51,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const cruise = await sanityFetch<SanityCruise | null>({
-    query: CRUISE_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["cruise"],
-  })
+  const cruise = await getCachedCruise(slug, locale)
 
   const path = `/cruises/${slug}`
   const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
@@ -111,11 +107,7 @@ export default async function CruiseDetailPage({
   const tc = await getTranslations("common")
   const nt = await getTranslations("nav")
 
-  const sanityCruise = await sanityFetch<SanityCruise | null>({
-    query: CRUISE_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["cruise"],
-  })
+  const sanityCruise = await getCachedCruise(slug, locale)
 
   if (!sanityCruise) {
     notFound()

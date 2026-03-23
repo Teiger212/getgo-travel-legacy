@@ -33,13 +33,22 @@ export function Header() {
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
   useEffect(() => {
+    let rafId: number | null = null
+
     function handleScroll() {
-      setScrolled(window.scrollY > 10)
+      if (rafId !== null) return
+      rafId = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 10)
+        rafId = null
+      })
     }
 
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   const handleMobileNavChange = useCallback((open: boolean) => {
@@ -82,7 +91,6 @@ export function Header() {
             alt=""
             width={140}
             height={36}
-            priority
             aria-hidden="true"
             className={cn(
               "absolute left-0 top-0 h-9 w-auto object-contain transition-opacity duration-300",
