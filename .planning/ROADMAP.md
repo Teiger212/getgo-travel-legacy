@@ -214,6 +214,13 @@ Plans:
 
 **Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-25 through D-37, D-49 through D-63)
 
+**Plans:** 3 plans
+
+Plans:
+- [ ] 02.2-01-PLAN.md — SEO & structured data (tour JSON-LD, title template, blog staticParams, OG fixes, noindex 404s)
+- [ ] 02.2-02-PLAN.md — Performance (animation SSR fix, sanityFetch revalidate, React.cache, header scroll throttle)
+- [ ] 02.2-03-PLAN.md — Code quality (sidebar CSS cleanup, revalidate error handling, image keys, Suspense, contact email)
+
 ### Scope (Decisions)
 
 **SEO & Structured Data (D-25 to D-37):**
