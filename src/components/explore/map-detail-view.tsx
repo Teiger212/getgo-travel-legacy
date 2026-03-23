@@ -261,7 +261,7 @@ function RegionCard({
       className={`group flex items-start gap-5 rounded-xl border p-5 transition-all duration-200 ${
         isHighlighted
           ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md"
-          : "border-neutral-200 bg-white hover:border-emerald-bay/20 hover:bg-emerald-bay/5 hover:shadow-sm"
+          : "border-neutral-200 bg-background hover:border-emerald-bay/20 hover:bg-emerald-bay/5 hover:shadow-sm"
       }`}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
