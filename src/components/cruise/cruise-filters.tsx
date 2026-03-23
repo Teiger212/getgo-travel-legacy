@@ -136,7 +136,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
       : t("cruisesFiltered", { filtered: filteredCount, total: totalCount })
 
   return (
-    <div className="mb-8 mt-8 px-4 py-5 sm:px-6 sm:py-6">
+    <div className="mb-8 mt-8 py-5 sm:py-6">
       {/* Mobile: Single sheet for filters + sort */}
       <div className="flex items-center md:hidden">
         <Sheet>

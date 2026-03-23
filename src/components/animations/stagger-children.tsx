@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, type Variants } from "framer-motion"
+import { motion, useReducedMotion, type Variants } from "framer-motion"
 import type { ReactNode } from "react"
 
 type Direction = "up" | "down" | "left" | "right" | "none"
@@ -41,34 +41,46 @@ export function StaggerChildren({
   viewportOnce = true,
   viewportMargin = "-64px",
 }: StaggerChildrenProps) {
+  const prefersReducedMotion = useReducedMotion()
   const offset = directionOffset[direction]
 
-  const containerVariants: Variants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: staggerDelay,
-        delayChildren: delay,
-      },
-    },
-  }
+  // When reduced motion is preferred, skip stagger delays
+  const containerVariants: Variants = prefersReducedMotion
+    ? {
+        hidden: {},
+        visible: { transition: { staggerChildren: 0, delayChildren: 0 } },
+      }
+    : {
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: staggerDelay,
+            delayChildren: delay,
+          },
+        },
+      }
 
-  const _itemVariants: Variants = {
-    hidden: {
-      opacity: 0,
-      x: offset.x * distance,
-      y: offset.y * distance,
-    },
-    visible: {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      transition: {
-        duration,
-        ease: [0.25, 0.1, 0.25, 1],
-      },
-    },
-  }
+  const _itemVariants: Variants = prefersReducedMotion
+    ? {
+        hidden: { opacity: 1, x: 0, y: 0 },
+        visible: { opacity: 1, x: 0, y: 0 },
+      }
+    : {
+        hidden: {
+          opacity: 0,
+          x: offset.x * distance,
+          y: offset.y * distance,
+        },
+        visible: {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          transition: {
+            duration,
+            ease: [0.25, 0.1, 0.25, 1],
+          },
+        },
+      }
 
   return (
     <motion.div
@@ -98,24 +110,30 @@ export function StaggerItem({
   distance?: number
   duration?: number
 }) {
+  const prefersReducedMotion = useReducedMotion()
   const offset = directionOffset[direction]
 
-  const itemVariants: Variants = {
-    hidden: {
-      opacity: 0,
-      x: offset.x * distance,
-      y: offset.y * distance,
-    },
-    visible: {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      transition: {
-        duration,
-        ease: [0.25, 0.1, 0.25, 1],
-      },
-    },
-  }
+  const itemVariants: Variants = prefersReducedMotion
+    ? {
+        hidden: { opacity: 1, x: 0, y: 0 },
+        visible: { opacity: 1, x: 0, y: 0 },
+      }
+    : {
+        hidden: {
+          opacity: 0,
+          x: offset.x * distance,
+          y: offset.y * distance,
+        },
+        visible: {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          transition: {
+            duration,
+            ease: [0.25, 0.1, 0.25, 1],
+          },
+        },
+      }
 
   return (
     <motion.div variants={itemVariants} className={className}>
