@@ -120,3 +120,8 @@ body {
 :lang(ko) {
   word-break: keep-all;
 }
+
+/* iOS safe-area inset support for sticky bottom bars */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

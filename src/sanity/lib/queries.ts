@@ -163,6 +163,20 @@ export const TOUR_BY_SLUG_QUERY = groq`*[_type == "tour" && slug.current == $slu
 export const TOUR_SLUGS_QUERY = groq`*[_type == "tour"] { "slug": slug.current }`
 
 // ---------------------------------------------------------------------------
+// Related Products — for detail page "You Might Also Like" sections
+// ---------------------------------------------------------------------------
+
+export const RELATED_CRUISES_QUERY = groq`*[_type == "cruise" && slug.current != $slug] | order(featured desc, internalName asc) [0...3] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  location, price, rating, reviewCount,
+  ${cruiseListTranslation}
+}`
+
+export const RELATED_TOURS_QUERY = groq`*[_type == "tour" && slug.current != $slug && ($region == "" || region == $region)] | order(featured desc, durationDays asc, internalName asc) [0...3] {
+  ${TOURS_LIST_FIELDS}
+}`
+
+// ---------------------------------------------------------------------------
 // Site Settings
 // ---------------------------------------------------------------------------
 
