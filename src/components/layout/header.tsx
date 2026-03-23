@@ -1,6 +1,7 @@
 "use client"
 
 import { Menu } from "lucide-react"
+import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
@@ -60,12 +61,34 @@ export function Header() {
         {/* Logo */}
         <Link
           href="/"
-          className={cn(
-            "text-xl font-bold tracking-tight transition-colors",
-            isTransparent ? "text-white" : "text-emerald-bay",
-          )}
+          aria-label="GetGo Travel — home"
+          className="relative flex items-center"
         >
-          GetGo Travel
+          {/* Dark logo — visible in solid header state */}
+          <Image
+            src="/images/logo-placeholder.png"
+            alt="GetGo Travel"
+            width={140}
+            height={36}
+            priority
+            className={cn(
+              "h-9 w-auto object-contain transition-opacity duration-300",
+              isTransparent ? "opacity-0" : "opacity-100",
+            )}
+          />
+          {/* White logo — visible in transparent header state, overlaid */}
+          <Image
+            src="/images/logo-white.png"
+            alt=""
+            width={140}
+            height={36}
+            priority
+            aria-hidden="true"
+            className={cn(
+              "absolute left-0 top-0 h-9 w-auto object-contain transition-opacity duration-300",
+              isTransparent ? "opacity-100" : "opacity-0",
+            )}
+          />
         </Link>
 
         {/* Desktop navigation */}
