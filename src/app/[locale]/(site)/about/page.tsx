@@ -5,8 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
@@ -325,20 +325,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* CTA */}
-      <section className="bg-neutral-50 py-16 sm:py-24">
-        <FadeIn direction="up" className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-tight text-neutral-900">{t("ctaTitle")}</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">{t("ctaDescription")}</p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button size="lg" asChild>
-              <Link href="/contact">{t("ctaButton")}</Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link href="/cruises">{t("browseCruises")}</Link>
-            </Button>
-          </div>
-        </FadeIn>
-      </section>
+      <CtaSection
+        title={t("ctaTitle")}
+        subtitle={t("ctaDescription")}
+        primaryLabel={t("ctaButton")}
+        primaryHref="/contact"
+        secondaryLabel={t("browseCruises")}
+        secondaryHref="/cruises"
+        className="bg-neutral-50"
+      />
     </main>
   )
 }

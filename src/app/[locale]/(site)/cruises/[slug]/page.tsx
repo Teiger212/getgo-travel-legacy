@@ -7,6 +7,8 @@ import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
+import { PriceDisplay } from "@/components/shared/price-display"
 import { PortableText } from "@/components/shared/portable-text"
 import {
   Accordion,
@@ -15,11 +17,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -328,12 +328,13 @@ export default async function CruiseDetailPage({
                               ))}
                             </ul>
                           )}
-                          <p className="mt-4 text-lg font-bold text-neutral-900">
-                            {tc("from")} ${cabin.price}{" "}
-                            <span className="text-sm font-normal text-neutral-500">
-                              {tc("perGuest")}
-                            </span>
-                          </p>
+                          <PriceDisplay
+                            price={cabin.price}
+                            prefix={tc("from")}
+                            suffix={tc("perGuest")}
+                            size="sm"
+                            className="mt-4"
+                          />
                         </CardContent>
                       </Card>
                     </TabsContent>
@@ -344,36 +345,19 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <FadeIn direction="up" delay={0.2} className="lg:col-span-1">
-            <Card className="sticky top-20">
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  {tc("from")} ${cruise.price}
-                  <span className="text-sm font-normal text-neutral-500"> {tc("perGuest")}</span>
-                </CardTitle>
-                <CardDescription>{t("allInclusive")}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {cruise.bookingFeatures && cruise.bookingFeatures.length > 0 && (
-                  <div className="space-y-2 text-sm">
-                    {cruise.bookingFeatures.map((feature, i) => {
-                      const Icon = bookingFeatureIcons[i] || Anchor
-                      return (
-                        <div key={i} className="flex items-center gap-2">
-                          <Icon className="size-4 text-neutral-500" />
-                          <span>{feature}</span>
-                        </div>
-                      )
-                    })}
-                  </div>
-                )}
-                <Button className="w-full" size="lg" asChild>
-                  <Link href="/contact">{t("inquireNow")}</Link>
-                </Button>
-                <p className="text-center text-xs text-neutral-500">{t("noPaymentRequired")}</p>
-              </CardContent>
-            </Card>
-          </FadeIn>
+          <InquirySidebar
+            price={cruise.price}
+            pricePrefix={tc("from")}
+            priceNote={tc("perGuest")}
+            description={t("allInclusive")}
+            features={cruise.bookingFeatures?.map((f, i) => ({
+              icon: bookingFeatureIcons[i] || Anchor,
+              label: f,
+            }))}
+            ctaLabel={t("inquireNow")}
+            ctaHref="/contact"
+            footnote={t("noPaymentRequired")}
+          />
         </div>
       </div>
     </main>

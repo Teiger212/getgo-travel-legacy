@@ -14,11 +14,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ArticleJsonLd } from "next-seo"
 import { FadeIn } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { CtaSection } from "@/components/shared/cta-section"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -338,20 +337,15 @@ export default async function BlogPostPage({
         <Separator className="my-10" />
 
         {/* CTA */}
-        <div className="rounded-xl bg-neutral-50 px-6 py-8 text-center">
-          <h3 className="text-xl font-semibold text-neutral-900">{t("readyToPlan")}</h3>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-neutral-600">
-            {t("readyToPlanDescription")}
-          </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild>
-              <Link href="/cruises">{t("browseCruises")}</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/contact">{t("talkToOurTeam")}</Link>
-            </Button>
-          </div>
-        </div>
+        <CtaSection
+          title={t("readyToPlan")}
+          subtitle={t("readyToPlanDescription")}
+          primaryLabel={t("browseCruises")}
+          primaryHref="/cruises"
+          secondaryLabel={t("talkToOurTeam")}
+          secondaryHref="/contact"
+          className="rounded-xl bg-neutral-50 px-6 py-8"
+        />
       </article>
     </main>
   )

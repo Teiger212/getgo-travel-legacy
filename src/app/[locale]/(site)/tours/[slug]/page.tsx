@@ -5,6 +5,8 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
+import { PriceDisplay } from "@/components/shared/price-display"
 import {
   Accordion,
   AccordionContent,
@@ -12,10 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { locales } from "@/i18n/config"
-import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -180,11 +179,13 @@ export default async function TourDetailPage({
           </div>
 
           {/* Price */}
-          <div className="mt-6 flex items-baseline gap-2">
-            <span className="text-sm text-neutral-500">{tc("from")}</span>
-            <span className="text-3xl font-bold text-neutral-900">${tour.price}</span>
-            <span className="text-sm text-neutral-500">{tour.priceNote || t("perPerson")}</span>
-          </div>
+          <PriceDisplay
+            price={tour.price}
+            prefix={tc("from")}
+            suffix={tour.priceNote || t("perPerson")}
+            size="lg"
+            className="mt-6"
+          />
         </FadeIn>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
@@ -295,29 +296,14 @@ export default async function TourDetailPage({
           </div>
 
           {/* Sidebar CTA */}
-          <div className="lg:col-span-1">
-            <FadeIn direction="left" delay={0.2}>
-              <Card className="sticky top-24">
-                <CardContent className="space-y-6 pt-6">
-                  <div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-sm text-neutral-500">{tc("from")}</span>
-                      <span className="text-3xl font-bold">${tour.price}</span>
-                    </div>
-                    <p className="mt-1 text-sm text-neutral-500">
-                      {tour.priceNote || t("perPerson")}
-                    </p>
-                  </div>
-
-                  <Button size="lg" className="w-full" asChild>
-                    <Link href="/contact">{t("inquireNow")}</Link>
-                  </Button>
-
-                  <p className="text-center text-xs text-neutral-500">{t("noPaymentRequired")}</p>
-                </CardContent>
-              </Card>
-            </FadeIn>
-          </div>
+          <InquirySidebar
+            price={tour.price}
+            pricePrefix={tc("from")}
+            priceNote={tour.priceNote || t("perPerson")}
+            ctaLabel={t("inquireNow")}
+            ctaHref="/contact"
+            footnote={t("noPaymentRequired")}
+          />
         </div>
       </div>
     </main>

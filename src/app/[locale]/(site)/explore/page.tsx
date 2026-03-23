@@ -1,12 +1,12 @@
-import { Compass, MapPin, Ship } from "lucide-react"
+import { Compass, Ship } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { RegionCards } from "@/components/explore/region-cards"
 import { VietnamMap } from "@/components/explore/vietnam-map"
+import { CtaSection } from "@/components/shared/cta-section"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { SectionHeader } from "@/components/shared/section-header"
-import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -147,19 +147,15 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         )}
 
         {/* CTA */}
-        <section className="mt-20 rounded-2xl bg-emerald-bay/5 p-8 text-center sm:p-12">
-          <MapPin className="mx-auto size-8 text-emerald-bay" />
-          <h2 className="mt-4 text-3xl font-bold text-neutral-900 sm:text-4xl">{t("ctaTitle")}</h2>
-          <p className="mx-auto mt-3 max-w-xl text-neutral-600">{t("ctaDescription")}</p>
-          <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Button size="lg" asChild>
-              <Link href="/cruises">{t("ctaCruises")}</Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link href="/tours">{t("ctaTours")}</Link>
-            </Button>
-          </div>
-      </section>
+        <CtaSection
+          title={t("ctaTitle")}
+          subtitle={t("ctaDescription")}
+          primaryLabel={t("ctaCruises")}
+          primaryHref="/cruises"
+          secondaryLabel={t("ctaTours")}
+          secondaryHref="/tours"
+          className="mt-20 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
+        />
     </ListingPageLayout>
   )
 }
