@@ -217,7 +217,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   .url()
               : "/images/hero-fallback.jpg"
           }
-          alt="Ha Long Bay limestone karsts at sunset"
+          alt={t("heroImageAlt")}
           fill
           className="object-cover"
           priority
