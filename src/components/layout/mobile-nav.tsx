@@ -1,6 +1,5 @@
 "use client"
 
-import { usePathname as useNextPathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,7 +11,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { navLinks } from "@/data/navigation"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 interface MobileNavProps {
@@ -22,7 +21,7 @@ interface MobileNavProps {
 
 export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const t = useTranslations("nav")
-  const pathname = useNextPathname()
+  const pathname = usePathname()
   const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
 
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))

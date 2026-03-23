@@ -65,7 +65,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
   const filterControls = (
     <div className="grid grid-cols-2 gap-x-4 gap-y-8">
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+        <label className="text-xs font-medium text-neutral-500">
           {t("location")}
         </label>
         <Select value={location} onValueChange={(v) => setParam("location", v)}>
@@ -81,7 +81,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
         </Select>
       </div>
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+        <label className="text-xs font-medium text-neutral-500">
           {t("duration")}
         </label>
         <Select value={duration} onValueChange={(v) => setParam("duration", v)}>
@@ -97,7 +97,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
         </Select>
       </div>
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+        <label className="text-xs font-medium text-neutral-500">
           {t("rating")}
         </label>
         <Select value={rating} onValueChange={(v) => setParam("rating", v)}>
@@ -112,7 +112,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
         </Select>
       </div>
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+        <label className="text-xs font-medium text-neutral-500">
           {t("sortBy")}
         </label>
         <Select value={sort} onValueChange={(v) => setParam("sort", v)}>

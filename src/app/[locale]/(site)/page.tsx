@@ -231,7 +231,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           aria-hidden="true"
         />
         <FadeIn direction="up" delay={0.3} className="relative z-10 mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl drop-shadow-lg">
+          <h1 className="text-4xl font-extrabold leading-snug tracking-tight text-white sm:text-5xl md:text-6xl drop-shadow-lg">
             {siteSettings?.heroHeadline || t("heroHeadlineFallback")}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl drop-shadow-md">

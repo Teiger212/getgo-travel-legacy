@@ -17,7 +17,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import { TOURS_PAGE_SIZE } from "@/lib/constants"
 
@@ -169,11 +176,20 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="h-auto rounded-t-xl">
-            <SheetHeader>
+          <SheetContent side="bottom" className="!gap-0 !rounded-t-2xl !p-0" showCloseButton={false}>
+            <SheetHeader className="px-6 py-4">
               <SheetTitle>{t("filterTours")}</SheetTitle>
             </SheetHeader>
-            <div className="py-4">{filterControls}</div>
+            <div className="px-6 py-4">{filterControls}</div>
+            <div className="px-6 py-4">
+              <SheetClose asChild>
+                <Button size="lg" className="w-full">
+                  {filteredCount === totalCount
+                    ? t("toursCount", { count: totalCount })
+                    : t("toursFiltered", { filtered: filteredCount, total: totalCount })}
+                </Button>
+              </SheetClose>
+            </div>
           </SheetContent>
         </Sheet>
 

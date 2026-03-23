@@ -1,7 +1,6 @@
 "use client"
 
 import { Menu } from "lucide-react"
-import { usePathname as useNextPathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
@@ -14,7 +13,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { navLinks } from "@/data/navigation"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 // Pages with dark full-bleed heroes get transparent header
@@ -24,7 +23,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const t = useTranslations("nav")
-  const pathname = useNextPathname()
+  const pathname = usePathname()
 
   // Auto-detect: homepage gets transparent header, all others solid
   const variant = TRANSPARENT_PATHS.includes(pathname) ? "transparent" : "solid"
@@ -121,7 +120,7 @@ export function Header() {
             variant="ghost"
             size="icon"
             className={cn(
-              "md:hidden",
+              "md:hidden size-11",
               isTransparent ? "text-white hover:bg-white/10" : "text-foreground hover:bg-secondary",
             )}
             onClick={() => setMobileNavOpen(true)}
