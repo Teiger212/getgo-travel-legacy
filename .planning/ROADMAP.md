@@ -10,12 +10,12 @@
 
 | # | Phase | Requirements | Status |
 |---|-------|-------------|--------|
-| 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Not Started |
-| 1 | 3/3 | Complete   | 2026-03-22 |
+| 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Complete |
+| 1 | CI/CD + Infrastructure Foundation | INFR-02, INFR-03, INFR-04 | Complete |
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Complete |
-| 2.1 | 1/3 | In Progress|  |
-| 2.2 | 2/3 | In Progress|  |
-| 2.3 | 3/4 | In Progress|  |
+| 2.1 | Component Foundation + Design System Normalization | DSGN-01, DSGN-02, DSGN-06 | Complete |
+| 2.2 | SEO + Performance + Code Quality | _(audit remediation)_ | In Progress (2/3) |
+| 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
 | 5 | Content Sourcing | CONT-01 | Not Started |
@@ -173,7 +173,7 @@ Add logo asset to header and navigation. Wire to home route via `Link` from `@/i
 
 **Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-70 through D-80)
 
-**Plans:** 1/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [x] 02.1-01-PLAN.md — Create shared components (SectionHeader, ListingPageLayout, InquirySidebar, CtaSection, PriceDisplay) + golden-hour button variant
@@ -316,7 +316,8 @@ Plans:
 **Phase 2.1 UI Audit Carryover:**
 - Replace raw `text-neutral-900/600/500` with semantic tokens in `error.tsx`, `not-found.tsx` (x2), `loading.tsx`
 - Replace `bg-white` with `bg-background` in `region-cards.tsx` and `map-detail-view.tsx`
-**Plans:** 3/4 plans executed
+
+**Plans:** 4/4 plans complete
 
 Plans:
 - [x] 02.3-01-PLAN.md — ProductCard, EmptyState, ListingPageLayout warm header, tour card improvements, CTA copy fixes, token carryovers
@@ -342,26 +343,53 @@ Plans:
 
 ## Phase 3: Explore / Interactive Map (Complete)
 
-**Rationale:** Already in progress on the current branch (`feature/explore-interactive-map`). The core map interaction is being built; this phase completes it to launch quality with full accessibility, performance hardening, and end-to-end region -> product deep-linking. Completing this now prevents branch staleness and merges a high-value discovery feature.
+**Rationale:** Already in progress on the current branch (`feature/phase-3-explore-map`). The core map interaction (SVG sections, region drill-down) is already built. This phase completes it to launch quality: URL-driven state for shareable links, single link per region to `/tours?region=X`, high-polish map visuals (gradients, animations), mobile horizontal scroll carousel, and SEO-relevant accessibility hardening. No Sanity existence queries or conditional link hiding needed — regions with zero products are already greyed out and excluded from cards.
 
 **Requirements covered:** EXPL-01, EXPL-02, EXPL-03
 
-**Plans:** 3 plans
+**Context:** `.planning/phases/03-explore-interactive-map-complete/03-CONTEXT.md` (decisions D-01 through D-17)
+
+**Plans:** 2 plans (2 waves)
 
 Plans:
-- [ ] 03-01-PLAN.md — URL-driven map state + existence queries + conditional region links (EXPL-01, EXPL-02)
-- [ ] 03-02-PLAN.md — Cruise region deep-link badge + E2E tests (EXPL-02)
-- [ ] 03-03-PLAN.md — Mobile region carousel + visual verification checkpoint (EXPL-03)
+- [ ] 03-01-PLAN.md — URL-driven map state + single region link to `/tours?region=X` + high-polish map visuals + accessibility (EXPL-01, EXPL-02)
+- [ ] 03-02-PLAN.md — Mobile region carousel (Embla) + E2E tests + visual verification (EXPL-03)
+
+### Scope (Decisions)
+
+**Region Data & Links (D-01 to D-05):**
+- No tour/cruise counts displayed anywhere — clean UI with region name, description, and image
+- Single link per region to `/tours?region={regionId}` — no separate tour/cruise links
+- URL-driven region selection state (`/explore?region=haLongBay`) — shareable, browser back/forward works
+- Deep-links as crawlable `<a href>` elements
+- E2E test: click region, navigate to `/tours?region=X`, verify filter active
+
+**Map Interaction Polish (D-08 to D-11):**
+- High visual polish via impeccable skills (frontend-design, animate)
+- Subtle gradient fills per region matching emerald/golden-hour palette
+- Labels in sidebar (current pattern), not overlaid on SVG
+- Keep existing province hover tooltip, optionally enhance
+
+**Accessibility (D-12 to D-14):**
+- ARIA labels on interactive SVG path elements
+- Tab-focusable sections, Enter to select
+- `prefers-reduced-motion` fallback for AnimatePresence transitions
+
+**Mobile (D-15 to D-17):**
+- SVG map hidden below `lg` breakpoint
+- Horizontal scroll carousel (Embla) with rich region cards: thumbnail + name + description
+- Cards link to `/tours?region={regionId}` (same single-link pattern)
 
 ### Success Criteria
-- URL-driven map state: selecting a section updates URL to `?section=north|central|south`, browser back/forward works
-- Region sidebar shows conditional "See tours" and "See cruises" links as crawlable `<a href>` elements
-- Cruise link only appears for Ha Long Bay region; tour links hidden for regions with zero Sanity tour documents
-- `/cruises?region=halong` shows visible "Ha Long Bay" badge in cruise filter bar
-- `/tours?region=sapa` shows region Select with active "Sapa" value
-- Mobile horizontal swipe carousel replaces static grid below lg breakpoint
+- URL-driven map state: selecting a region updates URL to `?region={regionId}`, browser back/forward works
+- Each region has a single crawlable `<a href>` link to `/tours?region={regionId}`
+- No existence queries against Sanity — regions with zero products are already greyed out on the map
+- `/tours?region=sapa` shows region filter with active "Sapa" value
+- Map has high visual polish: gradient fills, smooth transitions, editorial quality
+- Mobile horizontal swipe carousel replaces static grid below `lg` breakpoint
 - `prefers-reduced-motion` disables AnimatePresence transitions
-- All E2E tests pass: URL state, back nav, tour deep-link, cruise deep-link, carousel navigation
+- ARIA labels on SVG path elements, tab-focusable sections
+- All E2E tests pass: URL state, back nav, region deep-link, carousel navigation
 
 
 ---
@@ -513,9 +541,9 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 | DSGN-03 | 2, 2.3 | 02-03, 2.3 |
 | DSGN-04 | 2 | 02-04 |
 | DSGN-06 | 2, 2.1 | 02-02, 2.1 |
-| EXPL-01 | 3 | 3.1 |
-| EXPL-02 | 3 | 3.2 |
-| EXPL-03 | 3 | 3.3 |
+| EXPL-01 | 3 | 03-01 |
+| EXPL-02 | 3 | 03-01 |
+| EXPL-03 | 3 | 03-02 |
 | PROD-01 | 4 | 4.1 |
 | PROD-02 | 4 | 4.2 |
 | PROD-03 | 4 | 4.3 |
@@ -535,7 +563,7 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 2.1. **Component foundation (Phase 2.1)** — Extract shared components and normalize design tokens before touching individual pages. Reduces blast radius of all subsequent fixes.
 2.2. **SEO + performance (Phase 2.2)** — Non-visual fixes verifiable with automated tools. Depends on 2.1 components for consistent page structure.
 2.3. **UX + contact form (Phase 2.3)** — User-facing changes travelers will notice. Depends on 2.1 components and 2.2 fixes being in place.
-3. **Explore map fourth (Phase 3)** — Already in progress on the active branch. Completing it prevents branch staleness and merges a foundational discovery feature.
+3. **Explore map fourth (Phase 3)** — Already in progress on `feature/phase-3-explore-map`. Simplified to single link per region (no existence queries). Completing it prevents branch staleness and merges a foundational discovery feature.
 4. **Product enhancements fifth (Phase 4)** — Self-contained CMS + UI additions. Builds on stable pages from Phases 0-3.
 5. **Content sourcing sixth (Phase 5)** — Ingest new tours/destinations from external source. Schema is stable after Phase 4. Details TBD when user provides source.
 6. **Blog schema migration seventh (Phase 6)** — Last legacy content type. Benefits from stable CI. Scoped to migration only.
@@ -595,4 +623,4 @@ Architecture:  /improve-architecture (when patterns emerge across phases)
 
 ---
 *Roadmap created: 2026-03-22*
-*Last updated: 2026-03-23 — Phase 2 plans finalized (02-01, 02-02, 02-03, 02-04)*
+*Last updated: 2026-03-24 — Phase 3 updated to simplified approach (single link per region, 2 plans); Phases 0, 2.1, 2.3 marked complete*
