@@ -155,10 +155,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             locale={locale}
           />
           <FadeIn direction="up">
-            <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
+            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               {t("heroTitle")}
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               {t("heroDescription")}
             </p>
           </FadeIn>
@@ -171,7 +171,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <FadeIn direction="right">
               <SectionHeader title={t("ourStory")} />
-              <div className="mt-6 space-y-4 text-neutral-600 leading-relaxed">
+              <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
                 <p>{t("storyParagraph1")}</p>
                 <p>{t("storyParagraph2")}</p>
                 <p>{t("storyParagraph3")}</p>
@@ -217,8 +217,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           >
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <p className="text-4xl font-bold text-neutral-900">{stat.value}</p>
-                <p className="mt-2 text-sm text-neutral-500">{stat.label}</p>
+                <p className="text-4xl font-bold text-foreground">{stat.value}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
               </StaggerItem>
             ))}
           </StaggerChildren>
@@ -246,7 +246,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                         <CardTitle className="text-lg">{usp.title}</CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <p className="text-sm leading-relaxed text-neutral-600">
+                        <p className="text-sm leading-relaxed text-muted-foreground">
                           {usp.description}
                         </p>
                       </CardContent>
@@ -262,7 +262,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                       <CardTitle className="text-lg">{value.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm leading-relaxed text-neutral-600">
+                      <p className="text-sm leading-relaxed text-muted-foreground">
                         {value.description}
                       </p>
                     </CardContent>
@@ -305,9 +305,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                         {tc("photo")}
                       </div>
                     )}
-                    <h3 className="mt-4 text-base font-semibold text-neutral-900">{member.name}</h3>
+                    <h3 className="mt-4 text-base font-semibold text-foreground">{member.name}</h3>
                     <p className="text-sm text-primary">{member.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{member.bio}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
                   </div>
                 ))
               : fallbackTeam.map((member) => (
@@ -315,9 +315,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
                       {tc("photo")}
                     </div>
-                    <h3 className="mt-4 text-base font-semibold text-neutral-900">{member.name}</h3>
+                    <h3 className="mt-4 text-base font-semibold text-foreground">{member.name}</h3>
                     <p className="text-sm text-primary">{member.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{member.bio}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
                   </div>
                 ))}
           </StaggerChildren>

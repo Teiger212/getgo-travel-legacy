@@ -201,10 +201,10 @@ export default async function CruiseDetailPage({
               {cruise.badge && <Badge>{cruise.badge}</Badge>}
               <Badge variant="outline">{tc("verified")}</Badge>
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {cruise.name}
             </h1>
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-neutral-600">
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
                 <Clock className="size-4" />
                 {cruise.duration}
@@ -227,13 +227,13 @@ export default async function CruiseDetailPage({
 
             {/* Description */}
             <div className="prose max-w-none">
-              <h2 className="text-xl font-semibold text-neutral-900">{t("aboutThisCruise")}</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t("aboutThisCruise")}</h2>
               {cruise.fullDescription ? (
                 <div className="mt-4">
                   <PortableText value={cruise.fullDescription} />
                 </div>
               ) : (
-                <p className="mt-3 leading-relaxed text-neutral-600">{cruise.description}</p>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{cruise.description}</p>
               )}
             </div>
 
@@ -242,7 +242,7 @@ export default async function CruiseDetailPage({
             {/* Itinerary */}
             {cruise.itinerary && cruise.itinerary.length > 0 && (
               <FadeIn>
-                <h2 className="text-xl font-semibold text-neutral-900">{t("itinerary")}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
                 <Accordion type="single" collapsible className="mt-4">
                   {cruise.itinerary.map((day, dayIndex) => (
                     <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
@@ -250,7 +250,7 @@ export default async function CruiseDetailPage({
                         {day.dayTitle}
                       </AccordionTrigger>
                       <AccordionContent>
-                        <ul className="space-y-3 text-neutral-600">
+                        <ul className="space-y-3 text-muted-foreground">
                           {day.activities.map((activity, actIndex) => (
                             <li key={actIndex} className="flex items-start gap-2">
                               <span className="mt-1 text-xs font-medium text-neutral-400">
@@ -272,7 +272,7 @@ export default async function CruiseDetailPage({
             {/* Cabin Types */}
             {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
               <>
-                <h2 className="text-xl font-semibold text-neutral-900">{t("cabinTypes")}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{t("cabinTypes")}</h2>
                 <Tabs defaultValue={cruise.cabinTypes[0]?.slug || "deluxe"} className="mt-4">
                   <TabsList>
                     {cruise.cabinTypes.map((cabin) => (
@@ -314,7 +314,7 @@ export default async function CruiseDetailPage({
                               {cabin.name} {tc("photo")}
                             </div>
                           )}
-                          <p className="text-sm leading-relaxed text-neutral-600">
+                          <p className="text-sm leading-relaxed text-muted-foreground">
                             {cabin.description}
                           </p>
                           {cabin.amenities?.length > 0 && (

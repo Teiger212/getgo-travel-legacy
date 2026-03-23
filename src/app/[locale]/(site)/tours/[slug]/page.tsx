@@ -145,11 +145,11 @@ export default async function TourDetailPage({
 
         {/* Title + Info Bar */}
         <FadeIn direction="up" delay={0.1} className="mt-8">
-          <h1 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {tour.name}
           </h1>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-neutral-600">
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Clock className="size-4" />
               {tour.duration}
@@ -194,20 +194,20 @@ export default async function TourDetailPage({
             {/* Description */}
             {tour.description && (
               <FadeIn direction="up">
-                <p className="text-lg leading-relaxed text-neutral-700">{tour.description}</p>
+                <p className="text-lg leading-relaxed text-foreground">{tour.description}</p>
               </FadeIn>
             )}
 
             {/* Highlights */}
             {tour.highlights && tour.highlights.length > 0 && (
               <FadeIn direction="up">
-                <h2 className="text-2xl font-bold text-neutral-900">{t("tourHighlights")}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{t("tourHighlights")}</h2>
                 <StaggerChildren className="mt-4 grid gap-3 sm:grid-cols-2">
                   {tour.highlights.map((highlight, i) => (
                     <StaggerItem key={i}>
                       <div className="flex items-start gap-3">
                         <Check className="mt-0.5 size-5 shrink-0 text-primary" />
-                        <span className="text-neutral-700">{highlight}</span>
+                        <span className="text-foreground">{highlight}</span>
                       </div>
                     </StaggerItem>
                   ))}
@@ -218,7 +218,7 @@ export default async function TourDetailPage({
             {/* Itinerary */}
             {tour.itinerary && tour.itinerary.length > 0 && (
               <FadeIn direction="up">
-                <h2 className="text-2xl font-bold text-neutral-900">{t("itinerary")}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
                 <Accordion type="single" collapsible className="mt-4">
                   {tour.itinerary.map((day) => (
                     <AccordionItem key={day.dayNumber} value={`day-${day.dayNumber}`}>
@@ -232,9 +232,9 @@ export default async function TourDetailPage({
                       </AccordionTrigger>
                       <AccordionContent>
                         {day.description && (
-                          <p className="mb-4 text-neutral-600">{day.description}</p>
+                          <p className="mb-4 text-muted-foreground">{day.description}</p>
                         )}
-                        <div className="flex flex-wrap gap-4 text-sm text-neutral-500">
+                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                           {day.meals && (
                             <span className="flex items-center gap-1.5">
                               <Utensils className="size-3.5" />
@@ -262,12 +262,12 @@ export default async function TourDetailPage({
                 <div className="grid gap-8 sm:grid-cols-2">
                   {tour.includes && tour.includes.length > 0 && (
                     <div>
-                      <h3 className="text-lg font-semibold text-neutral-900">
+                      <h3 className="text-lg font-semibold text-foreground">
                         {t("whatsIncluded")}
                       </h3>
                       <ul className="mt-3 space-y-2">
                         {tour.includes.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-neutral-700">
+                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                             <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                             {item}
                           </li>
@@ -277,12 +277,12 @@ export default async function TourDetailPage({
                   )}
                   {tour.excludes && tour.excludes.length > 0 && (
                     <div>
-                      <h3 className="text-lg font-semibold text-neutral-900">
+                      <h3 className="text-lg font-semibold text-foreground">
                         {t("whatsNotIncluded")}
                       </h3>
                       <ul className="mt-3 space-y-2">
                         {tour.excludes.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-neutral-700">
+                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                             <X className="mt-0.5 size-4 shrink-0 text-red-500" />
                             {item}
                           </li>

@@ -165,10 +165,10 @@ export default async function BlogPostPage({
         <FadeIn direction="up">
           <header className="mt-8">
             <Badge variant="secondary">{category}</Badge>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {title}
             </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-neutral-500">
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
                 <User className="size-4" />
                 {authorName}
@@ -213,7 +213,7 @@ export default async function BlogPostPage({
               <PortableText value={post.body} />
             </div>
           ) : (
-            <div className="mt-10 space-y-6 text-neutral-700 leading-relaxed">
+            <div className="mt-10 space-y-6 text-foreground leading-relaxed">
               <p className="text-lg">
                 We have helped thousands of travelers plan their first Ha Long Bay cruise, and the
                 same questions come up again and again. This guide is our honest answer to all of
@@ -221,7 +221,7 @@ export default async function BlogPostPage({
                 blogs.
               </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">
+              <h2 className="text-2xl font-semibold text-foreground pt-4">
                 Choose Your Cruise Before Your Dates
               </h2>
               <p>
@@ -238,7 +238,7 @@ export default async function BlogPostPage({
                 bay, often reaching Lan Ha Bay, where the waters are calmer and the crowds thinner.
               </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">
+              <h2 className="text-2xl font-semibold text-foreground pt-4">
                 How to Spot a Scam (and Avoid One)
               </h2>
               <p>
@@ -267,7 +267,7 @@ export default async function BlogPostPage({
                 </li>
               </ul>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">What to Pack</h2>
+              <h2 className="text-2xl font-semibold text-foreground pt-4">What to Pack</h2>
               <p>
                 The bay&apos;s weather can change quickly. Here is what we recommend regardless of
                 season:
@@ -287,7 +287,7 @@ export default async function BlogPostPage({
                 </li>
               </ul>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">
+              <h2 className="text-2xl font-semibold text-foreground pt-4">
                 The One Thing Most Guides Will Not Tell You
               </h2>
               <p>
@@ -329,8 +329,8 @@ export default async function BlogPostPage({
             </div>
           )}
           <div>
-            <p className="font-semibold text-neutral-900">{authorName}</p>
-            <p className="text-sm text-neutral-500">{authorBio}</p>
+            <p className="font-semibold text-foreground">{authorName}</p>
+            <p className="text-sm text-muted-foreground">{authorBio}</p>
           </div>
         </div>
 

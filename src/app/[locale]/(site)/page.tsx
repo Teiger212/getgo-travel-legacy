@@ -301,8 +301,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
                     <Icon className="size-6 text-primary" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-neutral-900">{usp.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{usp.description}</p>
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">{usp.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{usp.description}</p>
                 </StaggerItem>
               )
             })}
@@ -328,14 +328,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         <Star key={i} className="size-4 fill-current text-golden-hour" />
                       ))}
                     </div>
-                    <blockquote className="mt-4 text-sm leading-relaxed text-neutral-700">
+                    <blockquote className="mt-4 text-sm leading-relaxed text-foreground">
                       &ldquo;{testimonial.text}&rdquo;
                     </blockquote>
                   </CardContent>
                   <CardFooter>
                     <div>
-                      <p className="text-sm font-semibold text-neutral-900">{testimonial.name}</p>
-                      <p className="text-xs text-neutral-500">{testimonial.location}</p>
+                      <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
+                      <p className="text-xs text-muted-foreground">{testimonial.location}</p>
                     </div>
                   </CardFooter>
                 </Card>

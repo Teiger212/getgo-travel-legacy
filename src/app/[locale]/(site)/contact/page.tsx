@@ -210,7 +210,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                     <Button type="submit" size="lg">
                       {t("sendMessage")}
                     </Button>
-                    <p className="text-xs text-neutral-500">{t("privacyNote")}</p>
+                    <p className="text-xs text-muted-foreground">{t("privacyNote")}</p>
                   </form>
                 </CardContent>
               </Card>
@@ -225,13 +225,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                       <item.icon className="size-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-neutral-900">{item.label}</p>
+                      <p className="text-sm font-medium text-foreground">{item.label}</p>
                       {item.href ? (
                         <a href={item.href} className="text-sm text-primary hover:underline">
                           {item.value}
                         </a>
                       ) : (
-                        <p className="text-sm text-neutral-600">{item.value}</p>
+                        <p className="text-sm text-muted-foreground">{item.value}</p>
                       )}
                     </div>
                   </div>
@@ -246,8 +246,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
               <Card className="bg-amber-50/50">
                 <CardContent className="pt-6">
-                  <p className="text-sm font-medium text-neutral-900">{t("preferToChat")}</p>
-                  <p className="mt-1 text-sm text-neutral-600">{t("preferToChatDescription")}</p>
+                  <p className="text-sm font-medium text-foreground">{t("preferToChat")}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
                 </CardContent>
               </Card>
             </FadeIn>

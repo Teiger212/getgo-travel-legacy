@@ -177,7 +177,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                     </CardHeader>
                     <CardContent>
                       {post.excerpt && (
-                        <p className="text-sm leading-relaxed text-neutral-600">{post.excerpt}</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
                       )}
                     </CardContent>
                     <CardFooter>
@@ -215,7 +215,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm leading-relaxed text-neutral-600">{post.excerpt}</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
                     </CardContent>
                     <CardFooter>
                       <Button variant="ghost" size="sm" asChild>
