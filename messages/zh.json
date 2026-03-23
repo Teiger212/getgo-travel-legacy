@@ -293,5 +293,11 @@
     "browseCruises": "浏览游轮",
     "metaTitle": "页面未找到 | GetGo Travel",
     "metaDescription": "您正在寻找的页面不存在或已被移动。"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }

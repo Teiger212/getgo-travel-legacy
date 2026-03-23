@@ -293,5 +293,11 @@
     "browseCruises": "크루즈 둘러보기",
     "metaTitle": "페이지를 찾을 수 없습니다 | GetGo Travel",
     "metaDescription": "찾고 계신 페이지가 존재하지 않거나 이동되었습니다."
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }

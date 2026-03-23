@@ -293,5 +293,11 @@
     "browseCruises": "Browse Cruises",
     "metaTitle": "Page Not Found | GetGo Travel",
     "metaDescription": "The page you are looking for does not exist or has been moved."
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }

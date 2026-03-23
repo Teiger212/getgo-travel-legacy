@@ -293,5 +293,11 @@
     "browseCruises": "クルーズを見る",
     "metaTitle": "ページが見つかりません | GetGo Travel",
     "metaDescription": "お探しのページは存在しないか、移動されています。"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }
