@@ -40,12 +40,16 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
         />
 
         {/* Page Header */}
-        <FadeIn direction="up" className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            {t("pageTitle")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
-        </FadeIn>
+        <div className="bg-warm-sand/50 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-8 rounded-xl">
+          <FadeIn direction="up" className="max-w-3xl">
+            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+              {t("pageTitle")}
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {t("pageDescription")}
+            </p>
+          </FadeIn>
+        </div>
 
         {/* Tour Grid with Filters */}
         <TourGrid initialTours={initialTours} totalCount={totalCount} locale={locale} />

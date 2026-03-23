@@ -1,10 +1,11 @@
 "use client"
 
-import { ArrowUpDown, Loader2, MapPin, SlidersHorizontal } from "lucide-react"
+import { ArrowUpDown, Loader2, SlidersHorizontal } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
+import { EmptyState } from "@/components/shared/empty-state"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
@@ -25,6 +26,7 @@ export interface TourCardData extends ProductCardData {
   durationDays: number
   destinations: string[]
   region?: string
+  highlights?: string[]
 }
 
 type SortOption = "price-asc" | "price-desc" | "rating" | "duration" | "name"
@@ -249,7 +251,10 @@ function TourGridInner({
   locale: string
 }) {
   const t = useTranslations("tours")
+  const tc = useTranslations("common")
   const searchParams = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
   const region = searchParams.get("region") ?? undefined
 
   const [tours, setTours] = useState(initialTours)
@@ -293,22 +298,24 @@ function TourGridInner({
       <TourFilters totalCount={total} filteredCount={filtered.length} />
 
       {filtered.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-lg text-muted-foreground">{t("noResults")}</p>
-        </div>
+        <EmptyState
+          heading={t("noResults")}
+          body={tc("emptyStateBody")}
+          clearLabel={tc("clearFilters")}
+          onClearFilters={() => router.replace(pathname, { scroll: false })}
+        />
       ) : (
         <StaggerGrid>
           {filtered.map((tour) => (
             <StaggerGridItem key={tour.slug}>
               <ProductCard
-                item={tour}
+                item={{
+                  ...tour,
+                  locationLabel: tour.region ? t(`region_${tour.region}`) : undefined,
+                }}
                 href="/tours"
-                meta={
-                  <span className="flex items-center gap-1">
-                    <MapPin className="size-3.5" />
-                    {tour.destinations.length} {t("destinations")}
-                  </span>
-                }
+                fromLabel={tc("from")}
+                perGuestLabel={tc("perGuest")}
               />
             </StaggerGridItem>
           ))}
