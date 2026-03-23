@@ -3,20 +3,20 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-03-23T01:22:51.481Z"
+stopped_at: Completed 02-02-PLAN.md — Visual Consistency Pass
+last_updated: "2026-03-23T01:59:09.374Z"
 progress:
   total_phases: 9
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 10
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-22**Session:** Phase 02 Plan 01 execution
-**Stopped at:** Completed 02-03-PLAN.md
+**Stopped at:** Completed 02-02-PLAN.md — Visual Consistency Pass
 
 ---
 
@@ -116,6 +116,28 @@ Plan: 4 of 4
 - REPO-01, REPO-02 requirements marked complete
 - Task 1 commit: 6a80f6f
 - Task 2 commit: [pending — sandbox blocked git commit, files staged]
+
+**2026-03-23 — Phase 02 Plan 02 execution**
+
+- Removed @custom-variant dark from globals.css (dead code, light mode only)
+- Replaced all emerald-600 with text-primary/border-t-primary token
+- Fixed homepage image priority: priority={i < 3} → priority={i === 0} (LCP fix)
+- Replaced all amber-500 star ratings with text-golden-hour across all files
+- Replaced bg-amber-50/50 testimonial background with bg-warm-sand token
+- Replaced all teal-* classes with emerald-bay tokens (explore, cruise-filters, map components)
+- Replaced bespoke link-buttons on explore CTA with Button component (P0 #7)
+- Fixed cruise detail sticky sidebar top-8 → top-20 (P0 #8)
+- urlFor() now enforces .auto("format").quality(80) defaults (P1 #38)
+- Added LQIP/placeholder="blur" to gallery lightbox (P1 #40)
+- Added useReducedMotion to FadeIn, StaggerChildren, StaggerItem (P1 #34)
+- Added sr-only h2 to stats section (audit #2 — semantic heading for IA)
+- StaggerGrid default breakpoint md: → sm: (mobile-first, P1 #30)
+- Filter bar double padding removed: cruise-filters + tour-grid (P1 #29)
+- Decision: urlFor() double .auto("format") calls are idempotent — harmless for existing callers
+- Decision: Stats section bg-neutral-900 kept (not midnight-karst) — needed for white text contrast
+- DSGN-01, DSGN-02, DSGN-06 requirements marked complete
+- Task 1 commit: 9b5fcc6
+- Task 2 commit: 1d4ae7d
 
 **2026-03-23 — Phase 01 Plan 03 execution**
 
