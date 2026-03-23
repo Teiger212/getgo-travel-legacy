@@ -175,7 +175,7 @@ Add logo asset to header and navigation. Wire to home route via `Link` from `@/i
 Plans:
 - [x] 02.1-01-PLAN.md — Create shared components (SectionHeader, ListingPageLayout, InquirySidebar, CtaSection, PriceDisplay) + golden-hour button variant
 - [x] 02.1-02-PLAN.md — Replace duplicated page patterns with shared components across 10 pages
-- [ ] 02.1-03-PLAN.md — Normalize design tokens (semantic text colors, header bg, sub-headings, star fills)
+- [x] 02.1-03-PLAN.md — Normalize design tokens (semantic text colors, header bg, sub-headings, star fills)
 
 ### Scope (Decisions)
 

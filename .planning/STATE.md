@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02.1-02-PLAN.md
-last_updated: "2026-03-23T05:24:08.439Z"
+stopped_at: Completed 02.1-03-PLAN.md
+last_updated: "2026-03-23T05:32:10.518Z"
 progress:
   total_phases: 12
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 13
-  completed_plans: 12
+  completed_plans: 13
 ---
 
 # STATE.md — GetGo Travel
@@ -17,7 +17,7 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-23
 **Session:** Roadmap restructure — Phase 2 closed, 2.1-2.3 inserted
-**Stopped at:** Completed 02.1-02-PLAN.md
+**Stopped at:** Completed 02.1-03-PLAN.md
 
 ---
 
@@ -122,6 +122,21 @@ Plan: 3 of 3
 - REPO-01, REPO-02 requirements marked complete
 - Task 1 commit: 6a80f6f
 - Task 2 commit: [pending — sandbox blocked git commit, files staged]
+
+**2026-03-23 — Phase 02.1 Plan 03 execution**
+
+- Replaced ~121 raw text-neutral-900/700/600/500 tokens with semantic text-foreground/text-muted-foreground
+- Normalized 8 page files + header + portable-text.tsx
+- Header: bg-white/bg-white/95 -> bg-background/bg-background/95
+- Header CTA: inline bg-golden-hour classes -> variant="golden-hour" (CVA-driven)
+- Contact: bg-amber-50/50 -> bg-warm-sand/50
+- Tour sub-headings: text-2xl font-bold -> text-xl font-semibold (matches cruise detail)
+- Stars: fill-current text-golden-hour -> fill-golden-hour text-golden-hour
+- Deviation: portable-text.tsx normalized (Rule 2) — acceptance criteria covers src/components/shared/ directory
+- DSGN-06 already marked complete
+- Task 1 commit: 77f2313
+- Task 2 commit: 45d7e30
+- Deviation commit: 56038fb
 
 **2026-03-23 — Phase 02.1 Plan 02 execution**
 
