@@ -6,6 +6,7 @@ import { RegionCards } from "@/components/explore/region-cards"
 import { VietnamMap } from "@/components/explore/vietnam-map"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -114,19 +115,19 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           <section className="mt-20">
             <div className="flex items-center justify-between">
               <div>
-                <div className="flex items-center gap-2 text-teal-700">
+                <div className="flex items-center gap-2 text-emerald-bay">
                   <Ship className="size-5" />
                   <span className="text-sm font-semibold uppercase tracking-wide">
                     {t("cruisesLabel")}
                   </span>
                 </div>
-                <h2 className="mt-1 text-2xl font-bold text-neutral-900 sm:text-3xl">
+                <h2 className="mt-1 text-3xl font-bold text-neutral-900 sm:text-4xl">
                   {t("featuredCruises")}
                 </h2>
               </div>
               <Link
                 href="/cruises"
-                className="text-sm font-medium text-teal-700 hover:text-teal-800"
+                className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
               >
                 {t("viewAll")}
               </Link>
@@ -144,17 +145,17 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           <section className="mt-20">
             <div className="flex items-center justify-between">
               <div>
-                <div className="flex items-center gap-2 text-teal-700">
+                <div className="flex items-center gap-2 text-emerald-bay">
                   <Compass className="size-5" />
                   <span className="text-sm font-semibold uppercase tracking-wide">
                     {t("toursLabel")}
                   </span>
                 </div>
-                <h2 className="mt-1 text-2xl font-bold text-neutral-900 sm:text-3xl">
+                <h2 className="mt-1 text-3xl font-bold text-neutral-900 sm:text-4xl">
                   {t("featuredTours")}
                 </h2>
               </div>
-              <Link href="/tours" className="text-sm font-medium text-teal-700 hover:text-teal-800">
+              <Link href="/tours" className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80">
                 {t("viewAll")}
               </Link>
             </div>
@@ -167,23 +168,17 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         )}
 
         {/* CTA */}
-        <section className="mt-20 rounded-2xl bg-teal-50 p-8 text-center sm:p-12">
-          <MapPin className="mx-auto size-8 text-teal-700" />
-          <h2 className="mt-4 text-2xl font-bold text-neutral-900 sm:text-3xl">{t("ctaTitle")}</h2>
+        <section className="mt-20 rounded-2xl bg-emerald-bay/5 p-8 text-center sm:p-12">
+          <MapPin className="mx-auto size-8 text-emerald-bay" />
+          <h2 className="mt-4 text-3xl font-bold text-neutral-900 sm:text-4xl">{t("ctaTitle")}</h2>
           <p className="mx-auto mt-3 max-w-xl text-neutral-600">{t("ctaDescription")}</p>
           <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Link
-              href="/cruises"
-              className="inline-flex h-12 items-center rounded-lg bg-teal-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
-            >
-              {t("ctaCruises")}
-            </Link>
-            <Link
-              href="/tours"
-              className="inline-flex h-12 items-center rounded-lg border border-teal-700 px-6 text-sm font-semibold text-teal-700 transition-colors hover:bg-teal-50"
-            >
-              {t("ctaTours")}
-            </Link>
+            <Button size="lg" asChild>
+              <Link href="/cruises">{t("ctaCruises")}</Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link href="/tours">{t("ctaTours")}</Link>
+            </Button>
           </div>
         </section>
       </div>

@@ -163,6 +163,9 @@ export function ImageGallery({ images }: ImageGalleryProps) {
                 className="object-contain"
                 sizes="90vw"
                 priority
+                {...(images[activeIndex].lqip
+                  ? { placeholder: "blur" as const, blurDataURL: images[activeIndex].lqip }
+                  : {})}
               />
             </div>
 

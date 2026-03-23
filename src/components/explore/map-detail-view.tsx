@@ -65,7 +65,7 @@ export function DetailView({
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+        className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -260,8 +260,8 @@ function RegionCard({
       href={region.href}
       className={`group flex items-start gap-5 rounded-xl border p-5 transition-all duration-200 ${
         isHighlighted
-          ? "border-teal-300 bg-teal-50/60 shadow-md"
-          : "border-neutral-200 bg-white hover:border-teal-200 hover:bg-teal-50/30 hover:shadow-sm"
+          ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md"
+          : "border-neutral-200 bg-white hover:border-emerald-bay/20 hover:bg-emerald-bay/5 hover:shadow-sm"
       }`}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
