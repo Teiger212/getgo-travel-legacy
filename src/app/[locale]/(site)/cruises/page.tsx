@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations"
+import { Suspense } from "react"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -48,7 +49,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
       isSanityConfigured && "mainImage" in cruise && cruise.mainImage
         ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
         : "/images/cruise-placeholder.jpg",
-    lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
+    lqip: getLqip(cruise),
     duration: cruise.duration,
     price: cruise.price,
     rating: cruise.rating,
@@ -61,24 +62,17 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
   }))
 
   return (
-    <main className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
-          locale={locale}
-        />
-
-        {/* Page Header */}
-        <FadeIn direction="up" className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            {t("pageTitle")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
-        </FadeIn>
-
-        {/* Cruise Grid with Filters */}
+    <ListingPageLayout
+      title={t("pageTitle")}
+      description={t("pageDescription")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
+      locale={locale}
+      headerClassName="bg-warm-sand/50 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-8 rounded-xl"
+    >
+      {/* Suspense boundary required for useSearchParams() in CruiseFilters */}
+      <Suspense>
         <CruiseGrid cruises={cruiseCards} />
-      </div>
-    </main>
+      </Suspense>
+    </ListingPageLayout>
   )
 }

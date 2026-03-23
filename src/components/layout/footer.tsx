@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
+import { Award, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
@@ -20,7 +20,7 @@ const socialIconMap: Record<string, typeof Facebook> = {
   Facebook,
   Instagram,
   YouTube: Youtube,
-  TripAdvisor: MapPin,
+  TripAdvisor: Award,
 }
 
 function FooterLinkGroup({
@@ -149,9 +149,12 @@ export async function Footer() {
               &copy; {currentYear} GetGo Travel. {tc("allRightsReserved")}
             </p>
             <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
-              {/* TODO: v2 — add /privacy and /terms pages */}
-              <span className="transition-colors hover:text-white">{t("privacyPolicy")}</span>
-              <span className="transition-colors hover:text-white">{t("termsOfService")}</span>
+              <Link href="/privacy" className="transition-colors hover:text-white">
+                {t("privacyPolicy")}
+              </Link>
+              <Link href="/terms" className="transition-colors hover:text-white">
+                {t("termsOfService")}
+              </Link>
               <span>{t("vnatLicense")}</span>
             </div>
           </div>

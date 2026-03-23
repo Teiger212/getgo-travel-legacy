@@ -7,7 +7,11 @@ import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
+import { PriceDisplay } from "@/components/shared/price-display"
+import { RelatedProducts } from "@/components/shared/related-products"
+import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
   Accordion,
   AccordionContent,
@@ -15,19 +19,18 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { generateTourProductJsonLd } from "@/lib/structured-data"
+import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedCruise, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { CRUISE_BY_SLUG_QUERY, CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
+import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
 const bookingFeatureIcons = [Ship, Utensils, MapPin, Anchor]
@@ -51,11 +54,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const cruise = await sanityFetch<SanityCruise | null>({
-    query: CRUISE_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["cruise"],
-  })
+  const cruise = await getCachedCruise(slug, locale)
 
   const path = `/cruises/${slug}`
   const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
@@ -63,16 +62,19 @@ export async function generateMetadata({
   const ogImage =
     isSanityConfigured && cruise?.mainImage
       ? urlFor(cruise.mainImage).width(1200).height(630).url()
-      : "/images/og-cruises.jpg"
+      : `${BASE_URL}/images/og-cruises.jpg`
 
-  const title =
-    cruise?.seo?.metaTitle ||
-    (cruise
-      ? `${cruise.name} — ${cruise.duration} | GetGo Travel`
-      : "Ha Long Bay Day Cruise | GetGo Travel")
+  if (!cruise) {
+    return {
+      title: "Ha Long Bay Day Cruise",
+      robots: { index: false, follow: false },
+    }
+  }
+
+  const title = cruise.seo?.metaTitle || `${cruise.name} — ${cruise.duration}`
   const description =
-    cruise?.seo?.metaDescription ||
-    cruise?.description ||
+    cruise.seo?.metaDescription ||
+    cruise.description ||
     "Explore Ha Long Bay with a full-day cruise — kayaking, cave exploration, island beaches, and fresh seafood lunch on board. From $33/guest."
 
   return {
@@ -111,11 +113,7 @@ export default async function CruiseDetailPage({
   const tc = await getTranslations("common")
   const nt = await getTranslations("nav")
 
-  const sanityCruise = await sanityFetch<SanityCruise | null>({
-    query: CRUISE_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["cruise"],
-  })
+  const sanityCruise = await getCachedCruise(slug, locale)
 
   if (!sanityCruise) {
     notFound()
@@ -124,7 +122,7 @@ export default async function CruiseDetailPage({
   const cruise = sanityCruise
 
   return (
-    <main className="py-16 sm:py-24">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
       <JsonLdScript
         data={generateTourProductJsonLd(cruise as SanityCruise, locale)}
         scriptKey="tourist-trip"
@@ -153,7 +151,7 @@ export default async function CruiseDetailPage({
                   .quality(85)
                   .url(),
                 alt: cruise.name,
-                lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
+                lqip: getLqip(cruise),
               })
             }
 
@@ -162,7 +160,7 @@ export default async function CruiseDetailPage({
                 galleryImages.push({
                   url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
                   alt: cruise.name,
-                  lqip: "lqip" in img && img.lqip ? (img.lqip as string) : undefined,
+                  lqip: getLqip(img),
                 })
               }
             }
@@ -194,6 +192,9 @@ export default async function CruiseDetailPage({
           })()}
         </FadeIn>
 
+        {/* Hero sentinel — StickyMobileCTA observes this to show/hide */}
+        <div id="hero-sentinel" />
+
         {/* Cruise Header */}
         <div className="mt-10 grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
@@ -201,18 +202,20 @@ export default async function CruiseDetailPage({
               {cruise.badge && <Badge>{cruise.badge}</Badge>}
               <Badge variant="outline">{tc("verified")}</Badge>
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {cruise.name}
             </h1>
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-neutral-600">
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
                 <Clock className="size-4" />
                 {cruise.duration}
               </span>
-              <span className="flex items-center gap-1">
-                <Star className="size-4 fill-current text-golden-hour" />
-                {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
-              </span>
+              {cruise.rating != null && cruise.reviewCount != null && cruise.reviewCount > 0 && (
+                <span className="flex items-center gap-1">
+                  <Star className="size-4 fill-golden-hour text-golden-hour" />
+                  {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
+                </span>
+              )}
               <span className="flex items-center gap-1">
                 <Users className="size-4" />
                 {cruise.guests}
@@ -227,13 +230,13 @@ export default async function CruiseDetailPage({
 
             {/* Description */}
             <div className="prose max-w-none">
-              <h2 className="text-xl font-semibold text-neutral-900">{t("aboutThisCruise")}</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t("aboutThisCruise")}</h2>
               {cruise.fullDescription ? (
                 <div className="mt-4">
                   <PortableText value={cruise.fullDescription} />
                 </div>
               ) : (
-                <p className="mt-3 leading-relaxed text-neutral-600">{cruise.description}</p>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{cruise.description}</p>
               )}
             </div>
 
@@ -242,15 +245,20 @@ export default async function CruiseDetailPage({
             {/* Itinerary */}
             {cruise.itinerary && cruise.itinerary.length > 0 && (
               <FadeIn>
-                <h2 className="text-xl font-semibold text-neutral-900">{t("itinerary")}</h2>
-                <Accordion type="single" collapsible className="mt-4">
+                <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="mt-4"
+                  defaultValue={cruise.itinerary.length === 1 ? "day-1" : undefined}
+                >
                   {cruise.itinerary.map((day, dayIndex) => (
                     <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
                       <AccordionTrigger className="text-base font-medium">
                         {day.dayTitle}
                       </AccordionTrigger>
                       <AccordionContent>
-                        <ul className="space-y-3 text-neutral-600">
+                        <ul className="space-y-3 text-muted-foreground">
                           {day.activities.map((activity, actIndex) => (
                             <li key={actIndex} className="flex items-start gap-2">
                               <span className="mt-1 text-xs font-medium text-neutral-400">
@@ -272,7 +280,7 @@ export default async function CruiseDetailPage({
             {/* Cabin Types */}
             {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
               <>
-                <h2 className="text-xl font-semibold text-neutral-900">{t("cabinTypes")}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{t("cabinTypes")}</h2>
                 <Tabs defaultValue={cruise.cabinTypes[0]?.slug || "deluxe"} className="mt-4">
                   <TabsList>
                     {cruise.cabinTypes.map((cabin) => (
@@ -314,7 +322,7 @@ export default async function CruiseDetailPage({
                               {cabin.name} {tc("photo")}
                             </div>
                           )}
-                          <p className="text-sm leading-relaxed text-neutral-600">
+                          <p className="text-sm leading-relaxed text-muted-foreground">
                             {cabin.description}
                           </p>
                           {cabin.amenities?.length > 0 && (
@@ -328,12 +336,13 @@ export default async function CruiseDetailPage({
                               ))}
                             </ul>
                           )}
-                          <p className="mt-4 text-lg font-bold text-neutral-900">
-                            {tc("from")} ${cabin.price}{" "}
-                            <span className="text-sm font-normal text-neutral-500">
-                              {tc("perGuest")}
-                            </span>
-                          </p>
+                          <PriceDisplay
+                            price={cabin.price}
+                            prefix={tc("from")}
+                            suffix={tc("perGuest")}
+                            size="sm"
+                            className="mt-4"
+                          />
                         </CardContent>
                       </Card>
                     </TabsContent>
@@ -344,38 +353,38 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <FadeIn direction="up" delay={0.2} className="lg:col-span-1">
-            <Card className="sticky top-20">
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  {tc("from")} ${cruise.price}
-                  <span className="text-sm font-normal text-neutral-500"> {tc("perGuest")}</span>
-                </CardTitle>
-                <CardDescription>{t("allInclusive")}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {cruise.bookingFeatures && cruise.bookingFeatures.length > 0 && (
-                  <div className="space-y-2 text-sm">
-                    {cruise.bookingFeatures.map((feature, i) => {
-                      const Icon = bookingFeatureIcons[i] || Anchor
-                      return (
-                        <div key={i} className="flex items-center gap-2">
-                          <Icon className="size-4 text-neutral-500" />
-                          <span>{feature}</span>
-                        </div>
-                      )
-                    })}
-                  </div>
-                )}
-                <Button className="w-full" size="lg" asChild>
-                  <Link href="/contact">{t("inquireNow")}</Link>
-                </Button>
-                <p className="text-center text-xs text-neutral-500">{t("noPaymentRequired")}</p>
-              </CardContent>
-            </Card>
-          </FadeIn>
+          <InquirySidebar
+            price={cruise.price}
+            pricePrefix={tc("from")}
+            priceNote={tc("perGuest")}
+            description={t("allInclusive")}
+            features={cruise.bookingFeatures?.map((f, i) => ({
+              icon: bookingFeatureIcons[i] || Anchor,
+              label: f,
+            }))}
+            ctaLabel={t("inquireNow")}
+            ctaHref="/contact"
+            footnote={t("noPaymentRequired")}
+          />
         </div>
+
+        <RelatedProducts
+          type="cruise"
+          currentSlug={slug}
+          locale={locale}
+          heading={tc("youMightAlsoLike")}
+          fromLabel={tc("from")}
+          perGuestLabel={tc("perGuest")}
+        />
       </div>
+
+      <StickyMobileCTA
+        price={cruise.price}
+        pricePrefix={tc("from")}
+        priceNote={tc("perGuest")}
+        ctaLabel={tc("inquireNow")}
+        ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
+      />
     </main>
   )
 }

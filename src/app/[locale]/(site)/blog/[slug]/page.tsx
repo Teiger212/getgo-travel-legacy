@@ -14,10 +14,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ArticleJsonLd } from "next-seo"
 import { FadeIn } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { CtaSection } from "@/components/shared/cta-section"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -28,15 +29,12 @@ import { BLOG_POST_BY_SLUG_QUERY, BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
 export async function generateStaticParams() {
-  const posts = await sanityFetch<{ slug: string; language?: string }[]>({
+  const posts = await sanityFetch<{ slug: string }[]>({
     query: BLOG_SLUGS_QUERY,
     tags: ["blogPost"],
   })
-
-  return (posts || []).map((post) => ({
-    locale: post.language || "en",
-    slug: post.slug,
-  }))
+  const uniqueSlugs = [...new Set((posts ?? []).map((p) => p.slug))]
+  return locales.flatMap((locale) => uniqueSlugs.map((slug) => ({ locale, slug })))
 }
 
 export async function generateMetadata({
@@ -59,13 +57,11 @@ export async function generateMetadata({
   const ogImage =
     isSanityConfigured && post?.featuredImage
       ? urlFor(post.featuredImage).width(1200).height(630).url()
-      : "/images/og-blog.jpg"
+      : `${BASE_URL}/images/og-blog.jpg`
 
   const title =
     post?.seo?.metaTitle ||
-    (post
-      ? `${post.title} | GetGo Travel`
-      : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us | GetGo Travel")
+    (post ? post.title : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us")
   const description =
     post?.seo?.metaDescription ||
     post?.excerpt ||
@@ -166,10 +162,10 @@ export default async function BlogPostPage({
         <FadeIn direction="up">
           <header className="mt-8">
             <Badge variant="secondary">{category}</Badge>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {title}
             </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-neutral-500">
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
                 <User className="size-4" />
                 {authorName}
@@ -214,7 +210,7 @@ export default async function BlogPostPage({
               <PortableText value={post.body} />
             </div>
           ) : (
-            <div className="mt-10 space-y-6 text-neutral-700 leading-relaxed">
+            <div className="mt-10 space-y-6 text-foreground leading-relaxed">
               <p className="text-lg">
                 We have helped thousands of travelers plan their first Ha Long Bay cruise, and the
                 same questions come up again and again. This guide is our honest answer to all of
@@ -222,7 +218,7 @@ export default async function BlogPostPage({
                 blogs.
               </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">
+              <h2 className="text-2xl font-semibold text-foreground pt-4">
                 Choose Your Cruise Before Your Dates
               </h2>
               <p>
@@ -239,7 +235,7 @@ export default async function BlogPostPage({
                 bay, often reaching Lan Ha Bay, where the waters are calmer and the crowds thinner.
               </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">
+              <h2 className="text-2xl font-semibold text-foreground pt-4">
                 How to Spot a Scam (and Avoid One)
               </h2>
               <p>
@@ -268,7 +264,7 @@ export default async function BlogPostPage({
                 </li>
               </ul>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">What to Pack</h2>
+              <h2 className="text-2xl font-semibold text-foreground pt-4">What to Pack</h2>
               <p>
                 The bay&apos;s weather can change quickly. Here is what we recommend regardless of
                 season:
@@ -288,7 +284,7 @@ export default async function BlogPostPage({
                 </li>
               </ul>
 
-              <h2 className="text-2xl font-semibold text-neutral-900 pt-4">
+              <h2 className="text-2xl font-semibold text-foreground pt-4">
                 The One Thing Most Guides Will Not Tell You
               </h2>
               <p>
@@ -330,28 +326,23 @@ export default async function BlogPostPage({
             </div>
           )}
           <div>
-            <p className="font-semibold text-neutral-900">{authorName}</p>
-            <p className="text-sm text-neutral-500">{authorBio}</p>
+            <p className="font-semibold text-foreground">{authorName}</p>
+            <p className="text-sm text-muted-foreground">{authorBio}</p>
           </div>
         </div>
 
         <Separator className="my-10" />
 
         {/* CTA */}
-        <div className="rounded-xl bg-neutral-50 px-6 py-8 text-center">
-          <h3 className="text-xl font-semibold text-neutral-900">{t("readyToPlan")}</h3>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-neutral-600">
-            {t("readyToPlanDescription")}
-          </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild>
-              <Link href="/cruises">{t("browseCruises")}</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/contact">{t("talkToOurTeam")}</Link>
-            </Button>
-          </div>
-        </div>
+        <CtaSection
+          title={t("readyToPlan")}
+          subtitle={t("readyToPlanDescription")}
+          primaryLabel={t("browseCruises")}
+          primaryHref="/cruises"
+          secondaryLabel={t("talkToOurTeam")}
+          secondaryHref="/contact"
+          className="rounded-xl bg-neutral-50 px-6 py-8"
+        />
       </article>
     </main>
   )

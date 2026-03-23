@@ -1,5 +1,5 @@
 import { BASE_URL } from "@/lib/constants"
-import type { SanityCruise } from "@/sanity/types"
+import type { SanityCruise, SanityTour } from "@/sanity/types"
 
 const ORGANIZATION = {
   name: "GetGo Travel",
@@ -60,11 +60,6 @@ export function generateWebSiteJsonLd() {
       "@type": "Organization",
       name: "GetGo Travel",
     },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${BASE_URL}/cruises?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   }
 }
 
@@ -113,6 +108,64 @@ export function generateTourProductJsonLd(cruise: SanityCruise, locale: string) 
           "@type": "ListItem",
           position: i + 1,
           name: day.dayTitle,
+        })) ?? [],
+    },
+    touristDestination: {
+      "@type": "TouristDestination",
+      name: "Ha Long Bay",
+      description: "UNESCO World Heritage Site in northeastern Vietnam",
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 20.9101,
+        longitude: 107.1839,
+      },
+    },
+  }
+}
+
+/**
+ * TouristTrip schema for tours — distinct from cruise version.
+ * Render via `<JsonLdScript>` from next-seo.
+ */
+export function generateTourJsonLd(tour: SanityTour, locale: string) {
+  const url =
+    locale === "en" ? `${BASE_URL}/tours/${tour.slug}` : `${BASE_URL}/${locale}/tours/${tour.slug}`
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: tour.name,
+    description: tour.description,
+    url,
+    touristType: "Leisure",
+    provider: {
+      "@type": "TravelAgency",
+      name: ORGANIZATION.name,
+      url: ORGANIZATION.url,
+    },
+    offers: {
+      "@type": "Offer",
+      price: tour.price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url,
+    },
+    ...(tour.rating && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: tour.rating,
+        bestRating: 5,
+        ratingCount: tour.reviewCount || 1,
+      },
+    }),
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: tour.itinerary?.length ?? 0,
+      itemListElement:
+        tour.itinerary?.map((day, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: day.title,
         })) ?? [],
     },
   }

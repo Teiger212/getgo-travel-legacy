@@ -3,39 +3,45 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-02-PLAN.md — Visual Consistency Pass
-last_updated: "2026-03-23T02:09:29.458Z"
+stopped_at: Completed 02.3-03-PLAN.md
+last_updated: "2026-03-23T08:45:20.836Z"
 progress:
-  total_phases: 9
-  completed_phases: 3
-  total_plans: 10
-  completed_plans: 10
+  total_phases: 12
+  completed_phases: 6
+  total_plans: 20
+  completed_plans: 20
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
-**Last updated:** 2026-03-22**Session:** Phase 02 Plan 01 execution
-**Stopped at:** Completed 02-02-PLAN.md — Visual Consistency Pass
+**Last updated:** 2026-03-23
+**Session:** E2E test expansion — 22 new tests added
+**Stopped at:** Completed quick task 260323-nso
 
 ---
 
 ## Current Position
 
-Phase: 3
+Phase: 03
 Plan: Not started
 
 ## Phase Status
 
 | # | Phase | Status | Plans Done |
 |---|-------|--------|-----------|
-| 1 | CI/CD + Infrastructure Foundation | Not Started | 0/3 |
-| 2 | Repositioning + Design Consistency Pass | **In Progress** | 1/4 |
-| 3 | Explore / Interactive Map (Complete) | **In Progress** | 0/3 |
+| 0 | Code Quality Sweep | Complete | 3/3 |
+| 1 | CI/CD + Infrastructure Foundation | Complete | 3/3 |
+| 2 | Repositioning + Design Consistency Pass | Complete | 4/4 |
+| 2.1 | Component Foundation + Design System Normalization | Not Started | 0/? |
+| 2.2 | SEO + Performance + Code Quality | Not Started | 0/? |
+| 2.3 | UX Fixes + Contact Form + UI Polish | Not Started | 0/? |
+| 3 | Explore / Interactive Map (Complete) | Not Started | 0/3 |
 | 4 | Product Enhancements | Not Started | 0/3 |
-| 5 | Blog Schema Migration | Not Started | 0/1 |
-| 6 | Homepage Hero + Visual Polish | Not Started | 0/3 |
-| 7 | Blog Infrastructure | Not Started | 0/2 |
+| 5 | Content Sourcing | Not Started | 0/1 |
+| 6 | Blog Schema Migration | Not Started | 0/1 |
+| 7 | Homepage Hero + Visual Polish | Not Started | 0/3 |
+| 8 | Blog Infrastructure | Not Started | 0/4 |
 
 ---
 
@@ -43,7 +49,7 @@ Plan: Not started
 
 | Decision | Blocks | Status |
 |----------|--------|--------|
-| Email service selection (Resend vs Zoho SMTP) | v2 BOOK-02 contact form wiring | Pending client input |
+| Email service selection (Resend vs Zoho SMTP) | Phase 2.3 contact form (decided: Resend) | Resolved |
 | Booking/conversion model (inquiry form vs external) | v2 BOOK-01 | Pending — deferred to v2 |
 | Packages pricing model (fixed vs from-price variants) | v2 PKG-01 | Pending client input |
 
@@ -78,6 +84,35 @@ Plan: Not started
 - New Phase 7 "Blog Infrastructure" added: categories, reading time, JSON-LD (moved from old Phase 5)
 - REQUIREMENTS.md: PROD-03 description updated to booking stub + content audit; INFR-01 phase label updated
 - Total phases: 7
+
+**2026-03-23 — Phase 02.3 Plan 03 execution**
+
+- StickyMobileCTA: client component with IntersectionObserver, lg:hidden, pb-safe for iOS
+- RelatedProducts: server component fetching 3 related products with sanityFetch + cache tags
+- RELATED_CRUISES_QUERY and RELATED_TOURS_QUERY added to queries.ts
+- Hero sentinel div added to cruise and tour detail pages
+- Null guards: reviews only render when reviewCount > 0 and rating != null
+- Accordion auto-expand: defaultValue set when itinerary.length === 1
+- Tour price dedup (D-45): removed PriceDisplay from hero area — sidebar + sticky bar cover all viewports
+- InquirySidebar top-20 pre-resolved — already consistent, no change needed (D-42)
+- pb-20 lg:pb-0 on main to prevent sticky bar overlapping RelatedProducts on mobile
+- Decision: InquirySidebar top-20 already consistent (D-42 pre-resolved)
+- Decision: Tour hero price removed entirely — sidebar + StickyMobileCTA cover all viewports (D-45)
+- Task 1 commit: 98ab499
+- Task 2 commit: d9608f0
+
+**2026-03-23 — Phase 02.3 Plan 04 execution**
+
+- Added pt-6 to testimonial CardContent for proper top padding (D-43)
+- Removed inline marginLeft from cruise sort select; uses parent gap-4 now (D-44)
+- Replaced hardcoded hero image alt text with t("heroImageAlt") (D-47)
+- Added heroImageAlt translation key to all 5 locale files (D-47)
+- Replaced TripAdvisor: MapPin with TripAdvisor: Award in footer (D-48)
+- D-40 and D-51 were pre-resolved: RegionCards already had lg:hidden; header uses text logo
+- Decision: D-40 pre-resolved — RegionCards already had lg:hidden on root div
+- Decision: TripAdvisor icon: Award chosen over MapPin (semantic: review platform, not location)
+- Task 1 commit: 51f0fc8
+- Task 2 commit: 16898f1
 
 **2026-03-23 — Phase 02 Plan 03 execution**
 
@@ -116,6 +151,57 @@ Plan: Not started
 - REPO-01, REPO-02 requirements marked complete
 - Task 1 commit: 6a80f6f
 - Task 2 commit: [pending — sandbox blocked git commit, files staged]
+
+**2026-03-23 — Phase 02.3 Plan 01 execution**
+
+- ProductCard: removed "use client", removed Button, full-card Link wrapper, fromLabel/perGuestLabel props, highlights/locationLabel on ProductCardData
+- EmptyState: new component with SearchX icon, wired into CruiseGrid and TourGrid
+- ListingPageLayout: new shared component with headerClassName prop
+- Cruises + Tours pages: warm-sand/50 tinted header div
+- Blog page: h-full flex-col cards for consistent grid row heights
+- Tour card: highlights mapped through GROQ → actions.ts → TourCardData; locationLabel from region name via t()
+- queries.ts: highlights added to TOURS_LIST_FIELDS and TOURS_PAGINATED_FIELDS
+- Homepage CTA: findYourCruise → Explore Vietnam, watchOurStory → About Us
+- Blog detail CTA: readyToPlan → Ready to Explore Vietnam?
+- Contact description: updated to mention cruise, tour, or travel experience
+- All 5 locale files: added common.emptyStateBody, clearFilters, youMightAlsoLike, inquireNow
+- Footer: privacy/terms spans → Link href=/privacy and /terms
+- Token fixes: error.tsx, not-found.tsx x2, loading.tsx, region-cards.tsx, map-detail-view.tsx, contact/page.tsx
+- Decision: ProductCard as server component — fromLabel/perGuestLabel props replace useTranslations hook
+- Decision: locationLabel on ProductCardData (not separate prop) — tour grids set via item spread
+- Decision: noResults unified to English placeholder across all 5 locales
+- Task 1 commit: 2548cc3
+- Task 2 commit: 8ba593e
+
+**2026-03-23 — Phase 02.1 Plan 03 execution**
+
+- Replaced ~121 raw text-neutral-900/700/600/500 tokens with semantic text-foreground/text-muted-foreground
+- Normalized 8 page files + header + portable-text.tsx
+- Header: bg-white/bg-white/95 -> bg-background/bg-background/95
+- Header CTA: inline bg-golden-hour classes -> variant="golden-hour" (CVA-driven)
+- Contact: bg-amber-50/50 -> bg-warm-sand/50
+- Tour sub-headings: text-2xl font-bold -> text-xl font-semibold (matches cruise detail)
+- Stars: fill-current text-golden-hour -> fill-golden-hour text-golden-hour
+- Deviation: portable-text.tsx normalized (Rule 2) — acceptance criteria covers src/components/shared/ directory
+- DSGN-06 already marked complete
+- Task 1 commit: 77f2313
+- Task 2 commit: 45d7e30
+- Deviation commit: 56038fb
+
+**2026-03-23 — Phase 02.1 Plan 02 execution**
+
+- Updated 10 page files to use 5 shared components from Plan 01
+- 5 listing pages use ListingPageLayout (cruises, tours, blog, explore, contact)
+- Homepage: 3 SectionHeader replacements; About: 3 SectionHeader; Explore: 2 SectionHeader with label+icon variant
+- 4 pages use CtaSection (homepage, about, explore, blog detail)
+- Cruise + tour detail sidebars use InquirySidebar (top-20 normalized)
+- Homepage featured cruises use ProductCard + ProductCardData mapping
+- PriceDisplay used for cabin prices and tour above-fold price
+- Decision: blog detail CTA uses blogDetail namespace keys, not common.ctaTitle (preserves specific content)
+- Decision: explore CTA uses CtaSection className for rounded card wrapper
+- DSGN-01, DSGN-02, DSGN-06 already marked complete from phase 02
+- Task 1 commit: 8cc727f
+- Task 2 commit: 5e221bc
 
 **2026-03-23 — Phase 02 Plan 02 execution**
 
@@ -159,6 +245,7 @@ Plan: Not started
 | 260322-v6d | Phase 0 follow-up: Biome warnings + typegen fix | 2026-03-22 | fe0e12d, 65de7c5 | [260322-v6d](./quick/260322-v6d-phase-0-follow-up-fix-biome-warnings-ret/) |
 | 260322-whq | Establish Playwright E2E baseline tests (22 tests) | 2026-03-22 | 21ca49a | [260322-whq](./quick/260322-whq-establish-playwright-e2e-baseline-tests-/) |
 | 260322-wvq | Update README for developer onboarding | 2026-03-22 | 595bb26 | [260322-wvq](./quick/260322-wvq-update-readme-for-developer-onboarding-r/) |
+| 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
 
 ## Continuity Notes
 
@@ -167,6 +254,7 @@ Plan: Not started
 - Blog migration (INFR-01 / Phase 5.1) must be done before blog content volume exceeds ~10 posts — currently low risk.
 - `bestFor` tags (PROD-02) require translations in all 5 locale files — set aside time for translation coordination.
 - Blog detail E2E test skipped (2026-03-23): 0 blog posts → SSG page never pre-rendered → `sanityFetch`'s `draftMode()` call triggers static-to-dynamic error at runtime. Fix tracked as Plan 7.0 in ROADMAP.md. Research: `.planning/quick/260323-blog-static-dynamic/RESEARCH.md`.
+- Contact form resolver fixed (2026-03-23): Schema was in `"use server"` file, losing methods during serialization. Extracted to `src/lib/schemas/contact.ts` shared module. Using `zodResolver` from `@hookform/resolvers/zod` (v5 supports both zod v3 and v4 natively). All 7 validation tests pass.
 
 ---
 *STATE.md initialized: 2026-03-22*

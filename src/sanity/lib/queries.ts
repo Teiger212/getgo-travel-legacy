@@ -127,13 +127,13 @@ const tourTranslationFields = `name, description, duration, badge, priceNote, hi
 
 const translationSubquery = (fields: string) => translationJoin("tourTranslation", "tour", fields)
 
-const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge")}`
+const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights")}`
 
 export const TOURS_QUERY = groq`*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) {
   ${TOURS_LIST_FIELDS}
 }`
 
-const TOURS_PAGINATED_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge")}`
+const TOURS_PAGINATED_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights")}`
 
 // Note: These use raw template strings (not groq``) because groq tagged
 // templates don't support numeric interpolation for pagination slicing.
@@ -161,6 +161,20 @@ export const TOUR_BY_SLUG_QUERY = groq`*[_type == "tour" && slug.current == $slu
 }`
 
 export const TOUR_SLUGS_QUERY = groq`*[_type == "tour"] { "slug": slug.current }`
+
+// ---------------------------------------------------------------------------
+// Related Products — for detail page "You Might Also Like" sections
+// ---------------------------------------------------------------------------
+
+export const RELATED_CRUISES_QUERY = groq`*[_type == "cruise" && slug.current != $slug] | order(featured desc, internalName asc) [0...3] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  location, price, rating, reviewCount,
+  ${cruiseListTranslation}
+}`
+
+export const RELATED_TOURS_QUERY = groq`*[_type == "tour" && slug.current != $slug && ($region == "" || region == $region)] | order(featured desc, durationDays asc, internalName asc) [0...3] {
+  ${TOURS_LIST_FIELDS}
+}`
 
 // ---------------------------------------------------------------------------
 // Site Settings

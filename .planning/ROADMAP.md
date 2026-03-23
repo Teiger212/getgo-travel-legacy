@@ -12,7 +12,10 @@
 |---|-------|-------------|--------|
 | 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Not Started |
 | 1 | 3/3 | Complete   | 2026-03-22 |
-| 2 | 4/4 | Complete   | 2026-03-23 |
+| 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Complete |
+| 2.1 | 1/3 | In Progress|  |
+| 2.2 | 2/3 | In Progress|  |
+| 2.3 | 3/4 | In Progress|  |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
 | 5 | Content Sourcing | CONT-01 | Not Started |
@@ -156,6 +159,180 @@ Add logo asset to header and navigation. Wire to home route via `Link` from `@/i
 - A non-technical observer reviewing all pages at 375px mobile finds no broken layouts or truncated content
 - All tap targets on mobile detail pages measure >=44px height
 - The site logo renders correctly in both transparent and solid header states
+
+---
+
+## Phase 2.1: Component Foundation + Design System Normalization
+
+**Rationale:** The 6-agent quality audit (62 findings) and subsequent impeccable:normalize + impeccable:extract passes revealed systemic design system inconsistencies and significant component duplication. Extracting shared components and normalizing design tokens FIRST reduces the blast radius of all subsequent fixes — every Phase 2.2 and 2.3 change touches fewer files and inherits consistency automatically.
+
+**Requirements covered:** DSGN-01, DSGN-02, DSGN-06 (continued from Phase 2)
+
+**Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-70 through D-80)
+
+**Plans:** 1/3 plans executed
+
+Plans:
+- [x] 02.1-01-PLAN.md — Create shared components (SectionHeader, ListingPageLayout, InquirySidebar, CtaSection, PriceDisplay) + golden-hour button variant
+- [x] 02.1-02-PLAN.md — Replace duplicated page patterns with shared components across 10 pages
+- [x] 02.1-03-PLAN.md — Normalize design tokens (semantic text colors, header bg, sub-headings, star fills)
+
+### Scope (Decisions)
+
+**Component Extraction:**
+- D-70: Extract `SectionHeader` component (10+ occurrences across pages)
+- D-71: Extract `ListingPageLayout` component (5 listing pages)
+- D-72: Extract `InquirySidebar` component (cruise + tour detail pages)
+- D-73: Homepage — use `ProductCard` instead of inline cruise cards
+- D-74: Extract `CtaSection` component (4 pages)
+- D-75: Extract `PriceDisplay` component (6 locations)
+
+**Design System Normalization:**
+- D-76: Replace raw `text-neutral-*` with semantic `text-foreground` / `text-muted-foreground`
+- D-77: Replace raw `bg-white` / `bg-amber-50` with design tokens
+- D-78: Add `golden-hour` button variant to `button.tsx`
+- D-79: Normalize detail page sub-heading sizes
+- D-80: Fix star rating fill inconsistency
+
+### Success Criteria
+- `SectionHeader`, `ListingPageLayout`, `InquirySidebar`, `CtaSection`, `PriceDisplay` components exist in `src/components/shared/`
+- `grep -rn "text-neutral-900" src/app/ src/components/` returns 0 results (all replaced with `text-foreground`)
+- `grep -rn "text-neutral-600" src/app/ src/components/` returns 0 results (all replaced with `text-muted-foreground`)
+- Homepage cruise cards render via `ProductCard` — no inline card markup in `page.tsx`
+- Header CTA uses `variant="golden"` — no inline `bg-golden-hour` override
+- Cruise and tour detail sidebars use the same `InquirySidebar` component with identical sticky offset
+- `pnpm exec tsc --noEmit` passes
+- All pages render correctly at 1440px and 390px (visual regression check)
+
+---
+
+## Phase 2.2: SEO + Performance + Code Quality
+
+**Rationale:** These are independent, non-visual fixes that improve search ranking, page speed, and code correctness. Separated from UI work because they can be verified with automated tools (Lighthouse, tsc, grep) and don't require visual review. Depends on Phase 2.1 components being in place for consistent page structure.
+
+**Requirements covered:** _(audit remediation — no new requirement IDs)_
+
+**Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-25 through D-37, D-49 through D-63)
+
+**Plans:** 2/3 plans executed
+
+Plans:
+- [ ] 02.2-01-PLAN.md — SEO & structured data (tour JSON-LD, title template, blog staticParams, OG fixes, noindex 404s)
+- [x] 02.2-02-PLAN.md — Performance (animation SSR fix, sanityFetch revalidate, React.cache, header scroll throttle)
+- [x] 02.2-03-PLAN.md — Code quality (sidebar CSS cleanup, revalidate error handling, image keys, Suspense, contact email)
+
+### Scope (Decisions)
+
+**SEO & Structured Data (D-25 to D-37):**
+- Tour detail JSON-LD TouristTrip schema
+- Blog OG image absolute URLs
+- Sitemap locale completeness
+- Title template `%s | GetGo Travel`
+- Breadcrumb JSON-LD fix
+- noindex on 404 branches
+- not-found.tsx fixes
+- Blog generateStaticParams cross-product
+- Explore page OG image
+- WebSite SearchAction fix/removal
+- TouristDestination location schema
+
+**Performance (D-49 to D-57):**
+- lazy.tsx SSR rendering fix
+- sanityFetch revalidate fallback
+- Dual priority logo fix
+- React.cache() query deduplication
+- prefers-reduced-motion on StaggerGridItem
+- ProductCard server component evaluation
+- Header scroll handler debounce
+- Remove unused CSS variables and Counter component
+
+**Code Quality (D-58 to D-63):**
+- revalidateTag signature fix
+- Revalidate route error handling
+- LQIP cast fix
+- Array index key fixes
+- useSearchParams Suspense boundary
+- Contact page JSON-LD email fix
+
+### Success Criteria
+- Tour detail pages have valid `TouristTrip` JSON-LD (Google Rich Results Test passes)
+- `pnpm build` produces 0 warnings about OG image URLs
+- Sitemap includes all 5 locale variants for every page
+- Every page title follows `{Page} | GetGo Travel` pattern
+- Lighthouse Performance score >= 90 on cruise detail page (mobile)
+- `React.cache()` wraps shared queries — no double-fetch in generateMetadata + page
+- `pnpm exec tsc --noEmit` passes
+- No `as string` casts on LQIP data remain
+
+---
+
+## Phase 2.3: UX Fixes + Contact Form + UI Polish
+
+**Rationale:** User-facing UX improvements and the contact form wiring. These are the changes travelers will notice — sticky mobile CTAs, clickable cards, empty states, and a working contact form. Depends on Phase 2.1 components (InquirySidebar, ListingPageLayout) and Phase 2.2 fixes being in place.
+
+**Requirements covered:** DSGN-03 (continued)
+
+**Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-15 through D-24, D-38 through D-48, D-64 through D-69)
+
+### Scope (Decisions)
+
+**UX Flow Fixes (D-15 to D-22):**
+- Sticky bottom bar CTA on mobile detail pages
+- CTA pre-fill via URL params (`/contact?product=...&type=...`)
+- ProductCard — entire card clickable, remove redundant button
+- Empty states with "Clear filters" on all listing pages
+- Homepage CTA text fixes (broader wording)
+- Blog detail CTA broader framing
+- Contact form description update
+
+**Contact Form (D-23 to D-24):**
+- Wire to email via Resend
+- Server action with validation + success toast
+
+**UI Polish (D-38 to D-48):**
+- Impeccable audit/polish/harden pass
+- Footer privacy/terms placeholder pages
+- Explore page layout fix
+- Blog card heights
+- Testimonial card padding
+- Cruise filter spacing
+- Tour detail price duplication fix
+- Homepage hero alt text i18n
+- TripAdvisor icon fix
+
+**UI/UX Design Improvements (D-64 to D-69):**
+- Fix null/empty data rendering on detail pages
+- Tour card — price to top, highlights instead of description
+- Tour card — show city/region name
+- Auto-expand single-day itinerary
+- Related products section on detail pages
+- Warm header treatment on listing pages
+
+**Phase 2.1 UI Audit Carryover:**
+- Replace raw `text-neutral-900/600/500` with semantic tokens in `error.tsx`, `not-found.tsx` (x2), `loading.tsx`
+- Replace `bg-white` with `bg-background` in `region-cards.tsx` and `map-detail-view.tsx`
+
+
+**Plans:** 3/4 plans executed
+
+Plans:
+- [x] 02.3-01-PLAN.md — ProductCard, EmptyState, ListingPageLayout warm header, tour card improvements, CTA copy fixes, token carryovers
+- [x] 02.3-02-PLAN.md — Contact form Resend wiring + privacy/terms placeholder pages
+- [x] 02.3-03-PLAN.md — StickyMobileCTA, RelatedProducts, detail page null guards, accordion fix, price dedup
+- [x] 02.3-04-PLAN.md — Explore layout fix, blog card heights, testimonial padding, hero alt i18n, icon fixes
+
+### Success Criteria
+- Mobile cruise/tour detail pages show sticky bottom CTA bar with price + "Inquire Now" after scrolling past hero
+- Clicking "Inquire Now" navigates to `/contact?product={slug}&type={cruise|tour}` with product name displayed
+- Contact form submission sends email via Resend and shows success toast
+- ProductCard is fully clickable — no separate "View Details" button
+- Cruise/tour/blog listing pages show friendly empty state when filters return 0 results
+- Footer privacy/terms links navigate to placeholder pages (not dead spans)
+- Tour cards show price near top and city/region name instead of "1 destinations"
+- Cruise detail pages with null reviews/price hide those sections instead of showing broken text
+- Each detail page shows 3 related products at the bottom
+- `pnpm exec tsc --noEmit` passes
+- All pages render correctly at 390px mobile (visual check)
 
 ---
 
@@ -323,11 +500,11 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 | INFR-04 | 1 | 01-03 |
 | REPO-01 | 2 | 02-01 |
 | REPO-02 | 2 | 02-01 |
-| DSGN-01 | 2 | 02-02 |
-| DSGN-02 | 2 | 02-02 |
-| DSGN-03 | 2 | 02-03 |
+| DSGN-01 | 2, 2.1 | 02-02, 2.1 |
+| DSGN-02 | 2, 2.1 | 02-02, 2.1 |
+| DSGN-03 | 2, 2.3 | 02-03, 2.3 |
 | DSGN-04 | 2 | 02-04 |
-| DSGN-06 | 2 | 02-02 |
+| DSGN-06 | 2, 2.1 | 02-02, 2.1 |
 | EXPL-01 | 3 | 3.1 |
 | EXPL-02 | 3 | 3.2 |
 | EXPL-03 | 3 | 3.3 |
@@ -347,6 +524,9 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 0. **Code quality sweep first (Phase 0)** — Fix bugs and clean up the codebase before adding CI gates. Phase 1's pipeline starts green, and all subsequent phases build on clean foundations.
 1. **CI/CD second (Phase 1)** — Gate prevents regressions in all subsequent high-velocity phases. The 404 page is a quick win.
 2. **Repositioning + design third (Phase 2)** — Brand identity and visual consistency must be correct before new pages/features launch. Polish woven in early so it benefits all later phases.
+2.1. **Component foundation (Phase 2.1)** — Extract shared components and normalize design tokens before touching individual pages. Reduces blast radius of all subsequent fixes.
+2.2. **SEO + performance (Phase 2.2)** — Non-visual fixes verifiable with automated tools. Depends on 2.1 components for consistent page structure.
+2.3. **UX + contact form (Phase 2.3)** — User-facing changes travelers will notice. Depends on 2.1 components and 2.2 fixes being in place.
 3. **Explore map fourth (Phase 3)** — Already in progress on the active branch. Completing it prevents branch staleness and merges a foundational discovery feature.
 4. **Product enhancements fifth (Phase 4)** — Self-contained CMS + UI additions. Builds on stable pages from Phases 0-3.
 5. **Content sourcing sixth (Phase 5)** — Ingest new tours/destinations from external source. Schema is stable after Phase 4. Details TBD when user provides source.

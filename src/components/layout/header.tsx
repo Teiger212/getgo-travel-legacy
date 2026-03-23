@@ -33,13 +33,22 @@ export function Header() {
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
   useEffect(() => {
+    let rafId: number | null = null
+
     function handleScroll() {
-      setScrolled(window.scrollY > 10)
+      if (rafId !== null) return
+      rafId = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 10)
+        rafId = null
+      })
     }
 
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   const handleMobileNavChange = useCallback((open: boolean) => {
@@ -51,19 +60,15 @@ export function Header() {
       className={cn(
         "fixed top-0 right-0 left-0 z-50 transition-[background-color,box-shadow] duration-300",
         scrolled
-          ? "bg-white/95 shadow-sm backdrop-blur-sm"
+          ? "bg-background/95 shadow-sm backdrop-blur-sm"
           : variant === "transparent"
             ? "bg-transparent"
-            : "bg-white",
+            : "bg-background",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link
-          href="/"
-          aria-label="GetGo Travel — home"
-          className="relative flex items-center"
-        >
+        <Link href="/" aria-label="GetGo Travel — home" className="relative flex items-center">
           {/* Dark logo — visible in solid header state */}
           <Image
             src="/images/logo-placeholder.png"
@@ -82,7 +87,6 @@ export function Header() {
             alt=""
             width={140}
             height={36}
-            priority
             aria-hidden="true"
             className={cn(
               "absolute left-0 top-0 h-9 w-auto object-contain transition-opacity duration-300",
@@ -130,11 +134,7 @@ export function Header() {
           <LanguageSwitcher isTransparent={isTransparent} />
 
           {/* Contact CTA (desktop) */}
-          <Button
-            asChild
-            size="sm"
-            className="hidden bg-golden-hour text-white hover:bg-golden-hour/90 md:inline-flex"
-          >
+          <Button asChild size="sm" variant="golden-hour" className="hidden md:inline-flex">
             <Link href="/contact">{t("talkToUs")}</Link>
           </Button>
 

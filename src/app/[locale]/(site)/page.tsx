@@ -1,24 +1,21 @@
-import { Anchor, BadgeDollarSign, Clock, Headset, MapPin, ShieldCheck, Star } from "lucide-react"
+import { BadgeDollarSign, Headset, MapPin, ShieldCheck, Star } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
-import { Badge } from "@/components/ui/badge"
+import { CtaSection } from "@/components/shared/cta-section"
+import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { SectionHeader } from "@/components/shared/section-header"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
+import { getLqip } from "@/lib/utils"
+import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import {
@@ -173,7 +170,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
 
   const t = await getTranslations("home")
-  const tc = await getTranslations("common")
 
   const [sanityFeaturedCruises, sanityTestimonials, siteSettings] = await Promise.all([
     sanityFetch<SanityCruise[]>({
@@ -199,6 +195,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
   const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
 
+  const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) => ({
+    name: cruise.name,
+    slug: cruise.slug,
+    imageUrl:
+      isSanityConfigured && "mainImage" in cruise && cruise.mainImage
+        ? urlFor(cruise.mainImage).width(600).height(450).quality(80).auto("format").url()
+        : "/images/cruise-placeholder.jpg",
+    lqip: getLqip(cruise),
+    duration: cruise.duration,
+    price: cruise.price,
+    rating: cruise.rating,
+    reviewCount: cruise.reviewCount,
+    description: cruise.description,
+    badge: cruise.badge,
+  }))
+
   return (
     <main className="-mt-16">
       <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
@@ -217,7 +229,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   .url()
               : "/images/hero-fallback.jpg"
           }
-          alt="Ha Long Bay limestone karsts at sunset"
+          alt={t("heroImageAlt")}
           fill
           className="object-cover"
           priority
@@ -251,73 +263,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Featured Cruises */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("popularCruisesTitle")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("popularCruisesDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("popularCruisesTitle")}
+            subtitle={t("popularCruisesDescription")}
+            centered
+          />
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredCruises.map((cruise, i) => (
+            {featuredCruiseCards.map((cruise) => (
               <StaggerItem key={cruise.slug}>
-                <Card className="flex flex-col overflow-hidden pt-0 h-full">
-                  <div className="relative aspect-[16/10] bg-neutral-200">
-                    {"mainImage" in cruise && cruise.mainImage ? (
-                      <Image
-                        src={urlFor(cruise.mainImage)
-                          .width(600)
-                          .height(450)
-                          .quality(80)
-                          .auto("format")
-                          .url()}
-                        alt={cruise.name}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        priority={i === 0}
-                        {...("lqip" in cruise && cruise.lqip
-                          ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string }
-                          : {})}
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-sm text-neutral-400">
-                        <Anchor className="mr-2 size-5" />
-                        {tc("cruisePhoto")}
-                      </div>
-                    )}
-                    {cruise.badge && (
-                      <Badge className="absolute top-3 left-3">{cruise.badge}</Badge>
-                    )}
-                  </div>
-                  <CardHeader>
-                    <CardTitle className="text-lg">{cruise.name}</CardTitle>
-                    <CardDescription className="flex items-center gap-3 text-sm">
-                      <span className="flex items-center gap-1">
-                        <Clock className="size-3.5" />
-                        {cruise.duration}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Star className="size-3.5 fill-current text-golden-hour" />
-                        {cruise.rating} ({cruise.reviewCount})
-                      </span>
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-1">
-                    <p className="text-sm leading-relaxed text-neutral-600">{cruise.description}</p>
-                  </CardContent>
-                  <CardFooter className="flex items-center justify-between">
-                    <div>
-                      <span className="text-sm text-neutral-500">{tc("from")} </span>
-                      <span className="text-xl font-bold text-neutral-900">${cruise.price}</span>
-                      <span className="text-sm text-neutral-500"> {tc("perGuest")}</span>
-                    </div>
-                    <Button variant="outline" size="sm" asChild>
-                      <Link href={`/cruises/${cruise.slug}`}>{tc("viewDetails")}</Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
+                <ProductCard item={cruise} href="/cruises" />
               </StaggerItem>
             ))}
           </StaggerChildren>
@@ -332,14 +286,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Why Choose Us */}
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("whyChooseTitle")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("whyChooseDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("whyChooseTitle")}
+            subtitle={t("whyChooseDescription")}
+            centered
+          />
           <StaggerChildren
             staggerDelay={0.15}
             className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
@@ -351,8 +302,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
                     <Icon className="size-6 text-primary" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-neutral-900">{usp.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">{usp.description}</p>
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">{usp.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {usp.description}
+                  </p>
                 </StaggerItem>
               )
             })}
@@ -363,32 +316,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Testimonials */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("testimonialsTitle")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("testimonialsDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("testimonialsTitle")}
+            subtitle={t("testimonialsDescription")}
+            centered
+          />
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((testimonial) => (
               <StaggerItem key={testimonial.name}>
                 <Card className="bg-warm-sand h-full">
-                  <CardContent>
+                  <CardContent className="pt-6">
                     <div className="flex gap-0.5">
                       {Array.from({ length: testimonial.rating }).map((_, i) => (
-                        <Star key={i} className="size-4 fill-current text-golden-hour" />
+                        <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />
                       ))}
                     </div>
-                    <blockquote className="mt-4 text-sm leading-relaxed text-neutral-700">
+                    <blockquote className="mt-4 text-sm leading-relaxed text-foreground">
                       &ldquo;{testimonial.text}&rdquo;
                     </blockquote>
                   </CardContent>
                   <CardFooter>
                     <div>
-                      <p className="text-sm font-semibold text-neutral-900">{testimonial.name}</p>
-                      <p className="text-xs text-neutral-500">{testimonial.location}</p>
+                      <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
+                      <p className="text-xs text-muted-foreground">{testimonial.location}</p>
                     </div>
                   </CardFooter>
                 </Card>
@@ -418,22 +368,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 sm:py-24">
-        <FadeIn direction="up" className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-            {t("ctaTitle")}
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">{t("ctaDescription")}</p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button size="lg" asChild>
-              <Link href="/cruises">{t("findYourCruise")}</Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link href="/contact">{t("talkToOurTeam")}</Link>
-            </Button>
-          </div>
-        </FadeIn>
-      </section>
+      <CtaSection
+        title={t("ctaTitle")}
+        subtitle={t("ctaDescription")}
+        primaryLabel={t("exploreCruises")}
+        primaryHref="/cruises"
+        secondaryLabel={t("watchOurStory")}
+        secondaryHref="/about"
+      />
     </main>
   )
 }

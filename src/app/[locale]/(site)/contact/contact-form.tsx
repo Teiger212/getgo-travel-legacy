@@ -1,0 +1,126 @@
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Loader2 } from "lucide-react"
+import { useSearchParams } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { useTransition } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
+import { sendContactEmail } from "@/app/actions/contact"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
+
+export function ContactForm() {
+  const t = useTranslations("contact")
+  const searchParams = useSearchParams()
+  const product = searchParams.get("product")
+  const type = searchParams.get("type")
+
+  const [isPending, startTransition] = useTransition()
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      product: product ?? undefined,
+      type: type ?? undefined,
+    },
+  })
+
+  function onSubmit(data: ContactFormData) {
+    startTransition(async () => {
+      const result = await sendContactEmail(data)
+      if (result.success) {
+        toast.success("Message sent! We'll be in touch within 24 hours.")
+        reset()
+      } else {
+        toast.error("Something went wrong. Please try again or email us directly.")
+      }
+    })
+  }
+
+  return (
+    <form className="space-y-6" noValidate onSubmit={handleSubmit(onSubmit)}>
+      {product && (
+        <div className="bg-muted rounded-lg p-4 mb-6">
+          <p className="text-sm font-medium">
+            You&apos;re inquiring about: <span className="font-semibold">{product}</span>
+          </p>
+        </div>
+      )}
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="name">{t("fullName")}</Label>
+          <Input
+            id="name"
+            placeholder={t("namePlaceholder")}
+            autoComplete="name"
+            {...register("name")}
+          />
+          {errors.name && <p className="text-destructive text-sm mt-1">{errors.name.message}</p>}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="email">{t("email")}</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder={t("emailPlaceholder")}
+            autoComplete="email"
+            {...register("email")}
+          />
+          {errors.email && <p className="text-destructive text-sm mt-1">{errors.email.message}</p>}
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="phone">
+          {t("phoneWhatsApp")} <span className="text-muted-foreground">({t("optional")})</span>
+        </Label>
+        <Input
+          id="phone"
+          type="tel"
+          placeholder={t("phonePlaceholder")}
+          autoComplete="tel"
+          {...register("phone")}
+        />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="message">{t("message")}</Label>
+        <Textarea
+          id="message"
+          placeholder={t("messagePlaceholder")}
+          className="min-h-32"
+          {...register("message")}
+        />
+        {errors.message && (
+          <p className="text-destructive text-sm mt-1">{errors.message.message}</p>
+        )}
+      </div>
+
+      {/* Hidden fields for product context */}
+      <input type="hidden" {...register("product")} />
+      <input type="hidden" {...register("type")} />
+
+      <Button type="submit" size="lg" disabled={isPending}>
+        {isPending ? (
+          <>
+            <Loader2 className="size-4 animate-spin mr-2" />
+            Sending...
+          </>
+        ) : (
+          t("sendMessage")
+        )}
+      </Button>
+    </form>
+  )
+}

@@ -15,10 +15,10 @@ export default function NotFound() {
         <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-neutral-100">
           <Compass className="size-8 text-neutral-400" />
         </div>
-        <h1 className="mt-6 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+        <h1 className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           You&apos;ve Drifted Off Course
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-neutral-600">
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
           The page you are looking for does not exist — it may have been moved or the link might be
           outdated. Let us help you find your way back to the bay.
         </p>

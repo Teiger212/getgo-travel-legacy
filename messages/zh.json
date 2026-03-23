@@ -11,6 +11,7 @@
   },
   "home": {
     "heroHeadlineFallback": "在翡翠般的碧水中醒来，石灰岩峰峦尽收眼底",
+    "heroImageAlt": "越南下龙湾风景",
     "heroSubheadlineFallback": "游轮、旅行团和体验遍布越南——由当地人精心挑选。",
     "exploreCruises": "探索邮轮",
     "watchOurStory": "观看我们的故事",
@@ -36,7 +37,11 @@
     "getgoTravel": "GetGo Travel",
     "allRightsReserved": "版权所有。",
     "reviews": "条评价",
-    "verified": "已认证"
+    "verified": "已认证",
+    "emptyStateBody": "Try adjusting your filters to see more options.",
+    "clearFilters": "Clear filters",
+    "youMightAlsoLike": "You Might Also Like",
+    "inquireNow": "Inquire Now"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
@@ -67,7 +72,7 @@
     "filtersAndSort": "筛选与排序",
     "cruisesCount": "{count} 艘邮轮",
     "cruisesFiltered": "{total} 艘邮轮中的 {filtered} 艘",
-    "noResults": "没有符合筛选条件的邮轮，请尝试调整条件。"
+    "noResults": "No matching experiences found"
   },
   "tours": {
     "day": "第",
@@ -107,7 +112,7 @@
     "loadMore": "加载更多线路",
     "loadingMore": "加载中...",
     "showingOf": "显示 {loaded} / {total}",
-    "noResults": "没有符合筛选条件的线路，请尝试调整条件。",
+    "noResults": "No matching experiences found",
     "destinations": "个目的地",
     "tourHighlights": "线路亮点",
     "itinerary": "逐日行程",
@@ -300,5 +305,11 @@
     "viewFullGallery": "查看完整相册",
     "viewImage": "查看第{number}张照片",
     "goToImage": "前往第{number}张照片"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }

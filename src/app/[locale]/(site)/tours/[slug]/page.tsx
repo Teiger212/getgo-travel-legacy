@@ -3,8 +3,12 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
+import { RelatedProducts } from "@/components/shared/related-products"
+import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
   Accordion,
   AccordionContent,
@@ -12,16 +16,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { locales } from "@/i18n/config"
-import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { generateTourJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedTour, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { TOUR_BY_SLUG_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
+import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
 
 export async function generateStaticParams() {
@@ -42,14 +44,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const tour = await sanityFetch<SanityTour | null>({
-    query: TOUR_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["tour"],
-  })
-  if (!tour) return { title: "Tour Not Found" }
+  const tour = await getCachedTour(slug, locale)
+  if (!tour) return { title: "Tour Not Found", robots: { index: false, follow: false } }
 
-  const title = tour.seo?.metaTitle || `${tour.name} | GetGo Travel`
+  const title = tour.seo?.metaTitle || tour.name
   const description = tour.seo?.metaDescription || tour.description
   const canonical =
     locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
@@ -96,11 +94,7 @@ export default async function TourDetailPage({
   const nt = await getTranslations("nav")
   const tc = await getTranslations("common")
 
-  const tour = await sanityFetch<SanityTour | null>({
-    query: TOUR_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["tour"],
-  })
+  const tour = await getCachedTour(slug, locale)
 
   if (!tour) notFound()
 
@@ -111,7 +105,8 @@ export default async function TourDetailPage({
   const mainImageLqip = tour.lqip
 
   return (
-    <main className="py-16 sm:py-24">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
+      <JsonLdScript data={generateTourJsonLd(tour, locale)} scriptKey="tourist-trip-tour" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -144,13 +139,16 @@ export default async function TourDetailPage({
           </div>
         </FadeIn>
 
+        {/* Hero sentinel — StickyMobileCTA observes this to show/hide */}
+        <div id="hero-sentinel" />
+
         {/* Title + Info Bar */}
         <FadeIn direction="up" delay={0.1} className="mt-8">
-          <h1 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {tour.name}
           </h1>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-neutral-600">
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Clock className="size-4" />
               {tour.duration}
@@ -173,17 +171,12 @@ export default async function TourDetailPage({
                 {tour.countries.join(", ")}
               </span>
             )}
-            <span className="flex items-center gap-1.5">
-              <Star className="size-4 fill-golden-hour text-golden-hour" />
-              {tour.rating} ({tour.reviewCount} {tc("reviews")})
-            </span>
-          </div>
-
-          {/* Price */}
-          <div className="mt-6 flex items-baseline gap-2">
-            <span className="text-sm text-neutral-500">{tc("from")}</span>
-            <span className="text-3xl font-bold text-neutral-900">${tour.price}</span>
-            <span className="text-sm text-neutral-500">{tour.priceNote || t("perPerson")}</span>
+            {tour.rating != null && tour.reviewCount != null && tour.reviewCount > 0 && (
+              <span className="flex items-center gap-1.5">
+                <Star className="size-4 fill-golden-hour text-golden-hour" />
+                {tour.rating} ({tour.reviewCount} {tc("reviews")})
+              </span>
+            )}
           </div>
         </FadeIn>
 
@@ -193,20 +186,20 @@ export default async function TourDetailPage({
             {/* Description */}
             {tour.description && (
               <FadeIn direction="up">
-                <p className="text-lg leading-relaxed text-neutral-700">{tour.description}</p>
+                <p className="text-lg leading-relaxed text-foreground">{tour.description}</p>
               </FadeIn>
             )}
 
             {/* Highlights */}
             {tour.highlights && tour.highlights.length > 0 && (
               <FadeIn direction="up">
-                <h2 className="text-2xl font-bold text-neutral-900">{t("tourHighlights")}</h2>
+                <h2 className="text-xl font-semibold text-foreground">{t("tourHighlights")}</h2>
                 <StaggerChildren className="mt-4 grid gap-3 sm:grid-cols-2">
                   {tour.highlights.map((highlight, i) => (
                     <StaggerItem key={i}>
                       <div className="flex items-start gap-3">
                         <Check className="mt-0.5 size-5 shrink-0 text-primary" />
-                        <span className="text-neutral-700">{highlight}</span>
+                        <span className="text-foreground">{highlight}</span>
                       </div>
                     </StaggerItem>
                   ))}
@@ -217,8 +210,15 @@ export default async function TourDetailPage({
             {/* Itinerary */}
             {tour.itinerary && tour.itinerary.length > 0 && (
               <FadeIn direction="up">
-                <h2 className="text-2xl font-bold text-neutral-900">{t("itinerary")}</h2>
-                <Accordion type="single" collapsible className="mt-4">
+                <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="mt-4"
+                  defaultValue={
+                    tour.itinerary.length === 1 ? `day-${tour.itinerary[0].dayNumber}` : undefined
+                  }
+                >
                   {tour.itinerary.map((day) => (
                     <AccordionItem key={day.dayNumber} value={`day-${day.dayNumber}`}>
                       <AccordionTrigger className="text-left">
@@ -231,9 +231,9 @@ export default async function TourDetailPage({
                       </AccordionTrigger>
                       <AccordionContent>
                         {day.description && (
-                          <p className="mb-4 text-neutral-600">{day.description}</p>
+                          <p className="mb-4 text-muted-foreground">{day.description}</p>
                         )}
-                        <div className="flex flex-wrap gap-4 text-sm text-neutral-500">
+                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
                           {day.meals && (
                             <span className="flex items-center gap-1.5">
                               <Utensils className="size-3.5" />
@@ -261,12 +261,12 @@ export default async function TourDetailPage({
                 <div className="grid gap-8 sm:grid-cols-2">
                   {tour.includes && tour.includes.length > 0 && (
                     <div>
-                      <h3 className="text-lg font-semibold text-neutral-900">
+                      <h3 className="text-lg font-semibold text-foreground">
                         {t("whatsIncluded")}
                       </h3>
                       <ul className="mt-3 space-y-2">
                         {tour.includes.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-neutral-700">
+                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                             <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                             {item}
                           </li>
@@ -276,12 +276,12 @@ export default async function TourDetailPage({
                   )}
                   {tour.excludes && tour.excludes.length > 0 && (
                     <div>
-                      <h3 className="text-lg font-semibold text-neutral-900">
+                      <h3 className="text-lg font-semibold text-foreground">
                         {t("whatsNotIncluded")}
                       </h3>
                       <ul className="mt-3 space-y-2">
                         {tour.excludes.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-neutral-700">
+                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                             <X className="mt-0.5 size-4 shrink-0 text-red-500" />
                             {item}
                           </li>
@@ -295,31 +295,34 @@ export default async function TourDetailPage({
           </div>
 
           {/* Sidebar CTA */}
-          <div className="lg:col-span-1">
-            <FadeIn direction="left" delay={0.2}>
-              <Card className="sticky top-24">
-                <CardContent className="space-y-6 pt-6">
-                  <div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-sm text-neutral-500">{tc("from")}</span>
-                      <span className="text-3xl font-bold">${tour.price}</span>
-                    </div>
-                    <p className="mt-1 text-sm text-neutral-500">
-                      {tour.priceNote || t("perPerson")}
-                    </p>
-                  </div>
-
-                  <Button size="lg" className="w-full" asChild>
-                    <Link href="/contact">{t("inquireNow")}</Link>
-                  </Button>
-
-                  <p className="text-center text-xs text-neutral-500">{t("noPaymentRequired")}</p>
-                </CardContent>
-              </Card>
-            </FadeIn>
-          </div>
+          <InquirySidebar
+            price={tour.price}
+            pricePrefix={tc("from")}
+            priceNote={tour.priceNote || t("perPerson")}
+            ctaLabel={t("inquireNow")}
+            ctaHref="/contact"
+            footnote={t("noPaymentRequired")}
+          />
         </div>
+
+        <RelatedProducts
+          type="tour"
+          currentSlug={slug}
+          region={tour.region}
+          locale={locale}
+          heading={tc("youMightAlsoLike")}
+          fromLabel={tc("from")}
+          perGuestLabel={tc("perGuest")}
+        />
       </div>
+
+      <StickyMobileCTA
+        price={tour.price}
+        pricePrefix={tc("from")}
+        priceNote={tour.priceNote || t("perPerson")}
+        ctaLabel={tc("inquireNow")}
+        ctaHref={`/contact?product=${tour.slug}&type=tour`}
+      />
     </main>
   )
 }

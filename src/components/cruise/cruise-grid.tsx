@@ -2,11 +2,13 @@
 
 import { MapPin, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { Suspense } from "react"
+import { Suspense, useCallback } from "react"
+import { EmptyState } from "@/components/shared/empty-state"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { useFilteredCruises } from "@/hooks/use-filtered-cruises"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { CruiseFilters } from "./cruise-filters"
 
 export interface CruiseCardData extends ProductCardData {
@@ -21,16 +23,26 @@ interface CruiseGridProps {
 
 function CruiseGridInner({ cruises }: CruiseGridProps) {
   const ct = useTranslations("cruises")
+  const tc = useTranslations("common")
   const { filtered } = useFilteredCruises(cruises)
+  const router = useRouter()
+  const pathname = usePathname()
+
+  const clearFilters = useCallback(() => {
+    router.replace(pathname, { scroll: false })
+  }, [router, pathname])
 
   return (
     <>
       <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
 
       {filtered.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-lg text-muted-foreground">{ct("noResults")}</p>
-        </div>
+        <EmptyState
+          heading={ct("noResults")}
+          body={tc("emptyStateBody")}
+          clearLabel={tc("clearFilters")}
+          onClearFilters={clearFilters}
+        />
       ) : (
         <StaggerGrid>
           {filtered.map((cruise) => (
@@ -38,6 +50,8 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
               <ProductCard
                 item={cruise}
                 href="/cruises"
+                fromLabel={tc("from")}
+                perGuestLabel={tc("perGuest")}
                 meta={
                   <>
                     {cruise.location && (

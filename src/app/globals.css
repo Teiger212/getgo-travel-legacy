@@ -21,14 +21,6 @@
   --input: oklch(0.917 0.006 247);
   --ring: oklch(0.465 0.1 175);
   --radius: 0.625rem;
-  --sidebar-background: oklch(0.985 0.002 247);
-  --sidebar-foreground: oklch(0.395 0.03 256);
-  --sidebar-primary: oklch(0.465 0.1 175);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.965 0.002 247);
-  --sidebar-accent-foreground: oklch(0.395 0.03 256);
-  --sidebar-border: oklch(0.917 0.006 247);
-  --sidebar-ring: oklch(0.465 0.1 175);
 
   /* Brand tokens */
   --emerald-bay: oklch(0.465 0.1 175);
@@ -58,14 +50,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sidebar-background: var(--sidebar-background);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 
   /* Brand colors */
   --color-emerald-bay: var(--emerald-bay);
@@ -122,17 +106,16 @@ body {
 :lang(ko),
 :lang(ja) {
   font-family:
-    "Plus Jakarta Sans",
-    "Noto Sans SC",
-    "Noto Sans KR",
-    "Noto Sans JP",
-    "Hiragino Sans",
-    "Microsoft YaHei",
-    "Malgun Gothic",
-    sans-serif;
+    "Plus Jakarta Sans", "Noto Sans SC", "Noto Sans KR", "Noto Sans JP", "Hiragino Sans",
+    "Microsoft YaHei", "Malgun Gothic", sans-serif;
 }
 
 /* Korean: prevent mid-syllable line breaks */
 :lang(ko) {
   word-break: keep-all;
+}
+
+/* iOS safe-area inset support for sticky bottom bars */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

@@ -1,13 +1,13 @@
 import { draftMode } from "next/headers"
 import { cache } from "react"
-import type { SanitySiteSettings } from "../types"
+import type { SanityCruise, SanitySiteSettings, SanityTour } from "../types"
 import { client, isSanityConfigured } from "./client"
-import { SITE_SETTINGS_QUERY } from "./queries"
+import { CRUISE_BY_SLUG_QUERY, SITE_SETTINGS_QUERY, TOUR_BY_SLUG_QUERY } from "./queries"
 
 export async function sanityFetch<T>({
   query,
   params = {},
-  revalidate = false,
+  revalidate = 3600,
   tags = [],
 }: {
   query: string
@@ -51,5 +51,21 @@ export const getCachedSiteSettings = cache(async (locale: string) => {
     query: SITE_SETTINGS_QUERY,
     params: { language: locale },
     tags: ["siteSettings"],
+  })
+})
+
+export const getCachedCruise = cache(async (slug: string, locale: string) => {
+  return sanityFetch<SanityCruise | null>({
+    query: CRUISE_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["cruise"],
+  })
+})
+
+export const getCachedTour = cache(async (slug: string, locale: string) => {
+  return sanityFetch<SanityTour | null>({
+    query: TOUR_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["tour"],
   })
 })
