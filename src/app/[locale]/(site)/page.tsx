@@ -325,7 +325,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <CardContent>
                     <div className="flex gap-0.5">
                       {Array.from({ length: testimonial.rating }).map((_, i) => (
-                        <Star key={i} className="size-4 fill-current text-golden-hour" />
+                        <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />
                       ))}
                     </div>
                     <blockquote className="mt-4 text-sm leading-relaxed text-foreground">

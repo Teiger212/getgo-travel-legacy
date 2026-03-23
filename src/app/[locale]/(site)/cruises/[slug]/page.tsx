@@ -210,7 +210,7 @@ export default async function CruiseDetailPage({
                 {cruise.duration}
               </span>
               <span className="flex items-center gap-1">
-                <Star className="size-4 fill-current text-golden-hour" />
+                <Star className="size-4 fill-golden-hour text-golden-hour" />
                 {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
               </span>
               <span className="flex items-center gap-1">

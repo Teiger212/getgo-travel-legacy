@@ -244,7 +244,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 {t("mapPlaceholder")}
               </div>
 
-              <Card className="bg-amber-50/50">
+              <Card className="bg-warm-sand/50">
                 <CardContent className="pt-6">
                   <p className="text-sm font-medium text-foreground">{t("preferToChat")}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>

@@ -51,10 +51,10 @@ export function Header() {
       className={cn(
         "fixed top-0 right-0 left-0 z-50 transition-[background-color,box-shadow] duration-300",
         scrolled
-          ? "bg-white/95 shadow-sm backdrop-blur-sm"
+          ? "bg-background/95 shadow-sm backdrop-blur-sm"
           : variant === "transparent"
             ? "bg-transparent"
-            : "bg-white",
+            : "bg-background",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -133,7 +133,8 @@ export function Header() {
           <Button
             asChild
             size="sm"
-            className="hidden bg-golden-hour text-white hover:bg-golden-hour/90 md:inline-flex"
+            variant="golden-hour"
+            className="hidden md:inline-flex"
           >
             <Link href="/contact">{t("talkToUs")}</Link>
           </Button>
