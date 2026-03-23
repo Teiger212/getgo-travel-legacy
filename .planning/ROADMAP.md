@@ -14,7 +14,7 @@
 | 1 | 3/3 | Complete   | 2026-03-22 |
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Complete |
 | 2.1 | 1/3 | In Progress|  |
-| 2.2 | 1/3 | In Progress|  |
+| 2.2 | 2/3 | In Progress|  |
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Not Started |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
@@ -214,11 +214,11 @@ Plans:
 
 **Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-25 through D-37, D-49 through D-63)
 
-**Plans:** 1/3 plans executed
+**Plans:** 2/3 plans executed
 
 Plans:
 - [ ] 02.2-01-PLAN.md — SEO & structured data (tour JSON-LD, title template, blog staticParams, OG fixes, noindex 404s)
-- [ ] 02.2-02-PLAN.md — Performance (animation SSR fix, sanityFetch revalidate, React.cache, header scroll throttle)
+- [x] 02.2-02-PLAN.md — Performance (animation SSR fix, sanityFetch revalidate, React.cache, header scroll throttle)
 - [x] 02.2-03-PLAN.md — Code quality (sidebar CSS cleanup, revalidate error handling, image keys, Suspense, contact email)
 
 ### Scope (Decisions)
