@@ -63,16 +63,19 @@ export async function generateMetadata({
   const ogImage =
     isSanityConfigured && cruise?.mainImage
       ? urlFor(cruise.mainImage).width(1200).height(630).url()
-      : "/images/og-cruises.jpg"
+      : `${BASE_URL}/images/og-cruises.jpg`
 
-  const title =
-    cruise?.seo?.metaTitle ||
-    (cruise
-      ? `${cruise.name} — ${cruise.duration} | GetGo Travel`
-      : "Ha Long Bay Day Cruise | GetGo Travel")
+  if (!cruise) {
+    return {
+      title: "Ha Long Bay Day Cruise",
+      robots: { index: false, follow: false },
+    }
+  }
+
+  const title = cruise.seo?.metaTitle || `${cruise.name} — ${cruise.duration}`
   const description =
-    cruise?.seo?.metaDescription ||
-    cruise?.description ||
+    cruise.seo?.metaDescription ||
+    cruise.description ||
     "Explore Ha Long Bay with a full-day cruise — kayaking, cave exploration, island beaches, and fresh seafood lunch on board. From $33/guest."
 
   return {

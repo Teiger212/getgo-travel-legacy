@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import {
@@ -18,6 +19,7 @@ import { locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { generateTourJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -47,9 +49,9 @@ export async function generateMetadata({
     params: { slug, language: locale },
     tags: ["tour"],
   })
-  if (!tour) return { title: "Tour Not Found" }
+  if (!tour) return { title: "Tour Not Found", robots: { index: false, follow: false } }
 
-  const title = tour.seo?.metaTitle || `${tour.name} | GetGo Travel`
+  const title = tour.seo?.metaTitle || tour.name
   const description = tour.seo?.metaDescription || tour.description
   const canonical =
     locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
@@ -112,6 +114,7 @@ export default async function TourDetailPage({
 
   return (
     <main className="py-16 sm:py-24">
+      <JsonLdScript data={generateTourJsonLd(tour, locale)} scriptKey="tourist-trip-tour" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
