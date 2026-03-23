@@ -245,6 +245,7 @@ Plan: Not started
 | 260322-v6d | Phase 0 follow-up: Biome warnings + typegen fix | 2026-03-22 | fe0e12d, 65de7c5 | [260322-v6d](./quick/260322-v6d-phase-0-follow-up-fix-biome-warnings-ret/) |
 | 260322-whq | Establish Playwright E2E baseline tests (22 tests) | 2026-03-22 | 21ca49a | [260322-whq](./quick/260322-whq-establish-playwright-e2e-baseline-tests-/) |
 | 260322-wvq | Update README for developer onboarding | 2026-03-22 | 595bb26 | [260322-wvq](./quick/260322-wvq-update-readme-for-developer-onboarding-r/) |
+| 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
 
 ## Continuity Notes
 
@@ -253,6 +254,7 @@ Plan: Not started
 - Blog migration (INFR-01 / Phase 5.1) must be done before blog content volume exceeds ~10 posts — currently low risk.
 - `bestFor` tags (PROD-02) require translations in all 5 locale files — set aside time for translation coordination.
 - Blog detail E2E test skipped (2026-03-23): 0 blog posts → SSG page never pre-rendered → `sanityFetch`'s `draftMode()` call triggers static-to-dynamic error at runtime. Fix tracked as Plan 7.0 in ROADMAP.md. Research: `.planning/quick/260323-blog-static-dynamic/RESEARCH.md`.
+- Contact form client-side validation broken (2026-03-23): `@hookform/resolvers/standard-schema` incompatible with zod v4 (missing `.validate` method). 3 E2E validation tests skipped. Fix: switch to `zodResolver` from `@hookform/resolvers/zod`.
 
 ---
 *STATE.md initialized: 2026-03-22*
