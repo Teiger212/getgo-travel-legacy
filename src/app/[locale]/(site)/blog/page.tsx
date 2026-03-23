@@ -11,8 +11,8 @@ const localeToBcp47: Record<string, string> = {
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { StaggerChildren, StaggerItem } from "@/components/animations"
+import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -115,23 +115,14 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const useSanity = sanityPosts?.length > 0
 
   return (
-    <main className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
-          locale={locale}
-        />
-
-        {/* Header */}
-        <FadeIn direction="up" className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            {t("pageTitle")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
-        </FadeIn>
-
-        {/* Blog Grid */}
-        <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <ListingPageLayout
+      title={t("pageTitle")}
+      description={t("pageDescription")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
+      locale={locale}
+    >
+      {/* Blog Grid */}
+      <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {useSanity
             ? sanityPosts.map((post) => (
                 <StaggerItem key={post._id}>
@@ -237,8 +228,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                   </Card>
                 </StaggerItem>
               ))}
-        </StaggerChildren>
-      </div>
-    </main>
+      </StaggerChildren>
+    </ListingPageLayout>
   )
 }

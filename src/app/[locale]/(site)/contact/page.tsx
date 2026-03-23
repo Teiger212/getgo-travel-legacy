@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
 import { FadeIn } from "@/components/animations"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -156,22 +156,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         priceRange="$$"
         aggregateRating={{ ratingValue: 5.0, ratingCount: 500, bestRating: 5 }}
       />
-      <main className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs
-            items={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
-            locale={locale}
-          />
-
-          {/* Header */}
-          <FadeIn direction="up" className="max-w-3xl">
-            <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-              {t("pageTitle")}
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
-          </FadeIn>
-
-          <div className="mt-12 grid gap-12 lg:grid-cols-3">
+      <ListingPageLayout
+        title={t("pageTitle")}
+        description={t("pageDescription")}
+        breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
+        locale={locale}
+      >
+        <div className="mt-12 grid gap-12 lg:grid-cols-3">
             {/* Contact Form */}
             <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
               <Card>
@@ -261,8 +252,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </Card>
             </FadeIn>
           </div>
-        </div>
-      </main>
+      </ListingPageLayout>
     </>
   )
 }

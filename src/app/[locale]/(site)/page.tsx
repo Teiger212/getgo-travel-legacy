@@ -4,6 +4,7 @@ import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { SectionHeader } from "@/components/shared/section-header"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -251,14 +252,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Featured Cruises */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("popularCruisesTitle")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("popularCruisesDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("popularCruisesTitle")}
+            subtitle={t("popularCruisesDescription")}
+            centered
+          />
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {featuredCruises.map((cruise, i) => (
               <StaggerItem key={cruise.slug}>
@@ -332,14 +330,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Why Choose Us */}
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("whyChooseTitle")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("whyChooseDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("whyChooseTitle")}
+            subtitle={t("whyChooseDescription")}
+            centered
+          />
           <StaggerChildren
             staggerDelay={0.15}
             className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
@@ -363,14 +358,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Testimonials */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("testimonialsTitle")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("testimonialsDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("testimonialsTitle")}
+            subtitle={t("testimonialsDescription")}
+            centered
+          />
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((testimonial) => (
               <StaggerItem key={testimonial.name}>

@@ -1,11 +1,11 @@
 import { Compass, MapPin, Ship } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations"
 import { RegionCards } from "@/components/explore/region-cards"
 import { VietnamMap } from "@/components/explore/vietnam-map"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
+import { SectionHeader } from "@/components/shared/section-header"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
@@ -82,23 +82,14 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
   }))
 
   return (
-    <main className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
-          locale={locale}
-        />
-
-        {/* Hero */}
-        <FadeIn direction="up" className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            {t("pageTitle")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
-        </FadeIn>
-
-        {/* Map Section */}
-        <section className="mt-12">
+    <ListingPageLayout
+      title={t("pageTitle")}
+      description={t("pageDescription")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
+      locale={locale}
+    >
+      {/* Map Section */}
+      <section className="mt-12">
           {/* Desktop: Interactive SVG map */}
           <div className="mt-8 hidden lg:block">
             <VietnamMap />
@@ -114,17 +105,11 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         {featuredCruises.length > 0 && (
           <section className="mt-20">
             <div className="flex items-center justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-emerald-bay">
-                  <Ship className="size-5" />
-                  <span className="text-sm font-semibold uppercase tracking-wide">
-                    {t("cruisesLabel")}
-                  </span>
-                </div>
-                <h2 className="mt-1 text-3xl font-bold text-neutral-900 sm:text-4xl">
-                  {t("featuredCruises")}
-                </h2>
-              </div>
+              <SectionHeader
+                title={t("featuredCruises")}
+                label={t("cruisesLabel")}
+                icon={<Ship className="size-5" />}
+              />
               <Link
                 href="/cruises"
                 className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
@@ -144,17 +129,11 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         {featuredTours.length > 0 && (
           <section className="mt-20">
             <div className="flex items-center justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-emerald-bay">
-                  <Compass className="size-5" />
-                  <span className="text-sm font-semibold uppercase tracking-wide">
-                    {t("toursLabel")}
-                  </span>
-                </div>
-                <h2 className="mt-1 text-3xl font-bold text-neutral-900 sm:text-4xl">
-                  {t("featuredTours")}
-                </h2>
-              </div>
+              <SectionHeader
+                title={t("featuredTours")}
+                label={t("toursLabel")}
+                icon={<Compass className="size-5" />}
+              />
               <Link href="/tours" className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80">
                 {t("viewAll")}
               </Link>
@@ -180,8 +159,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
               <Link href="/tours">{t("ctaTours")}</Link>
             </Button>
           </div>
-        </section>
-      </div>
-    </main>
+      </section>
+    </ListingPageLayout>
   )
 }

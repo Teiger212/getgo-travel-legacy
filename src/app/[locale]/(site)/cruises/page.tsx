@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -61,24 +60,14 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
   }))
 
   return (
-    <main className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
-          locale={locale}
-        />
-
-        {/* Page Header */}
-        <FadeIn direction="up" className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-            {t("pageTitle")}
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
-        </FadeIn>
-
-        {/* Cruise Grid with Filters */}
-        <CruiseGrid cruises={cruiseCards} />
-      </div>
-    </main>
+    <ListingPageLayout
+      title={t("pageTitle")}
+      description={t("pageDescription")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
+      locale={locale}
+    >
+      {/* Cruise Grid with Filters */}
+      <CruiseGrid cruises={cruiseCards} />
+    </ListingPageLayout>
   )
 }

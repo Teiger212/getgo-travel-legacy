@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { SectionHeader } from "@/components/shared/section-header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
@@ -169,9 +170,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <FadeIn direction="right">
-              <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-                {t("ourStory")}
-              </h2>
+              <SectionHeader title={t("ourStory")} />
               <div className="mt-6 space-y-4 text-neutral-600 leading-relaxed">
                 <p>{t("storyParagraph1")}</p>
                 <p>{t("storyParagraph2")}</p>
@@ -229,14 +228,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* Values */}
       <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("whatWeBelieve")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("whatWeBelieveDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("whatWeBelieve")}
+            subtitle={t("whatWeBelieveDescription")}
+            centered
+          />
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2">
             {usps
               ? usps.map((usp) => {
@@ -279,14 +275,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* Team */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
-              {t("meetTheTeam")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-neutral-600">
-              {t("meetTheTeamDescription")}
-            </p>
-          </FadeIn>
+          <SectionHeader
+            title={t("meetTheTeam")}
+            subtitle={t("meetTheTeamDescription")}
+            centered
+          />
           <StaggerChildren
             staggerDelay={0.15}
             className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
