@@ -111,7 +111,7 @@ export function ContactForm() {
       <input type="hidden" {...register("product")} />
       <input type="hidden" {...register("type")} />
 
-      <Button type="submit" size="lg" disabled={isPending}>
+      <Button type="submit" size="lg" disabled={isPending} className="w-full sm:w-auto">
         {isPending ? (
           <>
             <Loader2 className="size-4 animate-spin mr-2" />

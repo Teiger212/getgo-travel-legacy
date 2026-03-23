@@ -42,7 +42,7 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <Link href={`${href}/${item.slug}`} className="group block h-full">
-      <Card className="h-full overflow-hidden pt-0 transition-shadow hover:shadow-lg motion-safe:hover:-translate-y-0.5">
+      <Card className="h-full overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
             src={item.imageUrl}
@@ -93,11 +93,11 @@ export function ProductCard({
           ) : (
             <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
           )}
-          <div className="flex items-center justify-between">
+          <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
             <div>
-              <span className="text-sm text-muted-foreground">{fromLabel} </span>
-              <span className="text-xl font-bold">${item.price}</span>
-              <span className="text-sm text-muted-foreground"> {perGuestLabel}</span>
+              <span className="text-xs text-muted-foreground">{fromLabel} </span>
+              <span className="text-xl font-bold text-foreground">${item.price}</span>
+              <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
             </div>
           </div>
         </CardContent>

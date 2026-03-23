@@ -65,7 +65,7 @@ export function DetailView({
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+        className="mb-6 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -258,7 +258,7 @@ function RegionCard({
   return (
     <Link
       href={region.href}
-      className={`group flex items-start gap-5 rounded-xl border p-5 transition-all duration-200 ${
+      className={`group flex flex-col items-start gap-4 rounded-xl border p-4 transition-all duration-200 sm:flex-row sm:gap-5 sm:p-5 ${
         isHighlighted
           ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md"
           : "border-neutral-200 bg-background hover:border-emerald-bay/20 hover:bg-emerald-bay/5 hover:shadow-sm"
@@ -272,11 +272,11 @@ function RegionCard({
           alt=""
           width={120}
           height={120}
-          className="flex-shrink-0 rounded-lg object-cover"
+          className="h-20 w-20 flex-shrink-0 rounded-lg object-cover sm:h-[120px] sm:w-[120px]"
         />
       ) : (
         <div
-          className="h-[120px] w-[120px] flex-shrink-0 rounded-lg"
+          className="h-20 w-20 flex-shrink-0 rounded-lg sm:h-[120px] sm:w-[120px]"
           style={{ backgroundColor: colors.fill }}
         />
       )}

@@ -148,7 +148,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
 
       {/* Hero */}
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
@@ -166,9 +166,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Story */}
-      <section className="bg-neutral-50 py-16 sm:py-24">
+      <section className="bg-neutral-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <FadeIn direction="right">
               <SectionHeader title={t("ourStory")} />
               <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
@@ -209,16 +209,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Trust Stats */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-14 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <StaggerChildren
             staggerDelay={0.15}
-            className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4"
+            className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
           >
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <p className="text-4xl font-bold text-foreground">{stat.value}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+                <p className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">{stat.value}</p>
+                <p className="mt-1.5 text-sm font-medium text-muted-foreground">{stat.label}</p>
               </StaggerItem>
             ))}
           </StaggerChildren>
@@ -226,14 +226,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Values */}
-      <section className="bg-neutral-50 py-16 sm:py-24">
+      <section className="bg-neutral-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title={t("whatWeBelieve")}
             subtitle={t("whatWeBelieveDescription")}
             centered
           />
-          <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2">
+          <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:gap-8">
             {usps
               ? usps.map((usp) => {
                   const Icon = getIcon(usp.icon)
@@ -273,12 +273,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Team */}
-      <section className="py-16 sm:py-24">
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader title={t("meetTheTeam")} subtitle={t("meetTheTeamDescription")} centered />
           <StaggerChildren
             staggerDelay={0.15}
-            className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
           >
             {team
               ? team.map((member) => (

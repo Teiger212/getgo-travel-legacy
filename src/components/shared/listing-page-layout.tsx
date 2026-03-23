@@ -24,7 +24,7 @@ export function ListingPageLayout({
   headerClassName,
 }: ListingPageLayoutProps) {
   return (
-    <main className={cn("py-16 sm:py-24", className)}>
+    <main className={cn("py-16 sm:py-20", className)}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} locale={locale} />
 
@@ -34,7 +34,9 @@ export function ListingPageLayout({
               <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
                 {title}
               </h1>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{description}</p>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground sm:mt-5">
+                {description}
+              </p>
             </FadeIn>
           </div>
         ) : (
@@ -42,7 +44,9 @@ export function ListingPageLayout({
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               {title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{description}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground sm:mt-5">
+              {description}
+            </p>
           </FadeIn>
         )}
 

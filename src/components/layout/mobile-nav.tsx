@@ -25,7 +25,9 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const pathname = usePathname()
   const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
 
-  const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
+  const links = navLinks
+    .filter((link) => link.href !== "/contact")
+    .map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

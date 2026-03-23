@@ -35,12 +35,12 @@ function FooterLinkGroup({
       <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-jade-mist">
         {title}
       </h3>
-      <ul className="space-y-3">
+      <ul className="space-y-1">
         {links.map((link) => (
           <li key={link.href + link.label}>
             <Link
               href={link.href}
-              className="text-sm text-white/70 transition-colors hover:text-white"
+              className="inline-block py-1.5 text-sm text-white/70 transition-colors hover:text-white"
             >
               {link.label}
             </Link>
@@ -81,9 +81,9 @@ export async function Footer() {
 
   return (
     <footer className="bg-midnight-karst text-white" role="contentinfo">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
         {/* Main footer grid */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-12">
           <FooterLinkGroup title={t("company")} links={companyLinks} />
           <FooterLinkGroup title={t("cruises")} links={cruiseLinks} />
           <FooterLinkGroup title={t("tours")} links={tourLinks} />
@@ -94,11 +94,11 @@ export async function Footer() {
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-jade-mist">
               {t("contact")}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               <li>
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-2 py-1.5 text-sm text-white/70 transition-colors hover:text-white"
                 >
                   <Mail className="size-4 shrink-0" aria-hidden="true" />
                   {contactEmail}
@@ -107,14 +107,14 @@ export async function Footer() {
               <li>
                 <a
                   href={`tel:${contactPhone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-2 py-1.5 text-sm text-white/70 transition-colors hover:text-white"
                 >
                   <Phone className="size-4 shrink-0" aria-hidden="true" />
                   {contactPhone}
                 </a>
               </li>
               <li>
-                <span className="flex items-start gap-2 text-sm text-white/70">
+                <span className="flex items-start gap-2 py-1.5 text-sm text-white/70">
                   <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   {officeAddress}
                 </span>
@@ -148,14 +148,14 @@ export async function Footer() {
             <p className="text-sm text-white/50">
               &copy; {currentYear} GetGo Travel. {tc("allRightsReserved")}
             </p>
-            <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
-              <Link href="/privacy" className="transition-colors hover:text-white">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/50">
+              <Link href="/privacy" className="py-1 transition-colors hover:text-white">
                 {t("privacyPolicy")}
               </Link>
-              <Link href="/terms" className="transition-colors hover:text-white">
+              <Link href="/terms" className="py-1 transition-colors hover:text-white">
                 {t("termsOfService")}
               </Link>
-              <span>{t("vnatLicense")}</span>
+              <span className="py-1">{t("vnatLicense")}</span>
             </div>
           </div>
         </div>

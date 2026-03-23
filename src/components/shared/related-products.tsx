@@ -77,9 +77,9 @@ export async function RelatedProducts({
   if (products.length === 0) return null
 
   return (
-    <section className="mt-16 border-t pt-12">
-      <h2 className="mb-8 text-2xl font-bold sm:text-3xl">{heading}</h2>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="mt-20 border-t pt-14">
+      <h2 className="mb-10 text-2xl font-bold tracking-tight sm:text-3xl">{heading}</h2>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {products.map((p) => (
           <ProductCard
             key={p.slug}
