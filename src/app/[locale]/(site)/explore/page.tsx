@@ -9,6 +9,7 @@ import { ProductCard, type ProductCardData } from "@/components/shared/product-c
 import { SectionHeader } from "@/components/shared/section-header"
 import { Link } from "@/i18n/navigation"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -57,7 +58,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       isSanityConfigured && c.mainImage
         ? urlFor(c.mainImage).width(800).height(450).auto("format").quality(80).url()
         : "/images/cruise-placeholder.jpg",
-    lqip: "lqip" in c ? (c.lqip as string | undefined) : undefined,
+    lqip: getLqip(c),
     duration: c.duration,
     price: c.price,
     rating: c.rating,
@@ -73,7 +74,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       isSanityConfigured && tour.mainImage
         ? urlFor(tour.mainImage).width(800).height(450).auto("format").quality(80).url()
         : "/images/tour-placeholder.jpg",
-    lqip: tour.lqip as string,
+    lqip: getLqip(tour),
     duration: tour.duration,
     price: tour.price,
     rating: tour.rating,

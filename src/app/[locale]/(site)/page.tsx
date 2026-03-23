@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
+import { getLqip } from "@/lib/utils"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
@@ -201,7 +202,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       isSanityConfigured && "mainImage" in cruise && cruise.mainImage
         ? urlFor(cruise.mainImage).width(600).height(450).quality(80).auto("format").url()
         : "/images/cruise-placeholder.jpg",
-    lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
+    lqip: getLqip(cruise),
     duration: cruise.duration,
     price: cruise.price,
     rating: cruise.rating,

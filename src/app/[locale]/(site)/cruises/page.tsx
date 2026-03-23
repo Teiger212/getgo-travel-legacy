@@ -5,6 +5,7 @@ import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -48,7 +49,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
       isSanityConfigured && "mainImage" in cruise && cruise.mainImage
         ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
         : "/images/cruise-placeholder.jpg",
-    lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
+    lqip: getLqip(cruise),
     duration: cruise.duration,
     price: cruise.price,
     rating: cruise.rating,

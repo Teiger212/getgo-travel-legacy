@@ -22,6 +22,7 @@ import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { routing } from "@/i18n/routing"
 import { BASE_URL } from "@/lib/constants"
+import { getLqip } from "@/lib/utils"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { generateTourProductJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -148,7 +149,7 @@ export default async function CruiseDetailPage({
                   .quality(85)
                   .url(),
                 alt: cruise.name,
-                lqip: "lqip" in cruise ? (cruise.lqip as string | undefined) : undefined,
+                lqip: getLqip(cruise),
               })
             }
 
@@ -157,7 +158,7 @@ export default async function CruiseDetailPage({
                 galleryImages.push({
                   url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
                   alt: cruise.name,
-                  lqip: "lqip" in img && img.lqip ? (img.lqip as string) : undefined,
+                  lqip: getLqip(img),
                 })
               }
             }
