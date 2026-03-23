@@ -229,7 +229,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   .url()
               : "/images/hero-fallback.jpg"
           }
-          alt="Ha Long Bay limestone karsts at sunset"
+          alt={t("heroImageAlt")}
           fill
           className="object-cover"
           priority
@@ -323,7 +323,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {testimonials.map((testimonial) => (
               <StaggerItem key={testimonial.name}>
                 <Card className="bg-warm-sand h-full">
-                  <CardContent>
+                  <CardContent className="pt-6">
                     <div className="flex gap-0.5">
                       {Array.from({ length: testimonial.rating }).map((_, i) => (
                         <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />

@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
+import { Award, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
@@ -20,7 +20,7 @@ const socialIconMap: Record<string, typeof Facebook> = {
   Facebook,
   Instagram,
   YouTube: Youtube,
-  TripAdvisor: MapPin,
+  TripAdvisor: Award,
 }
 
 function FooterLinkGroup({
