@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
@@ -76,8 +77,10 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
           <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("pageDescription")}</p>
         </FadeIn>
 
-        {/* Cruise Grid with Filters */}
-        <CruiseGrid cruises={cruiseCards} />
+        {/* Cruise Grid with Filters — Suspense boundary required for useSearchParams() in CruiseFilters */}
+        <Suspense>
+          <CruiseGrid cruises={cruiseCards} />
+        </Suspense>
       </div>
     </main>
   )
