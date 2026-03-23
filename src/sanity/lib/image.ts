@@ -8,5 +8,6 @@ export function urlFor(source: any) {
   if (!builder) {
     throw new Error("Sanity client not configured — cannot build image URLs")
   }
-  return builder.image(source)
+  // Enforce format and quality defaults on every call to prevent drift
+  return builder.image(source).auto("format").quality(80)
 }

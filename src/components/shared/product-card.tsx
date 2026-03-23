@@ -37,7 +37,7 @@ export function ProductCard({ item, href, meta }: ProductCardProps) {
   const t = useTranslations("common")
 
   return (
-    <Card className="group h-full overflow-hidden pt-0 transition-shadow hover:shadow-lg">
+    <Card className="group h-full overflow-hidden pt-0 transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={item.imageUrl}
@@ -62,7 +62,7 @@ export function ProductCard({ item, href, meta }: ProductCardProps) {
           </span>
           {item.rating != null && (
             <span className="flex items-center gap-1">
-              <Star className="size-3.5 fill-amber-500 text-amber-500" />
+              <Star className="size-3.5 fill-golden-hour text-golden-hour" />
               {item.rating}
               {item.reviewCount != null && ` (${item.reviewCount})`}
             </span>

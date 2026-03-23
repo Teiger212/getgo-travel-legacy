@@ -210,7 +210,7 @@ export default async function CruiseDetailPage({
                 {cruise.duration}
               </span>
               <span className="flex items-center gap-1">
-                <Star className="size-4 fill-current text-amber-500" />
+                <Star className="size-4 fill-current text-golden-hour" />
                 {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
               </span>
               <span className="flex items-center gap-1">
@@ -345,7 +345,7 @@ export default async function CruiseDetailPage({
 
           {/* Booking Sidebar */}
           <FadeIn direction="up" delay={0.2} className="lg:col-span-1">
-            <Card className="sticky top-8">
+            <Card className="sticky top-20">
               <CardHeader>
                 <CardTitle className="text-2xl">
                   {tc("from")} ${cruise.price}

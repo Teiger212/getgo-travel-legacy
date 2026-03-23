@@ -262,8 +262,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {featuredCruises.map((cruise, i) => (
               <StaggerItem key={cruise.slug}>
-                <Card className="flex flex-col overflow-hidden pt-0 gap-0 h-full">
-                  <div className="relative aspect-[4/3] bg-neutral-200">
+                <Card className="flex flex-col overflow-hidden pt-0 h-full">
+                  <div className="relative aspect-[16/10] bg-neutral-200">
                     {"mainImage" in cruise && cruise.mainImage ? (
                       <Image
                         src={urlFor(cruise.mainImage)
@@ -276,7 +276,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         fill
                         className="object-cover"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        priority={i < 3}
+                        priority={i === 0}
                         {...("lqip" in cruise && cruise.lqip
                           ? { placeholder: "blur" as const, blurDataURL: cruise.lqip as string }
                           : {})}
@@ -291,7 +291,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       <Badge className="absolute top-3 left-3">{cruise.badge}</Badge>
                     )}
                   </div>
-                  <CardHeader className="mt-4">
+                  <CardHeader>
                     <CardTitle className="text-lg">{cruise.name}</CardTitle>
                     <CardDescription className="flex items-center gap-3 text-sm">
                       <span className="flex items-center gap-1">
@@ -299,7 +299,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         {cruise.duration}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Star className="size-3.5 fill-current text-amber-500" />
+                        <Star className="size-3.5 fill-current text-golden-hour" />
                         {cruise.rating} ({cruise.reviewCount})
                       </span>
                     </CardDescription>
@@ -342,7 +342,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </FadeIn>
           <StaggerChildren
             staggerDelay={0.15}
-            className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
           >
             {usps.map((usp) => {
               const Icon = getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
@@ -374,11 +374,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((testimonial) => (
               <StaggerItem key={testimonial.name}>
-                <Card className="bg-amber-50/50 h-full">
+                <Card className="bg-warm-sand h-full">
                   <CardContent>
                     <div className="flex gap-0.5">
                       {Array.from({ length: testimonial.rating }).map((_, i) => (
-                        <Star key={i} className="size-4 fill-current text-amber-500" />
+                        <Star key={i} className="size-4 fill-current text-golden-hour" />
                       ))}
                     </div>
                     <blockquote className="mt-4 text-sm leading-relaxed text-neutral-700">
@@ -399,8 +399,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Stats */}
+      {/* bg-neutral-900 intentional: high contrast for stats, not midnight-karst */}
       <section className="bg-neutral-900 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">Our Track Record</h2>
           <StaggerChildren
             staggerDelay={0.15}
             className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4"

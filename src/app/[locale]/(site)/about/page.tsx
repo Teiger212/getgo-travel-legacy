@@ -169,7 +169,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <FadeIn direction="right">
-              <h2 className="text-3xl font-bold tracking-tight text-neutral-900">
+              <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
                 {t("ourStory")}
               </h2>
               <div className="mt-6 space-y-4 text-neutral-600 leading-relaxed">

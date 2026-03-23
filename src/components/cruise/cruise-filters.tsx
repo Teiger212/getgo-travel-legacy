@@ -63,7 +63,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
   }, [router, pathname])
 
   const filterControls = (
-    <div className="grid grid-cols-2" style={{ rowGap: "2rem", columnGap: "1rem" }}>
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8">
       <div className="flex flex-col gap-2">
         <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
           {t("location")}
@@ -136,7 +136,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
       : t("cruisesFiltered", { filtered: filteredCount, total: totalCount })
 
   return (
-    <div className="mb-8 mt-8 px-4 py-5 sm:px-6 sm:py-6">
+    <div className="mb-8 mt-8 py-5 sm:py-6">
       {/* Mobile: Single sheet for filters + sort */}
       <div className="flex items-center md:hidden">
         <Sheet>
@@ -165,7 +165,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="text-sm font-medium text-teal-700 active:text-teal-900"
+                  className="text-sm font-medium text-emerald-bay active:text-emerald-bay/70"
                 >
                   {t("clearFilters")}
                 </button>
@@ -174,7 +174,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
             <div className="px-6 py-6">{filterControls}</div>
             <div className="px-6 py-4">
               <SheetClose asChild>
-                <Button className="h-12 w-full bg-teal-700 text-base font-semibold text-white hover:bg-teal-800">
+                <Button className="h-12 w-full bg-primary text-base font-semibold text-primary-foreground hover:bg-primary/90">
                   {filteredCount === totalCount
                     ? t("cruisesCount", { count: totalCount })
                     : t("cruisesFiltered", { filtered: filteredCount, total: totalCount })}
@@ -227,7 +227,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           </SelectContent>
         </Select>
 
-        <div style={{ marginLeft: "1.5rem" }}>
+        <div className="ml-6">
           <Select value={sort} onValueChange={(v) => setParam("sort", v)}>
             <SelectTrigger className="h-11 w-[200px]">
               <ArrowUpDown className="mr-2 size-4" />

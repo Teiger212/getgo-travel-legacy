@@ -174,7 +174,7 @@ export default async function TourDetailPage({
               </span>
             )}
             <span className="flex items-center gap-1.5">
-              <Star className="size-4 fill-amber-500 text-amber-500" />
+              <Star className="size-4 fill-golden-hour text-golden-hour" />
               {tour.rating} ({tour.reviewCount} {tc("reviews")})
             </span>
           </div>
@@ -205,7 +205,7 @@ export default async function TourDetailPage({
                   {tour.highlights.map((highlight, i) => (
                     <StaggerItem key={i}>
                       <div className="flex items-start gap-3">
-                        <Check className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+                        <Check className="mt-0.5 size-5 shrink-0 text-primary" />
                         <span className="text-neutral-700">{highlight}</span>
                       </div>
                     </StaggerItem>
@@ -267,7 +267,7 @@ export default async function TourDetailPage({
                       <ul className="mt-3 space-y-2">
                         {tour.includes.map((item, i) => (
                           <li key={i} className="flex items-start gap-2 text-sm text-neutral-700">
-                            <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                             {item}
                           </li>
                         ))}
