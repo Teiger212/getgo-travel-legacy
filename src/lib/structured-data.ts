@@ -129,9 +129,7 @@ export function generateTourProductJsonLd(cruise: SanityCruise, locale: string) 
  */
 export function generateTourJsonLd(tour: SanityTour, locale: string) {
   const url =
-    locale === "en"
-      ? `${BASE_URL}/tours/${tour.slug}`
-      : `${BASE_URL}/${locale}/tours/${tour.slug}`
+    locale === "en" ? `${BASE_URL}/tours/${tour.slug}` : `${BASE_URL}/${locale}/tours/${tour.slug}`
 
   return {
     "@context": "https://schema.org",

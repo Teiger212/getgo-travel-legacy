@@ -55,9 +55,7 @@ export function InquirySidebar({
           <Button className="w-full" size="lg" asChild>
             <Link href={ctaHref ?? "/contact"}>{ctaLabel}</Link>
           </Button>
-          {footnote && (
-            <p className="text-center text-xs text-muted-foreground">{footnote}</p>
-          )}
+          {footnote && <p className="text-center text-xs text-muted-foreground">{footnote}</p>}
         </CardContent>
       </Card>
     </FadeIn>

@@ -178,7 +178,11 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="bottom" className="!gap-0 !rounded-t-2xl !p-0" showCloseButton={false}>
+          <SheetContent
+            side="bottom"
+            className="!gap-0 !rounded-t-2xl !p-0"
+            showCloseButton={false}
+          >
             <SheetHeader className="px-6 py-4">
               <SheetTitle>{t("filterTours")}</SheetTitle>
             </SheetHeader>

@@ -61,9 +61,7 @@ export async function generateMetadata({
 
   const title =
     post?.seo?.metaTitle ||
-    (post
-      ? post.title
-      : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us")
+    (post ? post.title : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us")
   const description =
     post?.seo?.metaDescription ||
     post?.excerpt ||

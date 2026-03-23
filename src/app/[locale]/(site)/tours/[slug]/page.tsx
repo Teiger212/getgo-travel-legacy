@@ -215,7 +215,9 @@ export default async function TourDetailPage({
                   type="single"
                   collapsible
                   className="mt-4"
-                  defaultValue={tour.itinerary.length === 1 ? `day-${tour.itinerary[0].dayNumber}` : undefined}
+                  defaultValue={
+                    tour.itinerary.length === 1 ? `day-${tour.itinerary[0].dayNumber}` : undefined
+                  }
                 >
                   {tour.itinerary.map((day) => (
                     <AccordionItem key={day.dayNumber} value={`day-${day.dayNumber}`}>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { Suspense } from "react"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"

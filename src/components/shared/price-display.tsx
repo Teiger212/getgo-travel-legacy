@@ -14,13 +14,7 @@ const sizeMap: Record<NonNullable<PriceDisplayProps["size"]>, string> = {
   lg: "text-3xl",
 }
 
-export function PriceDisplay({
-  price,
-  prefix,
-  suffix,
-  size = "sm",
-  className,
-}: PriceDisplayProps) {
+export function PriceDisplay({ price, prefix, suffix, size = "sm", className }: PriceDisplayProps) {
   return (
     <div className={cn("flex items-baseline gap-1", className)}>
       {prefix && <span className="text-sm text-muted-foreground">{prefix}</span>}

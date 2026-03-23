@@ -68,11 +68,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link
-          href="/"
-          aria-label="GetGo Travel — home"
-          className="relative flex items-center"
-        >
+        <Link href="/" aria-label="GetGo Travel — home" className="relative flex items-center">
           {/* Dark logo — visible in solid header state */}
           <Image
             src="/images/logo-placeholder.png"
@@ -138,12 +134,7 @@ export function Header() {
           <LanguageSwitcher isTransparent={isTransparent} />
 
           {/* Contact CTA (desktop) */}
-          <Button
-            asChild
-            size="sm"
-            variant="golden-hour"
-            className="hidden md:inline-flex"
-          >
+          <Button asChild size="sm" variant="golden-hour" className="hidden md:inline-flex">
             <Link href="/contact">{t("talkToUs")}</Link>
           </Button>
 

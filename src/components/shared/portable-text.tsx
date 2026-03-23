@@ -36,9 +36,7 @@ const components: PortableTextComponents = {
     number: ({ children }) => <li className="leading-relaxed">{children}</li>,
   },
   marks: {
-    strong: ({ children }) => (
-      <strong className="font-semibold text-foreground">{children}</strong>
-    ),
+    strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
     em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => (
       <a
@@ -107,7 +105,9 @@ const components: PortableTextComponents = {
                     sizes="(max-width: 768px) 50vw, 33vw"
                   />
                   {img.caption && (
-                    <figcaption className="text-xs text-muted-foreground mt-1">{img.caption}</figcaption>
+                    <figcaption className="text-xs text-muted-foreground mt-1">
+                      {img.caption}
+                    </figcaption>
                   )}
                 </figure>
               )

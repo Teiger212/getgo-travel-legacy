@@ -2,8 +2,8 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2 } from "lucide-react"
-import { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -51,8 +51,7 @@ export function ContactForm() {
       {product && (
         <div className="bg-muted rounded-lg p-4 mb-6">
           <p className="text-sm font-medium">
-            You&apos;re inquiring about:{" "}
-            <span className="font-semibold">{product}</span>
+            You&apos;re inquiring about: <span className="font-semibold">{product}</span>
           </p>
         </div>
       )}
@@ -66,9 +65,7 @@ export function ContactForm() {
             autoComplete="name"
             {...register("name")}
           />
-          {errors.name && (
-            <p className="text-destructive text-sm mt-1">{errors.name.message}</p>
-          )}
+          {errors.name && <p className="text-destructive text-sm mt-1">{errors.name.message}</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="email">{t("email")}</Label>
@@ -79,16 +76,13 @@ export function ContactForm() {
             autoComplete="email"
             {...register("email")}
           />
-          {errors.email && (
-            <p className="text-destructive text-sm mt-1">{errors.email.message}</p>
-          )}
+          {errors.email && <p className="text-destructive text-sm mt-1">{errors.email.message}</p>}
         </div>
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="phone">
-          {t("phoneWhatsApp")}{" "}
-          <span className="text-muted-foreground">({t("optional")})</span>
+          {t("phoneWhatsApp")} <span className="text-muted-foreground">({t("optional")})</span>
         </Label>
         <Input
           id="phone"

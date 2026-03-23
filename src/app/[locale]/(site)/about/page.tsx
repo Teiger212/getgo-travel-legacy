@@ -275,11 +275,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* Team */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title={t("meetTheTeam")}
-            subtitle={t("meetTheTeamDescription")}
-            centered
-          />
+          <SectionHeader title={t("meetTheTeam")} subtitle={t("meetTheTeamDescription")} centered />
           <StaggerChildren
             staggerDelay={0.15}
             className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
@@ -307,7 +303,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     )}
                     <h3 className="mt-4 text-base font-semibold text-foreground">{member.name}</h3>
                     <p className="text-sm text-primary">{member.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {member.bio}
+                    </p>
                   </div>
                 ))
               : fallbackTeam.map((member) => (
@@ -317,7 +315,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     </div>
                     <h3 className="mt-4 text-base font-semibold text-foreground">{member.name}</h3>
                     <p className="text-sm text-primary">{member.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {member.bio}
+                    </p>
                   </div>
                 ))}
           </StaggerChildren>

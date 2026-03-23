@@ -92,72 +92,75 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
     >
       {/* Map Section */}
       <section className="mt-12">
-          {/* Desktop: Interactive SVG map */}
-          <div className="mt-8 hidden lg:block">
-            <VietnamMap />
-          </div>
+        {/* Desktop: Interactive SVG map */}
+        <div className="mt-8 hidden lg:block">
+          <VietnamMap />
+        </div>
 
-          {/* Mobile: Region cards grid */}
-          <div className="mt-8">
-            <RegionCards />
+        {/* Mobile: Region cards grid */}
+        <div className="mt-8">
+          <RegionCards />
+        </div>
+      </section>
+
+      {/* Featured Cruises */}
+      {featuredCruises.length > 0 && (
+        <section className="mt-20">
+          <div className="flex items-center justify-between">
+            <SectionHeader
+              title={t("featuredCruises")}
+              label={t("cruisesLabel")}
+              icon={<Ship className="size-5" />}
+            />
+            <Link
+              href="/cruises"
+              className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+            >
+              {t("viewAll")}
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredCruises.map((cruise) => (
+              <ProductCard key={cruise.slug} item={cruise} href="/cruises" />
+            ))}
           </div>
         </section>
+      )}
 
-        {/* Featured Cruises */}
-        {featuredCruises.length > 0 && (
-          <section className="mt-20">
-            <div className="flex items-center justify-between">
-              <SectionHeader
-                title={t("featuredCruises")}
-                label={t("cruisesLabel")}
-                icon={<Ship className="size-5" />}
-              />
-              <Link
-                href="/cruises"
-                className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
-              >
-                {t("viewAll")}
-              </Link>
-            </div>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredCruises.map((cruise) => (
-                <ProductCard key={cruise.slug} item={cruise} href="/cruises" />
-              ))}
-            </div>
-          </section>
-        )}
+      {/* Featured Tours */}
+      {featuredTours.length > 0 && (
+        <section className="mt-20">
+          <div className="flex items-center justify-between">
+            <SectionHeader
+              title={t("featuredTours")}
+              label={t("toursLabel")}
+              icon={<Compass className="size-5" />}
+            />
+            <Link
+              href="/tours"
+              className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+            >
+              {t("viewAll")}
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredTours.map((tour) => (
+              <ProductCard key={tour.slug} item={tour} href="/tours" />
+            ))}
+          </div>
+        </section>
+      )}
 
-        {/* Featured Tours */}
-        {featuredTours.length > 0 && (
-          <section className="mt-20">
-            <div className="flex items-center justify-between">
-              <SectionHeader
-                title={t("featuredTours")}
-                label={t("toursLabel")}
-                icon={<Compass className="size-5" />}
-              />
-              <Link href="/tours" className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80">
-                {t("viewAll")}
-              </Link>
-            </div>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredTours.map((tour) => (
-                <ProductCard key={tour.slug} item={tour} href="/tours" />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* CTA */}
-        <CtaSection
-          title={t("ctaTitle")}
-          subtitle={t("ctaDescription")}
-          primaryLabel={t("ctaCruises")}
-          primaryHref="/cruises"
-          secondaryLabel={t("ctaTours")}
-          secondaryHref="/tours"
-          className="mt-20 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
-        />
+      {/* CTA */}
+      <CtaSection
+        title={t("ctaTitle")}
+        subtitle={t("ctaDescription")}
+        primaryLabel={t("ctaCruises")}
+        primaryHref="/cruises"
+        secondaryLabel={t("ctaTours")}
+        secondaryHref="/tours"
+        className="mt-20 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
+      />
     </ListingPageLayout>
   )
 }

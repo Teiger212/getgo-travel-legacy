@@ -27,20 +27,10 @@ export async function generateMetadata({
 }
 
 export function generateStaticParams() {
-  return [
-    { locale: "en" },
-    { locale: "vi" },
-    { locale: "zh" },
-    { locale: "ko" },
-    { locale: "ja" },
-  ]
+  return [{ locale: "en" }, { locale: "vi" }, { locale: "zh" }, { locale: "ko" }, { locale: "ja" }]
 }
 
-export default async function TermsPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
@@ -63,10 +53,7 @@ export default async function TermsPage({
           <div className="mt-12 prose prose-lg max-w-none">
             <p className="text-muted-foreground">
               {t("termsBody").split("info.getgotravel@gmail.com")[0]}
-              <a
-                href="mailto:info.getgotravel@gmail.com"
-                className="text-primary hover:underline"
-              >
+              <a href="mailto:info.getgotravel@gmail.com" className="text-primary hover:underline">
                 info.getgotravel@gmail.com
               </a>
               {t("termsBody").split("info.getgotravel@gmail.com")[1]}

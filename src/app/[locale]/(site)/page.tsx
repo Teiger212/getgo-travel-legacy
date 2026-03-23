@@ -11,10 +11,10 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
-import { getLqip } from "@/lib/utils"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
+import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -303,7 +303,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <Icon className="size-6 text-primary" />
                   </div>
                   <h3 className="mt-4 text-lg font-semibold text-foreground">{usp.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{usp.description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {usp.description}
+                  </p>
                 </StaggerItem>
               )
             })}

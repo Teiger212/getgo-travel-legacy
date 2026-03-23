@@ -1,9 +1,8 @@
 import type { ReactNode } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import type { BreadcrumbEntry } from "@/components/layout/breadcrumbs"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { cn } from "@/lib/utils"
-
 
 export interface ListingPageLayoutProps {
   title: string

@@ -106,14 +106,8 @@ body {
 :lang(ko),
 :lang(ja) {
   font-family:
-    "Plus Jakarta Sans",
-    "Noto Sans SC",
-    "Noto Sans KR",
-    "Noto Sans JP",
-    "Hiragino Sans",
-    "Microsoft YaHei",
-    "Malgun Gothic",
-    sans-serif;
+    "Plus Jakarta Sans", "Noto Sans SC", "Noto Sans KR", "Noto Sans JP", "Hiragino Sans",
+    "Microsoft YaHei", "Malgun Gothic", sans-serif;
 }
 
 /* Korean: prevent mid-syllable line breaks */

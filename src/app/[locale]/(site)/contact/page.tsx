@@ -188,58 +188,58 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         locale={locale}
       >
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
-            {/* Contact Form */}
-            <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
-              <Card>
-                <CardHeader>
-                  <CardTitle>{t("sendUsAMessage")}</CardTitle>
-                  <CardDescription>{t("sendUsAMessageDescription")}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Suspense fallback={<ContactFormSkeleton />}>
-                    <ContactForm />
-                  </Suspense>
-                  <p className="text-xs text-muted-foreground mt-6">{t("privacyNote")}</p>
-                </CardContent>
-              </Card>
-            </FadeIn>
+          {/* Contact Form */}
+          <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>{t("sendUsAMessage")}</CardTitle>
+                <CardDescription>{t("sendUsAMessageDescription")}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Suspense fallback={<ContactFormSkeleton />}>
+                  <ContactForm />
+                </Suspense>
+                <p className="text-xs text-muted-foreground mt-6">{t("privacyNote")}</p>
+              </CardContent>
+            </Card>
+          </FadeIn>
 
-            {/* Contact Info Sidebar */}
-            <FadeIn direction="left" delay={0.2} className="space-y-8">
-              <div className="space-y-6">
-                {contactInfo.map((item) => (
-                  <div key={item.label} className="flex items-start gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                      <item.icon className="size-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-foreground">{item.label}</p>
-                      {item.href ? (
-                        <a href={item.href} className="text-sm text-primary hover:underline">
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-sm text-muted-foreground">{item.value}</p>
-                      )}
-                    </div>
+          {/* Contact Info Sidebar */}
+          <FadeIn direction="left" delay={0.2} className="space-y-8">
+            <div className="space-y-6">
+              {contactInfo.map((item) => (
+                <div key={item.label} className="flex items-start gap-3">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <item.icon className="size-5 text-primary" />
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">{item.label}</p>
+                    {item.href ? (
+                      <a href={item.href} className="text-sm text-primary hover:underline">
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">{item.value}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
 
-              {/* Map Placeholder */}
-              <div className="aspect-[4/3] rounded-xl bg-muted flex items-center justify-center text-sm text-muted-foreground">
-                <MapPin className="mr-2 size-5" />
-                {t("mapPlaceholder")}
-              </div>
+            {/* Map Placeholder */}
+            <div className="aspect-[4/3] rounded-xl bg-muted flex items-center justify-center text-sm text-muted-foreground">
+              <MapPin className="mr-2 size-5" />
+              {t("mapPlaceholder")}
+            </div>
 
-              <Card className="bg-warm-sand/50">
-                <CardContent className="pt-6">
-                  <p className="text-sm font-medium text-foreground">{t("preferToChat")}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
-                </CardContent>
-              </Card>
-            </FadeIn>
-          </div>
+            <Card className="bg-warm-sand/50">
+              <CardContent className="pt-6">
+                <p className="text-sm font-medium text-foreground">{t("preferToChat")}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
+              </CardContent>
+            </Card>
+          </FadeIn>
+        </div>
       </ListingPageLayout>
     </>
   )
