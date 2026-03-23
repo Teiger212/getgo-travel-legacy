@@ -7,7 +7,8 @@ import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
-import { PriceDisplay } from "@/components/shared/price-display"
+import { RelatedProducts } from "@/components/shared/related-products"
+import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
   Accordion,
   AccordionContent,
@@ -104,7 +105,7 @@ export default async function TourDetailPage({
   const mainImageLqip = tour.lqip
 
   return (
-    <main className="py-16 sm:py-24">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
       <JsonLdScript data={generateTourJsonLd(tour, locale)} scriptKey="tourist-trip-tour" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
@@ -138,6 +139,9 @@ export default async function TourDetailPage({
           </div>
         </FadeIn>
 
+        {/* Hero sentinel — StickyMobileCTA observes this to show/hide */}
+        <div id="hero-sentinel" />
+
         {/* Title + Info Bar */}
         <FadeIn direction="up" delay={0.1} className="mt-8">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -167,20 +171,13 @@ export default async function TourDetailPage({
                 {tour.countries.join(", ")}
               </span>
             )}
-            <span className="flex items-center gap-1.5">
-              <Star className="size-4 fill-golden-hour text-golden-hour" />
-              {tour.rating} ({tour.reviewCount} {tc("reviews")})
-            </span>
+            {tour.rating != null && tour.reviewCount != null && tour.reviewCount > 0 && (
+              <span className="flex items-center gap-1.5">
+                <Star className="size-4 fill-golden-hour text-golden-hour" />
+                {tour.rating} ({tour.reviewCount} {tc("reviews")})
+              </span>
+            )}
           </div>
-
-          {/* Price */}
-          <PriceDisplay
-            price={tour.price}
-            prefix={tc("from")}
-            suffix={tour.priceNote || t("perPerson")}
-            size="lg"
-            className="mt-6"
-          />
         </FadeIn>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
@@ -214,7 +211,12 @@ export default async function TourDetailPage({
             {tour.itinerary && tour.itinerary.length > 0 && (
               <FadeIn direction="up">
                 <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
-                <Accordion type="single" collapsible className="mt-4">
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="mt-4"
+                  defaultValue={tour.itinerary.length === 1 ? `day-${tour.itinerary[0].dayNumber}` : undefined}
+                >
                   {tour.itinerary.map((day) => (
                     <AccordionItem key={day.dayNumber} value={`day-${day.dayNumber}`}>
                       <AccordionTrigger className="text-left">
@@ -300,7 +302,25 @@ export default async function TourDetailPage({
             footnote={t("noPaymentRequired")}
           />
         </div>
+
+        <RelatedProducts
+          type="tour"
+          currentSlug={slug}
+          region={tour.region}
+          locale={locale}
+          heading={tc("youMightAlsoLike")}
+          fromLabel={tc("from")}
+          perGuestLabel={tc("perGuest")}
+        />
       </div>
+
+      <StickyMobileCTA
+        price={tour.price}
+        pricePrefix={tc("from")}
+        priceNote={tour.priceNote || t("perPerson")}
+        ctaLabel={tc("inquireNow")}
+        ctaHref={`/contact?product=${tour.slug}&type=tour`}
+      />
     </main>
   )
 }

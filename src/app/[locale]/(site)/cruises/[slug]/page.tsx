@@ -10,6 +10,8 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PriceDisplay } from "@/components/shared/price-display"
 import { PortableText } from "@/components/shared/portable-text"
+import { RelatedProducts } from "@/components/shared/related-products"
+import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
   Accordion,
   AccordionContent,
@@ -120,7 +122,7 @@ export default async function CruiseDetailPage({
   const cruise = sanityCruise
 
   return (
-    <main className="py-16 sm:py-24">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
       <JsonLdScript
         data={generateTourProductJsonLd(cruise as SanityCruise, locale)}
         scriptKey="tourist-trip"
@@ -190,6 +192,9 @@ export default async function CruiseDetailPage({
           })()}
         </FadeIn>
 
+        {/* Hero sentinel — StickyMobileCTA observes this to show/hide */}
+        <div id="hero-sentinel" />
+
         {/* Cruise Header */}
         <div className="mt-10 grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
@@ -205,10 +210,12 @@ export default async function CruiseDetailPage({
                 <Clock className="size-4" />
                 {cruise.duration}
               </span>
-              <span className="flex items-center gap-1">
-                <Star className="size-4 fill-golden-hour text-golden-hour" />
-                {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
-              </span>
+              {cruise.rating != null && cruise.reviewCount != null && cruise.reviewCount > 0 && (
+                <span className="flex items-center gap-1">
+                  <Star className="size-4 fill-golden-hour text-golden-hour" />
+                  {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
+                </span>
+              )}
               <span className="flex items-center gap-1">
                 <Users className="size-4" />
                 {cruise.guests}
@@ -239,7 +246,12 @@ export default async function CruiseDetailPage({
             {cruise.itinerary && cruise.itinerary.length > 0 && (
               <FadeIn>
                 <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
-                <Accordion type="single" collapsible className="mt-4">
+                <Accordion
+                  type="single"
+                  collapsible
+                  className="mt-4"
+                  defaultValue={cruise.itinerary.length === 1 ? "day-1" : undefined}
+                >
                   {cruise.itinerary.map((day, dayIndex) => (
                     <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
                       <AccordionTrigger className="text-base font-medium">
@@ -355,7 +367,24 @@ export default async function CruiseDetailPage({
             footnote={t("noPaymentRequired")}
           />
         </div>
+
+        <RelatedProducts
+          type="cruise"
+          currentSlug={slug}
+          locale={locale}
+          heading={tc("youMightAlsoLike")}
+          fromLabel={tc("from")}
+          perGuestLabel={tc("perGuest")}
+        />
       </div>
+
+      <StickyMobileCTA
+        price={cruise.price}
+        pricePrefix={tc("from")}
+        priceNote={tc("perGuest")}
+        ctaLabel={tc("inquireNow")}
+        ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
+      />
     </main>
   )
 }
