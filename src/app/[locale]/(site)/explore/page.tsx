@@ -25,6 +25,7 @@ export async function generateMetadata({
     locale,
     titleKey: "exploreTitle",
     descriptionKey: "exploreDescription",
+    ogImagePath: "/images/hero-fallback.jpg",
   })
 }
 
