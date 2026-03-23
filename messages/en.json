@@ -304,5 +304,11 @@
     "viewFullGallery": "View full gallery",
     "viewImage": "View image {number}",
     "goToImage": "Go to image {number}"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }

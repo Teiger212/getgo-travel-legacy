@@ -304,5 +304,11 @@
     "viewFullGallery": "查看完整相册",
     "viewImage": "查看第{number}张照片",
     "goToImage": "前往第{number}张照片"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }

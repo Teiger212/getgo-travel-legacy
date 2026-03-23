@@ -304,5 +304,11 @@
     "viewFullGallery": "전체 갤러리 보기",
     "viewImage": "{number}번 사진 보기",
     "goToImage": "{number}번 사진으로 이동"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }

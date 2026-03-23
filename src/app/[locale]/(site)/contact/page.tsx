@@ -2,13 +2,12 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
+import { Suspense } from "react"
+import { ContactForm } from "@/app/[locale]/(site)/contact/contact-form"
 import { FadeIn } from "@/components/animations"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+import { Skeleton } from "@/components/ui/skeleton"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -119,6 +118,32 @@ function buildContactInfo(settings: SanitySiteSettings | null, t: (key: string) 
   return items
 }
 
+function ContactFormSkeleton() {
+  return (
+    <div className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-20" />
+          <Skeleton className="h-10 w-full" />
+        </div>
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-16" />
+          <Skeleton className="h-10 w-full" />
+        </div>
+      </div>
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-10 w-full" />
+      </div>
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-20" />
+        <Skeleton className="h-32 w-full" />
+      </div>
+      <Skeleton className="h-11 w-36" />
+    </div>
+  )
+}
+
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -171,47 +196,10 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   <CardDescription>{t("sendUsAMessageDescription")}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <form className="space-y-6">
-                    <div className="grid gap-6 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">{t("fullName")}</Label>
-                        <Input id="name" placeholder={t("namePlaceholder")} autoComplete="name" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email">{t("email")}</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          placeholder={t("emailPlaceholder")}
-                          autoComplete="email"
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">
-                        {t("phoneWhatsApp")}{" "}
-                        <span className="text-neutral-400">({t("optional")})</span>
-                      </Label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        placeholder={t("phonePlaceholder")}
-                        autoComplete="tel"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="message">{t("message")}</Label>
-                      <Textarea
-                        id="message"
-                        placeholder={t("messagePlaceholder")}
-                        className="min-h-32"
-                      />
-                    </div>
-                    <Button type="submit" size="lg">
-                      {t("sendMessage")}
-                    </Button>
-                    <p className="text-xs text-muted-foreground">{t("privacyNote")}</p>
-                  </form>
+                  <Suspense fallback={<ContactFormSkeleton />}>
+                    <ContactForm />
+                  </Suspense>
+                  <p className="text-xs text-muted-foreground mt-6">{t("privacyNote")}</p>
                 </CardContent>
               </Card>
             </FadeIn>

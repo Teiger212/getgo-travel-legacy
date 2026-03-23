@@ -304,5 +304,11 @@
     "viewFullGallery": "ギャラリー全体を見る",
     "viewImage": "{number}枚目の写真を見る",
     "goToImage": "{number}枚目の写真へ移動"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Service",
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
   }
 }
