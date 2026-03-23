@@ -6,7 +6,9 @@
 <domain>
 ## Phase Boundary
 
-Complete the interactive Vietnam explore/map page to launch quality with high visual polish. The core map interaction (SVG sections → region drill-down) is already built. This phase: adds live region counts from Sanity, verifies region→product deep-linking end-to-end, applies high-polish map visuals (gradients, animations via impeccable skills), makes URL-driven state shareable, hardens accessibility for SEO, and upgrades mobile to a horizontal scroll carousel with rich cards.
+Complete the interactive Vietnam explore/map page to launch quality with high visual polish. The core map interaction (SVG sections → region drill-down) is already built. This phase: verifies region→product deep-linking end-to-end (single link per region to `/tours?region=X`), applies high-polish map visuals (gradients, animations via impeccable skills), makes URL-driven state shareable, hardens accessibility for SEO, and upgrades mobile to a horizontal scroll carousel with rich cards.
+
+Regions with zero products are already greyed out on the map and excluded from cards — no existence queries or conditional link hiding needed.
 
 Does NOT include: new map features (search, itinerary builder), region-specific landing pages, or new product types (packages).
 
@@ -15,16 +17,12 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 <decisions>
 ## Implementation Decisions
 
-### Region Data Accuracy
-- **D-01:** Live tour/cruise counts per region from Sanity GROQ queries. Not hardcoded.
-- **D-02:** When a region has zero products for a type (e.g., no cruises in Mekong Delta), **hide** the link entirely. Don't show disabled/grayed-out links — cleaner UX, better SEO.
+### Region Data & Links
+- **D-01:** No tour/cruise counts displayed anywhere (not on cards, not in sidebar). Keep the UI clean — just region name, description, and image.
+- **D-02:** **Single link per region** → `/tours?region={regionId}`. No separate tour/cruise links. Regions with zero products are already greyed out on the map and have no card — no existence queries or conditional hiding needed.
 - **D-03:** Region selection state is **URL-driven** (`/explore?region=haLongBay`). Shareable links, browser back/forward works.
 - **D-04:** E2E test the full deep-link flow: click region → navigate to `/tours?region=X` → verify filter is active and cards match region.
-
-### Deep-Link Filter Behavior
-- **D-05:** "See tours in [region]" navigates to `/tours?region={regionId}` with the region filter pre-applied. The tour grid must show the filter as active (visible chip/select state) on arrival.
-- **D-06:** "See cruises in [region]" navigates to `/cruises?region={regionId}` — same pattern.
-- **D-07:** Deep-links must be crawlable `<a href>` elements, not JS-only navigation.
+- **D-05:** Deep-links must be crawlable `<a href>` elements, not JS-only navigation.
 
 ### Map Interaction Polish (HIGH)
 - **D-08:** **High polish** — Claude's creative direction + impeccable skills (`/impeccable:frontend-design` for map component, `/impeccable:animate` for transitions).
@@ -39,8 +37,8 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 
 ### Mobile Region Experience
 - **D-15:** SVG map hidden below `lg` breakpoint. Replace vertical card grid with **horizontal scroll carousel** (use existing Embla Carousel).
-- **D-16:** Rich region cards: thumbnail image + region name + short description + live tour/cruise counts.
-- **D-17:** Cards link to filtered listings (same deep-link pattern as desktop map).
+- **D-16:** Rich region cards: thumbnail image + region name + short description. No tour/cruise counts on cards.
+- **D-17:** Cards link to `/tours?region={regionId}` (same single-link pattern as desktop map).
 
 ### Claude's Discretion
 - Performance optimization approach (lazy loading map SVG, image optimization)
@@ -66,10 +64,9 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 ### Data Sources
 - `src/data/regions.ts` — 11 tourism region definitions (IDs, names, descriptions)
 - `src/data/map-manifest.ts` — Region thumbnail image paths
-- `src/sanity/lib/queries.ts` — FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY (need per-region count queries)
+- `src/sanity/lib/queries.ts` — FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY
 
 ### Filter Integration Points
-- `src/components/cruise/cruise-filters.tsx` — Cruise filter bar (reads URL params)
 - `src/components/tour/tour-grid.tsx` — Tour grid with region filtering (reads URL params)
 
 ### Shared Components
@@ -108,7 +105,7 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 
 ### Integration Points
 - Explore page fetches featured cruises/tours via GROQ queries
-- Region→listing links: `/tours?region={id}` and `/cruises?region={id}`
+- Region→listing links: `/tours?region={id}` (single link per region)
 - E2E tests exist: `navigation.spec.ts` covers SVG map visibility and region card navigation
 
 </code_context>
