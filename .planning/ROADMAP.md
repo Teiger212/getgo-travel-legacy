@@ -15,7 +15,7 @@
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Complete |
 | 2.1 | 1/3 | In Progress|  |
 | 2.2 | 2/3 | In Progress|  |
-| 2.3 | 1/4 | In Progress|  |
+| 2.3 | 3/4 | In Progress|  |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
 | 5 | Content Sourcing | CONT-01 | Not Started |
@@ -313,10 +313,10 @@ Plans:
 - Replace `bg-white` with `bg-background` in `region-cards.tsx` and `map-detail-view.tsx`
 
 
-**Plans:** 1/4 plans executed
+**Plans:** 3/4 plans executed
 
 Plans:
-- [ ] 02.3-01-PLAN.md — ProductCard, EmptyState, ListingPageLayout warm header, tour card improvements, CTA copy fixes, token carryovers
+- [x] 02.3-01-PLAN.md — ProductCard, EmptyState, ListingPageLayout warm header, tour card improvements, CTA copy fixes, token carryovers
 - [x] 02.3-02-PLAN.md — Contact form Resend wiring + privacy/terms placeholder pages
 - [ ] 02.3-03-PLAN.md — StickyMobileCTA, RelatedProducts, detail page null guards, accordion fix, price dedup
 - [x] 02.3-04-PLAN.md — Explore layout fix, blog card heights, testimonial padding, hero alt i18n, icon fixes
