@@ -11,24 +11,24 @@ function extractYouTubeId(url: string): string | null {
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
-      <h2 className="text-2xl font-semibold text-neutral-900 mt-8 mb-4">{children}</h2>
+      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">{children}</h2>
     ),
     h3: ({ children }) => (
-      <h3 className="text-xl font-semibold text-neutral-900 mt-6 mb-3">{children}</h3>
+      <h3 className="text-xl font-semibold text-foreground mt-6 mb-3">{children}</h3>
     ),
-    normal: ({ children }) => <p className="leading-relaxed text-neutral-700 mb-4">{children}</p>,
+    normal: ({ children }) => <p className="leading-relaxed text-foreground mb-4">{children}</p>,
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-emerald-bay pl-4 italic text-neutral-600 my-6">
+      <blockquote className="border-l-4 border-emerald-bay pl-4 italic text-muted-foreground my-6">
         {children}
       </blockquote>
     ),
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="list-disc space-y-2 pl-6 mb-4 text-neutral-700">{children}</ul>
+      <ul className="list-disc space-y-2 pl-6 mb-4 text-foreground">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="list-decimal space-y-2 pl-6 mb-4 text-neutral-700">{children}</ol>
+      <ol className="list-decimal space-y-2 pl-6 mb-4 text-foreground">{children}</ol>
     ),
   },
   listItem: {
@@ -37,7 +37,7 @@ const components: PortableTextComponents = {
   },
   marks: {
     strong: ({ children }) => (
-      <strong className="font-semibold text-neutral-900">{children}</strong>
+      <strong className="font-semibold text-foreground">{children}</strong>
     ),
     em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => (
@@ -65,7 +65,7 @@ const components: PortableTextComponents = {
             sizes="(max-width: 768px) 100vw, 800px"
           />
           {value.caption && (
-            <figcaption className="text-sm text-neutral-500 mt-2 text-center">
+            <figcaption className="text-sm text-muted-foreground mt-2 text-center">
               {value.caption}
             </figcaption>
           )}
@@ -107,7 +107,7 @@ const components: PortableTextComponents = {
                     sizes="(max-width: 768px) 50vw, 33vw"
                   />
                   {img.caption && (
-                    <figcaption className="text-xs text-neutral-500 mt-1">{img.caption}</figcaption>
+                    <figcaption className="text-xs text-muted-foreground mt-1">{img.caption}</figcaption>
                   )}
                 </figure>
               )
