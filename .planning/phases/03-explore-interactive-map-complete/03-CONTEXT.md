@@ -1,12 +1,12 @@
 # Phase 03: Explore / Interactive Map — Context
 
-**Gathered:** 2026-03-23
+**Gathered:** 2026-03-24 (updated from interactive discussion)
 **Status:** Ready for planning
 
 <domain>
 ## Phase Boundary
 
-Complete the interactive Vietnam explore/map page to launch quality. The core map interaction (SVG sections → region drill-down) is already built. This phase hardens it: verify region→product deep-linking works end-to-end, add missing ARIA/keyboard accessibility, ensure all 11 regions show accurate data, and polish the mobile experience.
+Complete the interactive Vietnam explore/map page to launch quality with high visual polish. The core map interaction (SVG sections → region drill-down) is already built. This phase: adds live region counts from Sanity, verifies region→product deep-linking end-to-end, applies high-polish map visuals (gradients, animations via impeccable skills), makes URL-driven state shareable, hardens accessibility for SEO, and upgrades mobile to a horizontal scroll carousel with rich cards.
 
 Does NOT include: new map features (search, itinerary builder), region-specific landing pages, or new product types (packages).
 
@@ -15,29 +15,39 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 <decisions>
 ## Implementation Decisions
 
-### Region Selection UX
-- **D-01:** Keep existing section→region drill-down pattern (MasterView → DetailView with AnimatePresence). No redesign needed — focus on completeness and polish.
-- **D-02:** All 11 tourism regions must be individually selectable and show accurate tour/cruise counts from Sanity.
+### Region Data Accuracy
+- **D-01:** Live tour/cruise counts per region from Sanity GROQ queries. Not hardcoded.
+- **D-02:** When a region has zero products for a type (e.g., no cruises in Mekong Delta), **hide** the link entirely. Don't show disabled/grayed-out links — cleaner UX, better SEO.
+- **D-03:** Region selection state is **URL-driven** (`/explore?region=haLongBay`). Shareable links, browser back/forward works.
+- **D-04:** E2E test the full deep-link flow: click region → navigate to `/tours?region=X` → verify filter is active and cards match region.
 
 ### Deep-Link Filter Behavior
-- **D-03:** "See tours in [region]" navigates to `/tours?region={regionId}` with the region filter pre-applied. The tour grid must show the filter as active (visible chip/select state) on arrival.
-- **D-04:** "See cruises in [region]" navigates to `/cruises?region={regionId}` — same pattern. For regions without cruises (most regions outside Ha Long Bay area), show the empty state component.
-- **D-05:** Deep-links must be crawlable `<a href>` elements, not JS-only navigation.
+- **D-05:** "See tours in [region]" navigates to `/tours?region={regionId}` with the region filter pre-applied. The tour grid must show the filter as active (visible chip/select state) on arrival.
+- **D-06:** "See cruises in [region]" navigates to `/cruises?region={regionId}` — same pattern.
+- **D-07:** Deep-links must be crawlable `<a href>` elements, not JS-only navigation.
 
-### Map Accessibility
-- **D-06:** ARIA labels on all interactive SVG path elements (province names). This is SEO-relevant — screen readers and crawlers benefit.
-- **D-07:** Keyboard-focusable regions — Tab through sections, Enter to select. Basic keyboard nav only, no complex focus management.
-- **D-08:** `prefers-reduced-motion` fallback for AnimatePresence transitions — skip or reduce animation duration. Standard Framer Motion pattern.
+### Map Interaction Polish (HIGH)
+- **D-08:** **High polish** — Claude's creative direction + impeccable skills (`/impeccable:frontend-design` for map component, `/impeccable:animate` for transitions).
+- **D-09:** Subtle gradient fills per region matching the emerald/golden-hour palette. Editorial, magazine-quality feel.
+- **D-10:** Labels alongside map in sidebar (current pattern). Not overlaid on SVG.
+- **D-11:** Keep existing province hover tooltip (region name, animated motion.div). Optionally enhance during polish pass.
 
-### Mobile Map Experience
-- **D-09:** Keep existing pattern: SVG map hidden below `lg` breakpoint, region cards shown instead. Already implemented and tested in E2E.
-- **D-10:** Region cards on mobile must link to filtered listings (same deep-link as desktop map).
+### Map Accessibility (SEO-relevant)
+- **D-12:** ARIA labels on interactive SVG path elements (province names). SEO-relevant — screen readers and crawlers benefit.
+- **D-13:** Tab-focusable sections (not individual provinces), Enter to select. Basic keyboard nav only.
+- **D-14:** `prefers-reduced-motion` fallback for AnimatePresence transitions.
+
+### Mobile Region Experience
+- **D-15:** SVG map hidden below `lg` breakpoint. Replace vertical card grid with **horizontal scroll carousel** (use existing Embla Carousel).
+- **D-16:** Rich region cards: thumbnail image + region name + short description + live tour/cruise counts.
+- **D-17:** Cards link to filtered listings (same deep-link pattern as desktop map).
 
 ### Claude's Discretion
 - Performance optimization approach (lazy loading map SVG, image optimization)
-- Region card visual polish (spacing, typography, image aspect ratios)
-- Map color scheme and hover/active state styling
+- Carousel pagination indicators and snap behavior
+- Map gradient color values and hover state transitions
 - SEO structured data for explore page (if needed beyond current implementation)
+- Region card aspect ratios and image sizing
 
 </decisions>
 
@@ -48,15 +58,15 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 
 ### Explore Page Components
 - `src/components/explore/vietnam-map.tsx` — Main map component with section→detail drill-down
-- `src/components/explore/map-detail-view.tsx` — Detail view showing SVG + region sidebar
+- `src/components/explore/map-detail-view.tsx` — Detail view showing SVG + region sidebar (292 lines)
 - `src/components/explore/map-section-picker.tsx` — Master view with section selection
-- `src/components/explore/map-data.ts` — Section definitions, viewboxes, province mappings
-- `src/components/explore/region-cards.tsx` — Mobile region card grid
+- `src/components/explore/map-data.ts` — Section definitions, viewboxes, province mappings, colors
+- `src/components/explore/region-cards.tsx` — Mobile region card grid (to be converted to carousel)
 
 ### Data Sources
 - `src/data/regions.ts` — 11 tourism region definitions (IDs, names, descriptions)
 - `src/data/map-manifest.ts` — Region thumbnail image paths
-- `src/sanity/lib/queries.ts` — FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY
+- `src/sanity/lib/queries.ts` — FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY (need per-region count queries)
 
 ### Filter Integration Points
 - `src/components/cruise/cruise-filters.tsx` — Cruise filter bar (reads URL params)
@@ -67,8 +77,14 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 - `src/components/shared/empty-state.tsx` — Empty state with clear filters
 - `src/components/shared/listing-page-layout.tsx` — Listing page shell
 
+### Libraries
+- `embla-carousel-react` — Already installed, use for mobile region carousel
+
 ### Requirements
 - `.planning/REQUIREMENTS.md` — EXPL-01, EXPL-02, EXPL-03
+
+### Design
+- `docs/DESIGN.md` — Editorial + organic aesthetic, emerald/golden-hour palette
 
 </canonical_refs>
 
@@ -76,17 +92,19 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 ## Existing Code Insights
 
 ### Reusable Assets
-- `VietnamMap` component (46 lines) — Already handles section selection state, AnimatePresence transitions
-- `DetailView` (292 lines) — SVG rendering, region sidebar with images and links, province hover states
-- `RegionCards` (81 lines) — Mobile-friendly card grid with region links
-- `EmptyState` component — Available for zero-result filter states
-- `ProductCard` — Full-card link pattern, used on explore page for featured products
+- `VietnamMap` component (46 lines) — Section selection state, AnimatePresence transitions
+- `DetailView` (292 lines) — SVG rendering, region sidebar with images/links, province hover tooltip
+- `RegionCards` (81 lines) — Mobile card grid (to be upgraded to carousel)
+- `EmptyState` component — For zero-result filter states
+- `Embla Carousel` — Already installed (`embla-carousel-react@8.6.0`), used on homepage
+- Province hover tooltip — Already implemented (animated motion.div with region name)
 
 ### Established Patterns
 - URL-based state: Tour/cruise filters read `?region=X` from URL params
 - Region IDs: camelCase (`haLongBay`, `northeast`, `southCoast`) — 11 total
 - Responsive hide/show: `hidden lg:block` for desktop map, `lg:hidden` for mobile cards
 - AnimatePresence `mode="wait"` for master→detail transitions
+- SVG has `role="img"` and `aria-label` per section already
 
 ### Integration Points
 - Explore page fetches featured cruises/tours via GROQ queries
@@ -98,7 +116,9 @@ Does NOT include: new map features (search, itinerary builder), region-specific 
 <specifics>
 ## Specific Ideas
 
-No specific requirements — the map is largely built. Focus is on completeness verification, accessibility hardening, and ensuring deep-links work end-to-end.
+- Use impeccable skills for high visual polish: `/impeccable:frontend-design` for map component, `/impeccable:animate` for transitions, `/impeccable:polish` for final pass
+- Mobile carousel should feel swipeable and natural — use Embla's snap alignment
+- Region cards should be visually rich — aspirational photography with region info overlay
 
 </specifics>
 
@@ -112,4 +132,4 @@ None — discussion stayed within phase scope.
 ---
 
 *Phase: 03-explore-interactive-map-complete*
-*Context gathered: 2026-03-23*
+*Context gathered: 2026-03-24*
