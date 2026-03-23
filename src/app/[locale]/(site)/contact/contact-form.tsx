@@ -8,11 +8,11 @@ import { useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { sendContactEmail } from "@/app/actions/contact"
-import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 
 export function ContactForm() {
   const t = useTranslations("contact")
