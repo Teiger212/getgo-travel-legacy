@@ -126,7 +126,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           {useSanity
             ? sanityPosts.map((post) => (
                 <StaggerItem key={post._id}>
-                  <Card className="overflow-hidden">
+                  <Card className="h-full flex flex-col overflow-hidden">
                     {post.featuredImage ? (
                       <div className="aspect-[16/9] relative overflow-hidden">
                         <Image
@@ -175,9 +175,11 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                         )}
                       </CardDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex-grow">
                       {post.excerpt && (
-                        <p className="text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {post.excerpt}
+                        </p>
                       )}
                     </CardContent>
                     <CardFooter>
@@ -193,7 +195,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
               ))
             : fallbackPosts.map((post) => (
                 <StaggerItem key={post.slug}>
-                  <Card className="overflow-hidden">
+                  <Card className="h-full flex flex-col overflow-hidden">
                     <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
                       {t("articleCoverImage")}
                     </div>
@@ -214,7 +216,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                         </span>
                       </CardDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex-grow">
                       <p className="text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
                     </CardContent>
                     <CardFooter>

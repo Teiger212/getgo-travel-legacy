@@ -13,7 +13,7 @@
     "heroHeadlineFallback": "Wake Up to Limestone Peaks Rising from Emerald Waters",
     "heroSubheadlineFallback": "Cruises, tours and experiences across Vietnam — handpicked by locals.",
     "exploreCruises": "Explore Cruises",
-    "watchOurStory": "Watch Our Story",
+    "watchOurStory": "About Us",
     "popularCruisesTitle": "Popular Cruises",
     "popularCruisesDescription": "Handpicked by our team and loved by thousands of travelers. Every cruise below has been personally vetted for quality, safety, and value.",
     "whyChooseTitle": "Why Travelers Choose GetGo",
@@ -22,7 +22,7 @@
     "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
     "ctaTitle": "Ready to Explore Vietnam?",
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
-    "findYourCruise": "Find Your Cruise",
+    "findYourCruise": "Explore Vietnam",
     "talkToOurTeam": "Talk to Our Team",
     "viewAllCruises": "View All Cruises"
   },
@@ -36,7 +36,11 @@
     "getgoTravel": "GetGo Travel",
     "allRightsReserved": "All rights reserved.",
     "reviews": "reviews",
-    "verified": "Verified"
+    "verified": "Verified",
+    "emptyStateBody": "Try adjusting your filters to see more options.",
+    "clearFilters": "Clear filters",
+    "youMightAlsoLike": "You Might Also Like",
+    "inquireNow": "Inquire Now"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
@@ -67,7 +71,7 @@
     "filtersAndSort": "Filters & Sort",
     "cruisesCount": "{count} cruises",
     "cruisesFiltered": "{filtered} of {total} cruises",
-    "noResults": "No cruises match your filters. Try adjusting your criteria."
+    "noResults": "No matching experiences found"
   },
   "tours": {
     "day": "Day",
@@ -107,7 +111,7 @@
     "loadMore": "Load more tours",
     "loadingMore": "Loading...",
     "showingOf": "Showing {loaded} of {total}",
-    "noResults": "No tours match your filters. Try adjusting your criteria.",
+    "noResults": "No matching experiences found",
     "destinations": "destinations",
     "tourHighlights": "Tour Highlights",
     "itinerary": "Day-by-Day Itinerary",
@@ -157,8 +161,8 @@
     "breadcrumbHome": "Home",
     "breadcrumbBlog": "Travel Journal",
     "featuredArticleImage": "Featured article image",
-    "readyToPlan": "Ready to Plan Your Ha Long Bay Cruise?",
-    "readyToPlanDescription": "Our team has sailed every cruise we recommend. Tell us what matters most to you and we will match you with the right experience.",
+    "readyToPlan": "Ready to Explore Vietnam?",
+    "readyToPlanDescription": "Our team has personally explored every destination we recommend. Tell us what matters most to you and we will match you with the right experience.",
     "browseCruises": "Browse Cruises",
     "talkToOurTeam": "Talk to Our Team"
   },
@@ -166,7 +170,7 @@
     "pageTitle": "Talk to Our Team",
     "pageDescription": "Have a question about Vietnam travel? Want help choosing the right experience for your group? Or just want to say hello? We are real people based in Hanoi — not a call center. We typically reply within 2 hours.",
     "sendUsAMessage": "Send Us a Message",
-    "sendUsAMessageDescription": "Tell us about your trip and we will help you find the perfect cruise.",
+    "sendUsAMessageDescription": "We'd love to help you find the perfect cruise, tour, or travel experience in Vietnam.",
     "fullName": "Full Name",
     "namePlaceholder": "Your name",
     "email": "Email",

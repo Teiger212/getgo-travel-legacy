@@ -1,12 +1,8 @@
-"use client"
-
-import { Clock, Star } from "lucide-react"
+import { Clock, MapPin, Star } from "lucide-react"
 import Image from "next/image"
-import { useTranslations } from "next-intl"
 import type { ReactNode } from "react"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import type { BaseProduct } from "@/sanity/types"
 
@@ -23,6 +19,8 @@ export interface ProductCardData {
   reviewCount?: number
   description: string
   badge?: string
+  highlights?: string[]
+  locationLabel?: string
 }
 
 interface ProductCardProps {
@@ -31,58 +29,79 @@ interface ProductCardProps {
   href: string
   /** Extra metadata rendered between duration and rating */
   meta?: ReactNode
+  fromLabel?: string
+  perGuestLabel?: string
 }
 
-export function ProductCard({ item, href, meta }: ProductCardProps) {
-  const t = useTranslations("common")
-
+export function ProductCard({
+  item,
+  href,
+  meta,
+  fromLabel = "From",
+  perGuestLabel = "/ guest",
+}: ProductCardProps) {
   return (
-    <Card className="group h-full overflow-hidden pt-0 transition-all duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <Image
-          src={item.imageUrl}
-          alt={item.name}
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
-        />
-        {item.badge && (
-          <Badge className="absolute left-3 top-3 bg-primary text-primary-foreground">
-            {item.badge}
-          </Badge>
-        )}
-      </div>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-lg">{item.name}</CardTitle>
-        <CardDescription className="flex flex-wrap gap-3 text-sm">
-          <span className="flex items-center gap-1">
-            <Clock className="size-3.5" />
-            {item.duration}
-          </span>
-          {item.rating != null && (
-            <span className="flex items-center gap-1">
-              <Star className="size-3.5 fill-golden-hour text-golden-hour" />
-              {item.rating}
-              {item.reviewCount != null && ` (${item.reviewCount})`}
-            </span>
+    <Link href={`${href}/${item.slug}`} className="group block h-full">
+      <Card className="h-full overflow-hidden pt-0 transition-shadow hover:shadow-lg motion-safe:hover:-translate-y-0.5">
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <Image
+            src={item.imageUrl}
+            alt={item.name}
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
+          />
+          {item.badge && (
+            <Badge className="absolute left-3 top-3 bg-primary text-primary-foreground">
+              {item.badge}
+            </Badge>
           )}
-          {meta}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-sm text-muted-foreground">{t("from")} </span>
-            <span className="text-xl font-bold">${item.price}</span>
-            <span className="text-sm text-muted-foreground"> {t("perGuest")}</span>
-          </div>
-          <Button asChild size="sm">
-            <Link href={`${href}/${item.slug}`}>{t("viewDetails")}</Link>
-          </Button>
         </div>
-      </CardContent>
-    </Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-lg">{item.name}</CardTitle>
+          <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <Clock className="size-3.5" />
+              {item.duration}
+            </span>
+            {item.rating != null && (
+              <span className="flex items-center gap-1">
+                <Star className="size-3.5 fill-amber-500 text-amber-500" />
+                {item.rating}
+                {item.reviewCount != null && ` (${item.reviewCount})`}
+              </span>
+            )}
+            {item.locationLabel && (
+              <span className="flex items-center gap-1">
+                <MapPin className="size-3.5" />
+                {item.locationLabel}
+              </span>
+            )}
+            {meta}
+          </div>
+        </CardHeader>
+        <CardContent>
+          {item.highlights && item.highlights.length > 0 ? (
+            <ul className="mb-4 space-y-1">
+              {item.highlights.slice(0, 3).map((highlight) => (
+                <li key={highlight} className="text-sm font-normal text-muted-foreground">
+                  • {highlight}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
+          )}
+          <div className="flex items-center justify-between">
+            <div>
+              <span className="text-sm text-muted-foreground">{fromLabel} </span>
+              <span className="text-xl font-bold">${item.price}</span>
+              <span className="text-sm text-muted-foreground"> {perGuestLabel}</span>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </Link>
   )
 }

@@ -24,10 +24,10 @@ export default function Error({
         <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-red-50">
           <AlertTriangle className="size-8 text-red-400" />
         </div>
-        <h1 className="mt-6 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+        <h1 className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {t("title")}
         </h1>
-        <p className="mt-4 text-lg leading-relaxed text-neutral-600">{t("description")}</p>
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t("description")}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button size="lg" onClick={reset}>
             {t("tryAgain")}

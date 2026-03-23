@@ -239,7 +239,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
 
               {/* Map Placeholder */}
-              <div className="aspect-[4/3] rounded-xl bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
+              <div className="aspect-[4/3] rounded-xl bg-muted flex items-center justify-center text-sm text-muted-foreground">
                 <MapPin className="mr-2 size-5" />
                 {t("mapPlaceholder")}
               </div>
