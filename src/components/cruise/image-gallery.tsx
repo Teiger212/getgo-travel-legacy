@@ -77,7 +77,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
         {thumbImages.map((img, i) => (
           <button
             type="button"
-            key={i}
+            key={img.url}
             className={cn(
               "relative hidden aspect-[4/3] cursor-pointer overflow-hidden md:block",
               i === 1 && "rounded-tr-xl",
@@ -184,7 +184,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
               {images.map((img, i) => (
                 <button
                   type="button"
-                  key={i}
+                  key={img.url}
                   className={cn(
                     "relative size-16 flex-shrink-0 overflow-hidden rounded transition-opacity",
                     i === activeIndex
