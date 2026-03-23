@@ -3,27 +3,27 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-04-PLAN.md — Logo Placeholder Images
-last_updated: "2026-03-23T01:17:19.571Z"
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-03-23T01:22:51.481Z"
 progress:
   total_phases: 9
   completed_phases: 2
   total_plans: 10
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-22**Session:** Phase 02 Plan 01 execution
-**Stopped at:** Completed 02-04-PLAN.md — Logo Placeholder Images
+**Stopped at:** Completed 02-03-PLAN.md
 
 ---
 
 ## Current Position
 
 Phase: 02 (repositioning-design-consistency-pass)
-Plan: 3 of 4
+Plan: 4 of 4
 
 ## Phase Status
 
@@ -78,6 +78,26 @@ Plan: 3 of 4
 - New Phase 7 "Blog Infrastructure" added: categories, reading time, JSON-LD (moved from old Phase 5)
 - REQUIREMENTS.md: PROD-03 description updated to booking stub + content audit; INFR-01 phase label updated
 - Total phases: 7
+
+**2026-03-23 — Phase 02 Plan 03 execution**
+
+- Fixed P0 usePathname import violation: header.tsx + mobile-nav.tsx now import from @/i18n/navigation
+- Added CJK font fallback in globals.css via :lang(zh/ko/ja) selectors (system fonts, no bandwidth overhead)
+- Added :lang(ko) word-break: keep-all to prevent Korean mid-syllable line breaks
+- Added latin-ext subset to Plus Jakarta Sans for Vietnamese diacritics (ắ, ề, ộ, ụ)
+- Added viewport-fit=cover to locale layout.tsx for iOS safe-area inset support
+- Fixed Button lg size: h-10 -> h-11 (40px -> 44px touch target)
+- Fixed hamburger button: size-9 -> size-11 (36px -> 44px touch target)
+- Fixed footer social icons: size-9 -> size-11 (36px -> 44px touch target)
+- Standardized tour filter sheet to rounded-t-2xl (matches cruise filter)
+- Added apply/close button to tour filter sheet with results count
+- Removed uppercase tracking-wide from cruise filter labels for CJK readability
+- Fixed hero H1 leading-tight -> leading-snug for CJK line clearance
+- Decision: CJK font via CSS :lang() selectors (system fonts, no Google Noto CJK bandwidth overhead)
+- Decision: Filter labels — remove uppercase tracking-wide globally (simpler than locale-conditional)
+- DSGN-03 requirement marked complete
+- Task 1 commit: 1de2a01
+- Task 2 commit: ab16555
 
 **2026-03-23 — Phase 02 Plan 01 execution**
 
