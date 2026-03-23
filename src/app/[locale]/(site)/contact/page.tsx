@@ -140,8 +140,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         type="TravelAgency"
         name="GetGo Travel"
         url={BASE_URL}
-        email="info@getgotravel.com"
-        telephone="+84-862-522-029"
+        email={settings?.contactEmail || "info@getgotravel.com"}
+        telephone={settings?.contactPhone || "+84-862-522-029"}
         address={{
           streetAddress: "17D Hang Da",
           addressLocality: "Hoan Kiem, Hanoi",

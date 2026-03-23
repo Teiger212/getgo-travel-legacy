@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
@@ -66,8 +67,10 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
       locale={locale}
     >
-      {/* Cruise Grid with Filters */}
-      <CruiseGrid cruises={cruiseCards} />
+      {/* Suspense boundary required for useSearchParams() in CruiseFilters */}
+      <Suspense>
+        <CruiseGrid cruises={cruiseCards} />
+      </Suspense>
     </ListingPageLayout>
   )
 }

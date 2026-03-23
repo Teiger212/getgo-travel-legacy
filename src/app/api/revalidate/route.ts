@@ -22,10 +22,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "Invalid secret" }, { status: 401 })
   }
 
-  const body = await request.json()
+  let body: Record<string, unknown>
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ message: "Invalid JSON body" }, { status: 400 })
+  }
+
   const type = body?._type as string
 
   if (type) {
+    // "default" is a built-in Next.js 16 cache life profile (revalidate: 900s, never expire).
+    // The second argument is required — omitting it triggers a deprecation warning.
     const tags = typeToTag[type] || ["all"]
     for (const tag of tags) {
       revalidateTag(tag, "default")
