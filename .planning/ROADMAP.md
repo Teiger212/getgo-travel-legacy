@@ -318,7 +318,7 @@ Plans:
 Plans:
 - [x] 02.3-01-PLAN.md — ProductCard, EmptyState, ListingPageLayout warm header, tour card improvements, CTA copy fixes, token carryovers
 - [x] 02.3-02-PLAN.md — Contact form Resend wiring + privacy/terms placeholder pages
-- [ ] 02.3-03-PLAN.md — StickyMobileCTA, RelatedProducts, detail page null guards, accordion fix, price dedup
+- [x] 02.3-03-PLAN.md — StickyMobileCTA, RelatedProducts, detail page null guards, accordion fix, price dedup
 - [x] 02.3-04-PLAN.md — Explore layout fix, blog card heights, testimonial padding, hero alt i18n, icon fixes
 
 ### Success Criteria

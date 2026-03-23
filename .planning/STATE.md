@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02.3-01-PLAN.md
-last_updated: "2026-03-23T08:18:09.921Z"
+stopped_at: Completed 02.3-03-PLAN.md
+last_updated: "2026-03-23T08:33:03.017Z"
 progress:
   total_phases: 12
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 20
-  completed_plans: 19
+  completed_plans: 20
 ---
 
 # STATE.md — GetGo Travel
@@ -17,7 +17,7 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-23
 **Session:** Roadmap restructure — Phase 2 closed, 2.1-2.3 inserted
-**Stopped at:** Completed 02.3-01-PLAN.md
+**Stopped at:** Completed 02.3-03-PLAN.md
 
 ---
 
@@ -84,6 +84,22 @@ Plan: 4 of 4
 - New Phase 7 "Blog Infrastructure" added: categories, reading time, JSON-LD (moved from old Phase 5)
 - REQUIREMENTS.md: PROD-03 description updated to booking stub + content audit; INFR-01 phase label updated
 - Total phases: 7
+
+**2026-03-23 — Phase 02.3 Plan 03 execution**
+
+- StickyMobileCTA: client component with IntersectionObserver, lg:hidden, pb-safe for iOS
+- RelatedProducts: server component fetching 3 related products with sanityFetch + cache tags
+- RELATED_CRUISES_QUERY and RELATED_TOURS_QUERY added to queries.ts
+- Hero sentinel div added to cruise and tour detail pages
+- Null guards: reviews only render when reviewCount > 0 and rating != null
+- Accordion auto-expand: defaultValue set when itinerary.length === 1
+- Tour price dedup (D-45): removed PriceDisplay from hero area — sidebar + sticky bar cover all viewports
+- InquirySidebar top-20 pre-resolved — already consistent, no change needed (D-42)
+- pb-20 lg:pb-0 on main to prevent sticky bar overlapping RelatedProducts on mobile
+- Decision: InquirySidebar top-20 already consistent (D-42 pre-resolved)
+- Decision: Tour hero price removed entirely — sidebar + StickyMobileCTA cover all viewports (D-45)
+- Task 1 commit: 98ab499
+- Task 2 commit: d9608f0
 
 **2026-03-23 — Phase 02.3 Plan 04 execution**
 
