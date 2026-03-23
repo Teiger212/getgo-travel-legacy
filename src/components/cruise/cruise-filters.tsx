@@ -227,20 +227,18 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           </SelectContent>
         </Select>
 
-        <div style={{ marginLeft: "1.5rem" }}>
-          <Select value={sort} onValueChange={(v) => setParam("sort", v)}>
-            <SelectTrigger className="h-11 w-[200px]">
-              <ArrowUpDown className="mr-2 size-4" />
-              <SelectValue placeholder={t("sortBy")} />
-            </SelectTrigger>
-            <SelectContent position="popper">
-              <SelectItem value="rating">{t("topRated")}</SelectItem>
-              <SelectItem value="price-asc">{t("priceLowHigh")}</SelectItem>
-              <SelectItem value="price-desc">{t("priceHighLow")}</SelectItem>
-              <SelectItem value="name">{t("nameAZ")}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        <Select value={sort} onValueChange={(v) => setParam("sort", v)}>
+          <SelectTrigger className="h-11 w-[200px]">
+            <ArrowUpDown className="mr-2 size-4" />
+            <SelectValue placeholder={t("sortBy")} />
+          </SelectTrigger>
+          <SelectContent position="popper">
+            <SelectItem value="rating">{t("topRated")}</SelectItem>
+            <SelectItem value="price-asc">{t("priceLowHigh")}</SelectItem>
+            <SelectItem value="price-desc">{t("priceHighLow")}</SelectItem>
+            <SelectItem value="name">{t("nameAZ")}</SelectItem>
+          </SelectContent>
+        </Select>
 
         {/* Active filter count + clear */}
         {activeCount > 0 && (

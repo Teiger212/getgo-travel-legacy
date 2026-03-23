@@ -375,7 +375,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {testimonials.map((testimonial) => (
               <StaggerItem key={testimonial.name}>
                 <Card className="bg-amber-50/50 h-full">
-                  <CardContent>
+                  <CardContent className="pt-6">
                     <div className="flex gap-0.5">
                       {Array.from({ length: testimonial.rating }).map((_, i) => (
                         <Star key={i} className="size-4 fill-current text-amber-500" />
