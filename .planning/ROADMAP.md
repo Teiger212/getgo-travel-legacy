@@ -13,7 +13,7 @@
 | 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Not Started |
 | 1 | 3/3 | Complete   | 2026-03-22 |
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Complete |
-| 2.1 | Component Foundation + Design System Normalization | DSGN-01, DSGN-02, DSGN-06 | Not Started |
+| 2.1 | 1/3 | In Progress|  |
 | 2.2 | SEO + Performance + Code Quality | _(audit remediation)_ | Not Started |
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Not Started |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
@@ -170,10 +170,10 @@ Add logo asset to header and navigation. Wire to home route via `Link` from `@/i
 
 **Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-70 through D-80)
 
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 
 Plans:
-- [ ] 02.1-01-PLAN.md — Create shared components (SectionHeader, ListingPageLayout, InquirySidebar, CtaSection, PriceDisplay) + golden-hour button variant
+- [x] 02.1-01-PLAN.md — Create shared components (SectionHeader, ListingPageLayout, InquirySidebar, CtaSection, PriceDisplay) + golden-hour button variant
 - [ ] 02.1-02-PLAN.md — Replace duplicated page patterns with shared components across 10 pages
 - [ ] 02.1-03-PLAN.md — Normalize design tokens (semantic text colors, header bg, sub-headings, star fills)
 
