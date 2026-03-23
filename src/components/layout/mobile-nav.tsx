@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { usePathname as useNextPathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
@@ -35,9 +36,16 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
             <Link
               href="/"
               onClick={() => onOpenChange(false)}
-              className="text-xl font-bold tracking-tight text-emerald-bay"
+              aria-label="GetGo Travel — home"
+              className="flex items-center"
             >
-              GetGo Travel
+              <Image
+                src="/images/logo-placeholder.png"
+                alt="GetGo Travel"
+                width={140}
+                height={36}
+                className="h-9 w-auto object-contain"
+              />
             </Link>
           </SheetTitle>
         </SheetHeader>
