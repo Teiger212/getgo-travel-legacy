@@ -83,6 +83,7 @@ Fix MEDIUM-severity convention gaps:
 10. **Create shared `generateMetadata` builder:** Reduce boilerplate across 9 page files
 11. **Run `biome check --write`:** Auto-fix formatting and import organization
 
+
 ### Success Criteria
 - Zero `next/navigation` imports outside of `src/i18n/` — all routing uses `@/i18n/navigation`
 - `grep -r "getgotravel.com.vn" src/` returns only `src/lib/i18n-metadata.ts` (single source)
@@ -113,6 +114,7 @@ Plans:
 - [x] 01-01-PLAN.md — Vitest testing foundation + unit tests (INFR-02)
 - [x] 01-02-PLAN.md — GitHub Actions CI pipeline + Dependabot (INFR-03)
 - [x] 01-03-PLAN.md — Locale-aware 404 page (INFR-04)
+
 
 ### Success Criteria
 - A PR with a TypeScript error cannot merge — CI blocks it before review
@@ -151,6 +153,7 @@ Audit all pages at 375px, 390px, and 428px viewports. Fix any breakpoint regress
 
 #### Plan 2.4 — Site Logo (DSGN-04)
 Add logo asset to header and navigation. Wire to home route via `Link` from `@/i18n/navigation`. Ensure logo is visible in both the transparent (hero overlap) and solid (scrolled) header states. Add appropriate `alt` text and `aria-label` for the nav landmark.
+
 
 ### Success Criteria
 - The homepage JSON-LD and Open Graph description describe a Vietnam travel agency — not a cruise-only operator
@@ -193,6 +196,7 @@ Plans:
 - D-78: Add `golden-hour` button variant to `button.tsx`
 - D-79: Normalize detail page sub-heading sizes
 - D-80: Fix star rating fill inconsistency
+
 
 ### Success Criteria
 - `SectionHeader`, `ListingPageLayout`, `InquirySidebar`, `CtaSection`, `PriceDisplay` components exist in `src/components/shared/`
@@ -254,6 +258,7 @@ Plans:
 - useSearchParams Suspense boundary
 - Contact page JSON-LD email fix
 
+
 ### Success Criteria
 - Tour detail pages have valid `TouristTrip` JSON-LD (Google Rich Results Test passes)
 - `pnpm build` produces 0 warnings about OG image URLs
@@ -311,8 +316,6 @@ Plans:
 **Phase 2.1 UI Audit Carryover:**
 - Replace raw `text-neutral-900/600/500` with semantic tokens in `error.tsx`, `not-found.tsx` (x2), `loading.tsx`
 - Replace `bg-white` with `bg-background` in `region-cards.tsx` and `map-detail-view.tsx`
-
-
 **Plans:** 3/4 plans executed
 
 Plans:
@@ -320,6 +323,7 @@ Plans:
 - [x] 02.3-02-PLAN.md — Contact form Resend wiring + privacy/terms placeholder pages
 - [x] 02.3-03-PLAN.md — StickyMobileCTA, RelatedProducts, detail page null guards, accordion fix, price dedup
 - [x] 02.3-04-PLAN.md — Explore layout fix, blog card heights, testimonial padding, hero alt i18n, icon fixes
+
 
 ### Success Criteria
 - Mobile cruise/tour detail pages show sticky bottom CTA bar with price + "Inquire Now" after scrolling past hero
@@ -342,24 +346,23 @@ Plans:
 
 **Requirements covered:** EXPL-01, EXPL-02, EXPL-03
 
-### Plans
+**Plans:** 3 plans
 
-#### Plan 3.1 — Map Interaction Completeness (EXPL-01)
-Complete the Vietnam SVG map region selection flow. Each of the 11 regions (`northeast`, `southCoast`, etc.) must be individually selectable with clear visual feedback (hover, active, selected states). Region drill-down panel shows region name, description, thumbnail image, and a count of available tours + cruises. Map state is URL-driven (`?region=northeast`) for shareable links and browser back/forward support.
-
-#### Plan 3.2 — Region -> Product Deep-Link (EXPL-02)
-Clicking "See tours in [region]" or "See cruises in [region]" from the region detail panel navigates to `/tours?region=northeast` or `/cruises?region=northeast` and pre-applies the region filter. Verify the filter is active on arrival and the listing shows only matching products. Ensure this works for both tours and cruises (two separate product types with separate listing pages).
-
-#### Plan 3.3 — SEO Markup + Performance (EXPL-03)
-Add descriptive `alt` text to all region thumbnail images. Ensure region names and descriptions render in semantic HTML (headings, paragraphs — not just `<div>` soup) so they are crawlable. Ensure "See tours in [region]" and "See cruises in [region]" deep-links are real `<a href>` elements (not JS-only click handlers) so they appear in sitemap and are followed by crawlers. Use `next/image` with LQIP for all region thumbnail images. Lazy-load region detail imagery until region is selected (do not load all 11 region images on mount). Verify Core Web Vitals aren't degraded by the interactive map: no layout shift from map render, images load as optimized WebP.
+Plans:
+- [ ] 03-01-PLAN.md — URL-driven map state + existence queries + conditional region links (EXPL-01, EXPL-02)
+- [ ] 03-02-PLAN.md — Cruise region deep-link badge + E2E tests (EXPL-02)
+- [ ] 03-03-PLAN.md — Mobile region carousel + visual verification checkpoint (EXPL-03)
 
 ### Success Criteria
-- Region thumbnail images use `next/image` — visible in network tab as optimized WebP with LQIP placeholder
-- "See tours" and "See cruises" links are crawlable `<a href>` elements — visible in page source without JavaScript execution
-- Region names and descriptions are in semantic HTML elements — readable by search engine crawlers
-- All region thumbnail `<img>` elements have descriptive `alt` text
-- Selecting "Northeast Vietnam" and clicking "See cruises" lands on `/cruises?region=northeast` with region filter pre-applied
-- All 11 regions are individually selectable and show accurate product counts
+- URL-driven map state: selecting a section updates URL to `?section=north|central|south`, browser back/forward works
+- Region sidebar shows conditional "See tours" and "See cruises" links as crawlable `<a href>` elements
+- Cruise link only appears for Ha Long Bay region; tour links hidden for regions with zero Sanity tour documents
+- `/cruises?region=halong` shows visible "Ha Long Bay" badge in cruise filter bar
+- `/tours?region=sapa` shows region Select with active "Sapa" value
+- Mobile horizontal swipe carousel replaces static grid below lg breakpoint
+- `prefers-reduced-motion` disables AnimatePresence transitions
+- All E2E tests pass: URL state, back nav, tour deep-link, cruise deep-link, carousel navigation
+
 
 ---
 
@@ -382,6 +385,7 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 **Booking stub:** Implement a placeholder booking UI on cruise detail pages — date picker, guest count selector, and cabin type selector rendered as UI components that do not submit anywhere yet. The stub establishes the page layout and UX for the future booking flow (BOOK-01 in v2) without committing to a backend implementation. Cabin types live in a `cabins` array on the `cruise` parent schema (name, capacity, price range, description, images). Persist stub state in URL params (`?cabin=deluxe&guests=2`) for shareable links.
 
+
 ### Success Criteria
 - A traveler on a cruise detail page can see exactly what is and isn't included — no ambiguity about meals, transfers, or equipment
 - "Best for couples" or "Best for families" badges appear on product cards in both listing and detail pages in all 5 locales
@@ -403,6 +407,7 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 #### Plan 5.1 — Content Source Integration (CONT-01)
 Details TBD — user will provide the content source. This plan covers: evaluating the source format, mapping fields to existing Sanity schemas (or extending schemas if needed), writing an import script, validating imported content across all 5 locales, and verifying the site renders new tours/destinations correctly.
 
+
 ### Success Criteria
 - New tours/destinations from the provided source are live on the site
 - All imported content has correct locale variants (at minimum English)
@@ -421,6 +426,7 @@ Details TBD — user will provide the content source. This plan covers: evaluati
 
 #### Plan 6.1 — blogPost Schema Migration (INFR-01)
 Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.) to the parent+child translation pattern used by `cruise`, `tour`, `teamMember`, and `testimonial`. Create `blogPost` parent schema (slug, publishedAt, featuredImage) and `blogPostTranslation` child schema (title, excerpt, body, locale, parent reference). Write a one-time migration script in `scripts/` to transform existing Sanity documents. Update GROQ queries in `queries.ts`, update TypeScript types, update `typeToPath` in the revalidate route handler. Verify blog listing and detail pages render correctly post-migration.
+
 
 ### Success Criteria
 - All existing blog posts render correctly after migration — no broken detail pages or 404s
@@ -447,6 +453,7 @@ Optimize the rendered video for web: WebM under 2MB, MP4 under 3MB. Add `prefers
 #### Plan 6.3 — Final Polish Pass
 End-to-end review of all pages in production-like build. Fix any visual regressions introduced during previous phases. Verify all animations have `prefers-reduced-motion` fallbacks. Spot-check all 5 locales for i18n completeness. Confirm JSON-LD structured data is valid (Google Rich Results Test). Final accessibility audit — keyboard nav, ARIA, contrast ratios on all new components.
 
+
 ### Success Criteria
 - The homepage hero video plays automatically on desktop and mobile without user interaction
 - The static hero image is shown immediately (no blank space) before the video loads
@@ -470,11 +477,12 @@ Fix blog `[slug]` page "Page changed from static to dynamic at runtime, reason: 
 #### Plan 7.3 — Empty-State Handling for Sanity-Backed Pages
 Add consistent "no results found" empty states for all Sanity-backed listing and detail pages. Currently, pages with 0 CMS results either show broken layouts, hardcoded fallback content, or crash (blog detail). Surfaced by the blog static-to-dynamic error (Plan 7.0) but applies to all content types. Audit all pages that call `sanityFetch`: cruises listing, tours listing, blog listing, blog detail, cruise detail, tour detail, explore. For listings: show a friendly empty state with illustration/message. For detail pages: return `notFound()` gracefully when slug doesn't match any content.
 
-#### Plan 7.1 — Blog Categories + Filtering
-Add `categories` array field to the `blogPost` parent schema. Implement category filter on the blog listing page (matching the region filter pattern on tours). Update GROQ queries to support category-filtered listing.
+#### Plan 7.1 — Blog Categories + Region Filtering
+Add `categories` array field to the `blogPost` parent schema. Add `region` field (reference to existing region IDs) so blog posts can be associated with destinations. Implement category and region filters on the blog listing page (matching the region filter pattern on tours). Wire region deep-links from the explore map to `/blog?region=X`. Update GROQ queries to support category-filtered and region-filtered listing.
 
 #### Plan 7.2 — Reading Time + JSON-LD
 Add `readingTime` computed field (word count / 200, rounded) — computed at query time or render time, not stored in CMS. Ensure blog detail pages have correct JSON-LD (`BlogPosting` schema) for SEO: `headline`, `datePublished`, `dateModified`, `author`, `image`. Verify ISR revalidation works for `blogPostTranslation` documents after Phase 5 migration.
+
 
 ### Success Criteria
 - Blog detail page renders without static-to-dynamic runtime error (with or without blog posts in Sanity)
