@@ -41,7 +41,7 @@ Standard 8-point scale (Tailwind CSS 4, OKLch). All values are multiples of 4.
 | lg | 24px | `p-6` / `gap-6` | Section-internal spacing, card content padding |
 | xl | 32px | `p-8` / `gap-8` | Layout column gaps |
 | 2xl | 48px | `mt-12` | Map section top margin |
-| 3xl | 80px | `mt-20` | Major section breaks (Featured Cruises, CTA) |
+| 3xl | 64px | `mt-16` / `gap-16` | Major section breaks (Featured Cruises, CTA) |
 
 Exceptions:
 - Touch targets: 44px minimum on all interactive map buttons and carousel controls (44px = `size-11` in Tailwind).
@@ -55,10 +55,12 @@ Exceptions:
 
 Font: Plus Jakarta Sans only. No font changes in this phase.
 
+**Two weights only: 400 (regular) and 700 (bold).** Label and Body are differentiated by size alone.
+
 | Role | Size | Tailwind | Weight | Weight Token | Line Height | Usage |
 |------|------|----------|--------|--------------|-------------|-------|
 | Body | 14px | `text-sm` | 400 | `font-normal` | 1.5 | Region description text, tooltip text, sidebar detail copy |
-| Label | 16px | `text-base` | 600 | `font-semibold` | 1.5 | Region card headings (sidebar), carousel card region names |
+| Label | 16px | `text-base` | 400 | `font-normal` | 1.5 | Region card headings (sidebar), carousel card region names |
 | Heading | 24px | `text-2xl` | 700 | `font-bold` | 1.2 | Section headings (North Vietnam / Central Vietnam) |
 | Display | 28px | `text-3xl` | 700 | `font-bold` | 1.2 | Page title ("Choose Your Destination") — existing, no change |
 
@@ -114,6 +116,15 @@ Province stroke: `#fff` at `strokeWidth={1.5}`.
 | Tooltip | `bg-neutral-900/90 text-white rounded-lg px-3 py-1.5 shadow-lg` |
 | Focus ring (keyboard) | `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay` |
 | Active filter chip (tour/cruise pages) | Existing Select trigger text or Badge with `bg-emerald-bay/10 text-emerald-bay` |
+
+---
+
+## Focal Points
+
+| Breakpoint | Primary Focal Point | Rationale |
+|------------|--------------------|-----------|
+| Desktop (lg+) | SVG map panel (left column) | Dominant visual mass; drives region selection and drill-down flow |
+| Mobile (below lg) | RegionCarousel | Full-width, touch-driven; SVG map is hidden at mobile breakpoint |
 
 ---
 
