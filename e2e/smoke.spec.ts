@@ -73,10 +73,10 @@ test.describe("Smoke Tests", () => {
     await page.goto("/cruises")
     await expect(page.locator("main")).toBeVisible()
 
-    // Click the first "View Details" link on a cruise card
-    const detailLink = page.locator("a").filter({ hasText: /view details/i }).first()
-    await expect(detailLink).toBeVisible()
-    await detailLink.click()
+    // Click the first cruise product card (full-card link)
+    const cardLink = page.locator("a[href*='/cruises/']").first()
+    await expect(cardLink).toBeVisible()
+    await cardLink.click()
 
     await page.waitForURL(/\/cruises\//)
     await expect(page.locator("main")).toBeVisible()
@@ -87,13 +87,30 @@ test.describe("Smoke Tests", () => {
     await page.goto("/tours")
     await expect(page.locator("main")).toBeVisible()
 
-    const detailLink = page.locator("a").filter({ hasText: /view details/i }).first()
-    await expect(detailLink).toBeVisible()
-    await detailLink.click()
+    // Click the first tour product card (full-card link)
+    const cardLink = page.locator("a[href*='/tours/']").first()
+    await expect(cardLink).toBeVisible()
+    await cardLink.click()
 
     await page.waitForURL(/\/tours\//)
     await expect(page.locator("main")).toBeVisible()
     await expect(page.locator("h1")).toBeVisible()
+  })
+
+  test("privacy page loads", async ({ page }) => {
+    await page.goto("/privacy")
+    await expect(page.locator("main")).toBeVisible()
+    await expect(page.locator("h1")).toContainText(/privacy policy/i)
+    const title = await page.title()
+    expect(title).toBeTruthy()
+  })
+
+  test("terms page loads", async ({ page }) => {
+    await page.goto("/terms")
+    await expect(page.locator("main")).toBeVisible()
+    await expect(page.locator("h1")).toContainText(/terms of service/i)
+    const title = await page.title()
+    expect(title).toBeTruthy()
   })
 
   // TODO: Re-enable when blog posts exist in Sanity.
