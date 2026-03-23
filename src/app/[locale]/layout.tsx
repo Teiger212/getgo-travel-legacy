@@ -27,6 +27,10 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(BASE_URL),
+    title: {
+      template: "%s | GetGo Travel",
+      default: "GetGo Travel — Vietnam Travel Agency",
+    },
   }
 }
 

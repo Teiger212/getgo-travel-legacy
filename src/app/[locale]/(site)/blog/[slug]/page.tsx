@@ -18,6 +18,8 @@ import { CtaSection } from "@/components/shared/cta-section"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
+import { locales } from "@/i18n/config"
+import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -27,15 +29,12 @@ import { BLOG_POST_BY_SLUG_QUERY, BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
 export async function generateStaticParams() {
-  const posts = await sanityFetch<{ slug: string; language?: string }[]>({
+  const posts = await sanityFetch<{ slug: string }[]>({
     query: BLOG_SLUGS_QUERY,
     tags: ["blogPost"],
   })
-
-  return (posts || []).map((post) => ({
-    locale: post.language || "en",
-    slug: post.slug,
-  }))
+  const uniqueSlugs = [...new Set((posts ?? []).map((p) => p.slug))]
+  return locales.flatMap((locale) => uniqueSlugs.map((slug) => ({ locale, slug })))
 }
 
 export async function generateMetadata({
@@ -58,13 +57,13 @@ export async function generateMetadata({
   const ogImage =
     isSanityConfigured && post?.featuredImage
       ? urlFor(post.featuredImage).width(1200).height(630).url()
-      : "/images/og-blog.jpg"
+      : `${BASE_URL}/images/og-blog.jpg`
 
   const title =
     post?.seo?.metaTitle ||
     (post
-      ? `${post.title} | GetGo Travel`
-      : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us | GetGo Travel")
+      ? post.title
+      : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us")
   const description =
     post?.seo?.metaDescription ||
     post?.excerpt ||
