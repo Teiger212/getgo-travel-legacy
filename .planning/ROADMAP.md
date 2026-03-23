@@ -12,7 +12,7 @@
 |---|-------|-------------|--------|
 | 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Not Started |
 | 1 | 3/3 | Complete   | 2026-03-22 |
-| 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Not Started |
+| 2 | 2/4 | In Progress|  |
 | 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
 | 5 | Content Sourcing | CONT-01 | Not Started |
@@ -127,13 +127,13 @@ Plans:
 
 **Requirements covered:** REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06
 
-**Plans:** 4 plans
+**Plans:** 2/4 plans executed
 
 Plans:
-- [ ] 02-01-PLAN.md — Site repositioning: identity strings, JSON-LD, manifest, locales, docs (REPO-01, REPO-02)
+- [x] 02-01-PLAN.md — Site repositioning: identity strings, JSON-LD, manifest, locales, docs (REPO-01, REPO-02)
 - [ ] 02-02-PLAN.md — Visual consistency: spacing, color tokens, heading hierarchy (DSGN-01, DSGN-02, DSGN-06)
 - [ ] 02-03-PLAN.md — Mobile responsiveness: touch targets, safe-area insets, layout audit (DSGN-03)
-- [ ] 02-04-PLAN.md — Site logo: placeholder PNGs, header/mobile-nav Image swap (DSGN-04)
+- [x] 02-04-PLAN.md — Site logo: placeholder PNGs, header/mobile-nav Image swap (DSGN-04)
 
 ### Plans Detail
 
