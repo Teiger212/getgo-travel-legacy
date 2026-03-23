@@ -1,30 +1,8 @@
 "use client"
 
-import dynamic from "next/dynamic"
-import type { ComponentProps } from "react"
-import type { Counter as CounterType } from "./counter"
-import type { FadeIn as FadeInType } from "./fade-in"
-import type {
-  StaggerChildren as StaggerChildrenType,
-  StaggerItem as StaggerItemType,
-} from "./stagger-children"
-
-export const FadeIn = dynamic<ComponentProps<typeof FadeInType>>(
-  () => import("./fade-in").then((mod) => ({ default: mod.FadeIn })),
-  { ssr: false },
-)
-
-export const StaggerChildren = dynamic<ComponentProps<typeof StaggerChildrenType>>(
-  () => import("./stagger-children").then((mod) => ({ default: mod.StaggerChildren })),
-  { ssr: false },
-)
-
-export const StaggerItem = dynamic<ComponentProps<typeof StaggerItemType>>(
-  () => import("./stagger-children").then((mod) => ({ default: mod.StaggerItem })),
-  { ssr: false },
-)
-
-export const Counter = dynamic<ComponentProps<typeof CounterType>>(
-  () => import("./counter").then((mod) => ({ default: mod.Counter })),
-  { ssr: false },
-)
+// Re-export animation components directly.
+// These are "use client" components that SSR as static HTML and hydrate with Framer Motion.
+// Previously wrapped in next/dynamic with ssr:false, which suppressed server rendering
+// and caused layout shift (CLS) + degraded LCP.
+export { FadeIn } from "./fade-in"
+export { StaggerChildren, StaggerItem } from "./stagger-children"
