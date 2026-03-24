@@ -6,7 +6,7 @@
 <domain>
 ## Phase Boundary
 
-Complete product detail page information architecture: cruise inclusions/exclusions, "Best for" traveler type tags on both cruises and tours, cruise content completeness audit, and interactive booking stub on cruise detail pages.
+Complete product detail page information architecture: cruise inclusions/exclusions, "Best for" traveler type tags on both cruises and tours, cruise content completeness audit, interactive booking stub on cruise detail pages, and listing page layout redesign (sidebar filters + product grid).
 
 </domain>
 
@@ -34,6 +34,12 @@ Complete product detail page information architecture: cruise inclusions/exclusi
 - **D-12:** Script-generated markdown report querying all cruises in Sanity. Checks: hero photo, gallery photos, cabin photos, cabin descriptions, itinerary, inclusions/exclusions. Rerunnable script in `scripts/`.
 - **D-13:** Output is a CMS editor checklist — they can work through gaps without developer involvement.
 
+### Listing Page Layout Redesign (Plan 4.4)
+- **D-14:** Redesign cruise and tour listing pages with sidebar filters (desktop) + product grid layout. Reference: indochinatodaytravel.com layout pattern (collapsible filter categories in left sidebar, tabbed content, product grid).
+- **D-15:** Mobile adaptation: sidebar filters collapse to sticky filter bar/button → full-screen sheet/drawer. Existing cruise filter sheet pattern to be extended.
+- **D-16:** Filter categories to include: duration, region, travel style/type, price range. Exact categories TBD during research.
+- **D-17:** NEEDS DEDICATED RESEARCH — mobile UX for sidebar-to-sheet pattern, filter interaction design, comparable quality across breakpoints. Research agent should investigate best practices from Intrepid Travel, G Adventures, and modern travel booking sites.
+
 ### Claude's Discretion
 - BestForBadge component styling (Jade Mist tag color per design system, or Claude picks best visual treatment)
 - Booking stub date picker library choice (react-day-picker already installed)
@@ -54,6 +60,12 @@ Complete product detail page information architecture: cruise inclusions/exclusi
 - `src/app/[locale]/(site)/tours/[slug]/page.tsx` — Tour detail with Check/X inclusions/exclusions rendering
 - `src/components/shared/product-card.tsx` — Shared ProductCard server component (where badges will go)
 - `src/components/shared/inquiry-sidebar.tsx` — Existing inquiry sidebar to connect booking stub CTA
+- `src/components/cruise/cruise-filters.tsx` — Existing cruise filter bar (inline above grid, sheet on mobile)
+- `src/app/[locale]/(site)/cruises/page.tsx` — Cruise listing page (current layout: filters above, grid below)
+- `src/app/[locale]/(site)/tours/page.tsx` — Tour listing page with region filter + pagination
+
+### Layout Reference
+- indochinatodaytravel.com/destinations/top-vietnam-places-to-visit/ — Sidebar filter + tabbed content + product grid layout (style rejected, layout pattern considered)
 
 ### Design System
 - `docs/DESIGN.md` — Color palette, Jade Mist for tags, editorial aesthetic
@@ -89,6 +101,7 @@ Complete product detail page information architecture: cruise inclusions/exclusi
 - Booking stub state in URL params enables shareable "I'm looking at this cabin for these dates" links
 - Inquiry form pre-fill: cruise name + selected cabin + dates + guest count → contact form fields
 - Content audit script pattern: similar to existing `scripts/` tooling (e.g., generate-map-assets.ts)
+- Listing page layout: sidebar filters on desktop, sheet on mobile — research needed for mobile UX quality parity
 
 </specifics>
 
