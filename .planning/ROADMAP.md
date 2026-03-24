@@ -18,7 +18,7 @@
 | 2.2 | SEO + Performance + Code Quality | _(audit remediation)_ | Complete |
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
 | 3 | 1/2 | In Progress|  |
-| 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
+| 4 | 1/4 | In Progress|  |
 | 5 | Content Sourcing | CONT-01 | Not Started |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
