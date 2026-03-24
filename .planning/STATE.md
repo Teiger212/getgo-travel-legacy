@@ -246,6 +246,7 @@ Plan: Not started
 | 260322-whq | Establish Playwright E2E baseline tests (22 tests) | 2026-03-22 | 21ca49a | [260322-whq](./quick/260322-whq-establish-playwright-e2e-baseline-tests-/) |
 | 260322-wvq | Update README for developer onboarding | 2026-03-22 | 595bb26 | [260322-wvq](./quick/260322-wvq-update-readme-for-developer-onboarding-r/) |
 | 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
+| 260324-gej | Fix husky pre-commit hook (chmod +x) | 2026-03-24 | 57003c7 | [260324-gej](./quick/260324-gej-set-up-husky-pre-commit-hooks-with-biome/) |
 
 ## Continuity Notes
 
