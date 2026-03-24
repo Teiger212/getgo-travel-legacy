@@ -105,6 +105,9 @@ coverage/
 test-results/
 playwright-report/
 
+# Script output (audit reports, generated data)
+scripts/output/
+
 # Misc
 __pycache__/
 *.pyc
