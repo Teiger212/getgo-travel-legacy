@@ -115,20 +115,19 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
   const pathname = usePathname()
 
   const sort = (searchParams.get("sort") as SortOption) ?? "rating"
-  const region = searchParams.get("region") ?? ""
-
   const splitParam = (key: string) => {
     const v = searchParams.get(key) ?? ""
     return v ? v.split(",").filter(Boolean) : []
   }
 
+  const selectedRegion = splitParam("region")
   const selectedDuration = splitParam("duration")
   const selectedPrice = splitParam("price")
   const selectedBestFor = splitParam("bestFor")
 
   const activeCount =
+    (selectedRegion.length > 0 ? 1 : 0) +
     (selectedDuration.length > 0 ? 1 : 0) +
-    (region ? 1 : 0) +
     (selectedPrice.length > 0 ? 1 : 0) +
     (selectedBestFor.length > 0 ? 1 : 0)
 
@@ -177,8 +176,8 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
         id: "region",
         label: t("regionFilter"),
         options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
-        activeValues: region ? [region] : [],
-        onChange: (value, checked) => setParam("region", checked ? value : ""),
+        activeValues: selectedRegion,
+        onChange: (value, checked) => handleMultiChange("region", value, checked),
       },
       {
         id: "duration",
@@ -226,11 +225,10 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
       t,
       tl,
       tc,
-      region,
+      selectedRegion,
       selectedDuration,
       selectedPrice,
       selectedBestFor,
-      setParam,
       handleMultiChange,
     ],
   )
@@ -358,30 +356,41 @@ function TourGridInner({
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
-  const region = searchParams.get("region") ?? undefined
+  const regionParam = searchParams.get("region") ?? ""
+  const selectedRegions = useMemo(
+    () => (regionParam ? regionParam.split(",").filter(Boolean) : []),
+    [regionParam],
+  )
+  // For server-side fetch: use single region when exactly 1 selected, otherwise fetch all
+  const serverRegion = selectedRegions.length === 1 ? selectedRegions[0] : undefined
 
   const [tours, setTours] = useState(initialTours)
   const [total, setTotal] = useState(totalCount)
   const [isPending, startTransition] = useTransition()
 
-  // Reset when region changes via URL
-  const prevRegion = useRef(region)
+  // Reset when region selection changes via URL
+  const prevRegionParam = useRef(regionParam)
   useEffect(() => {
-    if (region === prevRegion.current) return
-    prevRegion.current = region
+    if (regionParam === prevRegionParam.current) return
+    prevRegionParam.current = regionParam
     startTransition(async () => {
       const { tours: fresh, totalCount: freshTotal } = await fetchTours(
         0,
         TOURS_PAGE_SIZE - 1,
         locale,
-        region,
+        serverRegion,
       )
       setTours(fresh)
       setTotal(freshTotal)
     })
-  }, [region, locale])
+  }, [regionParam, serverRegion, locale])
 
-  const { filtered } = useFilteredTours(tours)
+  const { filtered: hookFiltered } = useFilteredTours(tours)
+  // Client-side region filter for multi-region selections
+  const filtered = useMemo(() => {
+    if (selectedRegions.length <= 1) return hookFiltered
+    return hookFiltered.filter((t) => t.region && selectedRegions.includes(t.region))
+  }, [hookFiltered, selectedRegions])
   const hasMore = tours.length < total
 
   const handleLoadMore = () => {
@@ -390,7 +399,7 @@ function TourGridInner({
         tours.length,
         tours.length + TOURS_PAGE_SIZE - 1,
         locale,
-        region,
+        serverRegion,
       )
       setTours((prev) => [...prev, ...more])
     })
