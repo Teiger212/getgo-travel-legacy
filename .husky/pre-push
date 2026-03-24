@@ -1,2 +1,2 @@
 pnpm exec tsc --noEmit
-pnpm exec biome check src/
+pnpm exec biome check --diagnostic-level=error src/
