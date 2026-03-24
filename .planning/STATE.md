@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 03-01-PLAN.md
+stopped_at: Awaiting checkpoint 03-02 Task 3 visual verification
 last_updated: "2026-03-24T03:07:22.650Z"
 progress:
   total_phases: 12
@@ -251,6 +251,23 @@ Plan: 2 of 2
 - EXPL-01, EXPL-02 requirements marked complete
 - Task 1 commit: 8c9db37
 - Task 2 commit: eb999d1
+
+**2026-03-24 — Phase 03 Plan 02 execution**
+
+- Created RegionCarousel (Embla) replacing static RegionCards grid on mobile explore page
+- Carousel uses flex-[0_0_72vw] cards with partial overflow to signal scrollability
+- Dot pagination via emblaApi.scrollSnapList() + on("select") listener
+- region-carousel.tsx: role="region", aria-label, lg:hidden, placeholder="blur", bg-emerald-bay dots
+- explore/page.tsx: RegionCards → RegionCarousel + Suspense boundary for VietnamMap
+- Fix: vietnam-map.tsx router.replace → router.push for section selection (browser back requires push)
+- Added 4 new E2E tests: URL state, browser back, deep-link, mobile carousel (all pass)
+- Updated existing mobile test: removed /cruises selector (all links now /tours?region=)
+- Decision: router.push for section selection (Plan 01 used replace — browser back didn't work)
+- Decision: raw useEmblaCarousel over shadcn wrapper (direct scroll snap control)
+- EXPL-03 requirement marked complete
+- Task 1 commit: 76e5724
+- Task 2 commit: ad458b7
+- Awaiting: checkpoint:human-verify (Task 3)
 
 ---
 
