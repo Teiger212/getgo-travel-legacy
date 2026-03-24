@@ -41,7 +41,17 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now"
+    "inquireNow": "Inquire Now",
+    "bestFor_couples": "情侣",
+    "bestFor_families": "家庭",
+    "bestFor_solo": "独自旅行",
+    "bestFor_groups": "团体",
+    "bestFor_adventure": "探险",
+    "bestFor_luxury": "奢华",
+    "bestFor_honeymoon": "蜜月",
+    "bestFor_photography": "摄影",
+    "bestFor_culture": "文化",
+    "bestFor_budget": "经济"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
@@ -134,7 +144,28 @@
     "cabinInterior": "船舱内景",
     "sundeckView": "甲板景观",
     "diningArea": "用餐区域",
-    "kayakingActivity": "皮划艇活动"
+    "kayakingActivity": "皮划艇活动",
+    "whatsIncluded": "费用包含",
+    "whatsNotIncluded": "费用不含"
+  },
+  "booking": {
+    "bookNow": "立即预订",
+    "noPaymentNote": "无需付款 -- 我们将帮您规划",
+    "selectDate": "选择日期",
+    "checkInDate": "入住日期",
+    "guests": "人数",
+    "cabinType": "船舱类型"
+  },
+  "listing": {
+    "filters": "筛选",
+    "clearAll": "清除全部",
+    "resultsCount": "找到 {count} 个结果",
+    "filteredResults": "显示 {filtered} / {total}",
+    "emptyTitle": "未找到匹配结果",
+    "emptyBody": "尝试调整筛选条件以查看更多选项。",
+    "priceUnder100": "$100以下",
+    "price100to300": "$100 - $300",
+    "price300plus": "$300以上"
   },
   "about": {
     "heroTitle": "我们是您在越南的朋友",

@@ -41,7 +41,17 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now"
+    "inquireNow": "Inquire Now",
+    "bestFor_couples": "Cặp đôi",
+    "bestFor_families": "Gia đình",
+    "bestFor_solo": "Du lịch một mình",
+    "bestFor_groups": "Nhóm",
+    "bestFor_adventure": "Phiêu lưu",
+    "bestFor_luxury": "Sang trọng",
+    "bestFor_honeymoon": "Tuần trăng mật",
+    "bestFor_photography": "Nhiếp ảnh",
+    "bestFor_culture": "Văn hóa",
+    "bestFor_budget": "Tiết kiệm"
   },
   "cruises": {
     "pageTitle": "Du thuyền vịnh Hạ Long",
@@ -134,7 +144,28 @@
     "cabinInterior": "Nội thất cabin",
     "sundeckView": "Tầng thượng ngắm cảnh",
     "diningArea": "Khu vực ẩm thực",
-    "kayakingActivity": "Hoạt động chèo kayak"
+    "kayakingActivity": "Hoạt động chèo kayak",
+    "whatsIncluded": "Bao gồm",
+    "whatsNotIncluded": "Không bao gồm"
+  },
+  "booking": {
+    "bookNow": "Đặt ngay",
+    "noPaymentNote": "Không cần thanh toán -- chúng tôi sẽ giúp bạn lên kế hoạch",
+    "selectDate": "Chọn ngày",
+    "checkInDate": "Ngày nhận phòng",
+    "guests": "Khách",
+    "cabinType": "Loại cabin"
+  },
+  "listing": {
+    "filters": "Bộ lọc",
+    "clearAll": "Xóa tất cả",
+    "resultsCount": "Tìm thấy {count} kết quả",
+    "filteredResults": "Hiển thị {filtered} trong {total}",
+    "emptyTitle": "Không tìm thấy kết quả",
+    "emptyBody": "Thử điều chỉnh bộ lọc để xem thêm lựa chọn.",
+    "priceUnder100": "Dưới $100",
+    "price100to300": "$100 - $300",
+    "price300plus": "$300+"
   },
   "about": {
     "heroTitle": "Chúng tôi là bạn đồng hành của bạn tại Việt Nam",

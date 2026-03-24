@@ -1,6 +1,7 @@
 import { Clock, MapPin, Star } from "lucide-react"
 import Image from "next/image"
 import type { ReactNode } from "react"
+import { BestForBadge } from "@/components/shared/best-for-badge"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
@@ -21,6 +22,7 @@ export interface ProductCardData {
   badge?: string
   highlights?: string[]
   locationLabel?: string
+  bestFor?: string[]
 }
 
 interface ProductCardProps {
@@ -31,6 +33,7 @@ interface ProductCardProps {
   meta?: ReactNode
   fromLabel?: string
   perGuestLabel?: string
+  bestForLabels?: Record<string, string>
 }
 
 export function ProductCard({
@@ -39,6 +42,7 @@ export function ProductCard({
   meta,
   fromLabel = "From",
   perGuestLabel = "/ guest",
+  bestForLabels,
 }: ProductCardProps) {
   return (
     <Link href={`${href}/${item.slug}`} className="group block h-full">
@@ -100,6 +104,13 @@ export function ProductCard({
               <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
             </div>
           </div>
+          {item.bestFor && item.bestFor.length > 0 && bestForLabels && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {item.bestFor.slice(0, 3).map((tag) => (
+                <BestForBadge key={tag} label={bestForLabels[tag] ?? tag} />
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
     </Link>

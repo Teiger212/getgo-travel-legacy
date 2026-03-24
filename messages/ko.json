@@ -41,7 +41,17 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now"
+    "inquireNow": "Inquire Now",
+    "bestFor_couples": "커플",
+    "bestFor_families": "가족",
+    "bestFor_solo": "혼자 여행",
+    "bestFor_groups": "그룹",
+    "bestFor_adventure": "모험",
+    "bestFor_luxury": "럭셔리",
+    "bestFor_honeymoon": "허니문",
+    "bestFor_photography": "사진",
+    "bestFor_culture": "문화",
+    "bestFor_budget": "알뜰"
   },
   "cruises": {
     "pageTitle": "하롱베이 크루즈",
@@ -134,7 +144,28 @@
     "cabinInterior": "객실 내부",
     "sundeckView": "선덱 전망",
     "diningArea": "식사 공간",
-    "kayakingActivity": "카약 액티비티"
+    "kayakingActivity": "카약 액티비티",
+    "whatsIncluded": "포함 사항",
+    "whatsNotIncluded": "불포함 사항"
+  },
+  "booking": {
+    "bookNow": "지금 예약",
+    "noPaymentNote": "결제 불필요 -- 계획을 도와드리겠습니다",
+    "selectDate": "날짜 선택",
+    "checkInDate": "체크인 날짜",
+    "guests": "인원",
+    "cabinType": "객실 유형"
+  },
+  "listing": {
+    "filters": "필터",
+    "clearAll": "전체 초기화",
+    "resultsCount": "{count}개 결과 찾음",
+    "filteredResults": "{total}개 중 {filtered}개 표시",
+    "emptyTitle": "일치하는 결과 없음",
+    "emptyBody": "필터를 조정하여 더 많은 옵션을 확인하세요.",
+    "priceUnder100": "$100 미만",
+    "price100to300": "$100 - $300",
+    "price300plus": "$300 이상"
   },
   "about": {
     "heroTitle": "베트남의 친구가 되어드리겠습니다",
