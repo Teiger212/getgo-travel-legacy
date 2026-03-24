@@ -2,9 +2,8 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { TourGrid } from "@/components/tour/tour-grid"
-import { TOURS_PAGE_SIZE } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
-import { fetchTours } from "./actions"
+import { fetchAllTours } from "./actions"
 
 export async function generateMetadata({
   params,
@@ -28,7 +27,7 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("tours")
   const nt = await getTranslations("nav")
 
-  const { tours: initialTours, totalCount } = await fetchTours(0, TOURS_PAGE_SIZE - 1, locale)
+  const allTours = await fetchAllTours(locale)
 
   return (
     <ListingPageLayout
@@ -38,8 +37,7 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
       locale={locale}
       headerClassName="bg-warm-sand/50 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-8 rounded-xl"
     >
-      {/* Tour Grid with Filters */}
-      <TourGrid initialTours={initialTours} totalCount={totalCount} locale={locale} />
+      <TourGrid tours={allTours} />
     </ListingPageLayout>
   )
 }

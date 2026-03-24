@@ -1,11 +1,10 @@
 "use client"
 
-import { ArrowUpDown, Loader2, SlidersHorizontal } from "lucide-react"
+import { ArrowUpDown, SlidersHorizontal } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { VisuallyHidden } from "radix-ui"
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
-import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
+import { Suspense, useCallback, useMemo } from "react"
 import { EmptyState } from "@/components/shared/empty-state"
 import { type FilterSection, FilterSidebar } from "@/components/shared/filter-sidebar"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
@@ -22,7 +21,6 @@ import {
 } from "@/components/ui/select"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { usePathname, useRouter } from "@/i18n/navigation"
-import { TOURS_PAGE_SIZE } from "@/lib/constants"
 
 export interface TourCardData extends ProductCardData {
   durationDays: number
@@ -329,17 +327,12 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
   )
 }
 
-function TourGridInner({
-  initialTours,
-  totalCount,
-  locale,
-}: {
-  initialTours: TourCardData[]
-  totalCount: number
-  locale: string
-}) {
+function TourGridInner({ tours }: { tours: TourCardData[] }) {
   const t = useTranslations("tours")
   const tc = useTranslations("common")
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
 
   const bestForLabels: Record<string, string> = {
     couples: tc("bestFor_couples"),
@@ -353,70 +346,27 @@ function TourGridInner({
     culture: tc("bestFor_culture"),
     budget: tc("bestFor_budget"),
   }
-  const searchParams = useSearchParams()
-  const router = useRouter()
-  const pathname = usePathname()
-  const regionParam = searchParams.get("region") ?? ""
-  const selectedRegions = useMemo(
-    () => (regionParam ? regionParam.split(",").filter(Boolean) : []),
-    [regionParam],
-  )
-  // For server-side fetch: use single region when exactly 1 selected, otherwise fetch all
-  const serverRegion = selectedRegions.length === 1 ? selectedRegions[0] : undefined
 
-  const [tours, setTours] = useState(initialTours)
-  const [total, setTotal] = useState(totalCount)
-  const [isPending, startTransition] = useTransition()
-
-  // Reset when region selection changes via URL
-  const prevRegionParam = useRef(regionParam)
-  useEffect(() => {
-    if (regionParam === prevRegionParam.current) return
-    prevRegionParam.current = regionParam
-    startTransition(async () => {
-      const { tours: fresh, totalCount: freshTotal } = await fetchTours(
-        0,
-        TOURS_PAGE_SIZE - 1,
-        locale,
-        serverRegion,
-      )
-      setTours(fresh)
-      setTotal(freshTotal)
-    })
-  }, [regionParam, serverRegion, locale])
+  const selectedRegions = useMemo(() => {
+    const v = searchParams.get("region") ?? ""
+    return v ? v.split(",").filter(Boolean) : []
+  }, [searchParams])
 
   const { filtered: hookFiltered } = useFilteredTours(tours)
-  // Client-side region filter for multi-region selections
   const filtered = useMemo(() => {
-    if (selectedRegions.length <= 1) return hookFiltered
+    if (selectedRegions.length === 0) return hookFiltered
     return hookFiltered.filter((t) => t.region && selectedRegions.includes(t.region))
   }, [hookFiltered, selectedRegions])
-  const hasMore = tours.length < total
-
-  const handleLoadMore = () => {
-    startTransition(async () => {
-      const { tours: more } = await fetchTours(
-        tours.length,
-        tours.length + TOURS_PAGE_SIZE - 1,
-        locale,
-        serverRegion,
-      )
-      setTours((prev) => [...prev, ...more])
-    })
-  }
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
-      {/* Desktop sidebar — sticky, scrollable if tall */}
       <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <TourFilters totalCount={total} filteredCount={filtered.length} />
+        <TourFilters totalCount={tours.length} filteredCount={filtered.length} />
       </aside>
 
-      {/* Main content column: mobile filter bar + product grid */}
       <div>
-        {/* Mobile filter trigger bar — only visible below lg breakpoint */}
         <div className="lg:hidden">
-          <TourFilters totalCount={total} filteredCount={filtered.length} />
+          <TourFilters totalCount={tours.length} filteredCount={filtered.length} />
         </div>
 
         {filtered.length === 0 ? (
@@ -446,48 +396,15 @@ function TourGridInner({
             ))}
           </StaggerGrid>
         )}
-
-        {/* Load More */}
-        {hasMore && (
-          <div className="mt-10 flex flex-col items-center gap-3">
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={handleLoadMore}
-              disabled={isPending}
-              className="min-w-[200px]"
-            >
-              {isPending ? (
-                <>
-                  <Loader2 className="mr-2 size-4 animate-spin" />
-                  {t("loadingMore")}
-                </>
-              ) : (
-                t("loadMore")
-              )}
-            </Button>
-            <p className="text-sm text-muted-foreground">
-              {t("showingOf", { loaded: tours.length, total })}
-            </p>
-          </div>
-        )}
       </div>
     </div>
   )
 }
 
-export function TourGrid({
-  initialTours,
-  totalCount,
-  locale,
-}: {
-  initialTours: TourCardData[]
-  totalCount: number
-  locale: string
-}) {
+export function TourGrid({ tours }: { tours: TourCardData[] }) {
   return (
     <Suspense fallback={<ProductGridSkeleton />}>
-      <TourGridInner initialTours={initialTours} totalCount={totalCount} locale={locale} />
+      <TourGridInner tours={tours} />
     </Suspense>
   )
 }
