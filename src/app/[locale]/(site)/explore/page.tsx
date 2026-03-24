@@ -1,6 +1,7 @@
 import { Compass, Ship } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { Suspense } from "react"
 import { RegionCards } from "@/components/explore/region-cards"
 import { VietnamMap } from "@/components/explore/vietnam-map"
 import { CtaSection } from "@/components/shared/cta-section"
@@ -94,7 +95,9 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       <section className="mt-12">
         {/* Desktop: Interactive SVG map */}
         <div className="mt-8 hidden lg:block">
-          <VietnamMap />
+          <Suspense fallback={<div className="h-[600px] animate-pulse rounded-2xl bg-neutral-100" />}>
+            <VietnamMap />
+          </Suspense>
         </div>
 
         {/* Mobile: Region cards grid */}
