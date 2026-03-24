@@ -8,7 +8,6 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
@@ -217,7 +216,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           >
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <p className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">{stat.value}</p>
+                <p className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+                  {stat.value}
+                </p>
                 <p className="mt-1.5 text-sm font-medium text-muted-foreground">{stat.label}</p>
               </StaggerItem>
             ))}

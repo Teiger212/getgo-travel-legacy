@@ -215,7 +215,10 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">{item.label}</p>
                     {item.href ? (
-                      <a href={item.href} className="break-all text-sm text-primary hover:underline sm:break-normal">
+                      <a
+                        href={item.href}
+                        className="break-all text-sm text-primary hover:underline sm:break-normal"
+                      >
                         {item.value}
                       </a>
                     ) : (

@@ -95,7 +95,9 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       <section className="mt-12">
         {/* Desktop: Interactive SVG map */}
         <div className="mt-8 hidden lg:block">
-          <Suspense fallback={<div className="h-[600px] animate-pulse rounded-2xl bg-neutral-100" />}>
+          <Suspense
+            fallback={<div className="h-[600px] animate-pulse rounded-2xl bg-neutral-100" />}
+          >
             <VietnamMap />
           </Suspense>
         </div>

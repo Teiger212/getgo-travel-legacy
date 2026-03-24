@@ -359,7 +359,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           >
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">{stat.value}</p>
+                <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                  {stat.value}
+                </p>
                 <p className="mt-1.5 text-sm font-medium text-neutral-400">{stat.label}</p>
               </StaggerItem>
             ))}

@@ -24,7 +24,6 @@ import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedTour, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
-import type { SanityTour } from "@/sanity/types"
 
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({

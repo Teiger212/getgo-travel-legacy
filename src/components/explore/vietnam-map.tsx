@@ -1,9 +1,8 @@
 "use client"
 
-import { AnimatePresence } from "framer-motion"
-import { useReducedMotion } from "framer-motion"
-import { useTranslations } from "next-intl"
+import { AnimatePresence, useReducedMotion } from "framer-motion"
 import { useSearchParams } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import type { SectionId } from "./map-data"
