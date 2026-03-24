@@ -250,10 +250,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {siteSettings?.heroSubheadline || t("heroSubheadlineFallback")}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button size="lg" asChild>
+            <Button size="lg" asChild className="w-full sm:w-auto">
               <Link href="/cruises">{t("exploreCruises")}</Link>
             </Button>
-            <Button variant="outline" size="lg" asChild>
+            <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
               <Link href="/about">{t("watchOurStory")}</Link>
             </Button>
           </div>
@@ -261,21 +261,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Featured Cruises */}
-      <section className="py-16 sm:py-24">
+      <section className="py-20 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title={t("popularCruisesTitle")}
             subtitle={t("popularCruisesDescription")}
             centered
           />
-          <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredCruiseCards.map((cruise) => (
               <StaggerItem key={cruise.slug}>
                 <ProductCard item={cruise} href="/cruises" />
               </StaggerItem>
             ))}
           </StaggerChildren>
-          <div className="mt-12 text-center">
+          <div className="mt-14 text-center">
             <Button variant="outline" asChild>
               <Link href="/cruises">{t("viewAllCruises")}</Link>
             </Button>
@@ -284,7 +284,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Why Choose Us */}
-      <section className="bg-neutral-50 py-16 sm:py-24">
+      <section className="bg-neutral-50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title={t("whyChooseTitle")}
@@ -293,7 +293,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           />
           <StaggerChildren
             staggerDelay={0.15}
-            className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+            className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
           >
             {usps.map((usp) => {
               const Icon = getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
@@ -302,7 +302,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
                     <Icon className="size-6 text-primary" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">{usp.title}</h3>
+                  <h3 className="mt-5 text-lg font-semibold text-foreground">{usp.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {usp.description}
                   </p>
@@ -314,14 +314,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 sm:py-24">
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title={t("testimonialsTitle")}
             subtitle={t("testimonialsDescription")}
             centered
           />
-          <StaggerChildren className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {testimonials.map((testimonial) => (
               <StaggerItem key={testimonial.name}>
                 <Card className="bg-warm-sand h-full">
@@ -350,17 +350,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Stats */}
       {/* bg-neutral-900 intentional: high contrast for stats, not midnight-karst */}
-      <section className="bg-neutral-900 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-neutral-900 py-14 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <h2 className="sr-only">Our Track Record</h2>
           <StaggerChildren
             staggerDelay={0.15}
-            className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4"
+            className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
           >
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <p className="text-4xl font-bold text-white">{stat.value}</p>
-                <p className="mt-2 text-sm text-neutral-400">{stat.label}</p>
+                <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-neutral-400">{stat.label}</p>
               </StaggerItem>
             ))}
           </StaggerChildren>

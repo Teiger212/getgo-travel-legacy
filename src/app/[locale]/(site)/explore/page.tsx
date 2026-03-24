@@ -1,7 +1,8 @@
 import { Compass, Ship } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { RegionCards } from "@/components/explore/region-cards"
+import { Suspense } from "react"
+import { RegionCarousel } from "@/components/explore/region-carousel"
 import { VietnamMap } from "@/components/explore/vietnam-map"
 import { CtaSection } from "@/components/shared/cta-section"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
@@ -94,19 +95,23 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       <section className="mt-12">
         {/* Desktop: Interactive SVG map */}
         <div className="mt-8 hidden lg:block">
-          <VietnamMap />
+          <Suspense
+            fallback={<div className="h-[600px] animate-pulse rounded-2xl bg-neutral-100" />}
+          >
+            <VietnamMap />
+          </Suspense>
         </div>
 
-        {/* Mobile: Region cards grid */}
+        {/* Mobile: Swipeable region carousel */}
         <div className="mt-8">
-          <RegionCards />
+          <RegionCarousel />
         </div>
       </section>
 
       {/* Featured Cruises */}
       {featuredCruises.length > 0 && (
-        <section className="mt-20">
-          <div className="flex items-center justify-between">
+        <section className="mt-20 sm:mt-24">
+          <div className="flex items-end justify-between">
             <SectionHeader
               title={t("featuredCruises")}
               label={t("cruisesLabel")}
@@ -114,12 +119,12 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
             />
             <Link
               href="/cruises"
-              className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
             >
               {t("viewAll")}
             </Link>
           </div>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredCruises.map((cruise) => (
               <ProductCard key={cruise.slug} item={cruise} href="/cruises" />
             ))}
@@ -129,8 +134,8 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
 
       {/* Featured Tours */}
       {featuredTours.length > 0 && (
-        <section className="mt-20">
-          <div className="flex items-center justify-between">
+        <section className="mt-20 sm:mt-24">
+          <div className="flex items-end justify-between">
             <SectionHeader
               title={t("featuredTours")}
               label={t("toursLabel")}
@@ -138,12 +143,12 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
             />
             <Link
               href="/tours"
-              className="text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
             >
               {t("viewAll")}
             </Link>
           </div>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredTours.map((tour) => (
               <ProductCard key={tour.slug} item={tour} href="/tours" />
             ))}
@@ -159,7 +164,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         primaryHref="/cruises"
         secondaryLabel={t("ctaTours")}
         secondaryHref="/tours"
-        className="mt-20 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
+        className="mt-24 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
       />
     </ListingPageLayout>
   )

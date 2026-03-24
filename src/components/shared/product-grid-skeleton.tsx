@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export function ProductGridSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="space-y-3">
           <Skeleton className="aspect-[16/10] w-full rounded-lg" />

@@ -155,8 +155,10 @@
   },
   "blog": {
     "pageTitle": "Nhật ký du lịch",
-    "pageDescription": "Những câu chuyện chân thực, hướng dẫn thực tế và góc nhìn địa phương giúp bạn tận hưởng trọn vẹn trải nghiệm vịnh Hạ Long. Viết bởi đội ngũ chúng tôi — chính những người trả lời email và đặt chuyến cho bạn.",
-    "articleCoverImage": "Ảnh bìa bài viết"
+    "pageDescription": "Những câu chuyện chân thực, hướng dẫn thực tế và góc nhìn địa phương giúp bạn tận hưởng trọn vẹn trải nghiệm Việt Nam. Viết bởi đội ngũ chúng tôi — chính những người trả lời email và lên kế hoạch chuyến đi cho bạn.",
+    "articleCoverImage": "Ảnh bìa bài viết",
+    "emptyStateHeading": "Bài viết đang được chuẩn bị",
+    "emptyStateBody": "Đội ngũ chúng tôi đang viết những hướng dẫn chân thực và góc nhìn địa phương để giúp bạn lên kế hoạch chuyến phiêu lưu Việt Nam. Hãy quay lại sớm nhé."
   },
   "blogDetail": {
     "breadcrumbHome": "Trang chủ",
@@ -273,6 +275,8 @@
     "toursLabel": "Tour",
     "featuredTours": "Tour Việt Nam phổ biến",
     "viewAll": "Xem tất cả →",
+    "seeTours": "Xem tour",
+    "regionsCarouselLabel": "Băng chuyền vùng du lịch Việt Nam",
     "ctaTitle": "Chưa biết bắt đầu từ đâu?",
     "ctaDescription": "Đội ngũ của chúng tôi đã trực tiếp khám phá mọi điểm đến mà chúng tôi giới thiệu. Hãy cho chúng tôi biết bạn đang tìm kiếm gì.",
     "ctaCruises": "Xem du thuyền",

@@ -155,8 +155,10 @@
   },
   "blog": {
     "pageTitle": "旅行日志",
-    "pageDescription": "真实的故事、实用的攻略和当地人的见解，帮助您充分享受下龙湾之旅。由我们的团队撰写——他们也是回复您邮件和为您预订邮轮的同一群人。",
-    "articleCoverImage": "文章封面图片"
+    "pageDescription": "真实的故事、实用的攻略和当地人的见解，帮助您充分享受越南之旅。由我们的团队撰写——他们也是回复您邮件和规划您行程的同一群人。",
+    "articleCoverImage": "文章封面图片",
+    "emptyStateHeading": "精彩内容即将上线",
+    "emptyStateBody": "我们的团队正在撰写真实的攻略和当地见解，帮助您规划越南之旅。请稍后再来查看。"
   },
   "blogDetail": {
     "breadcrumbHome": "首页",
@@ -273,6 +275,8 @@
     "toursLabel": "旅游线路",
     "featuredTours": "热门越南线路",
     "viewAll": "查看全部 →",
+    "seeTours": "查看旅游",
+    "regionsCarouselLabel": "越南地区轮播",
     "ctaTitle": "不确定从哪里开始？",
     "ctaDescription": "我们的团队亲自探索了我们推荐的每一个目的地。告诉我们您在寻找什么，我们将帮您找到完美的体验。",
     "ctaCruises": "浏览邮轮",

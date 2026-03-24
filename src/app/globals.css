@@ -119,3 +119,17 @@ body {
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
+/* Landscape mobile: constrain hero height so it doesn't require scrolling */
+@media (orientation: landscape) and (max-height: 500px) {
+  .min-h-screen {
+    min-height: max(100vh, 400px);
+  }
+}
+
+/* Use svh (small viewport height) where supported for more predictable mobile heights */
+@supports (min-height: 100svh) {
+  .min-h-screen {
+    min-height: 100svh;
+  }
+}

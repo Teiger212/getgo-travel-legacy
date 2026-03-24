@@ -24,7 +24,7 @@ export function SectionHeader({
       {(label || icon) && (
         <div
           className={cn(
-            "mb-1 flex items-center gap-2 text-emerald-bay",
+            "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-bay",
             centered && "justify-center",
           )}
         >
@@ -34,7 +34,12 @@ export function SectionHeader({
       )}
       <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title}</h2>
       {subtitle && (
-        <p className={cn("mt-4 text-lg text-muted-foreground", centered && "mx-auto max-w-2xl")}>
+        <p
+          className={cn(
+            "mt-5 text-lg leading-relaxed text-muted-foreground",
+            centered && "mx-auto max-w-2xl",
+          )}
+        >
           {subtitle}
         </p>
       )}

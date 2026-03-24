@@ -282,13 +282,15 @@ export default async function CruiseDetailPage({
               <>
                 <h2 className="text-xl font-semibold text-foreground">{t("cabinTypes")}</h2>
                 <Tabs defaultValue={cruise.cabinTypes[0]?.slug || "deluxe"} className="mt-4">
-                  <TabsList>
-                    {cruise.cabinTypes.map((cabin) => (
-                      <TabsTrigger key={cabin.slug} value={cabin.slug}>
-                        {cabin.name}
-                      </TabsTrigger>
-                    ))}
-                  </TabsList>
+                  <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                    <TabsList>
+                      {cruise.cabinTypes.map((cabin) => (
+                        <TabsTrigger key={cabin.slug} value={cabin.slug} className="min-h-[44px]">
+                          {cabin.name}
+                        </TabsTrigger>
+                      ))}
+                    </TabsList>
+                  </div>
                   {cruise.cabinTypes.map((cabin) => (
                     <TabsContent key={cabin.slug} value={cabin.slug}>
                       <Card className="mt-4">

@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02.3-03-PLAN.md
-last_updated: "2026-03-23T08:45:20.836Z"
+stopped_at: Awaiting checkpoint 03-02 Task 3 visual verification
+last_updated: "2026-03-24T03:07:22.650Z"
 progress:
   total_phases: 12
   completed_phases: 6
-  total_plans: 20
-  completed_plans: 20
+  total_plans: 22
+  completed_plans: 21
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-23
 **Session:** E2E test expansion — 22 new tests added
-**Stopped at:** Completed quick task 260323-nso
+**Stopped at:** Completed 03-01-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 03
-Plan: Not started
+Phase: 03 (explore-interactive-map-complete) — EXECUTING
+Plan: 2 of 2
 
 ## Phase Status
 
@@ -236,6 +236,39 @@ Plan: Not started
 - Decision: special files (not-found.tsx) must read locale from X-NEXT-INTL-LOCALE header, params unavailable
 - INFR-04 requirement marked complete
 
+**2026-03-24 — Phase 03 Plan 01 execution**
+
+- Changed halong region href from /cruises to /tours?region=halong (D-02)
+- Added seeTours and regionsCarouselLabel i18n keys to all 5 locale files
+- Wrapped VietnamMap in Suspense boundary on explore/page.tsx (required for useSearchParams)
+- Refactored VietnamMap to URL-driven state via useSearchParams + router.replace
+- Section selection updates ?section=north|central|south param; back button clears it
+- Added useReducedMotion from framer-motion; MasterView and DetailView use transition duration 0 when active
+- RegionCard "See tours" CTA added with arrow icon using t("seeTours")
+- All region links are crawlable <a href> to /tours?region={id}
+- Decision: useSearchParams imported from next/navigation (permitted exception — not in @/i18n/navigation)
+- Decision: halong routes to /tours?region=halong — single link per region per D-02
+- EXPL-01, EXPL-02 requirements marked complete
+- Task 1 commit: 8c9db37
+- Task 2 commit: eb999d1
+
+**2026-03-24 — Phase 03 Plan 02 execution**
+
+- Created RegionCarousel (Embla) replacing static RegionCards grid on mobile explore page
+- Carousel uses flex-[0_0_72vw] cards with partial overflow to signal scrollability
+- Dot pagination via emblaApi.scrollSnapList() + on("select") listener
+- region-carousel.tsx: role="region", aria-label, lg:hidden, placeholder="blur", bg-emerald-bay dots
+- explore/page.tsx: RegionCards → RegionCarousel + Suspense boundary for VietnamMap
+- Fix: vietnam-map.tsx router.replace → router.push for section selection (browser back requires push)
+- Added 4 new E2E tests: URL state, browser back, deep-link, mobile carousel (all pass)
+- Updated existing mobile test: removed /cruises selector (all links now /tours?region=)
+- Decision: router.push for section selection (Plan 01 used replace — browser back didn't work)
+- Decision: raw useEmblaCarousel over shadcn wrapper (direct scroll snap control)
+- EXPL-03 requirement marked complete
+- Task 1 commit: 76e5724
+- Task 2 commit: ad458b7
+- Awaiting: checkpoint:human-verify (Task 3)
+
 ---
 
 ### Quick Tasks Completed
@@ -246,6 +279,7 @@ Plan: Not started
 | 260322-whq | Establish Playwright E2E baseline tests (22 tests) | 2026-03-22 | 21ca49a | [260322-whq](./quick/260322-whq-establish-playwright-e2e-baseline-tests-/) |
 | 260322-wvq | Update README for developer onboarding | 2026-03-22 | 595bb26 | [260322-wvq](./quick/260322-wvq-update-readme-for-developer-onboarding-r/) |
 | 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
+| 260324-gej | Fix husky pre-commit hook (chmod +x) | 2026-03-24 | 57003c7 | [260324-gej](./quick/260324-gej-set-up-husky-pre-commit-hooks-with-biome/) |
 
 ## Continuity Notes
 

@@ -23,15 +23,15 @@ export function CtaSection({
   className,
 }: CtaSectionProps) {
   return (
-    <section className={cn("py-16 sm:py-24", className)}>
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className={cn("py-20 sm:py-28", className)}>
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={title} subtitle={subtitle} centered />
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button size="lg" asChild>
+          <Button size="lg" asChild className="w-full sm:w-auto">
             <Link href={primaryHref}>{primaryLabel}</Link>
           </Button>
           {secondaryLabel && secondaryHref && (
-            <Button variant="outline" size="lg" asChild>
+            <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
               <Link href={secondaryHref}>{secondaryLabel}</Link>
             </Button>
           )}

@@ -15,16 +15,18 @@ import {
 export function MasterView({
   t,
   onSelect,
+  shouldReduceMotion = false,
 }: {
   t: ReturnType<typeof useTranslations<"explore">>
   onSelect: (id: SectionId) => void
+  shouldReduceMotion?: boolean
 }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, x: -20 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
       className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6"
     >
       {sectionOrder.map((id) => {

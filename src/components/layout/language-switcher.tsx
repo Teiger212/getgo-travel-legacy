@@ -56,7 +56,7 @@ export function LanguageSwitcher({ isTransparent = false }: LanguageSwitcherProp
             type="button"
             key={lang.code}
             onClick={() => onSelectLocale(lang.code)}
-            className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-sm transition-colors hover:bg-secondary ${
+            className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2.5 text-sm transition-colors hover:bg-secondary ${
               locale === lang.code ? "bg-secondary font-medium" : ""
             }`}
           >
