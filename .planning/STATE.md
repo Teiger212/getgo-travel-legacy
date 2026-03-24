@@ -3,28 +3,28 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-24T10:23:32.380Z"
+stopped_at: Completed 04-03-PLAN.md
+last_updated: "2026-03-24T10:29:51.443Z"
 progress:
-  total_phases: 12
+  total_phases: 19
   completed_phases: 7
   total_plans: 26
-  completed_plans: 23
+  completed_plans: 24
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-24
-**Session:** Phase 04 Plan 01 — Inclusions/Exclusions + Best For data layer
-**Stopped at:** Completed 04-01-PLAN.md
+**Session:** Phase 04 Plan 03 — BookingStub + Content Audit
+**Stopped at:** Completed 04-03-PLAN.md
 
 ---
 
 ## Current Position
 
 Phase: 04 (product-enhancements) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 
 ## Phase Status
 
@@ -287,6 +287,25 @@ Plan: 2 of 4
 - Task 1 commit: 0779f0c
 - Task 2 commit: 48fff55
 - Task 3 commit: f8e8671
+
+**2026-03-24 — Phase 04 Plan 03 execution**
+
+- Created BookingStub client component (date picker, guest counter, cabin selector)
+- URL state via useSearchParams + router.replace({ scroll: false }) for cabin, checkin, guests params
+- ARIA: aria-label on decrease/increase buttons, aria-live="polite" on count, role="radiogroup" on cabin list
+- Book Now navigates to /contact with product, type, cabin, checkin, guests pre-filled
+- BookingStub: hidden lg:block (desktop only) — mobile continues using StickyMobileCTA
+- Wrapped BookingStub in Suspense on cruise detail page (required for useSearchParams in RSC)
+- Replaced InquirySidebar import with BookingStub, removed bookingFeatureIcons array
+- Added getTranslations("booking") as tb to cruise detail page
+- Created scripts/audit-cruise-content.ts: queries all cruises, checks 8 content fields
+- Per-cabin checks: image, description, price > 0
+- Markdown report output to scripts/output/cruise-content-audit.md (now gitignored)
+- Decision: BookingStub desktop-only (hidden lg:block) — mobile uses StickyMobileCTA per plan spec
+- Decision: scripts/output/ gitignored — generated audit data excluded from VCS
+- PROD-03 requirement marked complete
+- Task 1 commit: 7579fd5
+- Task 2 commit: 9449ade
 
 ---
 

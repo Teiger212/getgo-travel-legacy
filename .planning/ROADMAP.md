@@ -18,7 +18,7 @@
 | 2.2 | SEO + Performance + Code Quality | _(audit remediation)_ | Complete |
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
 | 3 | 1/2 | In Progress|  |
-| 4 | 1/4 | In Progress|  |
+| 4 | 2/4 | In Progress|  |
 | 5 | Content Sourcing | CONT-01 | Not Started |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
@@ -632,7 +632,7 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2/4 plans executed
 
 ---
 

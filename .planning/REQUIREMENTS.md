@@ -32,7 +32,7 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 
 - [x] **PROD-01**: Cruise detail pages include inclusions/exclusions section (parity with tour detail pages)
 - [x] **PROD-02**: Product cards display "Best for" traveler type tags (Sanity field + rendered badge)
-- [ ] **PROD-03**: Cruise booking stub UI (date picker, guest count, cabin type selector) implemented as placeholder — no backend wiring; booking flow is v2 (BOOK-01). Cruise CMS content completeness audited: all cruises have photos, cabin photos, and descriptions in Sanity.
+- [x] **PROD-03**: Cruise booking stub UI (date picker, guest count, cabin type selector) implemented as placeholder — no backend wiring; booking flow is v2 (BOOK-01). Cruise CMS content completeness audited: all cruises have photos, cabin photos, and descriptions in Sanity.
 
 ### Design & UX
 
