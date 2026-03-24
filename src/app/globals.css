@@ -124,7 +124,6 @@ body {
 @media (orientation: landscape) and (max-height: 500px) {
   .min-h-screen {
     min-height: max(100vh, 400px);
-    min-height: max(100svh, 400px);
   }
 }
 
