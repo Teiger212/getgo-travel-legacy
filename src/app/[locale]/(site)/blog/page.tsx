@@ -101,7 +101,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           </p>
         </div>
       ) : (
-      <StaggerChildren className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <StaggerChildren className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
         {sanityPosts.map((post, index) => (
               <StaggerItem key={post._id} className={index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}>
                 <Card className="h-full flex flex-col overflow-hidden">

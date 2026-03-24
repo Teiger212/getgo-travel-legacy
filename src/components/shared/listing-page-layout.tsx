@@ -34,7 +34,7 @@ export function ListingPageLayout({
               <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
                 {title}
               </h1>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground sm:mt-5">
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:mt-6">
                 {description}
               </p>
             </FadeIn>
@@ -44,7 +44,7 @@ export function ListingPageLayout({
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
               {title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground sm:mt-5">
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:mt-6">
               {description}
             </p>
           </FadeIn>

@@ -32,10 +32,10 @@ function FooterLinkGroup({
 }) {
   return (
     <div>
-      <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-jade-mist">
+      <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-jade-mist">
         {title}
       </h3>
-      <ul className="space-y-1">
+      <ul className="space-y-1.5">
         {links.map((link) => (
           <li key={link.href + link.label}>
             <Link
@@ -91,7 +91,7 @@ export async function Footer() {
 
           {/* Contact column */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-jade-mist">
+            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-jade-mist">
               {t("contact")}
             </h3>
             <ul className="space-y-1">

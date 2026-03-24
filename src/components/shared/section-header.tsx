@@ -24,7 +24,7 @@ export function SectionHeader({
       {(label || icon) && (
         <div
           className={cn(
-            "mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-bay",
+            "mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-bay",
             centered && "justify-center",
           )}
         >
@@ -36,7 +36,7 @@ export function SectionHeader({
       {subtitle && (
         <p
           className={cn(
-            "mt-4 text-lg leading-relaxed text-muted-foreground",
+            "mt-5 text-lg leading-relaxed text-muted-foreground",
             centered && "mx-auto max-w-2xl",
           )}
         >

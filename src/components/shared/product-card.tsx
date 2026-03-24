@@ -58,7 +58,7 @@ export function ProductCard({
             </Badge>
           )}
         </div>
-        <CardHeader className="pb-2">
+        <CardHeader className="pb-3">
           <CardTitle className="text-lg">{item.name}</CardTitle>
           <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
             <span className="flex items-center gap-1">
