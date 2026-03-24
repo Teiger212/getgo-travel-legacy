@@ -65,7 +65,7 @@ jobs:
           fail_ci_if_error: false
 
   build-and-e2e:
-    name: Build & E2E
+    name: Build
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
     steps:
