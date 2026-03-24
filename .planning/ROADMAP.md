@@ -17,7 +17,7 @@
 | 2.1 | Component Foundation + Design System Normalization | DSGN-01, DSGN-02, DSGN-06 | Complete |
 | 2.2 | SEO + Performance + Code Quality | _(audit remediation)_ | Complete |
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
-| 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress (planning) |
+| 3 | 1/2 | In Progress|  |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
 | 5 | Content Sourcing | CONT-01 | Not Started |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
@@ -387,10 +387,10 @@ Plans:
 
 **Simplification (2026-03-23):** Reduced from 3 plans to 2. Key simplification: single link per region to `/tours?region=X` instead of separate tour/cruise links. No existence queries against Sanity needed. No conditional link hiding. Regions with zero products are already greyed out on the map.
 
-**Plans:** 2 plans (2 waves)
+**Plans:** 1/2 plans executed
 
 Plans:
-- [ ] 03-01-PLAN.md — URL-driven map state + single region link to `/tours?region=X` + high-polish map visuals + accessibility (EXPL-01, EXPL-02)
+- [x] 03-01-PLAN.md — URL-driven map state + single region link to `/tours?region=X` + high-polish map visuals + accessibility (EXPL-01, EXPL-02)
 - [ ] 03-02-PLAN.md — Mobile region carousel (Embla) + E2E tests + visual verification (EXPL-03)
 
 ### Scope (Decisions)

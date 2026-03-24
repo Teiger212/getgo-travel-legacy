@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 03 UI-SPEC approved
-last_updated: "2026-03-23T19:08:38.377Z"
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-24T03:07:22.650Z"
 progress:
   total_phases: 12
   completed_phases: 6
-  total_plans: 23
-  completed_plans: 20
+  total_plans: 22
+  completed_plans: 21
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-23
 **Session:** E2E test expansion — 22 new tests added
-**Stopped at:** Phase 03 UI-SPEC approved
+**Stopped at:** Completed 03-01-PLAN.md
 
 ---
 
 ## Current Position
 
 Phase: 03 (explore-interactive-map-complete) — EXECUTING
-Plan: 1 of 3
+Plan: 2 of 2
 
 ## Phase Status
 
@@ -235,6 +235,22 @@ Plan: 1 of 3
 - Decision: not-found.tsx at `[locale]/` level (not inside route group) — App Router boundary scope requires this
 - Decision: special files (not-found.tsx) must read locale from X-NEXT-INTL-LOCALE header, params unavailable
 - INFR-04 requirement marked complete
+
+**2026-03-24 — Phase 03 Plan 01 execution**
+
+- Changed halong region href from /cruises to /tours?region=halong (D-02)
+- Added seeTours and regionsCarouselLabel i18n keys to all 5 locale files
+- Wrapped VietnamMap in Suspense boundary on explore/page.tsx (required for useSearchParams)
+- Refactored VietnamMap to URL-driven state via useSearchParams + router.replace
+- Section selection updates ?section=north|central|south param; back button clears it
+- Added useReducedMotion from framer-motion; MasterView and DetailView use transition duration 0 when active
+- RegionCard "See tours" CTA added with arrow icon using t("seeTours")
+- All region links are crawlable <a href> to /tours?region={id}
+- Decision: useSearchParams imported from next/navigation (permitted exception — not in @/i18n/navigation)
+- Decision: halong routes to /tours?region=halong — single link per region per D-02
+- EXPL-01, EXPL-02 requirements marked complete
+- Task 1 commit: 8c9db37
+- Task 2 commit: eb999d1
 
 ---
 

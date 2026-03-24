@@ -24,8 +24,8 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 
 ### Explore
 
-- [ ] **EXPL-01**: Interactive Vietnam map with region drill-down is complete and functional
-- [ ] **EXPL-02**: Clicking a region shows filtered tours AND cruises available in that area
+- [x] **EXPL-01**: Interactive Vietnam map with region drill-down is complete and functional
+- [x] **EXPL-02**: Clicking a region shows filtered tours AND cruises available in that area
 - [ ] **EXPL-03**: Explore page is accessible — keyboard-navigable, ARIA labels, prefers-reduced-motion fallback (WCAG 2.1 AA)
 
 ### Products
