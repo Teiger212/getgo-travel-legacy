@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils"
 export function RegionCarousel() {
   const t = useTranslations("explore")
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    containScroll: "trimSnaps",
+    align: "center",
+    loop: true,
     dragFree: false,
   })
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -52,14 +52,14 @@ export function RegionCarousel() {
         className="overflow-hidden"
         ref={emblaRef}
       >
-        <div className="flex gap-4 pl-1">
+        <div className="flex">
           {regionsWithImages.map((region) => {
             const thumb = regionSquareImages[region.id]
             return (
               <Link
                 key={region.id}
                 href={region.href}
-                className="relative flex-[0_0_72vw] sm:flex-[0_0_320px] overflow-hidden rounded-xl"
+                className="relative mx-1.5 min-w-0 flex-[0_0_75%] overflow-hidden rounded-xl sm:mx-2 sm:flex-[0_0_65%]"
               >
                 <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
                   <Image
@@ -69,7 +69,7 @@ export function RegionCarousel() {
                     className="object-cover"
                     placeholder="blur"
                     blurDataURL={thumb.lqip}
-                    sizes="(max-width: 640px) 72vw, 320px"
+                    sizes="(max-width: 640px) 70vw, 60vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4">
@@ -79,9 +79,6 @@ export function RegionCarousel() {
                     <p className="mt-1 line-clamp-2 text-sm text-white/80 drop-shadow-sm">
                       {t(`region_${region.id}_desc`)}
                     </p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-white/90">
-                      {t("seeTours")} →
-                    </span>
                   </div>
                 </div>
               </Link>
