@@ -32,6 +32,19 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
     router.replace(pathname, { scroll: false })
   }, [router, pathname])
 
+  const bestForLabels: Record<string, string> = {
+    couples: tc("bestFor_couples"),
+    families: tc("bestFor_families"),
+    solo: tc("bestFor_solo"),
+    groups: tc("bestFor_groups"),
+    adventure: tc("bestFor_adventure"),
+    luxury: tc("bestFor_luxury"),
+    honeymoon: tc("bestFor_honeymoon"),
+    photography: tc("bestFor_photography"),
+    culture: tc("bestFor_culture"),
+    budget: tc("bestFor_budget"),
+  }
+
   return (
     <>
       <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
@@ -52,6 +65,7 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                 href="/cruises"
                 fromLabel={tc("from")}
                 perGuestLabel={tc("perGuest")}
+                bestForLabels={bestForLabels}
                 meta={
                   <>
                     {cruise.location && (

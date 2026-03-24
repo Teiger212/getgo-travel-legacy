@@ -67,6 +67,7 @@ export async function fetchTours(start: number, end: number, locale: string, reg
     badge: tour.badge,
     region: tour.region,
     highlights: tour.highlights ?? [],
+    bestFor: tour.bestFor ?? [],
   }))
 
   return { tours: cards, totalCount: totalCount ?? 0 }

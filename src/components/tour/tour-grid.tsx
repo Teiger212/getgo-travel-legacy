@@ -272,6 +272,19 @@ function TourGridInner({
 }) {
   const t = useTranslations("tours")
   const tc = useTranslations("common")
+
+  const bestForLabels: Record<string, string> = {
+    couples: tc("bestFor_couples"),
+    families: tc("bestFor_families"),
+    solo: tc("bestFor_solo"),
+    groups: tc("bestFor_groups"),
+    adventure: tc("bestFor_adventure"),
+    luxury: tc("bestFor_luxury"),
+    honeymoon: tc("bestFor_honeymoon"),
+    photography: tc("bestFor_photography"),
+    culture: tc("bestFor_culture"),
+    budget: tc("bestFor_budget"),
+  }
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
@@ -336,6 +349,7 @@ function TourGridInner({
                 href="/tours"
                 fromLabel={tc("from")}
                 perGuestLabel={tc("perGuest")}
+                bestForLabels={bestForLabels}
               />
             </StaggerGridItem>
           ))}
