@@ -1,13 +1,14 @@
-import { Anchor, Camera, Clock, MapPin, Ship, Star, Users, Utensils } from "lucide-react"
+import { Camera, Clock, MapPin, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations"
+import { BookingStub } from "@/components/cruise/booking-stub"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
 import { PriceDisplay } from "@/components/shared/price-display"
 import { RelatedProducts } from "@/components/shared/related-products"
@@ -32,8 +33,6 @@ import { getCachedCruise, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
-
-const bookingFeatureIcons = [Ship, Utensils, MapPin, Anchor]
 
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({
@@ -111,6 +110,7 @@ export default async function CruiseDetailPage({
 
   const t = await getTranslations("cruiseDetail")
   const tc = await getTranslations("common")
+  const tb = await getTranslations("booking")
   const nt = await getTranslations("nav")
 
   const sanityCruise = await getCachedCruise(slug, locale)
@@ -355,19 +355,29 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <InquirySidebar
-            price={cruise.price}
-            pricePrefix={tc("from")}
-            priceNote={tc("perGuest")}
-            description={t("allInclusive")}
-            features={cruise.bookingFeatures?.map((f, i) => ({
-              icon: bookingFeatureIcons[i] || Anchor,
-              label: f,
-            }))}
-            ctaLabel={t("inquireNow")}
-            ctaHref="/contact"
-            footnote={t("noPaymentRequired")}
-          />
+          <Suspense>
+            <BookingStub
+              cruiseName={cruise.name}
+              cruiseSlug={cruise.slug}
+              price={cruise.price}
+              cabinTypes={(cruise.cabinTypes ?? []).map((c) => ({
+                name: c.name,
+                slug: c.slug,
+                size: c.size,
+                price: c.price,
+              }))}
+              labels={{
+                from: tc("from"),
+                perGuest: tc("perGuest"),
+                bookNow: tb("bookNow"),
+                noPaymentNote: tb("noPaymentNote"),
+                selectDate: tb("selectDate"),
+                checkInDate: tb("checkInDate"),
+                guests: tb("guests"),
+                cabinType: tb("cabinType"),
+              }}
+            />
+          </Suspense>
         </div>
 
         <RelatedProducts
