@@ -1,6 +1,7 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
+**Last updated:** 2026-03-24
 **Granularity:** standard (5-8 phases, 3-5 plans each)
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
@@ -10,13 +11,13 @@
 
 | # | Phase | Requirements | Status |
 |---|-------|-------------|--------|
-| 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Not Started |
-| 1 | 3/3 | Complete   | 2026-03-22 |
+| 0 | Code Quality Sweep | QUAL-01, QUAL-02, QUAL-03 | Complete |
+| 1 | CI/CD + Infrastructure Foundation | INFR-02, INFR-03, INFR-04 | Complete |
 | 2 | Repositioning + Design Consistency Pass | REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06 | Complete |
-| 2.1 | 1/3 | In Progress|  |
-| 2.2 | 2/3 | In Progress|  |
-| 2.3 | 3/4 | In Progress|  |
-| 3 | Explore / Interactive Map (Complete) | EXPL-01, EXPL-02, EXPL-03 | In Progress |
+| 2.1 | Component Foundation + Design System Normalization | DSGN-01, DSGN-02, DSGN-06 | Complete |
+| 2.2 | SEO + Performance + Code Quality | _(audit remediation)_ | Complete |
+| 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
+| 3 | 1/2 | In Progress|  |
 | 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Not Started |
 | 5 | Content Sourcing | CONT-01 | Not Started |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
@@ -25,6 +26,12 @@
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
 
+### Progress Summary
+
+- **Completed phases:** 0, 1, 2, 2.1, 2.2, 2.3 (6 of 12)
+- **Completed plans:** 20 of 23 (in completed phases)
+- **Current phase:** 3 — Explore / Interactive Map (UI-SPEC approved, plans created, execution not started)
+
 ---
 
 ## Phase 0: Code Quality Sweep
@@ -32,8 +39,15 @@
 **Rationale:** Five audit passes (3 general + Code Reviewer + Software Architect) found 11 functional bugs, 8 HIGH-severity architecture issues, and 11 MEDIUM convention gaps. Fixing these before CI/CD means Phase 1's pipeline starts green, the Product abstraction is in place before Packages (Phase 5), and types are trustworthy. Full audit reports: `.planning/research/CODE-QUALITY-*.md`.
 
 **Requirements covered:** QUAL-01, QUAL-02, QUAL-03
+**Status:** Complete (3/3 plans)
 
 **Subagents:** Spawn `Code Reviewer` subagent to verify fixes. Spawn `Software Architect` subagent for extraction decisions.
+
+**Also delivered (outside original plan):**
+- **ESLint-to-Biome migration** (PR #11): Replaced ESLint with Biome 2.4.8 for linting and formatting. Biome config in `biome.json`. Codebase auto-fixed.
+- **Sanity tour schema restructuring** (quick task 260322-g5b): Migrated tour schema from per-locale documents to parent+child translation pattern (`tour.ts` + `tour-translation.ts`). Migration script in `scripts/migrate-tours-parent-child.ts`. GROQ queries rewritten with coalesce() EN fallback.
+- **Sanity cruise/team/testimonial schema restructuring** (quick task 260322-h7m): Migrated cruise, teamMember, and testimonial schemas to parent+child pattern. Deleted unused `destination-highlight` and `seasonal-card` schemas. Studio navigation updated with drill-down UI.
+- **Biome warnings follow-up** (quick task 260322-v6d): Fixed remaining Biome warnings, unblocked `sanity-typegen` by fixing env.ts assertion and migrating config to `sanity.cli.ts`.
 
 ### Plans
 
@@ -83,6 +97,7 @@ Fix MEDIUM-severity convention gaps:
 10. **Create shared `generateMetadata` builder:** Reduce boilerplate across 9 page files
 11. **Run `biome check --write`:** Auto-fix formatting and import organization
 
+
 ### Success Criteria
 - Zero `next/navigation` imports outside of `src/i18n/` — all routing uses `@/i18n/navigation`
 - `grep -r "getgotravel.com.vn" src/` returns only `src/lib/i18n-metadata.ts` (single source)
@@ -106,19 +121,26 @@ Fix MEDIUM-severity convention gaps:
 **Rationale:** No other feature should land in main without type-check, lint, and test gates. This phase gives every subsequent phase a safety net and prevents regressions from the high-velocity feature work that follows.
 
 **Requirements covered:** INFR-02, INFR-03, INFR-04
-
-**Plans:** 3/3 plans complete
+**Status:** Complete (3/3 plans)
 
 Plans:
-- [x] 01-01-PLAN.md — Vitest testing foundation + unit tests (INFR-02)
-- [x] 01-02-PLAN.md — GitHub Actions CI pipeline + Dependabot (INFR-03)
-- [x] 01-03-PLAN.md — Locale-aware 404 page (INFR-04)
+- [x] 01-01-PLAN.md — Vitest testing foundation + 36 unit tests across 6 files (INFR-02)
+- [x] 01-02-PLAN.md — GitHub Actions CI pipeline (5 quality gates: lint, typecheck, unit test, build, E2E) + Dependabot config (INFR-03)
+- [x] 01-03-PLAN.md — Locale-aware 404 page with header-based locale detection + 4 E2E tests (INFR-04)
+
+**Also delivered (outside original plan):**
+- **npm-to-pnpm migration**: Switched package manager from npm to pnpm 10. Updated CI workflows, lockfile, and all scripts.
+- **Playwright E2E testing stack**: Installed @playwright/test, configured MCP server for browser automation, registered Playwright skills.
+- **E2E baseline tests** (quick task 260322-whq): 22 Playwright E2E tests covering smoke tests for all pages, SEO metadata, structured data, interactive flows (nav, filters, map).
+- **README onboarding rewrite** (quick task 260322-wvq): Rewrote README for developer onboarding with CI/CD pipeline docs, Vitest setup, and Dependabot info.
+- **GitHub Actions v5 bump**: Updated checkout, action-setup, and download-artifact to v5 for Node.js 24 support.
+- **CI caching optimizations**: node_modules cached across jobs (install once, restore everywhere), Tailwind CSS 4 native binding fixes for Linux CI.
 
 ### Success Criteria
 - A PR with a TypeScript error cannot merge — CI blocks it before review
 - A PR with a Biome lint violation cannot merge
-- `npm run test` passes locally and in CI with >0 test files
-- `npx playwright test` passes E2E smoke tests against localhost
+- `pnpm test` passes locally and in CI with >0 test files (36 unit tests)
+- `pnpm exec playwright test` passes E2E smoke tests against localhost (22 tests)
 - `/ko/nonexistent-route` renders a Korean-language 404 with correct header/footer locale context
 - `next build` completes without errors in CI on every PR
 
@@ -129,28 +151,32 @@ Plans:
 **Rationale:** The site's identity needs to broaden from "Ha Long Bay cruise agency" to "Vietnam travel agency that offers Ha Long Bay cruises." Ha Long Bay is a product category the agency sells — not the mission statement. This repositioning changes how the site presents itself (structured data, OG tags, copy framing, brand docs) without removing Ha Long Bay content; the cruises page and dedicated Ha Long Bay content remain. The design consistency pass is bundled here because visual polish requires the correct brand framing — no point polishing the wrong message. Both are copy/content/CSS work that doesn't block schema or infrastructure.
 
 **Requirements covered:** REPO-01, REPO-02, DSGN-01, DSGN-02, DSGN-03, DSGN-04, DSGN-06
-
-**Plans:** 4/4 plans complete
+**Status:** Complete (4/4 plans). Verified: 28/28 criteria passed.
 
 Plans:
 - [x] 02-01-PLAN.md — Site repositioning: identity strings, JSON-LD, manifest, locales, docs (REPO-01, REPO-02)
-- [x] 02-02-PLAN.md — Visual consistency: spacing, color tokens, heading hierarchy (DSGN-01, DSGN-02, DSGN-06)
-- [x] 02-03-PLAN.md — Mobile responsiveness: touch targets, safe-area insets, layout audit (DSGN-03)
-- [x] 02-04-PLAN.md — Site logo: placeholder PNGs, header/mobile-nav Image swap (DSGN-04)
+- [x] 02-02-PLAN.md — Visual consistency: spacing, color tokens, heading hierarchy, image pipeline (DSGN-01, DSGN-02, DSGN-06)
+- [x] 02-03-PLAN.md — Mobile responsiveness: touch targets (44px), safe-area insets, CJK font fallbacks, viewport-fit, latin-ext for Vietnamese (DSGN-03)
+- [x] 02-04-PLAN.md — Site logo: GT monogram placeholder PNGs, header/mobile-nav Image swap (DSGN-04)
+
+**Also delivered:**
+- **6-agent quality audit**: 62 findings across UI, UX, perf, SEO, code, and brand — fed into Phases 2.1, 2.2, and 2.3 scope.
+- **UAT gap fixes**: Header CTA text + tour filter spacing fixed post-verification.
 
 ### Plans Detail
 
 #### Plan 2.1 — Site Repositioning (REPO-01, REPO-02)
-Audit site-level identity touchpoints: JSON-LD structured data in `layout.tsx` (TravelAgency schema — description, name), Open Graph descriptions in `generateMetadata()` calls on the homepage and top-level pages, and hreflang descriptions. Update framing from "Ha Long Bay cruise agency" to "Vietnam travel agency" — Ha Long Bay cruises remain intact as a product category with their own dedicated page. Update `CLAUDE.md` and `DESIGN.md` to reflect the broader Vietnam travel positioning. Verify all 5 locale message files have correct site-level identity strings. Do NOT remove Ha Long Bay references from the cruises page, the Ha Long Bay landing page, or product content.
+Audit site-level identity touchpoints: JSON-LD structured data in `layout.tsx` (TravelAgency schema — description, name), Open Graph descriptions in `generateMetadata()` calls on the homepage and top-level pages, and hreflang descriptions. Update framing from "Ha Long Bay cruise agency" to "Vietnam travel agency" — Ha Long Bay cruises remain intact as a product category with their own dedicated page. Update `CLAUDE.md` and `DESIGN.md` to reflect the broader Vietnam travel positioning. Verify all 5 locale message files have correct site-level identity strings. Also fixed: P0 location standardized to Hanoi across all locales, "Tiếng Việt" diacritics corrected in ko/ja, allRightsReserved translated in ko/ja, imageGallery i18n keys added to all 5 locales.
 
 #### Plan 2.2 — Visual Consistency + Component Polish (DSGN-01, DSGN-02, DSGN-06)
-Audit all pages for spacing inconsistencies, heading hierarchy issues, and layout regressions. Standardize section padding, card spacing, and grid gaps using Tailwind design tokens. Refine button, badge, and form component styles to launch-grade quality. Ensure editorial + organic aesthetic is consistent: remove any unintentional gradients or decorative elements that conflict with DESIGN.md principles.
+Standardized color tokens: replaced all `emerald-600` with `text-primary`, `amber-500` stars with `text-golden-hour`, `teal-*` with `emerald-bay`, `bg-amber-50/50` with `bg-warm-sand`. Removed `@custom-variant dark` dead code. Fixed homepage image priority (LCP). Added `useReducedMotion` to FadeIn/StaggerChildren. urlFor() enforced `.auto("format").quality(80)` defaults. Added LQIP/placeholder to gallery lightbox. Fixed StaggerGrid breakpoint to mobile-first. Removed filter bar double padding.
 
 #### Plan 2.3 — Mobile Responsiveness + Touch UX (DSGN-03)
-Audit all pages at 375px, 390px, and 428px viewports. Fix any breakpoint regressions in listings, detail pages, and navigation. Verify all interactive targets meet 44px minimum (buttons, links, filter chips). Fix sticky CTA behavior on detail pages. Ensure safe-area insets work for modern iPhone notches.
+Fixed P0 `usePathname` import violation (header.tsx + mobile-nav.tsx). Added CJK font fallback via `:lang()` selectors (system fonts). Added `:lang(ko)` word-break: keep-all. Added `latin-ext` subset to Plus Jakarta Sans for Vietnamese diacritics. Added `viewport-fit=cover` for iOS safe-area. Fixed Button lg size to 44px touch target. Fixed hamburger and footer social icons to 44px. Standardized tour filter sheet. Removed uppercase tracking-wide from filter labels for CJK readability. Fixed hero H1 leading for CJK.
 
 #### Plan 2.4 — Site Logo (DSGN-04)
-Add logo asset to header and navigation. Wire to home route via `Link` from `@/i18n/navigation`. Ensure logo is visible in both the transparent (hero overlap) and solid (scrolled) header states. Add appropriate `alt` text and `aria-label` for the nav landmark.
+Added GT monogram placeholder logos as PNG. Replaced text logo with Image components in header and mobile-nav. Logo visible in both transparent and solid header states.
+
 
 ### Success Criteria
 - The homepage JSON-LD and Open Graph description describe a Vietnam travel agency — not a cruise-only operator
@@ -167,15 +193,14 @@ Add logo asset to header and navigation. Wire to home route via `Link` from `@/i
 **Rationale:** The 6-agent quality audit (62 findings) and subsequent impeccable:normalize + impeccable:extract passes revealed systemic design system inconsistencies and significant component duplication. Extracting shared components and normalizing design tokens FIRST reduces the blast radius of all subsequent fixes — every Phase 2.2 and 2.3 change touches fewer files and inherits consistency automatically.
 
 **Requirements covered:** DSGN-01, DSGN-02, DSGN-06 (continued from Phase 2)
+**Status:** Complete (3/3 plans). Verified.
 
 **Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-70 through D-80)
 
-**Plans:** 1/3 plans executed
-
 Plans:
-- [x] 02.1-01-PLAN.md — Create shared components (SectionHeader, ListingPageLayout, InquirySidebar, CtaSection, PriceDisplay) + golden-hour button variant
-- [x] 02.1-02-PLAN.md — Replace duplicated page patterns with shared components across 10 pages
-- [x] 02.1-03-PLAN.md — Normalize design tokens (semantic text colors, header bg, sub-headings, star fills)
+- [x] 02.1-01-PLAN.md — Create 5 shared components (SectionHeader, ListingPageLayout, InquirySidebar, CtaSection, PriceDisplay) + golden-hour button variant
+- [x] 02.1-02-PLAN.md — Replace duplicated page patterns with shared components across 10 pages (5 listing pages, homepage, about, explore, cruise detail, tour detail)
+- [x] 02.1-03-PLAN.md — Normalize design tokens: ~121 raw `text-neutral-*` replaced with semantic `text-foreground`/`text-muted-foreground`, header bg tokens, sub-heading sizes, star fills. Also normalized `portable-text.tsx` (deviation from scope).
 
 ### Scope (Decisions)
 
@@ -194,6 +219,7 @@ Plans:
 - D-79: Normalize detail page sub-heading sizes
 - D-80: Fix star rating fill inconsistency
 
+
 ### Success Criteria
 - `SectionHeader`, `ListingPageLayout`, `InquirySidebar`, `CtaSection`, `PriceDisplay` components exist in `src/components/shared/`
 - `grep -rn "text-neutral-900" src/app/ src/components/` returns 0 results (all replaced with `text-foreground`)
@@ -211,15 +237,17 @@ Plans:
 **Rationale:** These are independent, non-visual fixes that improve search ranking, page speed, and code correctness. Separated from UI work because they can be verified with automated tools (Lighthouse, tsc, grep) and don't require visual review. Depends on Phase 2.1 components being in place for consistent page structure.
 
 **Requirements covered:** _(audit remediation — no new requirement IDs)_
+**Status:** Complete (3/3 plans). Verified: 7/8 automated criteria passed (1 needs human Lighthouse check). LQIP gap fixed post-verification.
 
 **Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-25 through D-37, D-49 through D-63)
 
-**Plans:** 2/3 plans executed
-
 Plans:
-- [ ] 02.2-01-PLAN.md — SEO & structured data (tour JSON-LD, title template, blog staticParams, OG fixes, noindex 404s)
-- [x] 02.2-02-PLAN.md — Performance (animation SSR fix, sanityFetch revalidate, React.cache, header scroll throttle)
-- [x] 02.2-03-PLAN.md — Code quality (sidebar CSS cleanup, revalidate error handling, image keys, Suspense, contact email)
+- [x] 02.2-01-PLAN.md — SEO & structured data: TouristTrip JSON-LD for tours, TouristDestination on cruise schema, site-wide title template `%s | GetGo Travel`, blog staticParams cross-product fix, OG absolute URLs, noindex 404 branches, removed SearchAction, explore OG image
+- [x] 02.2-02-PLAN.md — Performance: animation SSR fix (lazy.tsx pure re-exports), sanityFetch revalidate default 3600, React.cache() query dedup (getCachedCruise/getCachedTour), header rAF-throttled scroll handler, conditional logo priority
+- [x] 02.2-03-PLAN.md — Code quality: removed sidebar CSS vars, revalidate route error handling, image gallery key={img.url}, useSearchParams Suspense boundary, contact JSON-LD dynamic email
+
+**Post-verification fix:**
+- LQIP `as string` casts replaced with type-safe `getLqip()` helper across 5 files (commit 7bcd267). This gap was flagged during verification — the item fell through planning (not assigned an audit number).
 
 ### Scope (Decisions)
 
@@ -254,6 +282,7 @@ Plans:
 - useSearchParams Suspense boundary
 - Contact page JSON-LD email fix
 
+
 ### Success Criteria
 - Tour detail pages have valid `TouristTrip` JSON-LD (Google Rich Results Test passes)
 - `pnpm build` produces 0 warnings about OG image URLs
@@ -271,6 +300,7 @@ Plans:
 **Rationale:** User-facing UX improvements and the contact form wiring. These are the changes travelers will notice — sticky mobile CTAs, clickable cards, empty states, and a working contact form. Depends on Phase 2.1 components (InquirySidebar, ListingPageLayout) and Phase 2.2 fixes being in place.
 
 **Requirements covered:** DSGN-03 (continued)
+**Status:** Complete (4/4 plans). Verified: 9/11 criteria passed; 2 gaps fixed post-verification (warm-sand header tint + bg-white token).
 
 **Context:** `.planning/phases/02-repositioning-design-consistency-pass/02-CONTEXT.md` (decisions D-15 through D-24, D-38 through D-48, D-64 through D-69)
 
@@ -312,14 +342,24 @@ Plans:
 - Replace raw `text-neutral-900/600/500` with semantic tokens in `error.tsx`, `not-found.tsx` (x2), `loading.tsx`
 - Replace `bg-white` with `bg-background` in `region-cards.tsx` and `map-detail-view.tsx`
 
-
-**Plans:** 3/4 plans executed
+**Plans:** 4/4 plans complete
 
 Plans:
-- [x] 02.3-01-PLAN.md — ProductCard, EmptyState, ListingPageLayout warm header, tour card improvements, CTA copy fixes, token carryovers
-- [x] 02.3-02-PLAN.md — Contact form Resend wiring + privacy/terms placeholder pages
-- [x] 02.3-03-PLAN.md — StickyMobileCTA, RelatedProducts, detail page null guards, accordion fix, price dedup
-- [x] 02.3-04-PLAN.md — Explore layout fix, blog card heights, testimonial padding, hero alt i18n, icon fixes
+- [x] 02.3-01-PLAN.md — ProductCard (server component, full-card Link), EmptyState component, ListingPageLayout warm header, tour card improvements (highlights, locationLabel), CTA copy fixes, footer privacy/terms Links, token carryovers from 2.1
+- [x] 02.3-02-PLAN.md — Contact form wired to Resend with server action + zod validation + success toast + pre-fill via URL params. Privacy and terms placeholder pages created.
+- [x] 02.3-03-PLAN.md — StickyMobileCTA (IntersectionObserver, lg:hidden, pb-safe), RelatedProducts (3 related products via new GROQ queries), detail page null guards (reviews only when reviewCount > 0), accordion auto-expand for single-day itinerary, tour hero price dedup removed
+- [x] 02.3-04-PLAN.md — Testimonial card padding, cruise filter spacing, hero alt text i18n, TripAdvisor icon fix (MapPin -> Award), D-40/D-51 pre-resolved
+
+**Post-verification fixes:**
+- Warm-sand header tint applied to listing pages (commit 0cec9fa)
+- bg-white token replaced in map-detail-view.tsx (commit 0cec9fa)
+
+**Also delivered (outside original plan):**
+- **Contact form schema fix**: Extracted zod schema from `"use server"` file to shared `src/lib/schemas/contact.ts` (methods lost during serialization). zodResolver from @hookform/resolvers/zod v5 supports both zod v3 and v4.
+- **E2E test expansion** (quick task 260323-nso): 22 new Playwright E2E tests — contact form, cruise filters, tour grid, image gallery lightbox, privacy/terms smoke tests.
+- **Dependency updates** (PR #22): Bumped dependencies and GH Actions versions. Reverted @vitejs/plugin-react to v5 (v6 requires vite internals). Removed unused @mendable/firecrawl-js.
+- **Husky + lint-staged** (PR #23): Pre-commit hook runs lint-staged (Biome on staged files) + tsc --noEmit. Pre-push hook available for heavier checks.
+
 
 ### Success Criteria
 - Mobile cruise/tour detail pages show sticky bottom CTA bar with price + "Inquire Now" after scrolling past hero
@@ -338,28 +378,57 @@ Plans:
 
 ## Phase 3: Explore / Interactive Map (Complete)
 
-**Rationale:** Already in progress on the current branch (`feature/explore-interactive-map`). The core map interaction is being built; this phase completes it to launch quality with full accessibility, performance hardening, and end-to-end region -> product deep-linking. Completing this now prevents branch staleness and merges a high-value discovery feature.
+**Rationale:** Already in progress on the current branch (`feature/phase-3-explore-map`). The core map interaction (SVG sections, region drill-down) is already built. This phase completes it to launch quality: URL-driven state for shareable links, single link per region to `/tours?region=X`, high-polish map visuals (gradients, animations), mobile horizontal scroll carousel, and SEO-relevant accessibility hardening. No Sanity existence queries or conditional link hiding needed — regions with zero products are already greyed out and excluded from cards.
 
 **Requirements covered:** EXPL-01, EXPL-02, EXPL-03
+**Status:** In Progress (planning complete, UI-SPEC approved, execution not started)
 
-### Plans
+**Context:** `.planning/phases/03-explore-interactive-map-complete/03-CONTEXT.md` (decisions D-01 through D-17)
 
-#### Plan 3.1 — Map Interaction Completeness (EXPL-01)
-Complete the Vietnam SVG map region selection flow. Each of the 11 regions (`northeast`, `southCoast`, etc.) must be individually selectable with clear visual feedback (hover, active, selected states). Region drill-down panel shows region name, description, thumbnail image, and a count of available tours + cruises. Map state is URL-driven (`?region=northeast`) for shareable links and browser back/forward support.
+**Simplification (2026-03-23):** Reduced from 3 plans to 2. Key simplification: single link per region to `/tours?region=X` instead of separate tour/cruise links. No existence queries against Sanity needed. No conditional link hiding. Regions with zero products are already greyed out on the map.
 
-#### Plan 3.2 — Region -> Product Deep-Link (EXPL-02)
-Clicking "See tours in [region]" or "See cruises in [region]" from the region detail panel navigates to `/tours?region=northeast` or `/cruises?region=northeast` and pre-applies the region filter. Verify the filter is active on arrival and the listing shows only matching products. Ensure this works for both tours and cruises (two separate product types with separate listing pages).
+**Plans:** 1/2 plans executed
 
-#### Plan 3.3 — SEO Markup + Performance (EXPL-03)
-Add descriptive `alt` text to all region thumbnail images. Ensure region names and descriptions render in semantic HTML (headings, paragraphs — not just `<div>` soup) so they are crawlable. Ensure "See tours in [region]" and "See cruises in [region]" deep-links are real `<a href>` elements (not JS-only click handlers) so they appear in sitemap and are followed by crawlers. Use `next/image` with LQIP for all region thumbnail images. Lazy-load region detail imagery until region is selected (do not load all 11 region images on mount). Verify Core Web Vitals aren't degraded by the interactive map: no layout shift from map render, images load as optimized WebP.
+Plans:
+- [x] 03-01-PLAN.md — URL-driven map state + single region link to `/tours?region=X` + high-polish map visuals + accessibility (EXPL-01, EXPL-02)
+- [ ] 03-02-PLAN.md — Mobile region carousel (Embla) + E2E tests + visual verification (EXPL-03)
+
+### Scope (Decisions)
+
+**Region Data & Links (D-01 to D-05):**
+- No tour/cruise counts displayed anywhere — clean UI with region name, description, and image
+- Single link per region to `/tours?region={regionId}` — no separate tour/cruise links
+- URL-driven region selection state (`/explore?region=haLongBay`) — shareable, browser back/forward works
+- Deep-links as crawlable `<a href>` elements
+- E2E test: click region, navigate to `/tours?region=X`, verify filter active
+
+**Map Interaction Polish (D-08 to D-11):**
+- High visual polish via impeccable skills (frontend-design, animate)
+- Subtle gradient fills per region matching emerald/golden-hour palette
+- Labels in sidebar (current pattern), not overlaid on SVG
+- Keep existing province hover tooltip, optionally enhance
+
+**Accessibility (D-12 to D-14):**
+- ARIA labels on interactive SVG path elements
+- Tab-focusable sections, Enter to select
+- `prefers-reduced-motion` fallback for AnimatePresence transitions
+
+**Mobile (D-15 to D-17):**
+- SVG map hidden below `lg` breakpoint
+- Horizontal scroll carousel (Embla) with rich region cards: thumbnail + name + description
+- Cards link to `/tours?region={regionId}` (same single-link pattern)
 
 ### Success Criteria
-- Region thumbnail images use `next/image` — visible in network tab as optimized WebP with LQIP placeholder
-- "See tours" and "See cruises" links are crawlable `<a href>` elements — visible in page source without JavaScript execution
-- Region names and descriptions are in semantic HTML elements — readable by search engine crawlers
-- All region thumbnail `<img>` elements have descriptive `alt` text
-- Selecting "Northeast Vietnam" and clicking "See cruises" lands on `/cruises?region=northeast` with region filter pre-applied
-- All 11 regions are individually selectable and show accurate product counts
+- URL-driven map state: selecting a region updates URL to `?region={regionId}`, browser back/forward works
+- Each region has a single crawlable `<a href>` link to `/tours?region={regionId}`
+- No existence queries against Sanity — regions with zero products are already greyed out on the map
+- `/tours?region=sapa` shows region filter with active "Sapa" value
+- Map has high visual polish: gradient fills, smooth transitions, editorial quality
+- Mobile horizontal swipe carousel replaces static grid below `lg` breakpoint
+- `prefers-reduced-motion` disables AnimatePresence transitions
+- ARIA labels on SVG path elements, tab-focusable sections
+- All E2E tests pass: URL state, back nav, region deep-link, carousel navigation
+
 
 ---
 
@@ -382,6 +451,7 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 **Booking stub:** Implement a placeholder booking UI on cruise detail pages — date picker, guest count selector, and cabin type selector rendered as UI components that do not submit anywhere yet. The stub establishes the page layout and UX for the future booking flow (BOOK-01 in v2) without committing to a backend implementation. Cabin types live in a `cabins` array on the `cruise` parent schema (name, capacity, price range, description, images). Persist stub state in URL params (`?cabin=deluxe&guests=2`) for shareable links.
 
+
 ### Success Criteria
 - A traveler on a cruise detail page can see exactly what is and isn't included — no ambiguity about meals, transfers, or equipment
 - "Best for couples" or "Best for families" badges appear on product cards in both listing and detail pages in all 5 locales
@@ -403,6 +473,7 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 #### Plan 5.1 — Content Source Integration (CONT-01)
 Details TBD — user will provide the content source. This plan covers: evaluating the source format, mapping fields to existing Sanity schemas (or extending schemas if needed), writing an import script, validating imported content across all 5 locales, and verifying the site renders new tours/destinations correctly.
 
+
 ### Success Criteria
 - New tours/destinations from the provided source are live on the site
 - All imported content has correct locale variants (at minimum English)
@@ -422,6 +493,7 @@ Details TBD — user will provide the content source. This plan covers: evaluati
 #### Plan 6.1 — blogPost Schema Migration (INFR-01)
 Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.) to the parent+child translation pattern used by `cruise`, `tour`, `teamMember`, and `testimonial`. Create `blogPost` parent schema (slug, publishedAt, featuredImage) and `blogPostTranslation` child schema (title, excerpt, body, locale, parent reference). Write a one-time migration script in `scripts/` to transform existing Sanity documents. Update GROQ queries in `queries.ts`, update TypeScript types, update `typeToPath` in the revalidate route handler. Verify blog listing and detail pages render correctly post-migration.
 
+
 ### Success Criteria
 - All existing blog posts render correctly after migration — no broken detail pages or 404s
 - A content editor can create a new blog post in Sanity using the new parent+child pattern and it appears on the site without developer changes
@@ -438,14 +510,15 @@ Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.
 
 ### Plans
 
-#### Plan 6.1 — Remotion Hero Integration (DSGN-05)
+#### Plan 7.1 — Remotion Hero Integration (DSGN-05)
 Set up Remotion in the project. Design and build a homepage hero composition showcasing Vietnam landscapes (Ha Long Bay, Hoi An, Sapa, Mekong Delta) — still frames or short clips with animated typography. Export as a video file (WebM + MP4 fallback) using `remotion render`. Embed in the homepage hero section as an `<video autoPlay muted loop playsInline>` with a static image fallback for `prefers-reduced-motion`. Ensure the video doesn't delay LCP — load below the fold or use a poster frame as the initial visible state.
 
-#### Plan 6.2 — Hero Performance + Fallback
+#### Plan 7.2 — Hero Performance + Fallback
 Optimize the rendered video for web: WebM under 2MB, MP4 under 3MB. Add `prefers-reduced-motion` detection — show the static hero image instead of video when motion is reduced. Implement a graceful loading state (static image shown until video can play). Verify Core Web Vitals aren't degraded: LCP should remain under 2.5s on a 4G mobile connection.
 
-#### Plan 6.3 — Final Polish Pass
+#### Plan 7.3 — Final Polish Pass
 End-to-end review of all pages in production-like build. Fix any visual regressions introduced during previous phases. Verify all animations have `prefers-reduced-motion` fallbacks. Spot-check all 5 locales for i18n completeness. Confirm JSON-LD structured data is valid (Google Rich Results Test). Final accessibility audit — keyboard nav, ARIA, contrast ratios on all new components.
+
 
 ### Success Criteria
 - The homepage hero video plays automatically on desktop and mobile without user interaction
@@ -470,11 +543,12 @@ Fix blog `[slug]` page "Page changed from static to dynamic at runtime, reason: 
 #### Plan 7.3 — Empty-State Handling for Sanity-Backed Pages
 Add consistent "no results found" empty states for all Sanity-backed listing and detail pages. Currently, pages with 0 CMS results either show broken layouts, hardcoded fallback content, or crash (blog detail). Surfaced by the blog static-to-dynamic error (Plan 7.0) but applies to all content types. Audit all pages that call `sanityFetch`: cruises listing, tours listing, blog listing, blog detail, cruise detail, tour detail, explore. For listings: show a friendly empty state with illustration/message. For detail pages: return `notFound()` gracefully when slug doesn't match any content.
 
-#### Plan 7.1 — Blog Categories + Filtering
-Add `categories` array field to the `blogPost` parent schema. Implement category filter on the blog listing page (matching the region filter pattern on tours). Update GROQ queries to support category-filtered listing.
+#### Plan 7.1 — Blog Categories + Region Filtering
+Add `categories` array field to the `blogPost` parent schema. Add `region` field (reference to existing region IDs) so blog posts can be associated with destinations. Implement category and region filters on the blog listing page (matching the region filter pattern on tours). Wire region deep-links from the explore map to `/blog?region=X`. Update GROQ queries to support category-filtered and region-filtered listing.
 
 #### Plan 7.2 — Reading Time + JSON-LD
 Add `readingTime` computed field (word count / 200, rounded) — computed at query time or render time, not stored in CMS. Ensure blog detail pages have correct JSON-LD (`BlogPosting` schema) for SEO: `headline`, `datePublished`, `dateModified`, `author`, `image`. Verify ISR revalidation works for `blogPostTranslation` documents after Phase 5 migration.
+
 
 ### Success Criteria
 - Blog detail page renders without static-to-dynamic runtime error (with or without blog posts in Sanity)
@@ -505,9 +579,9 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 | DSGN-03 | 2, 2.3 | 02-03, 2.3 |
 | DSGN-04 | 2 | 02-04 |
 | DSGN-06 | 2, 2.1 | 02-02, 2.1 |
-| EXPL-01 | 3 | 3.1 |
-| EXPL-02 | 3 | 3.2 |
-| EXPL-03 | 3 | 3.3 |
+| EXPL-01 | 3 | 03-01 |
+| EXPL-02 | 3 | 03-01 |
+| EXPL-03 | 3 | 03-02 |
 | PROD-01 | 4 | 4.1 |
 | PROD-02 | 4 | 4.2 |
 | PROD-03 | 4 | 4.3 |
@@ -519,15 +593,38 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 
 ---
 
+## Quick Tasks (Outside Phases)
+
+Work completed via `/gsd:quick` that falls outside formal phase execution. These are documented in `.planning/quick/` and STATE.md.
+
+| # | Task | Date | Key Deliverables |
+|---|------|------|-----------------|
+| 260322-g5b | Sanity tour schema restructuring | 2026-03-22 | Parent+child pattern for tours, migration script, GROQ query rewrites |
+| 260322-h7m | Sanity cruise/team/testimonial restructuring | 2026-03-22 | Parent+child for 3 more types, deleted unused schemas, Studio drill-down UI |
+| 260322-v6d | Phase 0 follow-up: Biome warnings + typegen | 2026-03-22 | Fixed Biome warnings, unblocked sanity-typegen |
+| 260322-whq | Playwright E2E baseline tests | 2026-03-22 | 22 Playwright E2E tests across smoke, SEO, interactive flows |
+| 260322-wvq | README onboarding rewrite | 2026-03-22 | Developer onboarding docs with CI/CD, Vitest, Dependabot info |
+| 260323-nso | E2E test expansion | 2026-03-23 | 22 new tests: contact form, cruise filters, tour grid, gallery, legal pages |
+| 260323-ok8 | Husky + lint-staged setup | 2026-03-23 | Pre-commit hooks with Biome + tsc (PR #23) |
+
+**Infrastructure changes not tracked in any phase:**
+- ESLint-to-Biome migration (PR #11)
+- npm-to-pnpm migration (Phase 1 timeframe)
+- Dependency updates + GH Actions version bumps (PR #22)
+- Blog static-to-dynamic error research (`.planning/quick/260323-blog-static-dynamic/RESEARCH.md`)
+- pnpm research (`.planning/quick/260323-pnpm-research/RESEARCH.md`)
+
+---
+
 ## Phase Sequencing Rationale
 
-0. **Code quality sweep first (Phase 0)** — Fix bugs and clean up the codebase before adding CI gates. Phase 1's pipeline starts green, and all subsequent phases build on clean foundations.
-1. **CI/CD second (Phase 1)** — Gate prevents regressions in all subsequent high-velocity phases. The 404 page is a quick win.
-2. **Repositioning + design third (Phase 2)** — Brand identity and visual consistency must be correct before new pages/features launch. Polish woven in early so it benefits all later phases.
-2.1. **Component foundation (Phase 2.1)** — Extract shared components and normalize design tokens before touching individual pages. Reduces blast radius of all subsequent fixes.
-2.2. **SEO + performance (Phase 2.2)** — Non-visual fixes verifiable with automated tools. Depends on 2.1 components for consistent page structure.
-2.3. **UX + contact form (Phase 2.3)** — User-facing changes travelers will notice. Depends on 2.1 components and 2.2 fixes being in place.
-3. **Explore map fourth (Phase 3)** — Already in progress on the active branch. Completing it prevents branch staleness and merges a foundational discovery feature.
+0. **Code quality sweep first (Phase 0)** — Fixed bugs, cleaned architecture, aligned conventions. Also: ESLint-to-Biome migration and Sanity schema restructuring (tour, cruise, team, testimonial) to parent+child pattern. Phase 1's pipeline started green.
+1. **CI/CD second (Phase 1)** — CI gates (lint, typecheck, test, build, E2E) prevent regressions. Also: npm-to-pnpm migration, Playwright E2E stack (22 baseline tests), README rewrite, Dependabot.
+2. **Repositioning + design third (Phase 2)** — Brand identity broadened from Ha Long Bay to Vietnam travel agency. Visual consistency pass with 6-agent quality audit (62 findings). 4 plans complete.
+2.1. **Component foundation (Phase 2.1)** — Extracted 5 shared components, replaced duplicates across 10 pages, normalized ~121 design tokens. Reduced blast radius of all subsequent fixes.
+2.2. **SEO + performance (Phase 2.2)** — TouristTrip JSON-LD, title template, React.cache() dedup, rAF scroll throttle, LQIP type-safe helper. All 3 plans complete.
+2.3. **UX + contact form (Phase 2.3)** — StickyMobileCTA, RelatedProducts, contact form via Resend, EmptyState component, privacy/terms pages. Also: 22 new E2E tests, Husky pre-commit hooks, dependency updates. 4 plans complete.
+3. **Explore map fourth (Phase 3)** — In progress on `feature/phase-3-explore-map`. Simplified to single link per region (no existence queries), 2 plans. UI-SPEC approved, execution not started.
 4. **Product enhancements fifth (Phase 4)** — Self-contained CMS + UI additions. Builds on stable pages from Phases 0-3.
 5. **Content sourcing sixth (Phase 5)** — Ingest new tours/destinations from external source. Schema is stable after Phase 4. Details TBD when user provides source.
 6. **Blog schema migration seventh (Phase 6)** — Last legacy content type. Benefits from stable CI. Scoped to migration only.
@@ -587,4 +684,4 @@ Architecture:  /improve-architecture (when patterns emerge across phases)
 
 ---
 *Roadmap created: 2026-03-22*
-*Last updated: 2026-03-23 — Phase 2 plans finalized (02-01, 02-02, 02-03, 02-04)*
+*Last updated: 2026-03-24 — Phase 3 updated to simplified approach (single link per region, 2 plans); Phases 0, 2.1, 2.3 marked complete*

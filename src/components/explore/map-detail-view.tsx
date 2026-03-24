@@ -30,6 +30,7 @@ export function DetailView({
   onHoverRegion,
   onHoverProvince,
   onBack,
+  shouldReduceMotion = false,
 }: {
   section: SectionId
   t: ReturnType<typeof useTranslations<"explore">>
@@ -38,6 +39,7 @@ export function DetailView({
   onHoverRegion: (id: string | null) => void
   onHoverProvince: (id: string | null) => void
   onBack: () => void
+  shouldReduceMotion?: boolean
 }) {
   const provinces = sectionProvinces[section]
   const regionIds = sectionRegionIds[section]
@@ -59,13 +61,13 @@ export function DetailView({
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
       className="mx-auto max-w-6xl"
     >
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+        className="mb-6 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -258,7 +260,7 @@ function RegionCard({
   return (
     <Link
       href={region.href}
-      className={`group flex items-start gap-5 rounded-xl border p-5 transition-all duration-200 ${
+      className={`group flex flex-col items-start gap-4 rounded-xl border p-4 transition-all duration-200 sm:flex-row sm:gap-5 sm:p-5 ${
         isHighlighted
           ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md"
           : "border-neutral-200 bg-background hover:border-emerald-bay/20 hover:bg-emerald-bay/5 hover:shadow-sm"
@@ -272,11 +274,11 @@ function RegionCard({
           alt=""
           width={120}
           height={120}
-          className="flex-shrink-0 rounded-lg object-cover"
+          className="h-20 w-20 flex-shrink-0 rounded-lg object-cover sm:h-[120px] sm:w-[120px]"
         />
       ) : (
         <div
-          className="h-[120px] w-[120px] flex-shrink-0 rounded-lg"
+          className="h-20 w-20 flex-shrink-0 rounded-lg sm:h-[120px] sm:w-[120px]"
           style={{ backgroundColor: colors.fill }}
         />
       )}
@@ -286,6 +288,22 @@ function RegionCard({
         <p className="mt-2 text-sm leading-relaxed text-neutral-600">
           {t(`region_${region.id}_detail`)}
         </p>
+        <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-emerald-bay">
+          {t("seeTours")}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path
+              fillRule="evenodd"
+              d="M3 10a.75.75 0 0 1 .75-.75h10.638l-3.96-3.96a.75.75 0 1 1 1.06-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.96-3.96H3.75A.75.75 0 0 1 3 10Z"
+              clipRule="evenodd"
+            />
+          </svg>
+        </span>
       </div>
     </Link>
   )

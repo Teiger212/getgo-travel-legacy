@@ -155,8 +155,10 @@
   },
   "blog": {
     "pageTitle": "Travel Journal",
-    "pageDescription": "Honest stories, practical guides, and local insights to help you get the most out of your Ha Long Bay experience. Written by our team — the same people who answer your emails and book your cruises.",
-    "articleCoverImage": "Article cover image"
+    "pageDescription": "Honest stories, practical guides, and local insights to help you get the most out of your Vietnam experience. Written by our team — the same people who answer your emails and plan your trips.",
+    "articleCoverImage": "Article cover image",
+    "emptyStateHeading": "Stories are on the way",
+    "emptyStateBody": "Our team is working on honest guides and local insights to help you plan your Vietnam adventure. Check back soon."
   },
   "blogDetail": {
     "breadcrumbHome": "Home",
@@ -273,6 +275,8 @@
     "toursLabel": "Tours",
     "featuredTours": "Popular Vietnam Tours",
     "viewAll": "View all →",
+    "seeTours": "See tours",
+    "regionsCarouselLabel": "Vietnam regions carousel",
     "ctaTitle": "Not sure where to start?",
     "ctaDescription": "Our team has personally explored every destination we recommend. Tell us what you are looking for and we will help you find the perfect experience.",
     "ctaCruises": "Browse cruises",

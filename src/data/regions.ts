@@ -21,7 +21,7 @@ export const tourismRegions: TourismRegion[] = [
   {
     id: "halong",
     provinceIds: ["quangninh"],
-    href: "/cruises",
+    href: "/tours?region=halong",
     image: "/images/regions/halong.jpg",
   },
   {

@@ -44,7 +44,7 @@ export function StickyMobileCTA({
   if (!visible) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden">
+    <div className="fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden">
       <div>
         <span className="text-sm font-medium text-muted-foreground">{pricePrefix} </span>
         <span className="text-xl font-semibold">${price}</span>

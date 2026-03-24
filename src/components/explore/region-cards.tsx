@@ -56,10 +56,10 @@ function RegionCard({ region }: { region: TourismRegion }) {
 function RegionSection({ label, regions }: { label: string; regions: TourismRegion[] }) {
   return (
     <div>
-      <h3 className="mb-3 text-base font-semibold uppercase tracking-wide text-neutral-500">
+      <h3 className="mb-5 text-xs font-semibold uppercase tracking-widest text-neutral-400">
         {label}
       </h3>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         {regions.map((region) => (
           <RegionCard key={region.id} region={region} />
         ))}
@@ -72,7 +72,7 @@ export function RegionCards() {
   const t = useTranslations("explore")
 
   return (
-    <div className="space-y-8 lg:hidden">
+    <div className="space-y-10 lg:hidden">
       <RegionSection label={t("mapNorth")} regions={northRegions} />
       <RegionSection label={t("mapCentral")} regions={centralRegions} />
       <RegionSection label={t("mapSouth")} regions={southRegions} />

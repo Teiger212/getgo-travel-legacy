@@ -129,7 +129,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-4 top-4 z-10 text-white hover:bg-white/20"
+              className="absolute right-2 top-2 z-10 size-12 text-white hover:bg-white/20 sm:right-4 sm:top-4"
               onClick={() => setLightboxOpen(false)}
               aria-label="Close gallery"
             >
@@ -146,7 +146,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute left-4 top-1/2 z-10 -translate-y-1/2 text-white hover:bg-white/20"
+                className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:left-4"
                 onClick={goPrev}
                 aria-label="Previous image"
               >
@@ -174,7 +174,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute right-4 top-1/2 z-10 -translate-y-1/2 text-white hover:bg-white/20"
+                className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:right-4"
                 onClick={goNext}
                 aria-label="Next image"
               >

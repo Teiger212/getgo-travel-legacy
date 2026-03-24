@@ -187,7 +187,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
         locale={locale}
       >
-        <div className="mt-12 grid gap-12 lg:grid-cols-3">
+        <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Contact Form */}
           <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
             <Card>
@@ -208,14 +208,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <FadeIn direction="left" delay={0.2} className="space-y-8">
             <div className="space-y-6">
               {contactInfo.map((item) => (
-                <div key={item.label} className="flex items-start gap-3">
+                <div key={item.label} className="flex min-h-[44px] items-start gap-3">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                     <item.icon className="size-5 text-primary" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">{item.label}</p>
                     {item.href ? (
-                      <a href={item.href} className="text-sm text-primary hover:underline">
+                      <a href={item.href} className="break-all text-sm text-primary hover:underline sm:break-normal">
                         {item.value}
                       </a>
                     ) : (
