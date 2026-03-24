@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata, Viewport } from "next"
 import { Plus_Jakarta_Sans } from "next/font/google"
 import { notFound } from "next/navigation"
@@ -52,6 +54,8 @@ export default async function LocaleLayout({
       <body className="min-h-screen bg-background font-sans antialiased">
         <GoogleAnalytics />
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
