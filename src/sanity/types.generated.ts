@@ -12,63 +12,63 @@
  * ---------------------------------------------------------------------------------
  */
 
-export declare const internalGroqTypeReferenceTo: unique symbol;
+export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: schema.json
 export type TourReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "tour";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "tour"
+}
 
 export type TourTranslation = {
-  _id: string;
-  _type: "tourTranslation";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  tour: TourReference;
-  language: "en" | "vi" | "zh" | "ko" | "ja";
-  name: string;
-  description?: string;
-  duration?: string;
-  badge?: string;
-  priceNote?: string;
-  highlights?: Array<string>;
-  includes?: Array<string>;
-  excludes?: Array<string>;
-  bestFor?: Array<string>;
+  _id: string
+  _type: "tourTranslation"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  tour: TourReference
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  name: string
+  description?: string
+  duration?: string
+  badge?: string
+  priceNote?: string
+  highlights?: Array<string>
+  includes?: Array<string>
+  excludes?: Array<string>
+  bestFor?: Array<string>
   itinerary?: Array<{
-    dayNumber?: number;
-    title?: string;
-    description?: string;
-    meals?: string;
-    accommodation?: string;
-    _type: "day";
-    _key: string;
-  }>;
+    dayNumber?: number
+    title?: string
+    description?: string
+    meals?: string
+    accommodation?: string
+    _type: "day"
+    _key: string
+  }>
   seo?: {
-    metaTitle?: string;
-    metaDescription?: string;
-  };
-};
+    metaTitle?: string
+    metaDescription?: string
+  }
+}
 
 export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
+}
 
 export type Tour = {
-  _id: string;
-  _type: "tour";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  internalName: string;
-  slug: Slug;
+  _id: string
+  _type: "tour"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  internalName: string
+  slug: Slug
   region?:
     | "halong"
     | "hanoi"
@@ -80,460 +80,454 @@ export type Tour = {
     | "southCoast"
     | "hochiminh"
     | "mekong"
-    | "northeast";
-  destinations?: Array<string>;
-  countries?: Array<string>;
-  tourType?:
-    | "private"
-    | "group"
-    | "family"
-    | "luxury"
-    | "adventure"
-    | "cultural";
-  durationDays?: number;
-  price?: number;
-  rating?: number;
-  reviewCount?: number;
-  featured?: boolean;
-  groupSize?: string;
+    | "northeast"
+  destinations?: Array<string>
+  countries?: Array<string>
+  tourType?: "private" | "group" | "family" | "luxury" | "adventure" | "cultural"
+  durationDays?: number
+  price?: number
+  rating?: number
+  reviewCount?: number
+  featured?: boolean
+  groupSize?: string
   mainImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
   gallery?: Array<{
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-    _key: string;
-  }>;
-};
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+    _key: string
+  }>
+}
 
 export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
+  _type: "sanity.imageCrop"
+  top: number
+  bottom: number
+  left: number
+  right: number
+}
 
 export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
+  _type: "sanity.imageHotspot"
+  x: number
+  y: number
+  height: number
+  width: number
+}
 
 export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
+  _type: "slug"
+  current: string
+  source?: string
+}
 
 export type BlockContent = Array<
   | {
       children?: Array<{
-        marks?: Array<string>;
-        text?: string;
-        _type: "span";
-        _key: string;
-      }>;
-      style?: "normal" | "h2" | "h3" | "blockquote";
-      listItem?: "bullet" | "number";
+        marks?: Array<string>
+        text?: string
+        _type: "span"
+        _key: string
+      }>
+      style?: "normal" | "h2" | "h3" | "blockquote"
+      listItem?: "bullet" | "number"
       markDefs?: Array<{
-        href?: string;
-        _type: "link";
-        _key: string;
-      }>;
-      level?: number;
-      _type: "block";
-      _key: string;
+        href?: string
+        _type: "link"
+        _key: string
+      }>
+      level?: number
+      _type: "block"
+      _key: string
     }
   | {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt?: string;
-      caption?: string;
-      _type: "image";
-      _key: string;
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      alt?: string
+      caption?: string
+      _type: "image"
+      _key: string
     }
   | {
-      url: string;
-      title?: string;
-      _type: "youtube";
-      _key: string;
+      url: string
+      title?: string
+      _type: "youtube"
+      _key: string
     }
   | {
       images?: Array<{
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        caption?: string;
-        _type: "image";
-        _key: string;
-      }>;
-      _type: "imageGallery";
-      _key: string;
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        caption?: string
+        _type: "image"
+        _key: string
+      }>
+      _type: "imageGallery"
+      _key: string
     }
->;
+>
 
 export type SiteSettings = {
-  _id: string;
-  _type: "siteSettings";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  language: "en" | "vi" | "zh" | "ko" | "ja";
-  heroHeadline?: string;
-  heroSubheadline?: string;
+  _id: string
+  _type: "siteSettings"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  heroHeadline?: string
+  heroSubheadline?: string
   heroImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
   ogImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
   aboutImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
   cruisePlaceholderImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
   stats?: Array<{
-    value?: string;
-    label?: string;
-    _type: "stat";
-    _key: string;
-  }>;
+    value?: string
+    label?: string
+    _type: "stat"
+    _key: string
+  }>
   usps?: Array<{
-    icon?: string;
-    title?: string;
-    description?: string;
-    _type: "usp";
-    _key: string;
-  }>;
-  contactEmail?: string;
-  contactPhone?: string;
-  officeAddress?: string;
-  operatingHours?: string;
+    icon?: string
+    title?: string
+    description?: string
+    _type: "usp"
+    _key: string
+  }>
+  contactEmail?: string
+  contactPhone?: string
+  officeAddress?: string
+  operatingHours?: string
   socialLinks?: Array<{
-    platform?: "Facebook" | "Instagram" | "YouTube" | "TripAdvisor";
-    url?: string;
-    _type: "socialLink";
-    _key: string;
-  }>;
-};
+    platform?: "Facebook" | "Instagram" | "YouTube" | "TripAdvisor"
+    url?: string
+    _type: "socialLink"
+    _key: string
+  }>
+}
 
 export type TestimonialReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "testimonial";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "testimonial"
+}
 
 export type TestimonialTranslation = {
-  _id: string;
-  _type: "testimonialTranslation";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  testimonial: TestimonialReference;
-  language: "en" | "vi" | "zh" | "ko" | "ja";
-  name: string;
-  text: string;
-};
+  _id: string
+  _type: "testimonialTranslation"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  testimonial: TestimonialReference
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  name: string
+  text: string
+}
 
 export type Testimonial = {
-  _id: string;
-  _type: "testimonial";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  internalName: string;
-  location?: string;
-  rating?: number;
-  featured?: boolean;
-  order?: number;
-};
+  _id: string
+  _type: "testimonial"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  internalName: string
+  location?: string
+  rating?: number
+  featured?: boolean
+  order?: number
+}
 
 export type TeamMemberReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "teamMember";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "teamMember"
+}
 
 export type TeamMemberTranslation = {
-  _id: string;
-  _type: "teamMemberTranslation";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  teamMember: TeamMemberReference;
-  language: "en" | "vi" | "zh" | "ko" | "ja";
-  name: string;
-  role?: string;
-  bio?: string;
-};
+  _id: string
+  _type: "teamMemberTranslation"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  teamMember: TeamMemberReference
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  name: string
+  role?: string
+  bio?: string
+}
 
 export type BlogPost = {
-  _id: string;
-  _type: "blogPost";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  language: "en" | "vi" | "zh" | "ko" | "ja";
-  title: string;
-  slug: Slug;
-  excerpt?: string;
+  _id: string
+  _type: "blogPost"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  title: string
+  slug: Slug
+  excerpt?: string
   featuredImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  publishedAt?: string;
-  readTime?: string;
-  category?: "Travel Tips" | "Guides" | "News" | "Culture";
-  body?: BlockContent;
-  author?: TeamMemberReference;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
+  publishedAt?: string
+  readTime?: string
+  category?: "Travel Tips" | "Guides" | "News" | "Culture"
+  body?: BlockContent
+  author?: TeamMemberReference
   seo?: {
-    metaTitle?: string;
-    metaDescription?: string;
-  };
-};
+    metaTitle?: string
+    metaDescription?: string
+  }
+}
 
 export type TeamMember = {
-  _id: string;
-  _type: "teamMember";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  internalName: string;
+  _id: string
+  _type: "teamMember"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  internalName: string
   photo?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  order?: number;
-};
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
+  order?: number
+}
 
 export type CruiseReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "cruise";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "cruise"
+}
 
 export type CruiseTranslation = {
-  _id: string;
-  _type: "cruiseTranslation";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  cruise: CruiseReference;
-  language: "en" | "vi" | "zh" | "ko" | "ja";
-  name: string;
-  description?: string;
-  duration?: string;
-  badge?: string;
-  guests?: string;
-  fullDescription?: BlockContent;
+  _id: string
+  _type: "cruiseTranslation"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  cruise: CruiseReference
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  name: string
+  description?: string
+  duration?: string
+  badge?: string
+  guests?: string
+  fullDescription?: BlockContent
   itinerary?: Array<{
-    dayTitle?: string;
-    dayDescription?: string;
+    dayTitle?: string
+    dayDescription?: string
     activities?: Array<{
-      time?: string;
-      activity?: string;
-      _type: "activity";
-      _key: string;
-    }>;
-    _type: "day";
-    _key: string;
-  }>;
-  bookingFeatures?: Array<string>;
-  inclusions?: Array<string>;
-  exclusions?: Array<string>;
-  bestFor?: Array<string>;
+      time?: string
+      activity?: string
+      _type: "activity"
+      _key: string
+    }>
+    _type: "day"
+    _key: string
+  }>
+  bookingFeatures?: Array<string>
+  inclusions?: Array<string>
+  exclusions?: Array<string>
+  bestFor?: Array<string>
   cabinTypes?: Array<{
-    name?: string;
-    slug?: Slug;
-    subtitle?: string;
+    name?: string
+    slug?: Slug
+    subtitle?: string
     image?: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
-    description?: string;
-    size?: string;
-    price?: number;
-    amenities?: Array<string>;
-    _type: "cabin";
-    _key: string;
-  }>;
+      asset?: SanityImageAssetReference
+      media?: unknown
+      hotspot?: SanityImageHotspot
+      crop?: SanityImageCrop
+      _type: "image"
+    }
+    description?: string
+    size?: string
+    price?: number
+    amenities?: Array<string>
+    _type: "cabin"
+    _key: string
+  }>
   seo?: {
-    metaTitle?: string;
-    metaDescription?: string;
-  };
-};
+    metaTitle?: string
+    metaDescription?: string
+  }
+}
 
 export type Cruise = {
-  _id: string;
-  _type: "cruise";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  internalName: string;
-  slug: Slug;
-  location?: "Ha Long Bay" | "Lan Ha Bay" | "Bai Tu Long Bay";
-  launchYear?: number;
-  cabinCount?: number;
-  rating?: number;
-  reviewCount?: number;
-  featured?: boolean;
-  price?: number;
+  _id: string
+  _type: "cruise"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  internalName: string
+  slug: Slug
+  location?: "Ha Long Bay" | "Lan Ha Bay" | "Bai Tu Long Bay"
+  launchYear?: number
+  cabinCount?: number
+  rating?: number
+  reviewCount?: number
+  featured?: boolean
+  price?: number
   mainImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  }
   gallery?: Array<{
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-    _key: string;
-  }>;
-};
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+    _key: string
+  }>
+}
 
 export type SanityImagePaletteSwatch = {
-  _type: "sanity.imagePaletteSwatch";
-  background?: string;
-  foreground?: string;
-  population?: number;
-  title?: string;
-};
+  _type: "sanity.imagePaletteSwatch"
+  background?: string
+  foreground?: string
+  population?: number
+  title?: string
+}
 
 export type SanityImagePalette = {
-  _type: "sanity.imagePalette";
-  darkMuted?: SanityImagePaletteSwatch;
-  lightVibrant?: SanityImagePaletteSwatch;
-  darkVibrant?: SanityImagePaletteSwatch;
-  vibrant?: SanityImagePaletteSwatch;
-  dominant?: SanityImagePaletteSwatch;
-  lightMuted?: SanityImagePaletteSwatch;
-  muted?: SanityImagePaletteSwatch;
-};
+  _type: "sanity.imagePalette"
+  darkMuted?: SanityImagePaletteSwatch
+  lightVibrant?: SanityImagePaletteSwatch
+  darkVibrant?: SanityImagePaletteSwatch
+  vibrant?: SanityImagePaletteSwatch
+  dominant?: SanityImagePaletteSwatch
+  lightMuted?: SanityImagePaletteSwatch
+  muted?: SanityImagePaletteSwatch
+}
 
 export type SanityImageDimensions = {
-  _type: "sanity.imageDimensions";
-  height: number;
-  width: number;
-  aspectRatio: number;
-};
+  _type: "sanity.imageDimensions"
+  height: number
+  width: number
+  aspectRatio: number
+}
 
 export type SanityImageMetadata = {
-  _type: "sanity.imageMetadata";
-  location?: Geopoint;
-  dimensions?: SanityImageDimensions;
-  palette?: SanityImagePalette;
-  lqip?: string;
-  blurHash?: string;
-  thumbHash?: string;
-  hasAlpha?: boolean;
-  isOpaque?: boolean;
-};
+  _type: "sanity.imageMetadata"
+  location?: Geopoint
+  dimensions?: SanityImageDimensions
+  palette?: SanityImagePalette
+  lqip?: string
+  blurHash?: string
+  thumbHash?: string
+  hasAlpha?: boolean
+  isOpaque?: boolean
+}
 
 export type SanityFileAsset = {
-  _id: string;
-  _type: "sanity.fileAsset";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  originalFilename?: string;
-  label?: string;
-  title?: string;
-  description?: string;
-  altText?: string;
-  sha1hash: string;
-  extension: string;
-  mimeType: string;
-  size: number;
-  assetId: string;
-  uploadId?: string;
-  path: string;
-  url: string;
-  source?: SanityAssetSourceData;
-};
+  _id: string
+  _type: "sanity.fileAsset"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  originalFilename?: string
+  label?: string
+  title?: string
+  description?: string
+  altText?: string
+  sha1hash: string
+  extension: string
+  mimeType: string
+  size: number
+  assetId: string
+  uploadId?: string
+  path: string
+  url: string
+  source?: SanityAssetSourceData
+}
 
 export type SanityAssetSourceData = {
-  _type: "sanity.assetSourceData";
-  name?: string;
-  id?: string;
-  url?: string;
-};
+  _type: "sanity.assetSourceData"
+  name?: string
+  id?: string
+  url?: string
+}
 
 export type SanityImageAsset = {
-  _id: string;
-  _type: "sanity.imageAsset";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  originalFilename?: string;
-  label?: string;
-  title?: string;
-  description?: string;
-  altText?: string;
-  sha1hash: string;
-  extension: string;
-  mimeType: string;
-  size: number;
-  assetId: string;
-  uploadId?: string;
-  path: string;
-  url: string;
-  metadata?: SanityImageMetadata;
-  source?: SanityAssetSourceData;
-};
+  _id: string
+  _type: "sanity.imageAsset"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  originalFilename?: string
+  label?: string
+  title?: string
+  description?: string
+  altText?: string
+  sha1hash: string
+  extension: string
+  mimeType: string
+  size: number
+  assetId: string
+  uploadId?: string
+  path: string
+  url: string
+  metadata?: SanityImageMetadata
+  source?: SanityAssetSourceData
+}
 
 export type Geopoint = {
-  _type: "geopoint";
-  lat?: number;
-  lng?: number;
-  alt?: number;
-};
+  _type: "geopoint"
+  lat?: number
+  lng?: number
+  alt?: number
+}
 
 export type AllSanitySchemaTypes =
   | TourReference
@@ -562,345 +556,345 @@ export type AllSanitySchemaTypes =
   | SanityFileAsset
   | SanityAssetSourceData
   | SanityImageAsset
-  | Geopoint;
+  | Geopoint
 
 // Source: src/sanity/lib/queries.ts
 // Variable: CRUISE_BY_SLUG_QUERY
 // Query: *[_type == "cruise" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  gallery[]{ ..., "lqip": asset->metadata.lqip },  location, launchYear, cabinCount, price, rating, reviewCount, featured,  ...coalesce(  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,    inclusions, exclusions, bestFor,    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo  },  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,    inclusions, exclusions, bestFor,    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo  })}
 export type CRUISE_BY_SLUG_QUERY_RESULT =
   | {
-      _id: string;
-      slug: string;
+      _id: string
+      slug: string
       mainImage: {
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-      } | null;
-      lqip: string | null;
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        _type: "image"
+      } | null
+      lqip: string | null
       gallery: Array<{
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-        _key: string;
-        lqip: string | null;
-      }> | null;
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null;
-      launchYear: number | null;
-      cabinCount: number | null;
-      price: number | null;
-      rating: number | null;
-      reviewCount: number | null;
-      featured: boolean | null;
-      name: string;
-      description: string | null;
-      duration: string | null;
-      badge: string | null;
-      guests: string | null;
-      fullDescription: BlockContent | null;
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        _type: "image"
+        _key: string
+        lqip: string | null
+      }> | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      launchYear: number | null
+      cabinCount: number | null
+      price: number | null
+      rating: number | null
+      reviewCount: number | null
+      featured: boolean | null
+      name: string
+      description: string | null
+      duration: string | null
+      badge: string | null
+      guests: string | null
+      fullDescription: BlockContent | null
       itinerary: Array<{
-        dayTitle?: string;
-        dayDescription?: string;
+        dayTitle?: string
+        dayDescription?: string
         activities?: Array<{
-          time?: string;
-          activity?: string;
-          _type: "activity";
-          _key: string;
-        }>;
-        _type: "day";
-        _key: string;
-      }> | null;
-      bookingFeatures: Array<string> | null;
-      inclusions: Array<string> | null;
-      exclusions: Array<string> | null;
-      bestFor: Array<string> | null;
+          time?: string
+          activity?: string
+          _type: "activity"
+          _key: string
+        }>
+        _type: "day"
+        _key: string
+      }> | null
+      bookingFeatures: Array<string> | null
+      inclusions: Array<string> | null
+      exclusions: Array<string> | null
+      bestFor: Array<string> | null
       cabinTypes: Array<{
-        name?: string;
-        slug?: Slug;
-        subtitle?: string;
+        name?: string
+        slug?: Slug
+        subtitle?: string
         image?: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          _type: "image";
-        };
-        description?: string;
-        size?: string;
-        price?: number;
-        amenities?: Array<string>;
-        _type: "cabin";
-        _key: string;
-        imageLqip: string | null;
-      }> | null;
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: "image"
+        }
+        description?: string
+        size?: string
+        price?: number
+        amenities?: Array<string>
+        _type: "cabin"
+        _key: string
+        imageLqip: string | null
+      }> | null
       seo: {
-        metaTitle?: string;
-        metaDescription?: string;
-      } | null;
+        metaTitle?: string
+        metaDescription?: string
+      } | null
     }
   | {
-      _id: string;
-      slug: string;
+      _id: string
+      slug: string
       mainImage: {
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-      } | null;
-      lqip: string | null;
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        _type: "image"
+      } | null
+      lqip: string | null
       gallery: Array<{
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-        _key: string;
-        lqip: string | null;
-      }> | null;
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null;
-      launchYear: number | null;
-      cabinCount: number | null;
-      price: number | null;
-      rating: number | null;
-      reviewCount: number | null;
-      featured: boolean | null;
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        _type: "image"
+        _key: string
+        lqip: string | null
+      }> | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      launchYear: number | null
+      cabinCount: number | null
+      price: number | null
+      rating: number | null
+      reviewCount: number | null
+      featured: boolean | null
     }
-  | null;
+  | null
 
 // Source: src/sanity/lib/queries.ts
 // Variable: CRUISE_SLUGS_QUERY
 // Query: *[_type == "cruise"] { "slug": slug.current }
 export type CRUISE_SLUGS_QUERY_RESULT = Array<{
-  slug: string;
-}>;
+  slug: string
+}>
 
 // Source: src/sanity/lib/queries.ts
 // Variable: BLOG_POSTS_QUERY
 // Query: *[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,  "authorName": coalesce(    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name  )}
 export type BLOG_POSTS_QUERY_RESULT = Array<{
-  _id: string;
-  title: string;
-  slug: string;
-  excerpt: string | null;
+  _id: string
+  title: string
+  slug: string
+  excerpt: string | null
   featuredImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  featuredImageLqip: string | null;
-  publishedAt: string | null;
-  readTime: string | null;
-  category: "Culture" | "Guides" | "News" | "Travel Tips" | null;
-  authorName: string | null;
-}>;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  } | null
+  featuredImageLqip: string | null
+  publishedAt: string | null
+  readTime: string | null
+  category: "Culture" | "Guides" | "News" | "Travel Tips" | null
+  authorName: string | null
+}>
 
 // Source: src/sanity/lib/queries.ts
 // Variable: BLOG_POST_BY_SLUG_QUERY
 // Query: *[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,  body, seo,  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,    ...coalesce(      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }    )  }}
 export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
-  _id: string;
-  title: string;
-  slug: string;
-  excerpt: string | null;
+  _id: string
+  title: string
+  slug: string
+  excerpt: string | null
   featuredImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  featuredImageLqip: string | null;
-  publishedAt: string | null;
-  readTime: string | null;
-  category: "Culture" | "Guides" | "News" | "Travel Tips" | null;
-  body: BlockContent | null;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  } | null
+  featuredImageLqip: string | null
+  publishedAt: string | null
+  readTime: string | null
+  category: "Culture" | "Guides" | "News" | "Travel Tips" | null
+  body: BlockContent | null
   seo: {
-    metaTitle?: string;
-    metaDescription?: string;
-  } | null;
+    metaTitle?: string
+    metaDescription?: string
+  } | null
   author:
     | {
         photo: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          _type: "image";
-        } | null;
-        photoLqip: string | null;
-        name: string;
-        role: string | null;
-        bio: string | null;
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: "image"
+        } | null
+        photoLqip: string | null
+        name: string
+        role: string | null
+        bio: string | null
       }
     | {
         photo: {
-          asset?: SanityImageAssetReference;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          _type: "image";
-        } | null;
-        photoLqip: string | null;
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          _type: "image"
+        } | null
+        photoLqip: string | null
       }
-    | null;
-} | null;
+    | null
+} | null
 
 // Source: src/sanity/lib/queries.ts
 // Variable: BLOG_SLUGS_QUERY
 // Query: *[_type == "blogPost"] { "slug": slug.current, language }
 export type BLOG_SLUGS_QUERY_RESULT = Array<{
-  slug: string;
-  language: "en" | "ja" | "ko" | "vi" | "zh";
-}>;
+  slug: string
+  language: "en" | "ja" | "ko" | "vi" | "zh"
+}>
 
 // Source: src/sanity/lib/queries.ts
 // Variable: TEAM_MEMBERS_QUERY
 // Query: *[_type == "teamMember"] | order(order asc, internalName asc) {  _id, photo, "photoLqip": photo.asset->metadata.lqip,  ...coalesce(    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }  )}
 export type TEAM_MEMBERS_QUERY_RESULT = Array<
   | {
-      _id: string;
+      _id: string
       photo: {
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-      } | null;
-      photoLqip: string | null;
-      name: string;
-      role: string | null;
-      bio: string | null;
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        _type: "image"
+      } | null
+      photoLqip: string | null
+      name: string
+      role: string | null
+      bio: string | null
     }
   | {
-      _id: string;
+      _id: string
       photo: {
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        _type: "image";
-      } | null;
-      photoLqip: string | null;
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        _type: "image"
+      } | null
+      photoLqip: string | null
     }
->;
+>
 
 // Source: src/sanity/lib/queries.ts
 // Variable: FEATURED_TESTIMONIALS_QUERY
 // Query: *[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {  _id, location, rating,  ...coalesce(    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text }  )}
 export type FEATURED_TESTIMONIALS_QUERY_RESULT = Array<
   | {
-      _id: string;
-      location: string | null;
-      rating: number | null;
-      name: string;
-      text: string;
+      _id: string
+      location: string | null
+      rating: number | null
+      name: string
+      text: string
     }
   | {
-      _id: string;
-      location: string | null;
-      rating: number | null;
+      _id: string
+      location: string | null
+      rating: number | null
     }
->;
+>
 
 // Source: src/sanity/lib/queries.ts
 // Variable: TOURS_COUNT_QUERY
 // Query: count(*[_type == "tour"])
-export type TOURS_COUNT_QUERY_RESULT = number;
+export type TOURS_COUNT_QUERY_RESULT = number
 
 // Source: src/sanity/lib/queries.ts
 // Variable: TOURS_COUNT_BY_REGION_QUERY
 // Query: count(*[_type == "tour" && region == $region])
-export type TOURS_COUNT_BY_REGION_QUERY_RESULT = number;
+export type TOURS_COUNT_BY_REGION_QUERY_RESULT = number
 
 // Source: src/sanity/lib/queries.ts
 // Variable: TOUR_SLUGS_QUERY
 // Query: *[_type == "tour"] { "slug": slug.current }
 export type TOUR_SLUGS_QUERY_RESULT = Array<{
-  slug: string;
-}>;
+  slug: string
+}>
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SITE_SETTINGS_QUERY
 // Query: coalesce(  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],  *[_type == "siteSettings" && _id == "siteSettings-en"][0],  *[_type == "siteSettings" && _id == "siteSettings"][0]) {  heroHeadline, heroSubheadline, heroImage, "heroLqip": heroImage.asset->metadata.lqip,  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,  stats, usps,  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks}
 export type SITE_SETTINGS_QUERY_RESULT = {
-  heroHeadline: string | null;
-  heroSubheadline: string | null;
+  heroHeadline: string | null
+  heroSubheadline: string | null
   heroImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  heroLqip: string | null;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  } | null
+  heroLqip: string | null
   ogImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  } | null
   aboutImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  aboutLqip: string | null;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  } | null
+  aboutLqip: string | null
   cruisePlaceholderImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  cruisePlaceholderLqip: string | null;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    _type: "image"
+  } | null
+  cruisePlaceholderLqip: string | null
   stats: Array<{
-    value?: string;
-    label?: string;
-    _type: "stat";
-    _key: string;
-  }> | null;
+    value?: string
+    label?: string
+    _type: "stat"
+    _key: string
+  }> | null
   usps: Array<{
-    icon?: string;
-    title?: string;
-    description?: string;
-    _type: "usp";
-    _key: string;
-  }> | null;
-  contactEmail: string | null;
-  contactPhone: string | null;
-  officeAddress: string | null;
-  operatingHours: string | null;
+    icon?: string
+    title?: string
+    description?: string
+    _type: "usp"
+    _key: string
+  }> | null
+  contactEmail: string | null
+  contactPhone: string | null
+  officeAddress: string | null
+  operatingHours: string | null
   socialLinks: Array<{
-    platform?: "Facebook" | "Instagram" | "TripAdvisor" | "YouTube";
-    url?: string;
-    _type: "socialLink";
-    _key: string;
-  }> | null;
-} | null;
+    platform?: "Facebook" | "Instagram" | "TripAdvisor" | "YouTube"
+    url?: string
+    _type: "socialLink"
+    _key: string
+  }> | null
+} | null
 
 // Query TypeMap
-import "@sanity/client";
+import "@sanity/client"
 declare module "@sanity/client" {
   interface SanityQueries {
-    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  location, launchYear, cabinCount, price, rating, reviewCount, featured,\n  ...coalesce(\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    inclusions, exclusions, bestFor,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  },\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    inclusions, exclusions, bestFor,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  }\n)\n}': CRUISE_BY_SLUG_QUERY_RESULT;
-    '*[_type == "cruise"] { "slug": slug.current }': CRUISE_SLUGS_QUERY_RESULT;
-    '*[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  "authorName": coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name\n  )\n}': BLOG_POSTS_QUERY_RESULT;
-    '*[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {\n  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  body, seo,\n  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n    )\n  }\n}': BLOG_POST_BY_SLUG_QUERY_RESULT;
-    '*[_type == "blogPost"] { "slug": slug.current, language }': BLOG_SLUGS_QUERY_RESULT;
-    '*[_type == "teamMember"] | order(order asc, internalName asc) {\n  _id, photo, "photoLqip": photo.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n  )\n}': TEAM_MEMBERS_QUERY_RESULT;
-    '*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {\n  _id, location, rating,\n  ...coalesce(\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text }\n  )\n}': FEATURED_TESTIMONIALS_QUERY_RESULT;
-    'count(*[_type == "tour"])': TOURS_COUNT_QUERY_RESULT;
-    'count(*[_type == "tour" && region == $region])': TOURS_COUNT_BY_REGION_QUERY_RESULT;
-    '*[_type == "tour"] { "slug": slug.current }': TOUR_SLUGS_QUERY_RESULT;
-    'coalesce(\n  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],\n  *[_type == "siteSettings" && _id == "siteSettings-en"][0],\n  *[_type == "siteSettings" && _id == "siteSettings"][0]\n) {\n  heroHeadline, heroSubheadline, heroImage, "heroLqip": heroImage.asset->metadata.lqip,\n  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,\n  stats, usps,\n  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks\n}': SITE_SETTINGS_QUERY_RESULT;
+    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  location, launchYear, cabinCount, price, rating, reviewCount, featured,\n  ...coalesce(\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    inclusions, exclusions, bestFor,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  },\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    inclusions, exclusions, bestFor,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  }\n)\n}': CRUISE_BY_SLUG_QUERY_RESULT
+    '*[_type == "cruise"] { "slug": slug.current }': CRUISE_SLUGS_QUERY_RESULT
+    '*[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  "authorName": coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name\n  )\n}': BLOG_POSTS_QUERY_RESULT
+    '*[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {\n  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  body, seo,\n  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n    )\n  }\n}': BLOG_POST_BY_SLUG_QUERY_RESULT
+    '*[_type == "blogPost"] { "slug": slug.current, language }': BLOG_SLUGS_QUERY_RESULT
+    '*[_type == "teamMember"] | order(order asc, internalName asc) {\n  _id, photo, "photoLqip": photo.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n  )\n}': TEAM_MEMBERS_QUERY_RESULT
+    '*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {\n  _id, location, rating,\n  ...coalesce(\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text }\n  )\n}': FEATURED_TESTIMONIALS_QUERY_RESULT
+    'count(*[_type == "tour"])': TOURS_COUNT_QUERY_RESULT
+    'count(*[_type == "tour" && region == $region])': TOURS_COUNT_BY_REGION_QUERY_RESULT
+    '*[_type == "tour"] { "slug": slug.current }': TOUR_SLUGS_QUERY_RESULT
+    'coalesce(\n  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],\n  *[_type == "siteSettings" && _id == "siteSettings-en"][0],\n  *[_type == "siteSettings" && _id == "siteSettings"][0]\n) {\n  heroHeadline, heroSubheadline, heroImage, "heroLqip": heroImage.asset->metadata.lqip,\n  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,\n  stats, usps,\n  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks\n}': SITE_SETTINGS_QUERY_RESULT
   }
 }
