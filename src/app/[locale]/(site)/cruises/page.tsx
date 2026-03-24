@@ -59,7 +59,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
     cabinCount: "cabinCount" in cruise ? cruise.cabinCount : undefined,
     description: cruise.description,
     badge: cruise.badge,
-    bestFor: cruise.bestFor,
+    bestFor: "bestFor" in cruise ? cruise.bestFor : undefined,
   }))
 
   return (

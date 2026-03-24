@@ -42,6 +42,7 @@
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
     "inquireNow": "Inquire Now",
+    "bestFor": "Best For",
     "bestFor_couples": "Couples",
     "bestFor_families": "Families",
     "bestFor_solo": "Solo Travelers",
@@ -163,6 +164,7 @@
     "filteredResults": "Showing {filtered} of {total}",
     "emptyTitle": "No matches found",
     "emptyBody": "Try adjusting your filters to see more options.",
+    "priceRange": "Price Range",
     "priceUnder100": "Under $100",
     "price100to300": "$100 - $300",
     "price300plus": "$300+"

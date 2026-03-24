@@ -42,6 +42,7 @@
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
     "inquireNow": "Inquire Now",
+    "bestFor": "适合人群",
     "bestFor_couples": "情侣",
     "bestFor_families": "家庭",
     "bestFor_solo": "独自旅行",
@@ -163,6 +164,7 @@
     "filteredResults": "显示 {filtered} / {total}",
     "emptyTitle": "未找到匹配结果",
     "emptyBody": "尝试调整筛选条件以查看更多选项。",
+    "priceRange": "价格范围",
     "priceUnder100": "$100以下",
     "price100to300": "$100 - $300",
     "price300plus": "$300以上"

@@ -46,51 +46,64 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
   }
 
   return (
-    <>
-      <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
+    <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
+      {/* Desktop sidebar — sticky, scrollable if tall */}
+      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+        <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
+      </aside>
 
-      {filtered.length === 0 ? (
-        <EmptyState
-          heading={ct("noResults")}
-          body={tc("emptyStateBody")}
-          clearLabel={tc("clearFilters")}
-          onClearFilters={clearFilters}
-        />
-      ) : (
-        <StaggerGrid>
-          {filtered.map((cruise) => (
-            <StaggerGridItem key={cruise.slug}>
-              <ProductCard
-                item={cruise}
-                href="/cruises"
-                fromLabel={tc("from")}
-                perGuestLabel={tc("perGuest")}
-                bestForLabels={bestForLabels}
-                meta={
-                  <>
-                    {cruise.location && (
-                      <span className="flex items-center gap-1">
-                        <MapPin className="size-3.5" />
-                        {cruise.location}
-                      </span>
-                    )}
-                    {cruise.guests && (
-                      <span className="flex items-center gap-1">
-                        <Users className="size-3.5" />
-                        {cruise.guests}
-                      </span>
-                    )}
-                    {cruise.cabinCount && (
-                      <span className="flex items-center gap-1">{cruise.cabinCount} cabins</span>
-                    )}
-                  </>
-                }
-              />
-            </StaggerGridItem>
-          ))}
-        </StaggerGrid>
-      )}
-    </>
+      {/* Main content column: mobile filter bar + product grid */}
+      <div>
+        {/* Mobile filter trigger bar — only visible below lg breakpoint */}
+        <div className="lg:hidden">
+          <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="mt-4 lg:mt-0">
+            <EmptyState
+              heading={ct("noResults")}
+              body={tc("emptyStateBody")}
+              clearLabel={tc("clearFilters")}
+              onClearFilters={clearFilters}
+            />
+          </div>
+        ) : (
+          <StaggerGrid>
+            {filtered.map((cruise) => (
+              <StaggerGridItem key={cruise.slug}>
+                <ProductCard
+                  item={cruise}
+                  href="/cruises"
+                  fromLabel={tc("from")}
+                  perGuestLabel={tc("perGuest")}
+                  bestForLabels={bestForLabels}
+                  meta={
+                    <>
+                      {cruise.location && (
+                        <span className="flex items-center gap-1">
+                          <MapPin className="size-3.5" />
+                          {cruise.location}
+                        </span>
+                      )}
+                      {cruise.guests && (
+                        <span className="flex items-center gap-1">
+                          <Users className="size-3.5" />
+                          {cruise.guests}
+                        </span>
+                      )}
+                      {cruise.cabinCount && (
+                        <span className="flex items-center gap-1">{cruise.cabinCount} cabins</span>
+                      )}
+                    </>
+                  }
+                />
+              </StaggerGridItem>
+            ))}
+          </StaggerGrid>
+        )}
+      </div>
+    </div>
   )
 }
 

@@ -42,6 +42,7 @@
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
     "inquireNow": "Inquire Now",
+    "bestFor": "추천 대상",
     "bestFor_couples": "커플",
     "bestFor_families": "가족",
     "bestFor_solo": "혼자 여행",
@@ -163,6 +164,7 @@
     "filteredResults": "{total}개 중 {filtered}개 표시",
     "emptyTitle": "일치하는 결과 없음",
     "emptyBody": "필터를 조정하여 더 많은 옵션을 확인하세요.",
+    "priceRange": "가격 범위",
     "priceUnder100": "$100 미만",
     "price100to300": "$100 - $300",
     "price300plus": "$300 이상"

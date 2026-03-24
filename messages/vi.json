@@ -42,6 +42,7 @@
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
     "inquireNow": "Inquire Now",
+    "bestFor": "Phù hợp với",
     "bestFor_couples": "Cặp đôi",
     "bestFor_families": "Gia đình",
     "bestFor_solo": "Du lịch một mình",
@@ -163,6 +164,7 @@
     "filteredResults": "Hiển thị {filtered} trong {total}",
     "emptyTitle": "Không tìm thấy kết quả",
     "emptyBody": "Thử điều chỉnh bộ lọc để xem thêm lựa chọn.",
+    "priceRange": "Khoảng giá",
     "priceUnder100": "Dưới $100",
     "price100to300": "$100 - $300",
     "price300plus": "$300+"
