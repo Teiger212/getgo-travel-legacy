@@ -2,9 +2,9 @@ import { Camera, Clock, MapPin, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
-import { Suspense } from "react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
+import { Suspense } from "react"
 import { FadeIn } from "@/components/animations"
 import { BookingStub } from "@/components/cruise/booking-stub"
 import { ImageGallery } from "@/components/cruise/image-gallery"
@@ -124,7 +124,7 @@ export default async function CruiseDetailPage({
   const cruise = sanityCruise
 
   return (
-    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-24">
       <JsonLdScript
         data={generateTourProductJsonLd(cruise as SanityCruise, locale)}
         scriptKey="tourist-trip"
@@ -286,7 +286,7 @@ export default async function CruiseDetailPage({
             )}
 
             {/* Inclusions / Exclusions — per D-02 */}
-            {(cruise.inclusions?.length || cruise.exclusions?.length) ? (
+            {cruise.inclusions?.length || cruise.exclusions?.length ? (
               <>
                 <FadeIn direction="up">
                   <InclusionsExclusions

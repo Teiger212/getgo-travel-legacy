@@ -106,7 +106,7 @@ export default async function TourDetailPage({
   const mainImageLqip = tour.lqip
 
   return (
-    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-24">
       <JsonLdScript data={generateTourJsonLd(tour, locale)} scriptKey="tourist-trip-tour" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs

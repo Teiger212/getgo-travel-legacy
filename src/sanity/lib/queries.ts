@@ -23,7 +23,8 @@ const langFilter = `(language == $language || (!defined(language) && $language =
 function translationJoin(childType: string, parentRef: string, fields: string): string {
   return `...coalesce(
     *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == $language][0] { ${fields} },
-    *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == "en"][0] { ${fields} }
+    *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == "en"][0] { ${fields} },
+    { "name": internalName }
   )`
 }
 

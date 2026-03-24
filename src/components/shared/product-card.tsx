@@ -50,7 +50,7 @@ export function ProductCard({
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
             src={item.imageUrl}
-            alt={item.name}
+            alt={item.name || ""}
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
