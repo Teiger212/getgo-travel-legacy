@@ -9,6 +9,8 @@ import { FadeIn } from "@/components/animations"
 import { BookingStub } from "@/components/cruise/booking-stub"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { BestForBadge } from "@/components/shared/best-for-badge"
+import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
 import { PriceDisplay } from "@/components/shared/price-display"
 import { RelatedProducts } from "@/components/shared/related-products"
@@ -226,6 +228,14 @@ export default async function CruiseDetailPage({
               </span>
             </div>
 
+            {cruise.bestFor && cruise.bestFor.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {cruise.bestFor.map((tag) => (
+                  <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
+                ))}
+              </div>
+            )}
+
             <Separator className="my-8" />
 
             {/* Description */}
@@ -275,7 +285,20 @@ export default async function CruiseDetailPage({
               </FadeIn>
             )}
 
-            <Separator className="my-8" />
+            {/* Inclusions / Exclusions — per D-02 */}
+            {(cruise.inclusions?.length || cruise.exclusions?.length) ? (
+              <>
+                <FadeIn direction="up">
+                  <InclusionsExclusions
+                    includes={cruise.inclusions}
+                    excludes={cruise.exclusions}
+                    includesLabel={t("whatsIncluded")}
+                    excludesLabel={t("whatsNotIncluded")}
+                  />
+                </FadeIn>
+                <Separator className="my-8" />
+              </>
+            ) : null}
 
             {/* Cabin Types */}
             {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
