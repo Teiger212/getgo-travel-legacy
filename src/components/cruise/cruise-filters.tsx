@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { VisuallyHidden } from "radix-ui"
 import { useCallback, useMemo } from "react"
-import { FilterSidebar, type FilterSection } from "@/components/shared/filter-sidebar"
+import { type FilterSection, FilterSidebar } from "@/components/shared/filter-sidebar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,13 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import type {
-  DurationFilter,
-  LocationFilter,
-  PriceFilter,
-  RatingFilter,
-  SortOption,
-} from "@/hooks/use-filtered-cruises"
+import type { SortOption } from "@/hooks/use-filtered-cruises"
 import { usePathname, useRouter } from "@/i18n/navigation"
 
 interface CruiseFiltersProps {
@@ -39,21 +33,32 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
   const pathname = usePathname()
 
   const sort = (searchParams.get("sort") as SortOption) ?? "rating"
-  const duration = (searchParams.get("duration") as DurationFilter) ?? "all"
-  const rating = (searchParams.get("rating") as RatingFilter) ?? "all"
-  const location = (searchParams.get("location") as LocationFilter) ?? "all"
-  const priceFilter = (searchParams.get("price") as PriceFilter) ?? "all"
-  const bestForParam = searchParams.get("bestFor") ?? ""
+  const selectedDuration = useMemo(
+    () => (searchParams.get("duration") ?? "").split(",").filter(Boolean),
+    [searchParams],
+  )
+  const selectedRating = useMemo(
+    () => (searchParams.get("rating") ?? "").split(",").filter(Boolean),
+    [searchParams],
+  )
+  const selectedLocation = useMemo(
+    () => (searchParams.get("location") ?? "").split(",").filter(Boolean),
+    [searchParams],
+  )
+  const selectedPrice = useMemo(
+    () => (searchParams.get("price") ?? "").split(",").filter(Boolean),
+    [searchParams],
+  )
   const selectedBestFor = useMemo(
-    () => (bestForParam ? bestForParam.split(",").filter(Boolean) : []),
-    [bestForParam],
+    () => (searchParams.get("bestFor") ?? "").split(",").filter(Boolean),
+    [searchParams],
   )
 
   const activeCount =
-    (duration !== "all" ? 1 : 0) +
-    (rating !== "all" ? 1 : 0) +
-    (location !== "all" ? 1 : 0) +
-    (priceFilter !== "all" ? 1 : 0) +
+    (selectedDuration.length > 0 ? 1 : 0) +
+    (selectedRating.length > 0 ? 1 : 0) +
+    (selectedLocation.length > 0 ? 1 : 0) +
+    (selectedPrice.length > 0 ? 1 : 0) +
     (selectedBestFor.length > 0 ? 1 : 0)
 
   const hasActiveFilters = activeCount > 0
@@ -74,21 +79,16 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
     [searchParams, router, pathname],
   )
 
-  const handleBestForChange = useCallback(
-    (value: string, checked: boolean) => {
+  const handleMultiChange = useCallback(
+    (key: string, value: string, checked: boolean) => {
       const params = new URLSearchParams(searchParams.toString())
-      const current = params.get("bestFor") ?? ""
-      const tags = current ? current.split(",").filter(Boolean) : []
-      let updated: string[]
-      if (checked) {
-        updated = [...tags, value]
-      } else {
-        updated = tags.filter((t) => t !== value)
-      }
+      const current = params.get(key) ?? ""
+      const values = current ? current.split(",").filter(Boolean) : []
+      const updated = checked ? [...values, value] : values.filter((v) => v !== value)
       if (updated.length === 0) {
-        params.delete("bestFor")
+        params.delete(key)
       } else {
-        params.set("bestFor", updated.join(","))
+        params.set(key, updated.join(","))
       }
       const query = params.toString()
       router.replace(`${pathname}${query ? `?${query}` : ""}`, { scroll: false })
@@ -110,8 +110,8 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "overnight", label: t("overnight") },
           { value: "multi", label: t("multiDay") },
         ],
-        activeValues: duration !== "all" ? [duration] : [],
-        onChange: (value, checked) => setParam("duration", checked ? value : "all"),
+        activeValues: selectedDuration,
+        onChange: (value, checked) => handleMultiChange("duration", value, checked),
       },
       {
         id: "location",
@@ -121,8 +121,8 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "lanha", label: t("locationLanha") },
           { value: "baitulong", label: t("locationBaitulong") },
         ],
-        activeValues: location !== "all" ? [location] : [],
-        onChange: (value, checked) => setParam("location", checked ? value : "all"),
+        activeValues: selectedLocation,
+        onChange: (value, checked) => handleMultiChange("location", value, checked),
       },
       {
         id: "rating",
@@ -131,8 +131,8 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "4plus", label: t("fourPlusStars") },
           { value: "4.5plus", label: t("fourHalfPlusStars") },
         ],
-        activeValues: rating !== "all" ? [rating] : [],
-        onChange: (value, checked) => setParam("rating", checked ? value : "all"),
+        activeValues: selectedRating,
+        onChange: (value, checked) => handleMultiChange("rating", value, checked),
       },
       {
         id: "price",
@@ -142,8 +142,8 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "100to300", label: tl("price100to300") },
           { value: "300plus", label: tl("price300plus") },
         ],
-        activeValues: priceFilter !== "all" ? [priceFilter] : [],
-        onChange: (value, checked) => setParam("price", checked ? value : "all"),
+        activeValues: selectedPrice,
+        onChange: (value, checked) => handleMultiChange("price", value, checked),
       },
       {
         id: "bestFor",
@@ -161,10 +161,20 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "budget", label: tc("bestFor_budget") },
         ],
         activeValues: selectedBestFor,
-        onChange: handleBestForChange,
+        onChange: (value, checked) => handleMultiChange("bestFor", value, checked),
       },
     ],
-    [t, tl, tc, duration, location, rating, priceFilter, selectedBestFor, setParam, handleBestForChange],
+    [
+      t,
+      tl,
+      tc,
+      selectedDuration,
+      selectedLocation,
+      selectedRating,
+      selectedPrice,
+      selectedBestFor,
+      handleMultiChange,
+    ],
   )
 
   const resultsText =

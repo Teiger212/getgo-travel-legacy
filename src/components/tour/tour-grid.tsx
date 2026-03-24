@@ -7,7 +7,7 @@ import { VisuallyHidden } from "radix-ui"
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { fetchTours } from "@/app/[locale]/(site)/tours/actions"
 import { EmptyState } from "@/components/shared/empty-state"
-import { FilterSidebar, type FilterSection } from "@/components/shared/filter-sidebar"
+import { type FilterSection, FilterSidebar } from "@/components/shared/filter-sidebar"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
@@ -20,13 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import { TOURS_PAGE_SIZE } from "@/lib/constants"
 
@@ -38,9 +32,6 @@ export interface TourCardData extends ProductCardData {
 }
 
 type SortOption = "price-asc" | "price-desc" | "rating" | "duration" | "name"
-type DurationFilter = "all" | "day" | "short" | "medium" | "long"
-type RegionFilter = string
-type PriceFilter = "all" | "under100" | "100to300" | "300plus"
 
 const REGIONS = [
   "halong",
@@ -56,34 +47,49 @@ const REGIONS = [
   "mekong",
 ] as const
 
+function matchTourDuration(selected: string[], durationDays: number): boolean {
+  if (selected.length === 0) return true
+  return selected.some((f) => {
+    if (f === "day") return durationDays <= 1
+    if (f === "short") return durationDays >= 2 && durationDays <= 7
+    if (f === "medium") return durationDays >= 8 && durationDays <= 14
+    if (f === "long") return durationDays >= 15
+    return false
+  })
+}
+
+function matchTourPrice(selected: string[], price: number): boolean {
+  if (selected.length === 0) return true
+  return selected.some((f) => {
+    if (f === "under100") return price < 100
+    if (f === "100to300") return price >= 100 && price <= 300
+    if (f === "300plus") return price > 300
+    return false
+  })
+}
+
 function useFilteredTours(tours: TourCardData[]) {
   const searchParams = useSearchParams()
   const sort = (searchParams.get("sort") as SortOption) ?? "rating"
-  const duration = (searchParams.get("duration") as DurationFilter) ?? "all"
-  const priceFilter = (searchParams.get("price") as PriceFilter) ?? "all"
-  const bestForParam = searchParams.get("bestFor") ?? ""
-  const selectedBestFor = useMemo(
-    () => (bestForParam ? bestForParam.split(",").filter(Boolean) : []),
-    [bestForParam],
-  )
+
+  const splitParam = (key: string) => {
+    const v = searchParams.get(key) ?? ""
+    return v ? v.split(",").filter(Boolean) : []
+  }
+
+  const selDuration = splitParam("duration")
+  const selPrice = splitParam("price")
+  const selBestFor = splitParam("bestFor")
 
   return useMemo(() => {
     let filtered = tours.filter((t) => {
-      if (duration === "day" && t.durationDays > 1) return false
-      if (duration === "short" && (t.durationDays < 2 || t.durationDays > 7)) return false
-      if (duration === "medium" && (t.durationDays < 8 || t.durationDays > 14)) return false
-      if (duration === "long" && t.durationDays < 15) return false
-
-      if (priceFilter === "under100" && t.price >= 100) return false
-      if (priceFilter === "100to300" && (t.price < 100 || t.price > 300)) return false
-      if (priceFilter === "300plus" && t.price <= 300) return false
-
+      if (!matchTourDuration(selDuration, t.durationDays)) return false
+      if (!matchTourPrice(selPrice, t.price)) return false
       if (
-        selectedBestFor.length > 0 &&
-        (!t.bestFor || !selectedBestFor.some((tag) => t.bestFor?.includes(tag)))
+        selBestFor.length > 0 &&
+        (!t.bestFor || !selBestFor.some((tag) => t.bestFor?.includes(tag)))
       )
         return false
-
       return true
     })
 
@@ -96,17 +102,11 @@ function useFilteredTours(tours: TourCardData[]) {
       return 0
     })
 
-    return { filtered, activeFilters: { sort, duration, priceFilter, selectedBestFor } }
-  }, [tours, sort, duration, priceFilter, selectedBestFor])
+    return { filtered }
+  }, [tours, sort, selDuration, selPrice, selBestFor])
 }
 
-function TourFilters({
-  totalCount,
-  filteredCount,
-}: {
-  totalCount: number
-  filteredCount: number
-}) {
+function TourFilters({ totalCount, filteredCount }: { totalCount: number; filteredCount: number }) {
   const t = useTranslations("tours")
   const tl = useTranslations("listing")
   const tc = useTranslations("common")
@@ -115,19 +115,21 @@ function TourFilters({
   const pathname = usePathname()
 
   const sort = (searchParams.get("sort") as SortOption) ?? "rating"
-  const duration = (searchParams.get("duration") as DurationFilter) ?? "all"
-  const region = (searchParams.get("region") as RegionFilter) ?? "all"
-  const priceFilter = (searchParams.get("price") as PriceFilter) ?? "all"
-  const bestForParam = searchParams.get("bestFor") ?? ""
-  const selectedBestFor = useMemo(
-    () => (bestForParam ? bestForParam.split(",").filter(Boolean) : []),
-    [bestForParam],
-  )
+  const region = searchParams.get("region") ?? ""
+
+  const splitParam = (key: string) => {
+    const v = searchParams.get(key) ?? ""
+    return v ? v.split(",").filter(Boolean) : []
+  }
+
+  const selectedDuration = splitParam("duration")
+  const selectedPrice = splitParam("price")
+  const selectedBestFor = splitParam("bestFor")
 
   const activeCount =
-    (duration !== "all" ? 1 : 0) +
-    (region !== "all" ? 1 : 0) +
-    (priceFilter !== "all" ? 1 : 0) +
+    (selectedDuration.length > 0 ? 1 : 0) +
+    (region ? 1 : 0) +
+    (selectedPrice.length > 0 ? 1 : 0) +
     (selectedBestFor.length > 0 ? 1 : 0)
 
   const hasActiveFilters = activeCount > 0
@@ -135,7 +137,7 @@ function TourFilters({
   const setParam = useCallback(
     (key: string, value: string) => {
       const params = new URLSearchParams(searchParams.toString())
-      if (value === "all" || (key === "sort" && value === "rating")) {
+      if (value === "all" || value === "" || (key === "sort" && value === "rating")) {
         params.delete(key)
       } else {
         params.set(key, value)
@@ -148,16 +150,16 @@ function TourFilters({
     [searchParams, router, pathname],
   )
 
-  const handleBestForChange = useCallback(
-    (value: string, checked: boolean) => {
+  const handleMultiChange = useCallback(
+    (key: string, value: string, checked: boolean) => {
       const params = new URLSearchParams(searchParams.toString())
-      const current = params.get("bestFor") ?? ""
-      const tags = current ? current.split(",").filter(Boolean) : []
-      const updated = checked ? [...tags, value] : tags.filter((tag) => tag !== value)
+      const current = params.get(key) ?? ""
+      const values = current ? current.split(",").filter(Boolean) : []
+      const updated = checked ? [...values, value] : values.filter((v) => v !== value)
       if (updated.length === 0) {
-        params.delete("bestFor")
+        params.delete(key)
       } else {
-        params.set("bestFor", updated.join(","))
+        params.set(key, updated.join(","))
       }
       const query = params.toString()
       router.replace(`${pathname}${query ? `?${query}` : ""}`, { scroll: false })
@@ -175,8 +177,8 @@ function TourFilters({
         id: "region",
         label: t("regionFilter"),
         options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
-        activeValues: region !== "all" ? [region] : [],
-        onChange: (value, checked) => setParam("region", checked ? value : "all"),
+        activeValues: region ? [region] : [],
+        onChange: (value, checked) => setParam("region", checked ? value : ""),
       },
       {
         id: "duration",
@@ -187,8 +189,8 @@ function TourFilters({
           { value: "medium", label: t("mediumDuration") },
           { value: "long", label: t("longDuration") },
         ],
-        activeValues: duration !== "all" ? [duration] : [],
-        onChange: (value, checked) => setParam("duration", checked ? value : "all"),
+        activeValues: selectedDuration,
+        onChange: (value, checked) => handleMultiChange("duration", value, checked),
       },
       {
         id: "price",
@@ -198,8 +200,8 @@ function TourFilters({
           { value: "100to300", label: tl("price100to300") },
           { value: "300plus", label: tl("price300plus") },
         ],
-        activeValues: priceFilter !== "all" ? [priceFilter] : [],
-        onChange: (value, checked) => setParam("price", checked ? value : "all"),
+        activeValues: selectedPrice,
+        onChange: (value, checked) => handleMultiChange("price", value, checked),
       },
       {
         id: "bestFor",
@@ -217,10 +219,20 @@ function TourFilters({
           { value: "budget", label: tc("bestFor_budget") },
         ],
         activeValues: selectedBestFor,
-        onChange: handleBestForChange,
+        onChange: (value, checked) => handleMultiChange("bestFor", value, checked),
       },
     ],
-    [t, tl, tc, region, duration, priceFilter, selectedBestFor, setParam, handleBestForChange],
+    [
+      t,
+      tl,
+      tc,
+      region,
+      selectedDuration,
+      selectedPrice,
+      selectedBestFor,
+      setParam,
+      handleMultiChange,
+    ],
   )
 
   const resultsText =
