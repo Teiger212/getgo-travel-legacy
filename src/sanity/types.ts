@@ -41,6 +41,9 @@ export interface SanityCruise {
     amenities: string[]
   }[]
   bookingFeatures?: string[]
+  inclusions?: string[]
+  exclusions?: string[]
+  bestFor?: string[]
   seo?: { metaTitle?: string; metaDescription?: string }
 }
 
@@ -107,6 +110,7 @@ export interface SanityTour {
   highlights?: string[]
   includes?: string[]
   excludes?: string[]
+  bestFor?: string[]
   itinerary?: {
     dayNumber: number
     title: string

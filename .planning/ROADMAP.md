@@ -23,6 +23,13 @@
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
 | 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
+| 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Not Started |
+| 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Not Started |
+| 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Not Started |
+| 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
+| 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
+| 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
+| 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Not Started |
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
 
@@ -616,6 +623,97 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ---
 
+## Phase 9: Page Polish: Homepage
+
+**Rationale:** The homepage is the highest-traffic entry point. After functional phases are complete, this pass focuses on making it visually distinctive — hero section, featured sections, testimonials, stats, CTAs. UX, visual design, code quality, and performance.
+
+**Pages:** `/`
+**Scope:** Visual/UX polish, code quality, component optimization, animation refinement, responsive fine-tuning
+**Requirements covered:** _(polish pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 10: Page Polish: Cruises
+
+**Rationale:** Cruise listing and detail pages are the primary conversion path. Polish the filter UX, image gallery, itinerary accordion, sidebar, and booking flow stub.
+
+**Pages:** `/cruises`, `/cruises/[slug]`
+**Scope:** Visual/UX polish, code quality, filter interactions, gallery experience, pricing presentation
+**Requirements covered:** _(polish pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 11: Page Polish: Tours
+
+**Rationale:** Tours listing and detail pages mirror cruises as a conversion path. Polish the grid layout, detail page highlights, includes/excludes, pricing, and region filtering.
+
+**Pages:** `/tours`, `/tours/[slug]`
+**Scope:** Visual/UX polish, code quality, grid layout, detail typography, pricing clarity
+**Requirements covered:** _(polish pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 12: Page Polish: Explore
+
+**Rationale:** The explore page is the discovery entry point. Polish map interactions, carousel, region drill-down, and transitions. **Note:** TBD whether explore stays as standalone page or gets ported into homepage — revisit scope when this phase starts.
+
+**Pages:** `/explore` (may merge into homepage — TBD)
+**Scope:** Visual/UX polish, code quality, map interactions, carousel refinement, responsive behavior
+**Requirements covered:** _(polish pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 13: Page Polish: Blog
+
+**Rationale:** Blog listing and detail pages drive organic traffic. Polish card layout, article typography, reading experience, and related content.
+
+**Pages:** `/blog`, `/blog/[slug]`
+**Scope:** Visual/UX polish, code quality, reading experience, typography, content presentation
+**Requirements covered:** _(polish pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 14: Page Polish: About
+
+**Rationale:** About page builds trust. Polish team section, story narrative, stats presentation, and trust signals.
+
+**Pages:** `/about`
+**Scope:** Visual/UX polish, code quality, brand storytelling, team presentation
+**Requirements covered:** _(polish pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 15: Page Polish: Contact
+
+**Rationale:** Contact page is the final conversion step. Polish form UX, validation states, API integration (Resend), success/error handling, and accessibility.
+
+**Pages:** `/contact`
+**Scope:** Visual/UX polish, code quality, form interactions, API error handling, loading states
+**Requirements covered:** _(polish pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
 ## Phase Sequencing Rationale
 
 0. **Code quality sweep first (Phase 0)** — Fixed bugs, cleaned architecture, aligned conventions. Also: ESLint-to-Biome migration and Sanity schema restructuring (tour, cruise, team, testimonial) to parent+child pattern. Phase 1's pipeline started green.
@@ -630,6 +728,7 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 6. **Blog schema migration seventh (Phase 6)** — Last legacy content type. Benefits from stable CI. Scoped to migration only.
 7. **Homepage hero eighth (Phase 7)** — Creative/visual work benefits from all other pages being in final state. Highest design iteration risk.
 8. **Blog infrastructure last (Phase 8)** — Depends on Phase 6 schema migration. Lower urgency; deferred so blog improvements don't gate launch.
+9-15. **Page-by-page polish (Phases 9-15)** — After all functional phases are complete, review each page individually to make the site stand out vs. competition. Covers UX/UI, code quality, and engineering. Homepage first (highest traffic), then conversion pages (cruises, tours), then discovery (explore, blog), then trust/support pages (about, contact). Phase 12 (Explore) is TBD — may merge into homepage.
 
 ---
 
@@ -684,4 +783,4 @@ Architecture:  /improve-architecture (when patterns emerge across phases)
 
 ---
 *Roadmap created: 2026-03-22*
-*Last updated: 2026-03-24 — Phase 3 updated to simplified approach (single link per region, 2 plans); Phases 0, 2.1, 2.3 marked complete*
+*Last updated: 2026-03-24 — Added Phases 9-15 (page-by-page polish pass); Phase 3 updated to simplified approach (single link per region, 2 plans); Phases 0, 2.1, 2.3 marked complete*
