@@ -15,7 +15,7 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 
 ### Content
 
-- [ ] **CONT-01**: New tours/destinations ingested from external source into Sanity CMS, rendering correctly across all pages and locales
+- [x] **CONT-01**: New tours/destinations ingested from external source into Sanity CMS, rendering correctly across all pages and locales
 
 ### Repositioning
 

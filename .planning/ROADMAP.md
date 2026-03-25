@@ -19,7 +19,7 @@
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
 | 3 | 1/2 | In Progress|  |
 | 4 | 3/4 | In Progress|  |
-| 5 | Content Sourcing | CONT-01 | Not Started |
+| 5 | 1/3 | In Progress|  |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
 | 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
@@ -475,10 +475,10 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 **Requirements covered:** CONT-01
 
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 
 Plans:
-- [ ] 05-01-PLAN.md — Scrape 3 content sources with Firecrawl SDK + Playwright validation (CONT-01)
+- [x] 05-01-PLAN.md — Scrape 3 content sources with Firecrawl SDK + Playwright validation (CONT-01)
 - [ ] 05-02-PLAN.md — Generate confidence-scored match candidates + human review of merge rules (CONT-01)
 - [ ] 05-03-PLAN.md — Import content to Sanity with field-level merge, image upload, AI Vietnamese translation (CONT-01)
 

@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 5 context gathered
-last_updated: "2026-03-25T04:54:19.030Z"
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-03-25T06:36:45.202Z"
 progress:
   total_phases: 19
   completed_phases: 8
-  total_plans: 26
-  completed_plans: 26
+  total_plans: 29
+  completed_plans: 27
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-24
 **Session:** Phase 04 Plan 03 — BookingStub + Content Audit
-**Stopped at:** Phase 5 context gathered
+**Stopped at:** Completed 05-01-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 04 (product-enhancements) — EXECUTING
-Plan: 4 of 4
+Phase: 05 (content-sourcing) — EXECUTING
+Plan: 2 of 3
 
 ## Phase Status
 
@@ -321,6 +321,24 @@ Plan: 4 of 4
 - PROD-03 requirement marked complete
 - Task 1 commit: 7579fd5
 - Task 2 commit: 9449ade
+
+**2026-03-25 — Phase 05 Plan 01 execution**
+
+- Created scripts/scrape-sources.ts: Firecrawl-based scraper for 3 content sources
+- Source 1 (indochinatodaytravel.com): app.crawl() with includePaths to discover WooCommerce /product/ URLs; 35 products found
+- Source 2 (vietnamescapetours.com/tours): app.map() + batchScrape; 112 tour enrichment pages
+- Source 3 (vietnamescapetours.com/cruise/halong-bay-cruises): app.map() + batchScrape; 3 entries
+- Content normalization in output: Halong->Ha Long, tourist->traveler, customer->guest
+- CLI --source flag for selective re-scraping per source
+- Created scripts/validate-scrape-sample.ts: Playwright spot-check script
+- Samples N items from all 3 scraped JSON files, navigates live pages headless
+- Jaccard word similarity comparison for name accuracy, HEAD request for image reachability
+- Exit 0 if >80% pass rate, exit 1 otherwise; JSON report to scripts/output/validation-report.json
+- Decision: Firecrawl SDK v4.17.0 API uses app.map() and app.batchScrape() (plan was written for older mapUrl/batchScrapeUrls)
+- Decision: app.crawl() used for indochinatodaytravel.com — WooCommerce product pages require crawl, not map
+- CONT-01 requirement marked complete
+- Task 1 commit: 0797d51
+- Task 2 commit: d8eed3f
 
 ---
 
