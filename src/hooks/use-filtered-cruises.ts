@@ -4,43 +4,85 @@ import { useSearchParams } from "next/navigation"
 import { useMemo } from "react"
 
 export type SortOption = "price-asc" | "price-desc" | "rating" | "name"
-export type DurationFilter = "all" | "day" | "overnight" | "multi"
-export type RatingFilter = "all" | "4plus" | "4.5plus"
-export type LocationFilter = "all" | "halong" | "lanha" | "baitulong"
 
-function parseDuration(filter: DurationFilter, duration: string): boolean {
-  if (filter === "all") return true
+function matchDuration(selected: string[], duration: string): boolean {
+  if (selected.length === 0) return true
   const lower = duration.toLowerCase()
-  if (filter === "day") return lower.includes("1 day") || lower.includes("day trip")
-  if (filter === "overnight") return lower.includes("2 day") || lower.includes("1 night")
-  if (filter === "multi") return lower.includes("3 day") || lower.includes("2 night")
-  return true
+  return selected.some((f) => {
+    if (f === "day") return lower.includes("1 day") || lower.includes("day trip")
+    if (f === "overnight") return lower.includes("2 day") || lower.includes("1 night")
+    if (f === "multi") return lower.includes("3 day") || lower.includes("2 night")
+    return false
+  })
 }
 
-function parseLocation(filter: LocationFilter, location?: string): boolean {
-  if (filter === "all") return true
+function matchLocation(selected: string[], location?: string): boolean {
+  if (selected.length === 0) return true
   const lower = (location || "").toLowerCase()
-  if (filter === "halong") return lower.includes("ha long") || lower.includes("halong")
-  if (filter === "lanha") return lower.includes("lan ha")
-  if (filter === "baitulong") return lower.includes("bai tu long")
-  return true
+  return selected.some((f) => {
+    if (f === "halong") return lower.includes("ha long") || lower.includes("halong")
+    if (f === "lanha") return lower.includes("lan ha")
+    if (f === "baitulong") return lower.includes("bai tu long")
+    return false
+  })
+}
+
+function matchRating(selected: string[], rating?: number): boolean {
+  if (selected.length === 0) return true
+  return selected.some((f) => {
+    if (f === "4plus") return rating != null && rating >= 4
+    if (f === "4.5plus") return rating != null && rating >= 4.5
+    return false
+  })
+}
+
+function matchPrice(selected: string[], price: number): boolean {
+  if (selected.length === 0) return true
+  return selected.some((f) => {
+    if (f === "under100") return price < 100
+    if (f === "100to300") return price >= 100 && price <= 300
+    if (f === "300plus") return price > 300
+    return false
+  })
+}
+
+function matchBestFor(selectedTags: string[], bestFor?: string[]): boolean {
+  if (selectedTags.length === 0) return true
+  if (!bestFor || bestFor.length === 0) return false
+  return selectedTags.some((tag) => bestFor.includes(tag))
 }
 
 export function useFilteredCruises<
-  T extends { price: number; rating?: number; name: string; duration: string; location?: string },
+  T extends {
+    price: number
+    rating?: number
+    name: string
+    duration: string
+    location?: string
+    bestFor?: string[]
+  },
 >(cruises: T[]) {
   const searchParams = useSearchParams()
   const sort = (searchParams.get("sort") as SortOption) ?? "rating"
-  const duration = (searchParams.get("duration") as DurationFilter) ?? "all"
-  const rating = (searchParams.get("rating") as RatingFilter) ?? "all"
-  const location = (searchParams.get("location") as LocationFilter) ?? "all"
+
+  const splitParam = (key: string) => {
+    const v = searchParams.get(key) ?? ""
+    return v ? v.split(",").filter(Boolean) : []
+  }
+
+  const selDuration = splitParam("duration")
+  const selRating = splitParam("rating")
+  const selLocation = splitParam("location")
+  const selPrice = splitParam("price")
+  const selBestFor = splitParam("bestFor")
 
   return useMemo(() => {
     let filtered = cruises.filter((c) => {
-      if (!parseDuration(duration, c.duration)) return false
-      if (!parseLocation(location, c.location)) return false
-      if (rating === "4plus" && (c.rating == null || c.rating < 4)) return false
-      if (rating === "4.5plus" && (c.rating == null || c.rating < 4.5)) return false
+      if (!matchDuration(selDuration, c.duration)) return false
+      if (!matchLocation(selLocation, c.location)) return false
+      if (!matchRating(selRating, c.rating)) return false
+      if (!matchPrice(selPrice, c.price)) return false
+      if (!matchBestFor(selBestFor, c.bestFor)) return false
       return true
     })
 
@@ -52,6 +94,6 @@ export function useFilteredCruises<
       return 0
     })
 
-    return { filtered, activeFilters: { sort, duration, rating, location } }
-  }, [cruises, sort, duration, rating, location])
+    return { filtered }
+  }, [cruises, sort, selDuration, selRating, selLocation, selPrice, selBestFor])
 }

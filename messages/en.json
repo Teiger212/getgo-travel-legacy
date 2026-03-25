@@ -41,7 +41,18 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now"
+    "inquireNow": "Inquire Now",
+    "bestFor": "Best For",
+    "bestFor_couples": "Couples",
+    "bestFor_families": "Families",
+    "bestFor_solo": "Solo Travelers",
+    "bestFor_groups": "Groups",
+    "bestFor_adventure": "Adventure",
+    "bestFor_luxury": "Luxury",
+    "bestFor_honeymoon": "Honeymoon",
+    "bestFor_photography": "Photography",
+    "bestFor_culture": "Culture",
+    "bestFor_budget": "Budget"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
@@ -134,7 +145,29 @@
     "cabinInterior": "Cabin interior",
     "sundeckView": "Sundeck view",
     "diningArea": "Dining area",
-    "kayakingActivity": "Kayaking activity"
+    "kayakingActivity": "Kayaking activity",
+    "whatsIncluded": "What's Included",
+    "whatsNotIncluded": "What's Not Included"
+  },
+  "booking": {
+    "bookNow": "Book Now",
+    "noPaymentNote": "No payment required -- we'll help you plan",
+    "selectDate": "Select date",
+    "checkInDate": "Check-in date",
+    "guests": "Guests",
+    "cabinType": "Cabin type"
+  },
+  "listing": {
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "resultsCount": "{count} results found",
+    "filteredResults": "Showing {filtered} of {total}",
+    "emptyTitle": "No matches found",
+    "emptyBody": "Try adjusting your filters to see more options.",
+    "priceRange": "Price Range",
+    "priceUnder100": "Under $100",
+    "price100to300": "$100 - $300",
+    "price300plus": "$300+"
   },
   "about": {
     "heroTitle": "We Are Your Friends in Vietnam",

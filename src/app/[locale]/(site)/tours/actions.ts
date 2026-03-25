@@ -9,6 +9,7 @@ import { urlFor } from "@/sanity/lib/image"
 import {
   TOURS_COUNT_BY_REGION_QUERY,
   TOURS_COUNT_QUERY,
+  TOURS_QUERY,
   toursPaginatedByRegionQuery,
   toursPaginatedQuery,
 } from "@/sanity/lib/queries"
@@ -67,7 +68,43 @@ export async function fetchTours(start: number, end: number, locale: string, reg
     badge: tour.badge,
     region: tour.region,
     highlights: tour.highlights ?? [],
+    bestFor: tour.bestFor ?? [],
   }))
 
   return { tours: cards, totalCount: totalCount ?? 0 }
+}
+
+function toCardData(tour: SanityTour): TourCardData {
+  return {
+    name: tour.name,
+    slug: tour.slug,
+    imageUrl:
+      isSanityConfigured && tour.mainImage
+        ? urlFor(tour.mainImage).width(800).height(500).auto("format").quality(80).url()
+        : "/images/tour-placeholder.jpg",
+    lqip: tour.lqip,
+    duration: tour.duration,
+    durationDays: tour.durationDays,
+    price: tour.price,
+    rating: tour.rating ?? 0,
+    reviewCount: tour.reviewCount ?? 0,
+    destinations: tour.destinations ?? [],
+    description: tour.description,
+    badge: tour.badge,
+    region: tour.region,
+    highlights: tour.highlights ?? [],
+    bestFor: tour.bestFor ?? [],
+  }
+}
+
+export async function fetchAllTours(locale: string): Promise<TourCardData[]> {
+  if (!validLocales.includes(locale)) return []
+
+  const tours = await sanityFetch<SanityTour[]>({
+    query: TOURS_QUERY,
+    params: { language: locale },
+    tags: ["tour"],
+  })
+
+  return (tours ?? []).map(toCardData)
 }

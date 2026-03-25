@@ -3,28 +3,28 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Awaiting checkpoint 03-02 Task 3 visual verification
-last_updated: "2026-03-24T03:07:22.650Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-24T10:31:27.053Z"
 progress:
-  total_phases: 12
-  completed_phases: 6
-  total_plans: 22
-  completed_plans: 21
+  total_phases: 19
+  completed_phases: 7
+  total_plans: 26
+  completed_plans: 25
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
-**Last updated:** 2026-03-23
-**Session:** E2E test expansion — 22 new tests added
-**Stopped at:** Completed 03-01-PLAN.md
+**Last updated:** 2026-03-24
+**Session:** Phase 04 Plan 03 — BookingStub + Content Audit
+**Stopped at:** Completed 04-02-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 03 (explore-interactive-map-complete) — EXECUTING
-Plan: 2 of 2
+Phase: 04 (product-enhancements) — EXECUTING
+Plan: 4 of 4
 
 ## Phase Status
 
@@ -268,6 +268,59 @@ Plan: 2 of 2
 - Task 1 commit: 76e5724
 - Task 2 commit: ad458b7
 - Awaiting: checkpoint:human-verify (Task 3)
+
+**2026-03-24 — Phase 04 Plan 01 execution**
+
+- Added inclusions, exclusions, bestFor fields to cruise-translation.ts schema
+- Added bestFor field to tour-translation.ts schema (tours already have includes/excludes)
+- Updated GROQ queries: cruiseListTranslation, cruiseFullTranslation, tourTranslationFields, TOURS_LIST_FIELDS, TOURS_PAGINATED_FIELDS
+- Added inclusions?, exclusions?, bestFor? to SanityCruise in types.ts
+- Added bestFor? to SanityTour in types.ts
+- Regenerated types.generated.ts via sanity typegen generate
+- Created InclusionsExclusions shared component (Check/X icon lists, returns null when empty)
+- Created BestForBadge shared component (jade-mist styled, non-interactive display badge)
+- Extended ProductCard with bestFor? on ProductCardData and bestForLabels? on props
+- Added 10 bestFor_ keys + booking + listing + cruiseDetail keys to all 5 locales
+- Decision: ProductCard server component pattern — bestForLabels prop (Record<string,string>) avoids useTranslations hook
+- Decision: InclusionsExclusions uses includes/excludes naming (matches tour schema), callers map cruise.inclusions at call site
+- PROD-01, PROD-02 requirements marked complete
+- Task 1 commit: 0779f0c
+- Task 2 commit: 48fff55
+- Task 3 commit: f8e8671
+
+**2026-03-24 — Phase 04 Plan 02 execution**
+
+- Wired BestForBadge into cruise detail page hero metadata area (full set, no slice)
+- Added InclusionsExclusions section to cruise detail page (after itinerary, before cabin types)
+- Wired BestForBadge into tour detail page hero metadata area
+- Replaced inline includes/excludes rendering in tour detail with shared InclusionsExclusions component
+- Added bestFor to cruiseCards mapping in cruises/page.tsx
+- Added bestFor to TourCardData mapping in tours/actions.ts
+- Added bestForLabels to CruiseGrid and TourGrid client components (using useTranslations)
+- Added bestForLabels and bestFor to homepage featuredCruiseCards
+- Decision: Client components (CruiseGrid, TourGrid) build bestForLabels internally using useTranslations — avoids prop drilling
+- Decision: Homepage (server component) builds bestForLabels via getTranslations for direct ProductCard usage
+- Task 1 commit: c152ae9
+- Task 2 commit: 02cb1eb
+
+**2026-03-24 — Phase 04 Plan 03 execution**
+
+- Created BookingStub client component (date picker, guest counter, cabin selector)
+- URL state via useSearchParams + router.replace({ scroll: false }) for cabin, checkin, guests params
+- ARIA: aria-label on decrease/increase buttons, aria-live="polite" on count, role="radiogroup" on cabin list
+- Book Now navigates to /contact with product, type, cabin, checkin, guests pre-filled
+- BookingStub: hidden lg:block (desktop only) — mobile continues using StickyMobileCTA
+- Wrapped BookingStub in Suspense on cruise detail page (required for useSearchParams in RSC)
+- Replaced InquirySidebar import with BookingStub, removed bookingFeatureIcons array
+- Added getTranslations("booking") as tb to cruise detail page
+- Created scripts/audit-cruise-content.ts: queries all cruises, checks 8 content fields
+- Per-cabin checks: image, description, price > 0
+- Markdown report output to scripts/output/cruise-content-audit.md (now gitignored)
+- Decision: BookingStub desktop-only (hidden lg:block) — mobile uses StickyMobileCTA per plan spec
+- Decision: scripts/output/ gitignored — generated audit data excluded from VCS
+- PROD-03 requirement marked complete
+- Task 1 commit: 7579fd5
+- Task 2 commit: 9449ade
 
 ---
 

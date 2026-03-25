@@ -19,8 +19,23 @@ export function ContactForm() {
   const searchParams = useSearchParams()
   const product = searchParams.get("product")
   const type = searchParams.get("type")
+  const cabin = searchParams.get("cabin")
+  const guests = searchParams.get("guests")
+  const checkin = searchParams.get("checkin")
 
   const [isPending, startTransition] = useTransition()
+
+  // Build pre-filled message from booking params
+  const bookingDetails = [
+    cabin && `Cabin: ${cabin}`,
+    guests && `Guests: ${guests}`,
+    checkin && `Check-in: ${checkin}`,
+  ]
+    .filter(Boolean)
+    .join("\n")
+  const defaultMessage = bookingDetails
+    ? `I'd like to book the following:\n${bookingDetails}\n\n`
+    : ""
 
   const {
     register,
@@ -32,6 +47,7 @@ export function ContactForm() {
     defaultValues: {
       product: product ?? undefined,
       type: type ?? undefined,
+      message: defaultMessage,
     },
   })
 
@@ -54,6 +70,13 @@ export function ContactForm() {
           <p className="text-sm font-medium">
             You&apos;re inquiring about: <span className="font-semibold">{product}</span>
           </p>
+          {(cabin || guests || checkin) && (
+            <div className="mt-2 text-sm text-muted-foreground space-y-0.5">
+              {cabin && <p>Cabin: {cabin}</p>}
+              {guests && <p>Guests: {guests}</p>}
+              {checkin && <p>Check-in: {checkin}</p>}
+            </div>
+          )}
         </div>
       )}
 

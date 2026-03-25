@@ -23,7 +23,8 @@ const langFilter = `(language == $language || (!defined(language) && $language =
 function translationJoin(childType: string, parentRef: string, fields: string): string {
   return `...coalesce(
     *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == $language][0] { ${fields} },
-    *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == "en"][0] { ${fields} }
+    *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == "en"][0] { ${fields} },
+    { "name": internalName }
   )`
 }
 
@@ -34,16 +35,18 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 const cruiseListTranslation = translationJoin(
   "cruiseTranslation",
   "cruise",
-  "name, description, duration, badge, guests",
+  "name, description, duration, badge, guests, bestFor",
 )
 
 const cruiseFullTranslation = `...coalesce(
   *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
     name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,
+    inclusions, exclusions, bestFor,
     cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
   },
   *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {
     name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,
+    inclusions, exclusions, bestFor,
     cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
   }
 )`
@@ -123,17 +126,17 @@ export const FEATURED_TESTIMONIALS_QUERY = groq`*[_type == "testimonial" && feat
 // Tours — parent (tour) + child (tourTranslation)
 // ---------------------------------------------------------------------------
 
-const tourTranslationFields = `name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, seo`
+const tourTranslationFields = `name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, bestFor, seo`
 
 const translationSubquery = (fields: string) => translationJoin("tourTranslation", "tour", fields)
 
-const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights")}`
+const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights, bestFor")}`
 
 export const TOURS_QUERY = groq`*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) {
   ${TOURS_LIST_FIELDS}
 }`
 
-const TOURS_PAGINATED_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights")}`
+const TOURS_PAGINATED_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights, bestFor")}`
 
 // Note: These use raw template strings (not groq``) because groq tagged
 // templates don't support numeric interpolation for pagination slicing.

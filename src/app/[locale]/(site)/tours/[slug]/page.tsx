@@ -1,4 +1,4 @@
-import { Check, Clock, Globe, Hotel, MapPin, Star, Users, Utensils, X } from "lucide-react"
+import { Check, Clock, Globe, Hotel, MapPin, Star, Users, Utensils } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
@@ -6,6 +6,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { BestForBadge } from "@/components/shared/best-for-badge"
+import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
@@ -104,7 +106,7 @@ export default async function TourDetailPage({
   const mainImageLqip = tour.lqip
 
   return (
-    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-24">
       <JsonLdScript data={generateTourJsonLd(tour, locale)} scriptKey="tourist-trip-tour" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
@@ -177,6 +179,14 @@ export default async function TourDetailPage({
               </span>
             )}
           </div>
+
+          {tour.bestFor && tour.bestFor.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {tour.bestFor.map((tag) => (
+                <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
+              ))}
+            </div>
+          )}
         </FadeIn>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
@@ -254,43 +264,14 @@ export default async function TourDetailPage({
             )}
 
             {/* Includes / Excludes */}
-            {((tour.includes && tour.includes.length > 0) ||
-              (tour.excludes && tour.excludes.length > 0)) && (
-              <FadeIn direction="up">
-                <div className="grid gap-8 sm:grid-cols-2">
-                  {tour.includes && tour.includes.length > 0 && (
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground">
-                        {t("whatsIncluded")}
-                      </h3>
-                      <ul className="mt-3 space-y-2">
-                        {tour.includes.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
-                            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {tour.excludes && tour.excludes.length > 0 && (
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground">
-                        {t("whatsNotIncluded")}
-                      </h3>
-                      <ul className="mt-3 space-y-2">
-                        {tour.excludes.map((item, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
-                            <X className="mt-0.5 size-4 shrink-0 text-red-500" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              </FadeIn>
-            )}
+            <FadeIn direction="up">
+              <InclusionsExclusions
+                includes={tour.includes}
+                excludes={tour.excludes}
+                includesLabel={t("whatsIncluded")}
+                excludesLabel={t("whatsNotIncluded")}
+              />
+            </FadeIn>
           </div>
 
           {/* Sidebar CTA */}

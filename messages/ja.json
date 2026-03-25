@@ -41,7 +41,18 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now"
+    "inquireNow": "Inquire Now",
+    "bestFor": "おすすめ",
+    "bestFor_couples": "カップル",
+    "bestFor_families": "ファミリー",
+    "bestFor_solo": "一人旅",
+    "bestFor_groups": "グループ",
+    "bestFor_adventure": "アドベンチャー",
+    "bestFor_luxury": "ラグジュアリー",
+    "bestFor_honeymoon": "ハネムーン",
+    "bestFor_photography": "フォトグラフィー",
+    "bestFor_culture": "文化",
+    "bestFor_budget": "バジェット"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",
@@ -134,7 +145,29 @@
     "cabinInterior": "客室内装",
     "sundeckView": "サンデッキからの眺め",
     "diningArea": "ダイニングエリア",
-    "kayakingActivity": "カヤック体験"
+    "kayakingActivity": "カヤック体験",
+    "whatsIncluded": "含まれるもの",
+    "whatsNotIncluded": "含まれないもの"
+  },
+  "booking": {
+    "bookNow": "今すぐ予約",
+    "noPaymentNote": "お支払いは不要です -- プランニングをお手伝いします",
+    "selectDate": "日付を選択",
+    "checkInDate": "チェックイン日",
+    "guests": "人数",
+    "cabinType": "客室タイプ"
+  },
+  "listing": {
+    "filters": "フィルター",
+    "clearAll": "すべてクリア",
+    "resultsCount": "{count}件の結果が見つかりました",
+    "filteredResults": "{total}件中{filtered}件を表示",
+    "emptyTitle": "一致する結果がありません",
+    "emptyBody": "フィルターを調整してより多くのオプションを表示してください。",
+    "priceRange": "価格帯",
+    "priceUnder100": "$100未満",
+    "price100to300": "$100 - $300",
+    "price300plus": "$300以上"
   },
   "about": {
     "heroTitle": "ベトナムの頼れる友人として",

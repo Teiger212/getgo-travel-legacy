@@ -1,13 +1,16 @@
-import { Anchor, Camera, Clock, MapPin, Ship, Star, Users, Utensils } from "lucide-react"
+import { Camera, Clock, MapPin, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
+import { Suspense } from "react"
 import { FadeIn } from "@/components/animations"
+import { BookingStub } from "@/components/cruise/booking-stub"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
+import { BestForBadge } from "@/components/shared/best-for-badge"
+import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
 import { PriceDisplay } from "@/components/shared/price-display"
 import { RelatedProducts } from "@/components/shared/related-products"
@@ -32,8 +35,6 @@ import { getCachedCruise, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
-
-const bookingFeatureIcons = [Ship, Utensils, MapPin, Anchor]
 
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({
@@ -111,6 +112,7 @@ export default async function CruiseDetailPage({
 
   const t = await getTranslations("cruiseDetail")
   const tc = await getTranslations("common")
+  const tb = await getTranslations("booking")
   const nt = await getTranslations("nav")
 
   const sanityCruise = await getCachedCruise(slug, locale)
@@ -122,7 +124,7 @@ export default async function CruiseDetailPage({
   const cruise = sanityCruise
 
   return (
-    <main className="py-16 pb-20 sm:py-24 lg:pb-0">
+    <main className="py-16 pb-20 sm:py-24 lg:pb-24">
       <JsonLdScript
         data={generateTourProductJsonLd(cruise as SanityCruise, locale)}
         scriptKey="tourist-trip"
@@ -226,6 +228,14 @@ export default async function CruiseDetailPage({
               </span>
             </div>
 
+            {cruise.bestFor && cruise.bestFor.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {cruise.bestFor.map((tag) => (
+                  <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
+                ))}
+              </div>
+            )}
+
             <Separator className="my-8" />
 
             {/* Description */}
@@ -275,7 +285,20 @@ export default async function CruiseDetailPage({
               </FadeIn>
             )}
 
-            <Separator className="my-8" />
+            {/* Inclusions / Exclusions — per D-02 */}
+            {cruise.inclusions?.length || cruise.exclusions?.length ? (
+              <>
+                <FadeIn direction="up">
+                  <InclusionsExclusions
+                    includes={cruise.inclusions}
+                    excludes={cruise.exclusions}
+                    includesLabel={t("whatsIncluded")}
+                    excludesLabel={t("whatsNotIncluded")}
+                  />
+                </FadeIn>
+                <Separator className="my-8" />
+              </>
+            ) : null}
 
             {/* Cabin Types */}
             {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
@@ -355,19 +378,29 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <InquirySidebar
-            price={cruise.price}
-            pricePrefix={tc("from")}
-            priceNote={tc("perGuest")}
-            description={t("allInclusive")}
-            features={cruise.bookingFeatures?.map((f, i) => ({
-              icon: bookingFeatureIcons[i] || Anchor,
-              label: f,
-            }))}
-            ctaLabel={t("inquireNow")}
-            ctaHref="/contact"
-            footnote={t("noPaymentRequired")}
-          />
+          <Suspense>
+            <BookingStub
+              cruiseName={cruise.name}
+              cruiseSlug={cruise.slug}
+              price={cruise.price}
+              cabinTypes={(cruise.cabinTypes ?? []).map((c) => ({
+                name: c.name,
+                slug: c.slug,
+                size: c.size,
+                price: c.price,
+              }))}
+              labels={{
+                from: tc("from"),
+                perGuest: tc("perGuest"),
+                bookNow: tb("bookNow"),
+                noPaymentNote: tb("noPaymentNote"),
+                selectDate: tb("selectDate"),
+                checkInDate: tb("checkInDate"),
+                guests: tb("guests"),
+                cabinType: tb("cabinType"),
+              }}
+            />
+          </Suspense>
         </div>
 
         <RelatedProducts

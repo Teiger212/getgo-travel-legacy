@@ -38,6 +38,7 @@ export type TourTranslation = {
   highlights?: Array<string>
   includes?: Array<string>
   excludes?: Array<string>
+  bestFor?: Array<string>
   itinerary?: Array<{
     dayNumber?: number
     title?: string
@@ -372,6 +373,9 @@ export type CruiseTranslation = {
     _key: string
   }>
   bookingFeatures?: Array<string>
+  inclusions?: Array<string>
+  exclusions?: Array<string>
+  bestFor?: Array<string>
   cabinTypes?: Array<{
     name?: string
     slug?: Slug
@@ -556,7 +560,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: CRUISE_BY_SLUG_QUERY
-// Query: *[_type == "cruise" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  gallery[]{ ..., "lqip": asset->metadata.lqip },  location, launchYear, cabinCount, price, rating, reviewCount, featured,  ...coalesce(  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo  },  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo  })}
+// Query: *[_type == "cruise" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  gallery[]{ ..., "lqip": asset->metadata.lqip },  location, launchYear, cabinCount, price, rating, reviewCount, featured,  ...coalesce(  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,    inclusions, exclusions, bestFor,    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo  },  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,    inclusions, exclusions, bestFor,    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo  })}
 export type CRUISE_BY_SLUG_QUERY_RESULT =
   | {
       _id: string
@@ -604,6 +608,9 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         _key: string
       }> | null
       bookingFeatures: Array<string> | null
+      inclusions: Array<string> | null
+      exclusions: Array<string> | null
+      bestFor: Array<string> | null
       cabinTypes: Array<{
         name?: string
         slug?: Slug
@@ -878,7 +885,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 import "@sanity/client"
 declare module "@sanity/client" {
   interface SanityQueries {
-    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  location, launchYear, cabinCount, price, rating, reviewCount, featured,\n  ...coalesce(\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  },\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  }\n)\n}': CRUISE_BY_SLUG_QUERY_RESULT
+    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  location, launchYear, cabinCount, price, rating, reviewCount, featured,\n  ...coalesce(\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    inclusions, exclusions, bestFor,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  },\n  *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {\n    name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,\n    inclusions, exclusions, bestFor,\n    cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n  }\n)\n}': CRUISE_BY_SLUG_QUERY_RESULT
     '*[_type == "cruise"] { "slug": slug.current }': CRUISE_SLUGS_QUERY_RESULT
     '*[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  "authorName": coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name\n  )\n}': BLOG_POSTS_QUERY_RESULT
     '*[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {\n  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  body, seo,\n  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n    )\n  }\n}': BLOG_POST_BY_SLUG_QUERY_RESULT

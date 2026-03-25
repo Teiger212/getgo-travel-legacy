@@ -170,6 +170,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
 
   const t = await getTranslations("home")
+  const tc = await getTranslations("common")
 
   const [sanityFeaturedCruises, sanityTestimonials, siteSettings] = await Promise.all([
     sanityFetch<SanityCruise[]>({
@@ -195,6 +196,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
   const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
 
+  const bestForLabels: Record<string, string> = {
+    couples: tc("bestFor_couples"),
+    families: tc("bestFor_families"),
+    solo: tc("bestFor_solo"),
+    groups: tc("bestFor_groups"),
+    adventure: tc("bestFor_adventure"),
+    luxury: tc("bestFor_luxury"),
+    honeymoon: tc("bestFor_honeymoon"),
+    photography: tc("bestFor_photography"),
+    culture: tc("bestFor_culture"),
+    budget: tc("bestFor_budget"),
+  }
+
   const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) => ({
     name: cruise.name,
     slug: cruise.slug,
@@ -209,6 +223,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     reviewCount: cruise.reviewCount,
     description: cruise.description,
     badge: cruise.badge,
+    bestFor: "bestFor" in cruise ? (cruise.bestFor as string[] | undefined) : undefined,
   }))
 
   return (
@@ -271,7 +286,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredCruiseCards.map((cruise) => (
               <StaggerItem key={cruise.slug}>
-                <ProductCard item={cruise} href="/cruises" />
+                <ProductCard item={cruise} href="/cruises" bestForLabels={bestForLabels} />
               </StaggerItem>
             ))}
           </StaggerChildren>
