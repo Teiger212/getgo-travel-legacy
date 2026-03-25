@@ -1,7 +1,7 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
-**Last updated:** 2026-03-24
+**Last updated:** 2026-03-25
 **Granularity:** standard (5-8 phases, 3-5 plans each)
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
@@ -475,17 +475,21 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 **Requirements covered:** CONT-01
 
-### Plans
+**Plans:** 3 plans
 
-#### Plan 5.1 — Content Source Integration (CONT-01)
-Details TBD — user will provide the content source. This plan covers: evaluating the source format, mapping fields to existing Sanity schemas (or extending schemas if needed), writing an import script, validating imported content across all 5 locales, and verifying the site renders new tours/destinations correctly.
-
+Plans:
+- [ ] 05-01-PLAN.md — Scrape 3 content sources with Firecrawl SDK + Playwright validation (CONT-01)
+- [ ] 05-02-PLAN.md — Generate confidence-scored match candidates + human review of merge rules (CONT-01)
+- [ ] 05-03-PLAN.md — Import content to Sanity with field-level merge, image upload, AI Vietnamese translation (CONT-01)
 
 ### Success Criteria
-- New tours/destinations from the provided source are live on the site
-- All imported content has correct locale variants (at minimum English)
+- New daily tours from indochinatodaytravel.com are live on /tours listing page
+- Existing tours enriched with missing content from vietnamescapetours.com
+- Existing cruises enriched with missing cabin types and photos from vietnamescapetours.com
+- All imported content has English + AI-drafted Vietnamese translations
 - Listing and detail pages render imported content without errors
-- Region filtering includes new destinations where applicable
+- Region filtering includes new tours where applicable
+- Import script is idempotent (safe to re-run)
 
 ---
 
@@ -592,7 +596,7 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 | PROD-01 | 4 | 4.1 |
 | PROD-02 | 4 | 4.2 |
 | PROD-03 | 4 | 4.3 |
-| CONT-01 | 5 | 5.1 |
+| CONT-01 | 5 | 05-01, 05-02, 05-03 |
 | INFR-01 | 6 | 6.1 |
 | DSGN-05 | 7 | 7.1 |
 
