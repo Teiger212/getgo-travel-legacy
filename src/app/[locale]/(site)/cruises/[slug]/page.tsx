@@ -32,7 +32,7 @@ import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { getCachedCruise, sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
@@ -56,7 +56,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const cruise = await getCachedCruise(slug, locale)
+  const cruise = await getCachedCruiseMeta(slug, locale)
 
   const path = `/cruises/${slug}`
   const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`

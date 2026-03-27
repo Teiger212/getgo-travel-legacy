@@ -26,7 +26,7 @@ import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { getCachedTour, sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 
@@ -48,7 +48,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const tour = await getCachedTour(slug, locale)
+  const tour = await getCachedTourMeta(slug, locale)
   if (!tour) return { title: "Tour Not Found", robots: { index: false, follow: false } }
 
   const title = tour.seo?.metaTitle || tour.name

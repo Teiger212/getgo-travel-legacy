@@ -14,15 +14,20 @@ export async function sanityFetch<T>({
   params = {},
   revalidate = 3600,
   tags = [],
+  stega = true,
 }: {
   query: string
   params?: Record<string, unknown>
   revalidate?: number | false
   tags?: string[]
+  /** Set to false for metadata fetches to prevent invisible stega chars in title/description */
+  stega?: boolean
 }): Promise<T | null> {
   if (!isSanityConfigured || !client) {
     return null
   }
+
+  const fetchClient = stega ? client : client.withConfig({ stega: { enabled: false } })
 
   let isDraftMode = false
   try {
@@ -32,7 +37,7 @@ export async function sanityFetch<T>({
   }
 
   if (isDraftMode) {
-    return client
+    return fetchClient
       .withConfig({
         token: process.env.SANITY_API_TOKEN,
         useCdn: false,
@@ -43,7 +48,7 @@ export async function sanityFetch<T>({
       })
   }
 
-  return client.fetch<T>(query, params, {
+  return fetchClient.fetch<T>(query, params, {
     next: {
       revalidate,
       tags,
@@ -80,5 +85,34 @@ export const getCachedBlogPost = cache(async (slug: string, locale: string) => {
     query: BLOG_POST_BY_SLUG_QUERY,
     params: { slug, language: locale },
     tags: ["blogPost"],
+  })
+})
+
+/* Stega-free variants for generateMetadata — prevents invisible chars in <title>/<meta> */
+
+export const getCachedCruiseMeta = cache(async (slug: string, locale: string) => {
+  return sanityFetch<SanityCruise>({
+    query: CRUISE_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["cruise"],
+    stega: false,
+  })
+})
+
+export const getCachedTourMeta = cache(async (slug: string, locale: string) => {
+  return sanityFetch<SanityTour>({
+    query: TOUR_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["tour"],
+    stega: false,
+  })
+})
+
+export const getCachedBlogPostMeta = cache(async (slug: string, locale: string) => {
+  return sanityFetch<SanityBlogPost>({
+    query: BLOG_POST_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["blogPost"],
+    stega: false,
   })
 })
