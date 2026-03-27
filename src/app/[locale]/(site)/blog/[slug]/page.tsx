@@ -13,7 +13,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ArticleJsonLd } from "next-seo"
-import { FadeIn } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { PortableText } from "@/components/shared/portable-text"
@@ -23,9 +23,9 @@ import { locales } from "@/i18n/config"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedBlogPost, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
-import { BLOG_POST_BY_SLUG_QUERY, BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
+import { BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
 export async function generateStaticParams() {
@@ -45,11 +45,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const post = await sanityFetch<SanityBlogPost | null>({
-    query: BLOG_POST_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["blogPost"],
-  })
+  const post = await getCachedBlogPost(slug, locale)
 
   const path = `/blog/${slug}`
   const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
@@ -99,15 +95,12 @@ export default async function BlogPostPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("blogDetail")
-  const tc = await getTranslations("common")
-  const nt = await getTranslations("nav")
-
-  const post = await sanityFetch<SanityBlogPost | null>({
-    query: BLOG_POST_BY_SLUG_QUERY,
-    params: { slug, language: locale },
-    tags: ["blogPost"],
-  })
+  const [t, tc, nt, post] = await Promise.all([
+    getTranslations("blogDetail"),
+    getTranslations("common"),
+    getTranslations("nav"),
+    getCachedBlogPost(slug, locale),
+  ])
 
   if (!post) notFound()
 

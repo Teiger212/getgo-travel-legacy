@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
-import { FadeIn } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
 import { BookingStub } from "@/components/cruise/booking-stub"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
@@ -110,12 +110,13 @@ export default async function CruiseDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("cruiseDetail")
-  const tc = await getTranslations("common")
-  const tb = await getTranslations("booking")
-  const nt = await getTranslations("nav")
-
-  const sanityCruise = await getCachedCruise(slug, locale)
+  const [t, tc, tb, nt, sanityCruise] = await Promise.all([
+    getTranslations("cruiseDetail"),
+    getTranslations("common"),
+    getTranslations("booking"),
+    getTranslations("nav"),
+    getCachedCruise(slug, locale),
+  ])
 
   if (!sanityCruise) {
     notFound()
@@ -403,14 +404,16 @@ export default async function CruiseDetailPage({
           </Suspense>
         </div>
 
-        <RelatedProducts
-          type="cruise"
-          currentSlug={slug}
-          locale={locale}
-          heading={tc("youMightAlsoLike")}
-          fromLabel={tc("from")}
-          perGuestLabel={tc("perGuest")}
-        />
+        <Suspense>
+          <RelatedProducts
+            type="cruise"
+            currentSlug={slug}
+            locale={locale}
+            heading={tc("youMightAlsoLike")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        </Suspense>
       </div>
 
       <StickyMobileCTA

@@ -11,7 +11,7 @@ const localeToBcp47: Record<string, string> = {
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { StaggerChildren, StaggerItem } from "@/components/animations"
+import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -72,15 +72,16 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("blog")
-  const tc = await getTranslations("common")
-  const nt = await getTranslations("nav")
-
-  const sanityPosts = await sanityFetch<SanityBlogPost[]>({
-    query: BLOG_POSTS_QUERY,
-    params: { language: locale },
-    tags: ["blogPost"],
-  })
+  const [t, tc, nt, sanityPosts] = await Promise.all([
+    getTranslations("blog"),
+    getTranslations("common"),
+    getTranslations("nav"),
+    sanityFetch<SanityBlogPost[]>({
+      query: BLOG_POSTS_QUERY,
+      params: { language: locale },
+      tags: ["blogPost"],
+    }),
+  ])
 
   const posts = sanityPosts ?? []
   const useSanity = posts.length > 0

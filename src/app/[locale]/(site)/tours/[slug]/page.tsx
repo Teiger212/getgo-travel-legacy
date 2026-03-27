@@ -4,7 +4,9 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { Suspense } from "react"
+import { FadeIn } from "@/components/animations/fade-in"
+import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BestForBadge } from "@/components/shared/best-for-badge"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -91,11 +93,12 @@ export default async function TourDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("tours")
-  const nt = await getTranslations("nav")
-  const tc = await getTranslations("common")
-
-  const tour = await getCachedTour(slug, locale)
+  const [t, nt, tc, tour] = await Promise.all([
+    getTranslations("tours"),
+    getTranslations("nav"),
+    getTranslations("common"),
+    getCachedTour(slug, locale),
+  ])
 
   if (!tour) notFound()
 
@@ -285,15 +288,17 @@ export default async function TourDetailPage({
           />
         </div>
 
-        <RelatedProducts
-          type="tour"
-          currentSlug={slug}
-          region={tour.region}
-          locale={locale}
-          heading={tc("youMightAlsoLike")}
-          fromLabel={tc("from")}
-          perGuestLabel={tc("perGuest")}
-        />
+        <Suspense>
+          <RelatedProducts
+            type="tour"
+            currentSlug={slug}
+            region={tour.region}
+            locale={locale}
+            heading={tc("youMightAlsoLike")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        </Suspense>
       </div>
 
       <StickyMobileCTA

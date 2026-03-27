@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
+import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
@@ -121,11 +122,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("about")
-  const tc = await getTranslations("common")
-  const nt = await getTranslations("nav")
-
-  const [sanityTeam, settings] = await Promise.all([
+  const [t, tc, nt, sanityTeam, settings] = await Promise.all([
+    getTranslations("about"),
+    getTranslations("common"),
+    getTranslations("nav"),
     sanityFetch<SanityTeamMember[]>({
       query: TEAM_MEMBERS_QUERY,
       params: { language: locale },

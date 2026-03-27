@@ -31,14 +31,15 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("cruises")
-  const nt = await getTranslations("nav")
-
-  const sanityCruises = await sanityFetch<SanityCruise[]>({
-    query: CRUISES_QUERY,
-    params: { language: locale },
-    tags: ["cruise"],
-  })
+  const [t, nt, sanityCruises] = await Promise.all([
+    getTranslations("cruises"),
+    getTranslations("nav"),
+    sanityFetch<SanityCruise[]>({
+      query: CRUISES_QUERY,
+      params: { language: locale },
+      tags: ["cruise"],
+    }),
+  ])
 
   const cruises = (sanityCruises ?? []).length > 0 ? sanityCruises! : fallbackCruises
 

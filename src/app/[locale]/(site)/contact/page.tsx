@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
 import { Suspense } from "react"
 import { ContactForm } from "@/app/[locale]/(site)/contact/contact-form"
-import { FadeIn } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -148,14 +148,15 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("contact")
-  const nt = await getTranslations("nav")
-
-  const settings = await sanityFetch<SanitySiteSettings | null>({
-    query: SITE_SETTINGS_QUERY,
-    params: { language: locale },
-    tags: ["siteSettings"],
-  })
+  const [t, nt, settings] = await Promise.all([
+    getTranslations("contact"),
+    getTranslations("nav"),
+    sanityFetch<SanitySiteSettings | null>({
+      query: SITE_SETTINGS_QUERY,
+      params: { language: locale },
+      tags: ["siteSettings"],
+    }),
+  ])
 
   const contactInfo = buildContactInfo(settings, t)
 

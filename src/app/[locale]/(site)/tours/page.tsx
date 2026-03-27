@@ -24,10 +24,11 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("tours")
-  const nt = await getTranslations("nav")
-
-  const allTours = await fetchAllTours(locale)
+  const [t, nt, allTours] = await Promise.all([
+    getTranslations("tours"),
+    getTranslations("nav"),
+    fetchAllTours(locale),
+  ])
 
   return (
     <ListingPageLayout
