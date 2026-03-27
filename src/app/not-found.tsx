@@ -1,7 +1,7 @@
 import { Compass } from "lucide-react"
 import type { Metadata } from "next"
 import { Button } from "@/components/ui/button"
-import { Link } from "@/i18n/navigation"
+import Link from "next/link"
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

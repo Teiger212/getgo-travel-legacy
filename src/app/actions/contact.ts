@@ -35,7 +35,7 @@ export async function sendContactEmail(data: ContactFormData) {
       from: "GetGo Travel <onboarding@resend.dev>",
       to: ["info.getgotravel@gmail.com"],
       subject: parsed.data.product
-        ? `Inquiry about ${parsed.data.product} — GetGo Travel`
+        ? `Inquiry about ${escapeHtml(parsed.data.product)} — GetGo Travel`
         : "New Contact Inquiry — GetGo Travel",
       html: `<h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${name}</p>
