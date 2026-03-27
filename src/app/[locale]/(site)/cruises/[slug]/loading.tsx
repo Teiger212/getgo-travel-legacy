@@ -2,7 +2,7 @@ export default function CruiseDetailLoading() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Gallery skeleton */}
-      <div className="aspect-[16/9] animate-pulse rounded-xl bg-neutral-200" />
+      <div className="aspect-video animate-pulse rounded-xl bg-neutral-200" />
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         {/* Main content skeleton */}

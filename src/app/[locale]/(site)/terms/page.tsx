@@ -34,8 +34,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("legal")
-  const nt = await getTranslations("nav")
+  const [t, nt] = await Promise.all([getTranslations("legal"), getTranslations("nav")])
 
   return (
     <main className="py-16 sm:py-24">

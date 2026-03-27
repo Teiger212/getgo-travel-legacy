@@ -36,10 +36,9 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("explore")
-  const nt = await getTranslations("nav")
-
-  const [cruises, tours] = await Promise.all([
+  const [t, nt, cruises, tours] = await Promise.all([
+    getTranslations("explore"),
+    getTranslations("nav"),
     sanityFetch<SanityCruise[]>({
       query: FEATURED_CRUISES_QUERY,
       params: { language: locale },
@@ -119,7 +118,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
             />
             <Link
               href="/cruises"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
             >
               {t("viewAll")}
             </Link>
@@ -143,7 +142,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
             />
             <Link
               href="/tours"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
             >
               {t("viewAll")}
             </Link>

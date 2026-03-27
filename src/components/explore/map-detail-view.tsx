@@ -67,7 +67,7 @@ export function DetailView({
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-base font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+        className="mb-6 inline-flex min-h-11 cursor-pointer items-center gap-2 text-base font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

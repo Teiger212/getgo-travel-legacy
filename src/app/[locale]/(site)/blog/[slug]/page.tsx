@@ -169,7 +169,7 @@ export default async function BlogPostPage({
 
           {/* Featured Image */}
           {post?.featuredImage ? (
-            <div className="mt-8 aspect-[16/9] relative rounded-xl overflow-hidden">
+            <div className="mt-8 aspect-video relative rounded-xl overflow-hidden">
               <Image
                 src={urlFor(post.featuredImage).width(800).height(450).url()}
                 alt={title}
@@ -183,7 +183,7 @@ export default async function BlogPostPage({
               />
             </div>
           ) : (
-            <div className="mt-8 aspect-[16/9] rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400">
+            <div className="mt-8 aspect-video rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400">
               {t("featuredArticleImage")}
             </div>
           )}

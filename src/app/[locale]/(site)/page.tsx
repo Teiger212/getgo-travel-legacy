@@ -240,7 +240,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           fill
           className="object-cover"
           priority
-          quality={85}
+          sizes="100vw"
           {...(siteSettings?.heroLqip
             ? { placeholder: "blur" as const, blurDataURL: siteSettings.heroLqip as string }
             : {})}

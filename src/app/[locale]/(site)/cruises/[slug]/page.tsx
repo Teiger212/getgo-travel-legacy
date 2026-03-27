@@ -309,7 +309,7 @@ export default async function CruiseDetailPage({
                   <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                     <TabsList>
                       {cruise.cabinTypes.map((cabin) => (
-                        <TabsTrigger key={cabin.slug} value={cabin.slug} className="min-h-[44px]">
+                        <TabsTrigger key={cabin.slug} value={cabin.slug} className="min-h-11">
                           {cabin.name}
                         </TabsTrigger>
                       ))}
@@ -328,7 +328,7 @@ export default async function CruiseDetailPage({
                         </CardHeader>
                         <CardContent>
                           {"image" in cabin && cabin.image ? (
-                            <div className="relative mb-4 aspect-[16/9] rounded-lg bg-neutral-200">
+                            <div className="relative mb-4 aspect-video rounded-lg bg-neutral-200">
                               <Image
                                 src={urlFor(cabin.image).width(700).height(394).url()}
                                 alt={cabin.name}
@@ -344,7 +344,7 @@ export default async function CruiseDetailPage({
                               />
                             </div>
                           ) : (
-                            <div className="mb-4 flex aspect-[16/9] items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
+                            <div className="mb-4 flex aspect-video items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
                               {cabin.name} {tc("photo")}
                             </div>
                           )}

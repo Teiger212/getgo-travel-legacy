@@ -102,7 +102,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
             >
               <Card className="h-full flex flex-col overflow-hidden">
                 {post.featuredImage ? (
-                  <div className="aspect-[16/9] relative overflow-hidden">
+                  <div className="aspect-video relative overflow-hidden">
                     <Image
                       src={urlFor(post.featuredImage).width(600).height(340).url()}
                       alt={post.title}
@@ -115,7 +115,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                     />
                   </div>
                 ) : (
-                  <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
+                  <div className="aspect-video bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
                     {t("articleCoverImage")}
                   </div>
                 )}

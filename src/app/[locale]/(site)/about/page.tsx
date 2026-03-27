@@ -112,10 +112,10 @@ const fallbackTeam = [
 ]
 
 const fallbackStats = [
-  { value: "500+", label: "Happy Travelers" },
+  { value: "15,000+", label: "Happy Travelers" },
   { value: "50+", label: "Unique Tours" },
   { value: "10+", label: "Destinations" },
-  { value: "5.0/5", label: "TripAdvisor Rating" },
+  { value: "4.9/5", label: "Average Rating" },
 ]
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
