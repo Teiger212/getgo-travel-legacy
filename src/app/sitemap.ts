@@ -18,23 +18,26 @@ function alternates(path: string) {
   return { languages }
 }
 
+type SlugWithDate = { slug: string; _updatedAt?: string }
+type BlogSlugWithDate = { slug: string; language: string | null; _updatedAt?: string }
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cruiseSlugs =
-    (await sanityFetch<{ slug: string }[]>({
+    (await sanityFetch<SlugWithDate[]>({
       query: CRUISE_SLUGS_QUERY,
       revalidate: 3600,
       tags: ["cruise"],
     })) ?? []
 
   const tourSlugs =
-    (await sanityFetch<{ slug: string }[]>({
+    (await sanityFetch<SlugWithDate[]>({
       query: TOUR_SLUGS_QUERY,
       revalidate: 3600,
       tags: ["tour"],
     })) ?? []
 
   const blogSlugs =
-    (await sanityFetch<{ slug: string }[]>({
+    (await sanityFetch<BlogSlugWithDate[]>({
       query: BLOG_SLUGS_QUERY,
       revalidate: 3600,
       tags: ["blogPost"],
@@ -64,11 +67,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Cruise detail pages
-  for (const { slug } of cruiseSlugs) {
+  for (const { slug, _updatedAt } of cruiseSlugs) {
     const path = `/cruises/${slug}`
     entries.push({
       url: localizedUrl(path, defaultLocale),
-      lastModified: new Date(),
+      lastModified: _updatedAt ? new Date(_updatedAt) : new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
       alternates: alternates(path),
@@ -76,24 +79,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Tour detail pages
-  for (const { slug } of tourSlugs) {
+  for (const { slug, _updatedAt } of tourSlugs) {
     const path = `/tours/${slug}`
     entries.push({
       url: localizedUrl(path, defaultLocale),
-      lastModified: new Date(),
+      lastModified: _updatedAt ? new Date(_updatedAt) : new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
       alternates: alternates(path),
     })
   }
 
-  // Blog post pages (deduplicate — blogSlugs has one entry per locale per slug)
-  const uniqueBlogSlugs = [...new Set(blogSlugs.map((s) => s.slug))]
-  for (const slug of uniqueBlogSlugs) {
+  // Blog post pages (deduplicate — blogSlugs has one entry per locale per slug, pick latest _updatedAt)
+  const blogSlugMap = new Map<string, string>()
+  for (const { slug, _updatedAt } of blogSlugs) {
+    const existing = blogSlugMap.get(slug)
+    if (!existing || (_updatedAt && _updatedAt > existing)) {
+      blogSlugMap.set(slug, _updatedAt ?? "")
+    }
+  }
+  for (const [slug, updatedAt] of blogSlugMap) {
     const path = `/blog/${slug}`
     entries.push({
       url: localizedUrl(path, defaultLocale),
-      lastModified: new Date(),
+      lastModified: updatedAt ? new Date(updatedAt) : new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
       alternates: alternates(path),
