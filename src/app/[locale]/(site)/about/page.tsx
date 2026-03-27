@@ -160,7 +160,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     .auto("format")
                     .quality(80)
                     .url()}
-                  alt={t("ourStory")}
+                  alt={settings.aboutImage?.alt || t("ourStory")}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -259,7 +259,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                       <div className="mx-auto size-32 rounded-full overflow-hidden relative">
                         <Image
                           src={urlFor(member.photo).width(256).height(256).url()}
-                          alt={member.name}
+                          alt={member.photo?.alt || member.name}
                           fill
                           className="object-cover"
                           sizes="128px"

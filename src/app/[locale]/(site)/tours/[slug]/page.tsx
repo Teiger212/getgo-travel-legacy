@@ -129,7 +129,7 @@ export default async function TourDetailPage({
           <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-xl bg-neutral-200">
             <Image
               src={mainImageUrl}
-              alt={tour.name}
+              alt={tour.mainImage?.alt || tour.name}
               fill
               className="object-cover"
               priority

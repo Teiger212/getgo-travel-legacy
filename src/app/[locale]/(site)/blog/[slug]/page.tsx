@@ -180,7 +180,7 @@ export default async function BlogPostPage({
             <div className="mt-8 aspect-video relative rounded-xl overflow-hidden">
               <Image
                 src={urlFor(post.featuredImage).width(800).height(450).url()}
-                alt={title}
+                alt={post.featuredImage?.alt || title}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 768px"

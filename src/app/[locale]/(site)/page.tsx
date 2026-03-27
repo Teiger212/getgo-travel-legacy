@@ -145,7 +145,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   .url()
               : "/images/hero-fallback.jpg"
           }
-          alt={t("heroImageAlt")}
+          alt={siteSettings?.heroImage?.alt || t("heroImageAlt")}
           fill
           className="object-cover"
           priority

@@ -154,7 +154,7 @@ export default async function CruiseDetailPage({
                   .auto("format")
                   .quality(85)
                   .url(),
-                alt: cruise.name,
+                alt: cruise.mainImage?.alt || cruise.name,
                 lqip: getLqip(cruise),
               })
             }
@@ -163,7 +163,7 @@ export default async function CruiseDetailPage({
               for (const img of cruise.gallery) {
                 galleryImages.push({
                   url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
-                  alt: cruise.name,
+                  alt: img.alt || cruise.name,
                   lqip: getLqip(img),
                 })
               }

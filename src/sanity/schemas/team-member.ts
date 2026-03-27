@@ -17,6 +17,7 @@ export default defineType({
       title: "Photo",
       type: "image",
       options: { hotspot: true },
+      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
     }),
     defineField({
       name: "order",

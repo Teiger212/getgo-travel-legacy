@@ -95,6 +95,7 @@ export type Tour = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   gallery?: Array<{
@@ -102,6 +103,7 @@ export type Tour = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
     _key: string
   }>
@@ -194,6 +196,7 @@ export type SiteSettings = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   ogImage?: {
@@ -201,6 +204,7 @@ export type SiteSettings = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   aboutImage?: {
@@ -208,6 +212,7 @@ export type SiteSettings = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   cruisePlaceholderImage?: {
@@ -215,6 +220,7 @@ export type SiteSettings = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   stats?: Array<{
@@ -309,6 +315,7 @@ export type BlogPost = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   publishedAt?: string
@@ -334,6 +341,7 @@ export type TeamMember = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   order?: number
@@ -385,6 +393,7 @@ export type CruiseTranslation = {
       media?: unknown
       hotspot?: SanityImageHotspot
       crop?: SanityImageCrop
+      alt?: string
       _type: "image"
     }
     description?: string
@@ -420,6 +429,7 @@ export type Cruise = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   }
   gallery?: Array<{
@@ -427,6 +437,7 @@ export type Cruise = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
     _key: string
   }>
@@ -570,6 +581,7 @@ export type CRUISES_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -595,6 +607,7 @@ export type CRUISES_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -621,6 +634,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -643,6 +657,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -666,6 +681,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -674,6 +690,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
         _key: string
         lqip: string | null
@@ -716,6 +733,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
           media?: unknown
           hotspot?: SanityImageHotspot
           crop?: SanityImageCrop
+          alt?: string
           _type: "image"
         }
         description?: string
@@ -739,6 +757,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -747,6 +766,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
         _key: string
         lqip: string | null
@@ -782,6 +802,7 @@ export type BLOG_POSTS_QUERY_RESULT = Array<{
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   } | null
   featuredImageLqip: string | null
@@ -805,6 +826,7 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   } | null
   featuredImageLqip: string | null
@@ -823,6 +845,7 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
           media?: unknown
           hotspot?: SanityImageHotspot
           crop?: SanityImageCrop
+          alt?: string
           _type: "image"
         } | null
         photoLqip: string | null
@@ -836,6 +859,7 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
           media?: unknown
           hotspot?: SanityImageHotspot
           crop?: SanityImageCrop
+          alt?: string
           _type: "image"
         } | null
         photoLqip: string | null
@@ -863,6 +887,7 @@ export type TEAM_MEMBERS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       photoLqip: string | null
@@ -877,6 +902,7 @@ export type TEAM_MEMBERS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       photoLqip: string | null
@@ -913,6 +939,7 @@ export type TOURS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -953,6 +980,7 @@ export type TOURS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1004,6 +1032,7 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1039,6 +1068,7 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1077,6 +1107,7 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1085,6 +1116,7 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
         _key: string
         lqip: string | null
@@ -1142,6 +1174,7 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1150,6 +1183,7 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
         _key: string
         lqip: string | null
@@ -1200,6 +1234,7 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1222,6 +1257,7 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1245,6 +1281,7 @@ export type RELATED_TOURS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1285,6 +1322,7 @@ export type RELATED_TOURS_QUERY_RESULT = Array<
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
+        alt?: string
         _type: "image"
       } | null
       lqip: string | null
@@ -1325,6 +1363,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   } | null
   heroLqip: string | null
@@ -1333,6 +1372,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   } | null
   aboutImage: {
@@ -1340,6 +1380,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   } | null
   aboutLqip: string | null
@@ -1348,6 +1389,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
     media?: unknown
     hotspot?: SanityImageHotspot
     crop?: SanityImageCrop
+    alt?: string
     _type: "image"
   } | null
   cruisePlaceholderLqip: string | null
