@@ -96,12 +96,15 @@ export default async function BlogPostPage({
 
   if (!post) notFound()
 
+  // Narrow the author union to the full branch (with name/role/bio)
+  const author = post.author && "name" in post.author ? post.author : null
+
   // Determine display values — Sanity data with fallback to hardcoded
   const title = post.title || "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us"
   const category = post.category || "Travel Guide"
-  const authorName = post.author?.name || "Linh Nguyen"
+  const authorName = author?.name || "Linh Nguyen"
   const authorBio =
-    post.author?.bio ||
+    author?.bio ||
     "Founder & Lead Travel Specialist at GetGo Travel. Born in Quang Ninh province and still happiest on the water."
   const date = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
@@ -124,15 +127,15 @@ export default async function BlogPostPage({
           data={buildJsonLdGraph(
             generateArticleJsonLd({
               title: post.title,
-              description: post.excerpt,
+              description: post.excerpt ?? undefined,
               url:
                 locale === "en"
                   ? `${BASE_URL}/blog/${post.slug}`
                   : `${BASE_URL}/${locale}/blog/${post.slug}`,
               locale,
-              datePublished: post.publishedAt,
+              datePublished: post.publishedAt ?? undefined,
               dateModified: post._updatedAt,
-              authorName: post.author?.name ?? post.authorName ?? "GetGo Travel",
+              authorName: author?.name ?? "GetGo Travel",
               imageUrl: imageUrl ?? undefined,
             }),
           )}
@@ -209,16 +212,16 @@ export default async function BlogPostPage({
 
         {/* Author */}
         <div className="flex items-start gap-4">
-          {post.author?.photo ? (
+          {author?.photo ? (
             <div className="size-12 shrink-0 rounded-full overflow-hidden relative">
               <Image
-                src={urlFor(post.author.photo).width(96).height(96).url()}
+                src={urlFor(author.photo).width(96).height(96).url()}
                 alt={authorName}
                 fill
                 className="object-cover"
                 sizes="48px"
-                {...(post.author.photoLqip
-                  ? { placeholder: "blur" as const, blurDataURL: post.author.photoLqip }
+                {...(author.photoLqip
+                  ? { placeholder: "blur" as const, blurDataURL: author.photoLqip }
                   : {})}
               />
             </div>

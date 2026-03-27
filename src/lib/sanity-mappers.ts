@@ -24,13 +24,13 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
             .url()
         : "/images/cruise-placeholder.jpg",
     lqip: getLqip(cruise),
-    duration: cruise.duration,
-    price: cruise.price,
-    rating: cruise.rating,
-    reviewCount: cruise.reviewCount,
-    description: cruise.description,
-    badge: cruise.badge,
-    bestFor: cruise.bestFor,
+    duration: cruise.duration ?? "",
+    price: cruise.price ?? 0,
+    rating: cruise.rating ?? undefined,
+    reviewCount: cruise.reviewCount ?? undefined,
+    description: cruise.description ?? "",
+    badge: cruise.badge ?? undefined,
+    bestFor: cruise.bestFor ?? undefined,
   }
 }
 
@@ -52,12 +52,12 @@ export function mapTourToCard(
             .url()
         : "/images/tour-placeholder.jpg",
     lqip: getLqip(tour),
-    duration: tour.duration,
-    price: tour.price,
-    rating: tour.rating,
-    reviewCount: tour.reviewCount,
-    description: tour.description,
-    badge: tour.badge,
-    highlights: tour.highlights,
+    duration: tour.duration ?? "",
+    price: tour.price ?? 0,
+    rating: tour.rating ?? undefined,
+    reviewCount: tour.reviewCount ?? undefined,
+    description: tour.description ?? "",
+    badge: tour.badge ?? undefined,
+    highlights: tour.highlights ?? undefined,
   }
 }

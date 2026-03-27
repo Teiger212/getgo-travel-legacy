@@ -52,7 +52,7 @@ export async function sanityFetch<T>({
 }
 
 export const getCachedSiteSettings = cache(async (locale: string) => {
-  return sanityFetch<SanitySiteSettings | null>({
+  return sanityFetch<SanitySiteSettings>({
     query: SITE_SETTINGS_QUERY,
     params: { language: locale },
     tags: ["siteSettings"],
@@ -60,7 +60,7 @@ export const getCachedSiteSettings = cache(async (locale: string) => {
 })
 
 export const getCachedCruise = cache(async (slug: string, locale: string) => {
-  return sanityFetch<SanityCruise | null>({
+  return sanityFetch<SanityCruise>({
     query: CRUISE_BY_SLUG_QUERY,
     params: { slug, language: locale },
     tags: ["cruise"],
@@ -68,7 +68,7 @@ export const getCachedCruise = cache(async (slug: string, locale: string) => {
 })
 
 export const getCachedTour = cache(async (slug: string, locale: string) => {
-  return sanityFetch<SanityTour | null>({
+  return sanityFetch<SanityTour>({
     query: TOUR_BY_SLUG_QUERY,
     params: { slug, language: locale },
     tags: ["tour"],
@@ -76,7 +76,7 @@ export const getCachedTour = cache(async (slug: string, locale: string) => {
 })
 
 export const getCachedBlogPost = cache(async (slug: string, locale: string) => {
-  return sanityFetch<SanityBlogPost | null>({
+  return sanityFetch<SanityBlogPost>({
     query: BLOG_POST_BY_SLUG_QUERY,
     params: { slug, language: locale },
     tags: ["blogPost"],

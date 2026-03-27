@@ -206,7 +206,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <main className="-mt-16">
       <JsonLdScript
         data={buildJsonLdGraph(
-          generateOrganizationJsonLd({ socialLinks: siteSettings?.socialLinks, locale }),
+          generateOrganizationJsonLd({
+            socialLinks:
+              siteSettings?.socialLinks?.filter((l): l is typeof l & { url: string } => !!l.url) ??
+              undefined,
+            locale,
+          }),
           generateWebSiteJsonLd(locale),
         )}
         scriptKey="graph"
@@ -298,7 +303,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
           >
             {usps.map((usp) => {
-              const Icon = getIcon(usp.icon) || ShieldCheck
+              const Icon = getIcon(usp.icon ?? "") || ShieldCheck
               return (
                 <StaggerItem key={usp.title} className="text-center">
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
@@ -329,7 +334,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Card className="bg-warm-sand h-full">
                   <CardContent className="pt-6">
                     <div className="flex gap-0.5">
-                      {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      {Array.from({ length: testimonial.rating ?? 0 }).map((_, i) => (
                         <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />
                       ))}
                     </div>

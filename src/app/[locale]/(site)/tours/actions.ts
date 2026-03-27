@@ -51,9 +51,9 @@ export async function fetchTours(start: number, end: number, locale: string, reg
 
   const cards: TourCardData[] = (tours ?? []).map((tour) => ({
     ...mapTourToCard(tour),
-    durationDays: tour.durationDays,
+    durationDays: tour.durationDays ?? 0,
     destinations: tour.destinations ?? [],
-    region: tour.region,
+    region: tour.region ?? undefined,
     rating: tour.rating ?? 0,
     reviewCount: tour.reviewCount ?? 0,
     highlights: tour.highlights ?? [],
@@ -74,9 +74,9 @@ export async function fetchAllTours(locale: string): Promise<TourCardData[]> {
 
   return (tours ?? []).map((tour) => ({
     ...mapTourToCard(tour),
-    durationDays: tour.durationDays,
+    durationDays: tour.durationDays ?? 0,
     destinations: tour.destinations ?? [],
-    region: tour.region,
+    region: tour.region ?? undefined,
     rating: tour.rating ?? 0,
     reviewCount: tour.reviewCount ?? 0,
     highlights: tour.highlights ?? [],

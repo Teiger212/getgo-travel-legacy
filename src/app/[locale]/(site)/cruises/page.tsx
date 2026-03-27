@@ -46,9 +46,9 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
 
   const cruiseCards = cruises.map((cruise) => ({
     ...mapCruiseToCard(cruise as SanityCruise),
-    guests: "guests" in cruise ? cruise.guests : undefined,
-    location: "location" in cruise ? cruise.location : undefined,
-    cabinCount: "cabinCount" in cruise ? cruise.cabinCount : undefined,
+    guests: "guests" in cruise ? (cruise.guests ?? undefined) : undefined,
+    location: "location" in cruise ? (cruise.location ?? undefined) : undefined,
+    cabinCount: "cabinCount" in cruise ? (cruise.cabinCount ?? undefined) : undefined,
   }))
 
   const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`

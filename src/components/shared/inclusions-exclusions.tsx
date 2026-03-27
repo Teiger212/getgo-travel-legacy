@@ -1,8 +1,8 @@
 import { Check, X } from "lucide-react"
 
 interface InclusionsExclusionsProps {
-  includes?: string[]
-  excludes?: string[]
+  includes?: string[] | null
+  excludes?: string[] | null
   includesLabel: string
   excludesLabel: string
 }

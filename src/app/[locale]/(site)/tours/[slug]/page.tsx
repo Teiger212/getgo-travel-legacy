@@ -63,14 +63,14 @@ export async function generateMetadata({
 
   return {
     title,
-    description,
+    description: description ?? undefined,
     alternates: {
       languages: getAlternateLanguages(`/tours/${slug}`),
       canonical,
     },
     openGraph: {
       title,
-      description,
+      description: description ?? undefined,
       url: canonical,
       siteName: "GetGo Travel",
       locale: LOCALE_TO_BCP47[locale] ?? locale,
@@ -80,7 +80,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: description ?? undefined,
     },
   }
 }
@@ -166,7 +166,7 @@ export default async function TourDetailPage({
                 {tour.groupSize}
               </span>
             )}
-            {tour.destinations?.length > 0 && (
+            {tour.destinations && tour.destinations.length > 0 && (
               <span className="flex items-center gap-1.5">
                 <MapPin className="size-4" />
                 {tour.destinations.join(", ")}
@@ -272,8 +272,8 @@ export default async function TourDetailPage({
             {/* Includes / Excludes */}
             <FadeIn direction="up">
               <InclusionsExclusions
-                includes={tour.includes}
-                excludes={tour.excludes}
+                includes={tour.includes ?? undefined}
+                excludes={tour.excludes ?? undefined}
                 includesLabel={t("whatsIncluded")}
                 excludesLabel={t("whatsNotIncluded")}
               />
@@ -282,7 +282,7 @@ export default async function TourDetailPage({
 
           {/* Sidebar CTA */}
           <InquirySidebar
-            price={tour.price}
+            price={tour.price ?? 0}
             pricePrefix={tc("from")}
             priceNote={tour.priceNote || t("perPerson")}
             ctaLabel={t("inquireNow")}
@@ -310,7 +310,7 @@ export default async function TourDetailPage({
           <RelatedProducts
             type="tour"
             currentSlug={slug}
-            region={tour.region}
+            region={tour.region ?? undefined}
             locale={locale}
             heading={tc("youMightAlsoLike")}
             fromLabel={tc("from")}
@@ -320,7 +320,7 @@ export default async function TourDetailPage({
       </div>
 
       <StickyMobileCTA
-        price={tour.price}
+        price={tour.price ?? 0}
         pricePrefix={tc("from")}
         priceNote={tour.priceNote || t("perPerson")}
         ctaLabel={tc("inquireNow")}

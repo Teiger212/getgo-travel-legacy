@@ -282,7 +282,7 @@ export default async function CruiseDetailPage({
                       </AccordionTrigger>
                       <AccordionContent>
                         <ul className="space-y-3 text-muted-foreground">
-                          {day.activities.map((activity, actIndex) => (
+                          {(day.activities ?? []).map((activity, actIndex) => (
                             <li key={actIndex} className="flex items-start gap-2">
                               <span className="mt-1 text-xs font-medium text-neutral-400">
                                 {activity.time}
@@ -303,8 +303,8 @@ export default async function CruiseDetailPage({
               <>
                 <FadeIn direction="up">
                   <InclusionsExclusions
-                    includes={cruise.inclusions}
-                    excludes={cruise.exclusions}
+                    includes={cruise.inclusions ?? undefined}
+                    excludes={cruise.exclusions ?? undefined}
                     includesLabel={t("whatsIncluded")}
                     excludesLabel={t("whatsNotIncluded")}
                   />
@@ -317,25 +317,32 @@ export default async function CruiseDetailPage({
             {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
               <>
                 <h2 className="text-xl font-semibold text-foreground">{t("cabinTypes")}</h2>
-                <Tabs defaultValue={cruise.cabinTypes[0]?.slug || "deluxe"} className="mt-4">
+                <Tabs
+                  defaultValue={cruise.cabinTypes[0]?.slug?.current || "deluxe"}
+                  className="mt-4"
+                >
                   <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                     <TabsList>
                       {cruise.cabinTypes.map((cabin) => (
-                        <TabsTrigger key={cabin.slug} value={cabin.slug} className="min-h-11">
+                        <TabsTrigger
+                          key={cabin.slug?.current}
+                          value={cabin.slug?.current ?? ""}
+                          className="min-h-11"
+                        >
                           {cabin.name}
                         </TabsTrigger>
                       ))}
                     </TabsList>
                   </div>
                   {cruise.cabinTypes.map((cabin) => (
-                    <TabsContent key={cabin.slug} value={cabin.slug}>
+                    <TabsContent key={cabin.slug?.current} value={cabin.slug?.current ?? ""}>
                       <Card className="mt-4">
                         <CardHeader>
                           <CardTitle>{cabin.name}</CardTitle>
                           <CardDescription>
                             {cabin.size
-                              ? `${cabin.size} with ${cabin.subtitle || "private balcony"}`
-                              : cabin.subtitle || ""}
+                              ? `${cabin.size} with ${cabin.subtitle ?? "private balcony"}`
+                              : (cabin.subtitle ?? "")}
                           </CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -343,7 +350,7 @@ export default async function CruiseDetailPage({
                             <div className="relative mb-4 aspect-video rounded-lg bg-neutral-200">
                               <Image
                                 src={urlFor(cabin.image).width(700).height(394).url()}
-                                alt={cabin.name}
+                                alt={cabin.name ?? ""}
                                 fill
                                 className="rounded-lg object-cover"
                                 sizes="(max-width: 1024px) 100vw, 66vw"
@@ -363,7 +370,7 @@ export default async function CruiseDetailPage({
                           <p className="text-sm leading-relaxed text-muted-foreground">
                             {cabin.description}
                           </p>
-                          {cabin.amenities?.length > 0 && (
+                          {cabin.amenities && cabin.amenities.length > 0 && (
                             <ul className="mt-3 flex flex-wrap gap-2">
                               {cabin.amenities.map((amenity) => (
                                 <li key={amenity}>
@@ -375,7 +382,7 @@ export default async function CruiseDetailPage({
                             </ul>
                           )}
                           <PriceDisplay
-                            price={cabin.price}
+                            price={cabin.price ?? 0}
                             prefix={tc("from")}
                             suffix={tc("perGuest")}
                             size="sm"
@@ -405,12 +412,12 @@ export default async function CruiseDetailPage({
             <BookingStub
               cruiseName={cruise.name}
               cruiseSlug={cruise.slug}
-              price={cruise.price}
+              price={cruise.price ?? 0}
               cabinTypes={(cruise.cabinTypes ?? []).map((c) => ({
-                name: c.name,
-                slug: c.slug,
+                name: c.name ?? "",
+                slug: c.slug?.current ?? "",
                 size: c.size,
-                price: c.price,
+                price: c.price ?? 0,
               }))}
               labels={{
                 from: tc("from"),
@@ -454,7 +461,7 @@ export default async function CruiseDetailPage({
       </div>
 
       <StickyMobileCTA
-        price={cruise.price}
+        price={cruise.price ?? 0}
         pricePrefix={tc("from")}
         priceNote={tc("perGuest")}
         ctaLabel={tc("inquireNow")}

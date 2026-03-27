@@ -1,4 +1,38 @@
-import type { PortableTextBlock } from "@portabletext/types"
+import type {
+  BLOG_POST_BY_SLUG_QUERY_RESULT,
+  CRUISE_BY_SLUG_QUERY_RESULT,
+  FEATURED_TESTIMONIALS_QUERY_RESULT,
+  SITE_SETTINGS_QUERY_RESULT,
+  TEAM_MEMBERS_QUERY_RESULT,
+  TOUR_BY_SLUG_QUERY_RESULT,
+} from "./types.generated"
+
+/* ─── Query-derived type aliases ──────────────────────────────── */
+
+// Detail types: extract the "full" branch from coalesce unions (the branch with translated fields)
+export type SanityCruise = Extract<
+  NonNullable<CRUISE_BY_SLUG_QUERY_RESULT>,
+  { description: unknown }
+>
+
+export type SanityTour = Extract<NonNullable<TOUR_BY_SLUG_QUERY_RESULT>, { description: unknown }>
+
+// Blog posts don't use coalesce unions, just nullable
+export type SanityBlogPost = NonNullable<BLOG_POST_BY_SLUG_QUERY_RESULT>
+
+export type SanityTeamMember = Extract<
+  TEAM_MEMBERS_QUERY_RESULT[number],
+  { name: string; role: unknown }
+>
+
+export type SanityTestimonial = Extract<
+  FEATURED_TESTIMONIALS_QUERY_RESULT[number],
+  { text: unknown }
+>
+
+export type SanitySiteSettings = NonNullable<SITE_SETTINGS_QUERY_RESULT>
+
+/* ─── Hand-written types (not derivable from queries) ─────────── */
 
 export interface SanityImage {
   _type: "image"
@@ -7,168 +41,34 @@ export interface SanityImage {
   crop?: { top: number; bottom: number; left: number; right: number }
 }
 
-export interface SanityCruise {
-  _id: string
-  name: string
-  slug: string
-  mainImage?: SanityImage
-  gallery?: SanityImage[]
-  duration: string
-  location?: string
-  launchYear?: number
-  cabinCount?: number
-  price: number
-  rating?: number
-  reviewCount?: number
-  guests?: string
-  description: string
-  fullDescription?: PortableTextBlock[]
-  badge?: string
-  featured: boolean
-  itinerary?: {
-    dayTitle: string
-    dayDescription?: string
-    activities: { time: string; activity: string }[]
-  }[]
-  cabinTypes?: {
-    name: string
-    slug: string
-    subtitle?: string
-    image?: SanityImage
-    description: string
-    size?: string
-    price: number
-    amenities: string[]
-  }[]
-  bookingFeatures?: string[]
-  inclusions?: string[]
-  exclusions?: string[]
-  bestFor?: string[]
-  seo?: { metaTitle?: string; metaDescription?: string }
-}
-
-export interface SanityBlogPost {
-  _id: string
-  _updatedAt?: string
-  title: string
-  slug: string
-  excerpt?: string
-  featuredImage?: SanityImage
-  featuredImageLqip?: string
-  publishedAt?: string
-  readTime?: string
-  category?: string
-  body?: PortableTextBlock[]
-  author?: {
-    name: string
-    role: string
-    bio: string
-    photo?: SanityImage
-    photoLqip?: string
-  }
-  authorName?: string
-  seo?: { metaTitle?: string; metaDescription?: string }
-}
-
-export interface SanityTeamMember {
-  _id: string
-  name: string
-  role: string
-  bio: string
-  photo?: SanityImage
-  photoLqip?: string
-}
-
-export interface SanityTestimonial {
-  _id: string
-  name: string
-  location: string
-  text: string
-  rating: number
-}
-
-export interface SanityTour {
-  _id: string
-  name: string
-  slug: string
-  mainImage?: SanityImage
-  lqip?: string
-  gallery?: (SanityImage & { lqip?: string })[]
-  duration: string
-  durationDays: number
-  price: number
-  priceNote?: string
-  rating: number
-  reviewCount: number
-  description: string
-  badge?: string
-  featured: boolean
-  destinations: string[]
-  countries?: string[]
-  tourType?: string
-  region?: string
-  groupSize?: string
-  highlights?: string[]
-  includes?: string[]
-  excludes?: string[]
-  bestFor?: string[]
-  itinerary?: {
-    dayNumber: number
-    title: string
-    description?: string
-    meals?: string
-    accommodation?: string
-  }[]
-  seo?: { metaTitle?: string; metaDescription?: string }
-}
-
 /* ─── BaseProduct discriminated union ─────────────────────────── */
 
 interface BaseProductFields {
   _id: string
   slug: string
   name: string
-  description?: string
-  image?: SanityImage
-  lqip?: string
-  rating?: number
-  reviewCount?: number
-  region?: string
-  featured?: boolean
+  description?: string | null
+  image?: SanityImage | null
+  lqip?: string | null
+  rating?: number | null
+  reviewCount?: number | null
+  region?: string | null
+  featured?: boolean | null
 }
 
 interface CruiseProduct extends BaseProductFields {
   type: "cruise"
-  duration: string
-  startingPrice: number
-  guests?: string
+  duration?: string | null
+  startingPrice?: number | null
+  guests?: string | null
 }
 
 interface TourProduct extends BaseProductFields {
   type: "tour"
-  duration: string
-  durationDays: number
-  startingPrice: number
-  destinations?: string[]
+  duration?: string | null
+  durationDays?: number | null
+  startingPrice?: number | null
+  destinations?: string[] | null
 }
 
 export type BaseProduct = CruiseProduct | TourProduct
-
-export interface SanitySiteSettings {
-  heroHeadline?: string
-  heroSubheadline?: string
-  heroImage?: SanityImage
-  heroLqip?: string
-  ogImage?: SanityImage
-  aboutImage?: SanityImage
-  aboutLqip?: string
-  cruisePlaceholderImage?: SanityImage
-  cruisePlaceholderLqip?: string
-  stats?: { value: string; label: string }[]
-  usps?: { icon: string; title: string; description: string }[]
-  contactEmail?: string
-  contactPhone?: string
-  officeAddress?: string
-  operatingHours?: string
-  socialLinks?: { platform: string; url: string }[]
-}

@@ -237,7 +237,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:gap-8">
             {usps
               ? usps.map((usp) => {
-                  const Icon = getIcon(usp.icon)
+                  const Icon = getIcon(usp.icon ?? "")
                   return (
                     <Card key={usp.title}>
                       <CardHeader className="flex-row items-center gap-4">
