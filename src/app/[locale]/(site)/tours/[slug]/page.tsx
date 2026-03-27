@@ -74,7 +74,7 @@ export async function generateMetadata({
       url: canonical,
       siteName: "GetGo Travel",
       locale: LOCALE_TO_BCP47[locale] ?? locale,
-      type: "website",
+      type: "article",
       images: [{ url: ogImage, width: 1200, height: 630, alt: tour.name }],
     },
     twitter: {
