@@ -273,7 +273,11 @@
     "contactTitle": "Contact Us | GetGo Travel",
     "contactDescription": "Get in touch with the GetGo Travel team. Ask about Ha Long Bay cruises, request a custom itinerary, or just say hello. We reply within 2 hours.",
     "exploreTitle": "Explore Vietnam | GetGo Travel",
-    "exploreDescription": "Discover Vietnam's best destinations — from Ha Long Bay cruises to Sapa treks, Hue heritage, and Mekong Delta adventures. Interactive map and curated experiences."
+    "exploreDescription": "Discover Vietnam's best destinations — from Ha Long Bay cruises to Sapa treks, Hue heritage, and Mekong Delta adventures. Interactive map and curated experiences.",
+    "privacyTitle": "Privacy Policy | GetGo Travel",
+    "privacyDescription": "GetGo Travel privacy policy. Learn how we handle your personal information when you contact us or use our website.",
+    "termsTitle": "Terms of Service | GetGo Travel",
+    "termsDescription": "GetGo Travel terms of service. Read our terms and conditions for using our website and booking our travel services."
   },
   "explore": {
     "pageTitle": "Choose Your Destination",

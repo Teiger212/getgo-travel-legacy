@@ -12,9 +12,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const title = "Privacy Policy | GetGo Travel"
-  const description =
-    "GetGo Travel privacy policy. Learn how we handle your personal information when you contact us or use our website."
+  const t = await getTranslations("metadata")
+  const title = t("privacyTitle")
+  const description = t("privacyDescription")
   const canonical = locale === "en" ? `${BASE_URL}/privacy` : `${BASE_URL}/${locale}/privacy`
   return {
     title,

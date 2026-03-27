@@ -98,7 +98,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
               setActiveIndex(i + 1)
               setLightboxOpen(true)
             }}
-            aria-label={`View image ${i + 2}`}
+            aria-label={labels.goToImage.replace("{number}", String(i + 2))}
           >
             <Image
               src={img.url}
@@ -208,7 +208,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
                       : "opacity-60 hover:opacity-80",
                   )}
                   onClick={() => setActiveIndex(i)}
-                  aria-label={`Go to image ${i + 1}`}
+                  aria-label={labels.goToImage.replace("{number}", String(i + 1))}
                 >
                   <Image src={img.url} alt={img.alt} fill className="object-cover" sizes="64px" />
                 </button>

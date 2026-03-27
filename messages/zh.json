@@ -273,7 +273,11 @@
     "contactTitle": "联系我们 | GetGo Travel",
     "contactDescription": "联系 GetGo Travel 团队。咨询下龙湾邮轮、定制专属行程，或只是打个招呼。我们通常在2小时内回复。",
     "exploreTitle": "探索越南 | GetGo Travel",
-    "exploreDescription": "发现越南最佳目的地——从下龙湾邮轮到沙巴徒步、顺化古迹和湄公河三角洲探险。"
+    "exploreDescription": "发现越南最佳目的地——从下龙湾邮轮到沙巴徒步、顺化古迹和湄公河三角洲探险。",
+    "privacyTitle": "隐私政策 | GetGo Travel",
+    "privacyDescription": "GetGo Travel 隐私政策。了解我们如何在您联系或使用网站时处理您的个人信息。",
+    "termsTitle": "服务条款 | GetGo Travel",
+    "termsDescription": "GetGo Travel 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。"
   },
   "explore": {
     "pageTitle": "选择您的目的地",
