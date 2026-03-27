@@ -1,4 +1,5 @@
 import { Calendar, Clock, User } from "lucide-react"
+import { notFound } from "next/navigation"
 
 const localeToBcp47: Record<string, string> = {
   en: "en-US",
@@ -107,6 +108,8 @@ export default async function BlogPostPage({
     params: { slug, language: locale },
     tags: ["blogPost"],
   })
+
+  if (!post) notFound()
 
   // Determine display values — Sanity data with fallback to hardcoded
   const title = post?.title || "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us"

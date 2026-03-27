@@ -95,7 +95,7 @@ export function BookingStub({
 
   const handleBookNow = useCallback(() => {
     const contactParams = new URLSearchParams({
-      product: encodeURIComponent(cruiseName),
+      product: cruiseName,
       type: "cruise",
       cabin: selectedCabin,
       guests: String(guests),

@@ -14,9 +14,9 @@ export async function sanityFetch<T>({
   params?: Record<string, unknown>
   revalidate?: number | false
   tags?: string[]
-}): Promise<T> {
+}): Promise<T | null> {
   if (!isSanityConfigured || !client) {
-    return null as T
+    return null
   }
 
   let isDraftMode = false

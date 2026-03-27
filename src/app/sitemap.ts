@@ -87,8 +87,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Blog post pages
-  for (const { slug } of blogSlugs) {
+  // Blog post pages (deduplicate — blogSlugs has one entry per locale per slug)
+  const uniqueBlogSlugs = [...new Set(blogSlugs.map((s) => s.slug))]
+  for (const slug of uniqueBlogSlugs) {
     const path = `/blog/${slug}`
     entries.push({
       url: localizedUrl(path, defaultLocale),

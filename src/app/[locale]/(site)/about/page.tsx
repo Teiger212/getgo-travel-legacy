@@ -138,7 +138,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     }),
   ])
 
-  const team = sanityTeam?.length > 0 ? sanityTeam : null
+  const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
   const stats = settings?.stats?.length ? settings.stats : fallbackStats
   const usps = settings?.usps?.length ? settings.usps : null
 

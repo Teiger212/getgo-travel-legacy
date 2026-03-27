@@ -40,7 +40,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
     tags: ["cruise"],
   })
 
-  const cruises = sanityCruises?.length > 0 ? sanityCruises : fallbackCruises
+  const cruises = (sanityCruises ?? []).length > 0 ? sanityCruises! : fallbackCruises
 
   const cruiseCards = cruises.map((cruise) => ({
     name: cruise.name,

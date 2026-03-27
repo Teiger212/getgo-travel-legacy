@@ -191,8 +191,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ])
 
   const featuredCruises =
-    sanityFeaturedCruises?.length > 0 ? sanityFeaturedCruises : fallbackFeaturedCruises
-  const testimonials = sanityTestimonials?.length > 0 ? sanityTestimonials : fallbackTestimonials
+    (sanityFeaturedCruises ?? []).length > 0 ? sanityFeaturedCruises! : fallbackFeaturedCruises
+  const testimonials =
+    (sanityTestimonials ?? []).length > 0 ? sanityTestimonials! : fallbackTestimonials
   const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
   const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
 

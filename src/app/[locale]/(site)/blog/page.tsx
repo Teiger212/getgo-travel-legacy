@@ -82,7 +82,8 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     tags: ["blogPost"],
   })
 
-  const useSanity = sanityPosts?.length > 0
+  const posts = sanityPosts ?? []
+  const useSanity = posts.length > 0
 
   return (
     <ListingPageLayout
@@ -102,7 +103,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         </div>
       ) : (
         <StaggerChildren className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
-          {sanityPosts.map((post, index) => (
+          {posts.map((post, index) => (
             <StaggerItem
               key={post._id}
               className={index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}

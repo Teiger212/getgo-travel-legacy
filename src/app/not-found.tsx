@@ -1,11 +1,13 @@
 import { Compass } from "lucide-react"
 import type { Metadata } from "next"
-import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { Link } from "@/i18n/navigation"
 
-export const metadata: Metadata = {
-  title: "Page Not Found | GetGo Travel",
-  description: "The page you are looking for does not exist or has been moved.",
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Page Not Found | GetGo Travel",
+    description: "The page you are looking for does not exist or has been moved.",
+  }
 }
 
 export default function NotFound() {
