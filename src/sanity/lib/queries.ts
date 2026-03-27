@@ -134,8 +134,13 @@ export const FEATURED_TESTIMONIALS_QUERY =
 
 const translationSubquery = (fields: string) => translationJoin("tourTranslation", "tour", fields)
 
-const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights, bestFor")}`
+// Tour list fields shared by paginated queries (dynamic string building).
+// IMPORTANT: keep in sync with TOURS_QUERY below — they must match but can't
+// share a constant because defineQuery() requires a string literal for TypeGen.
+const TOUR_LIST_TRANSLATION_FIELDS = "name, description, duration, badge, highlights, bestFor"
+const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery(TOUR_LIST_TRANSLATION_FIELDS)}`
 
+// Fields mirror TOURS_LIST_FIELDS above — duplicated for defineQuery()/TypeGen.
 export const TOURS_QUERY =
   defineQuery(`*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
