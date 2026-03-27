@@ -334,6 +334,7 @@ Plan: 4 of 4
 | 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
 | 260324-gej | Fix husky pre-commit hook (chmod +x) | 2026-03-24 | 57003c7 | [260324-gej](./quick/260324-gej-set-up-husky-pre-commit-hooks-with-biome/) |
 | 260324-hc0 | Optimize CI pipeline: parallelize jobs, merge build+e2e | 2026-03-24 | e08bd07 | [260324-hc0](./quick/260324-hc0-optimize-ci-pipeline-parallelize-jobs-me/) |
+| 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
 
 ## Continuity Notes
 
