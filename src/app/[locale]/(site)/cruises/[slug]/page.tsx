@@ -24,6 +24,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { routing } from "@/i18n/routing"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
@@ -390,7 +391,17 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <Suspense>
+          <Suspense
+            fallback={
+              <div className="space-y-4 rounded-xl border p-6">
+                <Skeleton className="h-8 w-32" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-12 w-full rounded-lg" />
+              </div>
+            }
+          >
             <BookingStub
               cruiseName={cruise.name}
               cruiseSlug={cruise.slug}
@@ -415,7 +426,22 @@ export default async function CruiseDetailPage({
           </Suspense>
         </div>
 
-        <Suspense>
+        <Suspense
+          fallback={
+            <div className="space-y-4">
+              <Skeleton className="h-8 w-48" />
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="space-y-3">
+                    <Skeleton className="aspect-video w-full rounded-lg" />
+                    <Skeleton className="h-5 w-3/4" />
+                    <Skeleton className="h-4 w-1/2" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          }
+        >
           <RelatedProducts
             type="cruise"
             currentSlug={slug}
