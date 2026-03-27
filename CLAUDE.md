@@ -64,6 +64,38 @@ GSD guarantees: atomic commits per task, STATE.md continuity across sessions, `.
 - Use `export const metadata` in pages (must be async function for locale)
 - Add dark mode styles (light mode only)
 
+## Review Checklist (project-specific)
+When running `/review` or `/qa`, check for these in addition to the standard checklist:
+
+### i18n
+- No `next/link` or `next/navigation` imports (must use `@/i18n/navigation`)
+- Every page component calls `setRequestLocale(locale)` before rendering
+- No `export const metadata` — must be `export async function generateMetadata()`
+- Dynamic routes cross-product locales x slugs in `generateStaticParams`
+- Translation keys exist in all 5 locale files (`messages/{en,vi,zh,ko,ja}.json`)
+
+### Sanity
+- Queries use `coalesce()` translation fallback pattern — no N+1 subqueries in list views
+- Image references use `urlFor()` with `.auto("format").quality(80)`
+- LQIP fields cast as `string` (type inference returns `{}`)
+- Types prefixed with `Sanity` (e.g., `SanityCruise`, not `Cruise`)
+- `import type` for type-only imports (Biome enforces)
+
+### SEO
+- Pages have JSON-LD structured data where applicable (TouristTrip, Article, BreadcrumbList)
+- Canonical URLs and hreflang alternates set in `generateMetadata()`
+- OG image and description present
+
+### Content
+- "Ha Long" (two words, capitalized) — never "Halong" or "Ha long"
+- "travelers/guests" — never "tourists/customers"
+- No dark mode classes or `dark:` variants
+
+### Performance
+- No heavy dependencies added (moment.js, lodash full, jquery)
+- Images have `loading="lazy"` or explicit width/height
+- No synchronous scripts without async/defer
+
 <!-- GSD:project-start source:PROJECT.md -->
 ## Project
 
