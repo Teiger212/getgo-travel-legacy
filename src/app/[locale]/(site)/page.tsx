@@ -359,7 +359,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* bg-neutral-900 intentional: high contrast for stats, not midnight-karst */}
       <section className="bg-neutral-900 py-14 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="sr-only">Our Track Record</h2>
+          <h2 className="sr-only">{t("statsHeading")}</h2>
           <StaggerChildren
             staggerDelay={0.15}
             className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"

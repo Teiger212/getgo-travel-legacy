@@ -13,11 +13,22 @@ interface GalleryImage {
   lqip?: string
 }
 
-interface ImageGalleryProps {
-  images: GalleryImage[]
+interface ImageGalleryLabels {
+  morePhotos: string
+  viewAllPhotos: string
+  viewFullGallery: string
+  closeGallery: string
+  previousImage: string
+  nextImage: string
+  goToImage: string
 }
 
-export function ImageGallery({ images }: ImageGalleryProps) {
+interface ImageGalleryProps {
+  images: GalleryImage[]
+  labels: ImageGalleryLabels
+}
+
+export function ImageGallery({ images, labels }: ImageGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -59,7 +70,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             setActiveIndex(0)
             setLightboxOpen(true)
           }}
-          aria-label="View full gallery"
+          aria-label={labels.viewFullGallery}
         >
           <Image
             src={mainImage.url}
@@ -101,7 +112,9 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             {/* Show remaining count on last visible thumb */}
             {i === 3 && remainingCount > 0 && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                <span className="text-lg font-semibold text-white">+{remainingCount} more</span>
+                <span className="text-lg font-semibold text-white">
+                  {labels.morePhotos.replace("{count}", String(remainingCount))}
+                </span>
               </div>
             )}
           </button>
@@ -117,7 +130,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
           }}
         >
           <Expand className="size-4" />
-          View all {images.length} photos
+          {labels.viewAllPhotos.replace("{count}", String(images.length))}
         </button>
       </div>
 
@@ -131,7 +144,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
               size="icon"
               className="absolute right-2 top-2 z-10 size-12 text-white hover:bg-white/20 sm:right-4 sm:top-4"
               onClick={() => setLightboxOpen(false)}
-              aria-label="Close gallery"
+              aria-label={labels.closeGallery}
             >
               <X className="size-6" />
             </Button>
@@ -148,7 +161,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
                 size="icon"
                 className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:left-4"
                 onClick={goPrev}
-                aria-label="Previous image"
+                aria-label={labels.previousImage}
               >
                 <ChevronLeft className="size-8" />
               </Button>
@@ -176,7 +189,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
                 size="icon"
                 className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:right-4"
                 onClick={goNext}
-                aria-label="Next image"
+                aria-label={labels.nextImage}
               >
                 <ChevronRight className="size-8" />
               </Button>

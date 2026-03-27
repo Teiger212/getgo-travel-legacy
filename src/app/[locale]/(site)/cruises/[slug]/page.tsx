@@ -169,7 +169,18 @@ export default async function CruiseDetailPage({
             }
 
             return galleryImages.length > 0 ? (
-              <ImageGallery images={galleryImages} />
+              <ImageGallery
+                images={galleryImages}
+                labels={{
+                  morePhotos: tc("morePhotos"),
+                  viewAllPhotos: tc("viewAllPhotos"),
+                  viewFullGallery: tc("viewFullGallery"),
+                  closeGallery: tc("closeGallery"),
+                  previousImage: tc("previousImage"),
+                  nextImage: tc("nextImage"),
+                  goToImage: tc("goToImage"),
+                }}
+              />
             ) : (
               <div className="grid gap-4 sm:grid-cols-4">
                 <div className="relative aspect-[16/10] rounded-xl bg-neutral-200 sm:col-span-2 sm:row-span-2">

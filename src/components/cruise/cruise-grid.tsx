@@ -83,7 +83,9 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                         </span>
                       )}
                       {cruise.cabinCount && (
-                        <span className="flex items-center gap-1">{cruise.cabinCount} cabins</span>
+                        <span className="flex items-center gap-1">
+                          {ct("cabinsCount", { count: cruise.cabinCount })}
+                        </span>
                       )}
                     </>
                   }

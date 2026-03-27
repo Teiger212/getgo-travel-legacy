@@ -25,7 +25,8 @@
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
     "findYourCruise": "Tìm du thuyền của bạn",
     "talkToOurTeam": "Liên hệ đội ngũ",
-    "viewAllCruises": "Xem tất cả du thuyền"
+    "viewAllCruises": "Xem tất cả du thuyền",
+    "statsHeading": "Thành tích của chúng tôi"
   },
   "common": {
     "from": "Từ",
@@ -52,7 +53,14 @@
     "bestFor_honeymoon": "Tuần trăng mật",
     "bestFor_photography": "Nhiếp ảnh",
     "bestFor_culture": "Văn hóa",
-    "bestFor_budget": "Tiết kiệm"
+    "bestFor_budget": "Tiết kiệm",
+    "morePhotos": "+{count} ảnh",
+    "viewAllPhotos": "Xem tất cả {count} ảnh",
+    "viewFullGallery": "Xem bộ sưu tập đầy đủ",
+    "closeGallery": "Đóng bộ sưu tập",
+    "previousImage": "Ảnh trước",
+    "nextImage": "Ảnh tiếp theo",
+    "goToImage": "Đi đến ảnh {number}"
   },
   "cruises": {
     "pageTitle": "Du thuyền vịnh Hạ Long",
@@ -83,7 +91,8 @@
     "filtersAndSort": "Bộ lọc & Sắp xếp",
     "cruisesCount": "{count} du thuyền",
     "cruisesFiltered": "{filtered} trong {total} du thuyền",
-    "noResults": "No matching experiences found"
+    "noResults": "No matching experiences found",
+    "cabinsCount": "{count} phòng"
   },
   "tours": {
     "day": "Ngày",
@@ -224,7 +233,14 @@
     "operatingHoursLabel": "Giờ làm việc",
     "mapPlaceholder": "Bản đồ",
     "preferToChat": "Bạn muốn trò chuyện trực tiếp?",
-    "preferToChatDescription": "Nhắn tin cho chúng tôi qua WhatsApp để được phản hồi ngay trong giờ làm việc. Chúng tôi giao tiếp bằng tiếng Anh, tiếng Việt, tiếng Nhật và tiếng Hàn."
+    "preferToChatDescription": "Nhắn tin cho chúng tôi qua WhatsApp để được phản hồi ngay trong giờ làm việc. Chúng tôi giao tiếp bằng tiếng Anh, tiếng Việt, tiếng Nhật và tiếng Hàn.",
+    "messageSentSuccess": "Tin nhắn đã gửi! Chúng tôi sẽ liên hệ trong vòng 24 giờ.",
+    "messageSentError": "Đã xảy ra lỗi. Vui lòng thử lại hoặc gửi email trực tiếp.",
+    "inquiringAbout": "Bạn đang hỏi về:",
+    "cabinLabel": "Phòng:",
+    "guestsLabel": "Khách:",
+    "checkinLabel": "Ngày nhận phòng:",
+    "sending": "Đang gửi..."
   },
   "footer": {
     "company": "Công ty",

@@ -25,7 +25,8 @@
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
     "findYourCruise": "Explore Vietnam",
     "talkToOurTeam": "Talk to Our Team",
-    "viewAllCruises": "View All Cruises"
+    "viewAllCruises": "View All Cruises",
+    "statsHeading": "Our Track Record"
   },
   "common": {
     "from": "From",
@@ -52,7 +53,14 @@
     "bestFor_honeymoon": "Honeymoon",
     "bestFor_photography": "Photography",
     "bestFor_culture": "Culture",
-    "bestFor_budget": "Budget"
+    "bestFor_budget": "Budget",
+    "morePhotos": "+{count} more",
+    "viewAllPhotos": "View all {count} photos",
+    "viewFullGallery": "View full gallery",
+    "closeGallery": "Close gallery",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "goToImage": "Go to image {number}"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
@@ -83,7 +91,8 @@
     "filtersAndSort": "Filters & Sort",
     "cruisesCount": "{count} cruises",
     "cruisesFiltered": "{filtered} of {total} cruises",
-    "noResults": "No matching experiences found"
+    "noResults": "No matching experiences found",
+    "cabinsCount": "{count} cabins"
   },
   "tours": {
     "day": "Day",
@@ -224,7 +233,14 @@
     "operatingHoursLabel": "Operating Hours",
     "mapPlaceholder": "Map placeholder",
     "preferToChat": "Prefer to chat live?",
-    "preferToChatDescription": "Message us on WhatsApp for instant replies during operating hours. We speak English, Vietnamese, Japanese, and Korean."
+    "preferToChatDescription": "Message us on WhatsApp for instant replies during operating hours. We speak English, Vietnamese, Japanese, and Korean.",
+    "messageSentSuccess": "Message sent! We'll be in touch within 24 hours.",
+    "messageSentError": "Something went wrong. Please try again or email us directly.",
+    "inquiringAbout": "You're inquiring about:",
+    "cabinLabel": "Cabin:",
+    "guestsLabel": "Guests:",
+    "checkinLabel": "Check-in:",
+    "sending": "Sending..."
   },
   "footer": {
     "company": "Company",
