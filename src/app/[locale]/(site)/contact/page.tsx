@@ -144,8 +144,14 @@ function ContactFormSkeleton() {
   )
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
+export default async function ContactPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
   const [t, nt, settings] = await Promise.all([
@@ -198,7 +204,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </CardHeader>
               <CardContent>
                 <Suspense fallback={<ContactFormSkeleton />}>
-                  <ContactForm />
+                  <ContactForm
+                    product={(sp.product as string) ?? null}
+                    type={(sp.type as string) ?? null}
+                    cabin={(sp.cabin as string) ?? null}
+                    guests={(sp.guests as string) ?? null}
+                    checkin={(sp.checkin as string) ?? null}
+                  />
                 </Suspense>
                 <p className="text-xs text-muted-foreground mt-6">{t("privacyNote")}</p>
               </CardContent>

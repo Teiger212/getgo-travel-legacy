@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2 } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useTransition } from "react"
 import { useForm } from "react-hook-form"
@@ -14,14 +13,16 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 
-export function ContactForm() {
+interface ContactFormProps {
+  product?: string | null
+  type?: string | null
+  cabin?: string | null
+  guests?: string | null
+  checkin?: string | null
+}
+
+export function ContactForm({ product, type, cabin, guests, checkin }: ContactFormProps) {
   const t = useTranslations("contact")
-  const searchParams = useSearchParams()
-  const product = searchParams.get("product")
-  const type = searchParams.get("type")
-  const cabin = searchParams.get("cabin")
-  const guests = searchParams.get("guests")
-  const checkin = searchParams.get("checkin")
 
   const [isPending, startTransition] = useTransition()
 
