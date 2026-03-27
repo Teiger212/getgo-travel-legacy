@@ -1,10 +1,9 @@
-import { createImageUrlBuilder } from "@sanity/image-url"
+import { createImageUrlBuilder, type SanityImageSource } from "@sanity/image-url"
 import { client } from "./client"
 
 const builder = client ? createImageUrlBuilder(client) : null
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function urlFor(source: any) {
+export function urlFor(source: SanityImageSource) {
   if (!builder) {
     throw new Error("Sanity client not configured — cannot build image URLs")
   }
