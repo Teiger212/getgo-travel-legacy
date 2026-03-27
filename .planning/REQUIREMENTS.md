@@ -19,8 +19,8 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 
 ### Repositioning
 
-- [ ] **REPO-01**: Site copy, structured data (JSON-LD), Open Graph tags, and hreflang updated from "Ha Long Bay cruise agency" to "Vietnam travel agency" across all 5 locales (en, vi, zh, ko, ja)
-- [ ] **REPO-02**: CLAUDE.md and DESIGN.md updated to reflect broader Vietnam travel positioning
+- [x] **REPO-01**: Site copy, structured data (JSON-LD), Open Graph tags, and hreflang updated from "Ha Long Bay cruise agency" to "Vietnam travel agency" across all 5 locales (en, vi, zh, ko, ja)
+- [x] **REPO-02**: CLAUDE.md and DESIGN.md updated to reflect broader Vietnam travel positioning
 
 ### Explore
 
@@ -102,8 +102,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFR-02 | 1 — CI/CD + Infrastructure | 1.2 | Pending |
 | INFR-03 | 1 — CI/CD + Infrastructure | 1.1 | Pending |
 | INFR-04 | 1 — CI/CD + Infrastructure | 1.3 | Pending |
-| REPO-01 | 2 — Repositioning + Design | 2.1 | Pending |
-| REPO-02 | 2 — Repositioning + Design | 2.1 | Pending |
+| REPO-01 | 2 — Repositioning + Design | 2.1 | Complete |
+| REPO-02 | 2 — Repositioning + Design | 2.1 | Complete |
 | DSGN-01 | 2 — Repositioning + Design | 2.2 | Pending |
 | DSGN-02 | 2 — Repositioning + Design | 2.2 | Pending |
 | DSGN-03 | 2 — Repositioning + Design | 2.3 | Pending |
