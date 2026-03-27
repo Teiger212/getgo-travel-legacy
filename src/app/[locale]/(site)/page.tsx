@@ -11,6 +11,7 @@ import { SectionHeader } from "@/components/shared/section-header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import { getBestForLabels } from "@/lib/best-for-labels"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
@@ -198,18 +199,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
   const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
 
-  const bestForLabels: Record<string, string> = {
-    couples: tc("bestFor_couples"),
-    families: tc("bestFor_families"),
-    solo: tc("bestFor_solo"),
-    groups: tc("bestFor_groups"),
-    adventure: tc("bestFor_adventure"),
-    luxury: tc("bestFor_luxury"),
-    honeymoon: tc("bestFor_honeymoon"),
-    photography: tc("bestFor_photography"),
-    culture: tc("bestFor_culture"),
-    budget: tc("bestFor_budget"),
-  }
+  const bestForLabels = getBestForLabels(tc)
 
   const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) => ({
     name: cruise.name,

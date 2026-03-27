@@ -136,18 +136,16 @@ export const TOURS_QUERY = groq`*[_type == "tour"] | order(featured desc, durati
   ${TOURS_LIST_FIELDS}
 }`
 
-const TOURS_PAGINATED_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize, ${translationSubquery("name, description, duration, badge, highlights, bestFor")}`
-
 // Note: These use raw template strings (not groq``) because groq tagged
 // templates don't support numeric interpolation for pagination slicing.
 export function toursPaginatedQuery(start: number, end: number) {
-  return `*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
+  return `*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
 }
 
 export const TOURS_COUNT_QUERY = groq`count(*[_type == "tour"])`
 
 export function toursPaginatedByRegionQuery(start: number, end: number) {
-  return `*[_type == "tour" && region == $region] | order(featured desc, price asc, internalName asc) [${start}..${end}] { ${TOURS_PAGINATED_FIELDS} }`
+  return `*[_type == "tour" && region == $region] | order(featured desc, price asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
 }
 
 export const TOURS_COUNT_BY_REGION_QUERY = groq`count(*[_type == "tour" && region == $region])`

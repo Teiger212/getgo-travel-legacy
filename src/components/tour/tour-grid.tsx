@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/select"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { getBestForLabels } from "@/lib/best-for-labels"
 
 export interface TourCardData extends ProductCardData {
   durationDays: number
@@ -334,18 +335,7 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  const bestForLabels: Record<string, string> = {
-    couples: tc("bestFor_couples"),
-    families: tc("bestFor_families"),
-    solo: tc("bestFor_solo"),
-    groups: tc("bestFor_groups"),
-    adventure: tc("bestFor_adventure"),
-    luxury: tc("bestFor_luxury"),
-    honeymoon: tc("bestFor_honeymoon"),
-    photography: tc("bestFor_photography"),
-    culture: tc("bestFor_culture"),
-    budget: tc("bestFor_budget"),
-  }
+  const bestForLabels = getBestForLabels(tc)
 
   const selectedRegions = useMemo(() => {
     const v = searchParams.get("region") ?? ""

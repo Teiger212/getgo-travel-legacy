@@ -42,9 +42,9 @@ function RegionCard({ region }: { region: TourismRegion }) {
   return (
     <Link
       href={region.href}
-      className="group relative flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-background p-4 text-center transition-colors hover:border-yellow-300 hover:bg-yellow-50"
+      className="group relative flex flex-col items-center gap-2 rounded-xl border border-neutral-200 bg-background p-4 text-center transition-colors hover:border-jade-mist hover:bg-jade-mist/10"
     >
-      <div className="flex size-10 items-center justify-center rounded-full bg-yellow-50 text-red-600 transition-colors group-hover:bg-yellow-100">
+      <div className="flex size-10 items-center justify-center rounded-full bg-emerald-bay/10 text-emerald-bay transition-colors group-hover:bg-emerald-bay/20">
         <MapPin className="size-5" />
       </div>
       <span className="text-sm font-semibold text-neutral-900">{t(`region_${region.id}`)}</span>
