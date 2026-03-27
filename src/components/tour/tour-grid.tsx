@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { Suspense, useCallback, useMemo } from "react"
+import { Suspense, useMemo } from "react"
 import { EmptyState } from "@/components/shared/empty-state"
 import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
 import type { FilterSection } from "@/components/shared/filter-sidebar"
