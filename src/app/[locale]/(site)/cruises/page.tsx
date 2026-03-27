@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { Suspense } from "react"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"
@@ -78,10 +77,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
         )}
         scriptKey="graph"
       />
-      {/* Suspense boundary required for useSearchParams() in CruiseFilters */}
-      <Suspense>
-        <CruiseGrid cruises={cruiseCards} />
-      </Suspense>
+      <CruiseGrid cruises={cruiseCards} />
     </ListingPageLayout>
   )
 }
