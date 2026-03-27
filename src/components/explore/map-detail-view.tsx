@@ -163,10 +163,10 @@ export function DetailView({
           <AnimatePresence>
             {tooltipText && (
               <motion.div
-                initial={{ opacity: 0, y: 4 }}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 4 }}
-                transition={{ duration: 0.15 }}
+                exit={{ opacity: 0, y: shouldReduceMotion ? 0 : 4 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
                 className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-lg bg-neutral-900/90 px-3 py-1.5 text-sm font-medium text-white shadow-lg"
               >
                 {tooltipText}
