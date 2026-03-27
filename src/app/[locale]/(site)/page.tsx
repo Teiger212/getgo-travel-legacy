@@ -1,4 +1,4 @@
-import { BadgeDollarSign, Headset, MapPin, ShieldCheck, Star } from "lucide-react"
+import { ShieldCheck, Star } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -160,13 +160,6 @@ const fallbackStats = [
   { value: "4.9", label: "Average Rating" },
 ]
 
-const fallbackIconMap: Record<string, typeof ShieldCheck> = {
-  ShieldCheck,
-  BadgeDollarSign,
-  MapPin,
-  Headset,
-}
-
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -303,7 +296,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
           >
             {usps.map((usp) => {
-              const Icon = getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
+              const Icon = getIcon(usp.icon) || ShieldCheck
               return (
                 <StaggerItem key={usp.title} className="text-center">
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">

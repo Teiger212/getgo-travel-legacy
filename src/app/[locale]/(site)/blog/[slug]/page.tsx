@@ -96,23 +96,23 @@ export default async function BlogPostPage({
   if (!post) notFound()
 
   // Determine display values — Sanity data with fallback to hardcoded
-  const title = post?.title || "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us"
-  const category = post?.category || "Travel Guide"
-  const authorName = post?.author?.name || "Linh Nguyen"
+  const title = post.title || "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us"
+  const category = post.category || "Travel Guide"
+  const authorName = post.author?.name || "Linh Nguyen"
   const authorBio =
-    post?.author?.bio ||
+    post.author?.bio ||
     "Founder & Lead Travel Specialist at GetGo Travel. Born in Quang Ninh province and still happiest on the water."
-  const date = post?.publishedAt
+  const date = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
       })
     : "February 28, 2026"
-  const readTime = post?.readTime || "8 min read"
+  const readTime = post.readTime || "8 min read"
 
   const imageUrl =
-    isSanityConfigured && post?.featuredImage
+    isSanityConfigured && post.featuredImage
       ? urlFor(post.featuredImage).width(1200).height(630).url()
       : null
 
@@ -168,7 +168,7 @@ export default async function BlogPostPage({
           </header>
 
           {/* Featured Image */}
-          {post?.featuredImage ? (
+          {post.featuredImage ? (
             <div className="mt-8 aspect-video relative rounded-xl overflow-hidden">
               <Image
                 src={urlFor(post.featuredImage).width(800).height(450).url()}
@@ -191,7 +191,7 @@ export default async function BlogPostPage({
 
         {/* Article Body */}
         <FadeIn delay={0.2}>
-          {post?.body ? (
+          {post.body ? (
             <div className="mt-10">
               <PortableText value={post.body} />
             </div>
@@ -293,7 +293,7 @@ export default async function BlogPostPage({
 
         {/* Author */}
         <div className="flex items-start gap-4">
-          {post?.author?.photo ? (
+          {post.author?.photo ? (
             <div className="size-12 shrink-0 rounded-full overflow-hidden relative">
               <Image
                 src={urlFor(post.author.photo).width(96).height(96).url()}

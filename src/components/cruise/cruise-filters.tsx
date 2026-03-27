@@ -247,7 +247,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
                   </button>
                 )}
               </div>
-              <div className="overflow-y-auto px-6 py-2" style={{ maxHeight: "60vh" }}>
+              <div className="max-h-[60vh] overflow-y-auto px-6 py-2">
                 <FilterSidebar
                   sections={sections}
                   resultsCount={filteredCount}
