@@ -88,7 +88,7 @@ export const BLOG_POSTS_QUERY =
 
 export const BLOG_POST_BY_SLUG_QUERY =
   defineQuery(`*[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {
-  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
+  _id, _updatedAt, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
   body, seo,
   "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,
     ...coalesce(

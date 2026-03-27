@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
-import { generateOrganizationJsonLd } from "@/lib/structured-data"
+import { buildJsonLdGraph, generateOrganizationJsonLd } from "@/lib/structured-data"
 
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -144,7 +144,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main>
-      <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
+      <JsonLdScript data={buildJsonLdGraph(generateOrganizationJsonLd())} scriptKey="graph" />
 
       {/* Hero */}
       <section className="py-16 sm:py-20">

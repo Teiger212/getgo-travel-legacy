@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"
+import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
+import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
@@ -48,6 +51,13 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
     cabinCount: "cabinCount" in cruise ? cruise.cabinCount : undefined,
   }))
 
+  const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`
+  const collectionItems = cruises.map((c) => ({
+    name: c.name,
+    url:
+      locale === "en" ? `${BASE_URL}/cruises/${c.slug}` : `${BASE_URL}/${locale}/cruises/${c.slug}`,
+  }))
+
   return (
     <ListingPageLayout
       title={t("pageTitle")}
@@ -56,6 +66,18 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
       locale={locale}
       headerClassName="bg-warm-sand/50 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-8 rounded-xl"
     >
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateCollectionPageJsonLd({
+            name: t("pageTitle"),
+            description: t("pageDescription"),
+            url: pageUrl,
+            locale,
+            items: collectionItems,
+          }),
+        )}
+        scriptKey="graph"
+      />
       {/* Suspense boundary required for useSearchParams() in CruiseFilters */}
       <Suspense>
         <CruiseGrid cruises={cruiseCards} />

@@ -336,6 +336,7 @@ Plan: 4 of 4
 | 260324-hc0 | Optimize CI pipeline: parallelize jobs, merge build+e2e | 2026-03-24 | e08bd07 | [260324-hc0](./quick/260324-hc0-optimize-ci-pipeline-parallelize-jobs-me/) |
 | 260328-0jx | Fix audit v2 findings: mechanical cleanups + substantive fixes | 2026-03-28 | 741139f, 6531cad | [260328-0jx](./quick/260328-0jx-fix-audit-v2-findings-mechanical-quick-w/) |
 | 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
+| 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
 
 ## Continuity Notes
 

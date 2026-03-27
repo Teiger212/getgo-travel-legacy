@@ -1,6 +1,7 @@
 import { Compass, Ship } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { RegionCarousel } from "@/components/explore/region-carousel"
 import { VietnamMap } from "@/components/explore/vietnam-map"
@@ -9,8 +10,10 @@ import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Link } from "@/i18n/navigation"
+import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
+import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
@@ -58,6 +61,8 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
     mapTourToCard(tour, { imageHeight: 450 }),
   )
 
+  const pageUrl = locale === "en" ? `${BASE_URL}/explore` : `${BASE_URL}/${locale}/explore`
+
   return (
     <ListingPageLayout
       title={t("pageTitle")}
@@ -65,6 +70,17 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
       locale={locale}
     >
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateCollectionPageJsonLd({
+            name: t("pageTitle"),
+            description: t("pageDescription"),
+            url: pageUrl,
+            locale,
+          }),
+        )}
+        scriptKey="graph"
+      />
       {/* Map Section */}
       <section className="mt-12">
         {/* Desktop: Interactive SVG map */}

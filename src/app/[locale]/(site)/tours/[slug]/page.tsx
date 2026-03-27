@@ -24,7 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { locales } from "@/i18n/config"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { generateTourJsonLd } from "@/lib/structured-data"
+import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedTour, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -110,7 +110,10 @@ export default async function TourDetailPage({
 
   return (
     <main className="py-16 pb-20 sm:py-24 lg:pb-24">
-      <JsonLdScript data={generateTourJsonLd(tour, locale)} scriptKey="tourist-trip-tour" />
+      <JsonLdScript
+        data={buildJsonLdGraph(generateTouristTripJsonLd(tour, locale, "tour"))}
+        scriptKey="graph"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[

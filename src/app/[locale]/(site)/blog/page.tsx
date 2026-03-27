@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, Clock } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Badge } from "@/components/ui/badge"
@@ -17,6 +18,7 @@ import {
 import { Link } from "@/i18n/navigation"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POSTS_QUERY } from "@/sanity/lib/queries"
@@ -77,6 +79,15 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const posts = sanityPosts ?? []
   const useSanity = posts.length > 0
 
+  const pageUrl = locale === "en" ? `${BASE_URL}/blog` : `${BASE_URL}/${locale}/blog`
+  const collectionItems = useSanity
+    ? posts.map((p) => ({
+        name: p.title,
+        url:
+          locale === "en" ? `${BASE_URL}/blog/${p.slug}` : `${BASE_URL}/${locale}/blog/${p.slug}`,
+      }))
+    : undefined
+
   return (
     <ListingPageLayout
       title={t("pageTitle")}
@@ -84,6 +95,18 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
       locale={locale}
     >
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateCollectionPageJsonLd({
+            name: t("pageTitle"),
+            description: t("pageDescription"),
+            url: pageUrl,
+            locale,
+            items: collectionItems,
+          }),
+        )}
+        scriptKey="graph"
+      />
       {/* Blog Grid */}
       {!useSanity ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">

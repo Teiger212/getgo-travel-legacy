@@ -49,6 +49,7 @@ export interface SanityCruise {
 
 export interface SanityBlogPost {
   _id: string
+  _updatedAt?: string
   title: string
   slug: string
   excerpt?: string
