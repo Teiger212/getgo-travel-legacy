@@ -1,17 +1,8 @@
 import { Calendar, Clock, User } from "lucide-react"
-
-const localeToBcp47: Record<string, string> = {
-  en: "en-US",
-  vi: "vi-VN",
-  zh: "zh-CN",
-  ko: "ko-KR",
-  ja: "ja-JP",
-}
-
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { ArticleJsonLd } from "next-seo"
+import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
@@ -19,8 +10,9 @@ import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { locales } from "@/i18n/config"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -116,7 +108,7 @@ export default async function BlogPostPage({
     post?.author?.bio ||
     "Founder & Lead Travel Specialist at GetGo Travel. Born in Quang Ninh province and still happiest on the water."
   const date = post?.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString(localeToBcp47[locale] || "en-US", {
+    ? new Date(post.publishedAt).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -132,19 +124,23 @@ export default async function BlogPostPage({
   return (
     <main className="py-16 sm:py-24">
       {post && (
-        <ArticleJsonLd
-          type="Article"
-          headline={post.title}
-          description={post.excerpt}
-          url={
-            locale === "en"
-              ? `${BASE_URL}/blog/${post.slug}`
-              : `${BASE_URL}/${locale}/blog/${post.slug}`
-          }
-          datePublished={post.publishedAt}
-          author={{ name: post.author?.name ?? post.authorName ?? "GetGo Travel" }}
-          publisher={{ name: "GetGo Travel", url: BASE_URL }}
-          image={imageUrl ?? undefined}
+        <JsonLdScript
+          data={buildJsonLdGraph(
+            generateArticleJsonLd({
+              title: post.title,
+              description: post.excerpt,
+              url:
+                locale === "en"
+                  ? `${BASE_URL}/blog/${post.slug}`
+                  : `${BASE_URL}/${locale}/blog/${post.slug}`,
+              locale,
+              datePublished: post.publishedAt,
+              dateModified: post._updatedAt,
+              authorName: post.author?.name ?? post.authorName ?? "GetGo Travel",
+              imageUrl: imageUrl ?? undefined,
+            }),
+          )}
+          scriptKey="graph"
         />
       )}
       <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">

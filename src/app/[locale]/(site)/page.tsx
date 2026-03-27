@@ -13,7 +13,11 @@ import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
-import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
+import {
+  buildJsonLdGraph,
+  generateOrganizationJsonLd,
+  generateWebSiteJsonLd,
+} from "@/lib/structured-data"
 import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -228,8 +232,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="-mt-16">
-      <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
-      <JsonLdScript data={generateWebSiteJsonLd()} scriptKey="website" />
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateOrganizationJsonLd({ socialLinks: siteSettings?.socialLinks, locale }),
+          generateWebSiteJsonLd(locale),
+        )}
+        scriptKey="graph"
+      />
 
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center px-4">

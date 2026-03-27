@@ -28,7 +28,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { routing } from "@/i18n/routing"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { generateTourProductJsonLd } from "@/lib/structured-data"
+import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedCruise, sanityFetch } from "@/sanity/lib/fetch"
@@ -126,8 +126,8 @@ export default async function CruiseDetailPage({
   return (
     <main className="py-16 pb-20 sm:py-24 lg:pb-24">
       <JsonLdScript
-        data={generateTourProductJsonLd(cruise as SanityCruise, locale)}
-        scriptKey="tourist-trip"
+        data={buildJsonLdGraph(generateTouristTripJsonLd(cruise as SanityCruise, locale, "cruise"))}
+        scriptKey="graph"
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs

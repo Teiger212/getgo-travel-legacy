@@ -1,4 +1,4 @@
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
 const ORGANIZATION = {
@@ -14,15 +14,37 @@ const ORGANIZATION = {
   },
 }
 
+const TRIPADVISOR_URL =
+  "https://www.tripadvisor.com/Attraction_Review-g293924-d27276157-Reviews-GetGo_Travel-Hanoi.html"
+
 /**
- * TravelAgency schema — not supported by next-seo's OrganizationJsonLd
- * (which only accepts "Organization" | "OnlineStore").
- * Render via `<JsonLdScript>` from next-seo.
+ * Wraps one or more JSON-LD entities into a single @graph object.
+ * Individual entities must NOT include @context.
  */
-export function generateOrganizationJsonLd() {
+export function buildJsonLdGraph(...entities: Record<string, unknown>[]) {
   return {
     "@context": "https://schema.org",
+    "@graph": entities,
+  }
+}
+
+/**
+ * TravelAgency schema with @id and inLanguage.
+ * Accepts optional socialLinks from Sanity siteSettings.
+ */
+export function generateOrganizationJsonLd(options?: {
+  socialLinks?: { url: string }[]
+  locale?: string
+}) {
+  const locale = options?.locale ?? "en"
+  const socialUrls = options?.socialLinks?.map((l) => l.url) ?? []
+  // Merge social links with TripAdvisor fallback (avoid duplicates)
+  const sameAs =
+    socialUrls.length > 0 ? [...new Set([...socialUrls, TRIPADVISOR_URL])] : [TRIPADVISOR_URL]
+
+  return {
     "@type": "TravelAgency",
+    "@id": `${BASE_URL}/#organization`,
     ...ORGANIZATION,
     description:
       "Vietnam travel agency based in Hanoi. Curated Ha Long Bay cruises, guided tours, and travel experiences across Vietnam — personally vetted by a local team since 2023.",
@@ -38,135 +60,181 @@ export function generateOrganizationJsonLd() {
       ratingCount: "500",
       reviewCount: "500",
     },
-    sameAs: [
-      "https://www.tripadvisor.com/Attraction_Review-g293924-d27276157-Reviews-GetGo_Travel-Hanoi.html",
-    ],
+    sameAs,
+    inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
   }
 }
 
 /**
- * WebSite schema — no dedicated next-seo component.
- * Render via `<JsonLdScript>` from next-seo.
+ * WebSite schema with @id, publisher reference, and inLanguage.
  */
-export function generateWebSiteJsonLd() {
+export function generateWebSiteJsonLd(locale?: string) {
+  const lang = locale ?? "en"
   return {
-    "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${BASE_URL}/#website`,
     name: "GetGo Travel",
     url: BASE_URL,
     description:
       "Discover Vietnam with GetGo Travel — curated Ha Long Bay cruises, guided tours, and multi-destination experiences with transparent pricing and local expertise.",
-    publisher: {
-      "@type": "Organization",
-      name: "GetGo Travel",
-    },
+    publisher: { "@id": `${BASE_URL}/#organization` },
+    inLanguage: LOCALE_TO_BCP47[lang] ?? "en-US",
   }
 }
 
 /**
- * TouristTrip schema — not supported by next-seo (no TouristTripJsonLd).
- * Render via `<JsonLdScript>` from next-seo.
+ * Unified TouristTrip schema for both cruises and tours.
  */
-export function generateTourProductJsonLd(cruise: SanityCruise, locale: string) {
+export function generateTouristTripJsonLd(
+  item: SanityCruise | SanityTour,
+  locale: string,
+  type: "cruise" | "tour",
+) {
+  const pathSegment = type === "cruise" ? "cruises" : "tours"
   const url =
     locale === "en"
-      ? `${BASE_URL}/cruises/${cruise.slug}`
-      : `${BASE_URL}/${locale}/cruises/${cruise.slug}`
+      ? `${BASE_URL}/${pathSegment}/${item.slug}`
+      : `${BASE_URL}/${locale}/${pathSegment}/${item.slug}`
+
+  const itineraryItems =
+    type === "cruise"
+      ? ((item as SanityCruise).itinerary?.map((day, i) => ({
+          "@type": "ListItem" as const,
+          position: i + 1,
+          name: day.dayTitle,
+        })) ?? [])
+      : ((item as SanityTour).itinerary?.map((day, i) => ({
+          "@type": "ListItem" as const,
+          position: i + 1,
+          name: day.title,
+        })) ?? [])
+
+  const itineraryLength =
+    type === "cruise"
+      ? ((item as SanityCruise).itinerary?.length ?? 0)
+      : ((item as SanityTour).itinerary?.length ?? 0)
 
   return {
-    "@context": "https://schema.org",
     "@type": "TouristTrip",
-    name: cruise.name,
-    description: cruise.description,
+    "@id": `${url}/#touristtrip`,
+    name: item.name,
+    description: item.description,
     url,
     touristType: "Leisure",
-    provider: {
-      "@type": "TravelAgency",
-      name: ORGANIZATION.name,
-      url: ORGANIZATION.url,
-    },
+    provider: { "@id": `${BASE_URL}/#organization` },
     offers: {
       "@type": "Offer",
-      price: cruise.price,
+      price: item.price,
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url,
     },
-    ...(cruise.rating && {
+    ...(item.rating && {
       aggregateRating: {
         "@type": "AggregateRating",
-        ratingValue: cruise.rating,
+        ratingValue: item.rating,
         bestRating: 5,
-        ratingCount: cruise.reviewCount || 1,
+        ratingCount: item.reviewCount || 1,
       },
     }),
     itinerary: {
       "@type": "ItemList",
-      numberOfItems: cruise.itinerary?.length ?? 0,
-      itemListElement:
-        cruise.itinerary?.map((day, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: day.dayTitle,
-        })) ?? [],
+      numberOfItems: itineraryLength,
+      itemListElement: itineraryItems,
     },
-    touristDestination: {
-      "@type": "TouristDestination",
-      name: "Ha Long Bay",
-      description: "UNESCO World Heritage Site in northeastern Vietnam",
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 20.9101,
-        longitude: 107.1839,
-      },
-    },
+    ...(type === "cruise"
+      ? {
+          touristDestination: {
+            "@type": "TouristDestination",
+            name: "Ha Long Bay",
+            description: "UNESCO World Heritage Site in northeastern Vietnam",
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: 20.9101,
+              longitude: 107.1839,
+            },
+          },
+        }
+      : {}),
+    inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
+  }
+}
+
+/** Backwards-compatible alias for cruise detail pages. */
+export const generateTourProductJsonLd = (cruise: SanityCruise, locale: string) =>
+  generateTouristTripJsonLd(cruise, locale, "cruise")
+
+/** Backwards-compatible alias for tour detail pages. */
+export const generateTourJsonLd = (tour: SanityTour, locale: string) =>
+  generateTouristTripJsonLd(tour, locale, "tour")
+
+/**
+ * CollectionPage schema for listing pages.
+ */
+export function generateCollectionPageJsonLd(options: {
+  name: string
+  description: string
+  url: string
+  locale: string
+  items?: { name: string; url: string }[]
+}) {
+  const { name, description, url, locale, items } = options
+  return {
+    "@type": "CollectionPage",
+    "@id": `${url}/#webpage`,
+    name,
+    description,
+    url,
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    ...(items && items.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: items.map((item, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: item.name,
+              url: item.url,
+            })),
+          },
+        }
+      : {}),
+    inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
   }
 }
 
 /**
- * TouristTrip schema for tours — distinct from cruise version.
- * Render via `<JsonLdScript>` from next-seo.
+ * Article schema for blog detail pages.
  */
-export function generateTourJsonLd(tour: SanityTour, locale: string) {
-  const url =
-    locale === "en" ? `${BASE_URL}/tours/${tour.slug}` : `${BASE_URL}/${locale}/tours/${tour.slug}`
-
+export function generateArticleJsonLd(options: {
+  title: string
+  description?: string
+  url: string
+  locale: string
+  datePublished?: string
+  dateModified?: string
+  authorName: string
+  imageUrl?: string
+}) {
+  const { title, description, url, locale, datePublished, dateModified, authorName, imageUrl } =
+    options
   return {
-    "@context": "https://schema.org",
-    "@type": "TouristTrip",
-    name: tour.name,
-    description: tour.description,
+    "@type": "Article",
+    "@id": `${url}/#article`,
+    headline: title,
+    ...(description ? { description } : {}),
     url,
-    touristType: "Leisure",
-    provider: {
-      "@type": "TravelAgency",
-      name: ORGANIZATION.name,
-      url: ORGANIZATION.url,
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    ...(imageUrl ? { image: imageUrl } : {}),
+    author: { "@type": "Person", name: authorName },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "GetGo Travel",
+      logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo.png` },
     },
-    offers: {
-      "@type": "Offer",
-      price: tour.price,
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-      url,
-    },
-    ...(tour.rating && {
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: tour.rating,
-        bestRating: 5,
-        ratingCount: tour.reviewCount || 1,
-      },
-    }),
-    itinerary: {
-      "@type": "ItemList",
-      numberOfItems: tour.itinerary?.length ?? 0,
-      itemListElement:
-        tour.itinerary?.map((day, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: day.title,
-        })) ?? [],
-    },
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
   }
 }

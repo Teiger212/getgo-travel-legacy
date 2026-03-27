@@ -86,7 +86,7 @@ export const BLOG_POSTS_QUERY = groq`*[_type == "blogPost" && ${langFilter}] | o
 }`
 
 export const BLOG_POST_BY_SLUG_QUERY = groq`*[_type == "blogPost" && slug.current == $slug && ${langFilter}][0] {
-  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
+  _id, _updatedAt, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
   body, seo,
   "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,
     ...coalesce(
