@@ -104,6 +104,7 @@ skills-lock.json
 coverage/
 test-results/
 playwright-report/
+.playwright-mcp/
 
 # Script output (audit reports, generated data)
 scripts/output/
