@@ -16,8 +16,8 @@ progress:
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-28
-**Session:** Quality audit fixes
-**Stopped at:** Completed 260328-1sa quick task — critical audit findings fixed
+**Session:** Code quality refactor (chore/quality-audit branch)
+**Stopped at:** SEO JSON-LD merged, types.ts migration planned (260328-2kf), ready to execute
 
 ---
 
@@ -340,6 +340,9 @@ Plan: 4 of 4
 
 ## Continuity Notes
 
+- **Next up:** Execute types.ts migration (260328-2kf) — plan + research ready at `.planning/quick/260328-2kf-migrate-hand-written-sanity-types-ts-to-/`
+- **Also done this session (not tracked as quick tasks):** defineQuery migration for all GROQ queries, global-error.tsx improvement, Suspense fallback skeletons on detail pages (A2)
+- **Remaining audit items:** See updated list in conversation — biggest are #23 (webhook HMAC), #25 (filter duplication), #19 (amber stars), plus ~15 medium items
 - The `feature/explore-interactive-map` branch is active and has real work in progress. Do not abandon or rebase carelessly.
 - 11 regions exist (expanded from 9 on 2026-03-22): includes `northeast` and `southCoast`.
 - Blog migration (INFR-01 / Phase 5.1) must be done before blog content volume exceeds ~10 posts — currently low risk.
