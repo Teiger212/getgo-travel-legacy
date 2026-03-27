@@ -10,10 +10,8 @@ import { ProductCard, type ProductCardData } from "@/components/shared/product-c
 import { SectionHeader } from "@/components/shared/section-header"
 import { Link } from "@/i18n/navigation"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
-import { getLqip } from "@/lib/utils"
-import { isSanityConfigured } from "@/sanity/lib/client"
+import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
 import { FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
@@ -36,9 +34,10 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt, cruises, tours] = await Promise.all([
+  const [t, nt, tc, cruises, tours] = await Promise.all([
     getTranslations("explore"),
     getTranslations("nav"),
+    getTranslations("common"),
     sanityFetch<SanityCruise[]>({
       query: FEATURED_CRUISES_QUERY,
       params: { language: locale },
@@ -51,37 +50,13 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
     }),
   ])
 
-  const featuredCruises: ProductCardData[] = (cruises ?? []).map((c) => ({
-    name: c.name,
-    slug: c.slug,
-    imageUrl:
-      isSanityConfigured && c.mainImage
-        ? urlFor(c.mainImage).width(800).height(450).auto("format").quality(80).url()
-        : "/images/cruise-placeholder.jpg",
-    lqip: getLqip(c),
-    duration: c.duration,
-    price: c.price,
-    rating: c.rating,
-    reviewCount: c.reviewCount,
-    description: c.description,
-    badge: c.badge,
-  }))
+  const featuredCruises: ProductCardData[] = (cruises ?? []).map((c) =>
+    mapCruiseToCard(c, { imageHeight: 450 }),
+  )
 
-  const featuredTours: ProductCardData[] = (tours ?? []).map((tour) => ({
-    name: tour.name,
-    slug: tour.slug,
-    imageUrl:
-      isSanityConfigured && tour.mainImage
-        ? urlFor(tour.mainImage).width(800).height(450).auto("format").quality(80).url()
-        : "/images/tour-placeholder.jpg",
-    lqip: getLqip(tour),
-    duration: tour.duration,
-    price: tour.price,
-    rating: tour.rating,
-    reviewCount: tour.reviewCount,
-    description: tour.description,
-    badge: tour.badge,
-  }))
+  const featuredTours: ProductCardData[] = (tours ?? []).map((tour) =>
+    mapTourToCard(tour, { imageHeight: 450 }),
+  )
 
   return (
     <ListingPageLayout
@@ -125,7 +100,13 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           </div>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredCruises.map((cruise) => (
-              <ProductCard key={cruise.slug} item={cruise} href="/cruises" />
+              <ProductCard
+                key={cruise.slug}
+                item={cruise}
+                href="/cruises"
+                fromLabel={tc("from")}
+                perGuestLabel={tc("perGuest")}
+              />
             ))}
           </div>
         </section>
@@ -149,7 +130,13 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
           </div>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredTours.map((tour) => (
-              <ProductCard key={tour.slug} item={tour} href="/tours" />
+              <ProductCard
+                key={tour.slug}
+                item={tour}
+                href="/tours"
+                fromLabel={tc("from")}
+                perGuestLabel={tc("perGuest")}
+              />
             ))}
           </div>
         </section>

@@ -209,7 +209,8 @@
     "readyToPlan": "ハロン湾クルーズを計画しませんか？",
     "readyToPlanDescription": "私たちのチームは、おすすめするすべてのクルーズに実際に乗船しています。ご希望をお聞かせいただければ、ぴったりの体験をご提案いたします。",
     "browseCruises": "クルーズを見る",
-    "talkToOurTeam": "スタッフに相談する"
+    "talkToOurTeam": "スタッフに相談する",
+    "noContent": "この記事にはまだ内容がありません。"
   },
   "contact": {
     "pageTitle": "スタッフに相談する",

@@ -209,7 +209,8 @@
     "readyToPlan": "Sẵn sàng lên kế hoạch cho chuyến du thuyền vịnh Hạ Long?",
     "readyToPlanDescription": "Đội ngũ chúng tôi đã trải nghiệm mọi du thuyền mà chúng tôi giới thiệu. Hãy cho chúng tôi biết điều gì quan trọng nhất với bạn và chúng tôi sẽ gợi ý trải nghiệm phù hợp.",
     "browseCruises": "Xem du thuyền",
-    "talkToOurTeam": "Liên hệ đội ngũ"
+    "talkToOurTeam": "Liên hệ đội ngũ",
+    "noContent": "Bài viết chưa có nội dung."
   },
   "contact": {
     "pageTitle": "Liên hệ đội ngũ",

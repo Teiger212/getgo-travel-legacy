@@ -15,8 +15,8 @@ import { getBestForLabels } from "@/lib/best-for-labels"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
+import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
-import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -194,22 +194,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const bestForLabels = getBestForLabels(tc)
 
-  const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) => ({
-    name: cruise.name,
-    slug: cruise.slug,
-    imageUrl:
-      isSanityConfigured && "mainImage" in cruise && cruise.mainImage
-        ? urlFor(cruise.mainImage).width(600).height(450).quality(80).auto("format").url()
-        : "/images/cruise-placeholder.jpg",
-    lqip: getLqip(cruise),
-    duration: cruise.duration,
-    price: cruise.price,
-    rating: cruise.rating,
-    reviewCount: cruise.reviewCount,
-    description: cruise.description,
-    badge: cruise.badge,
-    bestFor: "bestFor" in cruise ? (cruise.bestFor as string[] | undefined) : undefined,
-  }))
+  const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) =>
+    mapCruiseToCard(cruise as SanityCruise, { imageWidth: 600, imageHeight: 450 }),
+  )
 
   return (
     <main className="-mt-16">
@@ -271,7 +258,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredCruiseCards.map((cruise) => (
               <StaggerItem key={cruise.slug}>
-                <ProductCard item={cruise} href="/cruises" bestForLabels={bestForLabels} />
+                <ProductCard
+                  item={cruise}
+                  href="/cruises"
+                  fromLabel={tc("from")}
+                  perGuestLabel={tc("perGuest")}
+                  bestForLabels={bestForLabels}
+                />
               </StaggerItem>
             ))}
           </StaggerChildren>

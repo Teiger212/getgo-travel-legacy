@@ -31,8 +31,8 @@ interface ProductCardProps {
   href: string
   /** Extra metadata rendered between duration and rating */
   meta?: ReactNode
-  fromLabel?: string
-  perGuestLabel?: string
+  fromLabel: string
+  perGuestLabel: string
   bestForLabels?: Record<string, string>
 }
 
@@ -40,8 +40,8 @@ export function ProductCard({
   item,
   href,
   meta,
-  fromLabel = "From",
-  perGuestLabel = "/ guest",
+  fromLabel,
+  perGuestLabel,
   bestForLabels,
 }: ProductCardProps) {
   return (

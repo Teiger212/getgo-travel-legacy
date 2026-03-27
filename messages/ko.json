@@ -209,7 +209,8 @@
     "readyToPlan": "하롱베이 크루즈를 계획할 준비가 되셨나요?",
     "readyToPlanDescription": "저희 팀은 추천하는 모든 크루즈를 직접 탑승해 보았습니다. 가장 중요하게 생각하시는 점을 알려주시면 딱 맞는 경험을 찾아드리겠습니다.",
     "browseCruises": "크루즈 둘러보기",
-    "talkToOurTeam": "팀에 문의하기"
+    "talkToOurTeam": "팀에 문의하기",
+    "noContent": "이 기사는 아직 내용이 없습니다."
   },
   "contact": {
     "pageTitle": "팀에 문의하기",

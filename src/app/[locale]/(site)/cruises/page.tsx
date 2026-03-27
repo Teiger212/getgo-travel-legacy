@@ -5,10 +5,8 @@ import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
-import { getLqip } from "@/lib/utils"
-import { isSanityConfigured } from "@/sanity/lib/client"
+import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
@@ -44,23 +42,10 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
   const cruises = (sanityCruises ?? []).length > 0 ? sanityCruises! : fallbackCruises
 
   const cruiseCards = cruises.map((cruise) => ({
-    name: cruise.name,
-    slug: cruise.slug,
-    imageUrl:
-      isSanityConfigured && "mainImage" in cruise && cruise.mainImage
-        ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
-        : "/images/cruise-placeholder.jpg",
-    lqip: getLqip(cruise),
-    duration: cruise.duration,
-    price: cruise.price,
-    rating: cruise.rating,
-    reviewCount: cruise.reviewCount,
+    ...mapCruiseToCard(cruise as SanityCruise),
     guests: "guests" in cruise ? cruise.guests : undefined,
     location: "location" in cruise ? cruise.location : undefined,
     cabinCount: "cabinCount" in cruise ? cruise.cabinCount : undefined,
-    description: cruise.description,
-    badge: cruise.badge,
-    bestFor: "bestFor" in cruise ? cruise.bestFor : undefined,
   }))
 
   return (
