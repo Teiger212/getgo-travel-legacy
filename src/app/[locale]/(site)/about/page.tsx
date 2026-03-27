@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd } from "@/lib/structured-data"
@@ -42,7 +42,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
         {

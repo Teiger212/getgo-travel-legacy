@@ -1,16 +1,7 @@
 import { Calendar, Clock, User } from "lucide-react"
-import { notFound } from "next/navigation"
-
-const localeToBcp47: Record<string, string> = {
-  en: "en-US",
-  vi: "vi-VN",
-  zh: "zh-CN",
-  ko: "ko-KR",
-  ja: "ja-JP",
-}
-
 import type { Metadata } from "next"
 import Image from "next/image"
+import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ArticleJsonLd } from "next-seo"
 import { FadeIn } from "@/components/animations/fade-in"
@@ -20,7 +11,7 @@ import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { locales } from "@/i18n/config"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedBlogPost, sanityFetch } from "@/sanity/lib/fetch"
@@ -75,7 +66,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "article",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
@@ -112,7 +103,7 @@ export default async function BlogPostPage({
     post?.author?.bio ||
     "Founder & Lead Travel Specialist at GetGo Travel. Born in Quang Ninh province and still happiest on the water."
   const date = post?.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString(localeToBcp47[locale] || "en-US", {
+    ? new Date(post.publishedAt).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",

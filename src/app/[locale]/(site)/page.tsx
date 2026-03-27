@@ -11,7 +11,7 @@ import { SectionHeader } from "@/components/shared/section-header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
@@ -49,7 +49,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
         {

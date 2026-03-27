@@ -8,7 +8,7 @@ import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
@@ -37,7 +37,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
         {

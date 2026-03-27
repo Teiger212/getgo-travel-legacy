@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { locales } from "@/i18n/config"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { generateTourJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -55,6 +55,11 @@ export async function generateMetadata({
   const canonical =
     locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
 
+  const ogImage =
+    isSanityConfigured && tour.mainImage
+      ? urlFor(tour.mainImage).width(1200).height(630).auto("format").url()
+      : `${BASE_URL}/images/og-tours.jpg`
+
   return {
     title,
     description,
@@ -67,20 +72,14 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
-      ...(tour.mainImage && isSanityConfigured
-        ? {
-            images: [
-              {
-                url: urlFor(tour.mainImage).width(1200).height(630).auto("format").url(),
-                width: 1200,
-                height: 630,
-                alt: tour.name,
-              },
-            ],
-          }
-        : {}),
+      images: [{ url: ogImage, width: 1200, height: 630, alt: tour.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   }
 }

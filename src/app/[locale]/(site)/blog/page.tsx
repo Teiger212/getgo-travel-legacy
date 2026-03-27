@@ -1,13 +1,4 @@
 import { ArrowRight, BookOpen, Clock } from "lucide-react"
-
-const localeToBcp47: Record<string, string> = {
-  en: "en-US",
-  vi: "vi-VN",
-  zh: "zh-CN",
-  ko: "ko-KR",
-  ja: "ja-JP",
-}
-
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -24,7 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -56,9 +47,9 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
-      images: [{ url: "/images/og-blog.jpg", width: 1200, height: 630, alt: title }],
+      images: [{ url: `${BASE_URL}/images/og-blog.jpg`, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -141,7 +132,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                     {post.publishedAt && (
                       <span>
                         {new Date(post.publishedAt).toLocaleDateString(
-                          localeToBcp47[locale] || "en-US",
+                          LOCALE_TO_BCP47[locale] || "en-US",
                           {
                             year: "numeric",
                             month: "long",
