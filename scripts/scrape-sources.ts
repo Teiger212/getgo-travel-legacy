@@ -104,8 +104,8 @@ const CruiseEnrichExtractSchema = z.object({
     )
     .optional()
     .describe("Cabin types with details"),
-  inclusions: z.array(z.string()).optional().describe("What is included"),
-  exclusions: z.array(z.string()).optional().describe("What is not included"),
+  includes: z.array(z.string()).optional().describe("What is included"),
+  excludes: z.array(z.string()).optional().describe("What is not included"),
   images: z.array(z.string()).optional().describe("Image URLs"),
 })
 
@@ -183,7 +183,8 @@ async function scrapeIndochina() {
         formats: [
           {
             type: "json" as const,
-            schema: TourExtractSchema,
+            // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK types expect Zod v3, incompatible with Zod v4
+            schema: TourExtractSchema as any,
             prompt:
               "Extract tour product details. For 'price', extract the numeric price value in USD. For 'durationDays', extract just the number of days. For 'highlights', extract bullet points or feature items. For 'itinerary', extract each day's schedule. For 'groupSize', extract the group size range (e.g. '2-15 travelers'). For 'images', extract all visible product/tour image URLs.",
           },
@@ -274,7 +275,8 @@ async function scrapeVietnamEscapeTours() {
         formats: [
           {
             type: "json" as const,
-            schema: TourEnrichExtractSchema,
+            // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK types expect Zod v3, incompatible with Zod v4
+            schema: TourEnrichExtractSchema as any,
             prompt:
               "Extract tour details for content enrichment. For 'highlights', extract bullet points or feature items. For 'includes', extract included services. For 'excludes', extract what is not included. For 'images', extract all tour image URLs.",
           },
@@ -362,9 +364,10 @@ async function scrapeVietnamEscapeCruises() {
         formats: [
           {
             type: "json" as const,
-            schema: CruiseEnrichExtractSchema,
+            // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK types expect Zod v3, incompatible with Zod v4
+            schema: CruiseEnrichExtractSchema as any,
             prompt:
-              "Extract cruise details for content enrichment. For 'cabinTypes', extract each cabin category with name, description, images and price. For 'inclusions', extract what is included. For 'exclusions', extract what is not included. For 'images', extract all cruise image URLs.",
+              "Extract cruise details for content enrichment. For 'cabinTypes', extract each cabin category with name, description, images and price. For 'includes', extract what is included. For 'excludes', extract what is not included. For 'images', extract all cruise image URLs.",
           },
         ],
       },
@@ -389,8 +392,8 @@ async function scrapeVietnamEscapeCruises() {
           images: c.images ?? [],
           price: c.price,
         })),
-        inclusions: normalizeStrings(extracted.inclusions),
-        exclusions: normalizeStrings(extracted.exclusions),
+        includes: normalizeStrings(extracted.includes),
+        excludes: normalizeStrings(extracted.excludes),
         images: extracted.images ?? [],
       }
     })
