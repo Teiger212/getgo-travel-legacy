@@ -107,6 +107,7 @@ export type Tour = {
     _type: "image"
     _key: string
   }>
+  sourceImageUrls?: Array<string>
 }
 
 export type SanityImageCrop = {
@@ -441,6 +442,7 @@ export type Cruise = {
     _type: "image"
     _key: string
   }>
+  sourceImageUrls?: Array<string>
 }
 
 export type SanityImagePaletteSwatch = {

@@ -110,6 +110,16 @@ export default defineType({
         }),
       ],
     }),
+    defineField({
+      name: "sourceImageUrls",
+      title: "Source Image URLs",
+      type: "array",
+      group: "media",
+      hidden: true,
+      description:
+        "Temporary: external image URLs from scraped sources. Will be replaced with Sanity assets.",
+      of: [defineArrayMember({ type: "string" })],
+    }),
   ],
   preview: {
     select: {

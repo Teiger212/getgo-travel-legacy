@@ -337,6 +337,7 @@ Plan: 4 of 4
 | 260328-0jx | Fix audit v2 findings: mechanical cleanups + substantive fixes | 2026-03-28 | 741139f, 6531cad | [260328-0jx](./quick/260328-0jx-fix-audit-v2-findings-mechanical-quick-w/) |
 | 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
 | 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
+| 260328-gud | Content scraping pipeline: 5 scripts for Firecrawl scrape + Sanity import | 2026-03-28 | 22f3ed0, 1c259a6, 3f4e4d0, 663b73f, 5795670 | [260328-gud](./quick/260328-gud-re-scrape-competitor-sources-with-full-c/) |
 
 ## Continuity Notes
 
