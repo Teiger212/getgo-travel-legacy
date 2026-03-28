@@ -133,7 +133,7 @@ A Vietnam travel agency website helping international travelers confidently choo
 - **SVG Maps**: @svg-maps/vietnam v2.0.0 (Vietnamese regional boundaries)
 - **Map Generation Script**: `scripts/generate-map-assets.ts`
 ## AI & Content Generation
-- **Google AI SDK**: @google/generative-ai v0.24.1
+- **Google AI SDK**: @google/genai
 - **Anthropic SDK**: @anthropic-ai/sdk v0.80.0 (reserved for future use)
 - **Web Crawling**: @mendable/firecrawl-js v1.21.1 (reserved for future use)
 ## Image Processing

@@ -43,7 +43,7 @@
 ## Image Generation & AI
 
 ### Google Generative AI (Gemini)
-- **SDK**: @google/generative-ai v0.24.1
+- **SDK**: @google/genai
 - **Usage**: Map asset generation (regions, segments)
 - **Script**: `scripts/generate-map-assets.ts`
   - Model: `gemini-3.1-flash-image-preview` (configurable via `--model=` flag)
