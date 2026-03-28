@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 
 describe("getAlternateLanguages()", () => {
@@ -12,22 +13,22 @@ describe("getAlternateLanguages()", () => {
 
   it("en key has no locale prefix", () => {
     const result = getAlternateLanguages("/cruises")
-    expect(result.en).toBe("https://getgotravel.com.vn/cruises")
+    expect(result.en).toBe(`${BASE_URL}/cruises`)
   })
 
   it("vi key has /vi/ locale prefix", () => {
     const result = getAlternateLanguages("/cruises")
-    expect(result.vi).toBe("https://getgotravel.com.vn/vi/cruises")
+    expect(result.vi).toBe(`${BASE_URL}/vi/cruises`)
   })
 
   it("zh key has /zh/ locale prefix", () => {
     const result = getAlternateLanguages("/cruises")
-    expect(result.zh).toBe("https://getgotravel.com.vn/zh/cruises")
+    expect(result.zh).toBe(`${BASE_URL}/zh/cruises`)
   })
 
   it("ko key has /ko/ locale prefix", () => {
     const result = getAlternateLanguages("/cruises")
-    expect(result.ko).toBe("https://getgotravel.com.vn/ko/cruises")
+    expect(result.ko).toBe(`${BASE_URL}/ko/cruises`)
   })
 
   it("x-default equals the en (no-prefix) URL", () => {
@@ -37,7 +38,7 @@ describe("getAlternateLanguages()", () => {
 
   it("handles root path", () => {
     const result = getAlternateLanguages("/")
-    expect(result.en).toBe("https://getgotravel.com.vn/")
-    expect(result.vi).toBe("https://getgotravel.com.vn/vi/")
+    expect(result.en).toBe(`${BASE_URL}/`)
+    expect(result.vi).toBe(`${BASE_URL}/vi/`)
   })
 })
