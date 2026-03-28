@@ -518,13 +518,13 @@ Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.
 ### Plans
 
 #### Plan 7.1 — Remotion Hero Integration (DSGN-05)
-Set up Remotion in the project. Design and build a homepage hero composition showcasing Vietnam landscapes (Ha Long Bay, Hoi An, Sapa, Mekong Delta) — still frames or short clips with animated typography. Export as a video file (WebM + MP4 fallback) using `remotion render`. Embed in the homepage hero section as an `<video autoPlay muted loop playsInline>` with a static image fallback for `prefers-reduced-motion`. Ensure the video doesn't delay LCP — load below the fold or use a poster frame as the initial visible state.
+Set up Remotion in the project. Design and build a homepage hero composition showcasing Vietnam landscapes (Ha Long Bay, Hoi An, Sapa, Mekong Delta) — still frames or short clips with animated typography. Export as a video file (WebM + MP4 fallback) using `remotion render`. Embed in the homepage hero section as an `<video autoPlay muted loop playsInline>` with a static image fallback for `prefers-reduced-motion`. Ensure the video doesn't delay LCP — load below the fold or use a poster frame as the initial visible state. Use `/design-shotgun` to generate multiple hero design variants before committing to a direction. Use `/design-consultation` if hero needs a design system pass.
 
 #### Plan 7.2 — Hero Performance + Fallback
-Optimize the rendered video for web: WebM under 2MB, MP4 under 3MB. Add `prefers-reduced-motion` detection — show the static hero image instead of video when motion is reduced. Implement a graceful loading state (static image shown until video can play). Verify Core Web Vitals aren't degraded: LCP should remain under 2.5s on a 4G mobile connection.
+Optimize the rendered video for web: WebM under 2MB, MP4 under 3MB. Add `prefers-reduced-motion` detection — show the static hero image instead of video when motion is reduced. Implement a graceful loading state (static image shown until video can play). Verify Core Web Vitals aren't degraded: LCP should remain under 2.5s on a 4G mobile connection. Use `/benchmark` to establish performance baselines before and after hero integration.
 
 #### Plan 7.3 — Final Polish Pass
-End-to-end review of all pages in production-like build. Fix any visual regressions introduced during previous phases. Verify all animations have `prefers-reduced-motion` fallbacks. Spot-check all 5 locales for i18n completeness. Confirm JSON-LD structured data is valid (Google Rich Results Test). Final accessibility audit — keyboard nav, ARIA, contrast ratios on all new components.
+End-to-end review of all pages in production-like build. Fix any visual regressions introduced during previous phases. Verify all animations have `prefers-reduced-motion` fallbacks. Spot-check all 5 locales for i18n completeness. Confirm JSON-LD structured data is valid (Google Rich Results Test). Final accessibility audit — keyboard nav, ARIA, contrast ratios on all new components. Use `/design-review` for iterative visual QA with before/after screenshots. Use `/browse` for headless browser verification across breakpoints. Use `/qa` for systematic bug finding. Use `/benchmark` for final performance regression check.
 
 
 ### Success Criteria
@@ -748,6 +748,14 @@ External skills augment the GSD workflow at specific points. Use these during `/
 | `playwright-best-practices` | When writing Playwright E2E tests. Provides Currents.dev best practices for test structure, selectors, and reliability. | Phase 1 (E2E foundation), Phase 3 (map E2E), Phase 7 (final E2E pass) |
 | `playwright-cli` | When running or debugging Playwright tests via CLI. Microsoft's official CLI workflow. | Phase 1 (E2E setup), any phase with E2E test work |
 | `/improve-architecture` | When codebase complexity reveals shallow modules or repeated patterns. Produces an RFC as a GitHub issue. | After Phase 4 (shared product patterns across cruises/tours), after Phase 8 (content type patterns) |
+| `/design-consultation` | When establishing or revising design system direction (aesthetic, typography, color, layout, motion). | Phase 7 (hero creative direction) |
+| `/design-shotgun` | When exploring multiple design variants before committing. Generates parallel options for comparison. | Phase 7 (hero design exploration) |
+| `/plan-design-review` | During plan review to rate design dimensions 0-10 and identify improvement targets. | Phase 7 (plan review before build) |
+| `/design-review` | After implementation. Designer's eye QA — finds visual issues and iteratively fixes them with before/after evidence. | Phase 7 (7.3 final visual QA) |
+| `/browse` | Headless browser for visual verification, responsive testing, and screenshot-based QA across pages and breakpoints. | Phase 7 (7.3 cross-page verification) |
+| `/benchmark` | Performance regression detection. Baselines for page load times, Core Web Vitals, and resource sizes. | Phase 7 (7.2 hero perf, 7.3 final perf check) |
+| `/qa` | Systematic QA testing — finds bugs, then iteratively fixes with atomic commits. | Phase 7 (7.3 pre-launch QA) |
+| `/autoplan` | CEO + design + eng review pipeline. Stress-tests plans from multiple angles. | Phase 7 (plan review before execution) |
 
 ### Impeccable Skills (`impeccable` plugin)
 
@@ -771,13 +779,20 @@ The recommended skill sequence during each phase:
 ```
 Discussion:    /grill-me -> /write-prd -> /prd-to-issues
 Planning:      /gsd:plan-phase (uses /plan internally)
+Plan review:   /autoplan or /plan-design-review (stress-test from CEO/Design/Eng angles)
 Before build:  /impeccable:critique (evaluate current state)
+               /design-consultation (design system direction, if needed)
+               /design-shotgun (explore design variants for key components)
 Execution:     /gsd:execute-phase (uses /tdd where applicable)
                /impeccable:frontend-design (new components)
 After build:   /impeccable:normalize -> /impeccable:adapt -> /impeccable:polish
                /impeccable:clarify (copy review)
                /impeccable:harden (edge cases)
-Phase end:     /impeccable:audit (comprehensive check on final phase only)
+               /design-review (visual QA with iterative fixes)
+               /browse (headless cross-page/breakpoint verification)
+Phase end:     /qa (systematic bug finding + fixing)
+               /benchmark (performance regression check)
+               /impeccable:audit (comprehensive check on final phase only)
 Architecture:  /improve-architecture (when patterns emerge across phases)
 ```
 
