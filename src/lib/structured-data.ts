@@ -206,9 +206,21 @@ export function generateArticleJsonLd(options: {
   dateModified?: string
   authorName: string
   imageUrl?: string
+  articleSection?: string
+  authorSameAs?: string[]
 }) {
-  const { title, description, url, locale, datePublished, dateModified, authorName, imageUrl } =
-    options
+  const {
+    title,
+    description,
+    url,
+    locale,
+    datePublished,
+    dateModified,
+    authorName,
+    imageUrl,
+    articleSection,
+    authorSameAs,
+  } = options
   return {
     "@type": "Article",
     "@id": `${url}/#article`,
@@ -218,7 +230,12 @@ export function generateArticleJsonLd(options: {
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
     ...(imageUrl ? { image: imageUrl } : {}),
-    author: { "@type": "Person", name: authorName },
+    ...(articleSection ? { articleSection } : {}),
+    author: {
+      "@type": "Person",
+      name: authorName,
+      ...(authorSameAs && authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
+    },
     publisher: {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,

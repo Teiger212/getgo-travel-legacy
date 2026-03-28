@@ -1,5 +1,6 @@
 import type {
   BLOG_POST_BY_SLUG_QUERY_RESULT,
+  BLOG_POSTS_QUERY_RESULT,
   CRUISE_BY_SLUG_QUERY_RESULT,
   FEATURED_TESTIMONIALS_QUERY_RESULT,
   SITE_SETTINGS_QUERY_RESULT,
@@ -17,8 +18,11 @@ export type SanityCruise = Extract<
 
 export type SanityTour = Extract<NonNullable<TOUR_BY_SLUG_QUERY_RESULT>, { description: unknown }>
 
-// Blog posts don't use coalesce unions, just nullable
-export type SanityBlogPost = NonNullable<BLOG_POST_BY_SLUG_QUERY_RESULT>
+// Blog posts use coalesce unions — extract the branch with translated fields (has seo field)
+export type SanityBlogPost = Extract<NonNullable<BLOG_POST_BY_SLUG_QUERY_RESULT>, { seo: unknown }>
+
+// Blog list item type (from BLOG_POSTS_QUERY) — extract the branch with translated fields (has readTime field)
+export type SanityBlogPostListItem = Extract<BLOG_POSTS_QUERY_RESULT[number], { readTime: unknown }>
 
 export type SanityTeamMember = Extract<
   TEAM_MEMBERS_QUERY_RESULT[number],

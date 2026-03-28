@@ -84,33 +84,51 @@ export const CRUISE_SLUGS_QUERY = defineQuery(
 )
 
 // ---------------------------------------------------------------------------
-// Blog — still per-locale (deferred for parent+child migration)
-// Author dereferencing joins through teamMemberTranslation for name/role/bio
+// Blog — parent (blogPost) + child (blogPostTranslation)
 // ---------------------------------------------------------------------------
 
 export const BLOG_POSTS_QUERY =
-  defineQuery(`*[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {
-  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
-  "authorName": coalesce(
-    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,
-    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name
+  defineQuery(`*[_type == "blogPost"] | order(featured desc, publishedAt desc) {
+  _id, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,
+  publishedAt, category, featured,
+  "author": author->{
+    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,
+    "sameAs": socialLinks[].url
+  },
+  ...coalesce(
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, readTime },
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, readTime },
+    { "title": internalName }
   )
 }`)
 
 export const BLOG_POST_BY_SLUG_QUERY =
-  defineQuery(`*[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {
-  _id, _updatedAt, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,
-  body, seo,
-  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,
+  defineQuery(`*[_type == "blogPost" && slug.current == $slug][0] {
+  _id, _updatedAt, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,
+  publishedAt, category, featured,
+  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
     ...coalesce(
-      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },
-      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },
+      { "name": internalName }
     )
-  }
+  },
+  "author": author->{
+    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,
+    bio, credentials,
+    "sameAs": socialLinks[].url
+  },
+  ...coalesce(
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, body, readTime, seo },
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, body, readTime, seo },
+    { "title": internalName }
+  )
 }`)
 
 export const BLOG_SLUGS_QUERY = defineQuery(
-  `*[_type == "blogPost"] { "slug": slug.current, language, _updatedAt }`,
+  `*[_type == "blogPost"] { "slug": slug.current, _updatedAt }`,
 )
 
 // ---------------------------------------------------------------------------

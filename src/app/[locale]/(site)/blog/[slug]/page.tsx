@@ -47,13 +47,8 @@ export async function generateMetadata({
       ? urlFor(post.featuredImage).width(1200).height(630).url()
       : `${BASE_URL}/images/og-blog.jpg`
 
-  const title =
-    post?.seo?.metaTitle ||
-    (post ? post.title : "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us")
-  const description =
-    post?.seo?.metaDescription ||
-    post?.excerpt ||
-    "The honest first-timer's guide to Ha Long Bay — choosing the right cruise, what to pack, avoiding scams, and making the most of your time on the water."
+  const title = post?.seo?.metaTitle || (post ? post.title : "Travel Journal — GetGo Travel")
+  const description = post?.seo?.metaDescription || post?.excerpt || ""
 
   return {
     title,
@@ -96,28 +91,33 @@ export default async function BlogPostPage({
 
   if (!post) notFound()
 
-  // Narrow the author union to the full branch (with name/role/bio)
-  const author = post.author && "name" in post.author ? post.author : null
+  const typedPost = post as SanityBlogPost
+  const author = typedPost.author ?? null
 
-  // Determine display values — Sanity data with fallback to hardcoded
-  const title = post.title || "First Time in Ha Long Bay? Here Is What We Wish Someone Had Told Us"
-  const category = post.category || "Travel Guide"
-  const authorName = author?.name || "Linh Nguyen"
-  const authorBio =
-    author?.bio ||
-    "Founder & Lead Travel Specialist at GetGo Travel. Born in Quang Ninh province and still happiest on the water."
-  const date = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
+  const title = typedPost.title
+  const category = typedPost.category
+  const categoryLabel = category
+    ? (() => {
+        try {
+          return t(`categories.${category}` as Parameters<typeof t>[0])
+        } catch {
+          return category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+        }
+      })()
+    : null
+
+  const date = typedPost.publishedAt
+    ? new Date(typedPost.publishedAt).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
       })
-    : "February 28, 2026"
-  const readTime = post.readTime || "8 min read"
+    : null
+  const readTime = typedPost.readTime ?? null
 
   const imageUrl =
-    isSanityConfigured && post.featuredImage
-      ? urlFor(post.featuredImage).width(1200).height(630).url()
+    isSanityConfigured && typedPost.featuredImage
+      ? urlFor(typedPost.featuredImage).width(1200).height(630).url()
       : null
 
   return (
@@ -126,17 +126,19 @@ export default async function BlogPostPage({
         <JsonLdScript
           data={buildJsonLdGraph(
             generateArticleJsonLd({
-              title: post.title,
-              description: post.excerpt ?? undefined,
+              title: typedPost.title,
+              description: typedPost.excerpt ?? undefined,
               url:
                 locale === "en"
-                  ? `${BASE_URL}/blog/${post.slug}`
-                  : `${BASE_URL}/${locale}/blog/${post.slug}`,
+                  ? `${BASE_URL}/blog/${typedPost.slug}`
+                  : `${BASE_URL}/${locale}/blog/${typedPost.slug}`,
               locale,
-              datePublished: post.publishedAt ?? undefined,
-              dateModified: post._updatedAt,
+              datePublished: typedPost.publishedAt ?? undefined,
+              dateModified: typedPost._updatedAt,
               authorName: author?.name ?? "GetGo Travel",
               imageUrl: imageUrl ?? undefined,
+              articleSection: typedPost.category ?? undefined,
+              authorSameAs: (author?.sameAs?.filter(Boolean) as string[]) ?? undefined,
             }),
           )}
           scriptKey="graph"
@@ -155,38 +157,47 @@ export default async function BlogPostPage({
         {/* Article Header */}
         <FadeIn direction="up">
           <header className="mt-8">
-            <Badge variant="secondary">{category}</Badge>
+            {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {title}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <User className="size-4" />
-                {authorName}
-              </span>
-              <span className="flex items-center gap-1">
-                <Calendar className="size-4" />
-                {date}
-              </span>
-              <span className="flex items-center gap-1">
-                <Clock className="size-4" />
-                {readTime}
-              </span>
+              {author?.name && (
+                <span className="flex items-center gap-1">
+                  <User className="size-4" />
+                  {author.name}
+                </span>
+              )}
+              {date && (
+                <span className="flex items-center gap-1">
+                  <Calendar className="size-4" />
+                  {date}
+                </span>
+              )}
+              {readTime && (
+                <span className="flex items-center gap-1">
+                  <Clock className="size-4" />
+                  {readTime}
+                </span>
+              )}
             </div>
           </header>
 
           {/* Featured Image */}
-          {post.featuredImage ? (
+          {typedPost.featuredImage ? (
             <div className="mt-8 aspect-video relative rounded-xl overflow-hidden">
               <Image
-                src={urlFor(post.featuredImage).width(800).height(450).url()}
-                alt={post.featuredImage?.alt || title}
+                src={urlFor(typedPost.featuredImage).width(800).height(450).url()}
+                alt={typedPost.featuredImage?.alt || title}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 768px"
                 priority
-                {...(post.featuredImageLqip
-                  ? { placeholder: "blur" as const, blurDataURL: post.featuredImageLqip }
+                {...(typedPost.featuredImageLqip
+                  ? {
+                      placeholder: "blur" as const,
+                      blurDataURL: typedPost.featuredImageLqip as string,
+                    }
                   : {})}
               />
             </div>
@@ -199,9 +210,9 @@ export default async function BlogPostPage({
 
         {/* Article Body */}
         <FadeIn delay={0.2}>
-          {post.body ? (
+          {typedPost.body ? (
             <div className="mt-10">
-              <PortableText value={post.body} />
+              <PortableText value={typedPost.body} />
             </div>
           ) : (
             <p className="mt-10 text-muted-foreground">{t("noContent")}</p>
@@ -211,30 +222,44 @@ export default async function BlogPostPage({
         <Separator className="my-10" />
 
         {/* Author */}
-        <div className="flex items-start gap-4">
-          {author?.photo ? (
-            <div className="size-12 shrink-0 rounded-full overflow-hidden relative">
-              <Image
-                src={urlFor(author.photo).width(96).height(96).url()}
-                alt={authorName}
-                fill
-                className="object-cover"
-                sizes="48px"
-                {...(author.photoLqip
-                  ? { placeholder: "blur" as const, blurDataURL: author.photoLqip }
-                  : {})}
-              />
+        {author && (
+          <div className="flex items-start gap-4">
+            {author.photo ? (
+              <div className="size-12 shrink-0 rounded-full overflow-hidden relative">
+                <Image
+                  src={urlFor(author.photo).width(96).height(96).url()}
+                  alt={author.name}
+                  fill
+                  className="object-cover"
+                  sizes="48px"
+                  {...(author.photoLqip
+                    ? { placeholder: "blur" as const, blurDataURL: author.photoLqip as string }
+                    : {})}
+                />
+              </div>
+            ) : (
+              <div className="size-12 shrink-0 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
+                {tc("photo")}
+              </div>
+            )}
+            <div>
+              <p className="font-semibold text-foreground">{author.name}</p>
+              {author.bio && <p className="text-sm text-muted-foreground">{author.bio}</p>}
+              {author.credentials && author.credentials.length > 0 && (
+                <ul className="mt-1 flex flex-wrap gap-1">
+                  {author.credentials.map((cred) => (
+                    <li
+                      key={cred}
+                      className="text-xs text-muted-foreground bg-neutral-100 rounded px-2 py-0.5"
+                    >
+                      {cred}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          ) : (
-            <div className="size-12 shrink-0 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
-              {tc("photo")}
-            </div>
-          )}
-          <div>
-            <p className="font-semibold text-foreground">{authorName}</p>
-            <p className="text-sm text-muted-foreground">{authorBio}</p>
           </div>
-        </div>
+        )}
 
         <Separator className="my-10" />
 

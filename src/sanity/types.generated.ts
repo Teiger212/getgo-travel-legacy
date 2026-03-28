@@ -820,80 +820,150 @@ export type CRUISE_SLUGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: BLOG_POSTS_QUERY
-// Query: *[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,  "authorName": coalesce(    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name  )}
-export type BLOG_POSTS_QUERY_RESULT = Array<{
-  _id: string
-  title: null
-  slug: string
-  excerpt: null
-  featuredImage: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: "image"
-  } | null
-  featuredImageLqip: string | null
-  publishedAt: string | null
-  readTime: null
-  category:
-    | "cruise-reviews"
-    | "culture-history"
-    | "destination-guides"
-    | "food-drink"
-    | "planning-logistics"
-    | "travel-tips"
-    | null
-  authorName: string | null
-}>
+// Query: *[_type == "blogPost"] | order(featured desc, publishedAt desc) {  _id, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,  publishedAt, category, featured,  "author": author->{    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,    "sameAs": socialLinks[].url  },  ...coalesce(    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, readTime },    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, readTime },    { "title": internalName }  )}
+export type BLOG_POSTS_QUERY_RESULT = Array<
+  | {
+      _id: string
+      slug: string
+      featuredImage: {
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        _type: "image"
+      } | null
+      featuredImageLqip: string | null
+      publishedAt: string | null
+      category:
+        | "cruise-reviews"
+        | "culture-history"
+        | "destination-guides"
+        | "food-drink"
+        | "planning-logistics"
+        | "travel-tips"
+        | null
+      featured: boolean | null
+      author: {
+        name: string
+        slug: string
+        photo: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt?: string
+          _type: "image"
+        } | null
+        photoLqip: string | null
+        sameAs: Array<string | null> | null
+      } | null
+      title: string
+      excerpt: string | null
+      readTime: string | null
+    }
+  | {
+      _id: string
+      slug: string
+      featuredImage: {
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        _type: "image"
+      } | null
+      featuredImageLqip: string | null
+      publishedAt: string | null
+      category:
+        | "cruise-reviews"
+        | "culture-history"
+        | "destination-guides"
+        | "food-drink"
+        | "planning-logistics"
+        | "travel-tips"
+        | null
+      featured: boolean | null
+      author: {
+        name: string
+        slug: string
+        photo: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt?: string
+          _type: "image"
+        } | null
+        photoLqip: string | null
+        sameAs: Array<string | null> | null
+      } | null
+      title: string
+    }
+>
 
 // Source: src/sanity/lib/queries.ts
 // Variable: BLOG_POST_BY_SLUG_QUERY
-// Query: *[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {  _id, _updatedAt, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,  body, seo,  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,    ...coalesce(      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }    )  }}
-export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
-  _id: string
-  _updatedAt: string
-  title: null
-  slug: string
-  excerpt: null
-  featuredImage: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: "image"
-  } | null
-  featuredImageLqip: string | null
-  publishedAt: string | null
-  readTime: null
-  category:
-    | "cruise-reviews"
-    | "culture-history"
-    | "destination-guides"
-    | "food-drink"
-    | "planning-logistics"
-    | "travel-tips"
-    | null
-  body: null
-  seo: null
-  author:
-    | {
-        photo: {
-          asset?: SanityImageAssetReference
-          media?: unknown
-          hotspot?: SanityImageHotspot
-          crop?: SanityImageCrop
-          alt?: string
-          _type: "image"
-        } | null
-        photoLqip: string | null
+// Query: *[_type == "blogPost" && slug.current == $slug][0] {  _id, _updatedAt, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,  publishedAt, category, featured,  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,    ...coalesce(      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },      { "name": internalName }    )  },  "author": author->{    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,    bio, credentials,    "sameAs": socialLinks[].url  },  ...coalesce(    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, body, readTime, seo },    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, body, readTime, seo },    { "title": internalName }  )}
+export type BLOG_POST_BY_SLUG_QUERY_RESULT =
+  | {
+      _id: string
+      _updatedAt: string
+      slug: string
+      featuredImage: {
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        _type: "image"
+      } | null
+      featuredImageLqip: string | null
+      publishedAt: string | null
+      category:
+        | "cruise-reviews"
+        | "culture-history"
+        | "destination-guides"
+        | "food-drink"
+        | "planning-logistics"
+        | "travel-tips"
+        | null
+      featured: boolean | null
+      relatedProducts: Array<
+        | {
+            _type: "cruise"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+            description: string | null
+          }
+        | {
+            _type: "cruise"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+          }
+        | {
+            _type: "tour"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+            description: string | null
+          }
+        | {
+            _type: "tour"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+          }
+      > | null
+      author: {
         name: string
-        role: string | null
-        bio: string | null
-      }
-    | {
+        slug: string
         photo: {
           asset?: SanityImageAssetReference
           media?: unknown
@@ -903,16 +973,99 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
           _type: "image"
         } | null
         photoLqip: string | null
-      }
-    | null
-} | null
+        bio: string | null
+        credentials: Array<string> | null
+        sameAs: Array<string | null> | null
+      } | null
+      title: string
+      excerpt: string | null
+      body: BlockContent | null
+      readTime: string | null
+      seo: {
+        metaTitle?: string
+        metaDescription?: string
+      } | null
+    }
+  | {
+      _id: string
+      _updatedAt: string
+      slug: string
+      featuredImage: {
+        asset?: SanityImageAssetReference
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        _type: "image"
+      } | null
+      featuredImageLqip: string | null
+      publishedAt: string | null
+      category:
+        | "cruise-reviews"
+        | "culture-history"
+        | "destination-guides"
+        | "food-drink"
+        | "planning-logistics"
+        | "travel-tips"
+        | null
+      featured: boolean | null
+      relatedProducts: Array<
+        | {
+            _type: "cruise"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+            description: string | null
+          }
+        | {
+            _type: "cruise"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+          }
+        | {
+            _type: "tour"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+            description: string | null
+          }
+        | {
+            _type: "tour"
+            slug: string
+            mainImage: MainImage | null
+            lqip: string | null
+            name: string
+          }
+      > | null
+      author: {
+        name: string
+        slug: string
+        photo: {
+          asset?: SanityImageAssetReference
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt?: string
+          _type: "image"
+        } | null
+        photoLqip: string | null
+        bio: string | null
+        credentials: Array<string> | null
+        sameAs: Array<string | null> | null
+      } | null
+      title: string
+    }
+  | null
 
 // Source: src/sanity/lib/queries.ts
 // Variable: BLOG_SLUGS_QUERY
-// Query: *[_type == "blogPost"] { "slug": slug.current, language, _updatedAt }
+// Query: *[_type == "blogPost"] { "slug": slug.current, _updatedAt }
 export type BLOG_SLUGS_QUERY_RESULT = Array<{
   slug: string
-  language: null
   _updatedAt: string
 }>
 
@@ -1397,9 +1550,9 @@ declare module "@sanity/client" {
     '*[_type == "cruise" && featured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  location, durationNights, price, rating, reviewCount,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, highlights, bestFor },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, highlights, bestFor },\n    { "name": internalName }\n  )\n}': FEATURED_CRUISES_QUERY_RESULT
     '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {\n      name, description, duration, badge, guests, highlights, fullDescription,\n      itinerary[]{ title, description, activities },\n      bookingFeatures,\n      includes, excludes, bestFor,\n      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n    },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {\n      name, description, duration, badge, guests, highlights, fullDescription,\n      itinerary[]{ title, description, activities },\n      bookingFeatures,\n      includes, excludes, bestFor,\n      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n    }\n  )\n}': CRUISE_BY_SLUG_QUERY_RESULT
     '*[_type == "cruise"] { "slug": slug.current, _updatedAt }': CRUISE_SLUGS_QUERY_RESULT
-    '*[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {\n  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  "authorName": coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name\n  )\n}': BLOG_POSTS_QUERY_RESULT
-    '*[_type == "blogPost" && slug.current == $slug && (language == $language || (!defined(language) && $language == "en"))][0] {\n  _id, _updatedAt, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,\n  body, seo,\n  "author": author->{ photo, "photoLqip": photo.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n      *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n    )\n  }\n}': BLOG_POST_BY_SLUG_QUERY_RESULT
-    '*[_type == "blogPost"] { "slug": slug.current, language, _updatedAt }': BLOG_SLUGS_QUERY_RESULT
+    '*[_type == "blogPost"] | order(featured desc, publishedAt desc) {\n  _id, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,\n  publishedAt, category, featured,\n  "author": author->{\n    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,\n    "sameAs": socialLinks[].url\n  },\n  ...coalesce(\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, readTime },\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, readTime },\n    { "title": internalName }\n  )\n}': BLOG_POSTS_QUERY_RESULT
+    '*[_type == "blogPost" && slug.current == $slug][0] {\n  _id, _updatedAt, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,\n  publishedAt, category, featured,\n  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },\n      { "name": internalName }\n    )\n  },\n  "author": author->{\n    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,\n    bio, credentials,\n    "sameAs": socialLinks[].url\n  },\n  ...coalesce(\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, body, readTime, seo },\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, body, readTime, seo },\n    { "title": internalName }\n  )\n}': BLOG_POST_BY_SLUG_QUERY_RESULT
+    '*[_type == "blogPost"] { "slug": slug.current, _updatedAt }': BLOG_SLUGS_QUERY_RESULT
     '*[_type == "teamMember"] | order(order asc, internalName asc) {\n  _id, photo, "photoLqip": photo.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n  )\n}': TEAM_MEMBERS_QUERY_RESULT
     '*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {\n  _id, location, rating,\n  ...coalesce(\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text }\n  )\n}': FEATURED_TESTIMONIALS_QUERY_RESULT
     '*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, region, groupSize,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, duration, badge, highlights, bestFor },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, duration, badge, highlights, bestFor },\n    { "name": internalName }\n  )\n}': TOURS_QUERY_RESULT
