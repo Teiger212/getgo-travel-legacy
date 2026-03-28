@@ -14,6 +14,12 @@
 
 export declare const internalGroqTypeReferenceTo: unique symbol
 
+type ArrayOf<T> = Array<
+  T & {
+    _key: string
+  }
+>
+
 // Source: schema.json
 export type SanityImageAssetReference = {
   _ref: string
@@ -305,35 +311,6 @@ export type TeamMemberTranslation = {
   bio?: string
 }
 
-export type BlogPost = {
-  _id: string
-  _type: "blogPost"
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  language: "en" | "vi" | "zh" | "ko" | "ja"
-  title: string
-  slug: Slug
-  excerpt?: string
-  featuredImage?: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: "image"
-  }
-  publishedAt?: string
-  readTime?: string
-  category?: "Travel Tips" | "Guides" | "News" | "Culture"
-  body?: BlockContent
-  author?: TeamMemberReference
-  seo?: {
-    metaTitle?: string
-    metaDescription?: string
-  }
-}
-
 export type TeamMember = {
   _id: string
   _type: "teamMember"
@@ -352,11 +329,98 @@ export type TeamMember = {
   order?: number
 }
 
+export type BlogPostReference = {
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "blogPost"
+}
+
+export type BlogPostTranslation = {
+  _id: string
+  _type: "blogPostTranslation"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  blogPost: BlogPostReference
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  title: string
+  excerpt?: string
+  body?: BlockContent
+  readTime?: string
+  seo?: {
+    metaTitle?: string
+    metaDescription?: string
+  }
+}
+
+export type BlogAuthorReference = {
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "blogAuthor"
+}
+
 export type CruiseReference = {
   _ref: string
   _type: "reference"
   _weak?: boolean
   [internalGroqTypeReferenceTo]?: "cruise"
+}
+
+export type BlogPost = {
+  _id: string
+  _type: "blogPost"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  internalName: string
+  slug: Slug
+  author?: BlogAuthorReference
+  category?:
+    | "travel-tips"
+    | "destination-guides"
+    | "cruise-reviews"
+    | "culture-history"
+    | "food-drink"
+    | "planning-logistics"
+  publishedAt?: string
+  featured?: boolean
+  relatedProducts?: ArrayOf<TourReference | CruiseReference>
+  featuredImage?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: "image"
+  }
+}
+
+export type BlogAuthor = {
+  _id: string
+  _type: "blogAuthor"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name: string
+  slug: Slug
+  photo?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: "image"
+  }
+  bio?: string
+  credentials?: Array<string>
+  socialLinks?: Array<{
+    platform?: "instagram" | "threads" | "facebook" | "tiktok" | "youtube" | "website"
+    url?: string
+    _key: string
+  }>
+  isContributor?: boolean
 }
 
 export type CruiseTranslation = {
@@ -554,9 +618,13 @@ export type AllSanitySchemaTypes =
   | Testimonial
   | TeamMemberReference
   | TeamMemberTranslation
-  | BlogPost
   | TeamMember
+  | BlogPostReference
+  | BlogPostTranslation
+  | BlogAuthorReference
   | CruiseReference
+  | BlogPost
+  | BlogAuthor
   | CruiseTranslation
   | Cruise
   | SanityImagePaletteSwatch
@@ -755,9 +823,9 @@ export type CRUISE_SLUGS_QUERY_RESULT = Array<{
 // Query: *[_type == "blogPost" && (language == $language || (!defined(language) && $language == "en"))] | order(publishedAt desc) {  _id, title, "slug": slug.current, excerpt, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip, publishedAt, readTime, category,  "authorName": coalesce(    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == $language][0].name,    *[_type == "teamMemberTranslation" && teamMember._ref == ^.author._ref && language == "en"][0].name  )}
 export type BLOG_POSTS_QUERY_RESULT = Array<{
   _id: string
-  title: string
+  title: null
   slug: string
-  excerpt: string | null
+  excerpt: null
   featuredImage: {
     asset?: SanityImageAssetReference
     media?: unknown
@@ -768,8 +836,15 @@ export type BLOG_POSTS_QUERY_RESULT = Array<{
   } | null
   featuredImageLqip: string | null
   publishedAt: string | null
-  readTime: string | null
-  category: "Culture" | "Guides" | "News" | "Travel Tips" | null
+  readTime: null
+  category:
+    | "cruise-reviews"
+    | "culture-history"
+    | "destination-guides"
+    | "food-drink"
+    | "planning-logistics"
+    | "travel-tips"
+    | null
   authorName: string | null
 }>
 
@@ -779,9 +854,9 @@ export type BLOG_POSTS_QUERY_RESULT = Array<{
 export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
   _id: string
   _updatedAt: string
-  title: string
+  title: null
   slug: string
-  excerpt: string | null
+  excerpt: null
   featuredImage: {
     asset?: SanityImageAssetReference
     media?: unknown
@@ -792,13 +867,17 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
   } | null
   featuredImageLqip: string | null
   publishedAt: string | null
-  readTime: string | null
-  category: "Culture" | "Guides" | "News" | "Travel Tips" | null
-  body: BlockContent | null
-  seo: {
-    metaTitle?: string
-    metaDescription?: string
-  } | null
+  readTime: null
+  category:
+    | "cruise-reviews"
+    | "culture-history"
+    | "destination-guides"
+    | "food-drink"
+    | "planning-logistics"
+    | "travel-tips"
+    | null
+  body: null
+  seo: null
   author:
     | {
         photo: {
@@ -833,7 +912,7 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT = {
 // Query: *[_type == "blogPost"] { "slug": slug.current, language, _updatedAt }
 export type BLOG_SLUGS_QUERY_RESULT = Array<{
   slug: string
-  language: "en" | "ja" | "ko" | "vi" | "zh"
+  language: null
   _updatedAt: string
 }>
 

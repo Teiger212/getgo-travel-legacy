@@ -1,11 +1,11 @@
 "use client"
 
+import { viVNLocale } from "@sanity/locale-vi-vn"
+import { visionTool } from "@sanity/vision"
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
-import { visionTool } from "@sanity/vision"
-import { viVNLocale } from "@sanity/locale-vi-vn"
+import { dataset, projectId } from "./src/sanity/env"
 import { schemaTypes } from "./src/sanity/schemas/index"
-import { projectId, dataset } from "./src/sanity/env"
 
 const LANGUAGES = [
   { id: "en", title: "🇬🇧 English" },
@@ -15,16 +15,18 @@ const LANGUAGES = [
   { id: "ja", title: "🇯🇵 日本語" },
 ]
 
-// Content types still using per-locale documents (not yet migrated to parent+child)
-// TODO: blogPost deferred for parent+child migration (see 260322-h7m CONTEXT.md)
-const LOCALIZED_TYPES = [
-  { type: "blogPost", title: "Blog Posts", icon: "📝" },
-]
+// (All content types now use parent+child pattern — no more per-locale document types)
 
 // Helper: create a parent+child drill-down structure for a given type
 function parentChildStructure(
   S: any,
-  { parentType, parentTitle, icon, childType, childRefField }: {
+  {
+    parentType,
+    parentTitle,
+    icon,
+    childType,
+    childRefField,
+  }: {
     parentType: string
     parentTitle: string
     icon: string
@@ -55,12 +57,14 @@ function parentChildStructure(
                     S.documentList()
                       .title(`Translation — ${lang.title}`)
                       .schemaType(childType)
-                      .filter(`_type == "${childType}" && ${childRefField}._ref == $docId && language == $language`)
-                      .params({ docId, language: lang.id })
-                  )
+                      .filter(
+                        `_type == "${childType}" && ${childRefField}._ref == $docId && language == $language`,
+                      )
+                      .params({ docId, language: lang.id }),
+                  ),
               ),
-            ])
-        )
+            ]),
+        ),
     )
 }
 
@@ -92,41 +96,52 @@ export default defineConfig({
                         .child(
                           S.document()
                             .schemaType("siteSettings")
-                            .documentId(`siteSettings-${lang.id}`)
-                        )
-                    )
-                  )
+                            .documentId(`siteSettings-${lang.id}`),
+                        ),
+                    ),
+                  ),
               ),
             S.divider(),
-            // Localized types still using per-locale docs
-            ...LOCALIZED_TYPES.map(({ type, title, icon }) =>
-              S.listItem()
-                .title(`${icon} ${title}`)
-                .id(type)
-                .child(
-                  S.list()
-                    .title(`${title} by Language`)
-                    .items(
-                      LANGUAGES.map((lang) =>
-                        S.listItem()
-                          .title(lang.title)
-                          .id(`${type}-${lang.id}`)
-                          .child(
-                            S.documentList()
-                              .title(`${title} — ${lang.title}`)
-                              .schemaType(type)
-                              .filter('_type == $type && language == $language')
-                              .params({ type, language: lang.id })
-                          )
-                      )
-                    )
-                )
-            ),
             // Parent+child types
-            parentChildStructure(S, { parentType: "cruise", parentTitle: "Cruises", icon: "🚢", childType: "cruiseTranslation", childRefField: "cruise" }),
-            parentChildStructure(S, { parentType: "tour", parentTitle: "Tours", icon: "🗺️", childType: "tourTranslation", childRefField: "tour" }),
-            parentChildStructure(S, { parentType: "teamMember", parentTitle: "Team Members", icon: "👥", childType: "teamMemberTranslation", childRefField: "teamMember" }),
-            parentChildStructure(S, { parentType: "testimonial", parentTitle: "Testimonials", icon: "⭐", childType: "testimonialTranslation", childRefField: "testimonial" }),
+            S.listItem()
+              .title("✍️ Authors")
+              .id("blogAuthor")
+              .child(S.documentTypeList("blogAuthor").title("Authors")),
+            parentChildStructure(S, {
+              parentType: "blogPost",
+              parentTitle: "Blog Posts",
+              icon: "📝",
+              childType: "blogPostTranslation",
+              childRefField: "blogPost",
+            }),
+            parentChildStructure(S, {
+              parentType: "cruise",
+              parentTitle: "Cruises",
+              icon: "🚢",
+              childType: "cruiseTranslation",
+              childRefField: "cruise",
+            }),
+            parentChildStructure(S, {
+              parentType: "tour",
+              parentTitle: "Tours",
+              icon: "🗺️",
+              childType: "tourTranslation",
+              childRefField: "tour",
+            }),
+            parentChildStructure(S, {
+              parentType: "teamMember",
+              parentTitle: "Team Members",
+              icon: "👥",
+              childType: "teamMemberTranslation",
+              childRefField: "teamMember",
+            }),
+            parentChildStructure(S, {
+              parentType: "testimonial",
+              parentTitle: "Testimonials",
+              icon: "⭐",
+              childType: "testimonialTranslation",
+              childRefField: "testimonial",
+            }),
           ]),
     }),
     visionTool({ defaultApiVersion: "2024-01-01" }),
