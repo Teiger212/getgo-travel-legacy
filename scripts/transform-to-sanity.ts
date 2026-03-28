@@ -434,13 +434,28 @@ function transformCruises(cruises: ScrapedCruise[]): SanityDoc[] {
     const cruiseId = `imported-cruise-${slug}`
     const translationId = `imported-cruiseTranslation-${slug}-en`
 
-    // Parse durationNights from duration string, e.g. "2 Days / 1 Night" -> 1
+    // Derive durationNights from itinerary data
     let durationNights: number | undefined
-    if (cruise.duration) {
+    let derivedDuration: string | undefined
+    const firstItinerary = cruise.itineraries?.[0]
+    if (firstItinerary) {
+      // Parse from itinerary name (e.g. "7 days 6 nights")
+      const nightMatch = firstItinerary.name?.match(/(\d+)\s*night/i)
+      const dayMatch = firstItinerary.name?.match(/(\d+)\s*day/i)
+      if (nightMatch) {
+        durationNights = Number.parseInt(nightMatch[1], 10)
+      } else if (firstItinerary.days?.length) {
+        durationNights = Math.max(firstItinerary.days.length - 1, 1)
+      }
+      if (dayMatch && nightMatch) {
+        derivedDuration = `${dayMatch[1]} Days / ${nightMatch[1]} ${durationNights === 1 ? "Night" : "Nights"}`
+      }
+    } else if (cruise.duration) {
       const match = cruise.duration.match(/(\d+)\s*Night/i)
       if (match) {
         durationNights = Number.parseInt(match[1], 10)
       }
+      derivedDuration = cruise.duration
     }
 
     // Parent document
@@ -468,7 +483,7 @@ function transformCruises(cruises: ScrapedCruise[]): SanityDoc[] {
       language: "en",
       name: normalizeContent(cruise.name),
       description: normalizeContent(cruise.description),
-      duration: cruise.duration ?? undefined,
+      duration: derivedDuration ?? cruise.duration ?? undefined,
       guests: cruise.guests ?? undefined,
     }
 
