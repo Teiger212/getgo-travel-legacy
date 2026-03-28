@@ -23,6 +23,11 @@ export async function sendContactEmail(data: ContactFormData) {
     return { success: false as const, error: "Invalid form data" }
   }
 
+  if (!process.env.RESEND_API_KEY) {
+    console.error("RESEND_API_KEY is not configured")
+    return { success: false as const, error: "Email service is not configured" }
+  }
+
   const name = escapeHtml(parsed.data.name)
   const email = escapeHtml(parsed.data.email)
   const phone = escapeHtml(parsed.data.phone || "Not provided")
