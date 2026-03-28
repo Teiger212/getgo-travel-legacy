@@ -1,4 +1,4 @@
-import type { BaseProduct, SanityCruise, SanityTour } from "@/sanity/types"
+import type { BaseProduct, SanityCruise, SanityImage, SanityTour } from "@/sanity/types"
 
 export function sanityCruiseToProduct(cruise: SanityCruise): BaseProduct {
   return {
@@ -7,7 +7,7 @@ export function sanityCruiseToProduct(cruise: SanityCruise): BaseProduct {
     slug: cruise.slug,
     name: cruise.name,
     description: cruise.description,
-    image: cruise.mainImage,
+    image: cruise.mainImage as SanityImage | null,
     rating: cruise.rating,
     reviewCount: cruise.reviewCount,
     featured: cruise.featured,
@@ -24,7 +24,7 @@ export function sanityTourToProduct(tour: SanityTour): BaseProduct {
     slug: tour.slug,
     name: tour.name,
     description: tour.description,
-    image: tour.mainImage,
+    image: tour.mainImage as SanityImage | null,
     lqip: tour.lqip,
     rating: tour.rating,
     reviewCount: tour.reviewCount,

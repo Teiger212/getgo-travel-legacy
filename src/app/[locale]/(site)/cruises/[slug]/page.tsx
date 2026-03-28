@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
-import { FadeIn } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
 import { BookingStub } from "@/components/cruise/booking-stub"
 import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
@@ -24,14 +24,15 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { routing } from "@/i18n/routing"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { generateTourProductJsonLd } from "@/lib/structured-data"
+import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { getCachedCruise, sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
@@ -55,7 +56,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const cruise = await getCachedCruise(slug, locale)
+  const cruise = await getCachedCruiseMeta(slug, locale)
 
   const path = `/cruises/${slug}`
   const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
@@ -90,8 +91,8 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
-      type: "website",
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      type: "article",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
@@ -110,12 +111,13 @@ export default async function CruiseDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("cruiseDetail")
-  const tc = await getTranslations("common")
-  const tb = await getTranslations("booking")
-  const nt = await getTranslations("nav")
-
-  const sanityCruise = await getCachedCruise(slug, locale)
+  const [t, tc, tb, nt, sanityCruise] = await Promise.all([
+    getTranslations("cruiseDetail"),
+    getTranslations("common"),
+    getTranslations("booking"),
+    getTranslations("nav"),
+    getCachedCruise(slug, locale),
+  ])
 
   if (!sanityCruise) {
     notFound()
@@ -126,8 +128,8 @@ export default async function CruiseDetailPage({
   return (
     <main className="py-16 pb-20 sm:py-24 lg:pb-24">
       <JsonLdScript
-        data={generateTourProductJsonLd(cruise as SanityCruise, locale)}
-        scriptKey="tourist-trip"
+        data={buildJsonLdGraph(generateTouristTripJsonLd(cruise as SanityCruise, locale, "cruise"))}
+        scriptKey="graph"
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
@@ -152,7 +154,7 @@ export default async function CruiseDetailPage({
                   .auto("format")
                   .quality(85)
                   .url(),
-                alt: cruise.name,
+                alt: cruise.mainImage?.alt || cruise.name,
                 lqip: getLqip(cruise),
               })
             }
@@ -161,14 +163,25 @@ export default async function CruiseDetailPage({
               for (const img of cruise.gallery) {
                 galleryImages.push({
                   url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
-                  alt: cruise.name,
+                  alt: img.alt || cruise.name,
                   lqip: getLqip(img),
                 })
               }
             }
 
             return galleryImages.length > 0 ? (
-              <ImageGallery images={galleryImages} />
+              <ImageGallery
+                images={galleryImages}
+                labels={{
+                  morePhotos: tc("morePhotos", { count: "{count}" }),
+                  viewAllPhotos: tc("viewAllPhotos", { count: "{count}" }),
+                  viewFullGallery: tc("viewFullGallery"),
+                  closeGallery: tc("closeGallery"),
+                  previousImage: tc("previousImage"),
+                  nextImage: tc("nextImage"),
+                  goToImage: tc("goToImage", { number: "{number}" }),
+                }}
+              />
             ) : (
               <div className="grid gap-4 sm:grid-cols-4">
                 <div className="relative aspect-[16/10] rounded-xl bg-neutral-200 sm:col-span-2 sm:row-span-2">
@@ -269,7 +282,7 @@ export default async function CruiseDetailPage({
                       </AccordionTrigger>
                       <AccordionContent>
                         <ul className="space-y-3 text-muted-foreground">
-                          {day.activities.map((activity, actIndex) => (
+                          {(day.activities ?? []).map((activity, actIndex) => (
                             <li key={actIndex} className="flex items-start gap-2">
                               <span className="mt-1 text-xs font-medium text-neutral-400">
                                 {activity.time}
@@ -290,8 +303,8 @@ export default async function CruiseDetailPage({
               <>
                 <FadeIn direction="up">
                   <InclusionsExclusions
-                    includes={cruise.inclusions}
-                    excludes={cruise.exclusions}
+                    includes={cruise.inclusions ?? undefined}
+                    excludes={cruise.exclusions ?? undefined}
                     includesLabel={t("whatsIncluded")}
                     excludesLabel={t("whatsNotIncluded")}
                   />
@@ -304,33 +317,40 @@ export default async function CruiseDetailPage({
             {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
               <>
                 <h2 className="text-xl font-semibold text-foreground">{t("cabinTypes")}</h2>
-                <Tabs defaultValue={cruise.cabinTypes[0]?.slug || "deluxe"} className="mt-4">
+                <Tabs
+                  defaultValue={cruise.cabinTypes[0]?.slug?.current || "deluxe"}
+                  className="mt-4"
+                >
                   <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                     <TabsList>
                       {cruise.cabinTypes.map((cabin) => (
-                        <TabsTrigger key={cabin.slug} value={cabin.slug} className="min-h-[44px]">
+                        <TabsTrigger
+                          key={cabin.slug?.current}
+                          value={cabin.slug?.current ?? ""}
+                          className="min-h-11"
+                        >
                           {cabin.name}
                         </TabsTrigger>
                       ))}
                     </TabsList>
                   </div>
                   {cruise.cabinTypes.map((cabin) => (
-                    <TabsContent key={cabin.slug} value={cabin.slug}>
+                    <TabsContent key={cabin.slug?.current} value={cabin.slug?.current ?? ""}>
                       <Card className="mt-4">
                         <CardHeader>
                           <CardTitle>{cabin.name}</CardTitle>
                           <CardDescription>
                             {cabin.size
-                              ? `${cabin.size} with ${cabin.subtitle || "private balcony"}`
-                              : cabin.subtitle || ""}
+                              ? `${cabin.size} with ${cabin.subtitle ?? "private balcony"}`
+                              : (cabin.subtitle ?? "")}
                           </CardDescription>
                         </CardHeader>
                         <CardContent>
                           {"image" in cabin && cabin.image ? (
-                            <div className="relative mb-4 aspect-[16/9] rounded-lg bg-neutral-200">
+                            <div className="relative mb-4 aspect-video rounded-lg bg-neutral-200">
                               <Image
                                 src={urlFor(cabin.image).width(700).height(394).url()}
-                                alt={cabin.name}
+                                alt={cabin.name ?? ""}
                                 fill
                                 className="rounded-lg object-cover"
                                 sizes="(max-width: 1024px) 100vw, 66vw"
@@ -343,14 +363,14 @@ export default async function CruiseDetailPage({
                               />
                             </div>
                           ) : (
-                            <div className="mb-4 flex aspect-[16/9] items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
+                            <div className="mb-4 flex aspect-video items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
                               {cabin.name} {tc("photo")}
                             </div>
                           )}
                           <p className="text-sm leading-relaxed text-muted-foreground">
                             {cabin.description}
                           </p>
-                          {cabin.amenities?.length > 0 && (
+                          {cabin.amenities && cabin.amenities.length > 0 && (
                             <ul className="mt-3 flex flex-wrap gap-2">
                               {cabin.amenities.map((amenity) => (
                                 <li key={amenity}>
@@ -362,7 +382,7 @@ export default async function CruiseDetailPage({
                             </ul>
                           )}
                           <PriceDisplay
-                            price={cabin.price}
+                            price={cabin.price ?? 0}
                             prefix={tc("from")}
                             suffix={tc("perGuest")}
                             size="sm"
@@ -378,16 +398,26 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <Suspense>
+          <Suspense
+            fallback={
+              <div className="space-y-4 rounded-xl border p-6">
+                <Skeleton className="h-8 w-32" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-12 w-full rounded-lg" />
+              </div>
+            }
+          >
             <BookingStub
               cruiseName={cruise.name}
               cruiseSlug={cruise.slug}
-              price={cruise.price}
+              price={cruise.price ?? 0}
               cabinTypes={(cruise.cabinTypes ?? []).map((c) => ({
-                name: c.name,
-                slug: c.slug,
+                name: c.name ?? "",
+                slug: c.slug?.current ?? "",
                 size: c.size,
-                price: c.price,
+                price: c.price ?? 0,
               }))}
               labels={{
                 from: tc("from"),
@@ -403,18 +433,35 @@ export default async function CruiseDetailPage({
           </Suspense>
         </div>
 
-        <RelatedProducts
-          type="cruise"
-          currentSlug={slug}
-          locale={locale}
-          heading={tc("youMightAlsoLike")}
-          fromLabel={tc("from")}
-          perGuestLabel={tc("perGuest")}
-        />
+        <Suspense
+          fallback={
+            <div className="space-y-4">
+              <Skeleton className="h-8 w-48" />
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="space-y-3">
+                    <Skeleton className="aspect-video w-full rounded-lg" />
+                    <Skeleton className="h-5 w-3/4" />
+                    <Skeleton className="h-4 w-1/2" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          }
+        >
+          <RelatedProducts
+            type="cruise"
+            currentSlug={slug}
+            locale={locale}
+            heading={tc("youMightAlsoLike")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        </Suspense>
       </div>
 
       <StickyMobileCTA
-        price={cruise.price}
+        price={cruise.price ?? 0}
         pricePrefix={tc("from")}
         priceNote={tc("perGuest")}
         ctaLabel={tc("inquireNow")}

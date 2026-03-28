@@ -25,7 +25,8 @@
     "ctaDescription": "告诉我们您的出行日期、团队人数和预算，我们的旅行顾问将为您量身定制完美行程——无需预付，没有任何压力。",
     "findYourCruise": "寻找您的邮轮",
     "talkToOurTeam": "联系我们的团队",
-    "viewAllCruises": "查看所有邮轮"
+    "viewAllCruises": "查看所有邮轮",
+    "statsHeading": "我们的业绩"
   },
   "common": {
     "from": "起价",
@@ -52,7 +53,14 @@
     "bestFor_honeymoon": "蜜月",
     "bestFor_photography": "摄影",
     "bestFor_culture": "文化",
-    "bestFor_budget": "经济"
+    "bestFor_budget": "经济",
+    "morePhotos": "+{count} 更多",
+    "viewAllPhotos": "查看全部 {count} 张照片",
+    "viewFullGallery": "查看完整图库",
+    "closeGallery": "关闭图库",
+    "previousImage": "上一张",
+    "nextImage": "下一张",
+    "goToImage": "转到第 {number} 张"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
@@ -83,7 +91,8 @@
     "filtersAndSort": "筛选与排序",
     "cruisesCount": "{count} 艘邮轮",
     "cruisesFiltered": "{total} 艘邮轮中的 {filtered} 艘",
-    "noResults": "No matching experiences found"
+    "noResults": "No matching experiences found",
+    "cabinsCount": "{count} 间客房"
   },
   "tours": {
     "day": "第",
@@ -200,7 +209,8 @@
     "readyToPlan": "准备好规划您的下龙湾邮轮之旅了吗？",
     "readyToPlanDescription": "我们的团队亲自体验过每一条推荐航线。告诉我们您最看重什么，我们将为您匹配最合适的体验。",
     "browseCruises": "浏览邮轮",
-    "talkToOurTeam": "联系我们的团队"
+    "talkToOurTeam": "联系我们的团队",
+    "noContent": "本文暂无内容。"
   },
   "contact": {
     "pageTitle": "联系我们的团队",
@@ -224,7 +234,14 @@
     "operatingHoursLabel": "工作时间",
     "mapPlaceholder": "地图占位图",
     "preferToChat": "更喜欢在线聊天？",
-    "preferToChatDescription": "在工作时间内通过 WhatsApp 联系我们，即时回复。我们提供英语、越南语、日语和韩语服务。"
+    "preferToChatDescription": "在工作时间内通过 WhatsApp 联系我们，即时回复。我们提供英语、越南语、日语和韩语服务。",
+    "messageSentSuccess": "消息已发送！我们将在24小时内与您联系。",
+    "messageSentError": "出了点问题。请重试或直接发送邮件。",
+    "inquiringAbout": "您咨询的是：",
+    "cabinLabel": "舱位：",
+    "guestsLabel": "旅客：",
+    "checkinLabel": "入住日期：",
+    "sending": "发送中..."
   },
   "footer": {
     "company": "公司",
@@ -256,7 +273,11 @@
     "contactTitle": "联系我们 | GetGo Travel",
     "contactDescription": "联系 GetGo Travel 团队。咨询下龙湾邮轮、定制专属行程，或只是打个招呼。我们通常在2小时内回复。",
     "exploreTitle": "探索越南 | GetGo Travel",
-    "exploreDescription": "发现越南最佳目的地——从下龙湾邮轮到沙巴徒步、顺化古迹和湄公河三角洲探险。"
+    "exploreDescription": "发现越南最佳目的地——从下龙湾邮轮到沙巴徒步、顺化古迹和湄公河三角洲探险。",
+    "privacyTitle": "隐私政策 | GetGo Travel",
+    "privacyDescription": "GetGo Travel 隐私政策。了解我们如何在您联系或使用网站时处理您的个人信息。",
+    "termsTitle": "服务条款 | GetGo Travel",
+    "termsDescription": "GetGo Travel 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。"
   },
   "explore": {
     "pageTitle": "选择您的目的地",

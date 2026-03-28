@@ -3,28 +3,28 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-25T06:36:45.202Z"
+stopped_at: Completed 260328-1sa quick task
+last_updated: "2026-03-27T18:27:19.163Z"
 progress:
   total_phases: 19
   completed_phases: 8
-  total_plans: 29
-  completed_plans: 27
+  total_plans: 26
+  completed_plans: 26
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
-**Last updated:** 2026-03-24
-**Session:** Phase 04 Plan 03 — BookingStub + Content Audit
-**Stopped at:** Completed 05-01-PLAN.md
+**Last updated:** 2026-03-28
+**Session:** Code quality refactor (chore/quality-audit branch)
+**Stopped at:** SEO JSON-LD merged, types.ts migration planned (260328-2kf), ready to execute
 
 ---
 
 ## Current Position
 
-Phase: 05 (content-sourcing) — EXECUTING
-Plan: 2 of 3
+Phase: 04 (product-enhancements) — EXECUTING
+Plan: 4 of 4
 
 ## Phase Status
 
@@ -322,24 +322,6 @@ Plan: 2 of 3
 - Task 1 commit: 7579fd5
 - Task 2 commit: 9449ade
 
-**2026-03-25 — Phase 05 Plan 01 execution**
-
-- Created scripts/scrape-sources.ts: Firecrawl-based scraper for 3 content sources
-- Source 1 (indochinatodaytravel.com): app.crawl() with includePaths to discover WooCommerce /product/ URLs; 35 products found
-- Source 2 (vietnamescapetours.com/tours): app.map() + batchScrape; 112 tour enrichment pages
-- Source 3 (vietnamescapetours.com/cruise/halong-bay-cruises): app.map() + batchScrape; 3 entries
-- Content normalization in output: Halong->Ha Long, tourist->traveler, customer->guest
-- CLI --source flag for selective re-scraping per source
-- Created scripts/validate-scrape-sample.ts: Playwright spot-check script
-- Samples N items from all 3 scraped JSON files, navigates live pages headless
-- Jaccard word similarity comparison for name accuracy, HEAD request for image reachability
-- Exit 0 if >80% pass rate, exit 1 otherwise; JSON report to scripts/output/validation-report.json
-- Decision: Firecrawl SDK v4.17.0 API uses app.map() and app.batchScrape() (plan was written for older mapUrl/batchScrapeUrls)
-- Decision: app.crawl() used for indochinatodaytravel.com — WooCommerce product pages require crawl, not map
-- CONT-01 requirement marked complete
-- Task 1 commit: 0797d51
-- Task 2 commit: d8eed3f
-
 ---
 
 ### Quick Tasks Completed
@@ -352,9 +334,15 @@ Plan: 2 of 3
 | 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
 | 260324-gej | Fix husky pre-commit hook (chmod +x) | 2026-03-24 | 57003c7 | [260324-gej](./quick/260324-gej-set-up-husky-pre-commit-hooks-with-biome/) |
 | 260324-hc0 | Optimize CI pipeline: parallelize jobs, merge build+e2e | 2026-03-24 | e08bd07 | [260324-hc0](./quick/260324-hc0-optimize-ci-pipeline-parallelize-jobs-me/) |
+| 260328-0jx | Fix audit v2 findings: mechanical cleanups + substantive fixes | 2026-03-28 | 741139f, 6531cad | [260328-0jx](./quick/260328-0jx-fix-audit-v2-findings-mechanical-quick-w/) |
+| 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
+| 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
 
 ## Continuity Notes
 
+- **Next up:** Execute types.ts migration (260328-2kf) — plan + research ready at `.planning/quick/260328-2kf-migrate-hand-written-sanity-types-ts-to-/`
+- **Also done this session (not tracked as quick tasks):** defineQuery migration for all GROQ queries, global-error.tsx improvement, Suspense fallback skeletons on detail pages (A2)
+- **Remaining audit items:** See updated list in conversation — biggest are #23 (webhook HMAC), #25 (filter duplication), #19 (amber stars), plus ~15 medium items
 - The `feature/explore-interactive-map` branch is active and has real work in progress. Do not abandon or rebase carelessly.
 - 11 regions exist (expanded from 9 on 2026-03-22): includes `northeast` and `southCoast`.
 - Blog migration (INFR-01 / Phase 5.1) must be done before blog content volume exceeds ~10 posts — currently low risk.

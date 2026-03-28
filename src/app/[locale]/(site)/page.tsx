@@ -1,20 +1,32 @@
-import { BadgeDollarSign, Headset, MapPin, ShieldCheck, Star } from "lucide-react"
+import { ShieldCheck, Star } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
+import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { CtaSection } from "@/components/shared/cta-section"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
+import {
+  fallbackFeaturedCruises,
+  fallbackStats,
+  fallbackTestimonials,
+  fallbackUsps,
+} from "@/data/fallback-home"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL } from "@/lib/constants"
+import { getBestForLabels } from "@/lib/best-for-labels"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
-import { generateOrganizationJsonLd, generateWebSiteJsonLd } from "@/lib/structured-data"
-import { getLqip } from "@/lib/utils"
+import { mapCruiseToCard } from "@/lib/sanity-mappers"
+import {
+  buildJsonLdGraph,
+  generateOrganizationJsonLd,
+  generateWebSiteJsonLd,
+} from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -48,7 +60,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
         {
@@ -65,104 +77,6 @@ export async function generateMetadata({
       description,
     },
   }
-}
-
-const fallbackFeaturedCruises = [
-  {
-    name: "Selina Cruise",
-    slug: "selina-cruise",
-    duration: "1 Day",
-    price: 35,
-    rating: 4.8,
-    reviewCount: 186,
-    description:
-      "A full-day Ha Long Bay adventure — kayak through Luon Cave, explore Sung Sot Cave, swim at Titov Island, and enjoy a sunset party with fresh seafood lunch on board.",
-    badge: "Best Seller",
-  },
-  {
-    name: "Sunlight Grand Cruise",
-    slug: "sunlight-grand-cruise",
-    duration: "1 Day",
-    price: 40,
-    rating: 4.9,
-    reviewCount: 215,
-    description:
-      "A premium day cruise with visits to Sung Sot Cave, kayaking at Luon Cave, Titov Island beach and summit trek, plus a deluxe buffet lunch and flexible transfer options from Ha Noi.",
-    badge: "Premium",
-  },
-  {
-    name: "Alina Cruise",
-    slug: "alina-cruise",
-    duration: "1 Day",
-    price: 35,
-    rating: 4.8,
-    reviewCount: 198,
-    description:
-      "Combine pearl farm visits, cave exploration, kayaking through hidden lagoons, beach relaxation at Titov Island, and a sunset party with panoramic bay views.",
-    badge: "Popular",
-  },
-]
-
-const fallbackUsps = [
-  {
-    icon: "ShieldCheck",
-    title: "Verified Cruises",
-    description:
-      "Every vessel personally inspected by our team. We check safety records, cabin conditions, and crew qualifications so you don't have to.",
-  },
-  {
-    icon: "BadgeDollarSign",
-    title: "Best Price Guarantee",
-    description:
-      "Book with confidence. If you find a lower price for the same cruise, we'll match it and give you a complimentary upgrade.",
-  },
-  {
-    icon: "MapPin",
-    title: "Local Expertise",
-    description:
-      "Our team lives in Ha Long. We've sailed every route, tested every cabin class, and know which cruises deliver on their promises.",
-  },
-  {
-    icon: "Headset",
-    title: "24/7 Support",
-    description:
-      "From your first question to your last day on the water, our travel specialists are a message away — in your timezone.",
-  },
-]
-
-const fallbackTestimonials = [
-  {
-    name: "Sarah & James",
-    location: "Melbourne, Australia",
-    text: "We were nervous about booking a Ha Long Bay cruise online — so many sites felt sketchy. GetGo's honest reviews and transparent pricing made us feel safe. The Era Cruise exceeded every expectation.",
-    rating: 5,
-  },
-  {
-    name: "Thomas Muller",
-    location: "Berlin, Germany",
-    text: "The team helped us find the perfect cruise for our family with two young kids. They knew exactly which boats had family cabins and kid-friendly activities. Couldn't have planned it without them.",
-    rating: 5,
-  },
-  {
-    name: "Yuki Tanaka",
-    location: "Tokyo, Japan",
-    text: "What I appreciated most was the honesty. They told us which cruise was best for our budget instead of pushing the most expensive option. The bay itself was beyond anything I'd imagined.",
-    rating: 5,
-  },
-]
-
-const fallbackStats = [
-  { value: "8+", label: "Years of Experience" },
-  { value: "15,000+", label: "Happy Travelers" },
-  { value: "35+", label: "Cruises Vetted" },
-  { value: "4.9", label: "Average Rating" },
-]
-
-const fallbackIconMap: Record<string, typeof ShieldCheck> = {
-  ShieldCheck,
-  BadgeDollarSign,
-  MapPin,
-  Headset,
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -191,45 +105,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ])
 
   const featuredCruises =
-    sanityFeaturedCruises?.length > 0 ? sanityFeaturedCruises : fallbackFeaturedCruises
-  const testimonials = sanityTestimonials?.length > 0 ? sanityTestimonials : fallbackTestimonials
+    (sanityFeaturedCruises ?? []).length > 0 ? sanityFeaturedCruises! : fallbackFeaturedCruises
+  const testimonials =
+    (sanityTestimonials ?? []).length > 0 ? sanityTestimonials! : fallbackTestimonials
   const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
   const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
 
-  const bestForLabels: Record<string, string> = {
-    couples: tc("bestFor_couples"),
-    families: tc("bestFor_families"),
-    solo: tc("bestFor_solo"),
-    groups: tc("bestFor_groups"),
-    adventure: tc("bestFor_adventure"),
-    luxury: tc("bestFor_luxury"),
-    honeymoon: tc("bestFor_honeymoon"),
-    photography: tc("bestFor_photography"),
-    culture: tc("bestFor_culture"),
-    budget: tc("bestFor_budget"),
-  }
+  const bestForLabels = getBestForLabels(tc)
 
-  const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) => ({
-    name: cruise.name,
-    slug: cruise.slug,
-    imageUrl:
-      isSanityConfigured && "mainImage" in cruise && cruise.mainImage
-        ? urlFor(cruise.mainImage).width(600).height(450).quality(80).auto("format").url()
-        : "/images/cruise-placeholder.jpg",
-    lqip: getLqip(cruise),
-    duration: cruise.duration,
-    price: cruise.price,
-    rating: cruise.rating,
-    reviewCount: cruise.reviewCount,
-    description: cruise.description,
-    badge: cruise.badge,
-    bestFor: "bestFor" in cruise ? (cruise.bestFor as string[] | undefined) : undefined,
-  }))
+  const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) =>
+    mapCruiseToCard(cruise as SanityCruise, { imageWidth: 600, imageHeight: 450 }),
+  )
 
   return (
     <main className="-mt-16">
-      <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
-      <JsonLdScript data={generateWebSiteJsonLd()} scriptKey="website" />
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateOrganizationJsonLd({
+            socialLinks:
+              siteSettings?.socialLinks?.filter((l): l is typeof l & { url: string } => !!l.url) ??
+              undefined,
+            locale,
+          }),
+          generateWebSiteJsonLd(locale),
+        )}
+        scriptKey="graph"
+      />
 
       {/* Hero Section */}
       <section className="relative flex min-h-screen items-center justify-center px-4">
@@ -244,11 +145,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   .url()
               : "/images/hero-fallback.jpg"
           }
-          alt={t("heroImageAlt")}
+          alt={siteSettings?.heroImage?.alt || t("heroImageAlt")}
           fill
           className="object-cover"
           priority
-          quality={85}
+          sizes="100vw"
           {...(siteSettings?.heroLqip
             ? { placeholder: "blur" as const, blurDataURL: siteSettings.heroLqip as string }
             : {})}
@@ -286,7 +187,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {featuredCruiseCards.map((cruise) => (
               <StaggerItem key={cruise.slug}>
-                <ProductCard item={cruise} href="/cruises" bestForLabels={bestForLabels} />
+                <ProductCard
+                  item={cruise}
+                  href="/cruises"
+                  fromLabel={tc("from")}
+                  perGuestLabel={tc("perGuest")}
+                  bestForLabels={bestForLabels}
+                />
               </StaggerItem>
             ))}
           </StaggerChildren>
@@ -311,7 +218,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
           >
             {usps.map((usp) => {
-              const Icon = getIcon(usp.icon) || fallbackIconMap[usp.icon] || ShieldCheck
+              const Icon = getIcon(usp.icon ?? "") || ShieldCheck
               return (
                 <StaggerItem key={usp.title} className="text-center">
                   <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
@@ -342,7 +249,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Card className="bg-warm-sand h-full">
                   <CardContent className="pt-6">
                     <div className="flex gap-0.5">
-                      {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      {Array.from({ length: testimonial.rating ?? 0 }).map((_, i) => (
                         <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />
                       ))}
                     </div>
@@ -367,7 +274,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* bg-neutral-900 intentional: high contrast for stats, not midnight-karst */}
       <section className="bg-neutral-900 py-14 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="sr-only">Our Track Record</h2>
+          <h2 className="sr-only">{t("statsHeading")}</h2>
           <StaggerChildren
             staggerDelay={0.15}
             className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"

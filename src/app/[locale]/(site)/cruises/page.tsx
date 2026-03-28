@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { Suspense } from "react"
+import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { fallbackCruises } from "@/data/fallback-cruises"
+import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
-import { getLqip } from "@/lib/utils"
-import { isSanityConfigured } from "@/sanity/lib/client"
+import { mapCruiseToCard } from "@/lib/sanity-mappers"
+import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
@@ -31,35 +31,30 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("cruises")
-  const nt = await getTranslations("nav")
+  const [t, nt, sanityCruises] = await Promise.all([
+    getTranslations("cruises"),
+    getTranslations("nav"),
+    sanityFetch<SanityCruise[]>({
+      query: CRUISES_QUERY,
+      params: { language: locale },
+      tags: ["cruise"],
+    }),
+  ])
 
-  const sanityCruises = await sanityFetch<SanityCruise[]>({
-    query: CRUISES_QUERY,
-    params: { language: locale },
-    tags: ["cruise"],
-  })
-
-  const cruises = sanityCruises?.length > 0 ? sanityCruises : fallbackCruises
+  const cruises = (sanityCruises ?? []).length > 0 ? sanityCruises! : fallbackCruises
 
   const cruiseCards = cruises.map((cruise) => ({
-    name: cruise.name,
-    slug: cruise.slug,
-    imageUrl:
-      isSanityConfigured && "mainImage" in cruise && cruise.mainImage
-        ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
-        : "/images/cruise-placeholder.jpg",
-    lqip: getLqip(cruise),
-    duration: cruise.duration,
-    price: cruise.price,
-    rating: cruise.rating,
-    reviewCount: cruise.reviewCount,
-    guests: "guests" in cruise ? cruise.guests : undefined,
-    location: "location" in cruise ? cruise.location : undefined,
-    cabinCount: "cabinCount" in cruise ? cruise.cabinCount : undefined,
-    description: cruise.description,
-    badge: cruise.badge,
-    bestFor: "bestFor" in cruise ? cruise.bestFor : undefined,
+    ...mapCruiseToCard(cruise as SanityCruise),
+    guests: "guests" in cruise ? (cruise.guests ?? undefined) : undefined,
+    location: "location" in cruise ? (cruise.location ?? undefined) : undefined,
+    cabinCount: "cabinCount" in cruise ? (cruise.cabinCount ?? undefined) : undefined,
+  }))
+
+  const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`
+  const collectionItems = cruises.map((c) => ({
+    name: c.name,
+    url:
+      locale === "en" ? `${BASE_URL}/cruises/${c.slug}` : `${BASE_URL}/${locale}/cruises/${c.slug}`,
   }))
 
   return (
@@ -70,10 +65,19 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
       locale={locale}
       headerClassName="bg-warm-sand/50 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-8 rounded-xl"
     >
-      {/* Suspense boundary required for useSearchParams() in CruiseFilters */}
-      <Suspense>
-        <CruiseGrid cruises={cruiseCards} />
-      </Suspense>
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateCollectionPageJsonLd({
+            name: t("pageTitle"),
+            description: t("pageDescription"),
+            url: pageUrl,
+            locale,
+            items: collectionItems,
+          }),
+        )}
+        scriptKey="graph"
+      />
+      <CruiseGrid cruises={cruiseCards} />
     </ListingPageLayout>
   )
 }

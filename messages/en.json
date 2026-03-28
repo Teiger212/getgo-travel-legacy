@@ -25,7 +25,8 @@
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
     "findYourCruise": "Explore Vietnam",
     "talkToOurTeam": "Talk to Our Team",
-    "viewAllCruises": "View All Cruises"
+    "viewAllCruises": "View All Cruises",
+    "statsHeading": "Our Track Record"
   },
   "common": {
     "from": "From",
@@ -52,7 +53,14 @@
     "bestFor_honeymoon": "Honeymoon",
     "bestFor_photography": "Photography",
     "bestFor_culture": "Culture",
-    "bestFor_budget": "Budget"
+    "bestFor_budget": "Budget",
+    "morePhotos": "+{count} more",
+    "viewAllPhotos": "View all {count} photos",
+    "viewFullGallery": "View full gallery",
+    "closeGallery": "Close gallery",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "goToImage": "Go to image {number}"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
@@ -83,7 +91,8 @@
     "filtersAndSort": "Filters & Sort",
     "cruisesCount": "{count} cruises",
     "cruisesFiltered": "{filtered} of {total} cruises",
-    "noResults": "No matching experiences found"
+    "noResults": "No matching experiences found",
+    "cabinsCount": "{count} cabins"
   },
   "tours": {
     "day": "Day",
@@ -200,7 +209,8 @@
     "readyToPlan": "Ready to Explore Vietnam?",
     "readyToPlanDescription": "Our team has personally explored every destination we recommend. Tell us what matters most to you and we will match you with the right experience.",
     "browseCruises": "Browse Cruises",
-    "talkToOurTeam": "Talk to Our Team"
+    "talkToOurTeam": "Talk to Our Team",
+    "noContent": "This article has no content yet."
   },
   "contact": {
     "pageTitle": "Talk to Our Team",
@@ -224,7 +234,14 @@
     "operatingHoursLabel": "Operating Hours",
     "mapPlaceholder": "Map placeholder",
     "preferToChat": "Prefer to chat live?",
-    "preferToChatDescription": "Message us on WhatsApp for instant replies during operating hours. We speak English, Vietnamese, Japanese, and Korean."
+    "preferToChatDescription": "Message us on WhatsApp for instant replies during operating hours. We speak English, Vietnamese, Japanese, and Korean.",
+    "messageSentSuccess": "Message sent! We'll be in touch within 24 hours.",
+    "messageSentError": "Something went wrong. Please try again or email us directly.",
+    "inquiringAbout": "You're inquiring about:",
+    "cabinLabel": "Cabin:",
+    "guestsLabel": "Guests:",
+    "checkinLabel": "Check-in:",
+    "sending": "Sending..."
   },
   "footer": {
     "company": "Company",
@@ -256,7 +273,11 @@
     "contactTitle": "Contact Us | GetGo Travel",
     "contactDescription": "Get in touch with the GetGo Travel team. Ask about Ha Long Bay cruises, request a custom itinerary, or just say hello. We reply within 2 hours.",
     "exploreTitle": "Explore Vietnam | GetGo Travel",
-    "exploreDescription": "Discover Vietnam's best destinations — from Ha Long Bay cruises to Sapa treks, Hue heritage, and Mekong Delta adventures. Interactive map and curated experiences."
+    "exploreDescription": "Discover Vietnam's best destinations — from Ha Long Bay cruises to Sapa treks, Hue heritage, and Mekong Delta adventures. Interactive map and curated experiences.",
+    "privacyTitle": "Privacy Policy | GetGo Travel",
+    "privacyDescription": "GetGo Travel privacy policy. Learn how we handle your personal information when you contact us or use our website.",
+    "termsTitle": "Terms of Service | GetGo Travel",
+    "termsDescription": "GetGo Travel terms of service. Read our terms and conditions for using our website and booking our travel services."
   },
   "explore": {
     "pageTitle": "Choose Your Destination",

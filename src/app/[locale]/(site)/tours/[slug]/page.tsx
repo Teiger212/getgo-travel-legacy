@@ -4,7 +4,9 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { Suspense } from "react"
+import { FadeIn } from "@/components/animations/fade-in"
+import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BestForBadge } from "@/components/shared/best-for-badge"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -18,12 +20,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
+import { Skeleton } from "@/components/ui/skeleton"
 import { locales } from "@/i18n/config"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
-import { generateTourJsonLd } from "@/lib/structured-data"
+import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { getCachedTour, sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 
@@ -45,7 +48,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const tour = await getCachedTour(slug, locale)
+  const tour = await getCachedTourMeta(slug, locale)
   if (!tour) return { title: "Tour Not Found", robots: { index: false, follow: false } }
 
   const title = tour.seo?.metaTitle || tour.name
@@ -53,32 +56,31 @@ export async function generateMetadata({
   const canonical =
     locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
 
+  const ogImage =
+    isSanityConfigured && tour.mainImage
+      ? urlFor(tour.mainImage).width(1200).height(630).auto("format").url()
+      : `${BASE_URL}/images/og-tours.jpg`
+
   return {
     title,
-    description,
+    description: description ?? undefined,
     alternates: {
       languages: getAlternateLanguages(`/tours/${slug}`),
       canonical,
     },
     openGraph: {
       title,
-      description,
+      description: description ?? undefined,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
-      type: "website",
-      ...(tour.mainImage && isSanityConfigured
-        ? {
-            images: [
-              {
-                url: urlFor(tour.mainImage).width(1200).height(630).auto("format").url(),
-                width: 1200,
-                height: 630,
-                alt: tour.name,
-              },
-            ],
-          }
-        : {}),
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: tour.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: description ?? undefined,
     },
   }
 }
@@ -91,11 +93,12 @@ export default async function TourDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("tours")
-  const nt = await getTranslations("nav")
-  const tc = await getTranslations("common")
-
-  const tour = await getCachedTour(slug, locale)
+  const [t, nt, tc, tour] = await Promise.all([
+    getTranslations("tours"),
+    getTranslations("nav"),
+    getTranslations("common"),
+    getCachedTour(slug, locale),
+  ])
 
   if (!tour) notFound()
 
@@ -107,7 +110,10 @@ export default async function TourDetailPage({
 
   return (
     <main className="py-16 pb-20 sm:py-24 lg:pb-24">
-      <JsonLdScript data={generateTourJsonLd(tour, locale)} scriptKey="tourist-trip-tour" />
+      <JsonLdScript
+        data={buildJsonLdGraph(generateTouristTripJsonLd(tour, locale, "tour"))}
+        scriptKey="graph"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -123,7 +129,7 @@ export default async function TourDetailPage({
           <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-xl bg-neutral-200">
             <Image
               src={mainImageUrl}
-              alt={tour.name}
+              alt={tour.mainImage?.alt || tour.name}
               fill
               className="object-cover"
               priority
@@ -160,7 +166,7 @@ export default async function TourDetailPage({
                 {tour.groupSize}
               </span>
             )}
-            {tour.destinations?.length > 0 && (
+            {tour.destinations && tour.destinations.length > 0 && (
               <span className="flex items-center gap-1.5">
                 <MapPin className="size-4" />
                 {tour.destinations.join(", ")}
@@ -266,8 +272,8 @@ export default async function TourDetailPage({
             {/* Includes / Excludes */}
             <FadeIn direction="up">
               <InclusionsExclusions
-                includes={tour.includes}
-                excludes={tour.excludes}
+                includes={tour.includes ?? undefined}
+                excludes={tour.excludes ?? undefined}
                 includesLabel={t("whatsIncluded")}
                 excludesLabel={t("whatsNotIncluded")}
               />
@@ -276,7 +282,7 @@ export default async function TourDetailPage({
 
           {/* Sidebar CTA */}
           <InquirySidebar
-            price={tour.price}
+            price={tour.price ?? 0}
             pricePrefix={tc("from")}
             priceNote={tour.priceNote || t("perPerson")}
             ctaLabel={t("inquireNow")}
@@ -285,19 +291,36 @@ export default async function TourDetailPage({
           />
         </div>
 
-        <RelatedProducts
-          type="tour"
-          currentSlug={slug}
-          region={tour.region}
-          locale={locale}
-          heading={tc("youMightAlsoLike")}
-          fromLabel={tc("from")}
-          perGuestLabel={tc("perGuest")}
-        />
+        <Suspense
+          fallback={
+            <div className="space-y-4">
+              <Skeleton className="h-8 w-48" />
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="space-y-3">
+                    <Skeleton className="aspect-video w-full rounded-lg" />
+                    <Skeleton className="h-5 w-3/4" />
+                    <Skeleton className="h-4 w-1/2" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          }
+        >
+          <RelatedProducts
+            type="tour"
+            currentSlug={slug}
+            region={tour.region ?? undefined}
+            locale={locale}
+            heading={tc("youMightAlsoLike")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        </Suspense>
       </div>
 
       <StickyMobileCTA
-        price={tour.price}
+        price={tour.price ?? 0}
         pricePrefix={tc("from")}
         priceNote={tour.priceNote || t("perPerson")}
         ctaLabel={tc("inquireNow")}

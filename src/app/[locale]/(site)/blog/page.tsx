@@ -1,17 +1,9 @@
 import { ArrowRight, BookOpen, Clock } from "lucide-react"
-
-const localeToBcp47: Record<string, string> = {
-  en: "en-US",
-  vi: "vi-VN",
-  zh: "zh-CN",
-  ko: "ko-KR",
-  ja: "ja-JP",
-}
-
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { StaggerChildren, StaggerItem } from "@/components/animations"
+import { JsonLdScript } from "next-seo"
+import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -24,8 +16,9 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POSTS_QUERY } from "@/sanity/lib/queries"
@@ -56,9 +49,9 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
-      images: [{ url: "/images/og-blog.jpg", width: 1200, height: 630, alt: title }],
+      images: [{ url: `${BASE_URL}/images/og-blog.jpg`, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -72,17 +65,28 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("blog")
-  const tc = await getTranslations("common")
-  const nt = await getTranslations("nav")
+  const [t, tc, nt, sanityPosts] = await Promise.all([
+    getTranslations("blog"),
+    getTranslations("common"),
+    getTranslations("nav"),
+    sanityFetch<SanityBlogPost[]>({
+      query: BLOG_POSTS_QUERY,
+      params: { language: locale },
+      tags: ["blogPost"],
+    }),
+  ])
 
-  const sanityPosts = await sanityFetch<SanityBlogPost[]>({
-    query: BLOG_POSTS_QUERY,
-    params: { language: locale },
-    tags: ["blogPost"],
-  })
+  const posts = sanityPosts ?? []
+  const useSanity = posts.length > 0
 
-  const useSanity = sanityPosts?.length > 0
+  const pageUrl = locale === "en" ? `${BASE_URL}/blog` : `${BASE_URL}/${locale}/blog`
+  const collectionItems = useSanity
+    ? posts.map((p) => ({
+        name: p.title,
+        url:
+          locale === "en" ? `${BASE_URL}/blog/${p.slug}` : `${BASE_URL}/${locale}/blog/${p.slug}`,
+      }))
+    : undefined
 
   return (
     <ListingPageLayout
@@ -91,6 +95,18 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
       locale={locale}
     >
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateCollectionPageJsonLd({
+            name: t("pageTitle"),
+            description: t("pageDescription"),
+            url: pageUrl,
+            locale,
+            items: collectionItems,
+          }),
+        )}
+        scriptKey="graph"
+      />
       {/* Blog Grid */}
       {!useSanity ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
@@ -102,14 +118,14 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         </div>
       ) : (
         <StaggerChildren className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
-          {sanityPosts.map((post, index) => (
+          {posts.map((post, index) => (
             <StaggerItem
               key={post._id}
               className={index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}
             >
               <Card className="h-full flex flex-col overflow-hidden">
                 {post.featuredImage ? (
-                  <div className="aspect-[16/9] relative overflow-hidden">
+                  <div className="aspect-video relative overflow-hidden">
                     <Image
                       src={urlFor(post.featuredImage).width(600).height(340).url()}
                       alt={post.title}
@@ -122,7 +138,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                     />
                   </div>
                 ) : (
-                  <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
+                  <div className="aspect-video bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
                     {t("articleCoverImage")}
                   </div>
                 )}
@@ -139,7 +155,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                     {post.publishedAt && (
                       <span>
                         {new Date(post.publishedAt).toLocaleDateString(
-                          localeToBcp47[locale] || "en-US",
+                          LOCALE_TO_BCP47[locale] || "en-US",
                           {
                             year: "numeric",
                             month: "long",

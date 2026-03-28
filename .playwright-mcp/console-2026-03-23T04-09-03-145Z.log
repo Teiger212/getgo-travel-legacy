@@ -1,0 +1,1135 @@
+[     601ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[     602ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[     785ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[     785ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[     786ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[     787ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[     939ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[    1039ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[    4041ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[    4041ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[    9515ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[    9515ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[  102501ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[  102501ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[  960996ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 1699757ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3210942ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3738105ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 3739082ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 3739087ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 3739167ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3739168ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3739169ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3739169ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3739608ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3739729ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3742730ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3742731ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3899304ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3899493ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3902495ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3902495ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3906811ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3906982ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3909985ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3909985ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3911981ms] [WARNING] [HMR] Invalid message: {"isTrusted":true}
+TypeError: Cannot convert undefined or null to object
+    at Object.keys (<anonymous>)
+    at extractModulesFromTurbopackMessage (http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:11210:39)
+    at TurbopackHmr.onTurbopackMessage (http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:11157:32)
+    at processMessage (http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:11589:30)
+    at WebSocket.handleMessage (http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10914:52) @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 3912043ms] [ERROR] %o
+
+%s ReferenceError: Breadcrumbs is not defined
+    at fn (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1915:24)
+    at resolveErrorDev (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1894:148)
+    at processFullStringRow (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2402:29)
+    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2361:9)
+    at processBinaryChunk (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2470:221)
+    at progress (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2640:13) The above error occurred in the <ToursPage> component. It was handled by the <ErrorBoundaryHandler> error boundary. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:1342
+[ 3912047ms] [ERROR] Application error: ReferenceError: Breadcrumbs is not defined
+    at fn (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1915:24)
+    at resolveErrorDev (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1894:148)
+    at processFullStringRow (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2402:29)
+    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2361:9)
+    at processBinaryChunk (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2470:221)
+    at progress (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2640:13) @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3912048ms] [ERROR] Application error: ReferenceError: Breadcrumbs is not defined
+    at fn (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1915:24)
+    at resolveErrorDev (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1894:148)
+    at processFullStringRow (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2402:29)
+    at processFullBinaryRow (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2361:9)
+    at processBinaryChunk (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2470:221)
+    at progress (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:2640:13) @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3912229ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3912394ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3915395ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3915395ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3917777ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 3918347ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 3918348ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 3918426ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3918444ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3918445ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3918445ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3918446ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3918582ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3921583ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3921583ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3944717ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3944895ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3947897ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3947897ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3949607ms] [ERROR] ./src/app/[locale]/(site)/explore/page.tsx:175:5
+Parsing ecmascript source code failed
+  173 |         </section>
+  174 |       </div>
+> 175 |     </main>
+      |     ^
+  176 |   )
+  177 | }
+  178 |
+
+Expression expected @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3949607ms] [ERROR] ./src/app/[locale]/(site)/explore/page.tsx:175:6
+Parsing ecmascript source code failed
+  173 |         </section>
+  174 |       </div>
+> 175 |     </main>
+      |      ^^^^^^
+  176 |   )
+  177 | }
+  178 |
+
+Unterminated regexp literal @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3952631ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3952631ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3957614ms] [ERROR] ./src/app/[locale]/(site)/explore/page.tsx:169:5
+Parsing ecmascript source code failed
+  167 |         </section>
+  168 |       </div>
+> 169 |     </main>
+      |     ^
+  170 |   )
+  171 | }
+  172 |
+
+Expression expected @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3957614ms] [ERROR] ./src/app/[locale]/(site)/explore/page.tsx:169:6
+Parsing ecmascript source code failed
+  167 |         </section>
+  168 |       </div>
+> 169 |     </main>
+      |      ^^^^^^
+  170 |   )
+  171 | }
+  172 |
+
+Unterminated regexp literal @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3963137ms] [ERROR] ./src/app/[locale]/(site)/explore/page.tsx:163:5
+Parsing ecmascript source code failed
+  161 |         </section>
+  162 |       </div>
+> 163 |     </main>
+      |     ^
+  164 |   )
+  165 | }
+  166 |
+
+Expression expected @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3963137ms] [ERROR] ./src/app/[locale]/(site)/explore/page.tsx:163:6
+Parsing ecmascript source code failed
+  161 |         </section>
+  162 |       </div>
+> 163 |     </main>
+      |      ^^^^^^
+  164 |   )
+  165 | }
+  166 |
+
+Unterminated regexp literal @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3975416ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3975602ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3978604ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3978605ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3985164ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 3985468ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 3988470ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3988470ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3996280ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </main>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3996280ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 3999290ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 3999290ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4004105ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4004106ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4025064ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4025064ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4031275ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4031275ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4036263ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4036263ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4041636ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4041636ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4048281ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4048281ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4053167ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4053167ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4058362ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4058362ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4064396ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx:255:15
+Parsing ecmascript source code failed
+  253 |             </FadeIn>
+  254 |           </div>
+> 255 |         </div>
+      |               ^
+> 256 |       </ListingPageLayout>
+      | ^^^^^^^
+  257 |     </>
+  258 |   )
+  259 | }
+
+Expected '</', got 'jsx text' @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4064396ms] [ERROR] ./src/app/[locale]/(site)/contact/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/contact/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4083052ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4083318ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4086320ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4086320ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4097726ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4097859ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4100860ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4100860ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4128910ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4129265ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4129272ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4129359ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4129359ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4129360ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4129361ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4129704ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4129855ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4132856ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4132856ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4138478ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4138554ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4141557ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4141557ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4156430ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4156451ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4159456ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4159456ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4167735ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4167882ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4170890ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4170890ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4213567ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4213917ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4213923ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4214008ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4214009ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4214010ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4214010ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4214363ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4214384ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4217389ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4217389ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4221600ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4221932ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4221932ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4222010ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4222011ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4222011ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4222015ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4222339ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4222422ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4225428ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4225429ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4228088ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4228111ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4231116ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4231116ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4234970ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4235307ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4235309ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4235443ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4235461ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4235522ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4235523ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4235524ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4235524ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4238613ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4238613ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4250326ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4250348ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4253354ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4253354ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4257479ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4257482ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[ 4257542ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4260563ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4260563ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4323551ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4323569ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4326574ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4326574ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4334177ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4334181ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[ 4334197ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4337203ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4337203ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4339505ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4339541ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4342547ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4342547ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4350867ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[ 4350868ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4350883ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4353889ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4353889ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4403274ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4403482ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4406484ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4406484ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4592308ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4592666ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <Popper __scopePopper={{Popper:[...]}}>
+      <PopperProvider scope={{Popper:[...]}} anchor={null} onAnchorChange={function bound dispatchSetState}>
+        <PopoverProvider scope={undefined} contentId="radix-_R_7..." triggerRef={{current:null}} open={false} ...>
+          <PopoverTrigger asChild={true}>
+            <PopoverTrigger data-slot="popover-tr..." asChild={true}>
+              <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                <Primitive.div asChild={true} ref={function}>
+                  <Primitive.div.Slot ref={function}>
+                    <Primitive.div.SlotClone ref={function}>
+                      <Primitive.button type="button" aria-haspopup="dialog" aria-expanded={false} ...>
+                        <Primitive.button.Slot type="button" aria-haspopup="dialog" aria-expanded={false} ...>
+                          <Primitive.button.SlotClone type="button" aria-haspopup="dialog" aria-expanded={false} ...>
+                            <Button variant="ghost" size="sm" className="gap-1.5 te..." type="button" ...>
+                              <button
+                                data-slot="popover-trigger"
+                                data-variant="ghost"
+                                data-size="sm"
+                                className={"inline-flex shrink-0 items-center justify-center text-sm font-medium whit..."}
+                                type="button"
+                                aria-haspopup="dialog"
+                                aria-expanded={false}
++                               aria-controls="radix-_R_7d5rl5rlb_"
+-                               aria-controls="radix-_R_td5rl5rlb_"
+                                data-state="closed"
+                                onClick={function handleEvent}
+                                ref={function}
+                              >
+          ...
+ @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4592683ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4592683ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4592790ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4592790ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4592791ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4592792ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4593188ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4593299ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4596302ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4596302ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4599053ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4599204ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4602207ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4602207ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4603233ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4603551ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4603560ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4603635ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4603636ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4603636ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4603637ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4603720ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4603775ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4606776ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4606776ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4608603ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4608678ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4611680ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4611680ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4612253ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4612640ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4612642ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4612721ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4612854ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4612855ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4612855ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4612856ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4612937ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4615602ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4616006ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4616013ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4616213ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4616214ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4616214ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4616215ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4616538ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4616644ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4619646ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4619646ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4623021ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4623458ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4623458ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4623535ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4623536ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4623536ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4623537ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4623686ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4623752ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4626753ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4626753ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4631817ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4631863ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4634865ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4634865ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4636191ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4636496ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4636496ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4636623ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4636748ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4636748ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4636749ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4636750ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4636830ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4639882ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4639882ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4640209ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4640515ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4640521ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4640602ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4640603ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4640603ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4640604ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4640673ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4640756ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4643759ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4643759ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4645971ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4646287ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4646287ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4646362ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4646363ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4646363ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4646364ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4646437ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4646495ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4649498ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4649498ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4655318ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4655333ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[ 4655362ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4658364ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4658364ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4661490ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4661536ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4664437ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4664753ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4664759ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4664836ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4664837ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4664838ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4664838ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4664917ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4664975ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4667977ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4667978ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4668650ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4668780ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4671781ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4671781ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4739501ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4739559ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4742561ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4742561ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4792585ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4793217ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4793219ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4793450ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4793451ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4793451ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4793452ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4794030ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4794086ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4797088ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4797088ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4798086ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4798647ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4798648ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4798915ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4798916ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4798917ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4798917ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4799246ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4799295ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4802295ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4802295ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4802603ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4802758ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4805760ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4805760ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4806931ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4807254ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4807257ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4807489ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4807490ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4807490ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4807491ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4807579ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4807699ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4810701ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4810701ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4812039ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[ 4812332ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <Popper __scopePopper={{Popper:[...]}}>
+      <PopperProvider scope={{Popper:[...]}} anchor={null} onAnchorChange={function bound dispatchSetState}>
+        <PopoverProvider scope={undefined} contentId="radix-_R_7..." triggerRef={{current:null}} open={false} ...>
+          <PopoverTrigger asChild={true}>
+            <PopoverTrigger data-slot="popover-tr..." asChild={true}>
+              <PopperAnchor asChild={true} __scopePopper={{Popper:[...]}}>
+                <Primitive.div asChild={true} ref={function}>
+                  <Primitive.div.Slot ref={function}>
+                    <Primitive.div.SlotClone ref={function}>
+                      <Primitive.button type="button" aria-haspopup="dialog" aria-expanded={false} ...>
+                        <Primitive.button.Slot type="button" aria-haspopup="dialog" aria-expanded={false} ...>
+                          <Primitive.button.SlotClone type="button" aria-haspopup="dialog" aria-expanded={false} ...>
+                            <Button variant="ghost" size="sm" className="gap-1.5 te..." type="button" ...>
+                              <button
+                                data-slot="popover-trigger"
+                                data-variant="ghost"
+                                data-size="sm"
+                                className={"inline-flex shrink-0 items-center justify-center text-sm font-medium whit..."}
+                                type="button"
+                                aria-haspopup="dialog"
+                                aria-expanded={false}
++                               aria-controls="radix-_R_7d5rl5rlb_"
+-                               aria-controls="radix-_R_td5rl5rlb_"
+                                data-state="closed"
+                                onClick={function handleEvent}
+                                ref={function}
+                              >
+          ...
+ @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4812353ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4812355ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 4812431ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4812565ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4812598ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4812599ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4812599ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4812600ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 4815683ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4815683ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4857447ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[ 4857447ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4857499ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4860501ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4860501ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4861946ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4861961ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[ 4861990ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4864991ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4864991ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4865361ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4865569ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4868570ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4868570ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4869082ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4869162ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4872165ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4872165ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4873399ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4873460ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4876463ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4876463ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4877086ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 4877147ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 4880149ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 4880149ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 8519239ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9431666ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9431792ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9434794ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9434795ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9442690ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9442817ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9445819ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9445819ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9447814ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9448022ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9451024ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9451024ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9473204ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9473277ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9476279ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9476279ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9477275ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9477405ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9480406ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9480406ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9481108ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9481184ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9482123ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9482232ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9485234ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9485235ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9489851ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9489929ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9492930ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9492930ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9516888ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 9517881ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 9517881ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 9518114ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9518115ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9518117ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9518119ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9519109ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9519223ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9521485ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 9522117ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 9522119ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 9522380ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9522380ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9522381ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9522384ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9522797ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9522849ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9525850ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9525850ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9745089ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9745287ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9748289ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9748289ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9809325ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx:74:1
+Parsing ecmascript source code failed
+  72 |       <CruiseGrid cruises={cruiseCards} />
+  73 |     </ListingPageLayout>
+> 74 | =======
+     | ^^^^^^^
+  75 |     <main className="py-16 sm:py-24">
+  76 |       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  77 |         <Breadcrumbs
+
+Merge conflict marker encountered. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9809325ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9809643ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx:74:1
+Parsing ecmascript source code failed
+  72 |       <CruiseGrid cruises={cruiseCards} />
+  73 |     </ListingPageLayout>
+> 74 | =======
+     | ^^^^^^^
+  75 |     <main className="py-16 sm:py-24">
+  76 |       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  77 |         <Breadcrumbs
+
+Merge conflict marker encountered. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9809643ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9810661ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx:74:1
+Parsing ecmascript source code failed
+  72 |       <CruiseGrid cruises={cruiseCards} />
+  73 |     </ListingPageLayout>
+> 74 | =======
+     | ^^^^^^^
+  75 |     <main className="py-16 sm:py-24">
+  76 |       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  77 |         <Breadcrumbs
+
+Merge conflict marker encountered. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9810661ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9810933ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx:74:1
+Parsing ecmascript source code failed
+  72 |       <CruiseGrid cruises={cruiseCards} />
+  73 |     </ListingPageLayout>
+> 74 | =======
+     | ^^^^^^^
+  75 |     <main className="py-16 sm:py-24">
+  76 |       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  77 |         <Breadcrumbs
+
+Merge conflict marker encountered. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9810934ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9811198ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx:74:1
+Parsing ecmascript source code failed
+  72 |       <CruiseGrid cruises={cruiseCards} />
+  73 |     </ListingPageLayout>
+> 74 | =======
+     | ^^^^^^^
+  75 |     <main className="py-16 sm:py-24">
+  76 |       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  77 |         <Breadcrumbs
+
+Merge conflict marker encountered. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9811198ms] [ERROR] ./src/app/[locale]/(site)/cruises/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/cruises/page.tsx [app-rsc] (ecmascript)
+- Execution of <ModuleChunkItem as EcmascriptChunkItem>::content_with_async_module_info failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[ 9811299ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/manifest.webmanifest:0
+[ 9811299ms] [ERROR] Manifest fetch from http://localhost:3000/manifest.webmanifest failed, code 500 @ http://localhost:3000/tours:0
+[ 9814301ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9814301ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9836585ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 9836773ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[ 9837371ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[ 9840372ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[ 9840373ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10192539ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10193573ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10193573ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10193673ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10193673ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10193674ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10193675ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10194137ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10194257ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10197705ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10197857ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10200858ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10200858ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10201448ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[10201851ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10201856ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10201938ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10201939ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10201939ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10201940ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10202064ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10202138ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10205139ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10205139ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10220108ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10220845ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10223845ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10223845ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10225799ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10225845ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10228846ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10228846ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10237089ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10237152ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10240154ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10240154ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10246609ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10246622ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10249626ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10249627ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10253805ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10253922ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10256924ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10256924ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10262973ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10263038ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10266040ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10266040ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10266454ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/tours?_rsc=z89ht:0
+[10266858ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10266865ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10266959ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10266960ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10266961ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10266961ms] [ERROR] Image is missing required "alt" property. Please add Alternative Text to describe the image for screen readers and search engines. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:3127
+[10267034ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10267122ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10270123ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10270123ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10276518ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/icon?c85c75bfc1681dcf:0
+[10276520ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10276582ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10279583ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10279584ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10573892ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10573893ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10580700ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10580700ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10584456ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10586880ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[10589493ms] Error: Module [project]/node_modules/.pnpm/next@16.1.6_@babel+core@7.29.0_@opentelemetry+api@1.9.0_@playwright+test@1.58.2_babel-p_639aee88097dfd7e107a3db1995e2de6/node_modules/next/dist/client/components/builtin/global-error.js [app-client] (ecmascript) was instantiated because it was required from module [project]/node_modules/.pnpm/next@16.1.6_@babel+core@7.29.0_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0._df661473d78f94c0a572716d8c081a79/node_modules/next/dist/compiled/react-server-dom-turbopack/cjs/react-server-dom-turbopack-client.browser.development.js [app-client] (ecmascript), but the module factory is not available. It might have been deleted in an HMR update.
+    at instantiateModule (http://localhost:3000/_next/static/chunks/turbopack-_4451d6ea._.js:845:15)
+    at getOrInstantiateModuleFromParent (http://localhost:3000/_next/static/chunks/turbopack-_4451d6ea._.js:830:12)
+    at DevContext.commonJsRequire [as r] (http://localhost:3000/_next/static/chunks/turbopack-_4451d6ea._.js:259:12)
+    at requireModule (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:85:84)
+    at initializeModuleChunk (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1089:25)
+    at resolveModuleChunk (http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1013:43)
+    at http://localhost:3000/_next/static/chunks/aaee4_next_dist_compiled_react-server-dom-turbopack_4bfa29da._.js:1735:24
+[10591301ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10591348ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0
+[10594350ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10594350ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10619828ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10619828ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/tours:0
+[10640470ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed:  @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10641478ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10642480ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10643482ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10644484ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10645487ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10650495ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10655499ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10660523ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10665539ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10670603ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10675675ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10680826ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr?id=yXkPQD4affouya3P7CIND' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_client_bb8df363._.js:10878
+[10682310ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[10682775ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/tours:0

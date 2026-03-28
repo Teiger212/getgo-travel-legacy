@@ -1,3 +1,4 @@
+import { createHmac, timingSafeEqual } from "node:crypto"
 import { revalidateTag } from "next/cache"
 import { type NextRequest, NextResponse } from "next/server"
 
@@ -14,17 +15,44 @@ const typeToTag: Record<string, string[]> = {
   siteSettings: ["siteSettings"],
 }
 
-export async function POST(request: NextRequest) {
-  const { searchParams } = request.nextUrl
-  const secret = searchParams.get("secret")
+function verifySignature(rawBody: string, signature: string, secret: string): boolean {
+  // Sanity webhook signature format: t=<timestamp>,v1=<hmac>
+  const parts = Object.fromEntries(
+    signature.split(",").map((part) => {
+      const [key, ...rest] = part.split("=")
+      return [key, rest.join("=")]
+    }),
+  )
 
-  if (secret !== process.env.SANITY_REVALIDATE_SECRET) {
-    return NextResponse.json({ message: "Invalid secret" }, { status: 401 })
+  const timestamp = parts.t
+  const signatureHash = parts.v1
+  if (!timestamp || !signatureHash) return false
+
+  const expected = createHmac("sha256", secret).update(`${timestamp}.${rawBody}`).digest("hex")
+
+  try {
+    return timingSafeEqual(Buffer.from(signatureHash), Buffer.from(expected))
+  } catch {
+    return false
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const secret = process.env.SANITY_REVALIDATE_SECRET
+  if (!secret) {
+    return NextResponse.json({ message: "Server misconfigured" }, { status: 500 })
+  }
+
+  const rawBody = await request.text()
+  const signature = request.headers.get("sanity-webhook-signature") ?? ""
+
+  if (!verifySignature(rawBody, signature, secret)) {
+    return NextResponse.json({ message: "Invalid signature" }, { status: 401 })
   }
 
   let body: Record<string, unknown>
   try {
-    body = await request.json()
+    body = JSON.parse(rawBody)
   } catch {
     return NextResponse.json({ message: "Invalid JSON body" }, { status: 400 })
   }

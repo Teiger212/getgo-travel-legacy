@@ -1,8 +1,6 @@
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
-import { getLqip } from "@/lib/utils"
-import { isSanityConfigured } from "@/sanity/lib/client"
+import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
 import { RELATED_CRUISES_QUERY, RELATED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
@@ -34,21 +32,7 @@ export async function RelatedProducts({
       tags: ["cruise"],
     })
 
-    products = (results ?? []).map((cruise) => ({
-      name: cruise.name,
-      slug: cruise.slug,
-      imageUrl:
-        isSanityConfigured && cruise.mainImage
-          ? urlFor(cruise.mainImage).width(800).height(500).auto("format").quality(80).url()
-          : "/images/cruise-placeholder.jpg",
-      lqip: getLqip(cruise),
-      duration: cruise.duration,
-      price: cruise.price,
-      rating: cruise.rating,
-      reviewCount: cruise.reviewCount,
-      description: cruise.description,
-      badge: cruise.badge,
-    }))
+    products = (results ?? []).map((cruise) => mapCruiseToCard(cruise))
   } else {
     const results = await sanityFetch<SanityTour[]>({
       query: RELATED_TOURS_QUERY,
@@ -56,22 +40,7 @@ export async function RelatedProducts({
       tags: ["tour"],
     })
 
-    products = (results ?? []).map((tour) => ({
-      name: tour.name,
-      slug: tour.slug,
-      imageUrl:
-        isSanityConfigured && tour.mainImage
-          ? urlFor(tour.mainImage).width(800).height(500).auto("format").quality(80).url()
-          : "/images/tour-placeholder.jpg",
-      lqip: getLqip(tour),
-      duration: tour.duration,
-      price: tour.price,
-      rating: tour.rating,
-      reviewCount: tour.reviewCount,
-      description: tour.description,
-      badge: tour.badge,
-      highlights: tour.highlights,
-    }))
+    products = (results ?? []).map((tour) => mapTourToCard(tour))
   }
 
   if (products.length === 0) return null

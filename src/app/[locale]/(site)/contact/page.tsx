@@ -4,11 +4,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
 import { Suspense } from "react"
 import { ContactForm } from "@/app/[locale]/(site)/contact/contact-form"
-import { FadeIn } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
@@ -37,7 +37,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
         {
@@ -144,18 +144,25 @@ function ContactFormSkeleton() {
   )
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
+export default async function ContactPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
-  const t = await getTranslations("contact")
-  const nt = await getTranslations("nav")
-
-  const settings = await sanityFetch<SanitySiteSettings | null>({
-    query: SITE_SETTINGS_QUERY,
-    params: { language: locale },
-    tags: ["siteSettings"],
-  })
+  const [t, nt, settings] = await Promise.all([
+    getTranslations("contact"),
+    getTranslations("nav"),
+    sanityFetch<SanitySiteSettings | null>({
+      query: SITE_SETTINGS_QUERY,
+      params: { language: locale },
+      tags: ["siteSettings"],
+    }),
+  ])
 
   const contactInfo = buildContactInfo(settings, t)
 
@@ -197,7 +204,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </CardHeader>
               <CardContent>
                 <Suspense fallback={<ContactFormSkeleton />}>
-                  <ContactForm />
+                  <ContactForm
+                    product={(sp.product as string) ?? null}
+                    type={(sp.type as string) ?? null}
+                    cabin={(sp.cabin as string) ?? null}
+                    guests={(sp.guests as string) ?? null}
+                    checkin={(sp.checkin as string) ?? null}
+                  />
                 </Suspense>
                 <p className="text-xs text-muted-foreground mt-6">{t("privacyNote")}</p>
               </CardContent>
@@ -208,7 +221,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <FadeIn direction="left" delay={0.2} className="space-y-8">
             <div className="space-y-6">
               {contactInfo.map((item) => (
-                <div key={item.label} className="flex min-h-[44px] items-start gap-3">
+                <div key={item.label} className="flex min-h-11 items-start gap-3">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                     <item.icon className="size-5 text-primary" />
                   </div>

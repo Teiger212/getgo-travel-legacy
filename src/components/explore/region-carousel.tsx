@@ -96,13 +96,17 @@ export function RegionCarousel() {
               type="button"
               aria-label={`Go to slide ${index + 1}`}
               onClick={() => scrollTo(index)}
-              className={cn(
-                "rounded-full transition-all duration-200",
-                index === selectedIndex
-                  ? "size-3 bg-emerald-bay"
-                  : "size-2 bg-neutral-300 hover:bg-neutral-400",
-              )}
-            />
+              className="flex size-11 items-center justify-center"
+            >
+              <span
+                className={cn(
+                  "block rounded-full transition-all duration-200",
+                  index === selectedIndex
+                    ? "size-3 bg-emerald-bay"
+                    : "size-2 bg-neutral-300 hover:bg-neutral-400",
+                )}
+              />
+            </button>
           ))}
         </div>
       )}

@@ -124,7 +124,7 @@ export async function Footer() {
             {/* Social links */}
             <div className="mt-6 flex gap-3">
               {socialLinks.map((social) => {
-                const Icon = socialIconMap[social.platform] || MapPin
+                const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
                 return (
                   <a
                     key={social.platform}

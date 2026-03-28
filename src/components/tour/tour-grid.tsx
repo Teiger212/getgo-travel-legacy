@@ -1,26 +1,17 @@
 "use client"
 
-import { ArrowUpDown, SlidersHorizontal } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { VisuallyHidden } from "radix-ui"
-import { Suspense, useCallback, useMemo } from "react"
+import { Suspense, useMemo } from "react"
 import { EmptyState } from "@/components/shared/empty-state"
-import { type FilterSection, FilterSidebar } from "@/components/shared/filter-sidebar"
+import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
+import type { FilterSection } from "@/components/shared/filter-sidebar"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { useFilterState } from "@/hooks/use-filter-state"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { getBestForLabels } from "@/lib/best-for-labels"
 
 export interface TourCardData extends ProductCardData {
   durationDays: number
@@ -78,6 +69,7 @@ function useFilteredTours(tours: TourCardData[]) {
   const selDuration = splitParam("duration")
   const selPrice = splitParam("price")
   const selBestFor = splitParam("bestFor")
+  const selRegion = splitParam("region")
 
   return useMemo(() => {
     let filtered = tours.filter((t) => {
@@ -88,6 +80,7 @@ function useFilteredTours(tours: TourCardData[]) {
         (!t.bestFor || !selBestFor.some((tag) => t.bestFor?.includes(tag)))
       )
         return false
+      if (selRegion.length > 0 && (!t.region || !selRegion.includes(t.region))) return false
       return true
     })
 
@@ -101,72 +94,23 @@ function useFilteredTours(tours: TourCardData[]) {
     })
 
     return { filtered }
-  }, [tours, sort, selDuration, selPrice, selBestFor])
+  }, [tours, sort, selDuration, selPrice, selBestFor, selRegion])
 }
 
 function TourFilters({ totalCount, filteredCount }: { totalCount: number; filteredCount: number }) {
   const t = useTranslations("tours")
   const tl = useTranslations("listing")
   const tc = useTranslations("common")
-  const searchParams = useSearchParams()
-  const router = useRouter()
-  const pathname = usePathname()
 
-  const sort = (searchParams.get("sort") as SortOption) ?? "rating"
-  const splitParam = (key: string) => {
-    const v = searchParams.get(key) ?? ""
-    return v ? v.split(",").filter(Boolean) : []
-  }
-
-  const selectedRegion = splitParam("region")
-  const selectedDuration = splitParam("duration")
-  const selectedPrice = splitParam("price")
-  const selectedBestFor = splitParam("bestFor")
-
-  const activeCount =
-    (selectedRegion.length > 0 ? 1 : 0) +
-    (selectedDuration.length > 0 ? 1 : 0) +
-    (selectedPrice.length > 0 ? 1 : 0) +
-    (selectedBestFor.length > 0 ? 1 : 0)
-
-  const hasActiveFilters = activeCount > 0
-
-  const setParam = useCallback(
-    (key: string, value: string) => {
-      const params = new URLSearchParams(searchParams.toString())
-      if (value === "all" || value === "" || (key === "sort" && value === "rating")) {
-        params.delete(key)
-      } else {
-        params.set(key, value)
-      }
-      const query = params.toString()
-      router.replace(`${pathname}${query ? `?${query}` : ""}`, {
-        scroll: false,
-      })
-    },
-    [searchParams, router, pathname],
-  )
-
-  const handleMultiChange = useCallback(
-    (key: string, value: string, checked: boolean) => {
-      const params = new URLSearchParams(searchParams.toString())
-      const current = params.get(key) ?? ""
-      const values = current ? current.split(",").filter(Boolean) : []
-      const updated = checked ? [...values, value] : values.filter((v) => v !== value)
-      if (updated.length === 0) {
-        params.delete(key)
-      } else {
-        params.set(key, updated.join(","))
-      }
-      const query = params.toString()
-      router.replace(`${pathname}${query ? `?${query}` : ""}`, { scroll: false })
-    },
-    [searchParams, router, pathname],
-  )
-
-  const clearFilters = useCallback(() => {
-    router.replace(pathname, { scroll: false })
-  }, [router, pathname])
+  const {
+    sort,
+    getParamValues,
+    setParam,
+    handleMultiChange,
+    clearFilters,
+    activeCount,
+    hasActiveFilters,
+  } = useFilterState({ filterKeys: ["region", "duration", "price", "bestFor"] })
 
   const sections: FilterSection[] = useMemo(
     () => [
@@ -174,7 +118,7 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
         id: "region",
         label: t("regionFilter"),
         options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
-        activeValues: selectedRegion,
+        activeValues: getParamValues("region"),
         onChange: (value, checked) => handleMultiChange("region", value, checked),
       },
       {
@@ -186,7 +130,7 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
           { value: "medium", label: t("mediumDuration") },
           { value: "long", label: t("longDuration") },
         ],
-        activeValues: selectedDuration,
+        activeValues: getParamValues("duration"),
         onChange: (value, checked) => handleMultiChange("duration", value, checked),
       },
       {
@@ -197,7 +141,7 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
           { value: "100to300", label: tl("price100to300") },
           { value: "300plus", label: tl("price300plus") },
         ],
-        activeValues: selectedPrice,
+        activeValues: getParamValues("price"),
         onChange: (value, checked) => handleMultiChange("price", value, checked),
       },
       {
@@ -215,20 +159,22 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
           { value: "culture", label: tc("bestFor_culture") },
           { value: "budget", label: tc("bestFor_budget") },
         ],
-        activeValues: selectedBestFor,
+        activeValues: getParamValues("bestFor"),
         onChange: (value, checked) => handleMultiChange("bestFor", value, checked),
       },
     ],
-    [
-      t,
-      tl,
-      tc,
-      selectedRegion,
-      selectedDuration,
-      selectedPrice,
-      selectedBestFor,
-      handleMultiChange,
+    [t, tl, tc, getParamValues, handleMultiChange],
+  )
+
+  const sortOptions: SortOptionConfig[] = useMemo(
+    () => [
+      { value: "rating", label: t("topRated") },
+      { value: "price-asc", label: t("priceLowHigh") },
+      { value: "price-desc", label: t("priceHighLow") },
+      { value: "duration", label: t("sortDuration") },
+      { value: "name", label: t("nameAZ") },
     ],
+    [t],
   )
 
   const resultsText =
@@ -236,94 +182,22 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
       ? t("toursCount", { count: totalCount })
       : t("toursFiltered", { filtered: filteredCount, total: totalCount })
 
-  const sortSelect = (
-    <Select value={sort} onValueChange={(v) => setParam("sort", v)}>
-      <SelectTrigger className="h-11 w-full">
-        <ArrowUpDown className="mr-2 size-4 shrink-0" />
-        <SelectValue placeholder={t("sortBy")} />
-      </SelectTrigger>
-      <SelectContent position="popper">
-        <SelectItem value="rating">{t("topRated")}</SelectItem>
-        <SelectItem value="price-asc">{t("priceLowHigh")}</SelectItem>
-        <SelectItem value="price-desc">{t("priceHighLow")}</SelectItem>
-        <SelectItem value="duration">{t("sortDuration")}</SelectItem>
-        <SelectItem value="name">{t("nameAZ")}</SelectItem>
-      </SelectContent>
-    </Select>
-  )
-
   return (
-    <>
-      {/* Desktop sidebar content */}
-      <div className="hidden lg:block">
-        <div className="mb-4">{sortSelect}</div>
-        <FilterSidebar
-          sections={sections}
-          resultsCount={filteredCount}
-          resultsLabel={resultsText}
-          clearAllLabel={tl("clearAll")}
-          onClearAll={clearFilters}
-          hasActiveFilters={hasActiveFilters}
-        />
-      </div>
-
-      {/* Mobile sticky filter bar */}
-      <div className="sticky top-16 z-10 -mx-4 bg-background/95 px-4 py-3 backdrop-blur-sm lg:hidden">
-        <div className="flex gap-2">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" className="h-11 flex-1">
-                <SlidersHorizontal className="mr-2 size-4" />
-                {tl("filters")}
-                {activeCount > 0 && (
-                  <Badge variant="secondary" className="ml-2">
-                    {activeCount}
-                  </Badge>
-                )}
-              </Button>
-            </SheetTrigger>
-            <SheetContent
-              side="bottom"
-              className="!gap-0 !rounded-t-2xl !p-0"
-              showCloseButton={false}
-            >
-              <VisuallyHidden.Root>
-                <SheetTitle>{t("filterTours")}</SheetTitle>
-              </VisuallyHidden.Root>
-              <div className="flex items-center justify-between px-6 py-4">
-                <span className="text-lg font-semibold">{t("filterTours")}</span>
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={clearFilters}
-                    className="text-sm font-medium text-primary active:text-primary/70"
-                  >
-                    {tl("clearAll")}
-                  </button>
-                )}
-              </div>
-              <div className="overflow-y-auto px-6 py-2" style={{ maxHeight: "60vh" }}>
-                <FilterSidebar
-                  sections={sections}
-                  resultsCount={filteredCount}
-                  resultsLabel={resultsText}
-                  clearAllLabel={tl("clearAll")}
-                  onClearAll={clearFilters}
-                  hasActiveFilters={false}
-                />
-              </div>
-              <div className="px-6 py-4">
-                <SheetClose asChild>
-                  <Button className="h-12 w-full text-base font-semibold">{resultsText}</Button>
-                </SheetClose>
-              </div>
-            </SheetContent>
-          </Sheet>
-
-          <div className="flex-1">{sortSelect}</div>
-        </div>
-      </div>
-    </>
+    <FilterBar
+      sections={sections}
+      sortOptions={sortOptions}
+      sort={sort}
+      onSortChange={(v) => setParam("sort", v)}
+      totalCount={totalCount}
+      filteredCount={filteredCount}
+      resultsText={resultsText}
+      sheetTitle={t("filterTours")}
+      filtersLabel={tl("filters")}
+      clearAllLabel={tl("clearAll")}
+      onClearAll={clearFilters}
+      activeCount={activeCount}
+      hasActiveFilters={hasActiveFilters}
+    />
   )
 }
 
@@ -332,31 +206,10 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
   const tc = useTranslations("common")
   const router = useRouter()
   const pathname = usePathname()
-  const searchParams = useSearchParams()
 
-  const bestForLabels: Record<string, string> = {
-    couples: tc("bestFor_couples"),
-    families: tc("bestFor_families"),
-    solo: tc("bestFor_solo"),
-    groups: tc("bestFor_groups"),
-    adventure: tc("bestFor_adventure"),
-    luxury: tc("bestFor_luxury"),
-    honeymoon: tc("bestFor_honeymoon"),
-    photography: tc("bestFor_photography"),
-    culture: tc("bestFor_culture"),
-    budget: tc("bestFor_budget"),
-  }
+  const bestForLabels = getBestForLabels(tc)
 
-  const selectedRegions = useMemo(() => {
-    const v = searchParams.get("region") ?? ""
-    return v ? v.split(",").filter(Boolean) : []
-  }, [searchParams])
-
-  const { filtered: hookFiltered } = useFilteredTours(tours)
-  const filtered = useMemo(() => {
-    if (selectedRegions.length === 0) return hookFiltered
-    return hookFiltered.filter((t) => t.region && selectedRegions.includes(t.region))
-  }, [hookFiltered, selectedRegions])
+  const { filtered } = useFilteredTours(tours)
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">

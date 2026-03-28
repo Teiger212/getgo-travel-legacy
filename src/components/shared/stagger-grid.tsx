@@ -8,20 +8,6 @@ interface StaggerGridProps {
   className?: string
 }
 
-const _containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-}
-
-const _itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
-  },
-}
-
 export function StaggerGrid({ children, className }: StaggerGridProps) {
   return (
     <div className={className ?? "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"}>
