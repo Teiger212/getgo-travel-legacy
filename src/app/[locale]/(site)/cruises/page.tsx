@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
-import { fallbackCruises } from "@/data/fallback-cruises"
 import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
@@ -41,7 +40,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
     }),
   ])
 
-  const cruises = (sanityCruises ?? []).length > 0 ? sanityCruises! : fallbackCruises
+  const cruises = sanityCruises ?? []
 
   const cruiseCards = cruises.map((cruise) => ({
     ...mapCruiseToCard(cruise as SanityCruise),

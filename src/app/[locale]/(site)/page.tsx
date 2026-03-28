@@ -10,12 +10,6 @@ import { ProductCard, type ProductCardData } from "@/components/shared/product-c
 import { SectionHeader } from "@/components/shared/section-header"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
-import {
-  fallbackFeaturedCruises,
-  fallbackStats,
-  fallbackTestimonials,
-  fallbackUsps,
-} from "@/data/fallback-home"
 import { Link } from "@/i18n/navigation"
 import { getBestForLabels } from "@/lib/best-for-labels"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
@@ -104,12 +98,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     }),
   ])
 
-  const featuredCruises =
-    (sanityFeaturedCruises ?? []).length > 0 ? sanityFeaturedCruises! : fallbackFeaturedCruises
-  const testimonials =
-    (sanityTestimonials ?? []).length > 0 ? sanityTestimonials! : fallbackTestimonials
-  const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
-  const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
+  const featuredCruises = sanityFeaturedCruises ?? []
+  const testimonials = sanityTestimonials ?? []
+  const usps = siteSettings?.usps ?? []
+  const stats = siteSettings?.stats ?? []
 
   const bestForLabels = getBestForLabels(tc)
 
