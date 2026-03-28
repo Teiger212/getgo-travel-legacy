@@ -1,4 +1,5 @@
-import { defineArrayMember, defineField, defineType } from "sanity"
+import { defineField, defineType } from "sanity"
+import { mediaFields } from "./fields/media"
 
 export default defineType({
   name: "cruise",
@@ -64,6 +65,13 @@ export default defineType({
       group: "details",
     }),
     defineField({
+      name: "durationNights",
+      title: "Duration (Nights)",
+      type: "number",
+      group: "details",
+      description: "Numeric value for filtering/sorting",
+    }),
+    defineField({
       name: "rating",
       title: "Rating",
       type: "number",
@@ -89,37 +97,7 @@ export default defineType({
       type: "number",
       group: "details",
     }),
-    defineField({
-      name: "mainImage",
-      title: "Main Image",
-      type: "image",
-      group: "media",
-      options: { hotspot: true },
-      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
-    }),
-    defineField({
-      name: "gallery",
-      title: "Gallery",
-      type: "array",
-      group: "media",
-      of: [
-        defineArrayMember({
-          type: "image",
-          options: { hotspot: true },
-          fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
-        }),
-      ],
-    }),
-    defineField({
-      name: "sourceImageUrls",
-      title: "Source Image URLs",
-      type: "array",
-      group: "media",
-      hidden: true,
-      description:
-        "Temporary: external image URLs from scraped sources. Will be replaced with Sanity assets.",
-      of: [defineArrayMember({ type: "string" })],
-    }),
+    ...mediaFields,
   ],
   preview: {
     select: {

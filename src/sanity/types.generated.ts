@@ -15,6 +15,27 @@
 export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: schema.json
+export type SanityImageAssetReference = {
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
+}
+
+export type MainImage = {
+  asset?: SanityImageAssetReference
+  media?: unknown // Unable to locate the referenced type "mainImage.media" in schema
+  hotspot?: SanityImageHotspot
+  crop?: SanityImageCrop
+  alt?: string
+  _type: "image"
+}
+
+export type Seo = {
+  metaTitle?: string
+  metaDescription?: string
+}
+
 export type TourReference = {
   _ref: string
   _type: "reference"
@@ -32,6 +53,7 @@ export type TourTranslation = {
   language: "en" | "vi" | "zh" | "ko" | "ja"
   name: string
   description?: string
+  fullDescription?: BlockContent
   duration?: string
   badge?: string
   priceNote?: string
@@ -48,88 +70,7 @@ export type TourTranslation = {
     _type: "day"
     _key: string
   }>
-  seo?: {
-    metaTitle?: string
-    metaDescription?: string
-  }
-}
-
-export type SanityImageAssetReference = {
-  _ref: string
-  _type: "reference"
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-}
-
-export type Tour = {
-  _id: string
-  _type: "tour"
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  internalName: string
-  slug: Slug
-  region?:
-    | "halong"
-    | "hanoi"
-    | "sapa"
-    | "ninhbinh"
-    | "hue"
-    | "hoian"
-    | "centralHighlands"
-    | "southCoast"
-    | "hochiminh"
-    | "mekong"
-    | "northeast"
-  destinations?: Array<string>
-  countries?: Array<string>
-  tourType?: "private" | "group" | "family" | "luxury" | "adventure" | "cultural"
-  durationDays?: number
-  price?: number
-  rating?: number
-  reviewCount?: number
-  featured?: boolean
-  groupSize?: string
-  mainImage?: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: "image"
-  }
-  gallery?: Array<{
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: "image"
-    _key: string
-  }>
-  sourceImageUrls?: Array<string>
-}
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop"
-  top: number
-  bottom: number
-  left: number
-  right: number
-}
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot"
-  x: number
-  y: number
-  height: number
-  width: number
-}
-
-export type Slug = {
-  _type: "slug"
-  current: string
-  source?: string
+  seo?: Seo
 }
 
 export type BlockContent = Array<
@@ -182,6 +123,53 @@ export type BlockContent = Array<
       _key: string
     }
 >
+
+export type Tour = {
+  _id: string
+  _type: "tour"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  internalName: string
+  slug: Slug
+  region?:
+    | "halong"
+    | "hanoi"
+    | "sapa"
+    | "ninhbinh"
+    | "hue"
+    | "hoian"
+    | "centralHighlands"
+    | "southCoast"
+    | "hochiminh"
+    | "mekong"
+    | "northeast"
+  destinations?: Array<string>
+  countries?: Array<string>
+  tourType?: "private" | "group" | "family" | "luxury" | "adventure" | "cultural"
+  durationDays?: number
+  price?: number
+  rating?: number
+  reviewCount?: number
+  featured?: boolean
+  groupSize?: string
+  mainImage?: MainImage
+  gallery?: Array<{
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: "image"
+    _key: string
+  }>
+}
+
+export type Slug = {
+  _type: "slug"
+  current: string
+  source?: string
+}
 
 export type SiteSettings = {
   _id: string
@@ -247,6 +235,22 @@ export type SiteSettings = {
     _type: "socialLink"
     _key: string
   }>
+}
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop"
+  top: number
+  bottom: number
+  left: number
+  right: number
+}
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot"
+  x: number
+  y: number
+  height: number
+  width: number
 }
 
 export type TestimonialReference = {
@@ -368,6 +372,7 @@ export type CruiseTranslation = {
   duration?: string
   badge?: string
   guests?: string
+  highlights?: Array<string>
   fullDescription?: BlockContent
   itinerary?: Array<{
     title?: string
@@ -404,10 +409,7 @@ export type CruiseTranslation = {
     _type: "cabin"
     _key: string
   }>
-  seo?: {
-    metaTitle?: string
-    metaDescription?: string
-  }
+  seo?: Seo
 }
 
 export type Cruise = {
@@ -421,18 +423,12 @@ export type Cruise = {
   location?: "Ha Long Bay" | "Lan Ha Bay" | "Bai Tu Long Bay"
   launchYear?: number
   cabinCount?: number
+  durationNights?: number
   rating?: number
   reviewCount?: number
   featured?: boolean
   price?: number
-  mainImage?: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: "image"
-  }
+  mainImage?: MainImage
   gallery?: Array<{
     asset?: SanityImageAssetReference
     media?: unknown
@@ -442,7 +438,6 @@ export type Cruise = {
     _type: "image"
     _key: string
   }>
-  sourceImageUrls?: Array<string>
 }
 
 export type SanityImagePaletteSwatch = {
@@ -543,15 +538,17 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
+  | MainImage
+  | Seo
   | TourReference
   | TourTranslation
-  | SanityImageAssetReference
+  | BlockContent
   | Tour
+  | Slug
+  | SiteSettings
   | SanityImageCrop
   | SanityImageHotspot
-  | Slug
-  | BlockContent
-  | SiteSettings
   | TestimonialReference
   | TestimonialTranslation
   | Testimonial
@@ -578,14 +575,7 @@ export type CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
       launchYear: number | null
@@ -604,14 +594,7 @@ export type CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
       launchYear: number | null
@@ -631,14 +614,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
       price: number | null
@@ -654,14 +630,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
       price: number | null
@@ -678,14 +647,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       gallery: Array<{
         asset?: SanityImageAssetReference
@@ -744,22 +706,12 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         _key: string
         imageLqip: string | null
       }> | null
-      seo: {
-        metaTitle?: string
-        metaDescription?: string
-      } | null
+      seo: Seo | null
     }
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       gallery: Array<{
         asset?: SanityImageAssetReference
@@ -934,14 +886,7 @@ export type TOURS_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       durationDays: number | null
       price: number | null
@@ -975,14 +920,7 @@ export type TOURS_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       durationDays: number | null
       price: number | null
@@ -1027,14 +965,7 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       durationDays: number | null
       price: number | null
@@ -1063,14 +994,7 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       durationDays: number | null
       price: number | null
@@ -1102,14 +1026,7 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       gallery: Array<{
         asset?: SanityImageAssetReference
@@ -1161,22 +1078,12 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         _key: string
       }> | null
       bestFor: Array<string> | null
-      seo: {
-        metaTitle?: string
-        metaDescription?: string
-      } | null
+      seo: Seo | null
     }
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       gallery: Array<{
         asset?: SanityImageAssetReference
@@ -1229,14 +1136,7 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
       price: number | null
@@ -1252,14 +1152,7 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
       price: number | null
@@ -1276,14 +1169,7 @@ export type RELATED_TOURS_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       durationDays: number | null
       price: number | null
@@ -1317,14 +1203,7 @@ export type RELATED_TOURS_QUERY_RESULT = Array<
   | {
       _id: string
       slug: string
-      mainImage: {
-        asset?: SanityImageAssetReference
-        media?: unknown
-        hotspot?: SanityImageHotspot
-        crop?: SanityImageCrop
-        alt?: string
-        _type: "image"
-      } | null
+      mainImage: MainImage | null
       lqip: string | null
       durationDays: number | null
       price: number | null
