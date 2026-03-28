@@ -28,13 +28,20 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 // Cruises — parent (cruise) + child (cruiseTranslation)
 // ---------------------------------------------------------------------------
 
+// Cruise list translation fields shared across list/featured/related queries.
+// IMPORTANT: keep in sync with the inlined projections below — they must match but
+// can't share a constant because defineQuery() requires a string literal for TypeGen.
+// Keep in sync with CRUISE_LIST_TRANSLATION_FIELDS
+const CRUISE_LIST_TRANSLATION_FIELDS =
+  "name, description, duration, badge, guests, highlights, bestFor"
+
 export const CRUISES_QUERY =
   defineQuery(`*[_type == "cruise"] | order(featured desc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  location, launchYear, cabinCount, price, rating, reviewCount, featured,
+  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,
   ...coalesce(
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, bestFor },
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, highlights, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, highlights, bestFor },
     { "name": internalName }
   )
 }`)
@@ -42,10 +49,10 @@ export const CRUISES_QUERY =
 export const FEATURED_CRUISES_QUERY =
   defineQuery(`*[_type == "cruise" && featured == true] | order(internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  location, price, rating, reviewCount,
+  location, durationNights, price, rating, reviewCount,
   ...coalesce(
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, bestFor },
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, highlights, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, highlights, bestFor },
     { "name": internalName }
   )
 }`)
@@ -53,20 +60,20 @@ export const FEATURED_CRUISES_QUERY =
 export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   gallery[]{ ..., "lqip": asset->metadata.lqip },
-  location, launchYear, cabinCount, price, rating, reviewCount, featured,
+  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
-      name, description, duration, badge, guests, fullDescription,
-      itinerary[]{ "title": coalesce(title, dayTitle), "description": coalesce(description, dayDescription), activities },
+      name, description, duration, badge, guests, highlights, fullDescription,
+      itinerary[]{ title, description, activities },
       bookingFeatures,
-      "includes": coalesce(includes, inclusions), "excludes": coalesce(excludes, exclusions), bestFor,
+      includes, excludes, bestFor,
       cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
     },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {
-      name, description, duration, badge, guests, fullDescription,
-      itinerary[]{ "title": coalesce(title, dayTitle), "description": coalesce(description, dayDescription), activities },
+      name, description, duration, badge, guests, highlights, fullDescription,
+      itinerary[]{ title, description, activities },
       bookingFeatures,
-      "includes": coalesce(includes, inclusions), "excludes": coalesce(excludes, exclusions), bestFor,
+      includes, excludes, bestFor,
       cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
     }
   )
@@ -186,8 +193,8 @@ export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
   durationDays, price, rating, reviewCount, featured, destinations, countries, tourType, groupSize, region,
   ...coalesce(
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, duration, badge, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, duration, badge, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, duration, badge, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
     { "name": internalName }
   )
 }`)
@@ -203,10 +210,10 @@ export const TOUR_SLUGS_QUERY = defineQuery(
 export const RELATED_CRUISES_QUERY =
   defineQuery(`*[_type == "cruise" && slug.current != $slug] | order(featured desc, internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  location, price, rating, reviewCount,
+  location, durationNights, price, rating, reviewCount,
   ...coalesce(
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, bestFor },
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, highlights, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, highlights, bestFor },
     { "name": internalName }
   )
 }`)
