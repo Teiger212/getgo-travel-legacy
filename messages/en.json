@@ -200,7 +200,15 @@
     "pageDescription": "Honest stories, practical guides, and local insights to help you get the most out of your Vietnam experience. Written by our team — the same people who answer your emails and plan your trips.",
     "articleCoverImage": "Article cover image",
     "emptyStateHeading": "Stories are on the way",
-    "emptyStateBody": "Our team is working on honest guides and local insights to help you plan your Vietnam adventure. Check back soon."
+    "emptyStateBody": "Our team is working on honest guides and local insights to help you plan your Vietnam adventure. Check back soon.",
+    "categories": {
+      "travel-tips": "Travel Tips",
+      "destination-guides": "Destination Guides",
+      "cruise-reviews": "Cruise Reviews",
+      "culture-history": "Culture & History",
+      "food-drink": "Food & Drink",
+      "planning-logistics": "Planning & Logistics"
+    }
   },
   "blogDetail": {
     "breadcrumbHome": "Home",
@@ -210,7 +218,16 @@
     "readyToPlanDescription": "Our team has personally explored every destination we recommend. Tell us what matters most to you and we will match you with the right experience.",
     "browseCruises": "Browse Cruises",
     "talkToOurTeam": "Talk to Our Team",
-    "noContent": "This article has no content yet."
+    "noContent": "This article has no content yet.",
+    "authorLabel": "Written by",
+    "categories": {
+      "travel-tips": "Travel Tips",
+      "destination-guides": "Destination Guides",
+      "cruise-reviews": "Cruise Reviews",
+      "culture-history": "Culture & History",
+      "food-drink": "Food & Drink",
+      "planning-logistics": "Planning & Logistics"
+    }
   },
   "contact": {
     "pageTitle": "Talk to Our Team",

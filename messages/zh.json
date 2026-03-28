@@ -200,7 +200,15 @@
     "pageDescription": "真实的故事、实用的攻略和当地人的见解，帮助您充分享受越南之旅。由我们的团队撰写——他们也是回复您邮件和规划您行程的同一群人。",
     "articleCoverImage": "文章封面图片",
     "emptyStateHeading": "精彩内容即将上线",
-    "emptyStateBody": "我们的团队正在撰写真实的攻略和当地见解，帮助您规划越南之旅。请稍后再来查看。"
+    "emptyStateBody": "我们的团队正在撰写真实的攻略和当地见解，帮助您规划越南之旅。请稍后再来查看。",
+    "categories": {
+      "travel-tips": "旅行贴士",
+      "destination-guides": "目的地指南",
+      "cruise-reviews": "游轮评测",
+      "culture-history": "文化与历史",
+      "food-drink": "美食",
+      "planning-logistics": "行程规划"
+    }
   },
   "blogDetail": {
     "breadcrumbHome": "首页",
@@ -210,7 +218,16 @@
     "readyToPlanDescription": "我们的团队亲自体验过每一条推荐航线。告诉我们您最看重什么，我们将为您匹配最合适的体验。",
     "browseCruises": "浏览邮轮",
     "talkToOurTeam": "联系我们的团队",
-    "noContent": "本文暂无内容。"
+    "noContent": "本文暂无内容。",
+    "authorLabel": "作者",
+    "categories": {
+      "travel-tips": "旅行贴士",
+      "destination-guides": "目的地指南",
+      "cruise-reviews": "游轮评测",
+      "culture-history": "文化与历史",
+      "food-drink": "美食",
+      "planning-logistics": "行程规划"
+    }
   },
   "contact": {
     "pageTitle": "联系我们的团队",
