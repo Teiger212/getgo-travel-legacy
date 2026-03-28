@@ -322,7 +322,6 @@ function transformTours(tours: ScrapedTour[]): SanityDoc[] {
       rating: tour.rating ?? undefined,
       reviewCount: tour.reviewCount ?? undefined,
       groupSize: tour.groupSize ?? undefined,
-      sourceImageUrls: tour.images.length > 0 ? tour.images : undefined,
     }
 
     const region = inferRegion(tour)
@@ -435,11 +434,12 @@ function transformCruises(cruises: ScrapedCruise[]): SanityDoc[] {
     const cruiseId = `imported-cruise-${slug}`
     const translationId = `imported-cruiseTranslation-${slug}-en`
 
-    // Collect ALL image URLs: cruise images + cabin images
-    const allImageUrls: string[] = [...cruise.images]
-    for (const cabin of cruise.cabinTypes) {
-      for (const img of cabin.images) {
-        allImageUrls.push(`cabin:${cabin.name}:${img}`)
+    // Parse durationNights from duration string, e.g. "2 Days / 1 Night" -> 1
+    let durationNights: number | undefined
+    if (cruise.duration) {
+      const match = cruise.duration.match(/(\d+)\s*Night/i)
+      if (match) {
+        durationNights = Number.parseInt(match[1], 10)
       }
     }
 
@@ -452,10 +452,10 @@ function transformCruises(cruises: ScrapedCruise[]): SanityDoc[] {
       location: cruise.location,
       launchYear: cruise.launchYear ?? undefined,
       cabinCount: cruise.cabinCount ?? undefined,
+      durationNights,
       rating: cruise.rating ?? undefined,
       reviewCount: cruise.reviewCount ?? undefined,
       price: cruise.price ?? undefined,
-      sourceImageUrls: allImageUrls.length > 0 ? allImageUrls : undefined,
     }
 
     docs.push(parentDoc)
@@ -497,19 +497,19 @@ function transformCruises(cruises: ScrapedCruise[]): SanityDoc[] {
         return {
           _key: makeKey("day"),
           _type: "day",
-          dayTitle: normalizeContent(dayTitle),
-          dayDescription: normalizeContent(dayDescription) || undefined,
+          title: normalizeContent(dayTitle),
+          description: normalizeContent(dayDescription) || undefined,
           activities,
         }
       })
     }
 
     if (cruise.inclusions?.length) {
-      translationDoc.inclusions = cruise.inclusions.map((i) => normalizeContent(i))
+      translationDoc.includes = cruise.inclusions.map((i) => normalizeContent(i))
     }
 
     if (cruise.exclusions?.length) {
-      translationDoc.exclusions = cruise.exclusions.map((e) => normalizeContent(e))
+      translationDoc.excludes = cruise.exclusions.map((e) => normalizeContent(e))
     }
 
     // Cabin types
@@ -531,7 +531,7 @@ function transformCruises(cruises: ScrapedCruise[]): SanityDoc[] {
         amenities: cabin.amenities?.length
           ? cabin.amenities.map((a) => normalizeContent(a))
           : undefined,
-        // image left empty -- URLs stored in parent sourceImageUrls with cabin: prefix
+        // image left empty -- upload manually in Sanity Studio
       }))
     }
 

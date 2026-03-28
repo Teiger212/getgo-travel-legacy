@@ -82,11 +82,6 @@ async function main() {
   // Content completeness
   console.log(`\n--- Content Completeness ---`)
 
-  const toursWithImages = await client.fetch<number>(
-    `count(*[_type == "tour" && defined(sourceImageUrls) && length(sourceImageUrls) > 0])`,
-  )
-  console.log(`Tours with images: ${toursWithImages}/${tourCount}`)
-
   const toursWithItinerary = await client.fetch<number>(
     `count(*[_type == "tourTranslation" && defined(itinerary) && length(itinerary) > 0])`,
   )
@@ -115,11 +110,6 @@ async function main() {
   console.log(
     `Cruise translations with itinerary: ${cruisesWithItinerary}/${cruiseTranslationCount}`,
   )
-
-  const cruisesWithImages = await client.fetch<number>(
-    `count(*[_type == "cruise" && defined(sourceImageUrls) && length(sourceImageUrls) > 0])`,
-  )
-  console.log(`Cruises with images: ${cruisesWithImages}/${cruiseCount}`)
 
   // Region distribution
   console.log(`\n--- Tour Region Distribution ---`)
@@ -150,7 +140,6 @@ async function main() {
       region: string
       price: number
       durationDays: number
-      sourceImageUrls: string[]
       translation: {
         name: string
         highlights: string[]
@@ -164,7 +153,6 @@ async function main() {
       region,
       price,
       durationDays,
-      sourceImageUrls,
       "translation": *[_type == "tourTranslation" && tour._ref == ^._id][0] {
         name,
         highlights,
@@ -181,7 +169,6 @@ async function main() {
     console.log(`  Duration: ${tour.durationDays || "N/A"} days`)
     console.log(`  Highlights: ${tour.translation?.highlights?.length || 0} items`)
     console.log(`  Itinerary: ${tour.translation?.itinerary?.length || 0} days`)
-    console.log(`  Images: ${tour.sourceImageUrls?.length || 0} URLs`)
   }
 
   // Sample cruises
@@ -192,11 +179,11 @@ async function main() {
       internalName: string
       location: string
       price: number
-      sourceImageUrls: string[]
+      durationNights: number
       translation: {
         name: string
         cabinTypes: Array<{ name: string; price: number }>
-        itinerary: Array<{ dayTitle: string }>
+        itinerary: Array<{ title: string }>
       }
     }>
   >(
@@ -205,11 +192,11 @@ async function main() {
       internalName,
       location,
       price,
-      sourceImageUrls,
+      durationNights,
       "translation": *[_type == "cruiseTranslation" && cruise._ref == ^._id][0] {
         name,
         "cabinTypes": cabinTypes[] { name, price },
-        "itinerary": itinerary[] { dayTitle }
+        "itinerary": itinerary[] { title }
       }
     }`,
   )
@@ -219,6 +206,7 @@ async function main() {
     console.log(`  ID: ${cruise._id}`)
     console.log(`  Location: ${cruise.location || "unset"}`)
     console.log(`  Price: $${cruise.price || "N/A"}`)
+    console.log(`  Duration: ${cruise.durationNights != null ? `${cruise.durationNights} nights` : "N/A"}`)
     console.log(`  Cabin types: ${cruise.translation?.cabinTypes?.length || 0}`)
     if (cruise.translation?.cabinTypes?.length) {
       for (const cabin of cruise.translation.cabinTypes) {
@@ -226,7 +214,6 @@ async function main() {
       }
     }
     console.log(`  Itinerary: ${cruise.translation?.itinerary?.length || 0} days`)
-    console.log(`  Images: ${cruise.sourceImageUrls?.length || 0} URLs`)
   }
 
   console.log(`\n--- End of Verification ---`)
