@@ -56,13 +56,17 @@ export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.cur
   location, launchYear, cabinCount, price, rating, reviewCount, featured,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
-      name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,
-      inclusions, exclusions, bestFor,
+      name, description, duration, badge, guests, fullDescription,
+      itinerary[]{ "title": coalesce(title, dayTitle), "description": coalesce(description, dayDescription), activities },
+      bookingFeatures,
+      "includes": coalesce(includes, inclusions), "excludes": coalesce(excludes, exclusions), bestFor,
       cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
     },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {
-      name, description, duration, badge, guests, fullDescription, itinerary, bookingFeatures,
-      inclusions, exclusions, bestFor,
+      name, description, duration, badge, guests, fullDescription,
+      itinerary[]{ "title": coalesce(title, dayTitle), "description": coalesce(description, dayDescription), activities },
+      bookingFeatures,
+      "includes": coalesce(includes, inclusions), "excludes": coalesce(excludes, exclusions), bestFor,
       cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
     }
   )

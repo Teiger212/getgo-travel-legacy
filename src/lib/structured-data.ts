@@ -97,22 +97,13 @@ export function generateTouristTripJsonLd(
       : `${BASE_URL}/${locale}/${pathSegment}/${item.slug}`
 
   const itineraryItems =
-    type === "cruise"
-      ? ((item as SanityCruise).itinerary?.map((day, i) => ({
-          "@type": "ListItem" as const,
-          position: i + 1,
-          name: day.dayTitle,
-        })) ?? [])
-      : ((item as SanityTour).itinerary?.map((day, i) => ({
-          "@type": "ListItem" as const,
-          position: i + 1,
-          name: day.title,
-        })) ?? [])
+    item.itinerary?.map((day, i) => ({
+      "@type": "ListItem" as const,
+      position: i + 1,
+      name: (day as { title?: string }).title,
+    })) ?? []
 
-  const itineraryLength =
-    type === "cruise"
-      ? ((item as SanityCruise).itinerary?.length ?? 0)
-      : ((item as SanityTour).itinerary?.length ?? 0)
+  const itineraryLength = item.itinerary?.length ?? 0
 
   return {
     "@type": "TouristTrip",

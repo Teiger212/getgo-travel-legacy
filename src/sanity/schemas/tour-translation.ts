@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
+import { BEST_FOR_OPTIONS } from "./fields/best-for"
 import { languageField } from "./fields/language"
 
 export default defineType({
@@ -82,18 +83,7 @@ export default defineType({
       description: "Traveler types this product suits best",
       of: [defineArrayMember({ type: "string" })],
       options: {
-        list: [
-          { title: "Couples", value: "couples" },
-          { title: "Families", value: "families" },
-          { title: "Solo Travelers", value: "solo" },
-          { title: "Groups", value: "groups" },
-          { title: "Adventure", value: "adventure" },
-          { title: "Luxury", value: "luxury" },
-          { title: "Honeymoon", value: "honeymoon" },
-          { title: "Photography", value: "photography" },
-          { title: "Culture", value: "culture" },
-          { title: "Budget", value: "budget" },
-        ],
+        list: BEST_FOR_OPTIONS,
       },
     }),
     defineField({

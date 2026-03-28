@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
+import { BEST_FOR_OPTIONS } from "./fields/best-for"
 import { languageField } from "./fields/language"
 
 export default defineType({
@@ -71,12 +72,12 @@ export default defineType({
           title: "Day",
           fields: [
             defineField({
-              name: "dayTitle",
+              name: "title",
               title: "Day Title",
               type: "string",
             }),
             defineField({
-              name: "dayDescription",
+              name: "description",
               title: "Day Description",
               type: "string",
             }),
@@ -109,7 +110,7 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { title: "dayTitle" },
+            select: { title: "title" },
           },
         }),
       ],
@@ -122,14 +123,14 @@ export default defineType({
       of: [defineArrayMember({ type: "string" })],
     }),
     defineField({
-      name: "inclusions",
+      name: "includes",
       title: "What's Included",
       type: "array",
       group: "content",
       of: [defineArrayMember({ type: "string" })],
     }),
     defineField({
-      name: "exclusions",
+      name: "excludes",
       title: "What's Not Included",
       type: "array",
       group: "content",
@@ -143,18 +144,7 @@ export default defineType({
       description: "Traveler types this product suits best",
       of: [defineArrayMember({ type: "string" })],
       options: {
-        list: [
-          { title: "Couples", value: "couples" },
-          { title: "Families", value: "families" },
-          { title: "Solo Travelers", value: "solo" },
-          { title: "Groups", value: "groups" },
-          { title: "Adventure", value: "adventure" },
-          { title: "Luxury", value: "luxury" },
-          { title: "Honeymoon", value: "honeymoon" },
-          { title: "Photography", value: "photography" },
-          { title: "Culture", value: "culture" },
-          { title: "Budget", value: "budget" },
-        ],
+        list: BEST_FOR_OPTIONS,
       },
     }),
     defineField({
