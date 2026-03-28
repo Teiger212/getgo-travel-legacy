@@ -186,7 +186,7 @@ interface ItineraryDay {
   activities: { time: string; activity: string }[]
 }
 
-function parseCruiseMarkdown(markdown: string): ParsedCruise {
+function parseCruiseMarkdown(markdown: string, slug = ""): ParsedCruise {
   const lines = markdown.split("\n")
 
   // --- Name ---
@@ -807,7 +807,7 @@ async function main(): Promise<void> {
     }
 
     // Parse the markdown
-    const parsed = parseCruiseMarkdown(markdown)
+    const parsed = parseCruiseMarkdown(markdown, slug)
 
     // Apply content normalization
     const cruise: ScrapedCruiseOutput = {

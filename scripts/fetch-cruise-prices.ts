@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
-import { chromium } from "playwright"
+import { chromium } from "@playwright/test"
 
 const outDir = resolve(process.cwd(), "scripts/output")
 const dataPath = resolve(outDir, "scraped-cruises-full.json")
