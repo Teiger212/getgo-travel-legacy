@@ -173,13 +173,13 @@ export default async function CruiseDetailPage({
               <ImageGallery
                 images={galleryImages}
                 labels={{
-                  morePhotos: tc("morePhotos"),
-                  viewAllPhotos: tc("viewAllPhotos"),
+                  morePhotos: tc("morePhotos", { count: "{count}" }),
+                  viewAllPhotos: tc("viewAllPhotos", { count: "{count}" }),
                   viewFullGallery: tc("viewFullGallery"),
                   closeGallery: tc("closeGallery"),
                   previousImage: tc("previousImage"),
                   nextImage: tc("nextImage"),
-                  goToImage: tc("goToImage"),
+                  goToImage: tc("goToImage", { number: "{number}" }),
                 }}
               />
             ) : (
