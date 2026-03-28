@@ -25,7 +25,8 @@
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
     "findYourCruise": "クルーズを見つける",
     "talkToOurTeam": "スタッフに相談する",
-    "viewAllCruises": "すべてのクルーズを見る"
+    "viewAllCruises": "すべてのクルーズを見る",
+    "statsHeading": "私たちの実績"
   },
   "common": {
     "from": "料金",
@@ -52,7 +53,14 @@
     "bestFor_honeymoon": "ハネムーン",
     "bestFor_photography": "フォトグラフィー",
     "bestFor_culture": "文化",
-    "bestFor_budget": "バジェット"
+    "bestFor_budget": "バジェット",
+    "morePhotos": "+{count}枚",
+    "viewAllPhotos": "全{count}枚の写真を見る",
+    "viewFullGallery": "フルギャラリーを見る",
+    "closeGallery": "ギャラリーを閉じる",
+    "previousImage": "前の画像",
+    "nextImage": "次の画像",
+    "goToImage": "{number}番目の画像へ"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",
@@ -83,7 +91,8 @@
     "filtersAndSort": "フィルター＆並び替え",
     "cruisesCount": "{count}件のクルーズ",
     "cruisesFiltered": "{total}件中{filtered}件のクルーズ",
-    "noResults": "No matching experiences found"
+    "noResults": "No matching experiences found",
+    "cabinsCount": "キャビン{count}室"
   },
   "tours": {
     "day": "日目",
@@ -200,7 +209,8 @@
     "readyToPlan": "ハロン湾クルーズを計画しませんか？",
     "readyToPlanDescription": "私たちのチームは、おすすめするすべてのクルーズに実際に乗船しています。ご希望をお聞かせいただければ、ぴったりの体験をご提案いたします。",
     "browseCruises": "クルーズを見る",
-    "talkToOurTeam": "スタッフに相談する"
+    "talkToOurTeam": "スタッフに相談する",
+    "noContent": "この記事にはまだ内容がありません。"
   },
   "contact": {
     "pageTitle": "スタッフに相談する",
@@ -224,7 +234,14 @@
     "operatingHoursLabel": "営業時間",
     "mapPlaceholder": "地図プレースホルダー",
     "preferToChat": "リアルタイムでチャットしませんか？",
-    "preferToChatDescription": "営業時間内はWhatsAppですぐにお返事いたします。英語、ベトナム語、日本語、韓国語に対応しています。"
+    "preferToChatDescription": "営業時間内はWhatsAppですぐにお返事いたします。英語、ベトナム語、日本語、韓国語に対応しています。",
+    "messageSentSuccess": "メッセージが送信されました！24時間以内にご連絡いたします。",
+    "messageSentError": "問題が発生しました。もう一度お試しいただくか、直接メールをお送りください。",
+    "inquiringAbout": "お問い合わせ内容：",
+    "cabinLabel": "キャビン：",
+    "guestsLabel": "ゲスト：",
+    "checkinLabel": "チェックイン：",
+    "sending": "送信中..."
   },
   "footer": {
     "company": "会社情報",
@@ -256,7 +273,11 @@
     "contactTitle": "お問い合わせ | GetGo Travel",
     "contactDescription": "GetGo Travel チームにお気軽にご連絡ください。ハロン湾クルーズのご質問、オーダーメイド行程のご依頼、ご挨拶だけでも。2時間以内にご返信いたします。",
     "exploreTitle": "ベトナムを探索 | GetGo Travel",
-    "exploreDescription": "ベトナムの最高の目的地を発見 — ハロン湾クルーズからサパトレッキング、フエの遺産、メコンデルタの冒険まで。"
+    "exploreDescription": "ベトナムの最高の目的地を発見 — ハロン湾クルーズからサパトレッキング、フエの遺産、メコンデルタの冒険まで。",
+    "privacyTitle": "プライバシーポリシー | GetGo Travel",
+    "privacyDescription": "GetGo Travel のプライバシーポリシー。お問い合わせやウェブサイトご利用時の個人情報の取り扱いについてご確認ください。",
+    "termsTitle": "利用規約 | GetGo Travel",
+    "termsDescription": "GetGo Travel の利用規約。ウェブサイトの利用および旅行サービスの予約に関する規約をお読みください。"
   },
   "explore": {
     "pageTitle": "目的地を選ぶ",

@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2 } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useTransition } from "react"
 import { useForm } from "react-hook-form"
@@ -14,14 +13,16 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 
-export function ContactForm() {
+interface ContactFormProps {
+  product?: string | null
+  type?: string | null
+  cabin?: string | null
+  guests?: string | null
+  checkin?: string | null
+}
+
+export function ContactForm({ product, type, cabin, guests, checkin }: ContactFormProps) {
   const t = useTranslations("contact")
-  const searchParams = useSearchParams()
-  const product = searchParams.get("product")
-  const type = searchParams.get("type")
-  const cabin = searchParams.get("cabin")
-  const guests = searchParams.get("guests")
-  const checkin = searchParams.get("checkin")
 
   const [isPending, startTransition] = useTransition()
 
@@ -55,10 +56,10 @@ export function ContactForm() {
     startTransition(async () => {
       const result = await sendContactEmail(data)
       if (result.success) {
-        toast.success("Message sent! We'll be in touch within 24 hours.")
+        toast.success(t("messageSentSuccess"))
         reset()
       } else {
-        toast.error("Something went wrong. Please try again or email us directly.")
+        toast.error(t("messageSentError"))
       }
     })
   }
@@ -68,13 +69,25 @@ export function ContactForm() {
       {product && (
         <div className="bg-muted rounded-lg p-4 mb-6">
           <p className="text-sm font-medium">
-            You&apos;re inquiring about: <span className="font-semibold">{product}</span>
+            {t("inquiringAbout")} <span className="font-semibold">{product}</span>
           </p>
           {(cabin || guests || checkin) && (
             <div className="mt-2 text-sm text-muted-foreground space-y-0.5">
-              {cabin && <p>Cabin: {cabin}</p>}
-              {guests && <p>Guests: {guests}</p>}
-              {checkin && <p>Check-in: {checkin}</p>}
+              {cabin && (
+                <p>
+                  {t("cabinLabel")} {cabin}
+                </p>
+              )}
+              {guests && (
+                <p>
+                  {t("guestsLabel")} {guests}
+                </p>
+              )}
+              {checkin && (
+                <p>
+                  {t("checkinLabel")} {checkin}
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -138,7 +151,7 @@ export function ContactForm() {
         {isPending ? (
           <>
             <Loader2 className="size-4 animate-spin mr-2" />
-            Sending...
+            {t("sending")}
           </>
         ) : (
           t("sendMessage")

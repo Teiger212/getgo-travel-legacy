@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -12,9 +12,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const title = "Privacy Policy | GetGo Travel"
-  const description =
-    "GetGo Travel privacy policy. Learn how we handle your personal information when you contact us or use our website."
+  const t = await getTranslations("metadata")
+  const title = t("privacyTitle")
+  const description = t("privacyDescription")
   const canonical = locale === "en" ? `${BASE_URL}/privacy` : `${BASE_URL}/${locale}/privacy`
   return {
     title,
@@ -34,8 +34,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("legal")
-  const nt = await getTranslations("nav")
+  const [t, nt] = await Promise.all([getTranslations("legal"), getTranslations("nav")])
 
   return (
     <main className="py-16 sm:py-24">

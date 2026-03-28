@@ -9,6 +9,7 @@ import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { useFilteredCruises } from "@/hooks/use-filtered-cruises"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { getBestForLabels } from "@/lib/best-for-labels"
 import { CruiseFilters } from "./cruise-filters"
 
 export interface CruiseCardData extends ProductCardData {
@@ -32,18 +33,7 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
     router.replace(pathname, { scroll: false })
   }, [router, pathname])
 
-  const bestForLabels: Record<string, string> = {
-    couples: tc("bestFor_couples"),
-    families: tc("bestFor_families"),
-    solo: tc("bestFor_solo"),
-    groups: tc("bestFor_groups"),
-    adventure: tc("bestFor_adventure"),
-    luxury: tc("bestFor_luxury"),
-    honeymoon: tc("bestFor_honeymoon"),
-    photography: tc("bestFor_photography"),
-    culture: tc("bestFor_culture"),
-    budget: tc("bestFor_budget"),
-  }
+  const bestForLabels = getBestForLabels(tc)
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
@@ -93,7 +83,9 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                         </span>
                       )}
                       {cruise.cabinCount && (
-                        <span className="flex items-center gap-1">{cruise.cabinCount} cabins</span>
+                        <span className="flex items-center gap-1">
+                          {ct("cabinsCount", { count: cruise.cabinCount })}
+                        </span>
                       )}
                     </>
                   }

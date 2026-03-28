@@ -2,6 +2,7 @@ import { type PortableTextComponents, PortableText as PortableTextReact } from "
 import type { PortableTextBlock } from "@portabletext/types"
 import Image from "next/image"
 import { urlFor } from "@/sanity/lib/image"
+import type { BlockContent } from "@/sanity/types.generated"
 
 function extractYouTubeId(url: string): string | null {
   const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/)
@@ -119,6 +120,6 @@ const components: PortableTextComponents = {
   },
 }
 
-export function PortableText({ value }: { value: PortableTextBlock[] }) {
-  return <PortableTextReact value={value} components={components} />
+export function PortableText({ value }: { value: PortableTextBlock[] | BlockContent }) {
+  return <PortableTextReact value={value as PortableTextBlock[]} components={components} />
 }

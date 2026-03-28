@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BASE_URL } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -12,9 +12,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const title = "Terms of Service | GetGo Travel"
-  const description =
-    "GetGo Travel terms of service. Read our terms and conditions for using our website and booking our travel services."
+  const t = await getTranslations("metadata")
+  const title = t("termsTitle")
+  const description = t("termsDescription")
   const canonical = locale === "en" ? `${BASE_URL}/terms` : `${BASE_URL}/${locale}/terms`
   return {
     title,
@@ -34,8 +34,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("legal")
-  const nt = await getTranslations("nav")
+  const [t, nt] = await Promise.all([getTranslations("legal"), getTranslations("nav")])
 
   return (
     <main className="py-16 sm:py-24">

@@ -19,14 +19,17 @@ export interface BreadcrumbEntry {
 interface BreadcrumbsProps {
   items: BreadcrumbEntry[]
   locale: string
+  currentPath?: string
 }
 
-export function Breadcrumbs({ items, locale }: BreadcrumbsProps) {
-  const jsonLdItems = items.map((item) => {
-    const path = item.href ?? ""
-    const url = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
-    return { name: item.label, item: url }
-  })
+export function Breadcrumbs({ items, locale, currentPath }: BreadcrumbsProps) {
+  const jsonLdItems = items
+    .filter((item) => item.href || currentPath)
+    .map((item) => {
+      const path = item.href ?? currentPath ?? "/"
+      const url = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+      return { name: item.label, item: url }
+    })
 
   return (
     <>

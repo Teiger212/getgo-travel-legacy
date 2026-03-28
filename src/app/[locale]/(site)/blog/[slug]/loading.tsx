@@ -6,7 +6,7 @@ export default function BlogPostLoading() {
       <div className="mt-4 h-6 w-1/3 animate-pulse rounded-lg bg-neutral-200" />
 
       {/* Featured image skeleton */}
-      <div className="mt-8 aspect-[16/9] animate-pulse rounded-xl bg-neutral-200" />
+      <div className="mt-8 aspect-video animate-pulse rounded-xl bg-neutral-200" />
 
       {/* Body skeleton */}
       <div className="mt-8 space-y-4">

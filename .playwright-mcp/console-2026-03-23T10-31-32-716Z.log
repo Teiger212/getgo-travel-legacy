@@ -1,0 +1,654 @@
+[     280ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[     280ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[     574ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[     637ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[    3638ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[    3639ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[  409938ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[  410559ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[  410562ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[  410678ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[  410753ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[  413748ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[  413749ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[  436758ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[  437275ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[  437276ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[  437446ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[  437521ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[  440523ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[  440523ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[ 1939188ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 1939951ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 1939951ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 1940502ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 1940620ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[ 1942893ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 1943547ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 1943549ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/aaee4_next_dist_33ccf24d._.js:2297
+[ 1944014ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[ 1944159ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[ 1947161ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[ 1947161ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[ 2035338ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_e90e18e8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[ 2035338ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_91e4631d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[ 2048228ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/contact:0
+[ 2048353ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/static/development/_ssgManifest.jsundefined:0
+[ 2048353ms] [ERROR] Refused to execute script from 'http://localhost:3000/_next/static/development/_ssgManifest.jsundefined' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled. @ http://localhost:3000/contact:0
+[ 2048353ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/static/development/_buildManifest.jsundefined:0
+[ 2048353ms] [ERROR] Refused to execute script from 'http://localhost:3000/_next/static/development/_buildManifest.jsundefined' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled. @ http://localhost:3000/contact:0
+[ 2048366ms] 500 - Internal Server Error.
+[28314822ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed:  @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28315831ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28316834ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28317836ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28318839ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28319846ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28324851ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28329861ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28334882ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28339904ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28344973ms] [ERROR] WebSocket connection to 'ws://localhost:3000/_next/webpack-hmr' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3000/_next/static/chunks/acfed_next_dist_client_d3c8b9e9._.js:2342
+[28352879ms] [ERROR] eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.
+React will never use eval() in production mode @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28353211ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[28353211ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[28353322ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28353472ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28357598ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28357599ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28494547ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[28494834ms] [ERROR] eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.
+React will never use eval() in production mode @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28495380ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[28495381ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[28495732ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28496183ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28499184ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28499185ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28531225ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28659089ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28659089ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28659149ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28659150ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28659988ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28659988ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28659992ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/contact?_rsc=172sc:0
+[28660028ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/contact:0
+[28660334ms] [ERROR] Refused to execute script from 'http://localhost:3000/_next/static/development/_clientMiddlewareManifest.js' because its MIME type ('application/json') is not executable, and strict MIME type checking is enabled. @ http://localhost:3000/contact:0
+[28660534ms] Error: ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (Error: ./src/app/[locale]/(site)/blog/page.tsx:204:11)
+    at Object.getCompilationErrors (file:///Users/eyal/Dev/getgo-travel/node_modules/.pnpm/next@16.2.1_@babel+core@7.29.0_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0._5b571bea190f713d9feec07cf5ed77db/node_modules/next/dist/server/dev/hot-reloader-turbopack.js:1189:59)
+    at DevBundlerService.getCompilationError (file:///Users/eyal/Dev/getgo-travel/node_modules/.pnpm/next@16.2.1_@babel+core@7.29.0_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0._5b571bea190f713d9feec07cf5ed77db/node_modules/next/dist/server/lib/dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file:///Users/eyal/Dev/getgo-travel/node_modules/.pnpm/next@16.2.1_@babel+core@7.29.0_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0._5b571bea190f713d9feec07cf5ed77db/node_modules/next/dist/server/dev/next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file:///Users/eyal/Dev/getgo-travel/node_modules/.pnpm/next@16.2.1_@babel+core@7.29.0_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0._5b571bea190f713d9feec07cf5ed77db/node_modules/next/dist/server/dev/next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file:///Users/eyal/Dev/getgo-travel/node_modules/.pnpm/next@16.2.1_@babel+core@7.29.0_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0._5b571bea190f713d9feec07cf5ed77db/node_modules/next/dist/server/base-server.js:1745:26)
+[28660561ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660561ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660581ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660581ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660613ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660613ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660649ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660649ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660821ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660821ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660862ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28660862ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28666819ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28666819ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28666879ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28666879ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28667023ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28667023ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28667106ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx:204:11
+Expected '</', got ':'
+  202 |               </StaggerItem>
+  203 |             ))
+> 204 |           : fallbackPosts2.map((post) => (
+      |           ^
+  205 |               <StaggerItem key={post.slug}>
+  206 |                 <Card className="h-full flex flex-col overflow-hidden">
+  207 |                   <div className="aspect-[16/9] bg-neutral-200 flex items-center justify-...
+
+Parsing ecmascript source code failed @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28667106ms] [ERROR] ./src/app/[locale]/(site)/blog/page.tsx
+Code generation for chunk item errored
+An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+
+Caused by:
+- CJS module can't be async.
+
+Debug info:
+- An error occurred while generating the chunk item [project]/src/app/[locale]/(site)/blog/page.tsx [app-rsc] (ecmascript)
+- Execution of <EcmascriptModuleAsset as EcmascriptChunkPlaceable>::chunk_item_content failed
+- Execution of EcmascriptChunkItemContent::new failed
+- CJS module can't be async. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0f~z-us._.js:1945
+[28670302ms] [ERROR] eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.
+React will never use eval() in production mode @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[28670634ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[28670644ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[28671306ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28671465ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28674466ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28674466ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28681697ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28682182ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28685187ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28685187ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28699505ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28699870ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28702875ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28702875ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28727703ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28728031ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28731032ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28731033ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28734135ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28734500ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28737506ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28737506ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28741250ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28741586ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28744589ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28744590ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28748151ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[28748494ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[28751499ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[28751499ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[29102083ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[29321062ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[29785596ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[29856163ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[29924134ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31513566ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31597656ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31751393ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31751834ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31754835ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31754835ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31761581ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31761922ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31764924ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31764924ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31772124ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31772355ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31775359ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31775359ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31780894ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31781010ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31784014ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31784014ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31793036ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31816732ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31817271ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31820278ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31820278ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31825504ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31825947ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31828950ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31828950ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31835217ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31835586ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31838590ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31838590ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31839374ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[31839379ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[31839667ms] [ERROR] eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.
+React will never use eval() in production mode @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[31840142ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[31840142ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[31840398ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31840666ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31841406ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31841739ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31844745ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31844745ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31846432ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31846555ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31847485ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31847832ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31850838ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31850838ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31853848ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31854005ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31855093ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31855441ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31858444ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31858444ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31862195ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31862544ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31865548ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31865548ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31872337ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31872636ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31875642ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31875642ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31878272ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31878400ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31881405ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31881405ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31892984ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31893139ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31896141ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31896141ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31902430ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31907993ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31913739ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31914203ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31917209ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31917209ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31927475ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31962611ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[31962789ms] [ERROR] eval() is not supported in this environment. If this page was served with a `Content-Security-Policy` header, make sure that `unsafe-eval` is included. React requires eval() in development mode for various debugging features like reconstructing callstacks from a different environment.
+React will never use eval() in production mode @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:3272
+[31962880ms] [WARNING] Image with src "/images/logo-placeholder.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[31962881ms] [WARNING] Image with src "/images/logo-white.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio. @ http://localhost:3000/_next/static/chunks/0tsw_next_dist_0d~29wl._.js:2431
+[31963042ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31963212ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31966214ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31966214ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31982181ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31982609ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31985616ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31985616ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31990819ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[31991001ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[31994003ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[31994004ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32009910ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32278869ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32825012ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32825309ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32828314ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32828315ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32831169ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32831460ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32834468ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32834468ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32838010ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32838116ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32841120ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32841120ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32843447ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32843555ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32846559ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32846559ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32847991ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32848161ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32851165ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32851166ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32856828ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32856982ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32859987ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32859987ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32863816ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32864198ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32867199ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32867199ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32872779ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32873202ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32876208ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32876209ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32908402ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32908787ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32911794ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32911794ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32914956ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32915256ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32918256ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32918257ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32921082ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32921277ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32924281ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32924281ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32930035ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32930347ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32933351ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32933351ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32936024ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[32936335ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[32939338ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[32939339ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59518009ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[59518372ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[59521378ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59521378ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59535864ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[59535957ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[59538961ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59538962ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59539960ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[59540286ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[59543290ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59543291ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59544382ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[59544615ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[59547323ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/icon-192.png:0
+[59547635ms] [WARNING] Error while trying to use the following icon from the Manifest: http://localhost:3000/icon-192.png (Download error or resource isn't a valid image) @ http://localhost:3000/contact:0
+[59550639ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[59550639ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[60051435ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[60051436ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[60057437ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/src_app_globals_0p2ml0n.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0
+[60057437ms] [WARNING] The resource http://localhost:3000/_next/static/chunks/%5Bnext%5D_internal_font_google_plus_jakarta_sans_d4ebcdea_module_101lrmq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/contact:0

@@ -3,15 +3,17 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { FadeIn, StaggerChildren, StaggerItem } from "@/components/animations"
+import { FadeIn } from "@/components/animations/fade-in"
+import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BASE_URL } from "@/lib/constants"
+import { fallbackAboutStats, fallbackTeam } from "@/data/fallback-about"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
-import { generateOrganizationJsonLd } from "@/lib/structured-data"
+import { buildJsonLdGraph, generateOrganizationJsonLd } from "@/lib/structured-data"
 
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -41,7 +43,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: "GetGo Travel",
-      locale,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
         {
@@ -87,45 +89,14 @@ const fallbackValues = [
   },
 ]
 
-const fallbackTeam = [
-  {
-    name: "Hinh Đặng",
-    role: "Co-Founder & CEO",
-    bio: "We are truly delighted and honored to share our passion for exploration and local culture with you. Our deep pride and heartfelt love for our homeland constantly inspire us to grow, improve, and strive for excellence every day.",
-  },
-  {
-    name: "Trang Dang",
-    role: "Co-Founder",
-    bio: "Thank you for believing in GetGo Travel. Welcome to Vietnam! Our mission is to create personalized, authentic, and sustainable travel experiences while making a positive impact on local communities.",
-  },
-  {
-    name: "Thu Huyen",
-    role: "Travel Consultant",
-    bio: "I love traveling and experiencing places all across my country and around the world. I am passionate about helping travelers discover the real beauty of Ha Long Bay.",
-  },
-  {
-    name: "Tam Nguyen",
-    role: "Travel Consultant",
-    bio: "I am passionate about connecting with people and exploring new destinations to learn and grow. I strive to create meaningful, memorable travel experiences for every guest.",
-  },
-]
-
-const fallbackStats = [
-  { value: "500+", label: "Happy Travelers" },
-  { value: "50+", label: "Unique Tours" },
-  { value: "10+", label: "Destinations" },
-  { value: "5.0/5", label: "TripAdvisor Rating" },
-]
-
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  const t = await getTranslations("about")
-  const tc = await getTranslations("common")
-  const nt = await getTranslations("nav")
-
-  const [sanityTeam, settings] = await Promise.all([
+  const [t, tc, nt, sanityTeam, settings] = await Promise.all([
+    getTranslations("about"),
+    getTranslations("common"),
+    getTranslations("nav"),
     sanityFetch<SanityTeamMember[]>({
       query: TEAM_MEMBERS_QUERY,
       params: { language: locale },
@@ -138,13 +109,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     }),
   ])
 
-  const team = sanityTeam?.length > 0 ? sanityTeam : null
-  const stats = settings?.stats?.length ? settings.stats : fallbackStats
+  const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
+  const stats = settings?.stats?.length ? settings.stats : fallbackAboutStats
   const usps = settings?.usps?.length ? settings.usps : null
 
   return (
     <main>
-      <JsonLdScript data={generateOrganizationJsonLd()} scriptKey="organization" />
+      <JsonLdScript data={buildJsonLdGraph(generateOrganizationJsonLd())} scriptKey="graph" />
 
       {/* Hero */}
       <section className="py-16 sm:py-20">
@@ -189,7 +160,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     .auto("format")
                     .quality(80)
                     .url()}
-                  alt={t("ourStory")}
+                  alt={settings.aboutImage?.alt || t("ourStory")}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -237,7 +208,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:gap-8">
             {usps
               ? usps.map((usp) => {
-                  const Icon = getIcon(usp.icon)
+                  const Icon = getIcon(usp.icon ?? "")
                   return (
                     <Card key={usp.title}>
                       <CardHeader className="flex-row items-center gap-4">
@@ -288,7 +259,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                       <div className="mx-auto size-32 rounded-full overflow-hidden relative">
                         <Image
                           src={urlFor(member.photo).width(256).height(256).url()}
-                          alt={member.name}
+                          alt={member.photo?.alt || member.name}
                           fill
                           className="object-cover"
                           sizes="128px"

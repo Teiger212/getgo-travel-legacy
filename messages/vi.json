@@ -25,7 +25,8 @@
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
     "findYourCruise": "Tìm du thuyền của bạn",
     "talkToOurTeam": "Liên hệ đội ngũ",
-    "viewAllCruises": "Xem tất cả du thuyền"
+    "viewAllCruises": "Xem tất cả du thuyền",
+    "statsHeading": "Thành tích của chúng tôi"
   },
   "common": {
     "from": "Từ",
@@ -52,7 +53,14 @@
     "bestFor_honeymoon": "Tuần trăng mật",
     "bestFor_photography": "Nhiếp ảnh",
     "bestFor_culture": "Văn hóa",
-    "bestFor_budget": "Tiết kiệm"
+    "bestFor_budget": "Tiết kiệm",
+    "morePhotos": "+{count} ảnh",
+    "viewAllPhotos": "Xem tất cả {count} ảnh",
+    "viewFullGallery": "Xem bộ sưu tập đầy đủ",
+    "closeGallery": "Đóng bộ sưu tập",
+    "previousImage": "Ảnh trước",
+    "nextImage": "Ảnh tiếp theo",
+    "goToImage": "Đi đến ảnh {number}"
   },
   "cruises": {
     "pageTitle": "Du thuyền vịnh Hạ Long",
@@ -83,7 +91,8 @@
     "filtersAndSort": "Bộ lọc & Sắp xếp",
     "cruisesCount": "{count} du thuyền",
     "cruisesFiltered": "{filtered} trong {total} du thuyền",
-    "noResults": "No matching experiences found"
+    "noResults": "No matching experiences found",
+    "cabinsCount": "{count} phòng"
   },
   "tours": {
     "day": "Ngày",
@@ -200,7 +209,8 @@
     "readyToPlan": "Sẵn sàng lên kế hoạch cho chuyến du thuyền vịnh Hạ Long?",
     "readyToPlanDescription": "Đội ngũ chúng tôi đã trải nghiệm mọi du thuyền mà chúng tôi giới thiệu. Hãy cho chúng tôi biết điều gì quan trọng nhất với bạn và chúng tôi sẽ gợi ý trải nghiệm phù hợp.",
     "browseCruises": "Xem du thuyền",
-    "talkToOurTeam": "Liên hệ đội ngũ"
+    "talkToOurTeam": "Liên hệ đội ngũ",
+    "noContent": "Bài viết chưa có nội dung."
   },
   "contact": {
     "pageTitle": "Liên hệ đội ngũ",
@@ -224,7 +234,14 @@
     "operatingHoursLabel": "Giờ làm việc",
     "mapPlaceholder": "Bản đồ",
     "preferToChat": "Bạn muốn trò chuyện trực tiếp?",
-    "preferToChatDescription": "Nhắn tin cho chúng tôi qua WhatsApp để được phản hồi ngay trong giờ làm việc. Chúng tôi giao tiếp bằng tiếng Anh, tiếng Việt, tiếng Nhật và tiếng Hàn."
+    "preferToChatDescription": "Nhắn tin cho chúng tôi qua WhatsApp để được phản hồi ngay trong giờ làm việc. Chúng tôi giao tiếp bằng tiếng Anh, tiếng Việt, tiếng Nhật và tiếng Hàn.",
+    "messageSentSuccess": "Tin nhắn đã gửi! Chúng tôi sẽ liên hệ trong vòng 24 giờ.",
+    "messageSentError": "Đã xảy ra lỗi. Vui lòng thử lại hoặc gửi email trực tiếp.",
+    "inquiringAbout": "Bạn đang hỏi về:",
+    "cabinLabel": "Phòng:",
+    "guestsLabel": "Khách:",
+    "checkinLabel": "Ngày nhận phòng:",
+    "sending": "Đang gửi..."
   },
   "footer": {
     "company": "Công ty",
@@ -256,7 +273,11 @@
     "contactTitle": "Liên hệ | GetGo Travel",
     "contactDescription": "Liên hệ với đội ngũ GetGo Travel. Hỏi về du thuyền vịnh Hạ Long, yêu cầu lịch trình tùy chỉnh, hoặc đơn giản là chào hỏi. Chúng tôi phản hồi trong vòng 2 giờ.",
     "exploreTitle": "Khám phá Việt Nam | GetGo Travel",
-    "exploreDescription": "Khám phá những điểm đến tuyệt vời nhất Việt Nam — từ du thuyền vịnh Hạ Long đến trekking Sapa, di sản Huế và phiêu lưu đồng bằng sông Cửu Long."
+    "exploreDescription": "Khám phá những điểm đến tuyệt vời nhất Việt Nam — từ du thuyền vịnh Hạ Long đến trekking Sapa, di sản Huế và phiêu lưu đồng bằng sông Cửu Long.",
+    "privacyTitle": "Chính Sách Bảo Mật | GetGo Travel",
+    "privacyDescription": "Chính sách bảo mật của GetGo Travel. Tìm hiểu cách chúng tôi xử lý thông tin cá nhân khi bạn liên hệ hoặc sử dụng trang web.",
+    "termsTitle": "Điều Khoản Dịch Vụ | GetGo Travel",
+    "termsDescription": "Điều khoản dịch vụ của GetGo Travel. Đọc các điều khoản và điều kiện khi sử dụng trang web và đặt dịch vụ du lịch."
   },
   "explore": {
     "pageTitle": "Chọn điểm đến của bạn",

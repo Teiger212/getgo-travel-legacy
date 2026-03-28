@@ -95,6 +95,7 @@ export default defineType({
       type: "image",
       group: "media",
       options: { hotspot: true },
+      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
     }),
     defineField({
       name: "gallery",
@@ -105,6 +106,7 @@ export default defineType({
         defineArrayMember({
           type: "image",
           options: { hotspot: true },
+          fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
         }),
       ],
     }),

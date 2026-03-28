@@ -24,6 +24,7 @@ export default defineType({
       description:
         "Full-screen background image for the homepage hero section. Recommended: 1920×1080 or larger, landscape orientation.",
       options: { hotspot: true },
+      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
     }),
     defineField({
       name: "ogImage",
@@ -31,6 +32,7 @@ export default defineType({
       type: "image",
       description: "Default social sharing image (1200×630). Used when pages don't have their own.",
       options: { hotspot: true },
+      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
     }),
     defineField({
       name: "aboutImage",
@@ -38,6 +40,7 @@ export default defineType({
       type: "image",
       description: "Image for the 'Our Story' section on the About page.",
       options: { hotspot: true },
+      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
     }),
     defineField({
       name: "cruisePlaceholderImage",
@@ -45,6 +48,7 @@ export default defineType({
       type: "image",
       description: "Fallback image shown when a cruise doesn't have its own photo.",
       options: { hotspot: true },
+      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
     }),
     defineField({
       name: "stats",

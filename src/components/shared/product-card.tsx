@@ -31,8 +31,8 @@ interface ProductCardProps {
   href: string
   /** Extra metadata rendered between duration and rating */
   meta?: ReactNode
-  fromLabel?: string
-  perGuestLabel?: string
+  fromLabel: string
+  perGuestLabel: string
   bestForLabels?: Record<string, string>
 }
 
@@ -40,8 +40,8 @@ export function ProductCard({
   item,
   href,
   meta,
-  fromLabel = "From",
-  perGuestLabel = "/ guest",
+  fromLabel,
+  perGuestLabel,
   bestForLabels,
 }: ProductCardProps) {
   return (
@@ -71,7 +71,7 @@ export function ProductCard({
             </span>
             {item.rating != null && (
               <span className="flex items-center gap-1">
-                <Star className="size-3.5 fill-amber-500 text-amber-500" />
+                <Star className="size-3.5 fill-golden-hour text-golden-hour" />
                 {item.rating}
                 {item.reviewCount != null && ` (${item.reviewCount})`}
               </span>

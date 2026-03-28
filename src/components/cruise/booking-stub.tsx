@@ -52,9 +52,9 @@ export function BookingStub({
   const defaultCabin = cabinTypes[0]?.slug ?? ""
   const selectedCabin = searchParams.get("cabin") ?? defaultCabin
   const guestsParam = searchParams.get("guests")
+  const guests = guestsParam ? Number(guestsParam) : 2
   const checkinParam = searchParams.get("checkin") ?? ""
 
-  const [guests, setGuests] = useState<number>(guestsParam ? Number(guestsParam) : 2)
   const [calendarOpen, setCalendarOpen] = useState(false)
 
   const checkIn = checkinParam ? new Date(checkinParam) : undefined
@@ -82,20 +82,16 @@ export function BookingStub({
   )
 
   const handleDecreaseGuests = useCallback(() => {
-    const next = Math.max(1, guests - 1)
-    setGuests(next)
-    setParam("guests", String(next))
+    setParam("guests", String(Math.max(1, guests - 1)))
   }, [guests, setParam])
 
   const handleIncreaseGuests = useCallback(() => {
-    const next = Math.min(20, guests + 1)
-    setGuests(next)
-    setParam("guests", String(next))
+    setParam("guests", String(Math.min(20, guests + 1)))
   }, [guests, setParam])
 
   const handleBookNow = useCallback(() => {
     const contactParams = new URLSearchParams({
-      product: encodeURIComponent(cruiseName),
+      product: cruiseName,
       type: "cruise",
       cabin: selectedCabin,
       guests: String(guests),
