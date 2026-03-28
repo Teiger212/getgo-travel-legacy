@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 260328-1sa quick task
-last_updated: "2026-03-27T18:27:19.163Z"
+stopped_at: Completed 260328-lhh quick task
+last_updated: "2026-03-28T15:40:00Z"
 progress:
   total_phases: 19
   completed_phases: 8
@@ -338,9 +338,11 @@ Plan: 4 of 4
 | 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
 | 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
 | 260328-gud | Content scraping pipeline: 5 scripts for Firecrawl scrape + Sanity import | 2026-03-28 | 22f3ed0, 1c259a6, 3f4e4d0, 663b73f, 5795670 | [260328-gud](./quick/260328-gud-re-scrape-competitor-sources-with-full-c/) |
+| 260328-lhh | Schema cleanup: remove fallback data, normalize cruise fields, extract shared bestFor | 2026-03-28 | 8b77b49, b801256 | [260328-lhh](./quick/260328-lhh-schema-cleanup-remove-fallback-data-norm/) |
 
 ## Continuity Notes
 
+- **Known build blocker:** `scripts/scrape-sources.ts` has Zod v4 incompatibility (Firecrawl FormatOption) from 260328-gud — `pnpm build` fails. Fix before next CI run.
 - **Next up:** Execute types.ts migration (260328-2kf) — plan + research ready at `.planning/quick/260328-2kf-migrate-hand-written-sanity-types-ts-to-/`
 - **Also done this session (not tracked as quick tasks):** defineQuery migration for all GROQ queries, global-error.tsx improvement, Suspense fallback skeletons on detail pages (A2)
 - **Remaining audit items:** See updated list in conversation — biggest are #23 (webhook HMAC), #25 (filter duplication), #19 (amber stars), plus ~15 medium items
