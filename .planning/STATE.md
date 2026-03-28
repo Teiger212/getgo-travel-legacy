@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 260328-lzz quick task
+stopped_at: Completed 260328-mab quick task
 last_updated: "2026-03-28T15:40:00Z"
 progress:
   total_phases: 19
@@ -340,6 +340,7 @@ Plan: 4 of 4
 | 260328-gud | Content scraping pipeline: 5 scripts for Firecrawl scrape + Sanity import | 2026-03-28 | 22f3ed0, 1c259a6, 3f4e4d0, 663b73f, 5795670 | [260328-gud](./quick/260328-gud-re-scrape-competitor-sources-with-full-c/) |
 | 260328-lhh | Schema cleanup: remove fallback data, normalize cruise fields, extract shared bestFor | 2026-03-28 | 8b77b49, b801256 | [260328-lhh](./quick/260328-lhh-schema-cleanup-remove-fallback-data-norm/) |
 | 260328-lzz | Schema improvements for re-seed: shared field modules (seo/inclusions/media), durationNights, highlights, fullDescription, remove sourceImageUrls, clean GROQ coalesce wrappers | 2026-03-28 | 4a1fb6d, 49c6ae6, 666fe01 | [260328-lzz](./quick/260328-lzz-schema-improvements-for-re-seed-remove-c/) |
+| 260328-mab | Update import scripts for new schema fields: title/description on itinerary days, includes/excludes, durationNights, remove sourceImageUrls | 2026-03-28 | 7b21b51 | [260328-mab](./quick/260328-mab-update-import-scripts-for-new-schema-fie/) |
 
 ## Continuity Notes
 
