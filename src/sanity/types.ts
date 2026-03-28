@@ -57,7 +57,7 @@ interface BaseProductFields {
   lqip?: string | null
   rating?: number | null
   reviewCount?: number | null
-  region?: string | null
+  regions?: string[] | null
   featured?: boolean | null
 }
 
@@ -73,7 +73,6 @@ interface TourProduct extends BaseProductFields {
   duration?: string | null
   durationDays?: number | null
   startingPrice?: number | null
-  destinations?: string[] | null
 }
 
 export type BaseProduct = CruiseProduct | TourProduct
