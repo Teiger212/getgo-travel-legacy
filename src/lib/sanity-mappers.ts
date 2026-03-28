@@ -31,6 +31,7 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
     description: cruise.description ?? "",
     badge: cruise.badge ?? undefined,
     bestFor: cruise.bestFor ?? undefined,
+    highlights: cruise.highlights ?? undefined,
   }
 }
 

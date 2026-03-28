@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BestForBadge } from "@/components/shared/best-for-badge"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
+import { PortableText } from "@/components/shared/portable-text"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
@@ -202,6 +203,15 @@ export default async function TourDetailPage({
             {tour.description && (
               <FadeIn direction="up">
                 <p className="text-lg leading-relaxed text-foreground">{tour.description}</p>
+              </FadeIn>
+            )}
+
+            {/* Full Description */}
+            {tour.fullDescription && (
+              <FadeIn direction="up">
+                <div className="prose prose-neutral max-w-none">
+                  <PortableText value={tour.fullDescription} />
+                </div>
               </FadeIn>
             )}
 

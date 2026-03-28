@@ -5,13 +5,12 @@ import { useMemo } from "react"
 
 export type SortOption = "price-asc" | "price-desc" | "rating" | "name"
 
-function matchDuration(selected: string[], duration: string): boolean {
+function matchDuration(selected: string[], durationNights?: number | null): boolean {
   if (selected.length === 0) return true
-  const lower = duration.toLowerCase()
   return selected.some((f) => {
-    if (f === "day") return lower.includes("1 day") || lower.includes("day trip")
-    if (f === "overnight") return lower.includes("2 day") || lower.includes("1 night")
-    if (f === "multi") return lower.includes("3 day") || lower.includes("2 night")
+    if (f === "day") return durationNights == null || durationNights === 0
+    if (f === "overnight") return durationNights === 1
+    if (f === "multi") return durationNights != null && durationNights >= 2
     return false
   })
 }
@@ -58,6 +57,7 @@ export function useFilteredCruises<
     rating?: number
     name: string
     duration: string
+    durationNights?: number | null
     location?: string
     bestFor?: string[]
   },
@@ -78,7 +78,7 @@ export function useFilteredCruises<
 
   return useMemo(() => {
     let filtered = cruises.filter((c) => {
-      if (!matchDuration(selDuration, c.duration)) return false
+      if (!matchDuration(selDuration, c.durationNights)) return false
       if (!matchLocation(selLocation, c.location)) return false
       if (!matchRating(selRating, c.rating)) return false
       if (!matchPrice(selPrice, c.price)) return false
