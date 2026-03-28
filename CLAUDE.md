@@ -69,6 +69,7 @@ GSD guarantees: atomic commits per task, STATE.md continuity across sessions, `.
 - Create `middleware.ts` (use `proxy.ts`)
 - Use `export const metadata` in pages (must be async function for locale)
 - Add dark mode styles (light mode only)
+- Run `biome check --write --unsafe` — only use `biome check --write` (safe fixes only)
 
 ## Review Checklist (project-specific)
 When running `/review` or `/qa`, check for these in addition to the standard checklist:
