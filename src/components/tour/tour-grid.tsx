@@ -15,8 +15,7 @@ import { getBestForLabels } from "@/lib/best-for-labels"
 
 export interface TourCardData extends ProductCardData {
   durationDays: number
-  destinations: string[]
-  region?: string
+  regions?: string[]
   highlights?: string[]
 }
 
@@ -80,7 +79,8 @@ function useFilteredTours(tours: TourCardData[]) {
         (!t.bestFor || !selBestFor.some((tag) => t.bestFor?.includes(tag)))
       )
         return false
-      if (selRegion.length > 0 && (!t.region || !selRegion.includes(t.region))) return false
+      if (selRegion.length > 0 && (!t.regions || !selRegion.some((r) => t.regions?.includes(r))))
+        return false
       return true
     })
 
@@ -238,7 +238,7 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
                 <ProductCard
                   item={{
                     ...tour,
-                    locationLabel: tour.region ? t(`region_${tour.region}`) : undefined,
+                    locationLabel: tour.regions?.[0] ? t(`region_${tour.regions[0]}`) : undefined,
                   }}
                   href="/tours"
                   fromLabel={tc("from")}

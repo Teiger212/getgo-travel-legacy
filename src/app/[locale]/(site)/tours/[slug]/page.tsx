@@ -167,10 +167,10 @@ export default async function TourDetailPage({
                 {tour.groupSize}
               </span>
             )}
-            {tour.destinations && tour.destinations.length > 0 && (
+            {tour.regions && tour.regions.length > 0 && (
               <span className="flex items-center gap-1.5">
                 <MapPin className="size-4" />
-                {tour.destinations.join(", ")}
+                {tour.regions.map((r) => t(`region_${r}`)).join(", ")}
               </span>
             )}
             {tour.countries && tour.countries.length > 0 && (
@@ -320,7 +320,7 @@ export default async function TourDetailPage({
           <RelatedProducts
             type="tour"
             currentSlug={slug}
-            region={tour.region ?? undefined}
+            regions={tour.regions ?? undefined}
             locale={locale}
             heading={tc("youMightAlsoLike")}
             fromLabel={tc("from")}
