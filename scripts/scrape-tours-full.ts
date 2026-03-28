@@ -13,7 +13,7 @@ import dotenv from "dotenv"
 
 dotenv.config({ path: ".env.local" })
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { mkdirSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import FirecrawlApp from "@mendable/firecrawl-js"
 import { z } from "zod"
@@ -65,23 +65,58 @@ function extractSlugFromUrl(url: string): string {
 
 // --- Category page filter patterns (from smart-match-tours.ts logic) ---
 
-const CATEGORY_PATTERNS = [
+const VE_CATEGORY_PATTERNS = [
   /\/tours\/?$/,
   /\/tours\/vietnam-tours\/?$/,
+  /\/tours\/vietnam-group-tours\/?$/,
+  /\/tours\/vietnam-private-tours\/?$/,
+  /\/tours\/vietnam-family-tours\/?$/,
+  /\/tours\/vietnam-beach-holidays\/?$/,
+  /\/tours\/vietnam-holiday\/?$/,
+  /\/tours\/vietnam-tour-packages\/?$/,
+  /\/tours\/vietnam-and-cambodia-tours\/?$/,
+  /\/tours\/cambodia-tours\/?$/,
+  /\/tours\/siem-reap-tours\/?$/,
+  /\/tours\/gourmet-vietnam-tours\/?$/,
   /\/tours\/[^/]+-tours\/?$/,
+  /\/tours\/[^/]+-tour-packages\/?$/,
+  /\/tours\/[^/]+-group-tours\/?$/,
+  /\/tours\/day-trips-from-[^/]+\/?$/,
+  /\/tours\/day-tours-from-[^/]+\/?$/,
+  /\/tours\/[^/]+-tours-from-[^/]+\/?$/,
+  /\/tours\/vietnam-tour-packages-from-[^/]+\/?$/,
+  /\/tours\/vietnam-package-tours-from-[^/]+\/?$/,
   /\/tours\/page\/\d+/,
   /\/category\//,
   /\/tag\//,
   /\?/,
 ]
 
-function isCategoryPage(url: string): boolean {
+function isVECategoryPage(url: string): boolean {
   try {
     const path = new URL(url).pathname
-    return CATEGORY_PATTERNS.some((pattern) => pattern.test(path))
+    return VE_CATEGORY_PATTERNS.some((pattern) => pattern.test(path))
   } catch {
     return false
   }
+}
+
+// --- Non-Vietnam filter for Indochina (they sell Laos, Thailand, Bali etc.) ---
+
+const NON_VIETNAM_SLUGS = [
+  /\blaos\b/, /\bluang-prabang\b/, /\bvientiane\b/,
+  /\bbali\b/, /\bindonesia\b/,
+  /\bthailand\b/, /\bbangkok\b/, /\bphuket\b/, /\bchiang-mai\b/, /\bchiang-rai\b/, /\bkrabi\b/, /\bkoh-samui\b/,
+  /\bmyanmar\b/, /\bbagan\b/, /\bmandalay\b/, /\byangon\b/,
+  /\bindia\b/, /\bnepal\b/, /\bsri-lanka\b/, /\bbhutan\b/,
+  /\bjapan\b/, /\btokyo\b/, /\bkyoto\b/,
+]
+
+function isNonVietnamTour(url: string): boolean {
+  const slug = extractSlugFromUrl(url).toLowerCase()
+  // Allow mixed tours that include Vietnam (e.g., "thailand-cambodia-vietnam")
+  if (/vietnam/.test(slug) || /cambodia/.test(slug)) return false
+  return NON_VIETNAM_SLUGS.some((pattern) => pattern.test(slug))
 }
 
 // --- Zod extraction schema ---
@@ -195,55 +230,39 @@ function processResult(item: any, source: "indochina" | "vietnamescape"): Scrape
 
 async function scrapeIndochina(): Promise<{
   tours: ScrapedTour[]
-  stats: { total_urls: number; successful: number; empty: number }
+  stats: { total_urls: number; successful: number; empty: number; filtered_non_vietnam: number }
 }> {
   console.log("\n[1/2] Scraping indochinatodaytravel.com tours...")
 
-  // Try to read existing URL list first
-  let productUrls: string[] = []
-  try {
-    const existing = JSON.parse(readFileSync(resolve(outDir, "scraped-indochina.json"), "utf-8"))
-    productUrls = (existing.tours ?? [])
-      // biome-ignore lint/suspicious/noExplicitAny: reading untyped JSON
-      .map((t: any) => t.sourceUrl as string)
-      .filter(Boolean)
-    console.log(`  Loaded ${productUrls.length} URLs from existing scraped-indochina.json`)
-  } catch {
-    console.log("  No existing URL list found, will crawl to discover URLs...")
-  }
+  // Discover all product URLs via map()
+  console.log("  Discovering product URLs via map()...")
+  // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK returns inconsistent types
+  const mapResult: any = await app.map("https://indochinatodaytravel.com", {
+    search: "product",
+    limit: 5000,
+  })
 
-  // If no existing URLs, discover via crawl
-  if (productUrls.length === 0) {
-    console.log("  Crawling category pages to discover product URLs...")
-    const crawlResult = await app.crawl(
-      "https://indochinatodaytravel.com/product-category/vietnam-daily-tours/",
-      {
-        limit: 200,
-        includePaths: ["/product-category/vietnam-daily-tours/*", "/product/*"],
-        scrapeOptions: { formats: ["links"] },
-      },
-    )
+  const allLinks = mapResult.links ?? []
+  console.log(`  Map returned ${allLinks.length} URLs`)
 
-    const productUrlSet = new Set<string>()
-    // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK returns untyped data
-    const crawledDocs = (crawlResult as any).data ?? []
-    for (const doc of crawledDocs) {
-      // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK returns untyped data
-      const links: any[] = doc.links ?? []
-      for (const link of links) {
-        const url = typeof link === "string" ? link : link.url
-        if (url?.includes("/product/")) {
-          productUrlSet.add(`${url.replace(/\/$/, "")}/`)
-        }
-      }
-    }
-    productUrls = [...productUrlSet].filter((url) => url.includes("/product/"))
-    console.log(`  Discovered ${productUrls.length} product URLs via crawl`)
+  // Extract product page URLs (not category pages)
+  let productUrls: string[] = allLinks
+    .map((l: string | { url: string }) => (typeof l === "string" ? l : l.url))
+    .filter((url: string) => /\/product\/[^/]+\/?$/.test(url) && !url.includes("/product-category/"))
+
+  console.log(`  Found ${productUrls.length} product pages`)
+
+  // Filter out non-Vietnam tours (Laos, Thailand, Bali, etc.)
+  const beforeFilter = productUrls.length
+  productUrls = productUrls.filter((url: string) => !isNonVietnamTour(url))
+  const filteredNonVietnam = beforeFilter - productUrls.length
+  if (filteredNonVietnam > 0) {
+    console.log(`  Filtered out ${filteredNonVietnam} non-Vietnam tours, ${productUrls.length} remain`)
   }
 
   if (productUrls.length === 0) {
     console.warn("  WARNING: No product URLs found")
-    return { tours: [], stats: { total_urls: 0, successful: 0, empty: 0 } }
+    return { tours: [], stats: { total_urls: 0, successful: 0, empty: 0, filtered_non_vietnam: 0 } }
   }
 
   console.log(`  Batch scraping ${productUrls.length} tour pages...`)
@@ -284,7 +303,7 @@ async function scrapeIndochina(): Promise<{
     `  Summary: ${successful}/${results.length} extracted successfully, ${empty} had empty JSON (markdown saved)`,
   )
 
-  return { tours, stats: { total_urls: productUrls.length, successful, empty } }
+  return { tours, stats: { total_urls: productUrls.length, successful, empty, filtered_non_vietnam: filteredNonVietnam } }
 }
 
 // --- Source 2: Vietnam Escape Tours ---
@@ -295,29 +314,20 @@ async function scrapeVietnamEscape(): Promise<{
 }> {
   console.log("\n[2/2] Scraping vietnamescapetours.com tours...")
 
-  // Try to read existing URL list
-  let tourUrls: string[] = []
-  try {
-    const existing = JSON.parse(
-      readFileSync(resolve(outDir, "scraped-vietnamescape-tours.json"), "utf-8"),
-    )
-    tourUrls = (existing.tours ?? [])
-      // biome-ignore lint/suspicious/noExplicitAny: reading untyped JSON
-      .map((t: any) => t.sourceUrl as string)
-      .filter(Boolean)
-    console.log(`  Loaded ${tourUrls.length} URLs from existing scraped-vietnamescape-tours.json`)
-  } catch {
-    console.log("  No existing URL list found, will discover via map...")
-  }
+  // Discover tour URLs via map()
+  console.log("  Discovering tour URLs via map()...")
+  // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK returns inconsistent types
+  const mapResult: any = await app.map("https://www.vietnamescapetours.com", {
+    search: "tours",
+    limit: 5000,
+  })
 
-  // If no existing URLs, discover via map
-  if (tourUrls.length === 0) {
-    console.log("  Discovering tour URLs via map()...")
-    const mapResult = await app.map("https://www.vietnamescapetours.com/tours", { limit: 200 })
-    const allUrls: string[] = (mapResult.links ?? []).map((item) =>
-      typeof item === "string" ? item : item.url,
-    )
-    tourUrls = allUrls.filter((url) => {
+  const allLinks = mapResult.links ?? []
+  console.log(`  Map returned ${allLinks.length} URLs`)
+
+  let tourUrls: string[] = allLinks
+    .map((l: string | { url: string }) => (typeof l === "string" ? l : l.url))
+    .filter((url: string) => {
       try {
         const path = new URL(url).pathname
         return path.startsWith("/tours/") && path.split("/").filter(Boolean).length >= 2
@@ -325,12 +335,11 @@ async function scrapeVietnamEscape(): Promise<{
         return false
       }
     })
-    console.log(`  Discovered ${tourUrls.length} tour URLs`)
-  }
+  console.log(`  Found ${tourUrls.length} tour URLs`)
 
   // Filter out category pages
   const beforeFilter = tourUrls.length
-  tourUrls = tourUrls.filter((url) => !isCategoryPage(url))
+  tourUrls = tourUrls.filter((url) => !isVECategoryPage(url))
   const filtered = beforeFilter - tourUrls.length
   if (filtered > 0) {
     console.log(`  Filtered out ${filtered} category pages, ${tourUrls.length} detail pages remain`)

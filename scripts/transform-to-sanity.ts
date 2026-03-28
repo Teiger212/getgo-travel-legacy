@@ -64,7 +64,16 @@ interface ScrapedCruise {
   }>
   inclusions: string[]
   exclusions: string[]
-  itinerary: Array<{
+  itineraries?: Array<{
+    name: string
+    days: Array<{
+      dayNumber: number
+      title: string
+      meals: string
+      activities: Array<{ time: string; activity: string }>
+    }>
+  }>
+  itinerary?: Array<{
     dayTitle: string
     dayDescription: string | null
     activities: Array<{ time: string; activity: string }>
@@ -219,7 +228,7 @@ function slugSimilarity(a: string, b: string): number {
   return common.length / Math.max(aParts.length, bParts.length, 1)
 }
 
-function deduplicateTours(tours: ScrapedTour[]): ScrapedTour[] {
+function _deduplicateTours(tours: ScrapedTour[]): ScrapedTour[] {
   const indochina = tours.filter((t) => t.source === "indochina")
   const vietnamescape = tours.filter((t) => t.source === "vietnamescape")
 
@@ -236,6 +245,14 @@ function deduplicateTours(tours: ScrapedTour[]): ScrapedTour[] {
       const sameDuration = ic.durationDays != null && ic.durationDays === ve.durationDays
       const simSlug = slugSimilarity(ic.slug, ve.slug)
       const sameRegion = inferRegion(ic) != null && inferRegion(ic) === inferRegion(ve)
+
+      // Hard block: if both have durations and they differ by more than 1 day, never match
+      const durationMismatch =
+        ic.durationDays != null &&
+        ve.durationDays != null &&
+        Math.abs(ic.durationDays - ve.durationDays) > 1
+
+      if (durationMismatch) continue
 
       if ((sameDuration && simSlug > 0.5) || (sameRegion && simSlug > 0.6)) {
         // Keep the richer listing
@@ -455,22 +472,36 @@ function transformCruises(cruises: ScrapedCruise[]): SanityDoc[] {
       guests: cruise.guests ?? undefined,
     }
 
-    // Itinerary
-    if (cruise.itinerary?.length) {
-      translationDoc.itinerary = cruise.itinerary.map((day) => ({
-        _key: makeKey("day"),
-        _type: "day",
-        dayTitle: normalizeContent(day.dayTitle),
-        dayDescription: normalizeContent(day.dayDescription) || undefined,
-        activities: day.activities?.length
-          ? day.activities.map((a) => ({
-              _key: makeKey("act"),
-              _type: "activity",
-              time: normalizeContent(a.time),
-              activity: normalizeContent(a.activity),
-            }))
-          : undefined,
-      }))
+    // Itinerary — handle both `itineraries[].days[]` (Jina scraper) and `itinerary[]` (old format)
+    const itinDays =
+      cruise.itineraries?.[0]?.days ?? // Jina format: pick first variant (e.g., 2D1N)
+      cruise.itinerary ?? // old format
+      []
+
+    if (itinDays.length) {
+      translationDoc.itinerary = itinDays.map((day) => {
+        // Jina format has: dayNumber, title, meals, activities[]
+        // Old format has: dayTitle, dayDescription, activities[]
+        const dayTitle = ("title" in day ? day.title : day.dayTitle) ?? ""
+        const dayDescription = ("meals" in day ? day.meals : day.dayDescription) ?? ""
+        const activities =
+          "activities" in day && day.activities?.length
+            ? day.activities.map((a: { time: string; activity: string }) => ({
+                _key: makeKey("act"),
+                _type: "activity",
+                time: normalizeContent(a.time),
+                activity: normalizeContent(a.activity),
+              }))
+            : undefined
+
+        return {
+          _key: makeKey("day"),
+          _type: "day",
+          dayTitle: normalizeContent(dayTitle),
+          dayDescription: normalizeContent(dayDescription) || undefined,
+          activities,
+        }
+      })
     }
 
     if (cruise.inclusions?.length) {
@@ -551,13 +582,13 @@ function main() {
     process.exit(1)
   }
 
-  // Deduplicate tours across sources
-  console.log("\n--- Tour Deduplication ---")
-  const dedupedTours = deduplicateTours(tours)
+  // Skip deduplication — user will merge duplicates manually in Sanity Studio
+  // To re-enable: uncomment deduplicateTours call below
+  // const dedupedTours = deduplicateTours(tours)
 
   // Transform
   console.log("\n--- Transforming Tours ---")
-  const tourDocs = transformTours(dedupedTours)
+  const tourDocs = transformTours(tours)
   const tourParents = tourDocs.filter((d) => d._type === "tour")
   const tourTranslations = tourDocs.filter((d) => d._type === "tourTranslation")
   console.log(`  ${tourParents.length} tour parent docs`)

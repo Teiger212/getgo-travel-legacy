@@ -34,6 +34,12 @@ Flags are composable: `--discuss --research --full` gives the full treatment.
 
 GSD guarantees: atomic commits per task, STATE.md continuity across sessions, `.planning/` paper trail.
 
+### Quality Gates (gstack)
+- After `/gsd:execute-phase` or `/gsd:quick` completes → run `/review` before `/ship`
+- After `/ship` creates PR → run `/qa` against localhost or deployed URL
+- For complex phase plans → run `/autoplan` after `/gsd:plan-phase` to stress-test from CEO/Design/Eng angles
+- Before launch → run `/cso` for security audit, `/benchmark` for performance baseline
+
 ## Conventions
 
 ### i18n

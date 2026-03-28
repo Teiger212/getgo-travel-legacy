@@ -189,43 +189,27 @@ function hasContent(extracted: Record<string, unknown>): boolean {
 async function scrapeCruises(): Promise<void> {
   console.log("=== Full Cruise Content Scraper ===\n")
 
-  // Step 1: URL Discovery via crawl
-  console.log("[Step 1] Discovering cruise detail page URLs via crawl...")
-  const crawlResult = await app.crawl("https://www.vietnamescapetours.com/cruise/", {
-    limit: 300,
-    includePaths: ["/cruise/**"],
-    scrapeOptions: { formats: ["links"] },
+  // Step 1: URL Discovery via map()
+  console.log("[Step 1] Discovering cruise detail page URLs via map()...")
+  // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK returns inconsistent types
+  const mapResult: any = await app.map("https://www.vietnamescapetours.com", {
+    search: "cruise",
+    limit: 5000,
   })
 
-  // Collect all cruise URLs from crawled pages
-  const cruiseUrlSet = new Set<string>()
-  // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK returns untyped data
-  const crawledDocs = (crawlResult as any).data ?? []
-  console.log(`  Crawled ${crawledDocs.length} pages`)
+  const allLinks = mapResult.links ?? []
+  console.log(`  Map returned ${allLinks.length} URLs`)
 
-  for (const doc of crawledDocs) {
-    // The page URL itself might be a detail page
-    const pageUrl = doc.metadata?.sourceURL ?? doc.url ?? ""
-    if (pageUrl.includes("/cruise/")) {
-      cruiseUrlSet.add(pageUrl.replace(/\/$/, ""))
-    }
+  // Extract cruise URLs
+  const cruiseUrls: string[] = allLinks
+    .map((l: string | { url: string }) => (typeof l === "string" ? l : l.url))
+    .filter((url: string) => /\/cruise\//.test(url))
 
-    // Also check links within pages
-    // biome-ignore lint/suspicious/noExplicitAny: Firecrawl SDK returns untyped data
-    const links: any[] = doc.links ?? []
-    for (const link of links) {
-      const url = typeof link === "string" ? link : link.url
-      if (url?.includes("/cruise/")) {
-        cruiseUrlSet.add(url.replace(/\/$/, ""))
-      }
-    }
-  }
-
-  console.log(`  Found ${cruiseUrlSet.size} total cruise-related URLs`)
+  console.log(`  Found ${cruiseUrls.length} cruise-related URLs`)
 
   // Filter out category/listing pages
-  const detailUrls = [...cruiseUrlSet].filter((url) => !isCruiseCategoryPage(url))
-  const filtered = cruiseUrlSet.size - detailUrls.length
+  const detailUrls = cruiseUrls.filter((url: string) => !isCruiseCategoryPage(url))
+  const filtered = cruiseUrls.length - detailUrls.length
   console.log(`  Filtered out ${filtered} category pages, ${detailUrls.length} detail pages remain`)
 
   if (detailUrls.length === 0) {
@@ -235,7 +219,7 @@ async function scrapeCruises(): Promise<void> {
       JSON.stringify({
         scraped_at: new Date().toISOString(),
         source: "vietnamescapetours.com",
-        discovery: { urls_found: cruiseUrlSet.size, detail_pages: 0, category_filtered: filtered },
+        discovery: { urls_found: cruiseUrls.length, detail_pages: 0, category_filtered: filtered },
         cruises: [],
       }),
     )
@@ -341,7 +325,7 @@ async function scrapeCruises(): Promise<void> {
     scraped_at: new Date().toISOString(),
     source: "vietnamescapetours.com",
     discovery: {
-      urls_found: cruiseUrlSet.size,
+      urls_found: cruiseUrls.length,
       detail_pages: detailUrls.length,
       category_filtered: filtered,
     },
@@ -352,7 +336,7 @@ async function scrapeCruises(): Promise<void> {
   writeFileSync(outputPath, JSON.stringify(output, null, 2))
 
   console.log(`\n=== Summary ===`)
-  console.log(`URLs discovered: ${cruiseUrlSet.size} total, ${detailUrls.length} detail pages`)
+  console.log(`URLs discovered: ${cruiseUrls.length} total, ${detailUrls.length} detail pages`)
   console.log(
     `Extraction: ${successful}/${results.length} successful, ${empty} empty (markdown saved)`,
   )

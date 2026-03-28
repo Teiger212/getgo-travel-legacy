@@ -9,12 +9,13 @@
   "files": {
     "includes": [
       "**",
-      "!**/.next/**",
-      "!**/out/**",
-      "!**/build/**",
-      "!**/.sanity/**",
-      "!**/node_modules/**",
-      "!**/next-env.d.ts"
+      "!**/.next",
+      "!**/out",
+      "!**/build",
+      "!**/.sanity",
+      "!**/node_modules",
+      "!**/next-env.d.ts",
+      "!scripts"
     ]
   },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
