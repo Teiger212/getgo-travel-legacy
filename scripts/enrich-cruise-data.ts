@@ -1,18 +1,21 @@
 /**
  * Cruise Data Enrichment Script
  *
- * 3-step pipeline that re-scrapes all vietnamescape cruise pages via Jina Reader,
- * extracts structured fields (star rating, launch year, cabin count, cabin details)
- * via Gemini Flash, and patches existing Sanity documents using client.patch().
+ * 2-step pipeline:
+ *   1. Extract structured data from vietnamescape cruise pages via Playwright evaluate
+ *   2. Patch existing Sanity documents using client.patch()
+ *
+ * Playwright extracts directly from the DOM — no LLM needed. The vietnamescape
+ * cruise pages render cabin specs (bed type, view, balcony, occupancy) as static HTML
+ * with FontAwesome icons (.fa-star, .fa-eye, .fa-bed, .fa-user, .fa-retweet).
  *
  * NEVER uses createOrReplace() — only client.patch().set().commit() to preserve
  * existing cruise data (names, descriptions, itineraries, etc.).
  *
  * Usage:
- *   pnpm exec tsx scripts/enrich-cruise-data.ts --step scrape    # Step 1: scrape
- *   pnpm exec tsx scripts/enrich-cruise-data.ts --step enrich    # Step 2: LLM enrichment
- *   pnpm exec tsx scripts/enrich-cruise-data.ts --step patch     # Step 3: patch Sanity
- *   pnpm exec tsx scripts/enrich-cruise-data.ts --step all       # All 3 steps
+ *   pnpm exec tsx scripts/enrich-cruise-data.ts --step extract     # Step 1: Playwright extraction
+ *   pnpm exec tsx scripts/enrich-cruise-data.ts --step patch       # Step 2: patch Sanity
+ *   pnpm exec tsx scripts/enrich-cruise-data.ts --step all         # Both steps
  *   pnpm exec tsx scripts/enrich-cruise-data.ts --step patch --dataset production --confirm
  *   pnpm exec tsx scripts/enrich-cruise-data.ts --step all --dry-run
  */
@@ -30,12 +33,10 @@ const OUT_DIR = resolve(process.cwd(), "scripts/output")
 const CRUISE_URLS_PATH = resolve(OUT_DIR, "cruise-urls.txt")
 const ENRICHMENT_PATH = resolve(OUT_DIR, "cruise-enrichment.json")
 
-const JINA_BASE = "https://r.jina.ai"
-const REQUEST_DELAY_MS = 3000
-const REQUEST_TIMEOUT_MS = 30_000
-const LLM_DELAY_MS = 500
+const PAGE_LOAD_DELAY_MS = 2000
+const PAGE_TIMEOUT_MS = 30_000
 
-// Listing pages to re-scrape for URL discovery
+// Listing pages for URL discovery
 const LISTING_PAGES = [
   "https://www.vietnamescapetours.com/cruise/halong-bay-cruises",
 ]
@@ -52,11 +53,11 @@ const datasetIdx = args.indexOf("--dataset")
 const dataset = datasetIdx >= 0 ? args[datasetIdx + 1] : "staging"
 const confirmed = args.includes("--confirm")
 
-const VALID_STEPS = ["scrape", "enrich", "patch", "all"]
+const VALID_STEPS = ["extract", "patch", "all"]
 
 if (!step) {
   console.error(
-    "Usage: pnpm exec tsx scripts/enrich-cruise-data.ts --step <scrape|enrich|patch|all> [--dry-run] [--dataset staging|production] [--confirm]",
+    "Usage: pnpm exec tsx scripts/enrich-cruise-data.ts --step <extract|patch|all> [--dry-run] [--dataset staging|production] [--confirm]",
   )
   process.exit(1)
 }
@@ -76,10 +77,8 @@ if (dataset === "production" && !confirmed) {
 interface EnrichmentResult {
   slug: string
   sourceUrl: string
-  markdown: string | null
-  scrapedAt: string | null
   enriched: EnrichedFields | null
-  enrichedAt: string | null
+  extractedAt: string | null
 }
 
 interface EnrichedFields {
@@ -95,24 +94,11 @@ interface EnrichedCabin {
   viewType: string | null
   hasBalcony: boolean | null
   maxOccupancy: number | null
+  size: number | null
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: Sanity query returns dynamic structure
 type SanityRecord = Record<string, any>
-
-// --- Content normalization ---
-
-function normalizeContent(text: string | undefined | null): string {
-  if (!text) return ""
-  return text
-    .replace(/\bHalong\b/g, "Ha Long")
-    .replace(/\bhalong\b/g, "ha long")
-    .replace(/\bHALONG\b/g, "HA LONG")
-    .replace(/\btourists\b/gi, "travelers")
-    .replace(/\btourist\b/gi, "traveler")
-    .replace(/\bcustomers\b/gi, "guests")
-    .replace(/\bcustomer\b/gi, "guest")
-}
 
 // --- Slug extraction ---
 
@@ -183,45 +169,6 @@ function delay(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms))
 }
 
-// --- Jina fetch with retry ---
-
-async function fetchJinaMarkdown(url: string): Promise<string | null> {
-  const jinaUrl = `${JINA_BASE}/${url}`
-
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const controller = new AbortController()
-      const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
-
-      const response = await fetch(jinaUrl, {
-        signal: controller.signal,
-      })
-
-      clearTimeout(timeout)
-
-      if (!response.ok) {
-        console.warn(`    HTTP ${response.status} for ${url} (attempt ${attempt + 1})`)
-        if (attempt === 0) {
-          await delay(1000)
-          continue
-        }
-        return null
-      }
-
-      return await response.text()
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      console.warn(`    Fetch error for ${url}: ${msg} (attempt ${attempt + 1})`)
-      if (attempt === 0) {
-        await delay(1000)
-        continue
-      }
-      return null
-    }
-  }
-  return null
-}
-
 // --- Load/save enrichment data ---
 
 function loadEnrichmentData(): EnrichmentResult[] {
@@ -237,12 +184,84 @@ function saveEnrichmentData(results: EnrichmentResult[]): void {
   )
 }
 
-// --- Step 1: Scrape cruise URLs via Jina Reader ---
+// --- Playwright extraction function (runs in browser context) ---
 
-async function stepScrape(): Promise<void> {
-  console.log("=== Step 1: Scrape Cruise Pages via Jina Reader ===\n")
+/**
+ * This function is serialized and executed inside the browser via page.evaluate().
+ * It extracts all structured cruise data from the vietnamescape DOM.
+ */
+function extractCruiseDataFromDOM(): EnrichedFields {
+  // --- Star rating: count .fa-star icons in the header area ---
+  const starContainer = document.querySelector(".fa-star")?.closest("div, span, p, ul")
+  const starCount = starContainer ? starContainer.querySelectorAll(".fa-star").length : 0
+  const rating = starCount >= 1 && starCount <= 5 ? starCount : null
 
-  // Load existing URLs from cruise-urls.txt
+  // --- Launch year: "Launched in YYYY" pattern ---
+  const bodyText = document.body.innerText
+  const launchMatch = bodyText.match(/Launch(?:ed)?\s+(?:in\s+)?(\d{4})/i)
+  const launchYear = launchMatch ? parseInt(launchMatch[1]) : null
+
+  // --- Cabin count: "NN cabin" pattern ---
+  const cabinCountMatch = bodyText.match(/(\d+)\s*cabin/i)
+  const cabinCount = cabinCountMatch ? parseInt(cabinCountMatch[1]) : null
+
+  // --- Room types: extract from .detail-info elements ---
+  const detailInfos = document.querySelectorAll<HTMLElement>(".detail-info")
+  const cabins: EnrichedCabin[] = []
+  const seen = new Set<string>()
+
+  for (const di of detailInfos) {
+    const row = di.closest(".row")
+    if (!row) continue
+
+    // Room name from modal link (skip "More Info" links)
+    const links = di.querySelectorAll('a[data-toggle="modal"]')
+    let name: string | null = null
+    for (const l of links) {
+      const t = (l.textContent || "").trim()
+      if (t && t !== "More Info" && t !== "More info") {
+        name = t
+        break
+      }
+    }
+    if (!name || seen.has(name)) continue
+    seen.add(name)
+
+    const text = di.innerText
+
+    // Balcony badge
+    const hasBalcony = text.toLowerCase().includes("balcony")
+
+    // View type (text next to .fa-eye icon)
+    const viewEl = di.querySelector(".fa-eye")
+    const viewType = viewEl?.parentElement?.textContent?.trim() || null
+
+    // Bed type (text next to .fa-bed icon)
+    const bedEl = di.querySelector(".fa-bed")
+    const bedType = bedEl?.parentElement?.textContent?.trim() || null
+
+    // Room size (text next to .fa-retweet icon, e.g. "40 m²")
+    const sizeEl = di.querySelector(".fa-retweet")
+    const sizeText = sizeEl?.parentElement?.textContent?.trim() || ""
+    const sizeMatch = sizeText.match(/(\d+)\s*m²/)
+    const size = sizeMatch ? parseInt(sizeMatch[1]) : null
+
+    // Max occupancy: count .fa-user icons in sibling .col-md-2 within same .row
+    const personIcons = row.querySelectorAll(".col-md-2 .fa-user")
+    const maxOccupancy = personIcons.length > 0 ? personIcons.length : null
+
+    cabins.push({ name, hasBalcony, viewType, bedType, size, maxOccupancy })
+  }
+
+  return { rating, launchYear, cabinCount, cabins }
+}
+
+// --- Step 1: Extract data via Playwright ---
+
+async function stepExtract(): Promise<void> {
+  console.log("=== Step 1: Extract Cruise Data via Playwright ===\n")
+
+  // Load URLs from cruise-urls.txt
   let fileUrls: string[] = []
   if (existsSync(CRUISE_URLS_PATH)) {
     const content = readFileSync(CRUISE_URLS_PATH, "utf-8")
@@ -255,317 +274,168 @@ async function stepScrape(): Promise<void> {
     console.warn(`  cruise-urls.txt not found at ${CRUISE_URLS_PATH}`)
   }
 
-  // Discover additional URLs from listing pages via Jina
-  const discoveredUrls: string[] = []
-  console.log(`\nDiscovering URLs from ${LISTING_PAGES.length} listing page(s)...`)
-  for (const listingUrl of LISTING_PAGES) {
-    console.log(`  Fetching listing: ${listingUrl}`)
-    const markdown = await fetchJinaMarkdown(listingUrl)
-    if (!markdown) {
-      console.warn("  FAILED to fetch listing page")
-    } else {
-      // Extract cruise detail URLs from markdown
-      const urlRegex = /https?:\/\/www\.vietnamescapetours\.com\/cruise\/[^\s)"]+\.html/g
-      const matches = markdown.match(urlRegex) ?? []
-      const newUrls = matches.filter(
-        (url) => !isCruiseCategoryPage(url) && !fileUrls.includes(url),
-      )
-      console.log(
-        `  Found ${matches.length} cruise URLs, ${newUrls.length} new (not in cruise-urls.txt)`,
-      )
-      discoveredUrls.push(...newUrls)
-    }
-    await delay(REQUEST_DELAY_MS)
-  }
-
-  // Combine and deduplicate by slug
-  const allUrls = [...fileUrls, ...discoveredUrls]
+  // Deduplicate by slug
   const slugToUrl = new Map<string, string>()
-  for (const url of allUrls) {
+  for (const url of fileUrls) {
+    if (isCruiseCategoryPage(url)) continue
     const slug = extractSlugFromUrl(url)
     if (!slugToUrl.has(slug)) {
       slugToUrl.set(slug, url)
     }
   }
 
-  console.log(
-    `\nTotal unique cruise URLs: ${slugToUrl.size} (${fileUrls.length} from file + ${discoveredUrls.length} newly discovered)`,
-  )
+  console.log(`Total unique cruise URLs: ${slugToUrl.size}\n`)
 
   if (dryRun) {
-    console.log("\n--- DRY RUN: Would scrape these URLs ---")
+    console.log("--- DRY RUN: Would extract from these URLs ---")
     for (const [slug, url] of Array.from(slugToUrl.entries()).slice(0, 5)) {
       console.log(`  ${slug}: ${url}`)
     }
     if (slugToUrl.size > 5) console.log(`  ... and ${slugToUrl.size - 5} more`)
-    console.log("\nDry run complete. No requests made.")
+    console.log("\nDry run complete. No browser launched.")
     return
   }
 
-  // Load existing scrapes for resume support
+  // Load existing results for resume support
   let results = loadEnrichmentData()
-  const existingSlugs = new Set(results.map((r) => r.slug))
-  const remaining = Array.from(slugToUrl.entries()).filter(([slug]) => !existingSlugs.has(slug))
+  const existingSlugs = new Set(
+    results.filter((r) => r.enriched != null).map((r) => r.slug),
+  )
+  const remaining = Array.from(slugToUrl.entries()).filter(
+    ([slug]) => !existingSlugs.has(slug),
+  )
 
   console.log(
-    `Scraping ${remaining.length} remaining (${existingSlugs.size} already scraped, skipping)...\n`,
+    `Extracting ${remaining.length} remaining (${existingSlugs.size} already done, skipping)...\n`,
   )
+
+  if (remaining.length === 0) {
+    console.log("All cruises already extracted. Nothing to do.")
+    return
+  }
+
+  // Launch Playwright
+  const { chromium } = await import("playwright")
+  const browser = await chromium.launch({ headless: true })
+  const page = await browser.newPage()
 
   let successful = 0
   let failed = 0
 
-  for (let i = 0; i < remaining.length; i++) {
-    const [slug, url] = remaining[i]
-    process.stdout.write(`  [${i + 1}/${remaining.length}] ${slug}... `)
+  try {
+    for (let i = 0; i < remaining.length; i++) {
+      const [slug, url] = remaining[i]
+      process.stdout.write(`  [${i + 1}/${remaining.length}] ${slug}... `)
 
-    const markdown = await fetchJinaMarkdown(url)
+      try {
+        await page.goto(url, { waitUntil: "domcontentloaded", timeout: PAGE_TIMEOUT_MS })
+        // Wait for room section to render
+        await page.waitForSelector(".detail-info", { timeout: 5000 }).catch(() => {})
 
-    if (!markdown) {
-      console.log("FAILED")
-      failed++
-      results.push({
-        slug,
-        sourceUrl: url,
-        markdown: null,
-        scrapedAt: new Date().toISOString(),
-        enriched: null,
-        enrichedAt: null,
-      })
-    } else {
-      const normalized = normalizeContent(markdown)
-      console.log(`OK (${normalized.length} chars)`)
-      successful++
-      results.push({
-        slug,
-        sourceUrl: url,
-        markdown: normalized,
-        scrapedAt: new Date().toISOString(),
-        enriched: null,
-        enrichedAt: null,
-      })
-    }
+        const enriched = await page.evaluate(extractCruiseDataFromDOM)
 
-    // Save after each scrape (resume-safe)
-    saveEnrichmentData(results)
+        // Validate extracted data
+        const validRating =
+          enriched.rating != null && enriched.rating >= 1 && enriched.rating <= 5
+            ? enriched.rating
+            : null
+        const validYear =
+          enriched.launchYear != null &&
+          enriched.launchYear >= 1990 &&
+          enriched.launchYear <= 2030
+            ? enriched.launchYear
+            : null
+        const validCabinCount =
+          enriched.cabinCount != null && enriched.cabinCount > 0 && enriched.cabinCount < 1000
+            ? enriched.cabinCount
+            : null
 
-    if (i < remaining.length - 1) {
-      await delay(REQUEST_DELAY_MS)
-    }
-  }
+        const validated: EnrichedFields = {
+          rating: validRating,
+          launchYear: validYear,
+          cabinCount: validCabinCount,
+          cabins: enriched.cabins,
+        }
 
-  console.log(`\n=== Scrape Complete ===`)
-  console.log(`Successful: ${successful + existingSlugs.size}`)
-  console.log(`Failed: ${failed}`)
-  console.log(`Output: ${ENRICHMENT_PATH}`)
-}
+        // Update or add result
+        const existingIdx = results.findIndex((r) => r.slug === slug)
+        const entry: EnrichmentResult = {
+          slug,
+          sourceUrl: url,
+          enriched: validated,
+          extractedAt: new Date().toISOString(),
+        }
+        if (existingIdx >= 0) {
+          results[existingIdx] = entry
+        } else {
+          results.push(entry)
+        }
 
-// --- Step 2: LLM enrichment via Gemini Flash ---
+        console.log(
+          `OK (rating: ${validRating ?? "-"}, year: ${validYear ?? "-"}, cabins: ${validCabinCount ?? "-"}, types: ${enriched.cabins.length})`,
+        )
+        successful++
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err)
+        console.log(`FAILED: ${msg}`)
+        failed++
 
-async function stepEnrich(): Promise<void> {
-  console.log("=== Step 2: LLM Enrichment via Gemini Flash ===\n")
-
-  let results = loadEnrichmentData()
-
-  if (results.length === 0) {
-    console.error("No scrape data found. Run --step scrape first.")
-    process.exit(1)
-  }
-
-  if (dryRun) {
-    console.log("--- DRY RUN: Would enrich these entries ---")
-    const toEnrich = results.filter((r) => r.markdown && !r.enriched)
-    for (const r of toEnrich.slice(0, 5)) {
-      console.log(`  ${r.slug} (${r.markdown?.length ?? 0} chars)`)
-    }
-    if (toEnrich.length > 5) console.log(`  ... and ${toEnrich.length - 5} more`)
-    console.log("\nDry run complete. No LLM calls made.")
-    return
-  }
-
-  const apiKey = process.env.GOOGLE_API_KEY
-  if (!apiKey) {
-    console.error("Missing GOOGLE_API_KEY in .env.local")
-    process.exit(1)
-  }
-
-  const { GoogleGenAI } = await import("@google/genai")
-  const ai = new GoogleGenAI({ apiKey })
-
-  const remaining = results.filter((r) => r.markdown && !r.enriched)
-
-  console.log(
-    `Found ${results.length} total scrapes, ${remaining.length} need enrichment (${results.length - remaining.length} already enriched or no markdown)\n`,
-  )
-
-  let successful = 0
-  let failed = 0
-
-  for (let i = 0; i < remaining.length; i++) {
-    const item = remaining[i]
-    process.stdout.write(`  [${i + 1}/${remaining.length}] ${item.slug}... `)
-
-    const markdown = item.markdown!
-    const truncatedMarkdown = markdown.slice(0, 8000)
-
-    const prompt = `Extract cruise ship data from this Vietnam travel page. Return JSON:
-{
-  "rating": <integer 1-5 from star symbols (count them) or "X-star" text, null if absent>,
-  "launchYear": <integer year ship was built, 1990-2030, null if absent>,
-  "cabinCount": <total cabin count integer, null if absent>,
-  "cabins": [
-    {
-      "name": "<cabin type name>",
-      "bedType": "<bed configuration description or null>",
-      "viewType": "<view type description or null>",
-      "hasBalcony": <true | false | null>,
-      "maxOccupancy": <integer or null>
-    }
-  ]
-}
-
-Rules: Do not guess. Use null when data is not explicitly on the page. Count star symbols literally for rating.
-
-Page content (first 8000 chars):
-${truncatedMarkdown}`
-
-    try {
-      const result = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        config: {
-          systemInstruction:
-            "You are a data extraction assistant. Return ONLY valid JSON, no markdown code blocks, no explanation.",
-        },
-        contents: prompt,
-      })
-
-      const responseText = (result.text ?? "").trim()
-
-      // Strip markdown code block if present
-      const cleanJson = responseText
-        .replace(/^```(?:json)?\n?/i, "")
-        .replace(/\n?```$/i, "")
-        .trim()
-
-      const extracted = JSON.parse(cleanJson)
-
-      // Validate rating: integer 1-5
-      const rating =
-        typeof extracted.rating === "number" &&
-        Number.isInteger(extracted.rating) &&
-        extracted.rating >= 1 &&
-        extracted.rating <= 5
-          ? extracted.rating
-          : null
-
-      // Validate launchYear: 1990-2030
-      const launchYear =
-        typeof extracted.launchYear === "number" &&
-        extracted.launchYear >= 1990 &&
-        extracted.launchYear <= 2030
-          ? extracted.launchYear
-          : null
-
-      // Validate cabinCount: positive integer
-      const cabinCount =
-        typeof extracted.cabinCount === "number" &&
-        extracted.cabinCount > 0 &&
-        extracted.cabinCount < 1000
-          ? extracted.cabinCount
-          : null
-
-      // Validate cabin array
-      const cabins: EnrichedCabin[] = Array.isArray(extracted.cabins)
-        ? extracted.cabins
-            .filter(
-              (c: unknown) =>
-                typeof c === "object" &&
-                c !== null &&
-                typeof (c as EnrichedCabin).name === "string",
-            )
-            .map((c: EnrichedCabin) => ({
-              name: String(c.name || "").trim(),
-              bedType: typeof c.bedType === "string" ? c.bedType : null,
-              viewType: typeof c.viewType === "string" ? c.viewType : null,
-              hasBalcony: typeof c.hasBalcony === "boolean" ? c.hasBalcony : null,
-              maxOccupancy:
-                typeof c.maxOccupancy === "number" && c.maxOccupancy > 0
-                  ? c.maxOccupancy
-                  : null,
-            }))
-        : []
-
-      // Update result in-place (preserve markdown)
-      const idx = results.findIndex((r) => r.slug === item.slug)
-      if (idx >= 0) {
-        results[idx].enriched = { rating, launchYear, cabinCount, cabins }
-        results[idx].enrichedAt = new Date().toISOString()
+        // Still record the failure
+        const existingIdx = results.findIndex((r) => r.slug === slug)
+        const entry: EnrichmentResult = {
+          slug,
+          sourceUrl: url,
+          enriched: null,
+          extractedAt: new Date().toISOString(),
+        }
+        if (existingIdx >= 0) {
+          results[existingIdx] = entry
+        } else {
+          results.push(entry)
+        }
       }
 
-      console.log(
-        `OK (rating: ${rating ?? "null"}, year: ${launchYear ?? "null"}, cabins: ${cabinCount ?? "null"}, cabin types: ${cabins.length})`,
-      )
-      successful++
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      console.warn(`FAILED: ${msg}`)
-      failed++
-    }
+      // Save after each page (resume-safe)
+      saveEnrichmentData(results)
 
-    // Save after each item (resume-safe)
-    saveEnrichmentData(results)
-
-    if (i < remaining.length - 1) {
-      await delay(LLM_DELAY_MS)
+      if (i < remaining.length - 1) {
+        await delay(PAGE_LOAD_DELAY_MS)
+      }
     }
+  } finally {
+    await browser.close()
   }
 
-  // Re-load fresh results for summary
+  // Summary
   results = loadEnrichmentData()
   const withRating = results.filter((r) => r.enriched?.rating != null).length
   const withYear = results.filter((r) => r.enriched?.launchYear != null).length
   const withCabinCount = results.filter((r) => r.enriched?.cabinCount != null).length
-  const allNull = results.filter(
-    (r) =>
-      r.enriched != null &&
-      r.enriched.rating == null &&
-      r.enriched.launchYear == null &&
-      r.enriched.cabinCount == null,
-  )
+  const withCabinTypes = results.filter((r) => (r.enriched?.cabins?.length ?? 0) > 0).length
 
-  console.log(`\n=== Enrichment Complete ===`)
+  console.log(`\n=== Extraction Complete ===`)
   console.log(`Successful: ${successful}`)
   console.log(`Failed: ${failed}`)
-  console.log(`\n--- Field Coverage Summary ---`)
-  console.log(`rating:     ${withRating}/${results.length} cruises`)
-  console.log(`launchYear: ${withYear}/${results.length} cruises`)
-  console.log(`cabinCount: ${withCabinCount}/${results.length} cruises`)
-
-  if (allNull.length > 0) {
-    console.log(
-      `\n--- Candidates for Playwright fallback (all 3 header fields null after LLM): ---`,
-    )
-    for (const r of allNull) {
-      console.log(`  ${r.slug}`)
-    }
-    console.log(
-      `  Note: These ${allNull.length} cruises may have JS-rendered structured data that Jina missed.`,
-    )
-    console.log(`  Consider Playwright evaluate() fallback per D-13.`)
-  }
+  console.log(`\n--- Field Coverage ---`)
+  console.log(`rating:      ${withRating}/${results.length}`)
+  console.log(`launchYear:  ${withYear}/${results.length}`)
+  console.log(`cabinCount:  ${withCabinCount}/${results.length}`)
+  console.log(`cabin types: ${withCabinTypes}/${results.length}`)
+  console.log(`Output: ${ENRICHMENT_PATH}`)
 }
 
-// --- Step 3: Patch Sanity documents ---
+// --- Step 2: Patch Sanity documents ---
 
 async function stepPatch(): Promise<void> {
   console.log(
-    `=== Step 3: Patch Sanity Documents (dataset: ${dataset}${dryRun ? ", DRY RUN" : ""}) ===\n`,
+    `=== Step 2: Patch Sanity Documents (dataset: ${dataset}${dryRun ? ", DRY RUN" : ""}) ===\n`,
   )
 
   const results = loadEnrichmentData()
   const enrichedResults = results.filter((r) => r.enriched != null)
 
   if (enrichedResults.length === 0) {
-    console.error("No enriched data found. Run --step enrich first.")
+    console.error("No enriched data found. Run --step extract first.")
     process.exit(1)
   }
 
@@ -574,7 +444,7 @@ async function stepPatch(): Promise<void> {
   if (dryRun) {
     console.log("--- DRY RUN: Would patch these Sanity documents ---")
     for (const r of enrichedResults.slice(0, 5)) {
-      const id = `imported-cruise-${r.slug} (or imported-cruise-vietnamescape-${r.slug})`
+      const id = `imported-cruise-${r.slug}`
       console.log(`  Parent: ${id}`)
       console.log(
         `    rating=${r.enriched?.rating ?? "null"}, launchYear=${r.enriched?.launchYear ?? "null"}, cabinCount=${r.enriched?.cabinCount ?? "null"}`,
@@ -597,16 +467,12 @@ async function stepPatch(): Promise<void> {
   for (const result of enrichedResults) {
     const enriched = result.enriched!
 
-    // Per D-20: only patch vietnamescape cruises. The 34 original cruise scrapes were
-    // imported with ID format `imported-cruise-{slug}` (no source prefix). The 8 that
-    // were migrated from cruise-tours use `imported-cruise-vietnamescape-{slug}`.
-    // Try both ID formats to find the actual document.
+    // Try both ID formats (original imports vs migrated cruise-tours)
     const candidateIds = [
       `imported-cruise-${result.slug}`,
       `imported-cruise-vietnamescape-${result.slug}`,
     ]
 
-    // Resolve the actual parent ID by checking which one exists in Sanity
     let parentId: string | null = null
     for (const candidateId of candidateIds) {
       const exists: boolean = await client
@@ -619,13 +485,15 @@ async function stepPatch(): Promise<void> {
     }
 
     if (!parentId) {
-      console.warn(`  SKIP: No Sanity doc found for slug "${result.slug}" (tried: ${candidateIds.join(", ")})`)
+      console.warn(
+        `  SKIP: No Sanity doc found for slug "${result.slug}" (tried: ${candidateIds.join(", ")})`,
+      )
       parentSkipped++
       translationSkipped++
       continue
     }
 
-    // Build the partial update for cruise parent
+    // --- Patch cruise parent (rating, launchYear, cabinCount) ---
     const parentPatch: Record<string, number> = {}
     if (enriched.rating != null) parentPatch.rating = enriched.rating
     if (enriched.launchYear != null) parentPatch.launchYear = enriched.launchYear
@@ -647,10 +515,9 @@ async function stepPatch(): Promise<void> {
       parentSkipped++
     }
 
-    // Patch cruiseTranslation cabinTypes if we have cabin enrichment data
+    // --- Patch cruiseTranslation cabinTypes ---
     if (enriched.cabins && enriched.cabins.length > 0) {
       try {
-        // Fetch existing translation doc with full cabin data
         const existing: SanityRecord | null = await client.fetch(
           `*[_type == "cruiseTranslation" && cruise._ref == $ref && language == "en"][0]{
             _id,
@@ -659,70 +526,83 @@ async function stepPatch(): Promise<void> {
           { ref: parentId },
         )
 
-        if (!existing?._id || !existing?.cabinTypes) {
+        if (!existing?._id) {
+          console.warn(`  WARN: No English translation found for ${parentId}`)
           translationSkipped++
           continue
         }
 
-        let matchCount = 0
-        let unmatchedCount = 0
+        // If translation has existing cabinTypes, match by name and fill gaps
+        if (existing.cabinTypes && existing.cabinTypes.length > 0) {
+          let matchCount = 0
+          const updated = (existing.cabinTypes as SanityRecord[]).map(
+            (cabin: SanityRecord) => {
+              // Try exact name match first, then partial/substring match
+              const match =
+                enriched.cabins.find(
+                  (c) =>
+                    c.name.toLowerCase().trim() ===
+                    ((cabin.name as string) ?? "").toLowerCase().trim(),
+                ) ||
+                enriched.cabins.find(
+                  (c) =>
+                    c.name
+                      .toLowerCase()
+                      .trim()
+                      .includes(((cabin.name as string) ?? "").toLowerCase().trim()) ||
+                    ((cabin.name as string) ?? "")
+                      .toLowerCase()
+                      .trim()
+                      .includes(c.name.toLowerCase().trim()),
+                )
 
-        const updated = (existing.cabinTypes as SanityRecord[]).map((cabin: SanityRecord) => {
-          const match = enriched.cabins.find(
-            (c) =>
-              c.name.toLowerCase().trim() === ((cabin.name as string) ?? "").toLowerCase().trim(),
+              if (!match) return cabin
+              matchCount++
+
+              // Only fill null/undefined fields — never overwrite existing data
+              return {
+                ...cabin,
+                ...(match.bedType != null && cabin.bedType == null && { bedType: match.bedType }),
+                ...(match.viewType != null &&
+                  cabin.viewType == null && { viewType: match.viewType }),
+                ...(match.hasBalcony != null &&
+                  cabin.hasBalcony == null && { hasBalcony: match.hasBalcony }),
+                ...(match.maxOccupancy != null &&
+                  cabin.maxOccupancy == null && { maxOccupancy: match.maxOccupancy }),
+              }
+            },
           )
-          if (!match) {
-            // Try partial match (substring) as fallback
-            const partialMatch = enriched.cabins.find(
-              (c) =>
-                c.name.toLowerCase().trim().includes(((cabin.name as string) ?? "").toLowerCase().trim()) ||
-                ((cabin.name as string) ?? "")
-                  .toLowerCase()
-                  .trim()
-                  .includes(c.name.toLowerCase().trim()),
-            )
-            if (!partialMatch) {
-              unmatchedCount++
-              return cabin
-            }
-            matchCount++
-            return {
-              ...cabin,
-              ...(partialMatch.bedType != null &&
-                cabin.bedType == null && { bedType: partialMatch.bedType }),
-              ...(partialMatch.viewType != null &&
-                cabin.viewType == null && { viewType: partialMatch.viewType }),
-              ...(partialMatch.hasBalcony != null &&
-                cabin.hasBalcony == null && { hasBalcony: partialMatch.hasBalcony }),
-              ...(partialMatch.maxOccupancy != null &&
-                cabin.maxOccupancy == null && { maxOccupancy: partialMatch.maxOccupancy }),
-            }
-          }
-          matchCount++
-          return {
-            ...cabin,
-            // Only overwrite if enriched value is non-null AND existing is null/undefined (preserve existing data)
-            ...(match.bedType != null && cabin.bedType == null && { bedType: match.bedType }),
-            ...(match.viewType != null && cabin.viewType == null && { viewType: match.viewType }),
-            ...(match.hasBalcony != null &&
-              cabin.hasBalcony == null && { hasBalcony: match.hasBalcony }),
-            ...(match.maxOccupancy != null &&
-              cabin.maxOccupancy == null && { maxOccupancy: match.maxOccupancy }),
-          }
-        })
 
-        if (unmatchedCount > 0) {
-          console.warn(
-            `  WARN: ${unmatchedCount} unmatched cabin(s) for ${result.slug} (${matchCount} matched)`,
+          if (matchCount > 0) {
+            await client.patch(existing._id).set({ cabinTypes: updated }).commit()
+            translationPatched++
+            console.log(
+              `  Patched translation: ${existing._id} (${matchCount}/${existing.cabinTypes.length} cabins matched)`,
+            )
+          } else {
+            console.warn(
+              `  WARN: No cabin name matches for ${result.slug} (existing: ${(existing.cabinTypes as SanityRecord[]).map((c: SanityRecord) => c.name).join(", ")}, scraped: ${enriched.cabins.map((c) => c.name).join(", ")})`,
+            )
+            translationSkipped++
+          }
+        } else {
+          // No existing cabinTypes — insert scraped cabins as new entries
+          const newCabinTypes = enriched.cabins.map((c, i) => ({
+            _key: `enriched-cabin-${i}`,
+            _type: "object",
+            name: c.name,
+            bedType: c.bedType,
+            viewType: c.viewType,
+            hasBalcony: c.hasBalcony,
+            maxOccupancy: c.maxOccupancy,
+          }))
+
+          await client.patch(existing._id).set({ cabinTypes: newCabinTypes }).commit()
+          translationPatched++
+          console.log(
+            `  Inserted ${newCabinTypes.length} cabin types into translation: ${existing._id}`,
           )
         }
-
-        await client.patch(existing._id).set({ cabinTypes: updated }).commit()
-        translationPatched++
-        console.log(
-          `  Patched translation: ${existing._id} (${matchCount} cabin matches, ${unmatchedCount} unmatched)`,
-        )
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err)
         console.error(`  ERROR patching translation for ${result.slug}: ${msg}`)
@@ -738,10 +618,6 @@ async function stepPatch(): Promise<void> {
   console.log("Querying Sanity for enrichment summary...\n")
 
   try {
-    // Query for all vietnamescape cruises (both ID formats):
-    // - imported-cruise-{slug} (original 34 from transform-to-sanity.ts)
-    // - imported-cruise-vietnamescape-{slug} (8 migrated from cruise-tours)
-    // Exclude indochina cruises (imported-cruise-indochina-*)
     const allVietnamescapeCruises: SanityRecord[] = await client.fetch(
       `*[_type == "cruise" && (
         (string::startsWith(_id, "imported-cruise-") && !string::startsWith(_id, "imported-cruise-indochina-") && !string::startsWith(_id, "imported-cruise-vietnamescape-"))
@@ -785,13 +661,8 @@ async function main(): Promise<void> {
   if (dryRun) console.log("Mode:    DRY RUN")
   console.log()
 
-  if (step === "scrape" || step === "all") {
-    await stepScrape()
-    console.log()
-  }
-
-  if (step === "enrich" || step === "all") {
-    await stepEnrich()
+  if (step === "extract" || step === "all") {
+    await stepExtract()
     console.log()
   }
 
