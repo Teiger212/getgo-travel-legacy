@@ -1,3 +1,6 @@
+"use client"
+
+import { useSearchParams } from "next/navigation"
 import { HeroRouteAnimation } from "@/components/hero/hero-route-animation"
 
 /**
@@ -5,15 +8,35 @@ import { HeroRouteAnimation } from "@/components/hero/hero-route-animation"
  * Desktop: map left + text/search right (A1 layout)
  * Mobile: map pinned background + content scrolls over it
  *
- * Visit /prototype/hero-combined
+ * Visit /prototype/hero-combined           → labeled map
+ * Visit /prototype/hero-combined?map=clean → clean map
  */
 export default function HeroCombinedPage() {
+  const searchParams = useSearchParams()
+  const mapVariant = (searchParams.get("map") === "clean" ? "clean" : "labeled") as
+    | "labeled"
+    | "clean"
+  const devMode = searchParams.get("dev") === "true"
   return (
     <div className="min-h-screen bg-[#f5f0e8]">
       {/* Proto header */}
       <div className="border-b border-stone-200 bg-white/80 px-4 py-2 backdrop-blur">
         <p className="text-xs font-semibold text-stone-500">
           Phase 7 — Combined Responsive Hero (Desktop: A1 | Mobile: pinned bg)
+          {" · "}
+          <a
+            href="/prototype/hero-combined"
+            className={`underline ${mapVariant === "labeled" ? "text-teal-700 font-bold" : ""}`}
+          >
+            Labeled
+          </a>
+          {" | "}
+          <a
+            href="/prototype/hero-combined?map=clean"
+            className={`underline ${mapVariant === "clean" ? "text-teal-700 font-bold" : ""}`}
+          >
+            Clean
+          </a>
         </p>
       </div>
 
@@ -25,6 +48,8 @@ export default function HeroCombinedPage() {
             className="max-h-full max-w-full"
             showLabels={false}
             bgOpacity={0.5}
+            mapVariant={mapVariant}
+            devMode={devMode}
           />
         </div>
 
@@ -77,7 +102,7 @@ export default function HeroCombinedPage() {
         <div className="relative mx-auto hidden max-w-7xl px-8 py-12 md:block">
           {/* Map */}
           <div className="w-[38%]">
-            <HeroRouteAnimation className="w-full" />
+            <HeroRouteAnimation className="w-full" mapVariant={mapVariant} devMode={devMode} />
           </div>
 
           {/* Text + search + CTA — staggered offsets echoing the map coastline */}
