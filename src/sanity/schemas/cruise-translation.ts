@@ -198,6 +198,29 @@ export default defineType({
               type: "array",
               of: [defineArrayMember({ type: "string" })],
             }),
+            defineField({
+              name: "bedType",
+              title: "Bed Type",
+              type: "string",
+              description: 'e.g. "Double/twin", "King bed"',
+            }),
+            defineField({
+              name: "viewType",
+              title: "View Type",
+              type: "string",
+              description: 'e.g. "Ocean view", "Garden view"',
+            }),
+            defineField({
+              name: "hasBalcony",
+              title: "Has Balcony",
+              type: "boolean",
+            }),
+            defineField({
+              name: "maxOccupancy",
+              title: "Max Occupancy",
+              type: "number",
+              description: "Maximum guests (from person count icons on source page)",
+            }),
           ],
           preview: {
             select: { title: "name", subtitle: "subtitle" },

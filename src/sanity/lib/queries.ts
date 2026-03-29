@@ -67,14 +67,14 @@ export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.cur
       itinerary[]{ title, description, activities },
       bookingFeatures,
       includes, excludes, bestFor,
-      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
+      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
     },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {
       name, description, duration, badge, guests, highlights, fullDescription,
       itinerary[]{ title, description, activities },
       bookingFeatures,
       includes, excludes, bestFor,
-      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo
+      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
     }
   )
 }`)
