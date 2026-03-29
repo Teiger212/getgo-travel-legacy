@@ -52,16 +52,16 @@ Hero section: `min-h-screen` (uses `100svh` where supported — already in `glob
 
 ## Typography
 
-All type: Plus Jakarta Sans. Single family, weight + size differentiated.
+All type: Plus Jakarta Sans. Single family, weight + size differentiated. Maximum 2 weights in use for this phase: 400 and 700.
 
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Hero display | 48px mobile / 60px desktop | 700 | 1.1 | Hero tagline (2–5 words) |
 | Hero sub | 18px | 400 | 1.5 | Hero sub-copy / descriptor line |
-| CTA label | 16px | 600 | 1.0 | Button label inside hero |
-| Landmark label | 12px | 600 | 1.0 | SVG text labels on animated landmarks |
+| CTA label | 16px | 700 | 1.0 | Button label inside hero |
+| Landmark label | 12px | 400 | 1.0 | SVG text labels on animated landmarks |
 
-Source: DESIGN.md specifies Plus Jakarta Sans with weights 400/500/600/700/800. Phase only needs 4 sizes (display, sub, CTA, landmark). Body copy below hero follows existing site body (16px / 400 / 1.5) — unchanged, not re-specified here.
+Source: DESIGN.md specifies Plus Jakarta Sans with weights 400/500/600/700/800. Phase uses exactly 2 weights: 400 (sub-copy, landmark labels) and 700 (hero display, CTA button). Body copy below hero follows existing site body (16px / 400 / 1.5) — unchanged, not re-specified here.
 
 CJK: hero tagline translations must render cleanly in all 5 locales. The existing `:lang(zh/ko/ja)` fallback stack in `globals.css` covers CJK characters automatically.
 
@@ -154,7 +154,7 @@ Implementation: `after:` pseudo-element or a `<div>` with `bg-gradient-to-b from
 | Dot radius | 6px with 2px white stroke |
 | Pulse ring | r=10, stroke `#c05a30`, opacity 0.4 |
 | Reveal | CSS `transition: opacity 0.4s ease-out` — triggered by React state |
-| Label font | 12px system-ui (SVG text) — upgrade to Plus Jakarta Sans in production |
+| Label font | **Required:** 12px Plus Jakarta Sans, weight 400 — use `font-family: var(--font-plus-jakarta-sans)` on SVG `<text>` elements. Do NOT use system-ui or any fallback font. |
 | Label color | `#3d2e1f` (warm dark brown — matches cream bg) |
 
 ### Artwork (Raster + SVG Hybrid)
