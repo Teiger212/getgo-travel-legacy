@@ -66,6 +66,7 @@ export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.cur
       name, description, duration, badge, guests, highlights, fullDescription,
       itinerary[]{ title, description, activities },
       bookingFeatures,
+      amenities[]{ category, items },
       includes, excludes, bestFor,
       cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
     },
@@ -73,6 +74,7 @@ export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.cur
       name, description, duration, badge, guests, highlights, fullDescription,
       itinerary[]{ title, description, activities },
       bookingFeatures,
+      amenities[]{ category, items },
       includes, excludes, bestFor,
       cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
     }

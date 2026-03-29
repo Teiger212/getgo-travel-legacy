@@ -86,6 +86,8 @@ interface EnrichedFields {
   launchYear: number | null
   cabinCount: number | null
   cabins: EnrichedCabin[]
+  amenities: Record<string, string[]>
+  overview: string | null
 }
 
 interface EnrichedCabin {
@@ -253,7 +255,71 @@ function extractCruiseDataFromDOM(): EnrichedFields {
     cabins.push({ name, hasBalcony, viewType, bedType, size, maxOccupancy })
   }
 
-  return { rating, launchYear, cabinCount, cabins }
+  // --- Ship amenities: h4 category headings under Overview tab ---
+  const amenityCategories = [
+    "Languages spoken",
+    "Internet access",
+    "Things to do",
+    "Dining, drinking",
+    "Services and conveniences",
+    "For the kids",
+    "Access",
+    "Getting around",
+    "Available in all rooms",
+  ]
+
+  const amenities: Record<string, string[]> = {}
+  const allH4s = document.querySelectorAll("h4")
+
+  for (const h4 of allH4s) {
+    const title = (h4.textContent || "").trim()
+    const matched = amenityCategories.find((c) => title.startsWith(c))
+    if (!matched) continue
+
+    const items: string[] = []
+    let el = h4.nextElementSibling
+    while (el && el.tagName !== "H4" && el.tagName !== "H3") {
+      const children = el.querySelectorAll("div, span, li, p")
+      if (children.length > 0) {
+        for (const child of children) {
+          const t = (child as HTMLElement).textContent?.trim()
+          if (t && t.length > 1 && t.length < 100) items.push(t)
+        }
+      } else {
+        const lines = ((el as HTMLElement).textContent || "")
+          .split("\n")
+          .map((l: string) => l.trim())
+          .filter((l: string) => l.length > 1 && l.length < 100)
+        items.push(...lines)
+      }
+      el = el.nextElementSibling
+    }
+
+    amenities[title] = [...new Set(items)]
+  }
+
+  // --- Overview text from Overview tab ---
+  const overviewH3 = Array.from(document.querySelectorAll("h3")).find(
+    (h) => h.textContent?.trim() === "Overview",
+  )
+  let overview: string | null = null
+  if (overviewH3) {
+    let container = overviewH3.parentElement
+    for (let i = 0; i < 3; i++) {
+      if (!container) break
+      const ps = container.querySelectorAll("p")
+      if (ps.length > 2) {
+        overview = Array.from(ps)
+          .map((p) => (p as HTMLElement).textContent?.trim())
+          .filter(Boolean)
+          .join("\n\n")
+        break
+      }
+      container = container.parentElement
+    }
+  }
+
+  return { rating, launchYear, cabinCount, cabins, amenities, overview }
 }
 
 // --- Step 1: Extract data via Playwright ---
@@ -355,6 +421,8 @@ async function stepExtract(): Promise<void> {
           launchYear: validYear,
           cabinCount: validCabinCount,
           cabins: enriched.cabins,
+          amenities: enriched.amenities,
+          overview: enriched.overview,
         }
 
         // Update or add result
@@ -515,29 +583,34 @@ async function stepPatch(): Promise<void> {
       parentSkipped++
     }
 
-    // --- Patch cruiseTranslation cabinTypes ---
-    if (enriched.cabins && enriched.cabins.length > 0) {
-      try {
-        const existing: SanityRecord | null = await client.fetch(
-          `*[_type == "cruiseTranslation" && cruise._ref == $ref && language == "en"][0]{
-            _id,
-            cabinTypes[]{ _key, _type, name, bedType, viewType, hasBalcony, maxOccupancy }
-          }`,
-          { ref: parentId },
-        )
+    // --- Patch cruiseTranslation (cabins, amenities, description) ---
+    try {
+      const existing: SanityRecord | null = await client.fetch(
+        `*[_type == "cruiseTranslation" && cruise._ref == $ref && language == "en"][0]{
+          _id,
+          description,
+          amenities,
+          cabinTypes[]{ _key, _type, name, bedType, viewType, hasBalcony, maxOccupancy }
+        }`,
+        { ref: parentId },
+      )
 
-        if (!existing?._id) {
-          console.warn(`  WARN: No English translation found for ${parentId}`)
-          translationSkipped++
-          continue
-        }
+      if (!existing?._id) {
+        console.warn(`  WARN: No English translation found for ${parentId}`)
+        translationSkipped++
+        continue
+      }
 
-        // If translation has existing cabinTypes, match by name and fill gaps
+      // biome-ignore lint/suspicious/noExplicitAny: building dynamic patch
+      const translationPatch: Record<string, any> = {}
+      const patchNotes: string[] = []
+
+      // 1. Cabin types
+      if (enriched.cabins && enriched.cabins.length > 0) {
         if (existing.cabinTypes && existing.cabinTypes.length > 0) {
           let matchCount = 0
           const updated = (existing.cabinTypes as SanityRecord[]).map(
             (cabin: SanityRecord) => {
-              // Try exact name match first, then partial/substring match
               const match =
                 enriched.cabins.find(
                   (c) =>
@@ -555,14 +628,12 @@ async function stepPatch(): Promise<void> {
                       .trim()
                       .includes(c.name.toLowerCase().trim()),
                 )
-
               if (!match) return cabin
               matchCount++
-
-              // Only fill null/undefined fields — never overwrite existing data
               return {
                 ...cabin,
-                ...(match.bedType != null && cabin.bedType == null && { bedType: match.bedType }),
+                ...(match.bedType != null &&
+                  cabin.bedType == null && { bedType: match.bedType }),
                 ...(match.viewType != null &&
                   cabin.viewType == null && { viewType: match.viewType }),
                 ...(match.hasBalcony != null &&
@@ -572,22 +643,12 @@ async function stepPatch(): Promise<void> {
               }
             },
           )
-
           if (matchCount > 0) {
-            await client.patch(existing._id).set({ cabinTypes: updated }).commit()
-            translationPatched++
-            console.log(
-              `  Patched translation: ${existing._id} (${matchCount}/${existing.cabinTypes.length} cabins matched)`,
-            )
-          } else {
-            console.warn(
-              `  WARN: No cabin name matches for ${result.slug} (existing: ${(existing.cabinTypes as SanityRecord[]).map((c: SanityRecord) => c.name).join(", ")}, scraped: ${enriched.cabins.map((c) => c.name).join(", ")})`,
-            )
-            translationSkipped++
+            translationPatch.cabinTypes = updated
+            patchNotes.push(`${matchCount} cabins matched`)
           }
         } else {
-          // No existing cabinTypes — insert scraped cabins as new entries
-          const newCabinTypes = enriched.cabins.map((c, i) => ({
+          translationPatch.cabinTypes = enriched.cabins.map((c, i) => ({
             _key: `enriched-cabin-${i}`,
             _type: "object",
             name: c.name,
@@ -596,20 +657,41 @@ async function stepPatch(): Promise<void> {
             hasBalcony: c.hasBalcony,
             maxOccupancy: c.maxOccupancy,
           }))
-
-          await client.patch(existing._id).set({ cabinTypes: newCabinTypes }).commit()
-          translationPatched++
-          console.log(
-            `  Inserted ${newCabinTypes.length} cabin types into translation: ${existing._id}`,
-          )
+          patchNotes.push(`${enriched.cabins.length} cabins inserted`)
         }
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err)
-        console.error(`  ERROR patching translation for ${result.slug}: ${msg}`)
-        errors++
       }
-    } else {
-      translationSkipped++
+
+      // 2. Amenities — only set if not already populated
+      const amenityEntries = Object.entries(enriched.amenities || {}).filter(
+        ([, items]) => items.length > 0,
+      )
+      if (amenityEntries.length > 0 && !existing.amenities?.length) {
+        translationPatch.amenities = amenityEntries.map(([category, items], i) => ({
+          _key: `amenity-${i}`,
+          _type: "amenityCategory",
+          category,
+          items,
+        }))
+        patchNotes.push(`${amenityEntries.length} amenity categories`)
+      }
+
+      // 3. Description — only fill if empty
+      if (enriched.overview && !existing.description) {
+        translationPatch.description = enriched.overview
+        patchNotes.push("description")
+      }
+
+      if (Object.keys(translationPatch).length > 0) {
+        await client.patch(existing._id).set(translationPatch).commit()
+        translationPatched++
+        console.log(`  Patched translation: ${existing._id} (${patchNotes.join(", ")})`)
+      } else {
+        translationSkipped++
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      console.error(`  ERROR patching translation for ${result.slug}: ${msg}`)
+      errors++
     }
   }
 

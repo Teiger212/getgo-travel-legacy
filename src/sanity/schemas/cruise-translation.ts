@@ -131,6 +131,43 @@ export default defineType({
       group: "content",
       of: [defineArrayMember({ type: "string" })],
     }),
+    defineField({
+      name: "amenities",
+      title: "Ship Amenities",
+      type: "array",
+      group: "content",
+      description: "Categorized ship-level amenities (wifi, spa, dining, room features)",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "amenityCategory",
+          title: "Amenity Category",
+          fields: [
+            defineField({
+              name: "category",
+              title: "Category",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "items",
+              title: "Items",
+              type: "array",
+              of: [defineArrayMember({ type: "string" })],
+            }),
+          ],
+          preview: {
+            select: { title: "category", items: "items" },
+            prepare({ title, items }) {
+              return {
+                title: title || "Category",
+                subtitle: items ? `${items.length} items` : "No items",
+              }
+            },
+          },
+        }),
+      ],
+    }),
     ...inclusionFields,
     defineField({
       name: "bestFor",
