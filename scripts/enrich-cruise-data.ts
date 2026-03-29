@@ -574,7 +574,7 @@ async function stepPatch(): Promise<void> {
   if (dryRun) {
     console.log("--- DRY RUN: Would patch these Sanity documents ---")
     for (const r of enrichedResults.slice(0, 5)) {
-      const id = `imported-cruise-vietnamescape-${r.slug}`
+      const id = `imported-cruise-${r.slug} (or imported-cruise-vietnamescape-${r.slug})`
       console.log(`  Parent: ${id}`)
       console.log(
         `    rating=${r.enriched?.rating ?? "null"}, launchYear=${r.enriched?.launchYear ?? "null"}, cabinCount=${r.enriched?.cabinCount ?? "null"}`,
@@ -597,8 +597,33 @@ async function stepPatch(): Promise<void> {
   for (const result of enrichedResults) {
     const enriched = result.enriched!
 
-    // Per D-20: only patch vietnamescape cruises
-    const parentId = `imported-cruise-vietnamescape-${result.slug}`
+    // Per D-20: only patch vietnamescape cruises. The 34 original cruise scrapes were
+    // imported with ID format `imported-cruise-{slug}` (no source prefix). The 8 that
+    // were migrated from cruise-tours use `imported-cruise-vietnamescape-{slug}`.
+    // Try both ID formats to find the actual document.
+    const candidateIds = [
+      `imported-cruise-${result.slug}`,
+      `imported-cruise-vietnamescape-${result.slug}`,
+    ]
+
+    // Resolve the actual parent ID by checking which one exists in Sanity
+    let parentId: string | null = null
+    for (const candidateId of candidateIds) {
+      const exists: boolean = await client
+        .fetch(`defined(*[_id == $id][0]._id)`, { id: candidateId })
+        .catch(() => false)
+      if (exists) {
+        parentId = candidateId
+        break
+      }
+    }
+
+    if (!parentId) {
+      console.warn(`  SKIP: No Sanity doc found for slug "${result.slug}" (tried: ${candidateIds.join(", ")})`)
+      parentSkipped++
+      translationSkipped++
+      continue
+    }
 
     // Build the partial update for cruise parent
     const parentPatch: Record<string, number> = {}
@@ -713,8 +738,15 @@ async function stepPatch(): Promise<void> {
   console.log("Querying Sanity for enrichment summary...\n")
 
   try {
+    // Query for all vietnamescape cruises (both ID formats):
+    // - imported-cruise-{slug} (original 34 from transform-to-sanity.ts)
+    // - imported-cruise-vietnamescape-{slug} (8 migrated from cruise-tours)
+    // Exclude indochina cruises (imported-cruise-indochina-*)
     const allVietnamescapeCruises: SanityRecord[] = await client.fetch(
-      `*[_type == "cruise" && string::startsWith(_id, "imported-cruise-vietnamescape-")]{
+      `*[_type == "cruise" && (
+        (string::startsWith(_id, "imported-cruise-") && !string::startsWith(_id, "imported-cruise-indochina-") && !string::startsWith(_id, "imported-cruise-vietnamescape-"))
+        || string::startsWith(_id, "imported-cruise-vietnamescape-")
+      )]{
         _id,
         rating,
         launchYear,
