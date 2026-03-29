@@ -73,6 +73,7 @@
     "jsdom": "^29.0.1",
     "lint-staged": "^16.4.0",
     "msw": "^2.12.14",
+    "playwright": "^1.58.2",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
