@@ -518,7 +518,7 @@ Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.
 
 ### Plans
 
-- [ ] 07-01-PLAN.md — Generate watercolor artwork assets (Gemini image generation)
+- [x] 07-01-PLAN.md — Generate watercolor artwork assets (Gemini image generation)
 - [ ] 07-02-PLAN.md — Build production hero component (artwork skinning + i18n + responsive layout)
 - [ ] 07-03-PLAN.md — Homepage integration + E2E tests + visual verification
 
