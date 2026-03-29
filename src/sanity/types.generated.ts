@@ -470,6 +470,10 @@ export type CruiseTranslation = {
     size?: string
     price?: number
     amenities?: Array<string>
+    bedType?: string
+    viewType?: string
+    hasBalcony?: boolean
+    maxOccupancy?: number
     _type: "cabin"
     _key: string
   }>
@@ -484,7 +488,7 @@ export type Cruise = {
   _rev: string
   internalName: string
   slug: Slug
-  location?: "Ha Long Bay" | "Lan Ha Bay" | "Bai Tu Long Bay"
+  location?: "Ha Long Bay" | "Lan Ha Bay" | "Bai Tu Long Bay" | "Mekong Delta"
   launchYear?: number
   cabinCount?: number
   durationNights?: number
@@ -645,7 +649,7 @@ export type CRUISES_QUERY_RESULT = Array<
       slug: string
       mainImage: MainImage | null
       lqip: string | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       launchYear: number | null
       cabinCount: number | null
       durationNights: number | null
@@ -666,7 +670,7 @@ export type CRUISES_QUERY_RESULT = Array<
       slug: string
       mainImage: MainImage | null
       lqip: string | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       launchYear: number | null
       cabinCount: number | null
       durationNights: number | null
@@ -687,7 +691,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
       slug: string
       mainImage: MainImage | null
       lqip: string | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       durationNights: number | null
       price: number | null
       rating: number | null
@@ -705,7 +709,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
       slug: string
       mainImage: MainImage | null
       lqip: string | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       durationNights: number | null
       price: number | null
       rating: number | null
@@ -716,7 +720,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
 
 // Source: src/sanity/lib/queries.ts
 // Variable: CRUISE_BY_SLUG_QUERY
-// Query: *[_type == "cruise" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  gallery[]{ ..., "lqip": asset->metadata.lqip },  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {      name, description, duration, badge, guests, highlights, fullDescription,      itinerary[]{ title, description, activities },      bookingFeatures,      includes, excludes, bestFor,      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo    },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {      name, description, duration, badge, guests, highlights, fullDescription,      itinerary[]{ title, description, activities },      bookingFeatures,      includes, excludes, bestFor,      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo    }  )}
+// Query: *[_type == "cruise" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  gallery[]{ ..., "lqip": asset->metadata.lqip },  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {      name, description, duration, badge, guests, highlights, fullDescription,      itinerary[]{ title, description, activities },      bookingFeatures,      includes, excludes, bestFor,      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo    },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {      name, description, duration, badge, guests, highlights, fullDescription,      itinerary[]{ title, description, activities },      bookingFeatures,      includes, excludes, bestFor,      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo    }  )}
 export type CRUISE_BY_SLUG_QUERY_RESULT =
   | {
       _id: string
@@ -733,7 +737,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         _key: string
         lqip: string | null
       }> | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       launchYear: number | null
       cabinCount: number | null
       durationNights: number | null
@@ -778,6 +782,10 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         size?: string
         price?: number
         amenities?: Array<string>
+        bedType: string | null
+        viewType: string | null
+        hasBalcony: boolean | null
+        maxOccupancy: number | null
         _type: "cabin"
         _key: string
         imageLqip: string | null
@@ -799,7 +807,7 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
         _key: string
         lqip: string | null
       }> | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       launchYear: number | null
       cabinCount: number | null
       durationNights: number | null
@@ -1374,7 +1382,7 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
       slug: string
       mainImage: MainImage | null
       lqip: string | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       durationNights: number | null
       price: number | null
       rating: number | null
@@ -1392,7 +1400,7 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
       slug: string
       mainImage: MainImage | null
       lqip: string | null
-      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | null
+      location: "Bai Tu Long Bay" | "Ha Long Bay" | "Lan Ha Bay" | "Mekong Delta" | null
       durationNights: number | null
       price: number | null
       rating: number | null
@@ -1540,7 +1548,7 @@ declare module "@sanity/client" {
   interface SanityQueries {
     '*[_type == "cruise"] | order(featured desc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, highlights, bestFor },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, highlights, bestFor },\n    { "name": internalName }\n  )\n}': CRUISES_QUERY_RESULT
     '*[_type == "cruise" && featured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  location, durationNights, price, rating, reviewCount,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, duration, badge, guests, highlights, bestFor },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, duration, badge, guests, highlights, bestFor },\n    { "name": internalName }\n  )\n}': FEATURED_CRUISES_QUERY_RESULT
-    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {\n      name, description, duration, badge, guests, highlights, fullDescription,\n      itinerary[]{ title, description, activities },\n      bookingFeatures,\n      includes, excludes, bestFor,\n      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n    },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {\n      name, description, duration, badge, guests, highlights, fullDescription,\n      itinerary[]{ title, description, activities },\n      bookingFeatures,\n      includes, excludes, bestFor,\n      cabinTypes[]{ ..., "imageLqip": image.asset->metadata.lqip }, seo\n    }\n  )\n}': CRUISE_BY_SLUG_QUERY_RESULT
+    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {\n      name, description, duration, badge, guests, highlights, fullDescription,\n      itinerary[]{ title, description, activities },\n      bookingFeatures,\n      includes, excludes, bestFor,\n      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo\n    },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {\n      name, description, duration, badge, guests, highlights, fullDescription,\n      itinerary[]{ title, description, activities },\n      bookingFeatures,\n      includes, excludes, bestFor,\n      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo\n    }\n  )\n}': CRUISE_BY_SLUG_QUERY_RESULT
     '*[_type == "cruise"] { "slug": slug.current, _updatedAt }': CRUISE_SLUGS_QUERY_RESULT
     '*[_type == "blogPost"] | order(featured desc, publishedAt desc) {\n  _id, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,\n  publishedAt, category, featured,\n  "author": author->{\n    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,\n    "sameAs": socialLinks[].url\n  },\n  ...coalesce(\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, readTime },\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, readTime },\n    { "title": internalName }\n  )\n}': BLOG_POSTS_QUERY_RESULT
     '*[_type == "blogPost" && slug.current == $slug][0] {\n  _id, _updatedAt, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,\n  publishedAt, category, featured,\n  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },\n      { "name": internalName }\n    )\n  },\n  "author": author->{\n    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,\n    bio, credentials,\n    "sameAs": socialLinks[].url\n  },\n  ...coalesce(\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, body, readTime, seo },\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, body, readTime, seo },\n    { "title": internalName }\n  )\n}': BLOG_POST_BY_SLUG_QUERY_RESULT
