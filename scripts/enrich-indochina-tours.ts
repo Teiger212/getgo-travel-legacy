@@ -1,9 +1,15 @@
 /**
  * Indochina Tour Enrichment Script
  *
- * Extracts missing includes, excludes, itinerary, and highlights from
+ * Extracts missing includes, excludes, and itinerary from
  * indochinatodaytravel.com product pages via Playwright evaluate.
  * Only patches fields that are currently empty in Sanity.
+ *
+ * DOM patterns (confirmed via exploration):
+ * - Itinerary summary: <table> rows with day titles + meals in parentheses
+ * - Itinerary detail: "Day N Title (Meals)" patterns in body text with prose after
+ * - Includes: "INCLUDED" heading followed by list items
+ * - Excludes: "EXCLUDED" heading followed by list items
  *
  * Usage:
  *   pnpm exec tsx scripts/enrich-indochina-tours.ts                          # Extract + patch staging
@@ -45,8 +51,7 @@ interface TourEnrichment {
   extractedAt: string
   includes: string[]
   excludes: string[]
-  itinerary: { dayNumber: number; title: string; description: string; meals: string }[]
-  highlights: string[]
+  itinerary: { dayNumber: number; title: string; meals: string }[]
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: Sanity query returns dynamic structure
@@ -83,144 +88,76 @@ function saveEnrichmentData(results: TourEnrichment[]): void {
   )
 }
 
-// --- Playwright extraction (runs in browser) ---
+// --- Extraction JS (passed as string to page.evaluate to avoid tsx __name issue) ---
 
-function extractIndochinaTourData(): {
-  includes: string[]
-  excludes: string[]
-  itinerary: { dayNumber: number; title: string; description: string; meals: string }[]
-  highlights: string[]
-} {
-  const body = document.body.innerText
+// Extraction patterns confirmed by inspecting 3 indochina pages:
+// - Itinerary: first <table> with >3 rows, cells: [Day N, Destination, Meals]
+// - Includes: "INCLUDED" or "TOUR INCLUDED" text, newline-separated items until EXCLUDED
+// - Excludes: "EXCLUDED" or "TOUR EXCLUDED" text, newline-separated items until next section
+const EXTRACT_JS = `(() => {
+  var body = document.body.innerText;
 
-  // Find includes/excludes by scanning bold/strong headings
-  const allStrongs = document.querySelectorAll("strong, b")
-
-  function extractListAfterHeading(heading: Element): string[] {
-    // Walk siblings after the heading's parent to find a list
-    let el = heading.closest("p, div, li")?.nextElementSibling
-    const items: string[] = []
-    while (el) {
-      // Stop at next bold heading or major section break
-      const hasStrong = el.querySelector("strong, b, h2, h3")
-      if (hasStrong && items.length > 0) break
-
-      const lis = el.querySelectorAll("li")
-      if (lis.length > 0) {
-        for (const li of lis) {
-          const t = (li.textContent || "").trim()
-          if (t && t.length > 2 && t.length < 300) items.push(t)
-        }
-        break
-      }
-
-      // Also try <p> or <br>-separated items
-      const text = (el.textContent || "").trim()
-      if (text && text.length > 2 && text.length < 300) {
-        // Split by line breaks if multiple items in one element
-        const lines = text
-          .split(/\n|<br\s*\/?>/)
-          .map((l: string) => l.trim())
-          .filter((l: string) => l.length > 2)
-        items.push(...lines)
-      }
-
-      el = el.nextElementSibling
+  // --- Itinerary: 3-column table [Day, Destinations, Meals] ---
+  var itinerary = [];
+  var tables = document.querySelectorAll('table');
+  for (var t = 0; t < tables.length; t++) {
+    var rows = tables[t].querySelectorAll('tr');
+    if (rows.length < 4) continue; // Skip rating/metadata tables (3 rows)
+    // Check if first row is header with "Day" column
+    var firstCells = rows[0].querySelectorAll('td, th');
+    if (firstCells.length < 2) continue;
+    var firstText = firstCells[0].textContent.trim();
+    if (firstText !== 'Day' && !/^Day$/i.test(firstText)) continue;
+    // Parse data rows (skip header)
+    for (var r = 1; r < rows.length; r++) {
+      var cells = rows[r].querySelectorAll('td');
+      if (cells.length < 2) continue;
+      var dayText = cells[0].textContent.trim();
+      var dayMatch = dayText.match(/Day\\s+(\\d+)/i);
+      var dayNum = dayMatch ? parseInt(dayMatch[1]) : r;
+      var title = cells[1].textContent.trim();
+      var meals = cells.length >= 3 ? cells[2].textContent.trim().replace(/^\\(|\\)$/g, '') : '';
+      if (title.length > 2) itinerary.push({ dayNumber: dayNum, title: title, meals: meals });
     }
-    return items
+    break; // Use first matching table
   }
 
-  let includes: string[] = []
-  let excludes: string[] = []
+  // --- Helper: extract newline-separated items from text block ---
+  var cleanLines = function(text) {
+    return text.split('\\n')
+      .map(function(l) { return l.replace(/^[–\\-•·]\\s*/, '').trim(); })
+      .filter(function(l) {
+        return l.length > 5 && l.length < 300
+          && !/^[:\\s|]+$/.test(l)
+          && !/^(Include|Exclude|TOUR|TERM|POLICY)/i.test(l);
+      });
+  };
 
-  for (const strong of allStrongs) {
-    const text = (strong.textContent || "").trim().toLowerCase()
-    if (
-      (text.includes("include") || text.includes("inclusion")) &&
-      !text.includes("not include") &&
-      !text.includes("exclude")
-    ) {
-      if (includes.length === 0) includes = extractListAfterHeading(strong)
-    }
-    if (text.includes("exclude") || text.includes("not include") || text.includes("exclusion")) {
-      if (excludes.length === 0) excludes = extractListAfterHeading(strong)
-    }
+  // --- Includes: find INCLUDED/TOUR INCLUDED, grab lines until EXCLUDED ---
+  var includes = [];
+  var incMatch = body.match(/(?:TOUR\\s+)?INCLUDED[:\\s]*\\n/i);
+  if (incMatch) {
+    var incStart = body.indexOf(incMatch[0]) + incMatch[0].length;
+    var afterInc = body.slice(incStart, incStart + 1500);
+    var excCut = afterInc.search(/(?:TOUR\\s+)?EXCLUDED|NOT\\s+INCLUDED/i);
+    if (excCut > 0) afterInc = afterInc.slice(0, excCut);
+    includes = cleanLines(afterInc);
   }
 
-  // Itinerary - look for "Day N:" patterns in headings or bold text
-  const itinerary: { dayNumber: number; title: string; description: string; meals: string }[] = []
-  const dayPattern = /^Day\s+(\d+)\s*[:\-–—]\s*(.*)/i
-
-  // Check h2/h3/h4 and strong elements
-  const dayHeadings = Array.from(
-    document.querySelectorAll("h2, h3, h4, strong, b"),
-  ).filter((el) => dayPattern.test((el.textContent || "").trim()))
-
-  for (const heading of dayHeadings) {
-    const match = (heading.textContent || "").trim().match(dayPattern)
-    if (!match) continue
-
-    const dayNumber = parseInt(match[1])
-    const title = match[2].trim()
-
-    // Already have this day?
-    if (itinerary.some((d) => d.dayNumber === dayNumber)) continue
-
-    // Get description from following content
-    let desc = ""
-    let meals = ""
-    let el = heading.closest("p, div, li")?.nextElementSibling
-    const descParts: string[] = []
-
-    for (let i = 0; i < 10 && el; i++) {
-      const elText = (el.textContent || "").trim()
-
-      // Stop at next day heading
-      if (dayPattern.test(elText)) break
-      // Stop at include/exclude sections
-      if (/\b(include|exclude|inclusion|exclusion)\b/i.test(elText) && elText.length < 30) break
-
-      // Check for meals
-      const mealsMatch = elText.match(/meals?\s*[:\-–]\s*(.*)/i)
-      if (mealsMatch) {
-        meals = mealsMatch[1].trim()
-      } else if (elText.length > 5 && elText.length < 2000) {
-        descParts.push(elText)
-      }
-
-      el = el.nextElementSibling
-    }
-
-    desc = descParts.join(" ").slice(0, 500)
-    itinerary.push({ dayNumber, title, description: desc, meals })
+  // --- Excludes: find EXCLUDED/TOUR EXCLUDED, grab lines until next section ---
+  var excludes = [];
+  var excMatch = body.match(/(?:TOUR\\s+)?EXCLUDED[:\\s]*\\n/i);
+  if (!excMatch) excMatch = body.match(/NOT\\s+INCLUDED[:\\s]*\\n/i);
+  if (excMatch) {
+    var excStart = body.indexOf(excMatch[0]) + excMatch[0].length;
+    var afterExc = body.slice(excStart, excStart + 1500);
+    var sectionCut = afterExc.search(/CHILDREN|SPECIAL\\s+NOTE|CANCEL|Want to read|DETAIL\\s+ITINERARY|Tailor|Customize|Related|You may also/i);
+    if (sectionCut > 0) afterExc = afterExc.slice(0, sectionCut);
+    excludes = cleanLines(afterExc);
   }
 
-  // Highlights - look for a "Highlights" section
-  let highlights: string[] = []
-  for (const strong of allStrongs) {
-    const text = (strong.textContent || "").trim().toLowerCase()
-    if (text.includes("highlight")) {
-      highlights = extractListAfterHeading(strong)
-      break
-    }
-  }
-  // Also check h2/h3
-  if (highlights.length === 0) {
-    const highlightH = Array.from(document.querySelectorAll("h2, h3")).find((h) =>
-      h.textContent?.toLowerCase().includes("highlight"),
-    )
-    if (highlightH) {
-      const parent = highlightH.closest("div")
-      if (parent) {
-        highlights = Array.from(parent.querySelectorAll("li"))
-          .map((li) => (li.textContent || "").trim())
-          .filter(Boolean)
-      }
-    }
-  }
-
-  return { includes, excludes, itinerary, highlights }
-}
+  return { includes: includes, excludes: excludes, itinerary: itinerary };
+})()`
 
 // --- Main ---
 
@@ -229,7 +166,6 @@ async function main(): Promise<void> {
   console.log(`Dataset: ${dataset}`)
   if (dryRun) console.log("Mode: DRY RUN")
 
-  // Find indochina tours with gaps
   const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
   const apiToken = process.env.SANITY_API_TOKEN
   if (!projectId || !apiToken) {
@@ -253,12 +189,10 @@ async function main(): Promise<void> {
         !defined(includes) || count(includes) == 0
         || !defined(excludes) || count(excludes) == 0
         || !defined(itinerary) || count(itinerary) == 0
-        || !defined(highlights) || count(highlights) == 0
       )
     ]{
       _id,
       "slug": tour->slug.current,
-      "hasHighlights": defined(highlights) && count(highlights) > 0,
       "hasItinerary": defined(itinerary) && count(itinerary) > 0,
       "hasIncludes": defined(includes) && count(includes) > 0,
       "hasExcludes": defined(excludes) && count(excludes) > 0
@@ -272,17 +206,14 @@ async function main(): Promise<void> {
     return
   }
 
-  // Load source URLs from scraped data
+  // Load source URLs
   const scrapedData = JSON.parse(readFileSync("scripts/output/scraped-tours-full.json", "utf-8"))
-  const indoTours = scrapedData.tours.filter(
-    (t: SanityRecord) => t.source === "indochina",
-  )
+  const indoTours = scrapedData.tours.filter((t: SanityRecord) => t.source === "indochina")
   const slugToUrl = new Map<string, string>()
   for (const t of indoTours) {
     if (t.slug && t.sourceUrl) slugToUrl.set(t.slug, t.sourceUrl)
   }
 
-  // Match gaps to source URLs
   const toEnrich: { id: string; slug: string; url: string; gaps: string[] }[] = []
   for (const tour of toursWithGaps) {
     const url = slugToUrl.get(tour.slug)
@@ -291,31 +222,23 @@ async function main(): Promise<void> {
     if (!tour.hasIncludes) gaps.push("includes")
     if (!tour.hasExcludes) gaps.push("excludes")
     if (!tour.hasItinerary) gaps.push("itinerary")
-    if (!tour.hasHighlights) gaps.push("highlights")
     toEnrich.push({ id: tour._id, slug: tour.slug, url, gaps })
   }
 
   console.log(`Matched to source URLs: ${toEnrich.length}/${toursWithGaps.length}`)
-  console.log(`Unmatched: ${toursWithGaps.length - toEnrich.length}\n`)
-
-  if (toEnrich.length === 0) {
-    console.log("No tours matched to source URLs.")
-    return
+  if (toEnrich.length < toursWithGaps.length) {
+    console.log(`Unmatched: ${toursWithGaps.length - toEnrich.length}`)
   }
+  console.log()
 
   // Load existing results for resume
   let results = loadEnrichmentData()
   const existingSlugs = new Set(results.map((r) => r.slug))
   const remaining = toEnrich.filter((t) => !existingSlugs.has(t.slug))
 
-  console.log(
-    `Extracting ${remaining.length} remaining (${existingSlugs.size} already done)...\n`,
-  )
+  console.log(`Extracting ${remaining.length} remaining (${existingSlugs.size} already done)...\n`)
 
-  if (remaining.length === 0 && !dryRun) {
-    console.log("All already extracted. Skipping to patch.\n")
-  } else if (remaining.length > 0) {
-    // Launch Playwright
+  if (remaining.length > 0 && !dryRun) {
     const { chromium } = await import("playwright")
     const browser = await chromium.launch({ headless: true })
     const page = await browser.newPage()
@@ -328,18 +251,17 @@ async function main(): Promise<void> {
         const { slug, url, gaps } = remaining[i]
         process.stdout.write(`  [${i + 1}/${remaining.length}] ${slug} (${gaps.join(",")})... `)
 
-        if (dryRun) {
-          console.log("SKIP (dry run)")
-          continue
-        }
-
         try {
           await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30_000 })
-          await delay(1000)
+          await delay(2000)
 
-          const data = await page.evaluate(extractIndochinaTourData)
+          const data = (await page.evaluate(EXTRACT_JS)) as {
+            includes: string[]
+            excludes: string[]
+            itinerary: { dayNumber: number; title: string; meals: string }[]
+          }
 
-          const entry: TourEnrichment = {
+          results.push({
             slug,
             sourceUrl: url,
             extractedAt: new Date().toISOString(),
@@ -348,26 +270,21 @@ async function main(): Promise<void> {
             itinerary: data.itinerary.map((d) => ({
               ...d,
               title: normalizeContent(d.title),
-              description: normalizeContent(d.description),
             })),
-            highlights: data.highlights.map(normalizeContent),
-          }
+          })
 
-          results.push(entry)
           successful++
-
           console.log(
-            `OK (inc:${data.includes.length} exc:${data.excludes.length} itin:${data.itinerary.length} hi:${data.highlights.length})`,
+            `OK (inc:${data.includes.length} exc:${data.excludes.length} itin:${data.itinerary.length})`,
           )
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err)
-          console.log(`FAILED: ${msg}`)
+          console.log(`FAILED: ${msg.slice(0, 80)}`)
           failed++
         }
 
         // Save after each page
         saveEnrichmentData(results)
-
         if (i < remaining.length - 1) await delay(PAGE_DELAY_MS)
       }
     } finally {
@@ -378,7 +295,7 @@ async function main(): Promise<void> {
   }
 
   if (dryRun) {
-    console.log("\nDry run complete.")
+    console.log("Dry run complete.")
     return
   }
 
@@ -411,14 +328,9 @@ async function main(): Promise<void> {
         _type: "day",
         dayNumber: d.dayNumber,
         title: d.title,
-        description: d.description,
         meals: d.meals || undefined,
       }))
-      notes.push(`${data.itinerary.length} day itinerary`)
-    }
-    if (tour.gaps.includes("highlights") && data.highlights.length > 0) {
-      patch.highlights = data.highlights
-      notes.push(`${data.highlights.length} highlights`)
+      notes.push(`${data.itinerary.length}-day itinerary`)
     }
 
     if (Object.keys(patch).length > 0) {
