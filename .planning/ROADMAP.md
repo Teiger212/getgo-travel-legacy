@@ -469,43 +469,32 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 ---
 
-## Phase 5: Content Sourcing
+## Phase 5+6: Content Sourcing + Blog Schema Migration
 
-**Rationale:** The site needs more tours and destinations to be credible as a Vietnam-wide travel agency. The user has a content source ready to share. This phase ingests new tour/destination data into Sanity CMS — schema may need extension for new destination types. Placed after product enhancements so the schema is stable, and before blog migration so new content can be referenced in blog posts.
+**Rationale:** Combined phase — content sourcing and blog schema migration are both data/schema work that benefits from a single branch. The original plan assumed a match/merge workflow (Plans 5.2–5.3), but in practice we re-scraped sources, seeded tours directly into Sanity, and built migration scripts for data corrections (e.g., 78 cruises misclassified as tours). Blog schema migration (parent+child pattern) rounds out the content infrastructure.
 
-**Requirements covered:** CONT-01
+**Requirements covered:** CONT-01, INFR-01
 
-**Plans:** 1/3 plans executed
+**Branch:** `feat/phase-5+6`
+
+**Plans:** Updated to reflect actual execution
 
 Plans:
 - [x] 05-01-PLAN.md — Scrape 3 content sources with Firecrawl SDK + Playwright validation (CONT-01)
-- [ ] 05-02-PLAN.md — Generate confidence-scored match candidates + human review of merge rules (CONT-01)
-- [ ] 05-03-PLAN.md — Import content to Sanity with field-level merge, image upload, AI Vietnamese translation (CONT-01)
+- [x] Tour seeding — Scraped tours transformed and pushed to Sanity via `push-scraped-text-to-sanity.ts` (CONT-01)
+- [x] Region audit — 5-script pipeline to verify/fix tour region assignments (CONT-01)
+- [x] Cruise migration (quick-260329-b42) — Delete 78 cruise-as-tours, re-scrape via Jina, LLM-enrich with Gemini Flash, import as proper cruise docs (CONT-01)
+- [ ] Cruise enrichment verification — Spot-check imported cruises for data completeness, fill gaps in Sanity Studio
+- [ ] 06-01-PLAN.md — blogPost schema migration to parent+child pattern (INFR-01)
 
-### Success Criteria
-- New daily tours from indochinatodaytravel.com are live on /tours listing page
-- Existing tours enriched with missing content from vietnamescapetours.com
-- Existing cruises enriched with missing cabin types and photos from vietnamescapetours.com
-- All imported content has English + AI-drafted Vietnamese translations
-- Listing and detail pages render imported content without errors
+### Success Criteria — Content Sourcing (CONT-01)
+- Tours from indochinatodaytravel.com and vietnamescapetours.com are live on /tours listing page
+- 78 misclassified cruise-as-tour products migrated to proper cruise documents with enriched data
+- Cruise schema supports Mekong Delta as a location option
 - Region filtering includes new tours where applicable
-- Import script is idempotent (safe to re-run)
+- Import scripts are idempotent (safe to re-run)
 
----
-
-## Phase 6: Blog Schema Migration
-
-**Rationale:** The `blogPost` schema is the last legacy content type still on the per-locale docs pattern. Migrating to parent+child before blog content volume grows is essential — migration complexity scales linearly with post count. This phase is scoped to the schema migration only; blog infrastructure improvements (categories, reading time, JSON-LD) are deferred to Phase 7 so they don't delay the schema migration or the hero work in Phase 6.
-
-**Requirements covered:** INFR-01
-
-### Plans
-
-#### Plan 6.1 — blogPost Schema Migration (INFR-01)
-Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.) to the parent+child translation pattern used by `cruise`, `tour`, `teamMember`, and `testimonial`. Create `blogPost` parent schema (slug, publishedAt, featuredImage) and `blogPostTranslation` child schema (title, excerpt, body, locale, parent reference). Write a one-time migration script in `scripts/` to transform existing Sanity documents. Update GROQ queries in `queries.ts`, update TypeScript types, update `typeToPath` in the revalidate route handler. Verify blog listing and detail pages render correctly post-migration.
-
-
-### Success Criteria
+### Success Criteria — Blog Schema Migration (INFR-01)
 - All existing blog posts render correctly after migration — no broken detail pages or 404s
 - A content editor can create a new blog post in Sanity using the new parent+child pattern and it appears on the site without developer changes
 - ISR webhook revalidation triggers correctly when a `blogPost` or `blogPostTranslation` document is published

@@ -431,9 +431,8 @@ async function stepEnrich(): Promise<void> {
     process.exit(1)
   }
 
-  const { GoogleGenerativeAI } = await import("@google/generative-ai")
-  const genAI = new GoogleGenerativeAI(apiKey)
-  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
+  const { GoogleGenAI } = await import("@google/genai")
+  const ai = new GoogleGenAI({ apiKey })
 
   // Resume support: load existing enrichments
   let existingEnriched: LLMEnrichedCruise[] = []
@@ -492,13 +491,16 @@ Page content:
 ${truncatedMarkdown}`
 
     try {
-      const result = await model.generateContent({
-        systemInstruction:
-          "You are a data extraction assistant. Extract structured cruise ship data from travel listing pages. Return ONLY valid JSON, no markdown code blocks, no explanation.",
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
+      const result = await ai.models.generateContent({
+        model: "gemini-2.5-flash",
+        config: {
+          systemInstruction:
+            "You are a data extraction assistant. Extract structured cruise ship data from travel listing pages. Return ONLY valid JSON, no markdown code blocks, no explanation.",
+        },
+        contents: prompt,
       })
 
-      const responseText = result.response.text().trim()
+      const responseText = (result.text ?? "").trim()
 
       // Strip markdown code block if present
       const cleanJson = responseText

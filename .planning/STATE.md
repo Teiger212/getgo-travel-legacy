@@ -38,8 +38,7 @@ Plan: 4 of 4
 | 2.3 | UX Fixes + Contact Form + UI Polish | Not Started | 0/? |
 | 3 | Explore / Interactive Map (Complete) | Not Started | 0/3 |
 | 4 | Product Enhancements | Not Started | 0/3 |
-| 5 | Content Sourcing | Not Started | 0/1 |
-| 6 | Blog Schema Migration | Not Started | 0/1 |
+| 5+6 | Content Sourcing + Blog Schema Migration | In Progress | 4/6 |
 | 7 | Homepage Hero + Visual Polish | Not Started | 0/3 |
 | 8 | Blog Infrastructure | Not Started | 0/4 |
 

@@ -18,6 +18,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@google/genai": "^1.47.0",
     "@hookform/resolvers": "^5.2.2",
     "@portabletext/react": "^6.0.3",
     "@sanity/icons": "^3.7.4",
@@ -52,7 +53,6 @@
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.80.0",
     "@biomejs/biome": "2.4.8",
-    "@google/generative-ai": "^0.24.1",
     "@mendable/firecrawl-js": "^4.18.0",
     "@playwright/test": "^1.58.2",
     "@portabletext/types": "^4.0.2",
@@ -63,7 +63,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/sharp": "^0.32.0",
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "^4.1.0",
     "dev-browser": "^0.2.4",
