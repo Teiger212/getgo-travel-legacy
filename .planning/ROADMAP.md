@@ -1,7 +1,7 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
-**Last updated:** 2026-03-24
+**Last updated:** 2026-03-29
 **Granularity:** standard (5-8 phases, 3-5 plans each)
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
@@ -511,28 +511,36 @@ Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.
 
 ## Phase 7: Homepage Hero + Visual Polish
 
-**Rationale:** The Remotion-powered homepage hero video/animation is the highest-impact visual differentiator — it immediately signals "this is not a cheap Vietnamese tour site." Placed late because it's a self-contained creative addition that doesn't block any other feature, requires the most design iteration, and benefits from all other pages being in their final state so the homepage tone can be set last.
+**Rationale:** The watercolor-style animated hero is the highest-impact visual differentiator — it immediately signals "this is not a cheap Vietnamese tour site." GSAP + SVG animation with raster watercolor artwork, replacing the static Sanity hero image. Self-contained creative addition that benefits from all other pages being in final state.
 
 **Requirements covered:** DSGN-05
+**Plans:** 3 plans
 
 ### Plans
 
-#### Plan 7.1 — Remotion Hero Integration (DSGN-05)
-Set up Remotion in the project. Design and build a homepage hero composition showcasing Vietnam landscapes (Ha Long Bay, Hoi An, Sapa, Mekong Delta) — still frames or short clips with animated typography. Export as a video file (WebM + MP4 fallback) using `remotion render`. Embed in the homepage hero section as an `<video autoPlay muted loop playsInline>` with a static image fallback for `prefers-reduced-motion`. Ensure the video doesn't delay LCP — load below the fold or use a poster frame as the initial visible state. Use `/design-shotgun` to generate multiple hero design variants before committing to a direction. Use `/design-consultation` if hero needs a design system pass.
+- [ ] 07-01-PLAN.md — Generate watercolor artwork assets (Gemini image generation)
+- [ ] 07-02-PLAN.md — Build production hero component (artwork skinning + i18n + responsive layout)
+- [ ] 07-03-PLAN.md — Homepage integration + E2E tests + visual verification
 
-#### Plan 7.2 — Hero Performance + Fallback
-Optimize the rendered video for web: WebM under 2MB, MP4 under 3MB. Add `prefers-reduced-motion` detection — show the static hero image instead of video when motion is reduced. Implement a graceful loading state (static image shown until video can play). Verify Core Web Vitals aren't degraded: LCP should remain under 2.5s on a 4G mobile connection. Use `/benchmark` to establish performance baselines before and after hero integration.
+#### Plan 7.1 — Generate Watercolor Artwork Assets (DSGN-05)
+Create generate-hero-assets.ts script using same Gemini API pipeline as generate-map-assets.ts. Generate: full Vietnam watercolor map (WebP, <200KB), 10 landmark vignettes (120x120 WebP), motorbike icon (96x96 PNG with transparency). Style matches existing explore page watercolor assets via shared STYLE_SUFFIX.
 
-#### Plan 7.3 — Final Polish Pass
-End-to-end review of all pages in production-like build. Fix any visual regressions introduced during previous phases. Verify all animations have `prefers-reduced-motion` fallbacks. Spot-check all 5 locales for i18n completeness. Confirm JSON-LD structured data is valid (Google Rich Results Test). Final accessibility audit — keyboard nav, ARIA, contrast ratios on all new components. Use `/design-review` for iterative visual QA with before/after screenshots. Use `/browse` for headless browser verification across breakpoints. Use `/qa` for systematic bug finding. Use `/benchmark` for final performance regression check.
+#### Plan 7.2 — Production Hero Component (DSGN-05)
+Skin hero-route-animation.tsx prototype with watercolor artwork (replace SVG outline with raster map, placeholder circles with vignette images, dot motorbike with icon). Create HeroSection wrapper with responsive layout (split desktop, pinned bg mobile per D-01), i18n tagline/CTA in all 5 locales, search bar stub, proper design tokens (emerald-bay, not teal-700).
+
+#### Plan 7.3 — Homepage Integration + Polish (DSGN-05)
+Replace static Sanity hero in page.tsx with Suspense-wrapped HeroSection. Wrap content below in bg-background div to prevent mobile map bleed-through. Add hero-to-content gradient transition. Extend E2E tests with hero assertions. Visual verification checkpoint.
 
 
 ### Success Criteria
-- The homepage hero video plays automatically on desktop and mobile without user interaction
-- The static hero image is shown immediately (no blank space) before the video loads
-- Selecting `prefers-reduced-motion: reduce` shows the static image — video does not play
-- LCP on the homepage measures under 2.5s on a simulated 4G connection (Lighthouse)
-- Google Rich Results Test returns no errors for structured data on home, cruise detail, and tour detail pages
+- The homepage hero animation plays automatically with watercolor motorbike tracing route across Vietnam
+- Desktop: split layout (map ~38% left, tagline + CTA right)
+- Mobile: pinned dimmed map background with centered text + CTA above fold
+- prefers-reduced-motion: static map with all 10 landmarks visible, no animation
+- CTA "Explore tours" links to /tours
+- Hero tagline translated in all 5 locales (en, vi, zh, ko, ja)
+- E2E tests verify hero SVG, CTA link, and tagline
+- No visual regressions on other pages
 
 ---
 
