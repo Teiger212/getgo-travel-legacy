@@ -21,7 +21,7 @@
 | 4 | 3/4 | In Progress|  |
 | 5 | Content Sourcing | CONT-01 | Not Started |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
-| 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
+| 7 | 2/3 | In Progress|  |
 | 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Not Started |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Not Started |
@@ -514,12 +514,12 @@ Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.
 **Rationale:** The watercolor-style animated hero is the highest-impact visual differentiator — it immediately signals "this is not a cheap Vietnamese tour site." GSAP + SVG animation with raster watercolor artwork, replacing the static Sanity hero image. Self-contained creative addition that benefits from all other pages being in final state.
 
 **Requirements covered:** DSGN-05
-**Plans:** 3 plans
+**Plans:** 2/3 plans executed
 
 ### Plans
 
 - [x] 07-01-PLAN.md — Generate watercolor artwork assets (Gemini image generation)
-- [ ] 07-02-PLAN.md — Build production hero component (artwork skinning + i18n + responsive layout)
+- [x] 07-02-PLAN.md — Build production hero component (artwork skinning + i18n + responsive layout)
 - [ ] 07-03-PLAN.md — Homepage integration + E2E tests + visual verification
 
 #### Plan 7.1 — Generate Watercolor Artwork Assets (DSGN-05)
