@@ -28,6 +28,14 @@
     "viewAllCruises": "View All Cruises",
     "statsHeading": "Our Track Record"
   },
+  "hero": {
+    "tagline": "Fall in love with Vietnam",
+    "subCopy": "Cruises, tours, and curated travel experiences across Vietnam.",
+    "exploreTours": "Explore tours",
+    "searchPlaceholder": "Where do you want to go?",
+    "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
+    "searchButton": "Search"
+  },
   "common": {
     "from": "From",
     "perGuest": "/ guest",

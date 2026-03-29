@@ -28,6 +28,14 @@
     "viewAllCruises": "すべてのクルーズを見る",
     "statsHeading": "私たちの実績"
   },
+  "hero": {
+    "tagline": "ベトナムに恋をする",
+    "subCopy": "ベトナム全土のクルーズ、ツアー、厳選された旅行体験。",
+    "exploreTours": "ツアーを探す",
+    "searchPlaceholder": "どこに行きたいですか？",
+    "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
+    "searchButton": "検索"
+  },
   "common": {
     "from": "料金",
     "perGuest": "/ 1名様",

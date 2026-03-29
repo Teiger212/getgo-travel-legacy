@@ -28,6 +28,14 @@
     "viewAllCruises": "Xem tất cả du thuyền",
     "statsHeading": "Thành tích của chúng tôi"
   },
+  "hero": {
+    "tagline": "Phải lòng Việt Nam",
+    "subCopy": "Du thuyền, tour và trải nghiệm du lịch được tuyển chọn trên khắp Việt Nam.",
+    "exploreTours": "Khám phá tour",
+    "searchPlaceholder": "Bạn muốn đi đâu?",
+    "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
+    "searchButton": "Tìm kiếm"
+  },
   "common": {
     "from": "Từ",
     "perGuest": "/ khách",

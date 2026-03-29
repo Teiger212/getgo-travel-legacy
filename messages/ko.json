@@ -28,6 +28,14 @@
     "viewAllCruises": "전체 크루즈 보기",
     "statsHeading": "우리의 실적"
   },
+  "hero": {
+    "tagline": "베트남과 사랑에 빠지다",
+    "subCopy": "베트남 전역의 크루즈, 투어, 엄선된 여행 체험.",
+    "exploreTours": "투어 탐색",
+    "searchPlaceholder": "어디로 가고 싶으세요?",
+    "searchHint": "'가족 크루즈' 또는 '사파 하이킹'을 검색해 보세요",
+    "searchButton": "검색"
+  },
   "common": {
     "from": "최저",
     "perGuest": "/ 1인",

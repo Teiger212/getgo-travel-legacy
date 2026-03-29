@@ -28,6 +28,14 @@
     "viewAllCruises": "查看所有邮轮",
     "statsHeading": "我们的业绩"
   },
+  "hero": {
+    "tagline": "爱上越南",
+    "subCopy": "游轮、旅游和精选越南旅行体验。",
+    "exploreTours": "探索旅游",
+    "searchPlaceholder": "你想去哪里？",
+    "searchHint": "试试'家庭游轮'或'沙坝徒步'",
+    "searchButton": "搜索"
+  },
   "common": {
     "from": "起价",
     "perGuest": "/ 每人",
