@@ -1,6 +1,5 @@
 "use client"
 
-import { viVNLocale } from "@sanity/locale-vi-vn"
 import { visionTool } from "@sanity/vision"
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
@@ -145,6 +144,5 @@ export default defineConfig({
           ]),
     }),
     visionTool({ defaultApiVersion: "2024-01-01" }),
-    viVNLocale(),
   ],
 })
