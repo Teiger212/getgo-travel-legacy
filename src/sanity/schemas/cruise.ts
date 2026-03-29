@@ -49,6 +49,7 @@ export default defineType({
           { title: "Ha Long Bay", value: "Ha Long Bay" },
           { title: "Lan Ha Bay", value: "Lan Ha Bay" },
           { title: "Bai Tu Long Bay", value: "Bai Tu Long Bay" },
+          { title: "Mekong Delta", value: "Mekong Delta" },
         ],
       },
     }),
