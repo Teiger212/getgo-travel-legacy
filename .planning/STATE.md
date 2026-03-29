@@ -15,9 +15,9 @@ progress:
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
-**Last updated:** 2026-03-28
-**Session:** Code quality refactor (chore/quality-audit branch)
-**Stopped at:** SEO JSON-LD merged, types.ts migration planned (260328-2kf), ready to execute
+**Last updated:** 2026-03-29
+**Session:** Content migration
+**Stopped at:** Completed quick task 260329-b42: cruise migration script built, ready to run pipeline
 
 ---
 
