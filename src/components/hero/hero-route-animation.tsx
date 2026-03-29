@@ -9,16 +9,16 @@ gsap.registerPlugin(MotionPathPlugin)
 
 // 10 landmarks with positions on 812x873 viewBox
 const LANDMARKS = [
-  { name: "Sapa", x: 120, y: 55 },
-  { name: "Ha Giang", x: 185, y: 25 },
-  { name: "Hanoi", x: 210, y: 135 },
-  { name: "Ha Long Bay", x: 290, y: 115 },
-  { name: "Ninh Binh", x: 195, y: 175 },
-  { name: "Phong Nha", x: 210, y: 310 },
-  { name: "Hue", x: 250, y: 355 },
-  { name: "Hoi An", x: 280, y: 395 },
-  { name: "HCMC", x: 235, y: 680 },
-  { name: "Mekong Delta", x: 185, y: 730 },
+  { id: "sapa", name: "Sapa", x: 120, y: 55 },
+  { id: "hagiang", name: "Ha Giang", x: 185, y: 25 },
+  { id: "hanoi", name: "Hanoi", x: 210, y: 135 },
+  { id: "halong", name: "Ha Long Bay", x: 290, y: 115 },
+  { id: "ninhbinh", name: "Ninh Binh", x: 195, y: 175 },
+  { id: "phongnha", name: "Phong Nha", x: 210, y: 310 },
+  { id: "hue", name: "Hue", x: 250, y: 355 },
+  { id: "hoian", name: "Hoi An", x: 280, y: 395 },
+  { id: "hochiminh", name: "HCMC", x: 235, y: 680 },
+  { id: "mekong", name: "Mekong Delta", x: 185, y: 730 },
 ] as const
 
 // Speed multipliers per segment (lower = slower, higher = faster)
@@ -57,21 +57,23 @@ const TOTAL_DURATION = 30 // seconds
 interface HeroRouteAnimationProps {
   className?: string
   showLabels?: boolean
-  showOutline?: boolean
   bgOpacity?: number
+  mapVariant?: "labeled" | "clean"
 }
 
 export function HeroRouteAnimation({
   className,
   showLabels = true,
-  showOutline = true,
   bgOpacity,
+  mapVariant,
 }: HeroRouteAnimationProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const routeRef = useRef<SVGPathElement>(null)
   const trailRef = useRef<SVGPathElement>(null)
   const bikeRef = useRef<SVGGElement>(null)
   const [visibleLandmarks, setVisibleLandmarks] = useState<Set<number>>(new Set())
+
+  const mapSrc = `/images/hero/vietnam-map-${mapVariant ?? "labeled"}.webp`
 
   useGSAP(
     () => {
@@ -221,8 +223,16 @@ export function HeroRouteAnimation({
         role="img"
         aria-label="Animated motorbike route across Vietnam"
       >
-        {/* Map outline */}
-        {showOutline && <VietnamOutline opacity={bgOpacity} />}
+        {/* Watercolor map background */}
+        <image
+          href={mapSrc}
+          x="10"
+          y="-20"
+          width="380"
+          height="880"
+          opacity={bgOpacity ?? 1}
+          preserveAspectRatio="xMidYMid meet"
+        />
 
         {/* Route trail (fading brushstroke effect) */}
         <path
@@ -247,6 +257,15 @@ export function HeroRouteAnimation({
               transition: "opacity 0.4s ease-out",
             }}
           >
+            {/* Landmark vignette */}
+            <image
+              href={`/images/hero/landmarks/${landmark.id}.webp`}
+              x={landmark.x - 20}
+              y={landmark.y - 20}
+              width="40"
+              height="40"
+              opacity="0.85"
+            />
             {/* Dot */}
             <circle
               cx={landmark.x}
@@ -272,9 +291,12 @@ export function HeroRouteAnimation({
                 x={landmark.x + 14}
                 y={landmark.y + 4}
                 fontSize="12"
-                fontFamily="system-ui, sans-serif"
-                fontWeight="600"
+                fontWeight="400"
                 fill="#3d2e1f"
+                style={{
+                  fontFamily:
+                    "var(--font-plus-jakarta-sans), Plus Jakarta Sans, system-ui, sans-serif",
+                }}
               >
                 {landmark.name}
               </text>
@@ -282,35 +304,11 @@ export function HeroRouteAnimation({
           </g>
         ))}
 
-        {/* Motorbike (simple icon placeholder) */}
+        {/* Motorbike icon */}
         <g ref={bikeRef}>
-          {/* Circle body */}
-          <circle r="8" fill="#3d2e1f" stroke="white" strokeWidth="2" />
-          {/* Direction indicator */}
-          <circle r="3" cx="5" fill="#c05a30" />
+          <image href="/images/hero/motorbike.png" width="24" height="24" x="-12" y="-12" />
         </g>
       </svg>
     </div>
-  )
-}
-
-/** Simplified Vietnam outline from @svg-maps/vietnam */
-function VietnamOutline({ opacity }: { opacity?: number }) {
-  // We render all provinces as a single group with light fill
-  // In the final version this will be replaced by watercolor artwork
-  const vietnamMap =
-    typeof window !== "undefined"
-      ? // eslint-disable-next-line @typescript-eslint/no-require-imports
-        require("@svg-maps/vietnam").default
-      : null
-
-  if (!vietnamMap) return null
-
-  return (
-    <g opacity={opacity ?? 0.3}>
-      {vietnamMap.locations.map((loc: { id: string; path: string; name: string }) => (
-        <path key={loc.id} d={loc.path} fill="#b8d4b0" stroke="#8aab82" strokeWidth="0.5" />
-      ))}
-    </g>
   )
 }
