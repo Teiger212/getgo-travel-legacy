@@ -1,9 +1,9 @@
 ---
 phase: 7
 slug: homepage-hero
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: approved
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-29
 ---
 
@@ -38,11 +38,15 @@ created: 2026-03-29
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 07-01-01 | 01 | 1 | DSGN-05 | E2E smoke | `pnpm exec playwright test tests/homepage.spec.ts` | ✅ | ⬜ pending |
-| 07-01-02 | 01 | 1 | DSGN-05 | E2E | `pnpm exec playwright test tests/homepage.spec.ts` | ❌ W0 | ⬜ pending |
-| 07-01-03 | 01 | 1 | DSGN-05 | E2E | `pnpm exec playwright test tests/homepage.spec.ts` | ❌ W0 | ⬜ pending |
-| 07-02-01 | 02 | 2 | DSGN-05 | type-check | `pnpm exec tsc --noEmit` | ✅ | ⬜ pending |
-| 07-03-01 | 03 | 3 | DSGN-05 | E2E | `pnpm exec playwright test tests/homepage.spec.ts` | ❌ W0 | ⬜ pending |
+| 07-01-01 | 01 | 1 | DSGN-05 | type-check | `pnpm exec tsc --noEmit && pnpm exec biome check --write` | ✅ | ⬜ pending |
+| 07-01-02 | 01 | 1 | DSGN-05 | file-check | `ls public/images/hero/*.webp \| wc -l` | ✅ | ⬜ pending |
+| 07-01-03 | 01 | 1 | DSGN-05 | checkpoint | human-verify (artwork visual review) | ✅ | ⬜ pending |
+| 07-02-01 | 02 | 2 | DSGN-05 | type-check | `pnpm exec tsc --noEmit && pnpm exec biome check --write` | ✅ | ⬜ pending |
+| 07-02-02 | 02 | 2 | DSGN-05 | type+json | `pnpm exec tsc --noEmit && node -e "JSON.parse(...)"` | ✅ | ⬜ pending |
+| 07-03-01 | 03 | 3 | DSGN-05 | type-check | `pnpm exec tsc --noEmit && pnpm exec biome check --write` | ✅ | ⬜ pending |
+| 07-03-02 | 03 | 3 | DSGN-05 | E2E | `pnpm exec playwright test e2e/homepage.spec.ts` | ✅ (created in task) | ⬜ pending |
+| 07-03-03 | 03 | 3 | DSGN-05 | file-check | `test ! -f src/app/prototype/` | ✅ | ⬜ pending |
+| 07-03-04 | 03 | 3 | DSGN-05 | checkpoint | human-verify (visual verification) | ✅ | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -50,11 +54,11 @@ created: 2026-03-29
 
 ## Wave 0 Requirements
 
-- [ ] Add hero-specific E2E tests to `tests/homepage.spec.ts`:
-  - SVG animation element present on homepage
-  - CTA link points to /tours
-  - Hero heading text contains expected tagline
-- [ ] Existing Playwright infrastructure covers all other phase requirements
+No Wave 0 pre-created test files required. Waves 1-2 use `tsc --noEmit` + `biome check` for automated verification. E2E tests are created in Plan 07-03 Task 2 (`e2e/homepage.spec.ts`) and run in the same wave. Existing Playwright infrastructure (`playwright.config.ts` with webServer) covers test execution.
+
+- [x] Existing Playwright infrastructure covers all phase requirements
+- [x] `tsc --noEmit` provides type-level verification for Waves 1-2
+- [x] `biome check --write` provides lint verification for all waves
 
 ---
 
@@ -77,4 +81,4 @@ created: 2026-03-29
 - [ ] Feedback latency < 30s
 - [ ] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-03-29
