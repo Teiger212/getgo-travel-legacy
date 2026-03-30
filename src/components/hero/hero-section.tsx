@@ -66,7 +66,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
               {resolvedHeadline}
             </h1>
-            <p className="mt-6 ml-16 max-w-md text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 ml-16 text-lg leading-relaxed text-muted-foreground">
               {resolvedSubheadline}
             </p>
           </div>
@@ -90,7 +90,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           </div>
 
           {/* Quick-link buttons — evenly spaced to match search bar width */}
-          <div className="ml-6 flex max-w-lg justify-between">
+          <div className="ml-6 mt-2 flex max-w-lg justify-between">
             <Button
               variant="outline"
               size="lg"
