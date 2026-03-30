@@ -88,38 +88,33 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             <p className="mt-2 ml-5 text-xs text-muted-foreground">{t("searchHint")}</p>
           </div>
 
-          {/* Quick-link buttons — aligned with search bar */}
-          <div className="mt-8 ml-4 flex max-w-lg gap-3">
-            <Button
-              variant="outline"
-              asChild
-              className="min-h-[44px] flex-1 bg-white/60 hover:bg-white/90"
+          {/* Quick-link navigation — editorial text links */}
+          <div className="mt-14 ml-4 flex max-w-lg gap-8">
+            <Link
+              href="/tours"
+              data-testid="hero-cta"
+              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
             >
-              <Link href="/tours" data-testid="hero-cta">
-                <Compass className="mr-2 size-4" />
-                {t("quickTours")}
-              </Link>
-            </Button>
-            <Button
-              variant="outline"
-              asChild
-              className="min-h-[44px] flex-1 bg-white/60 hover:bg-white/90"
+              <Compass className="size-4 text-emerald-bay" />
+              {t("quickTours")}
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
+            <Link
+              href="/cruises"
+              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
             >
-              <Link href="/cruises">
-                <Ship className="mr-2 size-4" />
-                {t("quickCruises")}
-              </Link>
-            </Button>
-            <Button
-              variant="outline"
-              asChild
-              className="min-h-[44px] flex-1 bg-white/60 hover:bg-white/90"
+              <Ship className="size-4 text-emerald-bay" />
+              {t("quickCruises")}
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
+            <Link
+              href="/explore"
+              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
             >
-              <Link href="/explore">
-                <MapIcon className="mr-2 size-4" />
-                {t("quickMap")}
-              </Link>
-            </Button>
+              <MapIcon className="size-4 text-emerald-bay" />
+              {t("quickMap")}
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
           </div>
         </div>
       </div>
