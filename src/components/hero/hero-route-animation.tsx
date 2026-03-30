@@ -331,38 +331,18 @@ export function HeroRouteAnimation({
         {/* Invisible route for MotionPath to follow */}
         <path ref={routeRef} d={ROUTE_PATH} fill="none" stroke="none" />
 
-        {/* Landmark markers */}
-        {landmarks.map((landmark, i) => (
-          <g
-            key={landmark.id}
-            opacity={devMode ? 1 : visibleLandmarks.has(i) ? 1 : 0}
-            style={{
-              transition: devMode ? "none" : "opacity 0.4s ease-out",
-              cursor: devMode ? "grab" : "default",
-            }}
-            onMouseDown={() => handleMouseDown(i)}
-          >
-            {/* Dot */}
-            <circle
-              cx={landmark.x}
-              cy={landmark.y}
-              r={devMode ? 8 : 6}
-              fill={dragging === i ? "#ff4444" : "#c05a30"}
-              stroke="white"
-              strokeWidth="2"
-            />
-            {/* Pulse ring */}
-            <circle
-              cx={landmark.x}
-              cy={landmark.y}
-              r={devMode ? 14 : 10}
-              fill="none"
-              stroke="#c05a30"
-              strokeWidth="1"
-              opacity="0.4"
-            />
-            {/* Dev mode: show name + coords */}
-            {devMode && (
+        {/* Landmark markers — dev mode only */}
+        {devMode &&
+          landmarks.map((landmark, i) => (
+            <g key={landmark.id} style={{ cursor: "grab" }} onMouseDown={() => handleMouseDown(i)}>
+              <circle
+                cx={landmark.x}
+                cy={landmark.y}
+                r={8}
+                fill={dragging === i ? "#ff4444" : "#c05a30"}
+                stroke="white"
+                strokeWidth="2"
+              />
               <text
                 x={landmark.x + 16}
                 y={landmark.y + 5}
@@ -373,9 +353,8 @@ export function HeroRouteAnimation({
               >
                 {landmark.name} ({landmark.x},{landmark.y})
               </text>
-            )}
-          </g>
-        ))}
+            </g>
+          ))}
 
         {/* Motorbike sprite — swaps image based on heading angle */}
         <g ref={bikeRef}>

@@ -18,7 +18,8 @@ import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 // Pages with dark full-bleed heroes get transparent header
-const TRANSPARENT_PATHS = ["/", "/en", "/vi", "/zh", "/ko", "/ja"]
+// Homepage removed — new hero uses light map background
+const TRANSPARENT_PATHS: string[] = []
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -58,9 +59,9 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 right-0 left-0 z-50 transition-[background-color,box-shadow] duration-300",
+        "fixed top-0 right-0 left-0 z-50 shadow-sm transition-[background-color,box-shadow] duration-300",
         scrolled
-          ? "bg-background/95 shadow-sm backdrop-blur-sm"
+          ? "bg-background/95 backdrop-blur-sm"
           : variant === "transparent"
             ? "bg-transparent"
             : "bg-background",

@@ -1,10 +1,9 @@
 import { ShieldCheck, Star } from "lucide-react"
 import type { Metadata } from "next"
-import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { FadeIn } from "@/components/animations/fade-in"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
+import { HeroSection } from "@/components/hero/hero-section"
 import { CtaSection } from "@/components/shared/cta-section"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { SectionHeader } from "@/components/shared/section-header"
@@ -27,9 +26,7 @@ import {
   generateOrganizationJsonLd,
   generateWebSiteJsonLd,
 } from "@/lib/structured-data"
-import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
 import {
   FEATURED_CRUISES_QUERY,
   FEATURED_TESTIMONIALS_QUERY,
@@ -133,48 +130,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       />
 
       {/* Hero Section */}
-      <section className="relative flex min-h-screen items-center justify-center px-4">
-        <Image
-          src={
-            siteSettings?.heroImage
-              ? urlFor(siteSettings.heroImage)
-                  .width(1920)
-                  .height(1080)
-                  .auto("format")
-                  .quality(80)
-                  .url()
-              : "/images/hero-fallback.jpg"
-          }
-          alt={siteSettings?.heroImage?.alt || t("heroImageAlt")}
-          fill
-          className="object-cover"
-          priority
-          sizes="100vw"
-          {...(siteSettings?.heroLqip
-            ? { placeholder: "blur" as const, blurDataURL: siteSettings.heroLqip as string }
-            : {})}
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60"
-          aria-hidden="true"
-        />
-        <FadeIn direction="up" delay={0.3} className="relative z-10 mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl font-extrabold leading-snug tracking-tight text-white sm:text-5xl md:text-6xl drop-shadow-lg">
-            {siteSettings?.heroHeadline || t("heroHeadlineFallback")}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl drop-shadow-md">
-            {siteSettings?.heroSubheadline || t("heroSubheadlineFallback")}
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button size="lg" asChild className="w-full sm:w-auto">
-              <Link href="/cruises">{t("exploreCruises")}</Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
-              <Link href="/about">{t("watchOurStory")}</Link>
-            </Button>
-          </div>
-        </FadeIn>
-      </section>
+      <HeroSection
+        headline={siteSettings?.heroHeadline || undefined}
+        subheadline={siteSettings?.heroSubheadline || undefined}
+      />
 
       {/* Featured Cruises */}
       <section className="py-20 sm:py-32">

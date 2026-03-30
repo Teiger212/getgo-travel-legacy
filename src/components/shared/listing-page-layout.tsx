@@ -24,7 +24,7 @@ export function ListingPageLayout({
   headerClassName,
 }: ListingPageLayoutProps) {
   return (
-    <main className={cn("py-16 sm:py-20", className)}>
+    <main className={cn("py-6 sm:py-9", className)}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbs} locale={locale} />
 
