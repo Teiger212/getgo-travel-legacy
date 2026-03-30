@@ -6,34 +6,20 @@ import { Suspense } from "react"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { HeroSection } from "@/components/hero/hero-section"
 import { CtaSection } from "@/components/shared/cta-section"
-import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { SectionHeader } from "@/components/shared/section-header"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
-import {
-  fallbackFeaturedCruises,
-  fallbackStats,
-  fallbackTestimonials,
-  fallbackUsps,
-} from "@/data/fallback-home"
-import { Link } from "@/i18n/navigation"
-import { getBestForLabels } from "@/lib/best-for-labels"
+import { fallbackStats, fallbackTestimonials, fallbackUsps } from "@/data/fallback-home"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
-import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import {
   buildJsonLdGraph,
   generateOrganizationJsonLd,
   generateWebSiteJsonLd,
 } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import {
-  FEATURED_CRUISES_QUERY,
-  FEATURED_TESTIMONIALS_QUERY,
-  SITE_SETTINGS_QUERY,
-} from "@/sanity/lib/queries"
-import type { SanityCruise, SanitySiteSettings, SanityTestimonial } from "@/sanity/types"
+import { FEATURED_TESTIMONIALS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
+import type { SanitySiteSettings, SanityTestimonial } from "@/sanity/types"
 
 export async function generateMetadata({
   params,
@@ -82,14 +68,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
 
   const t = await getTranslations("home")
-  const tc = await getTranslations("common")
 
-  const [sanityFeaturedCruises, sanityTestimonials, siteSettings] = await Promise.all([
-    sanityFetch<SanityCruise[]>({
-      query: FEATURED_CRUISES_QUERY,
-      params: { language: locale },
-      tags: ["cruise"],
-    }),
+  const [sanityTestimonials, siteSettings] = await Promise.all([
     sanityFetch<SanityTestimonial[]>({
       query: FEATURED_TESTIMONIALS_QUERY,
       params: { language: locale },
@@ -102,18 +82,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     }),
   ])
 
-  const featuredCruises =
-    (sanityFeaturedCruises ?? []).length > 0 ? sanityFeaturedCruises! : fallbackFeaturedCruises
   const testimonials =
     (sanityTestimonials ?? []).length > 0 ? sanityTestimonials! : fallbackTestimonials
   const usps = siteSettings?.usps?.length ? siteSettings.usps : fallbackUsps
   const stats = siteSettings?.stats?.length ? siteSettings.stats : fallbackStats
-
-  const bestForLabels = getBestForLabels(tc)
-
-  const featuredCruiseCards: ProductCardData[] = featuredCruises.map((cruise) =>
-    mapCruiseToCard(cruise as SanityCruise, { imageWidth: 600, imageHeight: 450 }),
-  )
 
   return (
     <main className="-mt-16">
@@ -163,35 +135,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Content sections with solid background to prevent mobile map bleed-through */}
       <div className="relative z-10 bg-background">
-        {/* Featured Cruises */}
-        <section className="py-20 sm:py-32">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHeader
-              title={t("popularCruisesTitle")}
-              subtitle={t("popularCruisesDescription")}
-              centered
-            />
-            <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {featuredCruiseCards.map((cruise) => (
-                <StaggerItem key={cruise.slug}>
-                  <ProductCard
-                    item={cruise}
-                    href="/cruises"
-                    fromLabel={tc("from")}
-                    perGuestLabel={tc("perGuest")}
-                    bestForLabels={bestForLabels}
-                  />
-                </StaggerItem>
-              ))}
-            </StaggerChildren>
-            <div className="mt-14 text-center">
-              <Button variant="outline" asChild>
-                <Link href="/cruises">{t("viewAllCruises")}</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-
         {/* Why Choose Us */}
         <section className="bg-neutral-50 py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
