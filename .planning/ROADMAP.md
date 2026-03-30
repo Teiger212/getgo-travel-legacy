@@ -1,7 +1,7 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
-**Last updated:** 2026-03-24
+**Last updated:** 2026-03-25
 **Granularity:** standard (5-8 phases, 3-5 plans each)
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
@@ -19,7 +19,7 @@
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
 | 3 | 1/2 | In Progress|  |
 | 4 | 3/4 | In Progress|  |
-| 5 | Content Sourcing | CONT-01 | Not Started |
+| 5 | 1/3 | In Progress|  |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
 | 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
@@ -469,39 +469,32 @@ Define a `bestFor` field (array of predefined string options) on both `tourTrans
 
 ---
 
-## Phase 5: Content Sourcing
+## Phase 5+6: Content Sourcing + Blog Schema Migration
 
-**Rationale:** The site needs more tours and destinations to be credible as a Vietnam-wide travel agency. The user has a content source ready to share. This phase ingests new tour/destination data into Sanity CMS — schema may need extension for new destination types. Placed after product enhancements so the schema is stable, and before blog migration so new content can be referenced in blog posts.
+**Rationale:** Combined phase — content sourcing and blog schema migration are both data/schema work that benefits from a single branch. The original plan assumed a match/merge workflow (Plans 5.2–5.3), but in practice we re-scraped sources, seeded tours directly into Sanity, and built migration scripts for data corrections (e.g., 78 cruises misclassified as tours). Blog schema migration (parent+child pattern) rounds out the content infrastructure.
 
-**Requirements covered:** CONT-01
+**Requirements covered:** CONT-01, INFR-01
 
-### Plans
+**Branch:** `feat/phase-5+6`
 
-#### Plan 5.1 — Content Source Integration (CONT-01)
-Details TBD — user will provide the content source. This plan covers: evaluating the source format, mapping fields to existing Sanity schemas (or extending schemas if needed), writing an import script, validating imported content across all 5 locales, and verifying the site renders new tours/destinations correctly.
+**Plans:** Updated to reflect actual execution
 
+Plans:
+- [x] 05-01-PLAN.md — Scrape 3 content sources with Firecrawl SDK + Playwright validation (CONT-01)
+- [x] Tour seeding — Scraped tours transformed and pushed to Sanity via `push-scraped-text-to-sanity.ts` (CONT-01)
+- [x] Region audit — 5-script pipeline to verify/fix tour region assignments (CONT-01)
+- [x] Cruise migration (quick-260329-b42) — Delete 78 cruise-as-tours, re-scrape via Jina, LLM-enrich with Gemini Flash, import as proper cruise docs (CONT-01)
+- [ ] Cruise enrichment verification — Spot-check imported cruises for data completeness, fill gaps in Sanity Studio
+- [ ] 06-01-PLAN.md — blogPost schema migration to parent+child pattern (INFR-01)
 
-### Success Criteria
-- New tours/destinations from the provided source are live on the site
-- All imported content has correct locale variants (at minimum English)
-- Listing and detail pages render imported content without errors
-- Region filtering includes new destinations where applicable
+### Success Criteria — Content Sourcing (CONT-01)
+- Tours from indochinatodaytravel.com and vietnamescapetours.com are live on /tours listing page
+- 78 misclassified cruise-as-tour products migrated to proper cruise documents with enriched data
+- Cruise schema supports Mekong Delta as a location option
+- Region filtering includes new tours where applicable
+- Import scripts are idempotent (safe to re-run)
 
----
-
-## Phase 6: Blog Schema Migration
-
-**Rationale:** The `blogPost` schema is the last legacy content type still on the per-locale docs pattern. Migrating to parent+child before blog content volume grows is essential — migration complexity scales linearly with post count. This phase is scoped to the schema migration only; blog infrastructure improvements (categories, reading time, JSON-LD) are deferred to Phase 7 so they don't delay the schema migration or the hero work in Phase 6.
-
-**Requirements covered:** INFR-01
-
-### Plans
-
-#### Plan 6.1 — blogPost Schema Migration (INFR-01)
-Migrate `blogPost` from per-locale documents (`blogPost_en`, `blogPost_vi`, etc.) to the parent+child translation pattern used by `cruise`, `tour`, `teamMember`, and `testimonial`. Create `blogPost` parent schema (slug, publishedAt, featuredImage) and `blogPostTranslation` child schema (title, excerpt, body, locale, parent reference). Write a one-time migration script in `scripts/` to transform existing Sanity documents. Update GROQ queries in `queries.ts`, update TypeScript types, update `typeToPath` in the revalidate route handler. Verify blog listing and detail pages render correctly post-migration.
-
-
-### Success Criteria
+### Success Criteria — Blog Schema Migration (INFR-01)
 - All existing blog posts render correctly after migration — no broken detail pages or 404s
 - A content editor can create a new blog post in Sanity using the new parent+child pattern and it appears on the site without developer changes
 - ISR webhook revalidation triggers correctly when a `blogPost` or `blogPostTranslation` document is published
@@ -592,7 +585,7 @@ Add `readingTime` computed field (word count / 200, rounded) — computed at que
 | PROD-01 | 4 | 4.1 |
 | PROD-02 | 4 | 4.2 |
 | PROD-03 | 4 | 4.3 |
-| CONT-01 | 5 | 5.1 |
+| CONT-01 | 5 | 05-01, 05-02, 05-03 |
 | INFR-01 | 6 | 6.1 |
 | DSGN-05 | 7 | 7.1 |
 
@@ -625,25 +618,47 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 9: Page Polish: Homepage
 
-**Rationale:** The homepage is the highest-traffic entry point. After functional phases are complete, this pass focuses on making it visually distinctive — hero section, featured sections, testimonials, stats, CTAs. UX, visual design, code quality, and performance.
+**Rationale:** The homepage is the highest-traffic entry point. The watercolor hero is distinctive but the sections below (USPs, testimonials, stats, CTA) follow a generic SaaS stripe pattern. This pass carries the editorial warmth of the hero into the content sections and sharpens the conversion funnel.
 
 **Pages:** `/`
-**Scope:** Visual/UX polish, code quality, component optimization, animation refinement, responsive fine-tuning
+**Scope:** Visual/UX polish, section rhythm, trust signal placement, CTA alignment, responsive fine-tuning
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
 
-**Plans:** 3/4 plans executed
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate page flow, hierarchy, emotional resonance
+2. `/impeccable:bolder` — break visual monotony in content sections below hero
+3. `/impeccable:clarify` — align CTAs (hero → content → bottom), sharpen copy
+4. `/impeccable:polish` — spacing rhythm, alignment, section transitions
+5. `/impeccable:adapt` — mobile responsiveness, touch targets, sticky CTA behavior
+
+**Key critique findings (from phase 7 session):**
+- Content sections below hero are visually monotonous (alternating white/gray stripes)
+- Stats section feels disconnected (floating numbers, no narrative context)
+- Trust signals (USPs) should appear higher — before product browsing
+- Hero-to-content warmth doesn't carry through
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
 
 ---
 
 ## Phase 10: Page Polish: Cruises
 
-**Rationale:** Cruise listing and detail pages are the primary conversion path. Polish the filter UX, image gallery, itinerary accordion, sidebar, and booking flow stub.
+**Rationale:** Cruise listing and detail pages are the primary conversion path. Polish the filter UX, image gallery, itinerary accordion, sidebar, and booking flow stub. Focus on comparison confidence — users need to quickly distinguish between similar cruises.
 
 **Pages:** `/cruises`, `/cruises/[slug]`
-**Scope:** Visual/UX polish, code quality, filter interactions, gallery experience, pricing presentation
+**Scope:** Visual/UX polish, filter interactions, gallery experience, pricing presentation, comparison clarity
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate listing comparison UX, detail page hierarchy
+2. `/impeccable:clarify` — pricing clarity, inclusion/exclusion wording, cabin descriptions
+3. `/impeccable:animate` — gallery transitions, filter state changes, accordion reveals
+4. `/impeccable:adapt` — mobile gallery, filter sheet, booking stub responsive
+5. `/impeccable:polish` — card differentiation, image quality, spacing consistency
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -651,12 +666,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 11: Page Polish: Tours
 
-**Rationale:** Tours listing and detail pages mirror cruises as a conversion path. Polish the grid layout, detail page highlights, includes/excludes, pricing, and region filtering.
+**Rationale:** Tours listing and detail pages mirror cruises as a conversion path. Polish the grid layout, detail page highlights, includes/excludes, pricing, and region filtering. Tours have more diversity (multi-day, multi-region) so the grid needs stronger visual differentiation.
 
 **Pages:** `/tours`, `/tours/[slug]`
-**Scope:** Visual/UX polish, code quality, grid layout, detail typography, pricing clarity
+**Scope:** Visual/UX polish, grid layout, detail typography, pricing clarity, region filter UX
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate grid scannability, detail page flow
+2. `/impeccable:clarify` — tour type labels, duration/pricing, bestFor tags
+3. `/impeccable:adapt` — grid responsive breakpoints, filter sheet, pagination
+4. `/impeccable:polish` — card variety, highlight presentation, spacing
+5. `/impeccable:harden` — empty state for filtered results, long tour names, CJK text overflow
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -664,12 +687,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 12: Page Polish: Explore
 
-**Rationale:** The explore page is the discovery entry point. Polish map interactions, carousel, region drill-down, and transitions. **Note:** TBD whether explore stays as standalone page or gets ported into homepage — revisit scope when this phase starts.
+**Rationale:** The explore page is the discovery entry point with the interactive Vietnam map. Polish map interactions, carousel, region drill-down, and transitions. TBD whether explore stays standalone or merges into homepage.
 
 **Pages:** `/explore` (may merge into homepage — TBD)
-**Scope:** Visual/UX polish, code quality, map interactions, carousel refinement, responsive behavior
+**Scope:** Visual/UX polish, map interactions, carousel refinement, responsive behavior
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate map discoverability, region drill-down flow
+2. `/impeccable:animate` — map hover/select transitions, region reveal, carousel snap
+3. `/impeccable:adapt` — mobile carousel, map touch interactions, orientation handling
+4. `/impeccable:bolder` — make the map feel more like an invitation to explore, less like a utility
+5. `/impeccable:polish` — region card consistency, spacing, transition smoothness
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -677,12 +708,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 13: Page Polish: Blog
 
-**Rationale:** Blog listing and detail pages drive organic traffic. Polish card layout, article typography, reading experience, and related content.
+**Rationale:** Blog listing and detail pages drive organic SEO traffic. Polish card layout, article typography, reading experience, and related content. The reading experience should feel editorial — like a travel magazine, not a generic blog template.
 
 **Pages:** `/blog`, `/blog/[slug]`
-**Scope:** Visual/UX polish, code quality, reading experience, typography, content presentation
+**Scope:** Visual/UX polish, reading experience, typography, content presentation, related articles
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate reading experience, article typography, content hierarchy
+2. `/impeccable:clarify` — article metadata, author attribution, reading time presentation
+3. `/impeccable:bolder` — elevate from generic blog to editorial travel magazine feel
+4. `/impeccable:adapt` — reading experience on mobile, image sizing, line length
+5. `/impeccable:polish` — typography refinement, image placement, related content section
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -690,12 +729,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 14: Page Polish: About
 
-**Rationale:** About page builds trust. Polish team section, story narrative, stats presentation, and trust signals.
+**Rationale:** About page is the trust-building page — "meet the team behind the recommendations." Polish team section, story narrative, and trust signals. Should feel personal and authentic, not corporate.
 
 **Pages:** `/about`
-**Scope:** Visual/UX polish, code quality, brand storytelling, team presentation
+**Scope:** Visual/UX polish, brand storytelling, team presentation, trust signals
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate storytelling flow, emotional resonance, trust building
+2. `/impeccable:clarify` — team bios, company story copy, CTA wording
+3. `/impeccable:bolder` — make team section feel personal (not stock photo grid)
+4. `/impeccable:polish` — section flow, image treatment, spacing
+5. `/impeccable:colorize` — warm tones for storytelling sections, visual differentiation
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -703,12 +750,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 15: Page Polish: Contact
 
-**Rationale:** Contact page is the final conversion step. Polish form UX, validation states, API integration (Resend), success/error handling, and accessibility.
+**Rationale:** Contact page is the final conversion step — where browsing becomes action. Polish form UX, validation states, success/error handling. Should feel low-pressure and approachable, not like a corporate inquiry form.
 
 **Pages:** `/contact`
-**Scope:** Visual/UX polish, code quality, form interactions, API error handling, loading states
+**Scope:** Visual/UX polish, form interactions, validation UX, loading/success/error states
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate form approachability, field clarity, conversion friction
+2. `/impeccable:clarify` — field labels, placeholder text, error messages, success copy
+3. `/impeccable:harden` — validation edge cases, API error handling, i18n form labels
+4. `/impeccable:delight` — success state celebration, confirmation messaging
+5. `/impeccable:polish` — form spacing, field sizing, button placement, mobile keyboard handling
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 

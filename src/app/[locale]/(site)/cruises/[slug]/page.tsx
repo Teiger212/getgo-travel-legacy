@@ -278,7 +278,7 @@ export default async function CruiseDetailPage({
                   {cruise.itinerary.map((day, dayIndex) => (
                     <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
                       <AccordionTrigger className="text-base font-medium">
-                        {day.dayTitle}
+                        {day.title}
                       </AccordionTrigger>
                       <AccordionContent>
                         <ul className="space-y-3 text-muted-foreground">
@@ -299,12 +299,12 @@ export default async function CruiseDetailPage({
             )}
 
             {/* Inclusions / Exclusions — per D-02 */}
-            {cruise.inclusions?.length || cruise.exclusions?.length ? (
+            {cruise.includes?.length || cruise.excludes?.length ? (
               <>
                 <FadeIn direction="up">
                   <InclusionsExclusions
-                    includes={cruise.inclusions ?? undefined}
-                    excludes={cruise.exclusions ?? undefined}
+                    includes={cruise.includes ?? undefined}
+                    excludes={cruise.excludes ?? undefined}
                     includesLabel={t("whatsIncluded")}
                     excludesLabel={t("whatsNotIncluded")}
                   />

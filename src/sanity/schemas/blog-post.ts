@@ -1,16 +1,16 @@
 import { defineField, defineType } from "sanity"
-import { languageField } from "./fields/language"
 
 export default defineType({
   name: "blogPost",
   title: "Blog Post",
   type: "document",
   fields: [
-    languageField,
     defineField({
-      name: "title",
-      title: "Title",
+      name: "internalName",
+      title: "Internal Name",
       type: "string",
+      description:
+        "For Studio identification only — not shown on the site. Translations have the localized post title.",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -18,15 +18,14 @@ export default defineType({
       title: "Slug",
       type: "slug",
       options: {
-        source: "title",
+        source: "internalName",
         isUnique: async (slug, context) => {
           const { document, getClient } = context
           const client = getClient({ apiVersion: "2024-01-01" })
           const id = document?._id.replace(/^drafts\./, "")
-          const language = document?.language || "en"
           const count = await client.fetch(
-            `count(*[_type == "blogPost" && slug.current == $slug && language == $language && !(_id in [$id, $draftId])])`,
-            { slug, language, id, draftId: `drafts.${id}` },
+            `count(*[_type == "blogPost" && slug.current == $slug && !(_id in [$id, $draftId])])`,
+            { slug, id, draftId: `drafts.${id}` },
           )
           return count === 0
         },
@@ -34,10 +33,47 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "excerpt",
-      title: "Excerpt",
-      type: "text",
-      rows: 3,
+      name: "author",
+      title: "Author",
+      type: "reference",
+      to: [{ type: "blogAuthor" }],
+    }),
+    defineField({
+      name: "category",
+      title: "Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "Travel Tips", value: "travel-tips" },
+          { title: "Destination Guides", value: "destination-guides" },
+          { title: "Cruise Reviews", value: "cruise-reviews" },
+          { title: "Culture & History", value: "culture-history" },
+          { title: "Food & Drink", value: "food-drink" },
+          { title: "Planning & Logistics", value: "planning-logistics" },
+        ],
+      },
+    }),
+    defineField({
+      name: "publishedAt",
+      title: "Published At",
+      type: "datetime",
+    }),
+    defineField({
+      name: "featured",
+      title: "Featured",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
+      name: "relatedProducts",
+      title: "Related Products",
+      type: "array",
+      of: [
+        {
+          type: "reference",
+          to: [{ type: "tour" }, { type: "cruise" }],
+        },
+      ],
     }),
     defineField({
       name: "featuredImage",
@@ -46,70 +82,17 @@ export default defineType({
       options: { hotspot: true },
       fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
     }),
-    defineField({
-      name: "publishedAt",
-      title: "Published At",
-      type: "datetime",
-    }),
-    defineField({
-      name: "readTime",
-      title: "Read Time",
-      type: "string",
-      description: 'e.g. "8 min read"',
-    }),
-    defineField({
-      name: "category",
-      title: "Category",
-      type: "string",
-      options: {
-        list: [
-          { title: "Travel Tips", value: "Travel Tips" },
-          { title: "Guides", value: "Guides" },
-          { title: "News", value: "News" },
-          { title: "Culture", value: "Culture" },
-        ],
-      },
-    }),
-    defineField({
-      name: "body",
-      title: "Body",
-      type: "blockContent",
-    }),
-    defineField({
-      name: "author",
-      title: "Author",
-      type: "reference",
-      to: [{ type: "teamMember" }],
-    }),
-    defineField({
-      name: "seo",
-      title: "SEO",
-      type: "object",
-      fields: [
-        defineField({
-          name: "metaTitle",
-          title: "Meta Title",
-          type: "string",
-        }),
-        defineField({
-          name: "metaDescription",
-          title: "Meta Description",
-          type: "text",
-        }),
-      ],
-    }),
   ],
   preview: {
     select: {
-      title: "title",
+      title: "internalName",
       subtitle: "category",
       media: "featuredImage",
-      language: "language",
     },
-    prepare({ title, subtitle, media, language }) {
+    prepare({ title, subtitle, media }) {
       return {
-        title,
-        subtitle: `${language?.toUpperCase() || "EN"} — ${subtitle || ""}`,
+        title: title || "(untitled)",
+        subtitle: subtitle || "",
         media,
       }
     },

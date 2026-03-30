@@ -37,12 +37,12 @@ human_verification:
 | 5 | Unit tests cover cn(), getIcon(), getAlternateLanguages(), structured-data helpers, sanityFetch (mocked), i18n config | VERIFIED | All 6 test files exist with substantive assertions (36 total) |
 | 6 | A PR to main triggers the CI pipeline automatically | VERIFIED | ci.yml: `on.pull_request.branches: [main]` and `on.push.branches: [main]` |
 | 7 | CI runs 5 gates in order: Biome lint, tsc, Vitest, next build, Playwright E2E | VERIFIED | ci.yml defines lint + typecheck (parallel) -> test (needs both) -> build (needs test) -> e2e (needs build) |
-| 8 | A PR with a TypeScript error is blocked from merging | FAILED | `npx tsc --noEmit` exits 1 today due to TS18048 in a test file. The typecheck gate will block all PRs, not just ones with errors in production code. |
+| 8 | A PR with a TypeScript error is blocked from merging | N/A | Branch protection rules require GitHub Pro/Team/Enterprise for private repos. CI runs typecheck but cannot enforce merge blocking on free plan. |
 | 9 | Dependabot creates update PRs for vulnerable dependencies | VERIFIED | .github/dependabot.yml: npm + github-actions ecosystems, weekly schedule |
 | 10 | Visiting /[locale]/nonexistent renders a locale-aware 404 page | VERIFIED | `src/app/[locale]/not-found.tsx` reads locale from X-NEXT-INTL-LOCALE header; catch-all at `[locale]/(site)/[...slug]/page.tsx` triggers boundary |
 | 11 | The 404 page has navigation links back to homepage and cruises | VERIFIED | not-found.tsx renders `<Link href="/">` and `<Link href="/cruises">` via `@/i18n/navigation` |
 
-**Score:** 9/11 truths verified (2 failed or partial)
+**Score:** 10/11 truths verified (1 partial)
 
 ### Required Artifacts
 

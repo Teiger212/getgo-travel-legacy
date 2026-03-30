@@ -46,7 +46,7 @@ export function ProductCard({
 }: ProductCardProps) {
   return (
     <Link href={`${href}/${item.slug}`} className="group block h-full">
-      <Card className="h-full overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
+      <Card className="flex h-full flex-col overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
             src={item.imageUrl}
@@ -69,7 +69,7 @@ export function ProductCard({
               <Clock className="size-3.5" />
               {item.duration}
             </span>
-            {item.rating != null && (
+            {item.rating != null && item.rating > 0 && (
               <span className="flex items-center gap-1">
                 <Star className="size-3.5 fill-golden-hour text-golden-hour" />
                 {item.rating}
@@ -85,9 +85,9 @@ export function ProductCard({
             {meta}
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-1 flex-col">
           {item.highlights && item.highlights.length > 0 ? (
-            <ul className="mb-4 space-y-1">
+            <ul className="space-y-1">
               {item.highlights.slice(0, 3).map((highlight) => (
                 <li key={highlight} className="text-sm font-normal text-muted-foreground">
                   • {highlight}
@@ -95,7 +95,7 @@ export function ProductCard({
               ))}
             </ul>
           ) : (
-            <p className="mb-4 line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
+            <p className="line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
           )}
           <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
             <div>
