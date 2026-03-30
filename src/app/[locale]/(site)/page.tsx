@@ -135,89 +135,109 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Content sections with solid background to prevent mobile map bleed-through */}
       <div className="relative z-10 bg-background">
-        {/* Why Choose Us */}
-        <section className="bg-neutral-50 py-16 sm:py-20">
+        {/* Why Choose Us — 2-col layout with breathing room */}
+        <section className="py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHeader
-              title={t("whyChooseTitle")}
-              subtitle={t("whyChooseDescription")}
-              centered
-            />
+            <SectionHeader title={t("whyChooseTitle")} subtitle={t("whyChooseDescription")} />
             <StaggerChildren
               staggerDelay={0.15}
-              className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
+              className="mt-12 grid gap-8 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-12"
             >
               {usps.map((usp) => {
                 const Icon = getIcon(usp.icon ?? "") || ShieldCheck
                 return (
-                  <StaggerItem key={usp.title} className="text-center">
-                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
-                      <Icon className="size-6 text-primary" />
+                  <StaggerItem key={usp.title} className="flex gap-5">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-bay/10">
+                      <Icon className="size-6 text-emerald-bay" />
                     </div>
-                    <h3 className="mt-5 text-lg font-semibold text-foreground">{usp.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {usp.description}
-                    </p>
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground">{usp.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                        {usp.description}
+                      </p>
+                    </div>
                   </StaggerItem>
                 )
               })}
             </StaggerChildren>
+
+            {/* Trust stats — inline below USPs as supporting evidence */}
+            <div className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-emerald-bay/10 pt-10 sm:justify-start">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex items-baseline gap-2">
+                  <span className="text-2xl font-extrabold tracking-tight text-emerald-bay sm:text-3xl">
+                    {stat.value}
+                  </span>
+                  <span className="text-sm text-muted-foreground">{stat.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Testimonials */}
+        {/* Testimonials — featured pull-quote + supporting cards */}
         <section className="py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionHeader
-              title={t("testimonialsTitle")}
-              subtitle={t("testimonialsDescription")}
-              centered
-            />
-            <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {testimonials.map((testimonial) => (
-                <StaggerItem key={testimonial.name}>
-                  <Card className="bg-warm-sand h-full">
-                    <CardContent className="pt-6">
-                      <div className="flex gap-0.5">
-                        {Array.from({ length: testimonial.rating ?? 0 }).map((_, i) => (
-                          <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />
-                        ))}
-                      </div>
-                      <blockquote className="mt-4 text-sm leading-relaxed text-foreground">
-                        &ldquo;{testimonial.text}&rdquo;
-                      </blockquote>
-                    </CardContent>
-                    <CardFooter>
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
-                        <p className="text-xs text-muted-foreground">{testimonial.location}</p>
-                      </div>
-                    </CardFooter>
-                  </Card>
-                </StaggerItem>
-              ))}
-            </StaggerChildren>
-          </div>
-        </section>
+            <SectionHeader title={t("testimonialsTitle")} subtitle={t("testimonialsDescription")} />
 
-        {/* Stats */}
-        {/* bg-neutral-900 intentional: high contrast for stats, not midnight-karst */}
-        <section className="bg-neutral-900 py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <h2 className="sr-only">{t("statsHeading")}</h2>
-            <StaggerChildren
-              staggerDelay={0.15}
-              className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
-            >
-              {stats.map((stat) => (
-                <StaggerItem key={stat.label}>
-                  <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1.5 text-sm font-medium text-neutral-400">{stat.label}</p>
-                </StaggerItem>
-              ))}
-            </StaggerChildren>
+            {testimonials.length > 0 && (
+              <div className="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-12">
+                {/* Featured testimonial — large pull-quote */}
+                <StaggerChildren className="lg:col-span-3">
+                  <StaggerItem>
+                    <Card className="bg-warm-sand/50 border-0 shadow-none">
+                      <CardContent className="pt-8 pb-6 sm:px-10">
+                        <div className="flex gap-0.5">
+                          {Array.from({ length: testimonials[0].rating ?? 0 }).map((_, i) => (
+                            <Star key={i} className="size-5 fill-golden-hour text-golden-hour" />
+                          ))}
+                        </div>
+                        <blockquote className="mt-6 text-xl leading-relaxed font-medium text-foreground sm:text-2xl">
+                          &ldquo;{testimonials[0].text}&rdquo;
+                        </blockquote>
+                        <div className="mt-6">
+                          <p className="font-semibold text-foreground">{testimonials[0].name}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {testimonials[0].location}
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </StaggerItem>
+                </StaggerChildren>
+
+                {/* Supporting testimonials — stacked */}
+                <StaggerChildren className="flex flex-col gap-6 lg:col-span-2" staggerDelay={0.15}>
+                  {testimonials.slice(1).map((testimonial) => (
+                    <StaggerItem key={testimonial.name}>
+                      <Card className="bg-background border shadow-sm">
+                        <CardContent className="pt-5 pb-4">
+                          <div className="flex gap-0.5">
+                            {Array.from({ length: testimonial.rating ?? 0 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className="size-3.5 fill-golden-hour text-golden-hour"
+                              />
+                            ))}
+                          </div>
+                          <blockquote className="mt-3 text-sm leading-relaxed text-foreground">
+                            &ldquo;{testimonial.text}&rdquo;
+                          </blockquote>
+                        </CardContent>
+                        <CardFooter className="pt-0">
+                          <div>
+                            <p className="text-sm font-semibold text-foreground">
+                              {testimonial.name}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{testimonial.location}</p>
+                          </div>
+                        </CardFooter>
+                      </Card>
+                    </StaggerItem>
+                  ))}
+                </StaggerChildren>
+              </div>
+            )}
           </div>
         </section>
 
