@@ -60,18 +60,18 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           <HeroRouteAnimation className="w-full" />
         </div>
 
-        {/* Text + search + CTA — staggered with editorial breathing room */}
-        <div className="absolute top-[18%] right-8 left-[40%] flex flex-col px-4">
+        {/* Text + search + CTA — editorial spacing, generous vertical rhythm */}
+        <div className="absolute top-[14%] right-8 left-[40%] flex flex-col px-4">
           {/* Headline group */}
           <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
             {resolvedHeadline}
           </h1>
-          <p className="mt-5 ml-8 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-6 ml-8 text-lg leading-relaxed text-muted-foreground">
             {resolvedSubheadline}
           </p>
 
           {/* Search stub */}
-          <div className="mt-12 ml-4 max-w-lg">
+          <div className="mt-20 ml-4 max-w-lg">
             <div className="flex cursor-default items-center rounded-full bg-white/90 shadow-lg">
               <Search className="ml-5 size-5 shrink-0 text-muted-foreground" />
               <input
@@ -89,7 +89,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           </div>
 
           {/* Quick-link buttons — aligned with search bar */}
-          <div className="mt-5 ml-4 flex max-w-lg gap-3">
+          <div className="mt-8 ml-4 flex max-w-lg gap-3">
             <Button
               variant="outline"
               asChild
