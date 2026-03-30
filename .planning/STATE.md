@@ -39,7 +39,7 @@ Plan: 4 of 4
 | 3 | Explore / Interactive Map (Complete) | Not Started | 0/3 |
 | 4 | Product Enhancements | Not Started | 0/3 |
 | 5+6 | Content Sourcing + Blog Schema Migration | In Progress | 4/6 |
-| 7 | Homepage Hero + Visual Polish | Not Started | 0/3 |
+| 7 | Homepage Hero + Visual Polish | In Progress | 2/3 |
 | 8 | Blog Infrastructure | Not Started | 0/4 |
 
 ---
@@ -338,6 +338,25 @@ Plan: 4 of 4
 | 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
 | 260328-qut | Merge region/destinations into regions array | 2026-03-28 | bb33086, 0a838a1 | [260328-qut](./quick/260328-qut-merge-region-destinations-into-regions-a/) |
 | 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
+
+**2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
+
+- Generated watercolor Vietnam map artwork via AI (cutout version, transparent bg via sharp)
+- Built GSAP MotionPath animation: motorbike follows hand-tuned route across 10 landmarks
+- Generated 8-angle motorbike sprites via Gemini 2.5 Flash Image, processed with sharp (128x128 webp, ~3-8KB each)
+- Sprite-swap system: GSAP heading angle → nearest 45° sprite, counter-rotated to stay upright
+- HeroSection client component: desktop side-by-side (map left, text+search right), mobile stacked
+- Headline/subheadline from Sanity siteSettings with i18n fallback
+- Integrated HeroSection into homepage, replacing full-bleed hero image
+- Header: removed transparent mode (solid always, box-shadow always)
+- Listing page padding reduced: py-16 sm:py-20 → py-6 sm:py-9 (listing-page-layout.tsx)
+- Desktop hero: bottom padding only; Mobile hero: map scrolls with content
+- Red landmark dots removed from production (dev mode only, draggable for position tuning)
+- Commit 78bf664: sprite swap + cutout map
+- Commit 5c8ad5a: homepage integration + nav/spacing fixes
+- Branch: feat/phase-7 (worktree, not merged to main yet)
+- Remaining: Plan 03 (visual polish / remaining hero refinements)
+- Known issues: Mekong Delta label missing from map image (9 of 10 landmarks labeled), motorbike angle slightly off between Phong Nha→Hoi An
 
 ## Continuity Notes
 

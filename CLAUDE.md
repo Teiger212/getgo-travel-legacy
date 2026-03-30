@@ -40,6 +40,13 @@ GSD guarantees: atomic commits per task, STATE.md continuity across sessions, `.
 - For complex phase plans → run `/autoplan` after `/gsd:plan-phase` to stress-test from CEO/Design/Eng angles
 - Before launch → run `/cso` for security audit, `/benchmark` for performance baseline
 
+### Git Worktrees
+Feature branches may run in git worktrees under `.claude/worktrees/agent-*/`. When working in a worktree:
+- Verify CWD before git/file commands — default is the main repo, not the worktree
+- Use absolute paths for file operations
+- Dev server must be started from the worktree directory to pick up changes
+- Restart dev server after changing module-level constants (Turbopack caches them)
+
 ## Conventions
 
 ### i18n
