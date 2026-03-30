@@ -17,19 +17,11 @@ import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-// Pages with dark full-bleed heroes get transparent header
-// Homepage removed — new hero uses light map background
-const TRANSPARENT_PATHS: string[] = []
-
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const t = useTranslations("nav")
   const pathname = usePathname()
-
-  // Auto-detect: homepage gets transparent header, all others solid
-  const variant = TRANSPARENT_PATHS.includes(pathname) ? "transparent" : "solid"
-  const isTransparent = variant === "transparent" && !scrolled
 
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
@@ -60,39 +52,19 @@ export function Header() {
     <header
       className={cn(
         "fixed top-0 right-0 left-0 z-50 shadow-sm transition-[background-color,box-shadow] duration-300",
-        scrolled
-          ? "bg-background/95 backdrop-blur-sm"
-          : variant === "transparent"
-            ? "bg-transparent"
-            : "bg-background",
+        scrolled ? "bg-background/95 backdrop-blur-sm" : "bg-background",
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" aria-label="GetGo Travel — home" className="relative flex items-center">
-          {/* Dark logo — visible in solid header state */}
+        <Link href="/" aria-label="GetGo Travel — home" className="flex items-center">
           <Image
             src="/images/logo-placeholder.png"
             alt="GetGo Travel"
             width={140}
             height={36}
             priority
-            className={cn(
-              "h-9 w-auto object-contain transition-opacity duration-300",
-              isTransparent ? "opacity-0" : "opacity-100",
-            )}
-          />
-          {/* White logo — visible in transparent header state, overlaid */}
-          <Image
-            src="/images/logo-white.png"
-            alt=""
-            width={140}
-            height={36}
-            aria-hidden="true"
-            className={cn(
-              "absolute left-0 top-0 h-9 w-auto object-contain transition-opacity duration-300",
-              isTransparent ? "opacity-100" : "opacity-0",
-            )}
+            className="h-9 w-auto object-contain"
           />
         </Link>
 
@@ -100,8 +72,6 @@ export function Header() {
         <NavigationMenu className="hidden md:flex" viewport={false}>
           <NavigationMenuList>
             {links.map((link) => {
-              // Check if this nav link is active
-              // Strip locale prefix to get the base path
               const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
               const isActive = link.href === "/" ? basePath === "/" : basePath.startsWith(link.href)
 
@@ -114,9 +84,7 @@ export function Header() {
                         "inline-flex h-9 items-center justify-center rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                         isActive
                           ? "bg-golden-hour/15 text-golden-hour"
-                          : isTransparent
-                            ? "text-white/90 hover:text-white hover:bg-white/10"
-                            : "text-foreground hover:bg-secondary hover:text-emerald-bay",
+                          : "text-foreground hover:bg-secondary hover:text-emerald-bay",
                       )}
                       aria-current={isActive ? "page" : undefined}
                     >
@@ -131,8 +99,7 @@ export function Header() {
 
         {/* Right side actions */}
         <div className="flex items-center gap-2">
-          {/* Language switcher */}
-          <LanguageSwitcher isTransparent={isTransparent} />
+          <LanguageSwitcher />
 
           {/* Contact CTA (desktop) */}
           <Button asChild size="sm" variant="golden-hour" className="hidden md:inline-flex">
@@ -143,10 +110,7 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon"
-            className={cn(
-              "md:hidden size-11",
-              isTransparent ? "text-white hover:bg-white/10" : "text-foreground hover:bg-secondary",
-            )}
+            className="md:hidden size-11 text-foreground hover:bg-secondary"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open menu"
           >

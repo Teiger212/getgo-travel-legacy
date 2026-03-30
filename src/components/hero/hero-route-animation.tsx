@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { MotionPathPlugin } from "gsap/MotionPathPlugin"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 gsap.registerPlugin(MotionPathPlugin)
 
@@ -12,7 +12,7 @@ const SPRITE_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315] as const
 const SPRITE_SRCS = SPRITE_ANGLES.map((deg) => `/images/hero/motorbike-angle-${deg}.webp`)
 
 // 10 landmarks with positions on 380x880 viewBox
-const DEFAULT_LANDMARKS = [
+const LANDMARKS = [
   { id: "sapa", name: "Sapa", x: 128, y: 94 },
   { id: "hagiang", name: "Ha Giang", x: 178, y: 70 },
   { id: "hanoi", name: "Hanoi", x: 187, y: 146 },
@@ -72,29 +72,22 @@ interface HeroRouteAnimationProps {
   className?: string
   showLabels?: boolean
   bgOpacity?: number
-  mapVariant?: "labeled" | "clean"
-  devMode?: boolean
 }
 
 export function HeroRouteAnimation({
   className,
   showLabels = true,
   bgOpacity,
-  mapVariant,
-  devMode = false,
 }: HeroRouteAnimationProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const routeRef = useRef<SVGPathElement>(null)
   const trailRef = useRef<SVGPathElement>(null)
   const bikeRef = useRef<SVGGElement>(null)
   const bikeImageRef = useRef<SVGImageElement>(null)
-  const svgRef = useRef<SVGSVGElement>(null)
   const [visibleLandmarks, setVisibleLandmarks] = useState<Set<number>>(new Set())
-  const [landmarks, setLandmarks] = useState(DEFAULT_LANDMARKS)
-  const [dragging, setDragging] = useState<number | null>(null)
   const lastSpriteIndex = useRef(0)
 
-  const mapSrc = `/images/hero/vietnam-map-${mapVariant ?? "labeled"}.webp`
+  const mapSrc = "/images/hero/vietnam-map-labeled.webp"
 
   // Preload sprite images
   useEffect(() => {
@@ -103,42 +96,6 @@ export function HeroRouteAnimation({
       img.src = src
     }
   }, [])
-
-  const handleMouseDown = useCallback(
-    (i: number) => {
-      if (!devMode) return
-      setDragging(i)
-    },
-    [devMode],
-  )
-
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<SVGSVGElement>) => {
-      if (!devMode || dragging === null || !svgRef.current) return
-      const svg = svgRef.current
-      const pt = svg.createSVGPoint()
-      pt.x = e.clientX
-      pt.y = e.clientY
-      const svgPt = pt.matrixTransform(svg.getScreenCTM()!.inverse())
-      setLandmarks((prev) => {
-        const next = [...prev]
-        next[dragging] = { ...next[dragging], x: Math.round(svgPt.x), y: Math.round(svgPt.y) }
-        return next
-      })
-    },
-    [devMode, dragging],
-  )
-
-  const handleMouseUp = useCallback(() => {
-    if (!devMode || dragging === null) return
-    setDragging(null)
-    console.log("\n// Updated LANDMARKS coordinates:")
-    console.log("const LANDMARKS = [")
-    for (const lm of landmarks) {
-      console.log(`  { id: "${lm.id}", name: "${lm.name}", x: ${lm.x}, y: ${lm.y} },`)
-    }
-    console.log("]")
-  }, [devMode, dragging, landmarks])
 
   useGSAP(
     () => {
@@ -150,8 +107,8 @@ export function HeroRouteAnimation({
 
       // Check prefers-reduced-motion
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      if (prefersReducedMotion || devMode) {
-        setVisibleLandmarks(new Set(DEFAULT_LANDMARKS.map((_, i) => i)))
+      if (prefersReducedMotion) {
+        setVisibleLandmarks(new Set(LANDMARKS.map((_, i) => i)))
         const length = route.getTotalLength()
         trail.style.strokeDasharray = `${length}`
         trail.style.strokeDashoffset = "0"
@@ -164,9 +121,9 @@ export function HeroRouteAnimation({
 
       // Calculate cumulative segment durations based on speed
       const segmentLengths: number[] = []
-      for (let i = 1; i < DEFAULT_LANDMARKS.length; i++) {
-        const p1 = DEFAULT_LANDMARKS[i - 1]
-        const p2 = DEFAULT_LANDMARKS[i]
+      for (let i = 1; i < LANDMARKS.length; i++) {
+        const p1 = LANDMARKS[i - 1]
+        const p2 = LANDMARKS[i]
         const dist = Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2)
         segmentLengths.push(dist)
       }
@@ -191,7 +148,7 @@ export function HeroRouteAnimation({
 
       // Animate bike along path with variable speed per segment
       let timeOffset = 0
-      for (let i = 0; i < DEFAULT_LANDMARKS.length - 1; i++) {
+      for (let i = 0; i < LANDMARKS.length - 1; i++) {
         const startProgress = cumulativeDist[i]
         const endProgress = cumulativeDist[i + 1]
         const duration = segmentDurations[i]
@@ -248,7 +205,7 @@ export function HeroRouteAnimation({
           timeOffset + duration * 0.8,
         )
 
-        if (i < DEFAULT_LANDMARKS.length - 2) {
+        if (i < LANDMARKS.length - 2) {
           timeOffset += duration + 0.4
         } else {
           timeOffset += duration
@@ -295,15 +252,11 @@ export function HeroRouteAnimation({
   return (
     <div ref={containerRef} className={className}>
       <svg
-        ref={svgRef}
         viewBox="0 -30 400 900"
         className="h-full w-full"
         style={{ overflow: "visible" }}
         role="img"
         aria-label="Animated motorbike route across Vietnam"
-        onMouseMove={devMode ? handleMouseMove : undefined}
-        onMouseUp={devMode ? handleMouseUp : undefined}
-        onMouseLeave={devMode ? handleMouseUp : undefined}
       >
         {/* Watercolor map background */}
         <image
@@ -330,31 +283,6 @@ export function HeroRouteAnimation({
 
         {/* Invisible route for MotionPath to follow */}
         <path ref={routeRef} d={ROUTE_PATH} fill="none" stroke="none" />
-
-        {/* Landmark markers — dev mode only */}
-        {devMode &&
-          landmarks.map((landmark, i) => (
-            <g key={landmark.id} style={{ cursor: "grab" }} onMouseDown={() => handleMouseDown(i)}>
-              <circle
-                cx={landmark.x}
-                cy={landmark.y}
-                r={8}
-                fill={dragging === i ? "#ff4444" : "#c05a30"}
-                stroke="white"
-                strokeWidth="2"
-              />
-              <text
-                x={landmark.x + 16}
-                y={landmark.y + 5}
-                fontSize="11"
-                fontWeight="600"
-                fill="#c05a30"
-                style={{ pointerEvents: "none", userSelect: "none" }}
-              >
-                {landmark.name} ({landmark.x},{landmark.y})
-              </text>
-            </g>
-          ))}
 
         {/* Motorbike sprite — swaps image based on heading angle */}
         <g ref={bikeRef}>

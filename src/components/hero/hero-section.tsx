@@ -1,7 +1,6 @@
 "use client"
 
 import { Search } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
@@ -14,10 +13,6 @@ interface HeroSectionProps {
 
 export function HeroSection({ headline, subheadline }: HeroSectionProps) {
   const t = useTranslations("hero")
-  const searchParams = useSearchParams()
-  const mapVariant = (searchParams.get("map") === "clean" ? "clean" : "labeled") as
-    | "labeled"
-    | "clean"
   const resolvedHeadline = headline || t("tagline")
   const resolvedSubheadline = subheadline || t("subCopy")
 
@@ -25,11 +20,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
     <section className="relative min-h-screen bg-[#f5f0e8] -mt-16 pt-16">
       {/* MOBILE: Map then content, stacked vertically */}
       <div className="flex flex-col items-center px-6 pb-8 md:hidden">
-        <HeroRouteAnimation
-          className="w-full max-w-xs"
-          showLabels={false}
-          mapVariant={mapVariant}
-        />
+        <HeroRouteAnimation className="w-full max-w-xs" showLabels={false} />
         <div className="flex flex-col items-center">
           <h1 className="text-center text-4xl font-bold leading-[1.1] text-foreground md:text-5xl">
             {resolvedHeadline}
@@ -66,7 +57,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
       <div className="relative mx-auto hidden max-w-7xl px-8 pb-12 md:block">
         {/* Map */}
         <div className="w-[38%]">
-          <HeroRouteAnimation className="w-full" mapVariant={mapVariant} />
+          <HeroRouteAnimation className="w-full" />
         </div>
 
         {/* Text + search + CTA */}
