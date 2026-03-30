@@ -34,7 +34,10 @@
     "exploreTours": "Khám phá tour",
     "searchPlaceholder": "Bạn muốn đi đâu?",
     "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
-    "searchButton": "Tìm kiếm"
+    "searchButton": "Tìm kiếm",
+    "quickTours": "Tour",
+    "quickCruises": "Du thuyền",
+    "quickMap": "Bản đồ"
   },
   "common": {
     "from": "Từ",

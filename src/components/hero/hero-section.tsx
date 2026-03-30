@@ -1,6 +1,6 @@
 "use client"
 
-import { Search } from "lucide-react"
+import { Compass, Map as MapIcon, Search, Ship } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
@@ -85,11 +85,42 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             <p className="mt-2 pl-5 text-xs text-muted-foreground">{t("searchHint")}</p>
           </div>
 
-          <Button size="lg" asChild className="ml-8 w-fit min-h-[44px]">
-            <Link href="/tours" data-testid="hero-cta">
-              {t("exploreTours")}
-            </Link>
-          </Button>
+          {/* Quick-link buttons */}
+          <div className="ml-2 flex gap-3">
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="min-h-[44px] bg-white/80 backdrop-blur-sm hover:bg-white"
+            >
+              <Link href="/tours" data-testid="hero-cta">
+                <Compass className="mr-2 size-4" />
+                {t("quickTours")}
+              </Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="min-h-[44px] bg-white/80 backdrop-blur-sm hover:bg-white"
+            >
+              <Link href="/cruises">
+                <Ship className="mr-2 size-4" />
+                {t("quickCruises")}
+              </Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="min-h-[44px] bg-white/80 backdrop-blur-sm hover:bg-white"
+            >
+              <Link href="/explore">
+                <MapIcon className="mr-2 size-4" />
+                {t("quickMap")}
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

@@ -33,6 +33,10 @@
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Not Started |
+| 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
+| 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
+| 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
+| 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
 
@@ -852,6 +856,89 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ---
 
+## Phase 19: Translation Quality
+
+**Rationale:** The site currently has 5 locales (en, vi, zh, ko, ja) but only English and Vietnamese are business-relevant at launch. Korean, Chinese, and Japanese translations are machine-quality and the company has no market presence there yet. Shipping bad translations is worse than shipping no translations — it erodes trust. This phase disables the non-essential locales from the UI and rewrites Vietnamese to be natural, engaging, and culturally appropriate.
+
+**Scope:**
+1. **Disable ko/zh/ja from language selector** — keep locale files and routing intact for future use, but hide from the UI switcher so users can't select them
+2. **Rewrite Vietnamese translations** — use Codex CLI for a thorough, natural rewrite of `messages/vi.json`. The current Vietnamese reads like Google Translate — stiff, literal, and impersonal. The rewrite should match the brand voice: conversational, warm, specific, never salesy. A Vietnamese speaker should read it and think "a local wrote this."
+
+**Requirements covered:** _(quality fix — no existing v1 requirement)_
+**Status:** Not Started
+
+**Approach:**
+- Language selector: filter visible locales to `["en", "vi"]` while keeping `i18n/config.ts` locales unchanged (URLs still work for ko/zh/ja, just not discoverable)
+- Vietnamese rewrite: use `/codex` consult mode with native Vietnamese language context. Review namespace by namespace (nav, home, metadata, contact, etc.). Focus on natural phrasing, local idioms, and brand voice consistency.
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 20: E2E Test Coverage
+
+**Rationale:** The site has baseline Playwright tests from phase 1 (smoke tests, navigation, filters, gallery, contact form, SEO) but coverage gaps exist for newer features: hero animation, booking stub, explore map, tour pagination, locale switching, and edge cases. Comprehensive E2E coverage prevents regressions as polish phases reshape pages and the search feature adds new interactions.
+
+**Scope:** Expand Playwright test suite with comprehensive coverage across all pages and key user flows.
+**Requirements covered:** _(quality — no existing v1 requirement)_
+**Status:** Not Started
+
+**Coverage targets:**
+- Hero: animation renders, CTA links, quick-link buttons, search stub present
+- Cruises: filter combinations, sort, detail page navigation, booking stub interaction, cabin selector
+- Tours: pagination, region filter, detail page, includes/excludes display
+- Explore: map section selection, URL state, browser back, region carousel (mobile)
+- Blog: listing loads, article navigation (when posts exist)
+- Contact: form validation, submission, pre-filled params from booking stub
+- i18n: locale switching, Vietnamese content renders, disabled locales not in switcher
+- Cross-page: header navigation, footer links, breadcrumbs, 404 handling
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research` (evaluate test strategy, visual regression testing, CI integration)
+
+---
+
+## Phase 21: CI/CD Research + Improvement
+
+**Rationale:** The current CI pipeline (phase 1) covers lint, typecheck, build, and E2E. As the site matures, the pipeline needs evaluation: are builds fast enough? Is caching optimal? Should we add visual regression testing, Lighthouse CI, bundle size tracking, or preview deployments? This phase researches what's worth adding and implements improvements.
+
+**Scope:** Research current pipeline gaps, benchmark build times, implement high-value improvements.
+**Requirements covered:** _(infrastructure — no existing v1 requirement)_
+**Status:** Not Started
+
+**Research areas (TBD during discuss):**
+- Build performance: Turbopack vs webpack, caching strategy, parallel jobs
+- Preview deployments: PR previews for visual review before merge
+- Visual regression: Playwright screenshot comparison, Chromatic, or Percy
+- Performance gates: Lighthouse CI thresholds, bundle size limits
+- Security scanning: dependency audit automation, secret detection
+- Deployment strategy: Vercel vs self-hosted (Hetzner VPS research exists)
+- Monitoring: error tracking, uptime, Core Web Vitals in production
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research`
+
+---
+
+## Phase 22: Real Social Proof
+
+**Rationale:** The homepage testimonials are currently hardcoded fallback data ("Sarah & James from Melbourne"). Real reviews from TripAdvisor, Google, and Instagram mentions are the strongest trust signal for travelers worried about scams. Showing verified external reviews with platform badges (TripAdvisor logo, Google stars) is dramatically more convincing than anonymous quotes on your own site.
+
+**Scope:** Aggregate and display real user reviews from external platforms. Research API availability, scraping legality, and caching strategy.
+**Requirements covered:** _(trust enhancement — no existing v1 requirement)_
+**Status:** Not Started
+
+**Research areas (TBD during discuss + research):**
+- **TripAdvisor**: Official Content API (requires partnership), or widget embed, or periodic scrape with attribution
+- **Google Reviews**: Google Places API (Business Profile), or Google review widget
+- **Instagram**: mentions/tags via Instagram Basic Display API or oEmbed for UGC photos
+- **Aggregation strategy**: pull reviews into Sanity at build time? Edge function? Client-side widget?
+- **Display**: replace hardcoded testimonials with real reviews + platform badge, or add a dedicated "Reviews" section/page
+- **Legal**: TripAdvisor ToS on review display, Google review guidelines, Instagram embedding rights
+- **Freshness**: how often to sync? Webhook, cron, or build-time only?
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research`
+
+---
+
 ## Phase Sequencing Rationale
 
 0. **Code quality sweep first (Phase 0)** — Fixed bugs, cleaned architecture, aligned conventions. Also: ESLint-to-Biome migration and Sanity schema restructuring (tour, cruise, team, testimonial) to parent+child pattern. Phase 1's pipeline started green.
@@ -870,6 +957,10 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 16. **Cross-site verification (Phase 16)** — Final coherence check after all per-page polish. Ensures the site feels like one product. Audit + critique + normalize across all pages.
 17. **Conversational search (Phase 17)** — LLM-powered hero search bar. After design is finalized so the search UI integrates with the polished homepage. Hybrid local/LLM, cheapest model that works.
 18. **Contact page functional fixes (Phase 18)** — Remove stubs (map, fake social links), fix inaccurate data. Last because it's low-traffic and the issues don't block other work.
+19. **Translation quality (Phase 19)** — Disable ko/zh/ja from language selector (keep locale files for future). Rewrite Vietnamese translations to be natural and engaging, not machine-translated.
+20. **E2E test coverage (Phase 20)** — Comprehensive Playwright suite covering all pages, user flows, and edge cases. Prevents regressions as polish and feature phases reshape the site.
+21. **CI/CD improvement (Phase 21)** — Research and implement pipeline improvements: build performance, preview deployments, visual regression, performance gates, deployment strategy.
+22. **Real social proof (Phase 22)** — Replace hardcoded testimonials with live reviews from TripAdvisor, Instagram mentions, Google reviews. Real social proof is the strongest trust signal.
 
 ---
 

@@ -34,7 +34,10 @@
     "exploreTours": "Explore tours",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
-    "searchButton": "Search"
+    "searchButton": "Search",
+    "quickTours": "Tours",
+    "quickCruises": "Cruises",
+    "quickMap": "Regional Map"
   },
   "common": {
     "from": "From",

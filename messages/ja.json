@@ -34,7 +34,10 @@
     "exploreTours": "ツアーを探す",
     "searchPlaceholder": "どこに行きたいですか？",
     "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
-    "searchButton": "検索"
+    "searchButton": "検索",
+    "quickTours": "ツアー",
+    "quickCruises": "クルーズ",
+    "quickMap": "地域マップ"
   },
   "common": {
     "from": "料金",
