@@ -61,18 +61,17 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
         </div>
 
         {/* Text + search + CTA — staggered with editorial breathing room */}
-        <div className="absolute top-[18%] right-8 left-[40%] flex flex-col gap-10 px-4">
-          <div>
-            <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
-              {resolvedHeadline}
-            </h1>
-            <p className="mt-6 ml-16 text-lg leading-relaxed text-muted-foreground">
-              {resolvedSubheadline}
-            </p>
-          </div>
+        <div className="absolute top-[18%] right-8 left-[40%] flex flex-col px-4">
+          {/* Headline group */}
+          <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
+            {resolvedHeadline}
+          </h1>
+          <p className="mt-5 ml-8 text-lg leading-relaxed text-muted-foreground">
+            {resolvedSubheadline}
+          </p>
 
           {/* Search stub */}
-          <div className="ml-6 max-w-lg">
+          <div className="mt-12 ml-4 max-w-lg">
             <div className="flex cursor-default items-center rounded-full bg-white/90 shadow-lg">
               <Search className="ml-5 size-5 shrink-0 text-muted-foreground" />
               <input
@@ -86,16 +85,15 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
                 {t("searchButton")}
               </span>
             </div>
-            <p className="mt-2 pl-5 text-xs text-muted-foreground">{t("searchHint")}</p>
+            <p className="mt-2 ml-5 text-xs text-muted-foreground">{t("searchHint")}</p>
           </div>
 
-          {/* Quick-link buttons — evenly spaced to match search bar width */}
-          <div className="ml-6 mt-2 flex max-w-lg justify-between">
+          {/* Quick-link buttons — aligned with search bar */}
+          <div className="mt-5 ml-4 flex max-w-lg gap-3">
             <Button
               variant="outline"
-              size="lg"
               asChild
-              className="min-h-[44px] flex-1 bg-white/80 backdrop-blur-sm hover:bg-white"
+              className="min-h-[44px] flex-1 bg-white/60 hover:bg-white/90"
             >
               <Link href="/tours" data-testid="hero-cta">
                 <Compass className="mr-2 size-4" />
@@ -104,9 +102,8 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             </Button>
             <Button
               variant="outline"
-              size="lg"
               asChild
-              className="ml-3 min-h-[44px] flex-1 bg-white/80 backdrop-blur-sm hover:bg-white"
+              className="min-h-[44px] flex-1 bg-white/60 hover:bg-white/90"
             >
               <Link href="/cruises">
                 <Ship className="mr-2 size-4" />
@@ -115,9 +112,8 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             </Button>
             <Button
               variant="outline"
-              size="lg"
               asChild
-              className="ml-3 min-h-[44px] flex-1 bg-white/80 backdrop-blur-sm hover:bg-white"
+              className="min-h-[44px] flex-1 bg-white/60 hover:bg-white/90"
             >
               <Link href="/explore">
                 <MapIcon className="mr-2 size-4" />
