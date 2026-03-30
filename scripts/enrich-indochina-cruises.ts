@@ -123,29 +123,30 @@ const EXTRACT_JS = `(() => {
 
   // --- TABBED template extraction ---
   if (isTabbed) {
-    // Inclusions/Exclusions from hidden tab panel
+    // Inclusions/Exclusions from .panel.entry-content that contains "Inclusions:"
     var includes = [];
     var excludes = [];
-    var panels = document.querySelectorAll('.tab-panels, .panel');
+    var panels = document.querySelectorAll('.panel.entry-content');
     for (var p = 0; p < panels.length; p++) {
       var pText = panels[p].textContent || '';
-      if (pText.indexOf('Inclusions:') < 0) continue;
-      // Split into inclusions and exclusions
-      var incIdx = pText.indexOf('Inclusions:');
-      var excIdx = pText.indexOf('Exclusions:');
-      if (incIdx >= 0) {
-        var incEnd = excIdx > incIdx ? excIdx : pText.length;
-        var incBlock = pText.slice(incIdx + 'Inclusions:'.length, incEnd);
-        includes = incBlock.split('\\n').map(function(l) { return l.trim(); })
-          .filter(function(l) { return l.length > 3 && l.length < 300; });
+      if (pText.indexOf('Inclusions') < 0 && pText.indexOf('Inclusion') < 0) continue;
+      // Extract from DOM child elements (items are in li, p, span, or plain divs)
+      var allEls = panels[p].querySelectorAll('li, p, span, div');
+      var inInc = false;
+      var inExc = false;
+      for (var e = 0; e < allEls.length; e++) {
+        var elText = (allEls[e].textContent || '').trim();
+        if (!elText || elText.length < 3) continue;
+        if (/^Inclusions?:?$/i.test(elText)) { inInc = true; inExc = false; continue; }
+        if (/^Exclusions?:?$/i.test(elText)) { inExc = true; inInc = false; continue; }
+        if (elText.indexOf('Inclusions') >= 0 && elText.indexOf('Exclusions') >= 0) continue;
+        if (elText.length > 300) continue;
+        if (inInc) includes.push(elText);
+        if (inExc) excludes.push(elText);
       }
-      if (excIdx >= 0) {
-        var excEndSearch = pText.indexOf('Inclusions:', excIdx + 1);
-        var excEnd2 = excEndSearch > 0 ? excEndSearch : pText.length;
-        var excBlock = pText.slice(excIdx + 'Exclusions:'.length, excEnd2);
-        excludes = excBlock.split('\\n').map(function(l) { return l.trim(); })
-          .filter(function(l) { return l.length > 3 && l.length < 300; });
-      }
+      // Deduplicate (nested DOM elements repeat parent text)
+      includes = includes.filter(function(v, i, a) { return a.indexOf(v) === i; });
+      excludes = excludes.filter(function(v, i, a) { return a.indexOf(v) === i; });
       break;
     }
 
