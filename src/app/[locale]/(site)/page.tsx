@@ -1,8 +1,10 @@
-import { ShieldCheck, Star } from "lucide-react"
+import { ShieldCheck } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
+import { AnimatedStars } from "@/components/animations/animated-stars"
+import { Counter } from "@/components/animations/counter"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { HeroSection } from "@/components/hero/hero-section"
 import { CtaSection } from "@/components/shared/cta-section"
@@ -60,6 +62,15 @@ export async function generateMetadata({
       description,
     },
   }
+}
+
+/** Extract numeric value, prefix, and suffix from stat strings like "15,000+", "4.9", "$2M" */
+function parseStatValue(value: string): { number: number; prefix: string; suffix: string } | null {
+  const match = value.match(/^([^0-9]*)([0-9,.]+)(.*)$/)
+  if (!match) return null
+  const num = Number.parseFloat(match[2].replace(/,/g, ""))
+  if (Number.isNaN(num)) return null
+  return { number: num, prefix: match[1], suffix: match[3] }
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -132,9 +143,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       />
 
       {/* Content sections with solid background to prevent mobile map bleed-through */}
-      <div className="relative z-10 bg-background">
+      <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
         {/* Why Choose Us — 2-col layout with breathing room */}
-        <section className="py-16 sm:py-24">
+        <section>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader title={t("whyChooseTitle")} subtitle={t("whyChooseDescription")} />
             <StaggerChildren
@@ -144,9 +155,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {usps.map((usp) => {
                 const Icon = getIcon(usp.icon ?? "") || ShieldCheck
                 return (
-                  <StaggerItem key={usp.title} className="flex gap-5">
-                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-bay/10">
-                      <Icon className="size-6 text-emerald-bay" />
+                  <StaggerItem key={usp.title} className="group flex gap-5">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-bay/10 transition-all duration-300 group-hover:bg-emerald-bay/15 group-hover:scale-110 group-hover:shadow-md group-hover:shadow-emerald-bay/10">
+                      <Icon className="size-6 text-emerald-bay transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-foreground">{usp.title}</h3>
@@ -159,37 +170,53 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               })}
             </StaggerChildren>
 
-            {/* Trust stats — inline below USPs as supporting evidence */}
-            <div className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-emerald-bay/10 pt-10 sm:justify-start">
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex items-baseline gap-2">
-                  <span className="text-2xl font-extrabold tracking-tight text-emerald-bay sm:text-3xl">
-                    {stat.value}
-                  </span>
-                  <span className="text-sm text-muted-foreground">{stat.label}</span>
-                </div>
-              ))}
+            {/* Trust stats — animated counters */}
+            <div className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-emerald-bay/10 pt-10">
+              {stats.map((stat, i) => {
+                const parsed = parseStatValue(stat.value ?? "")
+                return (
+                  <div key={stat.label} className="flex items-baseline gap-2">
+                    <span className="text-2xl font-extrabold tracking-tight text-emerald-bay sm:text-3xl">
+                      {parsed ? (
+                        <Counter
+                          target={parsed.number}
+                          prefix={parsed.prefix}
+                          suffix={parsed.suffix}
+                          duration={1.8}
+                          delay={i * 0.15}
+                        />
+                      ) : (
+                        stat.value
+                      )}
+                    </span>
+                    <span className="text-sm text-muted-foreground">{stat.label}</span>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </section>
 
         {/* Testimonials — featured pull-quote + supporting cards */}
-        <section className="py-20 sm:py-28">
+        <section>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader title={t("testimonialsTitle")} subtitle={t("testimonialsDescription")} />
 
             {testimonials.length > 0 && (
               <div className="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-12">
-                {/* Featured testimonial — large pull-quote */}
+                {/* Featured testimonial — large pull-quote with decorative accent */}
                 <StaggerChildren className="lg:col-span-3">
                   <StaggerItem>
-                    <Card className="bg-warm-sand/50 border-0 shadow-none">
-                      <CardContent className="pt-8 pb-6 sm:px-10">
-                        <div className="flex gap-0.5">
-                          {Array.from({ length: testimonials[0].rating ?? 0 }).map((_, i) => (
-                            <Star key={i} className="size-5 fill-golden-hour text-golden-hour" />
-                          ))}
-                        </div>
+                    <Card className="relative bg-warm-sand/50 border-0 shadow-none overflow-hidden">
+                      {/* Decorative pull-quote mark */}
+                      <span
+                        className="pointer-events-none absolute -top-4 -left-2 select-none font-serif text-[10rem] leading-none text-emerald-bay/[0.06]"
+                        aria-hidden="true"
+                      >
+                        &ldquo;
+                      </span>
+                      <CardContent className="relative pt-8 pb-6 sm:px-10">
+                        <AnimatedStars count={testimonials[0].rating ?? 0} />
                         <blockquote className="mt-6 text-xl leading-relaxed font-medium text-foreground sm:text-2xl">
                           &ldquo;{testimonials[0].text}&rdquo;
                         </blockquote>
@@ -206,18 +233,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
                 {/* Supporting testimonials — stacked */}
                 <StaggerChildren className="flex flex-col gap-6 lg:col-span-2" staggerDelay={0.15}>
-                  {testimonials.slice(1).map((testimonial) => (
+                  {testimonials.slice(1).map((testimonial, idx) => (
                     <StaggerItem key={testimonial.name}>
                       <Card className="bg-background border shadow-sm">
                         <CardContent className="pt-5 pb-4">
-                          <div className="flex gap-0.5">
-                            {Array.from({ length: testimonial.rating ?? 0 }).map((_, i) => (
-                              <Star
-                                key={i}
-                                className="size-3.5 fill-golden-hour text-golden-hour"
-                              />
-                            ))}
-                          </div>
+                          <AnimatedStars
+                            count={testimonial.rating ?? 0}
+                            size="sm"
+                            delay={0.3 + idx * 0.2}
+                          />
                           <blockquote className="mt-3 text-sm leading-relaxed text-foreground">
                             &ldquo;{testimonial.text}&rdquo;
                           </blockquote>
@@ -239,7 +263,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
 
-        {/* CTA Section */}
+        {/* CTA Section — warm accent background */}
         <CtaSection
           title={t("ctaTitle")}
           subtitle={t("ctaDescription")}
@@ -247,6 +271,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           primaryHref="/cruises"
           secondaryLabel={t("watchOurStory")}
           secondaryHref="/about"
+          className="bg-gradient-to-b from-warm-sand/30 via-warm-sand/50 to-warm-sand/30"
         />
       </div>
     </main>
