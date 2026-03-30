@@ -60,8 +60,8 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           <HeroRouteAnimation className="w-full" />
         </div>
 
-        {/* Text + search + CTA — vertically distributed for editorial rhythm */}
-        <div className="absolute top-[12%] right-8 bottom-[12%] left-[40%] flex flex-col justify-between px-4">
+        {/* Text + search + CTA — staggered with editorial breathing room */}
+        <div className="absolute top-[18%] right-8 left-[40%] flex flex-col gap-10 px-4">
           <div>
             <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
               {resolvedHeadline}
