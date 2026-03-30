@@ -2,6 +2,7 @@ import { ShieldCheck, Star } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
+import { Suspense } from "react"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { HeroSection } from "@/components/hero/hero-section"
 import { CtaSection } from "@/components/shared/cta-section"
@@ -116,6 +117,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="-mt-16">
+      {/* Preload hero map image for LCP */}
+      <link
+        rel="preload"
+        href="/images/hero/vietnam-map-labeled.webp"
+        as="image"
+        type="image/webp"
+      />
+
       <JsonLdScript
         data={buildJsonLdGraph(
           generateOrganizationJsonLd({
@@ -130,135 +139,155 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       />
 
       {/* Hero Section */}
-      <HeroSection
-        headline={siteSettings?.heroHeadline || undefined}
-        subheadline={siteSettings?.heroSubheadline || undefined}
+      <Suspense
+        fallback={
+          <section className="relative flex min-h-screen items-center justify-center bg-[#f5f0e8] -mt-16">
+            <div className="text-center">
+              <div className="mx-auto h-12 w-48 animate-pulse rounded bg-neutral-200" />
+              <div className="mx-auto mt-4 h-6 w-64 animate-pulse rounded bg-neutral-200" />
+            </div>
+          </section>
+        }
+      >
+        <HeroSection
+          headline={siteSettings?.heroHeadline || undefined}
+          subheadline={siteSettings?.heroSubheadline || undefined}
+        />
+      </Suspense>
+
+      {/* Hero-to-content transition */}
+      <div
+        className="relative z-10 h-16 bg-gradient-to-b from-[#f5f0e8] to-background md:h-24"
+        aria-hidden="true"
       />
 
-      {/* Featured Cruises */}
-      <section className="py-20 sm:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title={t("popularCruisesTitle")}
-            subtitle={t("popularCruisesDescription")}
-            centered
-          />
-          <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {featuredCruiseCards.map((cruise) => (
-              <StaggerItem key={cruise.slug}>
-                <ProductCard
-                  item={cruise}
-                  href="/cruises"
-                  fromLabel={tc("from")}
-                  perGuestLabel={tc("perGuest")}
-                  bestForLabels={bestForLabels}
-                />
-              </StaggerItem>
-            ))}
-          </StaggerChildren>
-          <div className="mt-14 text-center">
-            <Button variant="outline" asChild>
-              <Link href="/cruises">{t("viewAllCruises")}</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="bg-neutral-50 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title={t("whyChooseTitle")}
-            subtitle={t("whyChooseDescription")}
-            centered
-          />
-          <StaggerChildren
-            staggerDelay={0.15}
-            className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
-          >
-            {usps.map((usp) => {
-              const Icon = getIcon(usp.icon ?? "") || ShieldCheck
-              return (
-                <StaggerItem key={usp.title} className="text-center">
-                  <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
-                    <Icon className="size-6 text-primary" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold text-foreground">{usp.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {usp.description}
-                  </p>
+      {/* Content sections with solid background to prevent mobile map bleed-through */}
+      <div className="relative z-10 bg-background">
+        {/* Featured Cruises */}
+        <section className="py-20 sm:py-32">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader
+              title={t("popularCruisesTitle")}
+              subtitle={t("popularCruisesDescription")}
+              centered
+            />
+            <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {featuredCruiseCards.map((cruise) => (
+                <StaggerItem key={cruise.slug}>
+                  <ProductCard
+                    item={cruise}
+                    href="/cruises"
+                    fromLabel={tc("from")}
+                    perGuestLabel={tc("perGuest")}
+                    bestForLabels={bestForLabels}
+                  />
                 </StaggerItem>
-              )
-            })}
-          </StaggerChildren>
-        </div>
-      </section>
+              ))}
+            </StaggerChildren>
+            <div className="mt-14 text-center">
+              <Button variant="outline" asChild>
+                <Link href="/cruises">{t("viewAllCruises")}</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
 
-      {/* Testimonials */}
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            title={t("testimonialsTitle")}
-            subtitle={t("testimonialsDescription")}
-            centered
-          />
-          <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {testimonials.map((testimonial) => (
-              <StaggerItem key={testimonial.name}>
-                <Card className="bg-warm-sand h-full">
-                  <CardContent className="pt-6">
-                    <div className="flex gap-0.5">
-                      {Array.from({ length: testimonial.rating ?? 0 }).map((_, i) => (
-                        <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />
-                      ))}
+        {/* Why Choose Us */}
+        <section className="bg-neutral-50 py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader
+              title={t("whyChooseTitle")}
+              subtitle={t("whyChooseDescription")}
+              centered
+            />
+            <StaggerChildren
+              staggerDelay={0.15}
+              className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8"
+            >
+              {usps.map((usp) => {
+                const Icon = getIcon(usp.icon ?? "") || ShieldCheck
+                return (
+                  <StaggerItem key={usp.title} className="text-center">
+                    <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
+                      <Icon className="size-6 text-primary" />
                     </div>
-                    <blockquote className="mt-4 text-sm leading-relaxed text-foreground">
-                      &ldquo;{testimonial.text}&rdquo;
-                    </blockquote>
-                  </CardContent>
-                  <CardFooter>
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
-                      <p className="text-xs text-muted-foreground">{testimonial.location}</p>
-                    </div>
-                  </CardFooter>
-                </Card>
-              </StaggerItem>
-            ))}
-          </StaggerChildren>
-        </div>
-      </section>
+                    <h3 className="mt-5 text-lg font-semibold text-foreground">{usp.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {usp.description}
+                    </p>
+                  </StaggerItem>
+                )
+              })}
+            </StaggerChildren>
+          </div>
+        </section>
 
-      {/* Stats */}
-      {/* bg-neutral-900 intentional: high contrast for stats, not midnight-karst */}
-      <section className="bg-neutral-900 py-14 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="sr-only">{t("statsHeading")}</h2>
-          <StaggerChildren
-            staggerDelay={0.15}
-            className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
-          >
-            {stats.map((stat) => (
-              <StaggerItem key={stat.label}>
-                <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                  {stat.value}
-                </p>
-                <p className="mt-1.5 text-sm font-medium text-neutral-400">{stat.label}</p>
-              </StaggerItem>
-            ))}
-          </StaggerChildren>
-        </div>
-      </section>
+        {/* Testimonials */}
+        <section className="py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeader
+              title={t("testimonialsTitle")}
+              subtitle={t("testimonialsDescription")}
+              centered
+            />
+            <StaggerChildren className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {testimonials.map((testimonial) => (
+                <StaggerItem key={testimonial.name}>
+                  <Card className="bg-warm-sand h-full">
+                    <CardContent className="pt-6">
+                      <div className="flex gap-0.5">
+                        {Array.from({ length: testimonial.rating ?? 0 }).map((_, i) => (
+                          <Star key={i} className="size-4 fill-golden-hour text-golden-hour" />
+                        ))}
+                      </div>
+                      <blockquote className="mt-4 text-sm leading-relaxed text-foreground">
+                        &ldquo;{testimonial.text}&rdquo;
+                      </blockquote>
+                    </CardContent>
+                    <CardFooter>
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
+                        <p className="text-xs text-muted-foreground">{testimonial.location}</p>
+                      </div>
+                    </CardFooter>
+                  </Card>
+                </StaggerItem>
+              ))}
+            </StaggerChildren>
+          </div>
+        </section>
 
-      {/* CTA Section */}
-      <CtaSection
-        title={t("ctaTitle")}
-        subtitle={t("ctaDescription")}
-        primaryLabel={t("exploreCruises")}
-        primaryHref="/cruises"
-        secondaryLabel={t("watchOurStory")}
-        secondaryHref="/about"
-      />
+        {/* Stats */}
+        {/* bg-neutral-900 intentional: high contrast for stats, not midnight-karst */}
+        <section className="bg-neutral-900 py-14 sm:py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <h2 className="sr-only">{t("statsHeading")}</h2>
+            <StaggerChildren
+              staggerDelay={0.15}
+              className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
+            >
+              {stats.map((stat) => (
+                <StaggerItem key={stat.label}>
+                  <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-neutral-400">{stat.label}</p>
+                </StaggerItem>
+              ))}
+            </StaggerChildren>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <CtaSection
+          title={t("ctaTitle")}
+          subtitle={t("ctaDescription")}
+          primaryLabel={t("exploreCruises")}
+          primaryHref="/cruises"
+          secondaryLabel={t("watchOurStory")}
+          secondaryHref="/about"
+        />
+      </div>
     </main>
   )
 }
