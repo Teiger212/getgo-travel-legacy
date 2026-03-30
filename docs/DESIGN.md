@@ -28,12 +28,37 @@ International travelers (Western, Asian) researching and booking Vietnam travel 
 4. **Content over chrome** — Every UI element must serve the content. No decoration for decoration's sake. No cards-in-cards, no gratuitous gradients.
 5. **Accessible by default** — WCAG 2.1 AA. Sufficient contrast on image overlays, keyboard navigation, `prefers-reduced-motion` fallbacks for all animations.
 
-## Color Palette (subject to revision)
-- Primary: Emerald Bay `#0F766E` — buttons, links, nav accents
-- Accent: Golden Hour `#D97706` — star ratings, warm CTAs
-- Dark: Midnight Karst `#134E4A` — footer, dark backgrounds
-- Light: Jade Mist `#99F6E4` — tags, highlights
-- Warm: Warm Sand `#FEF3C7` — testimonial sections
+## Motion & Interaction
+**Warm & organic** — gentle easing, natural-feeling transitions, slight bounce on reveals. Handcrafted feel, not mechanical. Like the watercolor hero — organic, not corporate.
+
+- Scroll reveals: Framer Motion FadeIn/StaggerChildren with soft easing
+- Hero animation: GSAP MotionPath (heavier, isolated to homepage only)
+- Hover states: subtle scale/shadow shifts, not dramatic transforms
+- Page transitions: quick fades, no heavy slide-ins
+- Always respect `prefers-reduced-motion` — show content immediately, no animation
+
+## Anti-AI-Slop Checklist
+When reviewing or generating design, reject these tells of AI-generated work:
+- Gradient text or glowing accents
+- Glassmorphism / frosted glass cards
+- Hero metrics grids (4 numbers in a row as the first thing you see)
+- Identical card grids with no visual variation
+- Generic system fonts where the brand font should be
+- Dark mode with neon accents
+- Decorative elements that serve no content purpose
+- Bounce/elastic easing on every element
+
+**The test:** If you showed this to someone and said "AI made this," would they believe you immediately? If yes, fix it.
+
+## Color Palette (open to revision)
+Palette tokens work but are open to adjustment during polish phases — not locked in.
+
+- Primary: Emerald Bay `oklch(0.465 0.1 175)` / `#0F766E` — buttons, links, nav accents
+- Accent: Golden Hour `oklch(0.68 0.16 65)` / `#D97706` — star ratings, warm CTAs
+- Dark: Midnight Karst `oklch(0.34 0.06 176)` / `#134E4A` — footer, dark backgrounds
+- Light: Jade Mist `oklch(0.88 0.1 170)` / `#99F6E4` — tags, highlights
+- Warm: Warm Sand `oklch(0.95 0.04 85)` / `#FEF3C7` — testimonial sections
+- Hero: Parchment `#f5f0e8` — hero background (not yet tokenized)
 
 ## Typography
-Plus Jakarta Sans (400, 500, 600, 700, 800) via `next/font/google`. Single family for both headings and body, differentiated by weight and size.
+Plus Jakarta Sans (400, 500, 600, 700, 800) via `next/font/google`. Single family for both headings and body, differentiated by weight and size. CJK fallback via `:lang()` selectors (system fonts, no bandwidth overhead).
