@@ -212,7 +212,15 @@
     "pageDescription": "ベトナムの旅を最大限に楽しんでいただくための、正直な体験談、実用的なガイド、地元ならではの情報をお届けします。執筆しているのは、お問い合わせへの対応や旅行の手配を担当しているスタッフ自身です。",
     "articleCoverImage": "記事のカバー画像",
     "emptyStateHeading": "記事を準備中です",
-    "emptyStateBody": "チームがベトナム旅行の計画に役立つ正直なガイドや地元の情報を執筆しています。近日公開予定です。"
+    "emptyStateBody": "チームがベトナム旅行の計画に役立つ正直なガイドや地元の情報を執筆しています。近日公開予定です。",
+    "categories": {
+      "travel-tips": "旅行のヒント",
+      "destination-guides": "目的地ガイド",
+      "cruise-reviews": "クルーズレビュー",
+      "culture-history": "文化と歴史",
+      "food-drink": "グルメ",
+      "planning-logistics": "旅行計画"
+    }
   },
   "blogDetail": {
     "breadcrumbHome": "ホーム",
@@ -222,7 +230,16 @@
     "readyToPlanDescription": "私たちのチームは、おすすめするすべてのクルーズに実際に乗船しています。ご希望をお聞かせいただければ、ぴったりの体験をご提案いたします。",
     "browseCruises": "クルーズを見る",
     "talkToOurTeam": "スタッフに相談する",
-    "noContent": "この記事にはまだ内容がありません。"
+    "noContent": "この記事にはまだ内容がありません。",
+    "authorLabel": "著者",
+    "categories": {
+      "travel-tips": "旅行のヒント",
+      "destination-guides": "目的地ガイド",
+      "cruise-reviews": "クルーズレビュー",
+      "culture-history": "文化と歴史",
+      "food-drink": "グルメ",
+      "planning-logistics": "旅行計画"
+    }
   },
   "contact": {
     "pageTitle": "スタッフに相談する",

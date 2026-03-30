@@ -212,7 +212,15 @@
     "pageDescription": "Những câu chuyện chân thực, hướng dẫn thực tế và góc nhìn địa phương giúp bạn tận hưởng trọn vẹn trải nghiệm Việt Nam. Viết bởi đội ngũ chúng tôi — chính những người trả lời email và lên kế hoạch chuyến đi cho bạn.",
     "articleCoverImage": "Ảnh bìa bài viết",
     "emptyStateHeading": "Bài viết đang được chuẩn bị",
-    "emptyStateBody": "Đội ngũ chúng tôi đang viết những hướng dẫn chân thực và góc nhìn địa phương để giúp bạn lên kế hoạch chuyến phiêu lưu Việt Nam. Hãy quay lại sớm nhé."
+    "emptyStateBody": "Đội ngũ chúng tôi đang viết những hướng dẫn chân thực và góc nhìn địa phương để giúp bạn lên kế hoạch chuyến phiêu lưu Việt Nam. Hãy quay lại sớm nhé.",
+    "categories": {
+      "travel-tips": "Mẹo Du Lịch",
+      "destination-guides": "Hướng Dẫn Điểm Đến",
+      "cruise-reviews": "Đánh Giá Du Thuyền",
+      "culture-history": "Văn Hóa & Lịch Sử",
+      "food-drink": "Ẩm Thực",
+      "planning-logistics": "Lập Kế Hoạch"
+    }
   },
   "blogDetail": {
     "breadcrumbHome": "Trang chủ",
@@ -222,7 +230,16 @@
     "readyToPlanDescription": "Đội ngũ chúng tôi đã trải nghiệm mọi du thuyền mà chúng tôi giới thiệu. Hãy cho chúng tôi biết điều gì quan trọng nhất với bạn và chúng tôi sẽ gợi ý trải nghiệm phù hợp.",
     "browseCruises": "Xem du thuyền",
     "talkToOurTeam": "Liên hệ đội ngũ",
-    "noContent": "Bài viết chưa có nội dung."
+    "noContent": "Bài viết chưa có nội dung.",
+    "authorLabel": "Viết bởi",
+    "categories": {
+      "travel-tips": "Mẹo Du Lịch",
+      "destination-guides": "Hướng Dẫn Điểm Đến",
+      "cruise-reviews": "Đánh Giá Du Thuyền",
+      "culture-history": "Văn Hóa & Lịch Sử",
+      "food-drink": "Ẩm Thực",
+      "planning-logistics": "Lập Kế Hoạch"
+    }
   },
   "contact": {
     "pageTitle": "Liên hệ đội ngũ",

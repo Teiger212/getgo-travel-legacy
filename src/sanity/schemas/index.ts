@@ -1,5 +1,7 @@
 import blockContent from "./block-content"
+import blogAuthor from "./blog-author"
 import blogPost from "./blog-post"
+import blogPostTranslation from "./blog-post-translation"
 import cruise from "./cruise"
 import cruiseTranslation from "./cruise-translation"
 import siteSettings from "./site-settings"
@@ -13,7 +15,9 @@ import tourTranslation from "./tour-translation"
 export const schemaTypes = [
   cruise,
   cruiseTranslation,
+  blogAuthor,
   blogPost,
+  blogPostTranslation,
   teamMember,
   teamMemberTranslation,
   testimonial,

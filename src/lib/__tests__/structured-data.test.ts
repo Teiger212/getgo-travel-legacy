@@ -17,7 +17,7 @@ const mockCruise = {
   price: 100,
   rating: 4.5,
   reviewCount: 10,
-  itinerary: [{ dayTitle: "Day 1: Arrival" }, { dayTitle: "Day 2: Kayaking" }],
+  itinerary: [{ title: "Day 1: Arrival" }, { title: "Day 2: Kayaking" }],
 } as unknown as SanityCruise
 
 const mockTour = {

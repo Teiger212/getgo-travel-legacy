@@ -7,7 +7,7 @@ import type { SanityCruise, SanityTour } from "@/sanity/types"
 interface RelatedProductsProps {
   type: "cruise" | "tour"
   currentSlug: string
-  region?: string
+  regions?: string[]
   locale: string
   heading: string
   fromLabel: string
@@ -17,7 +17,7 @@ interface RelatedProductsProps {
 export async function RelatedProducts({
   type,
   currentSlug,
-  region,
+  regions,
   locale,
   heading,
   fromLabel,
@@ -36,7 +36,7 @@ export async function RelatedProducts({
   } else {
     const results = await sanityFetch<SanityTour[]>({
       query: RELATED_TOURS_QUERY,
-      params: { slug: currentSlug, region: region ?? "", language: locale },
+      params: { slug: currentSlug, region: regions?.[0] ?? "", language: locale },
       tags: ["tour"],
     })
 

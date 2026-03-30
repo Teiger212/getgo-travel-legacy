@@ -1,4 +1,5 @@
-import { defineArrayMember, defineField, defineType } from "sanity"
+import { defineField, defineType } from "sanity"
+import { mediaFields } from "./fields/media"
 
 export default defineType({
   name: "cruise",
@@ -48,6 +49,7 @@ export default defineType({
           { title: "Ha Long Bay", value: "Ha Long Bay" },
           { title: "Lan Ha Bay", value: "Lan Ha Bay" },
           { title: "Bai Tu Long Bay", value: "Bai Tu Long Bay" },
+          { title: "Mekong Delta", value: "Mekong Delta" },
         ],
       },
     }),
@@ -62,6 +64,13 @@ export default defineType({
       title: "Number of Cabins",
       type: "number",
       group: "details",
+    }),
+    defineField({
+      name: "durationNights",
+      title: "Duration (Nights)",
+      type: "number",
+      group: "details",
+      description: "Numeric value for filtering/sorting",
     }),
     defineField({
       name: "rating",
@@ -89,27 +98,7 @@ export default defineType({
       type: "number",
       group: "details",
     }),
-    defineField({
-      name: "mainImage",
-      title: "Main Image",
-      type: "image",
-      group: "media",
-      options: { hotspot: true },
-      fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
-    }),
-    defineField({
-      name: "gallery",
-      title: "Gallery",
-      type: "array",
-      group: "media",
-      of: [
-        defineArrayMember({
-          type: "image",
-          options: { hotspot: true },
-          fields: [defineField({ name: "alt", type: "string", title: "Alternative Text" })],
-        }),
-      ],
-    }),
+    ...mediaFields,
   ],
   preview: {
     select: {

@@ -97,22 +97,13 @@ export function generateTouristTripJsonLd(
       : `${BASE_URL}/${locale}/${pathSegment}/${item.slug}`
 
   const itineraryItems =
-    type === "cruise"
-      ? ((item as SanityCruise).itinerary?.map((day, i) => ({
-          "@type": "ListItem" as const,
-          position: i + 1,
-          name: day.dayTitle,
-        })) ?? [])
-      : ((item as SanityTour).itinerary?.map((day, i) => ({
-          "@type": "ListItem" as const,
-          position: i + 1,
-          name: day.title,
-        })) ?? [])
+    item.itinerary?.map((day, i) => ({
+      "@type": "ListItem" as const,
+      position: i + 1,
+      name: (day as { title?: string }).title,
+    })) ?? []
 
-  const itineraryLength =
-    type === "cruise"
-      ? ((item as SanityCruise).itinerary?.length ?? 0)
-      : ((item as SanityTour).itinerary?.length ?? 0)
+  const itineraryLength = item.itinerary?.length ?? 0
 
   return {
     "@type": "TouristTrip",
@@ -215,9 +206,21 @@ export function generateArticleJsonLd(options: {
   dateModified?: string
   authorName: string
   imageUrl?: string
+  articleSection?: string
+  authorSameAs?: string[]
 }) {
-  const { title, description, url, locale, datePublished, dateModified, authorName, imageUrl } =
-    options
+  const {
+    title,
+    description,
+    url,
+    locale,
+    datePublished,
+    dateModified,
+    authorName,
+    imageUrl,
+    articleSection,
+    authorSameAs,
+  } = options
   return {
     "@type": "Article",
     "@id": `${url}/#article`,
@@ -227,7 +230,12 @@ export function generateArticleJsonLd(options: {
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
     ...(imageUrl ? { image: imageUrl } : {}),
-    author: { "@type": "Person", name: authorName },
+    ...(articleSection ? { articleSection } : {}),
+    author: {
+      "@type": "Person",
+      name: authorName,
+      ...(authorSameAs && authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
+    },
     publisher: {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,

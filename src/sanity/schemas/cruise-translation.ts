@@ -1,5 +1,8 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
+import { BEST_FOR_OPTIONS } from "./fields/best-for"
+import { inclusionFields } from "./fields/inclusions"
 import { languageField } from "./fields/language"
+import { seoFields } from "./fields/seo"
 
 export default defineType({
   name: "cruiseTranslation",
@@ -54,6 +57,13 @@ export default defineType({
       description: 'e.g. "Max 40 guests"',
     }),
     defineField({
+      name: "highlights",
+      title: "Cruise Highlights",
+      type: "array",
+      group: "content",
+      of: [defineArrayMember({ type: "string" })],
+    }),
+    defineField({
       name: "fullDescription",
       title: "Full Description",
       type: "blockContent",
@@ -71,12 +81,12 @@ export default defineType({
           title: "Day",
           fields: [
             defineField({
-              name: "dayTitle",
+              name: "title",
               title: "Day Title",
               type: "string",
             }),
             defineField({
-              name: "dayDescription",
+              name: "description",
               title: "Day Description",
               type: "string",
             }),
@@ -109,7 +119,7 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { title: "dayTitle" },
+            select: { title: "title" },
           },
         }),
       ],
@@ -122,19 +132,43 @@ export default defineType({
       of: [defineArrayMember({ type: "string" })],
     }),
     defineField({
-      name: "inclusions",
-      title: "What's Included",
+      name: "amenities",
+      title: "Ship Amenities",
       type: "array",
       group: "content",
-      of: [defineArrayMember({ type: "string" })],
+      description: "Categorized ship-level amenities (wifi, spa, dining, room features)",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "amenityCategory",
+          title: "Amenity Category",
+          fields: [
+            defineField({
+              name: "category",
+              title: "Category",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "items",
+              title: "Items",
+              type: "array",
+              of: [defineArrayMember({ type: "string" })],
+            }),
+          ],
+          preview: {
+            select: { title: "category", items: "items" },
+            prepare({ title, items }) {
+              return {
+                title: title || "Category",
+                subtitle: items ? `${items.length} items` : "No items",
+              }
+            },
+          },
+        }),
+      ],
     }),
-    defineField({
-      name: "exclusions",
-      title: "What's Not Included",
-      type: "array",
-      group: "content",
-      of: [defineArrayMember({ type: "string" })],
-    }),
+    ...inclusionFields,
     defineField({
       name: "bestFor",
       title: "Best For",
@@ -143,18 +177,7 @@ export default defineType({
       description: "Traveler types this product suits best",
       of: [defineArrayMember({ type: "string" })],
       options: {
-        list: [
-          { title: "Couples", value: "couples" },
-          { title: "Families", value: "families" },
-          { title: "Solo Travelers", value: "solo" },
-          { title: "Groups", value: "groups" },
-          { title: "Adventure", value: "adventure" },
-          { title: "Luxury", value: "luxury" },
-          { title: "Honeymoon", value: "honeymoon" },
-          { title: "Photography", value: "photography" },
-          { title: "Culture", value: "culture" },
-          { title: "Budget", value: "budget" },
-        ],
+        list: BEST_FOR_OPTIONS,
       },
     }),
     defineField({
@@ -212,6 +235,29 @@ export default defineType({
               type: "array",
               of: [defineArrayMember({ type: "string" })],
             }),
+            defineField({
+              name: "bedType",
+              title: "Bed Type",
+              type: "string",
+              description: 'e.g. "Double/twin", "King bed"',
+            }),
+            defineField({
+              name: "viewType",
+              title: "View Type",
+              type: "string",
+              description: 'e.g. "Ocean view", "Garden view"',
+            }),
+            defineField({
+              name: "hasBalcony",
+              title: "Has Balcony",
+              type: "boolean",
+            }),
+            defineField({
+              name: "maxOccupancy",
+              title: "Max Occupancy",
+              type: "number",
+              description: "Maximum guests (from person count icons on source page)",
+            }),
           ],
           preview: {
             select: { title: "name", subtitle: "subtitle" },
@@ -219,24 +265,7 @@ export default defineType({
         }),
       ],
     }),
-    defineField({
-      name: "seo",
-      title: "SEO",
-      type: "object",
-      group: "seo",
-      fields: [
-        defineField({
-          name: "metaTitle",
-          title: "Meta Title",
-          type: "string",
-        }),
-        defineField({
-          name: "metaDescription",
-          title: "Meta Description",
-          type: "text",
-        }),
-      ],
-    }),
+    seoFields,
   ],
   preview: {
     select: {

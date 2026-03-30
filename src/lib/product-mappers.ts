@@ -28,11 +28,10 @@ export function sanityTourToProduct(tour: SanityTour): BaseProduct {
     lqip: tour.lqip,
     rating: tour.rating,
     reviewCount: tour.reviewCount,
-    region: tour.region,
+    regions: tour.regions,
     featured: tour.featured,
     duration: tour.duration,
     durationDays: tour.durationDays,
     startingPrice: tour.price,
-    destinations: tour.destinations,
   }
 }

@@ -9,7 +9,6 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { fallbackAboutStats, fallbackTeam } from "@/data/fallback-about"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
@@ -110,7 +109,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   ])
 
   const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
-  const stats = settings?.stats?.length ? settings.stats : fallbackAboutStats
+  const stats = settings?.stats ?? []
   const usps = settings?.usps?.length ? settings.usps : null
 
   return (
@@ -280,18 +279,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     </p>
                   </div>
                 ))
-              : fallbackTeam.map((member) => (
-                  <div key={member.name} className="text-center">
-                    <div className="mx-auto size-32 rounded-full bg-neutral-200 flex items-center justify-center text-xs text-neutral-400">
-                      {tc("photo")}
-                    </div>
-                    <h3 className="mt-4 text-base font-semibold text-foreground">{member.name}</h3>
-                    <p className="text-sm text-primary">{member.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {member.bio}
-                    </p>
-                  </div>
-                ))}
+              : null}
           </StaggerChildren>
         </div>
       </section>
