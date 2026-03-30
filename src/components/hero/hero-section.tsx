@@ -118,9 +118,9 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           </div>
         </div>
       </div>
-      {/* Scroll indicator — gentle bounce at bottom edge */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 motion-safe:animate-bounce hidden md:block">
-        <div className="flex flex-col items-center gap-1 text-foreground/40">
+      {/* Scroll indicator — sticky to viewport bottom, scrolls away with content */}
+      <div className="sticky bottom-6 hidden md:flex justify-center pointer-events-none">
+        <div className="flex flex-col items-center gap-1 text-foreground/40 motion-safe:animate-bounce">
           <span className="text-xs tracking-wider">{t("scrollHint")}</span>
           <svg width="20" height="10" viewBox="0 0 20 10" fill="none" aria-hidden="true">
             <path
