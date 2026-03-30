@@ -60,14 +60,16 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           <HeroRouteAnimation className="w-full" />
         </div>
 
-        {/* Text + search + CTA — staggered for organic feel */}
-        <div className="absolute top-[38%] right-8 left-[40%] flex flex-col gap-6">
-          <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
-            {resolvedHeadline}
-          </h1>
-          <p className="ml-16 max-w-md text-lg leading-relaxed text-muted-foreground">
-            {resolvedSubheadline}
-          </p>
+        {/* Text + search + CTA — vertically distributed for editorial rhythm */}
+        <div className="absolute top-[12%] right-8 bottom-[12%] left-[40%] flex flex-col justify-between px-4">
+          <div>
+            <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
+              {resolvedHeadline}
+            </h1>
+            <p className="mt-6 ml-16 max-w-md text-lg leading-relaxed text-muted-foreground">
+              {resolvedSubheadline}
+            </p>
+          </div>
 
           {/* Search stub */}
           <div className="ml-6 max-w-lg">
@@ -87,13 +89,13 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             <p className="mt-2 pl-5 text-xs text-muted-foreground">{t("searchHint")}</p>
           </div>
 
-          {/* Quick-link buttons */}
-          <div className="ml-10 flex gap-3">
+          {/* Quick-link buttons — evenly spaced to match search bar width */}
+          <div className="ml-6 flex max-w-lg justify-between">
             <Button
               variant="outline"
               size="lg"
               asChild
-              className="min-h-[44px] bg-white/80 backdrop-blur-sm hover:bg-white"
+              className="min-h-[44px] flex-1 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
               <Link href="/tours" data-testid="hero-cta">
                 <Compass className="mr-2 size-4" />
@@ -104,7 +106,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
               variant="outline"
               size="lg"
               asChild
-              className="min-h-[44px] bg-white/80 backdrop-blur-sm hover:bg-white"
+              className="ml-3 min-h-[44px] flex-1 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
               <Link href="/cruises">
                 <Ship className="mr-2 size-4" />
@@ -115,7 +117,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
               variant="outline"
               size="lg"
               asChild
-              className="min-h-[44px] bg-white/80 backdrop-blur-sm hover:bg-white"
+              className="ml-3 min-h-[44px] flex-1 bg-white/80 backdrop-blur-sm hover:bg-white"
             >
               <Link href="/explore">
                 <MapIcon className="mr-2 size-4" />
