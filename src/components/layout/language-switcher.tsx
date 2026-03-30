@@ -3,7 +3,6 @@
 import { Globe } from "lucide-react"
 import { useLocale } from "next-intl"
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
@@ -16,11 +15,7 @@ const languages = [
   { code: "ja", label: "日本語", flag: "🇯🇵" },
 ] as const
 
-interface LanguageSwitcherProps {
-  isTransparent?: boolean
-}
-
-export function LanguageSwitcher({ isTransparent = false }: LanguageSwitcherProps) {
+export function LanguageSwitcher() {
   const locale = useLocale()
   const pathname = usePathname()
   const router = useRouter()
@@ -36,19 +31,13 @@ export function LanguageSwitcher({ isTransparent = false }: LanguageSwitcherProp
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className={cn(
-            "gap-1.5",
-            isTransparent
-              ? "text-white hover:bg-white/10 hover:text-white"
-              : "text-foreground hover:bg-secondary",
-          )}
+        <button
+          type="button"
+          className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium text-foreground"
         >
           <Globe className="size-4" />
           <span className="hidden text-xl leading-none sm:inline">{currentLanguage.flag}</span>
-        </Button>
+        </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-44 p-1">
         {languages.map((lang) => (
@@ -56,7 +45,7 @@ export function LanguageSwitcher({ isTransparent = false }: LanguageSwitcherProp
             type="button"
             key={lang.code}
             onClick={() => onSelectLocale(lang.code)}
-            className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2.5 text-sm transition-colors hover:bg-secondary ${
+            className={`flex w-full cursor-pointer items-center gap-2.5 rounded-sm px-2.5 py-2.5 text-sm transition-colors hover:bg-secondary ${
               locale === lang.code ? "bg-secondary font-medium" : ""
             }`}
           >
