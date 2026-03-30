@@ -22,7 +22,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
       <div className="flex flex-col items-center px-6 pb-8 md:hidden">
         <HeroRouteAnimation className="w-full max-w-xs" showLabels={false} />
         <div className="flex flex-col items-center">
-          <h1 className="text-center text-4xl font-bold leading-[1.1] text-foreground md:text-5xl">
+          <h1 className="text-center font-serif text-4xl font-bold leading-[1.1] text-foreground md:text-5xl">
             {resolvedHeadline}
           </h1>
           <p className="mt-3 text-center text-base text-muted-foreground">{resolvedSubheadline}</p>
@@ -63,7 +63,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
         {/* Text + search + CTA — editorial spacing, generous vertical rhythm */}
         <div className="absolute top-[14%] right-8 left-[40%] flex flex-col px-4">
           {/* Headline group */}
-          <h1 className="max-w-xl text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
+          <h1 className="max-w-xl font-serif text-5xl leading-[1.08] font-bold text-foreground lg:text-[64px]">
             {resolvedHeadline}
           </h1>
           <p className="mt-6 ml-8 text-lg leading-relaxed text-muted-foreground">
@@ -89,7 +89,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           </div>
 
           {/* Quick-link navigation — editorial text links */}
-          <div className="mt-14 ml-4 flex max-w-lg gap-8">
+          <div className="mt-14 ml-4 flex max-w-lg gap-12">
             <Link
               href="/tours"
               data-testid="hero-cta"
