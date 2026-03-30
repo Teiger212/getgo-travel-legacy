@@ -37,7 +37,8 @@
     "searchButton": "Search",
     "quickTours": "Tours",
     "quickCruises": "Cruises",
-    "quickMap": "Regional Map"
+    "quickMap": "Regional Map",
+    "scrollHint": "Scroll to explore"
   },
   "common": {
     "from": "From",

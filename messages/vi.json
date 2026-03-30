@@ -37,7 +37,8 @@
     "searchButton": "Tìm kiếm",
     "quickTours": "Tour",
     "quickCruises": "Du thuyền",
-    "quickMap": "Bản đồ"
+    "quickMap": "Bản đồ",
+    "scrollHint": "Cuộn để khám phá"
   },
   "common": {
     "from": "Từ",

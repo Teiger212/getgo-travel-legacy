@@ -37,7 +37,8 @@
     "searchButton": "検索",
     "quickTours": "ツアー",
     "quickCruises": "クルーズ",
-    "quickMap": "地域マップ"
+    "quickMap": "地域マップ",
+    "scrollHint": "スクロールして探索"
   },
   "common": {
     "from": "料金",

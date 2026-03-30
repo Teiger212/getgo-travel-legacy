@@ -37,7 +37,8 @@
     "searchButton": "검색",
     "quickTours": "투어",
     "quickCruises": "크루즈",
-    "quickMap": "지역 지도"
+    "quickMap": "지역 지도",
+    "scrollHint": "스크롤하여 탐색"
   },
   "common": {
     "from": "최저",

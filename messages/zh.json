@@ -37,7 +37,8 @@
     "searchButton": "搜索",
     "quickTours": "旅游线路",
     "quickCruises": "邮轮",
-    "quickMap": "地区地图"
+    "quickMap": "地区地图",
+    "scrollHint": "向下滚动探索"
   },
   "common": {
     "from": "起价",
