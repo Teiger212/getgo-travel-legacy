@@ -618,25 +618,47 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 9: Page Polish: Homepage
 
-**Rationale:** The homepage is the highest-traffic entry point. After functional phases are complete, this pass focuses on making it visually distinctive — hero section, featured sections, testimonials, stats, CTAs. UX, visual design, code quality, and performance.
+**Rationale:** The homepage is the highest-traffic entry point. The watercolor hero is distinctive but the sections below (USPs, testimonials, stats, CTA) follow a generic SaaS stripe pattern. This pass carries the editorial warmth of the hero into the content sections and sharpens the conversion funnel.
 
 **Pages:** `/`
-**Scope:** Visual/UX polish, code quality, component optimization, animation refinement, responsive fine-tuning
+**Scope:** Visual/UX polish, section rhythm, trust signal placement, CTA alignment, responsive fine-tuning
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
 
-**Plans:** 3/4 plans executed
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate page flow, hierarchy, emotional resonance
+2. `/impeccable:bolder` — break visual monotony in content sections below hero
+3. `/impeccable:clarify` — align CTAs (hero → content → bottom), sharpen copy
+4. `/impeccable:polish` — spacing rhythm, alignment, section transitions
+5. `/impeccable:adapt` — mobile responsiveness, touch targets, sticky CTA behavior
+
+**Key critique findings (from phase 7 session):**
+- Content sections below hero are visually monotonous (alternating white/gray stripes)
+- Stats section feels disconnected (floating numbers, no narrative context)
+- Trust signals (USPs) should appear higher — before product browsing
+- Hero-to-content warmth doesn't carry through
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
 
 ---
 
 ## Phase 10: Page Polish: Cruises
 
-**Rationale:** Cruise listing and detail pages are the primary conversion path. Polish the filter UX, image gallery, itinerary accordion, sidebar, and booking flow stub.
+**Rationale:** Cruise listing and detail pages are the primary conversion path. Polish the filter UX, image gallery, itinerary accordion, sidebar, and booking flow stub. Focus on comparison confidence — users need to quickly distinguish between similar cruises.
 
 **Pages:** `/cruises`, `/cruises/[slug]`
-**Scope:** Visual/UX polish, code quality, filter interactions, gallery experience, pricing presentation
+**Scope:** Visual/UX polish, filter interactions, gallery experience, pricing presentation, comparison clarity
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate listing comparison UX, detail page hierarchy
+2. `/impeccable:clarify` — pricing clarity, inclusion/exclusion wording, cabin descriptions
+3. `/impeccable:animate` — gallery transitions, filter state changes, accordion reveals
+4. `/impeccable:adapt` — mobile gallery, filter sheet, booking stub responsive
+5. `/impeccable:polish` — card differentiation, image quality, spacing consistency
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -644,12 +666,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 11: Page Polish: Tours
 
-**Rationale:** Tours listing and detail pages mirror cruises as a conversion path. Polish the grid layout, detail page highlights, includes/excludes, pricing, and region filtering.
+**Rationale:** Tours listing and detail pages mirror cruises as a conversion path. Polish the grid layout, detail page highlights, includes/excludes, pricing, and region filtering. Tours have more diversity (multi-day, multi-region) so the grid needs stronger visual differentiation.
 
 **Pages:** `/tours`, `/tours/[slug]`
-**Scope:** Visual/UX polish, code quality, grid layout, detail typography, pricing clarity
+**Scope:** Visual/UX polish, grid layout, detail typography, pricing clarity, region filter UX
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate grid scannability, detail page flow
+2. `/impeccable:clarify` — tour type labels, duration/pricing, bestFor tags
+3. `/impeccable:adapt` — grid responsive breakpoints, filter sheet, pagination
+4. `/impeccable:polish` — card variety, highlight presentation, spacing
+5. `/impeccable:harden` — empty state for filtered results, long tour names, CJK text overflow
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -657,12 +687,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 12: Page Polish: Explore
 
-**Rationale:** The explore page is the discovery entry point. Polish map interactions, carousel, region drill-down, and transitions. **Note:** TBD whether explore stays as standalone page or gets ported into homepage — revisit scope when this phase starts.
+**Rationale:** The explore page is the discovery entry point with the interactive Vietnam map. Polish map interactions, carousel, region drill-down, and transitions. TBD whether explore stays standalone or merges into homepage.
 
 **Pages:** `/explore` (may merge into homepage — TBD)
-**Scope:** Visual/UX polish, code quality, map interactions, carousel refinement, responsive behavior
+**Scope:** Visual/UX polish, map interactions, carousel refinement, responsive behavior
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate map discoverability, region drill-down flow
+2. `/impeccable:animate` — map hover/select transitions, region reveal, carousel snap
+3. `/impeccable:adapt` — mobile carousel, map touch interactions, orientation handling
+4. `/impeccable:bolder` — make the map feel more like an invitation to explore, less like a utility
+5. `/impeccable:polish` — region card consistency, spacing, transition smoothness
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -670,12 +708,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 13: Page Polish: Blog
 
-**Rationale:** Blog listing and detail pages drive organic traffic. Polish card layout, article typography, reading experience, and related content.
+**Rationale:** Blog listing and detail pages drive organic SEO traffic. Polish card layout, article typography, reading experience, and related content. The reading experience should feel editorial — like a travel magazine, not a generic blog template.
 
 **Pages:** `/blog`, `/blog/[slug]`
-**Scope:** Visual/UX polish, code quality, reading experience, typography, content presentation
+**Scope:** Visual/UX polish, reading experience, typography, content presentation, related articles
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate reading experience, article typography, content hierarchy
+2. `/impeccable:clarify` — article metadata, author attribution, reading time presentation
+3. `/impeccable:bolder` — elevate from generic blog to editorial travel magazine feel
+4. `/impeccable:adapt` — reading experience on mobile, image sizing, line length
+5. `/impeccable:polish` — typography refinement, image placement, related content section
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -683,12 +729,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 14: Page Polish: About
 
-**Rationale:** About page builds trust. Polish team section, story narrative, stats presentation, and trust signals.
+**Rationale:** About page is the trust-building page — "meet the team behind the recommendations." Polish team section, story narrative, and trust signals. Should feel personal and authentic, not corporate.
 
 **Pages:** `/about`
-**Scope:** Visual/UX polish, code quality, brand storytelling, team presentation
+**Scope:** Visual/UX polish, brand storytelling, team presentation, trust signals
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate storytelling flow, emotional resonance, trust building
+2. `/impeccable:clarify` — team bios, company story copy, CTA wording
+3. `/impeccable:bolder` — make team section feel personal (not stock photo grid)
+4. `/impeccable:polish` — section flow, image treatment, spacing
+5. `/impeccable:colorize` — warm tones for storytelling sections, visual differentiation
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -696,12 +750,20 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 
 ## Phase 15: Page Polish: Contact
 
-**Rationale:** Contact page is the final conversion step. Polish form UX, validation states, API integration (Resend), success/error handling, and accessibility.
+**Rationale:** Contact page is the final conversion step — where browsing becomes action. Polish form UX, validation states, success/error handling. Should feel low-pressure and approachable, not like a corporate inquiry form.
 
 **Pages:** `/contact`
-**Scope:** Visual/UX polish, code quality, form interactions, API error handling, loading states
+**Scope:** Visual/UX polish, form interactions, validation UX, loading/success/error states
 **Requirements covered:** _(polish pass — no new v1 requirements)_
 **Status:** Not Started
+**UI hint:** yes
+
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate form approachability, field clarity, conversion friction
+2. `/impeccable:clarify` — field labels, placeholder text, error messages, success copy
+3. `/impeccable:harden` — validation edge cases, API error handling, i18n form labels
+4. `/impeccable:delight` — success state celebration, confirmation messaging
+5. `/impeccable:polish` — form spacing, field sizing, button placement, mobile keyboard handling
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
