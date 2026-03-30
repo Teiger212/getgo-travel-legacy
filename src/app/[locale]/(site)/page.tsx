@@ -155,12 +155,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {usps.map((usp) => {
                 const Icon = getIcon(usp.icon ?? "") || ShieldCheck
                 return (
-                  <StaggerItem key={usp.title} className="group flex gap-5">
-                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-bay/10 transition-all duration-300 group-hover:bg-emerald-bay/15 group-hover:scale-110 group-hover:shadow-md group-hover:shadow-emerald-bay/10">
-                      <Icon className="size-6 text-emerald-bay transition-transform duration-300 group-hover:scale-110" />
+                  <StaggerItem
+                    key={usp.title}
+                    className="group flex cursor-default gap-5 rounded-xl p-3 -m-3 transition-colors duration-300 hover:bg-emerald-bay/[0.03]"
+                  >
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-bay/10 transition-all duration-300 group-hover:bg-emerald-bay/20 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-emerald-bay/15">
+                      <Icon className="size-6 text-emerald-bay" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-foreground">{usp.title}</h3>
+                      <h3 className="text-lg font-semibold text-foreground transition-colors duration-300 group-hover:text-emerald-bay">
+                        {usp.title}
+                      </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                         {usp.description}
                       </p>
