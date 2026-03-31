@@ -16,8 +16,8 @@ progress:
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
-**Session:** Contact page polish + homepage hero
-**Stopped at:** Completed 09.5-02-PLAN.md (both plans complete)
+**Session:** Phase 9.5 cross-page design consistency
+**Stopped at:** 2026-03-31 - Completed quick task 260331-rrz: Fix Phase 9.5 gaps
 
 ---
 
@@ -339,6 +339,7 @@ Next up: Phase 8 (blog-infrastructure)
 | 260328-0jx | Fix audit v2 findings: mechanical cleanups + substantive fixes | 2026-03-28 | 741139f, 6531cad | [260328-0jx](./quick/260328-0jx-fix-audit-v2-findings-mechanical-quick-w/) |
 | 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
 | 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
+| 260331-rrz | Fix Phase 9.5 gaps: ContentPageLayout + remove warm-sand headers | 2026-03-31 | b887e53 | [260331-rrz](./quick/260331-rrz-fix-phase-9-5-verification-gaps-create-c/) |
 | 260328-qut | Merge region/destinations into regions array | 2026-03-28 | bb33086, 0a838a1 | [260328-qut](./quick/260328-qut-merge-region-destinations-into-regions-a/) |
 | 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
 
