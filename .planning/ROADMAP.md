@@ -21,7 +21,7 @@
 | 4 | 3/4 | In Progress|  |
 | 5 | 1/3 | In Progress|  |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
-| 7 | Homepage Hero + Visual Polish | DSGN-05 | Not Started |
+| 7 | Homepage Hero + Visual Polish | DSGN-05 | Complete |
 | 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Not Started |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Not Started |
@@ -32,7 +32,7 @@
 | 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
-| 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Not Started |
+| 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
 | 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
 | 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
@@ -845,13 +845,17 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Pages:** `/contact`, footer (social links appear site-wide)
 **Scope:** Remove or replace non-functional stubs, fix inaccurate data, clean up footer social links
 **Requirements covered:** _(functional fix — no existing v1 requirement)_
-**Status:** Not Started
+**Status:** Mostly Done (resolved in Phase 15 session)
 
-**Known issues:**
-- Map placeholder: gray box with MapPin icon — either embed a real map (Google Maps/Leaflet) or remove entirely
-- Social links in footer: `facebook.com`, `instagram.com`, `youtube.com`, `tripadvisor.com` — company has no actual presence; remove or replace with real URLs when accounts exist
-- `aggregateRating: { ratingCount: 500 }` in JSON-LD — verify this is real data, not fabricated (Google penalizes fake structured data)
-- Email mismatch: `info@getgotravel.com` vs `info.getgotravel@gmail.com` — standardize
+**Resolved:**
+- ~~Map placeholder~~ → Real Google Maps embed with GETGO TRAVEL place pin
+- ~~Email mismatch~~ → Standardized to info.getgotravel@gmail.com in Sanity + code fallbacks
+- Real address (17D P. Hàng Da) and phone (+84 862 522 029) in Sanity + fallbacks
+- Resend removed, contact action stubbed pending Zoho/SMTP decision
+
+**Remaining:**
+- Social links in footer: still generic URLs — need real accounts or removal
+- `aggregateRating: { ratingCount: 500 }` in JSON-LD — verify or remove
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
