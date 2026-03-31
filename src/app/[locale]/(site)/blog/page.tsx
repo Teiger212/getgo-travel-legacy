@@ -91,11 +91,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       />
       {/* Blog Grid */}
       {!useSanity ? (
-        <EmptyState
-          heading={t("emptyStateHeading")}
-          body={t("emptyStateBody")}
-          clearLabel=""
-        />
+        <EmptyState heading={t("emptyStateHeading")} body={t("emptyStateBody")} clearLabel="" />
       ) : (
         <StaggerChildren className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
           {posts.map((post, index) => {
