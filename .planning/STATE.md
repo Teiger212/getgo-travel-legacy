@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 08-03-PLAN.md
-last_updated: "2026-03-31"
+stopped_at: Completed 08-02-PLAN.md
+last_updated: "2026-03-31T09:54:51.400Z"
 progress:
   total_phases: 24
   completed_phases: 8
-  total_plans: 32
-  completed_plans: 29
+  total_plans: 29
+  completed_plans: 28
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,13 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 8 UI-SPEC approved
+**Stopped at:** Completed 08-02-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 08 (blog-infrastructure) — EXECUTING
-Plan: 1 of 3
+Phase: 07 (homepage-hero) — COMPLETE
 Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
@@ -41,7 +40,7 @@ Next up: Phase 8 (blog-infrastructure)
 | 4 | Product Enhancements | Complete | 4/4 |
 | 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
 | 15 | Page Polish: Contact | Complete | via quick task |
-| 8 | Blog Infrastructure | In Progress | 3/3 (08-01, 08-02, 08-03 done) |
+| 8 | Blog Infrastructure | Not Started | 0/? |
 
 ---
 
@@ -358,20 +357,6 @@ Next up: Phase 8 (blog-infrastructure)
 - Branch: feat/phase-7 (worktree, not merged to main yet)
 - Remaining: Plan 03 (visual polish / remaining hero refinements)
 - Known issues: Mekong Delta label missing from map image (9 of 10 landmarks labeled), motorbike angle slightly off between Phong Nha→Hoi An
-
-**2026-03-31 — Phase 08 Plan 03 execution**
-
-- Upgraded `generateArticleJsonLd` in `src/lib/structured-data.ts`: `@type` changed from "Article" to "BlogPosting"
-- Added optional `wordCount` parameter to function signature and output
-- Blog detail page now computes word count from Portable Text body blocks and passes it to JSON-LD
-- TypeScript fix: cast body as `PortableTextBlock[]` to avoid union type narrowing issue with `.filter().flatMap()`
-- Added E2E test `"blog detail page has BlogPosting JSON-LD"` to `e2e/seo.spec.ts` — verifies @graph contains BlogPosting entity with headline, author, publisher
-- Test skips gracefully when no blog posts are seeded (expected CI behavior)
-- Pre-existing seo.spec.ts failure noted (homepage @type check at root vs @graph) — logged to deferred-items, out of scope
-- Decision: Keep function name `generateArticleJsonLd` (BlogPosting is subtype; renaming breaks callers)
-- Task 1 commit: 1778c16
-- Task 2 commit: 35a2993
-- BLOG-05 requirement addressed
 
 ## Continuity Notes
 
