@@ -5,5 +5,4 @@ export const navLinks = [
   { href: "/explore", labelKey: "explore" },
   { href: "/about", labelKey: "about" },
   { href: "/blog", labelKey: "blog" },
-  { href: "/contact", labelKey: "contact" },
 ] as const

@@ -8,8 +8,8 @@ const ORGANIZATION = {
   telephone: "+84-862-522-029",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "17D Hang Da",
-    addressLocality: "Hoan Kiem, Hanoi",
+    streetAddress: "17D P. Hàng Da",
+    addressLocality: "Hàng Bông, Hoàn Kiếm, Hà Nội",
     addressCountry: "VN",
   },
 }

@@ -70,7 +70,7 @@ export function Header() {
 
         {/* Desktop navigation */}
         <NavigationMenu className="hidden md:flex" viewport={false}>
-          <NavigationMenuList>
+          <NavigationMenuList className="gap-1">
             {links.map((link) => {
               const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
               const isActive = link.href === "/" ? basePath === "/" : basePath.startsWith(link.href)

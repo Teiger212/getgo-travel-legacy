@@ -56,71 +56,25 @@ export async function generateMetadata({
   }
 }
 
-const fallbackContactInfo = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "info.getgotravel@gmail.com",
-    href: "mailto:info.getgotravel@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone / WhatsApp",
-    value: "+84 862 522 029",
-    href: "tel:+84862522029",
-  },
-  {
-    icon: MapPin,
-    label: "Office",
-    value: "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
-    href: null,
-  },
-  {
-    icon: Clock,
-    label: "Operating Hours",
-    value: "Monday - Sunday, 7:00 AM - 10:00 PM (Vietnam Time, GMT+7)",
-    href: null,
-  },
-]
-
-function buildContactInfo(settings: SanitySiteSettings | null, t: (key: string) => string) {
-  const items = [
-    {
-      icon: Mail,
-      label: t("emailLabel"),
-      value: settings?.contactEmail || fallbackContactInfo[0].value,
-      href: settings?.contactEmail
-        ? `mailto:${settings.contactEmail}`
-        : fallbackContactInfo[0].href,
-    },
-    {
-      icon: Phone,
-      label: t("phoneLabel"),
-      value: settings?.contactPhone || fallbackContactInfo[1].value,
-      href: settings?.contactPhone
-        ? `tel:${settings.contactPhone.replace(/\s/g, "")}`
-        : fallbackContactInfo[1].href,
-    },
+function buildContactDetails(settings: SanitySiteSettings | null, t: (key: string) => string) {
+  return [
     {
       icon: MapPin,
       label: t("officeLabel"),
-      value: settings?.officeAddress || fallbackContactInfo[2].value,
-      href: null,
+      value: settings?.officeAddress || "17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội",
     },
     {
       icon: Clock,
       label: t("operatingHoursLabel"),
-      value: settings?.operatingHours || fallbackContactInfo[3].value,
-      href: null,
+      value:
+        settings?.operatingHours || "Monday - Sunday, 7:00 AM - 10:00 PM (Vietnam Time, GMT+7)",
     },
   ]
-
-  return items
 }
 
 function buildChannels(settings: SanitySiteSettings | null) {
-  const phone = settings?.contactPhone || fallbackContactInfo[1].value
-  const email = settings?.contactEmail || fallbackContactInfo[0].value
+  const phone = settings?.contactPhone || "+84 862 522 029"
+  const email = settings?.contactEmail || "info.getgotravel@gmail.com"
   return [
     {
       icon: Mail,
@@ -191,7 +145,7 @@ export default async function ContactPage({
     }),
   ])
 
-  const contactInfo = buildContactInfo(settings, t)
+  const contactDetails = buildContactDetails(settings, t)
   const channels = buildChannels(settings)
 
   return (
@@ -203,11 +157,11 @@ export default async function ContactPage({
         email={settings?.contactEmail || "info@getgotravel.com"}
         telephone={settings?.contactPhone || "+84-862-522-029"}
         address={{
-          streetAddress: "17D Hang Da",
-          addressLocality: "Hoan Kiem, Hanoi",
+          streetAddress: "17D P. Hàng Da",
+          addressLocality: "Hàng Bông, Hoàn Kiếm, Hà Nội",
           addressCountry: "VN",
         }}
-        geo={{ latitude: 21.0285, longitude: 105.8542 }}
+        geo={{ latitude: 21.0303917, longitude: 105.84669 }}
         openingHoursSpecification={{
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           opens: "08:00",
@@ -247,33 +201,36 @@ export default async function ContactPage({
 
           {/* Contact Info Sidebar */}
           <FadeIn direction="left" delay={0.2} className="space-y-8">
-            <div className="space-y-6">
-              {contactInfo.map((item) => (
+            <div className="space-y-4">
+              {contactDetails.map((item) => (
                 <div key={item.label} className="flex min-h-11 items-start gap-3">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                     <item.icon className="size-5 text-primary" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">{item.label}</p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="break-all text-sm text-primary hover:underline sm:break-normal"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-sm text-muted-foreground">{item.value}</p>
-                    )}
+                    <p className="text-sm text-muted-foreground">{item.value}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Map Placeholder */}
-            <div className="aspect-[4/3] rounded-xl bg-muted flex items-center justify-center text-sm text-muted-foreground">
-              <MapPin className="mr-2 size-5" />
-              {t("mapPlaceholder")}
+            {/* Google Maps Embed */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <MapPin className="size-5 animate-pulse text-muted-foreground" />
+              </div>
+              <iframe
+                className="relative z-10"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.0!2d105.84669!3d21.0303917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7005210d8d%3A0xe30bde839e680fd!2sGETGO+TRAVEL!5e0!3m2!1sen!2svn!4v1"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="GetGo Travel Office — 17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội"
+              />
             </div>
 
             <Card className="bg-warm-sand/50">

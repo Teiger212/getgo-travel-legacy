@@ -13,7 +13,7 @@ const fallbackSocialLinks = [
 const fallbackContact = {
   email: "info.getgotravel@gmail.com",
   phone: "+84 862 522 029",
-  address: "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
+  address: "17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội",
 }
 
 const socialIconMap: Record<string, typeof Facebook> = {
