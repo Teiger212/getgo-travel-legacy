@@ -24,7 +24,7 @@
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Complete |
 | 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
-| 9.5 | 1/2 | In Progress|  |
+| 9.5 | 1/2 | Complete    | 2026-03-31 |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Not Started |
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Not Started |
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
@@ -646,7 +646,7 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Scope:** Full design consistency audit + fixes — header treatments, section backgrounds, spacing rhythm, typography scale, CTA patterns, card styles, color token usage, component adoption gaps
 **Requirements covered:** _(design consistency — no new v1 requirements)_
 **Status:** Planned
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 09.5-01-PLAN.md — Create ContentPageLayout + migrate About/Privacy/Terms pages
