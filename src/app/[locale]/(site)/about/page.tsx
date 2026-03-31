@@ -9,8 +9,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { buildJsonLdGraph, generateOrganizationJsonLd } from "@/lib/structured-data"
 
@@ -25,40 +24,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("aboutTitle")
-  const description = t("aboutDescription")
-  const canonical = locale === "en" ? `${BASE_URL}/about` : `${BASE_URL}/${locale}/about`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/about"),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
-      type: "website",
-      images: [
-        {
-          url: `${BASE_URL}/images/og-about.jpg`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/about",
+    locale,
+    titleKey: "aboutTitle",
+    descriptionKey: "aboutDescription",
+    ogImagePath: "/images/og-about.jpg",
+  })
 }
 
 const fallbackValues = [

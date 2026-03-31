@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -31,35 +31,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("blogTitle")
-  const description = t("blogDescription")
-  const path = "/blog"
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
-
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages(path),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
-      type: "website",
-      images: [{ url: `${BASE_URL}/images/og-blog.jpg`, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/blog",
+    locale,
+    titleKey: "blogTitle",
+    descriptionKey: "blogDescription",
+    ogImagePath: "/images/og-blog.jpg",
+  })
 }
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -2,8 +2,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { FadeIn } from "@/components/animations/fade-in"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { BASE_URL } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 
 export async function generateMetadata({
   params,
@@ -11,19 +10,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("privacyTitle")
-  const description = t("privacyDescription")
-  const canonical = locale === "en" ? `${BASE_URL}/privacy` : `${BASE_URL}/${locale}/privacy`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/privacy"),
-      canonical,
-    },
-  }
+  return buildPageMetadata({
+    path: "/privacy",
+    locale,
+    titleKey: "privacyTitle",
+    descriptionKey: "privacyDescription",
+  })
 }
 
 export function generateStaticParams() {
