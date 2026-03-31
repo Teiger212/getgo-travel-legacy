@@ -645,14 +645,12 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Pages:** All pages site-wide
 **Scope:** Full design consistency audit + fixes — header treatments, section backgrounds, spacing rhythm, typography scale, CTA patterns, card styles, color token usage, component adoption gaps
 **Requirements covered:** _(design consistency — no new v1 requirements)_
-**Status:** Not Started
+**Status:** Planned
+**Plans:** 2 plans
 
-**Approach:**
-1. Run full visual + code audit across all pages to catalog inconsistencies
-2. Decide on canonical patterns (e.g., should all listing pages get warm header? should About adopt ListingPageLayout?)
-3. Implement normalizations in shared components where possible, page-level fixes where needed
-
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+Plans:
+- [ ] 09.5-01-PLAN.md — Create ContentPageLayout + migrate About/Privacy/Terms pages
+- [ ] 09.5-02-PLAN.md — Normalize listing headers, contact card, blog CTA, detail page grids
 
 ---
 
