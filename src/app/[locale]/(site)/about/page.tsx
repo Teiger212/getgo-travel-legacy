@@ -5,12 +5,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations/fade-in"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { getIcon } from "@/lib/icon-map"
 import { buildJsonLdGraph, generateOrganizationJsonLd } from "@/lib/structured-data"
 
@@ -25,40 +24,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("aboutTitle")
-  const description = t("aboutDescription")
-  const canonical = locale === "en" ? `${BASE_URL}/about` : `${BASE_URL}/${locale}/about`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/about"),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
-      type: "website",
-      images: [
-        {
-          url: `${BASE_URL}/images/og-about.jpg`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/about",
+    locale,
+    titleKey: "aboutTitle",
+    descriptionKey: "aboutDescription",
+    ogImagePath: "/images/og-about.jpg",
+  })
 }
 
 const fallbackValues = [
@@ -113,30 +85,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const usps = settings?.usps?.length ? settings.usps : null
 
   return (
-    <main>
+    <ContentPageLayout
+      title={t("heroTitle")}
+      description={t("heroDescription")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
+      locale={locale}
+    >
       <JsonLdScript data={buildJsonLdGraph(generateOrganizationJsonLd())} scriptKey="graph" />
 
-      {/* Hero */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <Breadcrumbs
-            items={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
-            locale={locale}
-          />
-          <FadeIn direction="up">
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-              {t("heroTitle")}
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              {t("heroDescription")}
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
       {/* Story */}
-      <section className="bg-neutral-50 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 py-16 sm:py-24 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 mt-16">
+        <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <FadeIn direction="right">
               <SectionHeader title={t("ourStory")} />
@@ -178,8 +137,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Trust Stats */}
-      <section className="py-14 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-5xl">
           <StaggerChildren
             staggerDelay={0.15}
             className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
@@ -197,8 +156,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Values */}
-      <section className="bg-neutral-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 py-16 sm:py-24 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="mx-auto max-w-7xl">
           <SectionHeader
             title={t("whatWeBelieve")}
             subtitle={t("whatWeBelieveDescription")}
@@ -244,8 +203,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Team */}
-      <section className="py-20 sm:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl">
           <SectionHeader title={t("meetTheTeam")} subtitle={t("meetTheTeamDescription")} centered />
           <StaggerChildren
             staggerDelay={0.15}
@@ -292,8 +251,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         primaryHref="/contact"
         secondaryLabel={t("browseCruises")}
         secondaryHref="/cruises"
-        className="bg-neutral-50"
+        className="mt-8 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
       />
-    </main>
+    </ContentPageLayout>
   )
 }

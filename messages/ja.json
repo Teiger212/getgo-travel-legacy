@@ -24,6 +24,7 @@
     "ctaTitle": "ベトナムを探検する準備はできましたか？",
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
     "findYourCruise": "クルーズを見つける",
+    "exploreTheMap": "マップを探索する",
     "talkToOurTeam": "スタッフに相談する",
     "viewAllCruises": "すべてのクルーズを見る",
     "statsHeading": "私たちの実績"
@@ -220,7 +221,11 @@
       "culture-history": "文化と歴史",
       "food-drink": "グルメ",
       "planning-logistics": "旅行計画"
-    }
+    },
+    "ctaTitle": "ベトナムを探検する準備はできましたか？",
+    "ctaDescription": "ハロン湾クルーズから全国のガイドツアーまで、最高の体験をお探しします。",
+    "ctaCruises": "クルーズを見る",
+    "ctaTours": "ツアーを探す"
   },
   "blogDetail": {
     "breadcrumbHome": "ホーム",

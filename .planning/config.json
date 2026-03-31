@@ -35,7 +35,9 @@
       "~/.claude/skills/seo-aeo-best-practices",
       "~/.claude/skills/react-best-practices"
     ],
-    "gsd-ui-checker": ["~/.claude/skills/react-best-practices"],
+    "gsd-ui-checker": [
+      "~/.claude/skills/react-best-practices"
+    ],
     "gsd-ui-auditor": [
       "~/.claude/skills/react-best-practices",
       "~/.claude/skills/seo-aeo-best-practices"

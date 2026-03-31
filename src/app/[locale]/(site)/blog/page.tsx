@@ -1,9 +1,11 @@
-import { ArrowRight, BookOpen, Clock } from "lucide-react"
+import { ArrowRight, Clock } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
+import { CtaSection } from "@/components/shared/cta-section"
+import { EmptyState } from "@/components/shared/empty-state"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -17,7 +19,7 @@ import {
 } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -30,35 +32,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("blogTitle")
-  const description = t("blogDescription")
-  const path = "/blog"
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
-
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages(path),
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: "GetGo Travel",
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
-      type: "website",
-      images: [{ url: `${BASE_URL}/images/og-blog.jpg`, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  }
+  return buildPageMetadata({
+    path: "/blog",
+    locale,
+    titleKey: "blogTitle",
+    descriptionKey: "blogDescription",
+    ogImagePath: "/images/og-blog.jpg",
+  })
 }
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -111,13 +91,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       />
       {/* Blog Grid */}
       {!useSanity ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-4">
-          <BookOpen className="size-12 text-muted-foreground" />
-          <h3 className="text-lg font-semibold">{t("emptyStateHeading")}</h3>
-          <p className="text-sm text-muted-foreground text-center max-w-sm">
-            {t("emptyStateBody")}
-          </p>
-        </div>
+        <EmptyState heading={t("emptyStateHeading")} body={t("emptyStateBody")} clearLabel="" />
       ) : (
         <StaggerChildren className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
           {posts.map((post, index) => {
@@ -209,6 +183,15 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           })}
         </StaggerChildren>
       )}
+      <CtaSection
+        title={t("ctaTitle")}
+        subtitle={t("ctaDescription")}
+        primaryLabel={t("ctaCruises")}
+        primaryHref="/cruises"
+        secondaryLabel={t("ctaTours")}
+        secondaryHref="/tours"
+        className="py-16 sm:py-24"
+      />
     </ListingPageLayout>
   )
 }

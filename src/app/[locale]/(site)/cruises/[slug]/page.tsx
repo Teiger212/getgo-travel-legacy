@@ -211,7 +211,7 @@ export default async function CruiseDetailPage({
         <div id="hero-sentinel" />
 
         {/* Cruise Header */}
-        <div className="mt-10 grid gap-10 lg:grid-cols-3">
+        <div className="mt-12 grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <div className="flex flex-wrap items-center gap-2">
               {cruise.badge && <Badge>{cruise.badge}</Badge>}

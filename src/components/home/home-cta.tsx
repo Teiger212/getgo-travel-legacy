@@ -11,7 +11,7 @@ export function HomeCta() {
   const links = [
     { href: "/cruises", icon: Ship, label: t("exploreCruises") },
     { href: "/tours", icon: Compass, label: t("findYourCruise") },
-    { href: "/explore", icon: MapIcon, label: "Explore the Map" },
+    { href: "/explore", icon: MapIcon, label: t("exploreTheMap") },
   ]
 
   return (

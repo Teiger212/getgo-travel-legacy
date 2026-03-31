@@ -24,6 +24,7 @@
     "ctaTitle": "准备好探索越南了吗？",
     "ctaDescription": "告诉我们您的出行日期、团队人数和预算，我们的旅行顾问将为您量身定制完美行程——无需预付，没有任何压力。",
     "findYourCruise": "寻找您的邮轮",
+    "exploreTheMap": "探索地图",
     "talkToOurTeam": "联系我们的团队",
     "viewAllCruises": "查看所有邮轮",
     "statsHeading": "我们的业绩"
@@ -220,7 +221,11 @@
       "culture-history": "文化与历史",
       "food-drink": "美食",
       "planning-logistics": "行程规划"
-    }
+    },
+    "ctaTitle": "准备探索越南了吗？",
+    "ctaDescription": "从下龙湾游船到全国各地的导游之旅，我们帮您找到完美的体验。",
+    "ctaCruises": "浏览游船",
+    "ctaTours": "探索旅游"
   },
   "blogDetail": {
     "breadcrumbHome": "首页",

@@ -1,9 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
-import { FadeIn } from "@/components/animations/fade-in"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { BASE_URL } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { ContentPageLayout } from "@/components/shared/content-page-layout"
+import { buildPageMetadata } from "@/lib/i18n-metadata"
 
 export async function generateMetadata({
   params,
@@ -11,19 +9,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations("metadata")
-  const title = t("privacyTitle")
-  const description = t("privacyDescription")
-  const canonical = locale === "en" ? `${BASE_URL}/privacy` : `${BASE_URL}/${locale}/privacy`
-  return {
-    title,
-    description,
-    alternates: {
-      languages: getAlternateLanguages("/privacy"),
-      canonical,
-    },
-  }
+  return buildPageMetadata({
+    path: "/privacy",
+    locale,
+    titleKey: "privacyTitle",
+    descriptionKey: "privacyDescription",
+  })
 }
 
 export function generateStaticParams() {
@@ -37,29 +28,20 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const [t, nt] = await Promise.all([getTranslations("legal"), getTranslations("nav")])
 
   return (
-    <main className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[{ label: nt("home"), href: "/" }, { label: t("privacyTitle") }]}
-          locale={locale}
-        />
-
-        <FadeIn direction="up" className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {t("privacyTitle")}
-          </h1>
-
-          <div className="mt-12 prose prose-lg max-w-none">
-            <p className="text-muted-foreground">
-              {t("privacyBody").split("info.getgotravel@gmail.com")[0]}
-              <a href="mailto:info.getgotravel@gmail.com" className="text-primary hover:underline">
-                info.getgotravel@gmail.com
-              </a>
-              {t("privacyBody").split("info.getgotravel@gmail.com")[1]}
-            </p>
-          </div>
-        </FadeIn>
+    <ContentPageLayout
+      title={t("privacyTitle")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("privacyTitle") }]}
+      locale={locale}
+    >
+      <div className="mt-12 prose prose-lg max-w-none">
+        <p className="text-muted-foreground">
+          {t("privacyBody").split("info.getgotravel@gmail.com")[0]}
+          <a href="mailto:info.getgotravel@gmail.com" className="text-primary hover:underline">
+            info.getgotravel@gmail.com
+          </a>
+          {t("privacyBody").split("info.getgotravel@gmail.com")[1]}
+        </p>
       </div>
-    </main>
+    </ContentPageLayout>
   )
 }

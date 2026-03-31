@@ -104,7 +104,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <Suspense
         fallback={
-          <section className="relative flex min-h-screen items-center justify-center bg-[#f5f0e8] -mt-16">
+          <section className="relative flex min-h-screen items-center justify-center bg-parchment -mt-16">
             <div className="text-center">
               <div className="mx-auto h-12 w-48 animate-pulse rounded bg-neutral-200" />
               <div className="mx-auto mt-4 h-6 w-64 animate-pulse rounded bg-neutral-200" />
@@ -120,7 +120,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Hero-to-content transition */}
       <div
-        className="relative z-10 h-16 bg-gradient-to-b from-[#f5f0e8] to-background md:h-24"
+        className="relative z-10 h-16 bg-gradient-to-b from-parchment to-background md:h-24"
         aria-hidden="true"
       />
 

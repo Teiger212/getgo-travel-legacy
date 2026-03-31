@@ -24,6 +24,7 @@
     "ctaTitle": "Ready to Explore Vietnam?",
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
     "findYourCruise": "Explore Vietnam",
+    "exploreTheMap": "Explore the Map",
     "talkToOurTeam": "Talk to Our Team",
     "viewAllCruises": "View All Cruises",
     "statsHeading": "Our Track Record"
@@ -220,7 +221,11 @@
       "culture-history": "Culture & History",
       "food-drink": "Food & Drink",
       "planning-logistics": "Planning & Logistics"
-    }
+    },
+    "ctaTitle": "Ready to Explore Vietnam?",
+    "ctaDescription": "From Ha Long Bay cruises to guided tours across the country, we help you find the perfect experience.",
+    "ctaCruises": "Browse Cruises",
+    "ctaTours": "Explore Tours"
   },
   "blogDetail": {
     "breadcrumbHome": "Home",

@@ -17,7 +17,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
   const resolvedSubheadline = subheadline || t("subCopy")
 
   return (
-    <section className="relative min-h-screen bg-[#f5f0e8] -mt-16 pt-16">
+    <section className="relative min-h-screen bg-parchment -mt-16 pt-16">
       {/* MOBILE: Map then content, stacked vertically */}
       <div className="flex flex-col items-center px-6 pb-8 md:hidden">
         <HeroRouteAnimation className="w-full max-w-xs" showLabels={false} />

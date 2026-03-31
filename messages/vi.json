@@ -24,6 +24,7 @@
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
     "findYourCruise": "Tìm du thuyền của bạn",
+    "exploreTheMap": "Khám phá bản đồ",
     "talkToOurTeam": "Liên hệ đội ngũ",
     "viewAllCruises": "Xem tất cả du thuyền",
     "statsHeading": "Thành tích của chúng tôi"
@@ -220,7 +221,11 @@
       "culture-history": "Văn Hóa & Lịch Sử",
       "food-drink": "Ẩm Thực",
       "planning-logistics": "Lập Kế Hoạch"
-    }
+    },
+    "ctaTitle": "San sang kham pha Viet Nam?",
+    "ctaDescription": "Tu du thuyen Vinh Ha Long den cac tour du lich khap dat nuoc, chung toi giup ban tim trai nghiem hoan hao.",
+    "ctaCruises": "Xem Du thuyen",
+    "ctaTours": "Kham pha Tour"
   },
   "blogDetail": {
     "breadcrumbHome": "Trang chủ",
