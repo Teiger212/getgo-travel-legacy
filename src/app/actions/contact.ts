@@ -1,58 +1,21 @@
 "use server"
 
-import { Resend } from "resend"
-import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
+import { contactSchema } from "@/lib/schemas/contact"
 
-export type { ContactFormData }
-export { contactSchema }
-
-const resend = new Resend(process.env.RESEND_API_KEY)
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;")
-}
-
-export async function sendContactEmail(data: ContactFormData) {
+// TODO: Replace with Zoho SMTP / nodemailer when email service is chosen
+export async function sendContactEmail(data: unknown) {
   const parsed = contactSchema.safeParse(data)
   if (!parsed.success) {
     return { success: false as const, error: "Invalid form data" }
   }
 
-  if (!process.env.RESEND_API_KEY) {
-    console.error("RESEND_API_KEY is not configured")
-    return { success: false as const, error: "Email service is not configured" }
-  }
+  // Stub: log submission and return success until email transport is configured
+  console.info("[contact] Form submission:", {
+    name: parsed.data.name,
+    email: parsed.data.email,
+    phone: parsed.data.phone || "—",
+    product: parsed.data.product || "General inquiry",
+  })
 
-  const name = escapeHtml(parsed.data.name)
-  const email = escapeHtml(parsed.data.email)
-  const phone = escapeHtml(parsed.data.phone || "Not provided")
-  const product = escapeHtml(parsed.data.product || "General inquiry")
-  const type = escapeHtml(parsed.data.type || "")
-  const message = escapeHtml(parsed.data.message)
-
-  try {
-    await resend.emails.send({
-      from: "GetGo Travel <onboarding@resend.dev>",
-      to: ["info.getgotravel@gmail.com"],
-      subject: parsed.data.product
-        ? `Inquiry about ${escapeHtml(parsed.data.product)} — GetGo Travel`
-        : "New Contact Inquiry — GetGo Travel",
-      html: `<h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone}</p>
-        <p><strong>Product:</strong> ${product} (${type})</p>
-        <hr />
-        <p>${message}</p>`,
-    })
-    return { success: true as const }
-  } catch (error) {
-    console.error("Resend error:", error)
-    return { success: false as const, error: "Failed to send email" }
-  }
+  return { success: true as const }
 }
