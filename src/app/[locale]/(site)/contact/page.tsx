@@ -191,7 +191,7 @@ export default async function ContactPage({
           {/* Contact Info Sidebar */}
           <FadeIn direction="left" delay={0.2} className="space-y-6">
             {/* Quick contact channels — first thing travelers see */}
-            <Card className="bg-warm-sand/30">
+            <Card>
               <CardContent className="pt-6">
                 <p className="text-base font-medium text-foreground">{t("preferToChat")}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
