@@ -20,8 +20,8 @@
  * Requires GOOGLE_API_KEY in .env.local or environment.
  */
 
-import { GoogleGenerativeAI } from "@google/generative-ai"
-import { writeFile, readFile, access, mkdir } from "fs/promises"
+import { GoogleGenAI } from "@google/genai"
+import { access, mkdir, readFile, writeFile } from "fs/promises"
 import path from "path"
 import sharp from "sharp"
 
@@ -478,27 +478,21 @@ function sleep(ms: number) {
 const MAX_RETRIES = 4
 const INITIAL_BACKOFF_MS = 5000
 
-async function generateImage(
-  model: ReturnType<GoogleGenerativeAI["getGenerativeModel"]>,
-  prompt: string
-): Promise<Buffer> {
+async function generateImage(ai: GoogleGenAI, prompt: string): Promise<Buffer> {
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
-      const result = await model.generateContent({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseModalities: ["IMAGE"] as any,
-        } as any,
+      const response = await ai.models.generateContent({
+        model: MODEL,
+        contents: prompt,
+        config: { responseModalities: ["IMAGE"] },
       })
 
-      const response = result.response
       const parts = response.candidates?.[0]?.content?.parts
       if (!parts) throw new Error("No parts in response")
 
       for (const part of parts) {
-        if ((part as any).inlineData) {
-          const data = (part as any).inlineData
-          return Buffer.from(data.data, "base64")
+        if (part.inlineData) {
+          return Buffer.from(part.inlineData.data!, "base64")
         }
       }
       throw new Error("No image data in response")
@@ -506,8 +500,10 @@ async function generateImage(
       const status = err?.status ?? err?.httpStatusCode ?? 0
       const isRetryable = status === 503 || status === 429
       if (isRetryable && attempt < MAX_RETRIES) {
-        const backoff = INITIAL_BACKOFF_MS * Math.pow(2, attempt)
-        console.log(`         ⏳ ${status} — retrying in ${(backoff / 1000).toFixed(0)}s (attempt ${attempt + 1}/${MAX_RETRIES})`)
+        const backoff = INITIAL_BACKOFF_MS * 2 ** attempt
+        console.log(
+          `         ⏳ ${status} — retrying in ${(backoff / 1000).toFixed(0)}s (attempt ${attempt + 1}/${MAX_RETRIES})`,
+        )
         await sleep(backoff)
         continue
       }
@@ -519,7 +515,7 @@ async function generateImage(
 
 async function processImage(
   pngBuffer: Buffer,
-  outPath: string
+  outPath: string,
 ): Promise<{ width: number; height: number; lqip: string }> {
   // Save WebP
   const webpPath = outPath.replace(/\.png$/, ".webp")
@@ -552,14 +548,19 @@ async function main() {
   await mkdir(REGIONS_DIR, { recursive: true })
   await mkdir(REGIONS_SQUARE_DIR, { recursive: true })
 
-  const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!)
-  const model = genAI.getGenerativeModel({ model: MODEL })
+  const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY! })
 
   // Load existing manifest so --only-* flags don't wipe other sections
-  let existing: { segments: Record<string, any>; regions: Record<string, any>; regionsSquare: Record<string, any> } = { segments: {}, regions: {}, regionsSquare: {} }
+  let existing: {
+    segments: Record<string, any>
+    regions: Record<string, any>
+    regionsSquare: Record<string, any>
+  } = { segments: {}, regions: {}, regionsSquare: {} }
   try {
     existing = JSON.parse(await readFile(MANIFEST_PATH, "utf-8"))
-  } catch { /* first run */ }
+  } catch {
+    /* first run */
+  }
 
   const skipSegments = onlyRegions || onlyRegionsSquare
   const skipRegions = onlySegments || onlyRegionsSquare
@@ -588,86 +589,86 @@ async function main() {
 
   // Generate map segments
   if (!skipSegments) {
-  console.log("\n--- Generating map segments ---\n")
-  for (const seg of allSegments) {
-    const pngPath = path.join(OUT_DIR, `${seg.id}.png`)
-    const webpSrc = `/images/map/${seg.id}.webp`
+    console.log("\n--- Generating map segments ---\n")
+    for (const seg of allSegments) {
+      const pngPath = path.join(OUT_DIR, `${seg.id}.png`)
+      const webpSrc = `/images/map/${seg.id}.webp`
 
-    if (!force && (await fileExists(pngPath))) {
-      console.log(`  [skip] ${seg.id} (exists, use --force to regenerate)`)
-      const info = await processImage(await readFile(pngPath), pngPath)
-      manifest.segments[seg.id] = { src: webpSrc, ...info }
-      continue
-    }
+      if (!force && (await fileExists(pngPath))) {
+        console.log(`  [skip] ${seg.id} (exists, use --force to regenerate)`)
+        const info = await processImage(await readFile(pngPath), pngPath)
+        manifest.segments[seg.id] = { src: webpSrc, ...info }
+        continue
+      }
 
-    console.log(`  [gen]  ${seg.id}...`)
-    try {
-      const buf = await generateImage(model, seg.prompt)
-      await writeFile(pngPath, buf)
-      const info = await processImage(buf, pngPath)
-      manifest.segments[seg.id] = { src: webpSrc, ...info }
-      console.log(`         -> ${info.width}x${info.height}`)
-    } catch (err) {
-      console.error(`  [err]  ${seg.id}: ${err}`)
+      console.log(`  [gen]  ${seg.id}...`)
+      try {
+        const buf = await generateImage(ai, seg.prompt)
+        await writeFile(pngPath, buf)
+        const info = await processImage(buf, pngPath)
+        manifest.segments[seg.id] = { src: webpSrc, ...info }
+        console.log(`         -> ${info.width}x${info.height}`)
+      } catch (err) {
+        console.error(`  [err]  ${seg.id}: ${err}`)
+      }
+      await sleep(DELAY_MS)
     }
-    await sleep(DELAY_MS)
-  }
   }
 
   // Generate region thumbnails
   if (!skipRegions) {
-  console.log("\n--- Generating region thumbnails ---\n")
-  for (const reg of REGION_THUMBNAILS) {
-    const pngPath = path.join(REGIONS_DIR, `${reg.id}.png`)
-    const webpSrc = `/images/map/regions/${reg.id}.webp`
+    console.log("\n--- Generating region thumbnails ---\n")
+    for (const reg of REGION_THUMBNAILS) {
+      const pngPath = path.join(REGIONS_DIR, `${reg.id}.png`)
+      const webpSrc = `/images/map/regions/${reg.id}.webp`
 
-    if (!force && (await fileExists(pngPath))) {
-      console.log(`  [skip] ${reg.id} (exists, use --force to regenerate)`)
-      const info = await processImage(await readFile(pngPath), pngPath)
-      manifest.regions[reg.id] = { src: webpSrc, ...info }
-      continue
-    }
+      if (!force && (await fileExists(pngPath))) {
+        console.log(`  [skip] ${reg.id} (exists, use --force to regenerate)`)
+        const info = await processImage(await readFile(pngPath), pngPath)
+        manifest.regions[reg.id] = { src: webpSrc, ...info }
+        continue
+      }
 
-    console.log(`  [gen]  ${reg.id}...`)
-    try {
-      const buf = await generateImage(model, reg.prompt)
-      await writeFile(pngPath, buf)
-      const info = await processImage(buf, pngPath)
-      manifest.regions[reg.id] = { src: webpSrc, ...info }
-      console.log(`         -> ${info.width}x${info.height}`)
-    } catch (err) {
-      console.error(`  [err]  ${reg.id}: ${err}`)
+      console.log(`  [gen]  ${reg.id}...`)
+      try {
+        const buf = await generateImage(ai, reg.prompt)
+        await writeFile(pngPath, buf)
+        const info = await processImage(buf, pngPath)
+        manifest.regions[reg.id] = { src: webpSrc, ...info }
+        console.log(`         -> ${info.width}x${info.height}`)
+      } catch (err) {
+        console.error(`  [err]  ${reg.id}: ${err}`)
+      }
+      await sleep(DELAY_MS)
     }
-    await sleep(DELAY_MS)
-  }
   }
 
   // Generate square region thumbnails
   if (!skipRegionsSquare) {
-  console.log("\n--- Generating square region thumbnails ---\n")
-  for (const reg of REGION_THUMBNAILS_SQUARE) {
-    const pngPath = path.join(REGIONS_SQUARE_DIR, `${reg.id}.png`)
-    const webpSrc = `/images/map/regions-square/${reg.id}.webp`
+    console.log("\n--- Generating square region thumbnails ---\n")
+    for (const reg of REGION_THUMBNAILS_SQUARE) {
+      const pngPath = path.join(REGIONS_SQUARE_DIR, `${reg.id}.png`)
+      const webpSrc = `/images/map/regions-square/${reg.id}.webp`
 
-    if (!force && (await fileExists(pngPath))) {
-      console.log(`  [skip] ${reg.id} (exists, use --force to regenerate)`)
-      const info = await processImage(await readFile(pngPath), pngPath)
-      manifest.regionsSquare[reg.id] = { src: webpSrc, ...info }
-      continue
-    }
+      if (!force && (await fileExists(pngPath))) {
+        console.log(`  [skip] ${reg.id} (exists, use --force to regenerate)`)
+        const info = await processImage(await readFile(pngPath), pngPath)
+        manifest.regionsSquare[reg.id] = { src: webpSrc, ...info }
+        continue
+      }
 
-    console.log(`  [gen]  ${reg.id}...`)
-    try {
-      const buf = await generateImage(model, reg.prompt)
-      await writeFile(pngPath, buf)
-      const info = await processImage(buf, pngPath)
-      manifest.regionsSquare[reg.id] = { src: webpSrc, ...info }
-      console.log(`         -> ${info.width}x${info.height}`)
-    } catch (err) {
-      console.error(`  [err]  ${reg.id}: ${err}`)
+      console.log(`  [gen]  ${reg.id}...`)
+      try {
+        const buf = await generateImage(ai, reg.prompt)
+        await writeFile(pngPath, buf)
+        const info = await processImage(buf, pngPath)
+        manifest.regionsSquare[reg.id] = { src: webpSrc, ...info }
+        console.log(`         -> ${info.width}x${info.height}`)
+      } catch (err) {
+        console.error(`  [err]  ${reg.id}: ${err}`)
+      }
+      await sleep(DELAY_MS)
     }
-    await sleep(DELAY_MS)
-  }
   }
 
   // Write manifest

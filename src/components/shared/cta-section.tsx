@@ -23,7 +23,7 @@ export function CtaSection({
   className,
 }: CtaSectionProps) {
   return (
-    <section className={cn("py-20 sm:py-28", className)}>
+    <section className={cn("py-12", className)}>
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={title} subtitle={subtitle} centered />
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

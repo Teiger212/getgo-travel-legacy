@@ -79,7 +79,7 @@
   - Uses Google Gemini for watercolor illustration generation
 
 ## AI & Content Generation
-- **Google AI SDK**: @google/generative-ai v0.24.1
+- **Google AI SDK**: @google/genai
   - Model: `gemini-3.1-flash-image-preview` (or configurable via `--model=`)
   - Used for: Region thumbnail & map segment illustration
   - File: `scripts/generate-map-assets.ts`

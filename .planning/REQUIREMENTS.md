@@ -40,7 +40,7 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 - [x] **DSGN-02**: Component quality (cards, buttons, forms) refined to launch-grade polish
 - [x] **DSGN-03**: Mobile experience polished — responsive layouts, 44px touch targets, proper breakpoint behavior
 - [x] **DSGN-04**: Site logo added to header/navigation
-- [ ] **DSGN-05**: Remotion-powered hero video/animation on homepage showcasing Vietnam
+- [x] **DSGN-05**: Remotion-powered hero video/animation on homepage showcasing Vietnam
 - [x] **DSGN-06**: Overall look and feel is cohesive and reflects editorial + organic aesthetic from DESIGN.md
 
 ### Infrastructure

@@ -60,6 +60,11 @@ docs/
 # Generated map PNGs (only webp served)
 public/images/map/**/*.png
 
+# Hero image iteration artifacts (only final .webp files are production)
+public/images/hero/*.png
+public/images/hero/*.jpg
+scripts/generate-hero-variants.ts
+
 # AI tool skill directories
 .adal/
 .agent/

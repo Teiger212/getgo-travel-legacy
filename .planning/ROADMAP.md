@@ -29,7 +29,14 @@
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
-| 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Not Started |
+| 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
+| 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
+| 17 | Conversational Search | _(new feature)_ | Not Started |
+| 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Not Started |
+| 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
+| 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
+| 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
+| 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
 
@@ -630,8 +637,9 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 1. `/impeccable:critique` — evaluate page flow, hierarchy, emotional resonance
 2. `/impeccable:bolder` — break visual monotony in content sections below hero
 3. `/impeccable:clarify` — align CTAs (hero → content → bottom), sharpen copy
-4. `/impeccable:polish` — spacing rhythm, alignment, section transitions
-5. `/impeccable:adapt` — mobile responsiveness, touch targets, sticky CTA behavior
+4. `/impeccable:delight` — scroll reveal moments, section transitions that reward scrolling
+5. `/impeccable:polish` — spacing rhythm, alignment, section transitions
+6. `/impeccable:adapt` — mobile responsiveness, touch targets, sticky CTA behavior
 
 **Key critique findings (from phase 7 session):**
 - Content sections below hero are visually monotonous (alternating white/gray stripes)
@@ -657,8 +665,9 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 1. `/impeccable:critique` — evaluate listing comparison UX, detail page hierarchy
 2. `/impeccable:clarify` — pricing clarity, inclusion/exclusion wording, cabin descriptions
 3. `/impeccable:animate` — gallery transitions, filter state changes, accordion reveals
-4. `/impeccable:adapt` — mobile gallery, filter sheet, booking stub responsive
-5. `/impeccable:polish` — card differentiation, image quality, spacing consistency
+4. `/impeccable:delight` — gallery interactions, itinerary reveals, "great choice" micro-moments
+5. `/impeccable:adapt` — mobile gallery, filter sheet, booking stub responsive
+6. `/impeccable:polish` — card differentiation, image quality, spacing consistency
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -677,9 +686,10 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Impeccable workflow:**
 1. `/impeccable:critique` — evaluate grid scannability, detail page flow
 2. `/impeccable:clarify` — tour type labels, duration/pricing, bestFor tags
-3. `/impeccable:adapt` — grid responsive breakpoints, filter sheet, pagination
-4. `/impeccable:polish` — card variety, highlight presentation, spacing
-5. `/impeccable:harden` — empty state for filtered results, long tour names, CJK text overflow
+3. `/impeccable:delight` — itinerary unfolds, highlight reveals, region discovery moments
+4. `/impeccable:adapt` — grid responsive breakpoints, filter sheet, pagination
+5. `/impeccable:polish` — card variety, highlight presentation, spacing
+6. `/impeccable:harden` — empty state for filtered results, long tour names, CJK text overflow
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -698,9 +708,10 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Impeccable workflow:**
 1. `/impeccable:critique` — evaluate map discoverability, region drill-down flow
 2. `/impeccable:animate` — map hover/select transitions, region reveal, carousel snap
-3. `/impeccable:adapt` — mobile carousel, map touch interactions, orientation handling
-4. `/impeccable:bolder` — make the map feel more like an invitation to explore, less like a utility
-5. `/impeccable:polish` — region card consistency, spacing, transition smoothness
+3. `/impeccable:delight` — map discovery moments, finding a region, landmark reveals
+4. `/impeccable:adapt` — mobile carousel, map touch interactions, orientation handling
+5. `/impeccable:bolder` — make the map feel more like an invitation to explore, less like a utility
+6. `/impeccable:polish` — region card consistency, spacing, transition smoothness
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -720,8 +731,9 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 1. `/impeccable:critique` — evaluate reading experience, article typography, content hierarchy
 2. `/impeccable:clarify` — article metadata, author attribution, reading time presentation
 3. `/impeccable:bolder` — elevate from generic blog to editorial travel magazine feel
-4. `/impeccable:adapt` — reading experience on mobile, image sizing, line length
-5. `/impeccable:polish` — typography refinement, image placement, related content section
+4. `/impeccable:delight` — article pull-quotes, image reveals, "read next" transitions
+5. `/impeccable:adapt` — reading experience on mobile, image sizing, line length
+6. `/impeccable:polish` — typography refinement, image placement, related content section
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -741,8 +753,9 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 1. `/impeccable:critique` — evaluate storytelling flow, emotional resonance, trust building
 2. `/impeccable:clarify` — team bios, company story copy, CTA wording
 3. `/impeccable:bolder` — make team section feel personal (not stock photo grid)
-4. `/impeccable:polish` — section flow, image treatment, spacing
-5. `/impeccable:colorize` — warm tones for storytelling sections, visual differentiation
+4. `/impeccable:delight` — team personality moments, story reveals, trust-building touches
+5. `/impeccable:polish` — section flow, image treatment, spacing
+6. `/impeccable:colorize` — warm tones for storytelling sections, visual differentiation
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
 
@@ -755,17 +768,175 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Pages:** `/contact`
 **Scope:** Visual/UX polish, form interactions, validation UX, loading/success/error states
 **Requirements covered:** _(polish pass — no new v1 requirements)_
-**Status:** Not Started
+**Status:** Complete
 **UI hint:** yes
 
-**Impeccable workflow:**
-1. `/impeccable:critique` — evaluate form approachability, field clarity, conversion friction
-2. `/impeccable:clarify` — field labels, placeholder text, error messages, success copy
-3. `/impeccable:harden` — validation edge cases, API error handling, i18n form labels
-4. `/impeccable:delight` — success state celebration, confirmation messaging
-5. `/impeccable:polish` — form spacing, field sizing, button placement, mobile keyboard handling
+**Completed via quick task 260331-hm0 + follow-up commits on feat/phase-7:**
+1. `/impeccable:critique` — full design critique identifying 5 priority issues
+2. Copy polish — warmer conversational tone across all 5 locales
+3. Sidebar restructure — channel icons with labels inside warm-sand card, reordered (channels first)
+4. Fix doubled metadata titles across all pages (SEO bug)
+5. Real address + Google Maps embed pointing to GETGO TRAVEL place
+6. Design agent audit (UI Designer + Brand Guardian) — simplified color palette
+7. `/impeccable:delight` — inline success state, channel icon hover lift, submit button press feedback
+8. Deduplicated sidebar contact methods
+
+---
+
+## Phase 16: Cross-Site Design Verification
+
+**Rationale:** After all per-page polish phases, run a final cross-site sweep to verify design coherence across all pages. Individual page polish can drift — spacing, color usage, motion timing, and copy tone may diverge. This phase catches inconsistencies and ensures the site feels like one product, not 7 independently polished pages.
+
+**Pages:** All (`/`, `/cruises`, `/cruises/[slug]`, `/tours`, `/tours/[slug]`, `/explore`, `/blog`, `/blog/[slug]`, `/about`, `/contact`)
+**Scope:** Cross-page consistency, design system coherence, final quality gate
+**Requirements covered:** _(verification pass — no new v1 requirements)_
+**Status:** Not Started
+
+**Impeccable workflow (run across ALL pages):**
+1. `/impeccable:audit` — comprehensive multi-dimension check: accessibility, performance, theming, responsive, anti-patterns. Produces scored report per page.
+2. `/impeccable:critique` — evaluate if the site feels like one product. Does the editorial warmth carry from homepage through to contact? Does the "knowledgeable friend" personality come through consistently?
+3. `/impeccable:normalize` — check design token consistency across pages. Catch drift in spacing, color usage, typography, component patterns.
+
+**Verification checklist:**
+- Color tokens used consistently (no raw hex outside hero/SVG)
+- Section spacing rhythm consistent across pages
+- Motion timing and easing feels uniform (warm & organic everywhere)
+- Copy tone matches brand personality on every page
+- Mobile experience quality consistent (not just "works" but "delights")
+- No AI slop patterns introduced during polish (check anti-slop list in DESIGN.md)
+- CTA hierarchy clear: every page has one obvious next step
+- Photography/imagery quality consistent
+- i18n: all 5 locales spot-checked for layout breakage
+
+**Plans:** 1 plan — single cross-site verification sweep
+
+---
+
+## Phase 17: Conversational Search
+
+**Rationale:** The hero search bar stub ("Where do you want to go?") is the most prominent interactive element on the homepage. Making it functional with conversational AI transforms it from decoration into the site's signature feature — a "knowledgeable friend" you can talk to. Natural language queries like "family cruise under $200 for 3 days" or "hiking in Sapa" map to filtered results across cruises and tours.
+
+**Pages:** `/` (hero search bar), search results (new page or overlay)
+**Scope:** Conversational search across Sanity content (cruises, tours, blog). Three-tier cost strategy: local first → LLM cache → API call as last resort. Needs `/gsd:discuss-phase --research` to explore what works best.
+**Requirements covered:** _(new feature — no existing v1 requirement)_
+**Status:** Not Started
+
+**Cost strategy (three tiers, cheapest first):**
+1. **Local**: keyword/fuzzy match against pre-built search index (zero cost, instant)
+2. **LLM cache**: pre-computed embeddings or cached LLM responses for common queries (near-zero marginal cost)
+3. **API call**: live LLM call only when local + cache miss — cheapest model that works, rate-limited
+
+**Key decisions (TBD during discuss + research):**
+- Search UI: inline results below hero, overlay panel, or dedicated `/search` page?
+- Content scope: cruises + tours only, or also blog posts and destinations?
+- Local tier: Fuse.js fuzzy search? MiniSearch? Pre-built at build time from Sanity data?
+- Cache tier: pre-embed all products at build time? Cache frequent query→result mappings? Edge KV store?
+- API tier: which model? Haiku for classification, structured output to map to Sanity filters?
+- i18n: search in user's locale, cross-locale results?
 
 **Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 18: Contact Page Functional Fixes
+
+**Rationale:** The contact page has stubs and inaccurate content that erode the trust positioning. Map placeholder is a gray box. Social links point to generic platform URLs where the company has no presence. Aggregate rating may be fabricated. These aren't polish issues — they're functional gaps that undermine credibility.
+
+**Pages:** `/contact`, footer (social links appear site-wide)
+**Scope:** Remove or replace non-functional stubs, fix inaccurate data, clean up footer social links
+**Requirements covered:** _(functional fix — no existing v1 requirement)_
+**Status:** Not Started
+
+**Known issues:**
+- Map placeholder: gray box with MapPin icon — either embed a real map (Google Maps/Leaflet) or remove entirely
+- Social links in footer: `facebook.com`, `instagram.com`, `youtube.com`, `tripadvisor.com` — company has no actual presence; remove or replace with real URLs when accounts exist
+- `aggregateRating: { ratingCount: 500 }` in JSON-LD — verify this is real data, not fabricated (Google penalizes fake structured data)
+- Email mismatch: `info@getgotravel.com` vs `info.getgotravel@gmail.com` — standardize
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 19: Translation Quality
+
+**Rationale:** The site currently has 5 locales (en, vi, zh, ko, ja) but only English and Vietnamese are business-relevant at launch. Korean, Chinese, and Japanese translations are machine-quality and the company has no market presence there yet. Shipping bad translations is worse than shipping no translations — it erodes trust. This phase disables the non-essential locales from the UI and rewrites Vietnamese to be natural, engaging, and culturally appropriate.
+
+**Scope:**
+1. **Disable ko/zh/ja from language selector** — keep locale files and routing intact for future use, but hide from the UI switcher so users can't select them
+2. **Rewrite Vietnamese translations** — use Codex CLI for a thorough, natural rewrite of `messages/vi.json`. The current Vietnamese reads like Google Translate — stiff, literal, and impersonal. The rewrite should match the brand voice: conversational, warm, specific, never salesy. A Vietnamese speaker should read it and think "a local wrote this."
+
+**Requirements covered:** _(quality fix — no existing v1 requirement)_
+**Status:** Not Started
+
+**Approach:**
+- Language selector: filter visible locales to `["en", "vi"]` while keeping `i18n/config.ts` locales unchanged (URLs still work for ko/zh/ja, just not discoverable)
+- Vietnamese rewrite: use `/codex` consult mode with native Vietnamese language context. Review namespace by namespace (nav, home, metadata, contact, etc.). Focus on natural phrasing, local idioms, and brand voice consistency.
+
+**Plans:** TBD — scope during `/gsd:discuss-phase`
+
+---
+
+## Phase 20: E2E Test Coverage
+
+**Rationale:** The site has baseline Playwright tests from phase 1 (smoke tests, navigation, filters, gallery, contact form, SEO) but coverage gaps exist for newer features: hero animation, booking stub, explore map, tour pagination, locale switching, and edge cases. Comprehensive E2E coverage prevents regressions as polish phases reshape pages and the search feature adds new interactions.
+
+**Scope:** Expand Playwright test suite with comprehensive coverage across all pages and key user flows.
+**Requirements covered:** _(quality — no existing v1 requirement)_
+**Status:** Not Started
+
+**Coverage targets:**
+- Hero: animation renders, CTA links, quick-link buttons, search stub present
+- Cruises: filter combinations, sort, detail page navigation, booking stub interaction, cabin selector
+- Tours: pagination, region filter, detail page, includes/excludes display
+- Explore: map section selection, URL state, browser back, region carousel (mobile)
+- Blog: listing loads, article navigation (when posts exist)
+- Contact: form validation, submission, pre-filled params from booking stub
+- i18n: locale switching, Vietnamese content renders, disabled locales not in switcher
+- Cross-page: header navigation, footer links, breadcrumbs, 404 handling
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research` (evaluate test strategy, visual regression testing, CI integration)
+
+---
+
+## Phase 21: CI/CD Research + Improvement
+
+**Rationale:** The current CI pipeline (phase 1) covers lint, typecheck, build, and E2E. As the site matures, the pipeline needs evaluation: are builds fast enough? Is caching optimal? Should we add visual regression testing, Lighthouse CI, bundle size tracking, or preview deployments? This phase researches what's worth adding and implements improvements.
+
+**Scope:** Research current pipeline gaps, benchmark build times, implement high-value improvements.
+**Requirements covered:** _(infrastructure — no existing v1 requirement)_
+**Status:** Not Started
+
+**Research areas (TBD during discuss):**
+- Build performance: Turbopack vs webpack, caching strategy, parallel jobs
+- Preview deployments: PR previews for visual review before merge
+- Visual regression: Playwright screenshot comparison, Chromatic, or Percy
+- Performance gates: Lighthouse CI thresholds, bundle size limits
+- Security scanning: dependency audit automation, secret detection
+- Deployment strategy: Vercel vs self-hosted (Hetzner VPS research exists)
+- Monitoring: error tracking, uptime, Core Web Vitals in production
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research`
+
+---
+
+## Phase 22: Real Social Proof
+
+**Rationale:** The homepage testimonials are currently hardcoded fallback data ("Sarah & James from Melbourne"). Real reviews from TripAdvisor, Google, and Instagram mentions are the strongest trust signal for travelers worried about scams. Showing verified external reviews with platform badges (TripAdvisor logo, Google stars) is dramatically more convincing than anonymous quotes on your own site.
+
+**Scope:** Aggregate and display real user reviews from external platforms. Research API availability, scraping legality, and caching strategy.
+**Requirements covered:** _(trust enhancement — no existing v1 requirement)_
+**Status:** Not Started
+
+**Research areas (TBD during discuss + research):**
+- **TripAdvisor**: Official Content API (requires partnership), or widget embed, or periodic scrape with attribution
+- **Google Reviews**: Google Places API (Business Profile), or Google review widget
+- **Instagram**: mentions/tags via Instagram Basic Display API or oEmbed for UGC photos
+- **Aggregation strategy**: pull reviews into Sanity at build time? Edge function? Client-side widget?
+- **Display**: replace hardcoded testimonials with real reviews + platform badge, or add a dedicated "Reviews" section/page
+- **Legal**: TripAdvisor ToS on review display, Google review guidelines, Instagram embedding rights
+- **Freshness**: how often to sync? Webhook, cron, or build-time only?
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research`
 
 ---
 
@@ -784,6 +955,13 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 7. **Homepage hero eighth (Phase 7)** — Creative/visual work benefits from all other pages being in final state. Highest design iteration risk.
 8. **Blog infrastructure last (Phase 8)** — Depends on Phase 6 schema migration. Lower urgency; deferred so blog improvements don't gate launch.
 9-15. **Page-by-page polish (Phases 9-15)** — After all functional phases are complete, review each page individually to make the site stand out vs. competition. Covers UX/UI, code quality, and engineering. Homepage first (highest traffic), then conversion pages (cruises, tours), then discovery (explore, blog), then trust/support pages (about, contact). Phase 12 (Explore) is TBD — may merge into homepage.
+16. **Cross-site verification (Phase 16)** — Final coherence check after all per-page polish. Ensures the site feels like one product. Audit + critique + normalize across all pages.
+17. **Conversational search (Phase 17)** — LLM-powered hero search bar. After design is finalized so the search UI integrates with the polished homepage. Hybrid local/LLM, cheapest model that works.
+18. **Contact page functional fixes (Phase 18)** — Remove stubs (map, fake social links), fix inaccurate data. Last because it's low-traffic and the issues don't block other work.
+19. **Translation quality (Phase 19)** — Disable ko/zh/ja from language selector (keep locale files for future). Rewrite Vietnamese translations to be natural and engaging, not machine-translated.
+20. **E2E test coverage (Phase 20)** — Comprehensive Playwright suite covering all pages, user flows, and edge cases. Prevents regressions as polish and feature phases reshape the site.
+21. **CI/CD improvement (Phase 21)** — Research and implement pipeline improvements: build performance, preview deployments, visual regression, performance gates, deployment strategy.
+22. **Real social proof (Phase 22)** — Replace hardcoded testimonials with live reviews from TripAdvisor, Instagram mentions, Google reviews. Real social proof is the strongest trust signal.
 
 ---
 
