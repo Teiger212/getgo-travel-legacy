@@ -200,7 +200,30 @@ export default async function ContactPage({
           </FadeIn>
 
           {/* Contact Info Sidebar */}
-          <FadeIn direction="left" delay={0.2} className="space-y-8">
+          <FadeIn direction="left" delay={0.2} className="space-y-6">
+            {/* Quick contact channels — first thing travelers see */}
+            <Card className="bg-warm-sand/30">
+              <CardContent className="pt-6">
+                <p className="text-base font-medium text-foreground">{t("preferToChat")}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
+                <div className="mt-4 flex items-start justify-between">
+                  {channels.map((ch) => (
+                    <a
+                      key={ch.labelKey}
+                      href={ch.href}
+                      className="flex flex-col items-center gap-1"
+                    >
+                      <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+                        <ch.icon className="size-5" />
+                      </span>
+                      <span className="text-xs text-muted-foreground">{t(ch.labelKey)}</span>
+                    </a>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Office details */}
             <div className="space-y-4">
               {contactDetails.map((item) => (
                 <div key={item.label} className="flex min-h-11 items-start gap-3">
@@ -232,27 +255,6 @@ export default async function ContactPage({
                 title="GetGo Travel Office — 17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội"
               />
             </div>
-
-            <Card className="bg-warm-sand/50">
-              <CardContent className="pt-6">
-                <p className="text-sm font-medium text-foreground">{t("preferToChat")}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
-                <div className="mt-4 flex items-start justify-between">
-                  {channels.map((ch) => (
-                    <a
-                      key={ch.labelKey}
-                      href={ch.href}
-                      className="flex flex-col items-center gap-1"
-                    >
-                      <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
-                        <ch.icon className="size-5" />
-                      </span>
-                      <span className="text-xs text-muted-foreground">{t(ch.labelKey)}</span>
-                    </a>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
           </FadeIn>
         </div>
       </ListingPageLayout>
