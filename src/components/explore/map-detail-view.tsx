@@ -67,7 +67,7 @@ export function DetailView({
       <button
         type="button"
         onClick={onBack}
-        className="mb-6 inline-flex min-h-11 cursor-pointer items-center gap-2 text-base font-medium text-neutral-600 transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+        className="mb-6 inline-flex min-h-11 cursor-pointer items-center gap-2 text-base font-medium text-muted-foreground transition-colors hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -85,7 +85,7 @@ export function DetailView({
         {t("mapBackToOverview")}
       </button>
 
-      <h3 className="mb-6 text-2xl font-bold text-neutral-900">{t(sectionLabelKey[section])}</h3>
+      <h3 className="mb-6 text-2xl font-bold text-foreground">{t(sectionLabelKey[section])}</h3>
 
       <div className="flex flex-col gap-8 md:flex-row md:gap-10 lg:gap-12">
         <div className="relative flex-shrink-0 md:sticky md:top-24 md:w-[280px] md:self-start lg:w-[380px]">
@@ -283,9 +283,9 @@ function RegionCard({
         />
       )}
       <div className="min-w-0">
-        <p className="text-base font-semibold text-neutral-900">{t(`region_${region.id}`)}</p>
-        <p className="mt-0.5 text-sm text-neutral-500">{t(`region_${region.id}_desc`)}</p>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+        <p className="text-base font-semibold text-foreground">{t(`region_${region.id}`)}</p>
+        <p className="mt-0.5 text-sm text-muted-foreground">{t(`region_${region.id}_desc`)}</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {t(`region_${region.id}_detail`)}
         </p>
         <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-emerald-bay">
