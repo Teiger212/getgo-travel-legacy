@@ -103,7 +103,7 @@ export function Header() {
 
           {/* Contact CTA (desktop) */}
           <Button asChild size="sm" variant="golden-hour" className="hidden h-9 md:inline-flex">
-            <Link href="/contact">{t("talkToUs")}</Link>
+            <Link href="/contact">{t("contact")}</Link>
           </Button>
 
           {/* Mobile hamburger */}
