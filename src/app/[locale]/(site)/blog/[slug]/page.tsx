@@ -15,16 +15,19 @@ import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
-import { getCachedBlogPost, getCachedBlogPostMeta, sanityFetch } from "@/sanity/lib/fetch"
+import { getCachedBlogPostMetaStatic, getCachedBlogPostStatic } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import { BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
 export async function generateStaticParams() {
-  const posts = await sanityFetch<{ slug: string }[]>({
-    query: BLOG_SLUGS_QUERY,
-    tags: ["blogPost"],
-  })
+  // Use client.fetch directly in generateStaticParams — avoids draftMode() entirely
+  // and follows Sanity best practice for static param generation
+  const { client, isSanityConfigured: configured } = await import("@/sanity/lib/client")
+  if (!configured || !client) return []
+  const posts = await client
+    .withConfig({ useCdn: false })
+    .fetch<{ slug: string }[]>(BLOG_SLUGS_QUERY)
   const uniqueSlugs = [...new Set((posts ?? []).map((p) => p.slug))]
   return locales.flatMap((locale) => uniqueSlugs.map((slug) => ({ locale, slug })))
 }
@@ -37,7 +40,7 @@ export async function generateMetadata({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const post = await getCachedBlogPostMeta(slug, locale)
+  const post = await getCachedBlogPostMetaStatic(slug, locale)
 
   const path = `/blog/${slug}`
   const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
@@ -86,13 +89,23 @@ export default async function BlogPostPage({
     getTranslations("blogDetail"),
     getTranslations("common"),
     getTranslations("nav"),
-    getCachedBlogPost(slug, locale),
+    getCachedBlogPostStatic(slug, locale),
   ])
 
   if (!post) notFound()
 
   const typedPost = post as SanityBlogPost
   const author = typedPost.author ?? null
+
+  type PortableTextBlock = { _type: string; children?: { text?: string }[] }
+  const wordCount = typedPost.body
+    ? (typedPost.body as PortableTextBlock[])
+        .filter((block) => block._type === "block")
+        .flatMap((block) => block.children ?? [])
+        .reduce((sum, child) => {
+          return sum + (child.text ?? "").split(/\s+/).filter(Boolean).length
+        }, 0)
+    : undefined
 
   const title = typedPost.title
   const category = typedPost.category
@@ -139,6 +152,7 @@ export default async function BlogPostPage({
               imageUrl: imageUrl ?? undefined,
               articleSection: typedPost.category ?? undefined,
               authorSameAs: (author?.sameAs?.filter(Boolean) as string[]) ?? undefined,
+              wordCount: wordCount ?? undefined,
             }),
           )}
           scriptKey="graph"

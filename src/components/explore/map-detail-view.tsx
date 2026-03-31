@@ -257,9 +257,24 @@ function RegionCard({
   const thumb = regionSquareImages[region.id]
   const colors = regionColors[region.id] ?? defaultColor
 
+  const arrowIcon = (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      className="h-4 w-4"
+      aria-hidden="true"
+    >
+      <path
+        fillRule="evenodd"
+        d="M3 10a.75.75 0 0 1 .75-.75h10.638l-3.96-3.96a.75.75 0 1 1 1.06-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.96-3.96H3.75A.75.75 0 0 1 3 10Z"
+        clipRule="evenodd"
+      />
+    </svg>
+  )
+
   return (
-    <Link
-      href={region.href}
+    <div
       className={`group flex flex-col items-start gap-4 rounded-xl border p-4 transition-all duration-200 sm:flex-row sm:gap-5 sm:p-5 ${
         isHighlighted
           ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md"
@@ -288,23 +303,23 @@ function RegionCard({
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {t(`region_${region.id}_detail`)}
         </p>
-        <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-emerald-bay">
-          {t("seeTours")}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            className="h-4 w-4"
-            aria-hidden="true"
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <Link
+            href={region.href}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-bay"
           >
-            <path
-              fillRule="evenodd"
-              d="M3 10a.75.75 0 0 1 .75-.75h10.638l-3.96-3.96a.75.75 0 1 1 1.06-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.96-3.96H3.75A.75.75 0 0 1 3 10Z"
-              clipRule="evenodd"
-            />
-          </svg>
-        </span>
+            {t("seeTours")}
+            {arrowIcon}
+          </Link>
+          <Link
+            href={`/blog?region=${region.id}`}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-bay"
+          >
+            {t("seeBlogPosts")}
+            {arrowIcon}
+          </Link>
+        </div>
       </div>
-    </Link>
+    </div>
   )
 }

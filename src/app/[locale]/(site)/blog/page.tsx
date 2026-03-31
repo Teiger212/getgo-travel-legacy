@@ -1,22 +1,10 @@
-import { ArrowRight, Clock } from "lucide-react"
 import type { Metadata } from "next"
-import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
-import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
-import { CtaSection } from "@/components/shared/cta-section"
-import { EmptyState } from "@/components/shared/empty-state"
+import { Suspense } from "react"
+import type { BlogPostItem } from "@/components/blog/blog-grid"
+import { BlogGrid } from "@/components/blog/blog-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
@@ -45,9 +33,8 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, tc, nt, sanityPosts] = await Promise.all([
+  const [t, nt, sanityPosts] = await Promise.all([
     getTranslations("blog"),
-    getTranslations("common"),
     getTranslations("nav"),
     sanityFetch<SanityBlogPostListItem[]>({
       query: BLOG_POSTS_QUERY,
@@ -70,6 +57,31 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         }))
     : undefined
 
+  const blogPosts: BlogPostItem[] = posts.map((post) => ({
+    _id: post._id,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt ?? null,
+    category: post.category ?? null,
+    regions: post.regions ?? null,
+    publishedAt: post.publishedAt ?? null,
+    featured: post.featured ?? null,
+    readTime: post.readTime ?? null,
+    featuredImage: post.featuredImage ? { alt: post.featuredImage.alt ?? undefined } : null,
+    featuredImageUrl: post.featuredImage
+      ? urlFor(post.featuredImage).width(600).height(340).url()
+      : null,
+    featuredImageLqip: (post.featuredImageLqip as string) ?? null,
+    author: post.author
+      ? {
+          name: post.author.name,
+          photo: post.author.photo ? { alt: post.author.name } : null,
+          photoUrl: post.author.photo ? urlFor(post.author.photo).width(48).height(48).url() : null,
+          photoLqip: (post.author.photoLqip as string) ?? null,
+        }
+      : null,
+  }))
+
   return (
     <ListingPageLayout
       title={t("pageTitle")}
@@ -89,109 +101,9 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         )}
         scriptKey="graph"
       />
-      {/* Blog Grid */}
-      {!useSanity ? (
-        <EmptyState heading={t("emptyStateHeading")} body={t("emptyStateBody")} clearLabel="" />
-      ) : (
-        <StaggerChildren className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
-          {posts.map((post, index) => {
-            const categoryLabel = post.category
-              ? (() => {
-                  try {
-                    return t(`categories.${post.category}`)
-                  } catch {
-                    return post.category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-                  }
-                })()
-              : null
-
-            return (
-              <StaggerItem
-                key={post._id}
-                className={index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}
-              >
-                <Card className="h-full flex flex-col overflow-hidden">
-                  {post.featuredImage ? (
-                    <div className="aspect-video relative overflow-hidden">
-                      <Image
-                        src={urlFor(post.featuredImage).width(600).height(340).url()}
-                        alt={post.featuredImage.alt ?? post.title}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        {...(post.featuredImageLqip
-                          ? { placeholder: "blur" as const, blurDataURL: post.featuredImageLqip }
-                          : {})}
-                      />
-                    </div>
-                  ) : (
-                    <div className="aspect-video bg-neutral-200 flex items-center justify-center text-sm text-neutral-400">
-                      {t("articleCoverImage")}
-                    </div>
-                  )}
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
-                    </div>
-                    <CardTitle className="text-lg leading-snug">
-                      <Link href={`/blog/${post.slug}`} className="hover:underline">
-                        {post.title}
-                      </Link>
-                    </CardTitle>
-                    <CardDescription className="flex items-center gap-3 text-xs">
-                      {post.publishedAt && (
-                        <span>
-                          {new Date(post.publishedAt).toLocaleDateString(
-                            LOCALE_TO_BCP47[locale] || "en-US",
-                            {
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            },
-                          )}
-                        </span>
-                      )}
-                      {post.readTime && (
-                        <span className="flex items-center gap-1">
-                          <Clock className="size-3" />
-                          {post.readTime}
-                        </span>
-                      )}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    {post.excerpt && (
-                      <p className="text-sm leading-relaxed text-muted-foreground">
-                        {post.excerpt}
-                      </p>
-                    )}
-                    {post.author?.name && (
-                      <p className="mt-2 text-xs text-muted-foreground">{post.author.name}</p>
-                    )}
-                  </CardContent>
-                  <CardFooter>
-                    <Button variant="ghost" asChild className="h-11">
-                      <Link href={`/blog/${post.slug}`}>
-                        {tc("readMore")}
-                        <ArrowRight className="size-4" />
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
-              </StaggerItem>
-            )
-          })}
-        </StaggerChildren>
-      )}
-      <CtaSection
-        title={t("ctaTitle")}
-        subtitle={t("ctaDescription")}
-        primaryLabel={t("ctaCruises")}
-        primaryHref="/cruises"
-        secondaryLabel={t("ctaTours")}
-        secondaryHref="/tours"
-        className="py-16 sm:py-24"
-      />
+      <Suspense fallback={null}>
+        <BlogGrid posts={blogPosts} locale={locale} />
+      </Suspense>
     </ListingPageLayout>
   )
 }

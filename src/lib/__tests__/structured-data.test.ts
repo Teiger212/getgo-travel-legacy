@@ -293,7 +293,7 @@ describe("generateArticleJsonLd()", () => {
       locale: "en",
       authorName: "John",
     })
-    expect(result["@type"]).toBe("Article")
+    expect(result["@type"]).toBe("BlogPosting")
   })
 
   it("dateModified present when provided", () => {

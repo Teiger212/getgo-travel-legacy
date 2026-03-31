@@ -214,13 +214,31 @@
     "articleCoverImage": "記事のカバー画像",
     "emptyStateHeading": "記事を準備中です",
     "emptyStateBody": "チームがベトナム旅行の計画に役立つ正直なガイドや地元の情報を執筆しています。近日公開予定です。",
+    "filterAll": "すべて",
+    "minRead": "{count}分で読めます",
+    "storiesComingSoon": "記事は近日公開予定",
+    "storiesComingSoonBody": "旅行ガイドや現地のヒントを準備中です。近いうちにまたお越しください。",
+    "noMatchHeading": "フィルターに一致する記事がありません",
+    "noMatchBody": "別のカテゴリーを試すか、フィルターをクリアしてください。",
     "categories": {
+      "destination-guides": "目的地",
       "travel-tips": "旅行のヒント",
-      "destination-guides": "目的地ガイド",
-      "cruise-reviews": "クルーズレビュー",
-      "culture-history": "文化と歴史",
-      "food-drink": "グルメ",
-      "planning-logistics": "旅行計画"
+      "food-drink": "グルメ＆文化",
+      "cruise-reviews": "クルーズガイド",
+      "planning-logistics": "旅行プラン"
+    },
+    "regions": {
+      "halong": "ハロン湾",
+      "hanoi": "ハノイ",
+      "sapa": "サパ",
+      "northeast": "東北部",
+      "ninhbinh": "ニンビン",
+      "hue": "フエ",
+      "hoian": "ホイアン",
+      "centralHighlands": "中部高原",
+      "southCoast": "南部海岸",
+      "hochiminh": "ホーチミン市",
+      "mekong": "メコンデルタ"
     },
     "ctaTitle": "ベトナムを探検する準備はできましたか？",
     "ctaDescription": "ハロン湾クルーズから全国のガイドツアーまで、最高の体験をお探しします。",
@@ -238,12 +256,11 @@
     "noContent": "この記事にはまだ内容がありません。",
     "authorLabel": "著者",
     "categories": {
+      "destination-guides": "目的地",
       "travel-tips": "旅行のヒント",
-      "destination-guides": "目的地ガイド",
-      "cruise-reviews": "クルーズレビュー",
-      "culture-history": "文化と歴史",
-      "food-drink": "グルメ",
-      "planning-logistics": "旅行計画"
+      "food-drink": "グルメ＆文化",
+      "cruise-reviews": "クルーズガイド",
+      "planning-logistics": "旅行プラン"
     }
   },
   "contact": {
@@ -370,6 +387,7 @@
     "featuredTours": "人気のベトナムツアー",
     "viewAll": "すべて見る →",
     "seeTours": "ツアーを見る",
+    "seeBlogPosts": "ブログ記事を読む",
     "regionsCarouselLabel": "ベトナム地域カルーセル",
     "ctaTitle": "どこから始めればいいか分からない？",
     "ctaDescription": "私たちのチームはおすすめするすべての目的地を実際に訪れています。お探しのものを教えてください。最適な体験をお探しします。",

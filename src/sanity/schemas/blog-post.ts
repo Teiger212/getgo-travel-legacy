@@ -65,6 +65,28 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
+      name: "regions",
+      title: "Regions",
+      type: "array",
+      of: [{ type: "string" }],
+      options: {
+        list: [
+          { title: "Ha Long Bay", value: "halong" },
+          { title: "Hanoi", value: "hanoi" },
+          { title: "Sapa", value: "sapa" },
+          { title: "Northeast", value: "northeast" },
+          { title: "Ninh Binh", value: "ninhbinh" },
+          { title: "Hue", value: "hue" },
+          { title: "Hoi An", value: "hoian" },
+          { title: "Central Highlands", value: "centralHighlands" },
+          { title: "South Coast", value: "southCoast" },
+          { title: "Ho Chi Minh City", value: "hochiminh" },
+          { title: "Mekong Delta", value: "mekong" },
+        ],
+      },
+      description: "Select the regions this post covers (used for region-based filtering).",
+    }),
+    defineField({
       name: "relatedProducts",
       title: "Related Products",
       type: "array",

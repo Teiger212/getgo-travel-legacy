@@ -111,4 +111,52 @@ test.describe("SEO Metadata", () => {
     expect(href).toBeTruthy()
     expect(href).toContain("/cruises")
   })
+
+  test("blog detail page has BlogPosting JSON-LD", async ({ page }) => {
+    // Navigate to blog listing first, then click into a post
+    await page.goto("/blog")
+    await expect(page.locator("main")).toBeVisible()
+
+    const blogLink = page.locator("a[href*='/blog/']").first()
+    // Skip test gracefully if no blog posts exist yet
+    if ((await blogLink.count()) === 0) {
+      test.skip(true, "No blog posts available to test")
+      return
+    }
+    await blogLink.click()
+    await page.waitForURL(/\/blog\//)
+    await expect(page.locator("h1")).toBeVisible()
+
+    // Find JSON-LD script tag
+    const jsonLdScripts = page.locator('script[type="application/ld+json"]')
+    const count = await jsonLdScripts.count()
+    expect(count).toBeGreaterThan(0)
+
+    // Parse and find BlogPosting entity in @graph
+    let foundBlogPosting = false
+    for (let i = 0; i < count; i++) {
+      const content = await jsonLdScripts.nth(i).textContent()
+      if (!content) continue
+      const parsed = JSON.parse(content)
+
+      // Check for @graph array (our pattern uses buildJsonLdGraph)
+      const entities = parsed["@graph"] ?? [parsed]
+      for (const entity of entities) {
+        if (entity["@type"] === "BlogPosting") {
+          foundBlogPosting = true
+          // Verify required fields per Google Rich Results
+          expect(entity).toHaveProperty("headline")
+          expect(entity.headline).toBeTruthy()
+          expect(entity).toHaveProperty("author")
+          expect(entity.author).toHaveProperty("name")
+          expect(entity).toHaveProperty("publisher")
+          // datePublished is recommended
+          if (entity.datePublished) {
+            expect(entity.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}/)
+          }
+        }
+      }
+    }
+    expect(foundBlogPosting).toBe(true)
+  })
 })

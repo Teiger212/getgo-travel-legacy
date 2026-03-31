@@ -3,28 +3,27 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: "2026-03-31 - Completed quick task 260331-rrz: Fix Phase 9.5 gaps"
-last_updated: "2026-03-31T13:11:46.328Z"
+stopped_at: Completed 08-02-PLAN.md
+last_updated: "2026-03-31T10:02:48.401Z"
 progress:
-  total_phases: 25
+  total_phases: 24
   completed_phases: 9
-  total_plans: 31
-  completed_plans: 30
+  total_plans: 32
+  completed_plans: 31
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
-**Session:** Phase 9.5 cross-page design consistency
-**Stopped at:** 2026-03-31 - Completed quick task 260331-rrz: Fix Phase 9.5 gaps
+**Session:** Contact page polish + homepage hero
+**Stopped at:** Completed 08-02-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 10
-Plan: Not started
+Phase: 9
 Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
@@ -42,8 +41,6 @@ Next up: Phase 8 (blog-infrastructure)
 | 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
 | 15 | Page Polish: Contact | Complete | via quick task |
 | 8 | Blog Infrastructure | Not Started | 0/? |
-| 9 | Page Polish: Homepage | Complete | via Phase 7 |
-| 9.5 | Cross-Page Design Consistency | Not Started | 0/? |
 
 ---
 
@@ -339,26 +336,8 @@ Next up: Phase 8 (blog-infrastructure)
 | 260328-0jx | Fix audit v2 findings: mechanical cleanups + substantive fixes | 2026-03-28 | 741139f, 6531cad | [260328-0jx](./quick/260328-0jx-fix-audit-v2-findings-mechanical-quick-w/) |
 | 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
 | 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
-| 260331-rrz | Fix Phase 9.5 gaps: ContentPageLayout + remove warm-sand headers | 2026-03-31 | b887e53 | [260331-rrz](./quick/260331-rrz-fix-phase-9-5-verification-gaps-create-c/) |
 | 260328-qut | Merge region/destinations into regions array | 2026-03-28 | bb33086, 0a838a1 | [260328-qut](./quick/260328-qut-merge-region-destinations-into-regions-a/) |
 | 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
-
-**2026-03-31 — Phase 09.5 Plan 01 execution (worktree: agent-a902f9a0, branch: worktree-agent-a902f9a0)**
-
-- Added --parchment CSS token (oklch(0.97 0.012 85)) to globals.css; replaced all 3 hardcoded #f5f0e8 references
-- Fixed home-cta.tsx: hardcoded "Explore the Map" replaced with t("exploreTheMap"); key added to all 5 locales
-- Added bg-warm-sand/50 headerClassName to blog/page.tsx and explore/page.tsx ListingPageLayout
-- Replaced blog page inline empty state with shared EmptyState component
-- CtaSection: about/page.tsx and blog/[slug]/page.tsx updated to bg-emerald-bay/5 rounded-2xl standard
-- Standardized about page section padding to py-16 sm:py-24 throughout
-- Migrated 4 pages (about, blog, privacy, terms) from inline metadata to buildPageMetadata()
-- Replaced text-neutral-900/600/500 with text-foreground/text-muted-foreground in map-detail-view.tsx
-- Decision: Contact page intentionally kept without headerClassName (form-first layout)
-- Task 1 commit: ab411a5
-- Task 2 commit: 4160483
-- Task 3 commit: 9c487e8
-- Task 4 commit: 24a1886
-- Task 5 commit: 7bef47f
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 
@@ -378,19 +357,6 @@ Next up: Phase 8 (blog-infrastructure)
 - Branch: feat/phase-7 (worktree, not merged to main yet)
 - Remaining: Plan 03 (visual polish / remaining hero refinements)
 - Known issues: Mekong Delta label missing from map image (9 of 10 landmarks labeled), motorbike angle slightly off between Phong Nha→Hoi An
-
-**2026-03-31 — Phase 09.5 Plan 02 execution**
-
-- Removed headerClassName bg-warm-sand/50 from cruises and tours listing pages (D-01)
-- Removed bg-warm-sand/30 from contact page quick-channels Card (D-13)
-- Changed cruise detail content+sidebar grid from mt-10/gap-10 to mt-12/gap-12 to match tour detail (D-14)
-- Added CtaSection to blog listing page with py-16 sm:py-24 spacing (D-08)
-- Removed bg-neutral-50 from blog detail CtaSection (D-05)
-- Added blog CTA i18n keys (ctaTitle, ctaDescription, ctaCruises, ctaTours) to all 5 locale files (D-09)
-- Decision: Blog CTA keys in blog namespace — blog listing already loads blog translations
-- Decision: Listing pages use clean white headers — no headerClassName override is the established standard
-- Task 1 commit: b9de652
-- Task 2 commit: 1cee3d1
 
 ## Continuity Notes
 

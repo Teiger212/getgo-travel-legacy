@@ -214,13 +214,31 @@
     "articleCoverImage": "Article cover image",
     "emptyStateHeading": "Stories are on the way",
     "emptyStateBody": "Our team is working on honest guides and local insights to help you plan your Vietnam adventure. Check back soon.",
+    "filterAll": "All",
+    "minRead": "{count} min read",
+    "storiesComingSoon": "Stories coming soon",
+    "storiesComingSoonBody": "We're crafting travel guides and insider tips. Check back soon.",
+    "noMatchHeading": "No articles match your filter",
+    "noMatchBody": "Try a different category or clear your filters.",
     "categories": {
+      "destination-guides": "Destinations",
       "travel-tips": "Travel Tips",
-      "destination-guides": "Destination Guides",
-      "cruise-reviews": "Cruise Reviews",
-      "culture-history": "Culture & History",
-      "food-drink": "Food & Drink",
-      "planning-logistics": "Planning & Logistics"
+      "food-drink": "Food & Culture",
+      "cruise-reviews": "Cruise Guides",
+      "planning-logistics": "Itineraries"
+    },
+    "regions": {
+      "halong": "Ha Long Bay",
+      "hanoi": "Hanoi",
+      "sapa": "Sapa",
+      "northeast": "Northeast",
+      "ninhbinh": "Ninh Binh",
+      "hue": "Hue",
+      "hoian": "Hoi An",
+      "centralHighlands": "Central Highlands",
+      "southCoast": "South Coast",
+      "hochiminh": "Ho Chi Minh City",
+      "mekong": "Mekong Delta"
     },
     "ctaTitle": "Ready to Explore Vietnam?",
     "ctaDescription": "From Ha Long Bay cruises to guided tours across the country, we help you find the perfect experience.",
@@ -238,12 +256,11 @@
     "noContent": "This article has no content yet.",
     "authorLabel": "Written by",
     "categories": {
+      "destination-guides": "Destinations",
       "travel-tips": "Travel Tips",
-      "destination-guides": "Destination Guides",
-      "cruise-reviews": "Cruise Reviews",
-      "culture-history": "Culture & History",
-      "food-drink": "Food & Drink",
-      "planning-logistics": "Planning & Logistics"
+      "food-drink": "Food & Culture",
+      "cruise-reviews": "Cruise Guides",
+      "planning-logistics": "Itineraries"
     }
   },
   "contact": {
@@ -370,6 +387,7 @@
     "featuredTours": "Popular Vietnam Tours",
     "viewAll": "View all →",
     "seeTours": "See tours",
+    "seeBlogPosts": "Read blog posts",
     "regionsCarouselLabel": "Vietnam regions carousel",
     "ctaTitle": "Not sure where to start?",
     "ctaDescription": "Our team has personally explored every destination we recommend. Tell us what you are looking for and we will help you find the perfect experience.",

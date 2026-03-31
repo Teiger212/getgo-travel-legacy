@@ -9,6 +9,34 @@ import {
   TOUR_BY_SLUG_QUERY,
 } from "./queries"
 
+/**
+ * Static-safe fetch — no draftMode() call.
+ * Use for SSG pages and generateStaticParams where calling draftMode() would
+ * trigger a "Page changed from static to dynamic at runtime" error.
+ */
+export async function sanityFetchStatic<T>({
+  query,
+  params = {},
+  revalidate = 3600,
+  tags = [],
+}: {
+  query: string
+  params?: Record<string, unknown>
+  revalidate?: number | false
+  tags?: string[]
+}): Promise<T | null> {
+  if (!isSanityConfigured || !client) {
+    return null
+  }
+
+  return client.fetch<T>(query, params, {
+    next: {
+      revalidate,
+      tags,
+    },
+  })
+}
+
 export async function sanityFetch<T>({
   query,
   params = {},
@@ -114,5 +142,23 @@ export const getCachedBlogPostMeta = cache(async (slug: string, locale: string) 
     params: { slug, language: locale },
     tags: ["blogPost"],
     stega: false,
+  })
+})
+
+/* Static-safe blog fetch variants — use in SSG pages to avoid static-to-dynamic runtime error */
+
+export const getCachedBlogPostStatic = cache(async (slug: string, locale: string) => {
+  return sanityFetchStatic<SanityBlogPost>({
+    query: BLOG_POST_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["blogPost"],
+  })
+})
+
+export const getCachedBlogPostMetaStatic = cache(async (slug: string, locale: string) => {
+  return sanityFetchStatic<SanityBlogPost>({
+    query: BLOG_POST_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["blogPost"],
   })
 })
