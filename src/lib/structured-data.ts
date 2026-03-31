@@ -195,7 +195,8 @@ export function generateCollectionPageJsonLd(options: {
 }
 
 /**
- * Article schema for blog detail pages.
+ * BlogPosting schema for blog detail pages.
+ * BlogPosting is a subtype of Article — more specific, preferred by Google for blog content.
  */
 export function generateArticleJsonLd(options: {
   title: string
@@ -208,6 +209,7 @@ export function generateArticleJsonLd(options: {
   imageUrl?: string
   articleSection?: string
   authorSameAs?: string[]
+  wordCount?: number
 }) {
   const {
     title,
@@ -220,9 +222,10 @@ export function generateArticleJsonLd(options: {
     imageUrl,
     articleSection,
     authorSameAs,
+    wordCount,
   } = options
   return {
-    "@type": "Article",
+    "@type": "BlogPosting",
     "@id": `${url}/#article`,
     headline: title,
     ...(description ? { description } : {}),
@@ -243,6 +246,7 @@ export function generateArticleJsonLd(options: {
       logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo.png` },
     },
     isPartOf: { "@id": `${BASE_URL}/#website` },
+    ...(wordCount ? { wordCount } : {}),
     inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
   }
 }

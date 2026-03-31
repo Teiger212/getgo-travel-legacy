@@ -214,13 +214,31 @@
     "articleCoverImage": "기사 커버 이미지",
     "emptyStateHeading": "글이 준비 중입니다",
     "emptyStateBody": "저희 팀이 베트남 여행 계획에 도움이 될 솔직한 가이드와 현지 정보를 작성하고 있습니다. 곧 다시 확인해 주세요.",
+    "filterAll": "전체",
+    "minRead": "{count}분 읽기",
+    "storiesComingSoon": "이야기가 곧 올라옵니다",
+    "storiesComingSoonBody": "여행 가이드와 유용한 팁을 준비 중입니다. 곧 다시 확인해 주세요.",
+    "noMatchHeading": "필터와 일치하는 글이 없습니다",
+    "noMatchBody": "다른 카테고리를 시도하거나 필터를 초기화하세요.",
     "categories": {
+      "destination-guides": "여행지",
       "travel-tips": "여행 팁",
-      "destination-guides": "여행지 가이드",
-      "cruise-reviews": "크루즈 리뷰",
-      "culture-history": "문화와 역사",
-      "food-drink": "음식",
-      "planning-logistics": "여행 계획"
+      "food-drink": "음식 & 문화",
+      "cruise-reviews": "크루즈 가이드",
+      "planning-logistics": "여행 일정"
+    },
+    "regions": {
+      "halong": "하롱베이",
+      "hanoi": "하노이",
+      "sapa": "사파",
+      "northeast": "동북부",
+      "ninhbinh": "닌빈",
+      "hue": "후에",
+      "hoian": "호이안",
+      "centralHighlands": "중부고원",
+      "southCoast": "남부해안",
+      "hochiminh": "호치민시",
+      "mekong": "메콩 삼각주"
     },
     "ctaTitle": "베트남을 탐험할 준비가 되셨나요?",
     "ctaDescription": "하롱베이 크루즈부터 전국 가이드 투어까지, 완벽한 경험을 찾아드립니다.",
@@ -238,12 +256,11 @@
     "noContent": "이 기사는 아직 내용이 없습니다.",
     "authorLabel": "작성자",
     "categories": {
+      "destination-guides": "여행지",
       "travel-tips": "여행 팁",
-      "destination-guides": "여행지 가이드",
-      "cruise-reviews": "크루즈 리뷰",
-      "culture-history": "문화와 역사",
-      "food-drink": "음식",
-      "planning-logistics": "여행 계획"
+      "food-drink": "음식 & 문화",
+      "cruise-reviews": "크루즈 가이드",
+      "planning-logistics": "여행 일정"
     }
   },
   "contact": {
@@ -370,6 +387,7 @@
     "featuredTours": "인기 베트남 투어",
     "viewAll": "전체 보기 →",
     "seeTours": "투어 보기",
+    "seeBlogPosts": "블로그 글 읽기",
     "regionsCarouselLabel": "베트남 지역 캐러셀",
     "ctaTitle": "어디서부터 시작해야 할지 모르겠나요?",
     "ctaDescription": "저희 팀은 추천하는 모든 여행지를 직접 탐험했습니다. 찾고 있는 것을 알려주시면 완벽한 경험을 찾아드리겠습니다.",

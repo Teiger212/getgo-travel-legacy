@@ -92,7 +92,7 @@ export const CRUISE_SLUGS_QUERY = defineQuery(
 export const BLOG_POSTS_QUERY =
   defineQuery(`*[_type == "blogPost"] | order(featured desc, publishedAt desc) {
   _id, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,
-  publishedAt, category, featured,
+  publishedAt, category, featured, regions,
   "author": author->{
     name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,
     "sameAs": socialLinks[].url

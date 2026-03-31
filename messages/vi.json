@@ -214,13 +214,31 @@
     "articleCoverImage": "Ảnh bìa bài viết",
     "emptyStateHeading": "Bài viết đang được chuẩn bị",
     "emptyStateBody": "Đội ngũ chúng tôi đang viết những hướng dẫn chân thực và góc nhìn địa phương để giúp bạn lên kế hoạch chuyến phiêu lưu Việt Nam. Hãy quay lại sớm nhé.",
+    "filterAll": "Tất cả",
+    "minRead": "{count} phút đọc",
+    "storiesComingSoon": "Câu chuyện sắp đến",
+    "storiesComingSoonBody": "Chúng tôi đang viết những hướng dẫn du lịch và mẹo hay. Hãy quay lại sớm nhé.",
+    "noMatchHeading": "Không có bài viết phù hợp",
+    "noMatchBody": "Thử danh mục khác hoặc xóa bộ lọc.",
     "categories": {
+      "destination-guides": "Điểm Đến",
       "travel-tips": "Mẹo Du Lịch",
-      "destination-guides": "Hướng Dẫn Điểm Đến",
-      "cruise-reviews": "Đánh Giá Du Thuyền",
-      "culture-history": "Văn Hóa & Lịch Sử",
-      "food-drink": "Ẩm Thực",
-      "planning-logistics": "Lập Kế Hoạch"
+      "food-drink": "Ẩm Thực & Văn Hóa",
+      "cruise-reviews": "Hướng Dẫn Du Thuyền",
+      "planning-logistics": "Lịch Trình"
+    },
+    "regions": {
+      "halong": "Vịnh Hạ Long",
+      "hanoi": "Hà Nội",
+      "sapa": "Sa Pa",
+      "northeast": "Đông Bắc",
+      "ninhbinh": "Ninh Bình",
+      "hue": "Huế",
+      "hoian": "Hội An",
+      "centralHighlands": "Tây Nguyên",
+      "southCoast": "Duyên hải Nam Trung Bộ",
+      "hochiminh": "TP. Hồ Chí Minh",
+      "mekong": "Đồng bằng sông Cửu Long"
     },
     "ctaTitle": "San sang kham pha Viet Nam?",
     "ctaDescription": "Tu du thuyen Vinh Ha Long den cac tour du lich khap dat nuoc, chung toi giup ban tim trai nghiem hoan hao.",
@@ -238,12 +256,11 @@
     "noContent": "Bài viết chưa có nội dung.",
     "authorLabel": "Viết bởi",
     "categories": {
+      "destination-guides": "Điểm Đến",
       "travel-tips": "Mẹo Du Lịch",
-      "destination-guides": "Hướng Dẫn Điểm Đến",
-      "cruise-reviews": "Đánh Giá Du Thuyền",
-      "culture-history": "Văn Hóa & Lịch Sử",
-      "food-drink": "Ẩm Thực",
-      "planning-logistics": "Lập Kế Hoạch"
+      "food-drink": "Ẩm Thực & Văn Hóa",
+      "cruise-reviews": "Hướng Dẫn Du Thuyền",
+      "planning-logistics": "Lịch Trình"
     }
   },
   "contact": {
@@ -370,6 +387,7 @@
     "featuredTours": "Tour Việt Nam phổ biến",
     "viewAll": "Xem tất cả →",
     "seeTours": "Xem tour",
+    "seeBlogPosts": "Đọc bài viết",
     "regionsCarouselLabel": "Băng chuyền vùng du lịch Việt Nam",
     "ctaTitle": "Chưa biết bắt đầu từ đâu?",
     "ctaDescription": "Đội ngũ của chúng tôi đã trực tiếp khám phá mọi điểm đến mà chúng tôi giới thiệu. Hãy cho chúng tôi biết bạn đang tìm kiếm gì.",
