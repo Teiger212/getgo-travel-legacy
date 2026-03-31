@@ -220,7 +220,11 @@
       "culture-history": "Culture & History",
       "food-drink": "Food & Drink",
       "planning-logistics": "Planning & Logistics"
-    }
+    },
+    "ctaTitle": "Ready to Explore Vietnam?",
+    "ctaDescription": "From Ha Long Bay cruises to guided tours across the country, we help you find the perfect experience.",
+    "ctaCruises": "Browse Cruises",
+    "ctaTours": "Explore Tours"
   },
   "blogDetail": {
     "breadcrumbHome": "Home",

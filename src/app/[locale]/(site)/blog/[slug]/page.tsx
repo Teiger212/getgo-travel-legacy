@@ -271,7 +271,7 @@ export default async function BlogPostPage({
           primaryHref="/cruises"
           secondaryLabel={t("talkToOurTeam")}
           secondaryHref="/contact"
-          className="rounded-xl bg-neutral-50 px-6 py-8"
+          className="rounded-xl px-6 py-8"
         />
       </article>
     </main>

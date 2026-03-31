@@ -220,7 +220,11 @@
       "culture-history": "문화와 역사",
       "food-drink": "음식",
       "planning-logistics": "여행 계획"
-    }
+    },
+    "ctaTitle": "베트남을 탐험할 준비가 되셨나요?",
+    "ctaDescription": "하롱베이 크루즈부터 전국 가이드 투어까지, 완벽한 경험을 찾아드립니다.",
+    "ctaCruises": "크루즈 보기",
+    "ctaTours": "투어 탐색"
   },
   "blogDetail": {
     "breadcrumbHome": "홈",

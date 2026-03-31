@@ -220,7 +220,11 @@
       "culture-history": "文化与历史",
       "food-drink": "美食",
       "planning-logistics": "行程规划"
-    }
+    },
+    "ctaTitle": "准备探索越南了吗？",
+    "ctaDescription": "从下龙湾游船到全国各地的导游之旅，我们帮您找到完美的体验。",
+    "ctaCruises": "浏览游船",
+    "ctaTours": "探索旅游"
   },
   "blogDetail": {
     "breadcrumbHome": "首页",

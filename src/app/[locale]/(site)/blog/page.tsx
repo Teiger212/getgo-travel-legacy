@@ -4,6 +4,7 @@ import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
+import { CtaSection } from "@/components/shared/cta-section"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -209,6 +210,15 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           })}
         </StaggerChildren>
       )}
+      <CtaSection
+        title={t("ctaTitle")}
+        subtitle={t("ctaDescription")}
+        primaryLabel={t("ctaCruises")}
+        primaryHref="/cruises"
+        secondaryLabel={t("ctaTours")}
+        secondaryHref="/tours"
+        className="py-16 sm:py-24"
+      />
     </ListingPageLayout>
   )
 }
