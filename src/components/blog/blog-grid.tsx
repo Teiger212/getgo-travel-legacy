@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Clock } from "lucide-react"
 import Image from "next/image"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { Suspense, useMemo } from "react"
+import { Suspense, useMemo, useState } from "react"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { EmptyState } from "@/components/shared/empty-state"
 import { Badge } from "@/components/ui/badge"
@@ -17,7 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Link, usePathname, useRouter } from "@/i18n/navigation"
+import { Link } from "@/i18n/navigation"
 import { LOCALE_TO_BCP47 } from "@/lib/constants"
 import { computeReadingTime } from "@/lib/reading-time"
 
@@ -86,25 +86,33 @@ function BlogGridSkeleton() {
 function BlogGridInner({ posts, locale }: BlogGridProps) {
   const t = useTranslations("blog")
   const tc = useTranslations("common")
-  const router = useRouter()
-  const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  const selectedCategory = searchParams.get("category") ?? ""
-  const selectedRegion = searchParams.get("region") ?? ""
+  // React state is the source of truth — initialized from URL, synced back on change
+  const [selectedCategory, setSelectedCategory] = useState(() => searchParams.get("category") ?? "")
+  const [selectedRegion, setSelectedRegion] = useState(() => searchParams.get("region") ?? "")
+
+  function syncUrl(category: string, region: string) {
+    const params = new URLSearchParams()
+    if (category) params.set("category", category)
+    if (region) params.set("region", region)
+    const qs = params.toString()
+    const path = window.location.pathname
+    window.history.replaceState(null, "", qs ? `${path}?${qs}` : path)
+  }
 
   function setFilter(key: "category" | "region", value: string) {
-    const params = new URLSearchParams(searchParams.toString())
-    if (value) {
-      params.set(key, value)
-    } else {
-      params.delete(key)
-    }
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+    const nextCategory = key === "category" ? value : selectedCategory
+    const nextRegion = key === "region" ? value : selectedRegion
+    setSelectedCategory(nextCategory)
+    setSelectedRegion(nextRegion)
+    syncUrl(nextCategory, nextRegion)
   }
 
   function clearFilters() {
-    router.replace(pathname, { scroll: false })
+    setSelectedCategory("")
+    setSelectedRegion("")
+    syncUrl("", "")
   }
 
   // Compute which regions have at least one post
@@ -230,7 +238,10 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
           />
         </div>
       ) : (
-        <StaggerChildren className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
+        <StaggerChildren
+          key={`${selectedCategory}:${selectedRegion}`}
+          className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10"
+        >
           {filtered.map((post, index) => {
             let categoryLabel: string | null = null
             if (post.category) {
