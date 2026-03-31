@@ -5,8 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations/fade-in"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
-import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
+import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
@@ -85,30 +85,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const usps = settings?.usps?.length ? settings.usps : null
 
   return (
-    <main>
+    <ContentPageLayout
+      title={t("heroTitle")}
+      description={t("heroDescription")}
+      breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
+      locale={locale}
+    >
       <JsonLdScript data={buildJsonLdGraph(generateOrganizationJsonLd())} scriptKey="graph" />
 
-      {/* Hero */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <Breadcrumbs
-            items={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
-            locale={locale}
-          />
-          <FadeIn direction="up">
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-              {t("heroTitle")}
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              {t("heroDescription")}
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
       {/* Story */}
-      <section className="bg-neutral-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 py-16 sm:py-24 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 mt-16">
+        <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <FadeIn direction="right">
               <SectionHeader title={t("ourStory")} />
@@ -151,7 +138,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       {/* Trust Stats */}
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl">
           <StaggerChildren
             staggerDelay={0.15}
             className="grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4 lg:gap-12"
@@ -169,8 +156,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Values */}
-      <section className="bg-neutral-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-neutral-50 py-16 sm:py-24 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="mx-auto max-w-7xl">
           <SectionHeader
             title={t("whatWeBelieve")}
             subtitle={t("whatWeBelieveDescription")}
@@ -217,7 +204,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       {/* Team */}
       <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
           <SectionHeader title={t("meetTheTeam")} subtitle={t("meetTheTeamDescription")} centered />
           <StaggerChildren
             staggerDelay={0.15}
@@ -266,6 +253,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         secondaryHref="/cruises"
         className="mt-8 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
       />
-    </main>
+    </ContentPageLayout>
   )
 }
