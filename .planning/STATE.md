@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 9.5 UI-SPEC approved
-last_updated: "2026-03-31T11:28:25.968Z"
+stopped_at: Completed 09.5-02-PLAN.md
+last_updated: "2026-03-31T12:35:33.189Z"
 progress:
   total_phases: 25
   completed_phases: 8
-  total_plans: 29
-  completed_plans: 28
+  total_plans: 31
+  completed_plans: 29
 ---
 
 # STATE.md — GetGo Travel
@@ -17,13 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 9.5 UI-SPEC approved
+**Stopped at:** Completed 09.5-02-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 07 (homepage-hero) — COMPLETE
+Phase: 09.5 (cross-page-design-consistency) — EXECUTING
+Plan: 2 of 2
 Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
@@ -359,6 +360,19 @@ Next up: Phase 8 (blog-infrastructure)
 - Branch: feat/phase-7 (worktree, not merged to main yet)
 - Remaining: Plan 03 (visual polish / remaining hero refinements)
 - Known issues: Mekong Delta label missing from map image (9 of 10 landmarks labeled), motorbike angle slightly off between Phong Nha→Hoi An
+
+**2026-03-31 — Phase 09.5 Plan 02 execution**
+
+- Removed headerClassName bg-warm-sand/50 from cruises and tours listing pages (D-01)
+- Removed bg-warm-sand/30 from contact page quick-channels Card (D-13)
+- Changed cruise detail content+sidebar grid from mt-10/gap-10 to mt-12/gap-12 to match tour detail (D-14)
+- Added CtaSection to blog listing page with py-16 sm:py-24 spacing (D-08)
+- Removed bg-neutral-50 from blog detail CtaSection (D-05)
+- Added blog CTA i18n keys (ctaTitle, ctaDescription, ctaCruises, ctaTours) to all 5 locale files (D-09)
+- Decision: Blog CTA keys in blog namespace — blog listing already loads blog translations
+- Decision: Listing pages use clean white headers — no headerClassName override is the established standard
+- Task 1 commit: b9de652
+- Task 2 commit: 1cee3d1
 
 ## Continuity Notes
 
