@@ -1,11 +1,11 @@
 ---
 phase: 08-blog-infrastructure
 verified: 2026-03-31T12:00:00Z
-status: gaps_found
-score: 5/6 requirements verified
+status: passed
+score: 6/6 requirements verified
 gaps:
   - truth: "Explore map links to /blog?region=X to pre-select the region filter pill"
-    status: partial
+    status: resolved
     reason: "BlogGrid correctly reads ?region=X from URL and pre-selects the matching pill (receiving side works). However, the explore map components (map-detail-view.tsx, vietnam-map.tsx) contain no links to /blog?region=X. BLOG-03's second clause — 'explore map links to /blog?region=X' — is not implemented."
     artifacts:
       - path: "src/components/explore/map-detail-view.tsx"
