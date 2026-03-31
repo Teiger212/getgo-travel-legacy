@@ -107,7 +107,6 @@ export default async function BlogPostPage({
         }, 0)
     : undefined
 
-
   const title = typedPost.title
   const category = typedPost.category
   const categoryLabel = category
