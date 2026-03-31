@@ -7,7 +7,7 @@ export default function Icon() {
   return new ImageResponse(
     <div
       style={{
-        fontSize: 20,
+        fontSize: 16,
         background: "#0F766E",
         width: "100%",
         height: "100%",
@@ -18,9 +18,10 @@ export default function Icon() {
         color: "white",
         fontWeight: 800,
         fontFamily: "sans-serif",
+        letterSpacing: "-0.5px",
       }}
     >
-      G
+      GT
     </div>,
     { ...size },
   )

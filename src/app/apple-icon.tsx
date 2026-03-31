@@ -7,7 +7,7 @@ export default function AppleIcon() {
   return new ImageResponse(
     <div
       style={{
-        fontSize: 100,
+        fontSize: 88,
         background: "#0F766E",
         width: "100%",
         height: "100%",
@@ -18,9 +18,10 @@ export default function AppleIcon() {
         color: "white",
         fontWeight: 800,
         fontFamily: "sans-serif",
+        letterSpacing: "-2px",
       }}
     >
-      G
+      GT
     </div>,
     { ...size },
   )
