@@ -134,8 +134,10 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
 
   const pillBase =
     "h-9 px-4 text-sm font-semibold rounded-full transition-colors duration-150 whitespace-nowrap"
-  const pillActive = `${pillBase} bg-primary text-primary-foreground`
-  const pillInactive = `${pillBase} border border-input bg-card text-foreground hover:bg-secondary`
+  const catActive = `${pillBase} bg-primary text-primary-foreground`
+  const catInactive = `${pillBase} border border-primary/30 bg-card text-foreground hover:bg-primary/10`
+  const regActive = `${pillBase} bg-golden-hour text-white`
+  const regInactive = `${pillBase} border border-golden-hour/30 bg-card text-foreground hover:bg-golden-hour/10`
 
   return (
     <div className="mt-8">
@@ -146,7 +148,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
       >
         <button
           type="button"
-          className={!selectedCategory ? pillActive : pillInactive}
+          className={!selectedCategory ? catActive : catInactive}
           onClick={() => setFilter("category", "")}
           data-active={!selectedCategory ? "true" : "false"}
         >
@@ -163,7 +165,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
             <button
               key={cat}
               type="button"
-              className={selectedCategory === cat ? pillActive : pillInactive}
+              className={selectedCategory === cat ? catActive : catInactive}
               onClick={() => setFilter("category", selectedCategory === cat ? "" : cat)}
               data-active={selectedCategory === cat ? "true" : "false"}
             >
@@ -181,7 +183,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
         >
           <button
             type="button"
-            className={!selectedRegion ? pillActive : pillInactive}
+            className={!selectedRegion ? regActive : regInactive}
             onClick={() => setFilter("region", "")}
             data-active={!selectedRegion ? "true" : "false"}
           >
@@ -198,7 +200,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
               <button
                 key={region}
                 type="button"
-                className={selectedRegion === region ? pillActive : pillInactive}
+                className={selectedRegion === region ? regActive : regInactive}
                 onClick={() => setFilter("region", selectedRegion === region ? "" : region)}
                 data-active={selectedRegion === region ? "true" : "false"}
               >
