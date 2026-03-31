@@ -66,11 +66,14 @@ test.describe("SEO Metadata", () => {
     const count = await jsonLdScripts.count()
     expect(count).toBeGreaterThan(0)
 
-    // Parse the first JSON-LD block and verify it has @type
+    // Parse the first JSON-LD block and verify it uses @graph pattern
     const jsonContent = await jsonLdScripts.first().textContent()
     expect(jsonContent).toBeTruthy()
     const parsed = JSON.parse(jsonContent!)
-    expect(parsed).toHaveProperty("@type")
+    expect(parsed).toHaveProperty("@graph")
+    expect(Array.isArray(parsed["@graph"])).toBe(true)
+    expect(parsed["@graph"].length).toBeGreaterThan(0)
+    expect(parsed["@graph"][0]).toHaveProperty("@type")
   })
 
   test("cruise detail page has SEO metadata and JSON-LD", async ({ page }) => {
