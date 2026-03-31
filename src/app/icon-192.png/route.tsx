@@ -7,14 +7,14 @@ export async function GET() {
     <div
       style={{
         fontSize: 96,
-        background: "#0F766E",
+        background: "white",
         width: "100%",
         height: "100%",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         borderRadius: 32,
-        color: "white",
+        color: "#0F766E",
         fontWeight: 800,
         fontFamily: "sans-serif",
         letterSpacing: "-2px",
