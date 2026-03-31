@@ -1,9 +1,10 @@
-import { ArrowRight, BookOpen, Clock } from "lucide-react"
+import { ArrowRight, Clock } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
+import { EmptyState } from "@/components/shared/empty-state"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -96,6 +97,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       description={t("pageDescription")}
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: t("pageTitle") }]}
       locale={locale}
+      headerClassName="bg-warm-sand/50 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-8 rounded-xl"
     >
       <JsonLdScript
         data={buildJsonLdGraph(
@@ -111,13 +113,11 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       />
       {/* Blog Grid */}
       {!useSanity ? (
-        <div className="flex flex-col items-center justify-center py-24 gap-4">
-          <BookOpen className="size-12 text-muted-foreground" />
-          <h3 className="text-lg font-semibold">{t("emptyStateHeading")}</h3>
-          <p className="text-sm text-muted-foreground text-center max-w-sm">
-            {t("emptyStateBody")}
-          </p>
-        </div>
+        <EmptyState
+          heading={t("emptyStateHeading")}
+          body={t("emptyStateBody")}
+          clearLabel=""
+        />
       ) : (
         <StaggerChildren className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
           {posts.map((post, index) => {
