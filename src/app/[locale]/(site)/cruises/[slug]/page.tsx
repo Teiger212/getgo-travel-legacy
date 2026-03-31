@@ -45,7 +45,8 @@ export async function generateStaticParams() {
 
   const cruiseSlugs = slugs?.map((s) => s.slug) ?? []
 
-  return routing.locales.flatMap((locale) => cruiseSlugs.map((slug) => ({ locale, slug })))
+  // Pre-render English only at build time; other locales build on-demand via ISR
+  return cruiseSlugs.map((slug) => ({ locale: "en", slug }))
 }
 
 export async function generateMetadata({
