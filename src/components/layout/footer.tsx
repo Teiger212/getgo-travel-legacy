@@ -1,4 +1,5 @@
-import { Award, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react"
+import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/react-simple-icons"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
@@ -16,11 +17,11 @@ const fallbackContact = {
   address: "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
 }
 
-const socialIconMap: Record<string, typeof Facebook> = {
-  Facebook,
-  Instagram,
-  YouTube: Youtube,
-  TripAdvisor: Award,
+const socialIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  Facebook: SiFacebook,
+  Instagram: SiInstagram,
+  YouTube: SiYoutube,
+  TripAdvisor: SiTripadvisor,
 }
 
 function FooterLinkGroup({
