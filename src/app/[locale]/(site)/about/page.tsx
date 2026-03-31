@@ -117,7 +117,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <JsonLdScript data={buildJsonLdGraph(generateOrganizationJsonLd())} scriptKey="graph" />
 
       {/* Hero */}
-      <section className="py-16 sm:py-20">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
@@ -135,7 +135,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Story */}
-      <section className="bg-neutral-50 py-20 sm:py-24">
+      <section className="bg-neutral-50 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <FadeIn direction="right">
@@ -178,7 +178,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Trust Stats */}
-      <section className="py-14 sm:py-16">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <StaggerChildren
             staggerDelay={0.15}
@@ -244,7 +244,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Team */}
-      <section className="py-20 sm:py-32">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader title={t("meetTheTeam")} subtitle={t("meetTheTeamDescription")} centered />
           <StaggerChildren
@@ -292,7 +292,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         primaryHref="/contact"
         secondaryLabel={t("browseCruises")}
         secondaryHref="/cruises"
-        className="bg-neutral-50"
+        className="mt-8 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
       />
     </main>
   )
