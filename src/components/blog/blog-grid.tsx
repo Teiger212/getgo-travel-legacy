@@ -2,9 +2,8 @@
 
 import { ArrowRight, BookOpen, Clock } from "lucide-react"
 import Image from "next/image"
-import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import { Suspense, useMemo, useState } from "react"
+import { Suspense, useMemo } from "react"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { EmptyState } from "@/components/shared/empty-state"
 import { Badge } from "@/components/ui/badge"
@@ -17,6 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { useFilterState } from "@/hooks/use-filter-state"
 import { Link } from "@/i18n/navigation"
 import { LOCALE_TO_BCP47 } from "@/lib/constants"
 import { computeReadingTime } from "@/lib/reading-time"
@@ -86,33 +86,15 @@ function BlogGridSkeleton() {
 function BlogGridInner({ posts, locale }: BlogGridProps) {
   const t = useTranslations("blog")
   const tc = useTranslations("common")
-  const searchParams = useSearchParams()
+  const { setParam, clearFilters, searchParams } = useFilterState({
+    filterKeys: ["category", "region"],
+  })
 
-  // React state is the source of truth — initialized from URL, synced back on change
-  const [selectedCategory, setSelectedCategory] = useState(() => searchParams.get("category") ?? "")
-  const [selectedRegion, setSelectedRegion] = useState(() => searchParams.get("region") ?? "")
-
-  function syncUrl(category: string, region: string) {
-    const params = new URLSearchParams()
-    if (category) params.set("category", category)
-    if (region) params.set("region", region)
-    const qs = params.toString()
-    const path = window.location.pathname
-    window.history.replaceState(null, "", qs ? `${path}?${qs}` : path)
-  }
+  const selectedCategory = searchParams.get("category") ?? ""
+  const selectedRegion = searchParams.get("region") ?? ""
 
   function setFilter(key: "category" | "region", value: string) {
-    const nextCategory = key === "category" ? value : selectedCategory
-    const nextRegion = key === "region" ? value : selectedRegion
-    setSelectedCategory(nextCategory)
-    setSelectedRegion(nextRegion)
-    syncUrl(nextCategory, nextRegion)
-  }
-
-  function clearFilters() {
-    setSelectedCategory("")
-    setSelectedRegion("")
-    syncUrl("", "")
+    setParam(key, value)
   }
 
   // Compute which regions have at least one post
