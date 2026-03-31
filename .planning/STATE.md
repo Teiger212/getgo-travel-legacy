@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: "Completed Phase 07 + Phase 15, merged PR #37"
-last_updated: "2026-03-31T14:30:00.000Z"
+stopped_at: Completed 09.5-01-PLAN.md
+last_updated: "2026-03-31T12:39:25.158Z"
 progress:
   total_phases: 24
-  completed_phases: 10
+  completed_phases: 8
   total_plans: 29
-  completed_plans: 29
+  completed_plans: 28
 ---
 
 # STATE.md — GetGo Travel
@@ -17,7 +17,7 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Completed Phase 07 + Phase 15, merged PR #37
+**Stopped at:** Completed 09.5-01-PLAN.md
 
 ---
 
@@ -338,6 +338,23 @@ Next up: Phase 8 (blog-infrastructure)
 | 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
 | 260328-qut | Merge region/destinations into regions array | 2026-03-28 | bb33086, 0a838a1 | [260328-qut](./quick/260328-qut-merge-region-destinations-into-regions-a/) |
 | 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
+
+**2026-03-31 — Phase 09.5 Plan 01 execution (worktree: agent-a902f9a0, branch: worktree-agent-a902f9a0)**
+
+- Added --parchment CSS token (oklch(0.97 0.012 85)) to globals.css; replaced all 3 hardcoded #f5f0e8 references
+- Fixed home-cta.tsx: hardcoded "Explore the Map" replaced with t("exploreTheMap"); key added to all 5 locales
+- Added bg-warm-sand/50 headerClassName to blog/page.tsx and explore/page.tsx ListingPageLayout
+- Replaced blog page inline empty state with shared EmptyState component
+- CtaSection: about/page.tsx and blog/[slug]/page.tsx updated to bg-emerald-bay/5 rounded-2xl standard
+- Standardized about page section padding to py-16 sm:py-24 throughout
+- Migrated 4 pages (about, blog, privacy, terms) from inline metadata to buildPageMetadata()
+- Replaced text-neutral-900/600/500 with text-foreground/text-muted-foreground in map-detail-view.tsx
+- Decision: Contact page intentionally kept without headerClassName (form-first layout)
+- Task 1 commit: ab411a5
+- Task 2 commit: 4160483
+- Task 3 commit: 9c487e8
+- Task 4 commit: 24a1886
+- Task 5 commit: 7bef47f
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 
