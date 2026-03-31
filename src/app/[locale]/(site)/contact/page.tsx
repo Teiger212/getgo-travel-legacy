@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
@@ -118,6 +118,33 @@ function buildContactInfo(settings: SanitySiteSettings | null, t: (key: string) 
   return items
 }
 
+function buildChannels(settings: SanitySiteSettings | null) {
+  const phone = settings?.contactPhone || fallbackContactInfo[1].value
+  const email = settings?.contactEmail || fallbackContactInfo[0].value
+  return [
+    {
+      icon: Mail,
+      labelKey: "channelEmail" as const,
+      href: `mailto:${email}`,
+    },
+    {
+      icon: Phone,
+      labelKey: "channelCall" as const,
+      href: `tel:${phone.replace(/\s/g, "")}`,
+    },
+    {
+      icon: MessageCircle,
+      labelKey: "channelWhatsApp" as const,
+      href: `https://wa.me/${phone.replace(/[^0-9]/g, "")}`,
+    },
+    {
+      icon: MessageCircle,
+      labelKey: "channelZalo" as const,
+      href: `https://zalo.me/${phone.replace(/[^0-9]/g, "")}`,
+    },
+  ]
+}
+
 function ContactFormSkeleton() {
   return (
     <div className="space-y-6">
@@ -165,6 +192,7 @@ export default async function ContactPage({
   ])
 
   const contactInfo = buildContactInfo(settings, t)
+  const channels = buildChannels(settings)
 
   return (
     <>
@@ -252,6 +280,20 @@ export default async function ContactPage({
               <CardContent className="pt-6">
                 <p className="text-sm font-medium text-foreground">{t("preferToChat")}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
+                <div className="mt-4 flex items-start justify-between">
+                  {channels.map((ch) => (
+                    <a
+                      key={ch.labelKey}
+                      href={ch.href}
+                      className="flex flex-col items-center gap-1"
+                    >
+                      <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+                        <ch.icon className="size-5" />
+                      </span>
+                      <span className="text-xs text-muted-foreground">{t(ch.labelKey)}</span>
+                    </a>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </FadeIn>
