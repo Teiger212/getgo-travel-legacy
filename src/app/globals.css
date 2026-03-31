@@ -28,6 +28,7 @@
   --golden-hour: oklch(0.68 0.16 65);
   --jade-mist: oklch(0.88 0.1 170);
   --warm-sand: oklch(0.95 0.04 85);
+  --parchment: oklch(0.97 0.012 85);
 }
 
 @theme inline {
@@ -57,6 +58,7 @@
   --color-golden-hour: var(--golden-hour);
   --color-jade-mist: var(--jade-mist);
   --color-warm-sand: var(--warm-sand);
+  --color-parchment: var(--parchment);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
