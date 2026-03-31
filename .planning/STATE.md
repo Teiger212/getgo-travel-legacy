@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 08-01 (Blog Rendering Fix)
-last_updated: "2026-03-31T09:38:55.190Z"
+stopped_at: Completed 08-03-PLAN.md
+last_updated: "2026-03-31"
 progress:
   total_phases: 24
-  completed_phases: 9
-  total_plans: 30
+  completed_phases: 8
+  total_plans: 32
   completed_plans: 29
 ---
 
@@ -17,15 +17,15 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Completed 08-01 (Blog Rendering Fix)
+**Stopped at:** Phase 8 UI-SPEC approved
 
 ---
 
 ## Current Position
 
-Phase: 08 (blog-infrastructure) — IN PROGRESS
-Current Plan: 08-01 COMPLETE
-Next up: Phase 8 Plan 02 (empty state handling)
+Phase: 08 (blog-infrastructure) — EXECUTING
+Plan: 1 of 3
+Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
 
@@ -41,7 +41,7 @@ Next up: Phase 8 Plan 02 (empty state handling)
 | 4 | Product Enhancements | Complete | 4/4 |
 | 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
 | 15 | Page Polish: Contact | Complete | via quick task |
-| 8 | Blog Infrastructure | In Progress | 1/4 |
+| 8 | Blog Infrastructure | In Progress | 3/3 (08-01, 08-02, 08-03 done) |
 
 ---
 
@@ -322,20 +322,6 @@ Next up: Phase 8 Plan 02 (empty state handling)
 - Task 1 commit: 7579fd5
 - Task 2 commit: 9449ade
 
-**2026-03-31 — Phase 08 Plan 01 execution (worktree: agent-aa97c854, branch: feat/phase-8)**
-
-- Added `sanityFetchStatic<T>()` to `src/sanity/lib/fetch.ts` — static-safe variant without `draftMode()` call
-- Added `getCachedBlogPostStatic` and `getCachedBlogPostMetaStatic` cached wrappers
-- Updated `blog/[slug]/page.tsx`: `generateStaticParams` uses `client.fetch` directly (no draftMode, useCdn: false)
-- `generateMetadata` and page component now use static-safe cached variants
-- Removed all `sanityFetch` imports from blog detail page
-- Re-enabled previously skipped E2E test "blog post page loads via navigation" with graceful empty-state handling
-- Decision: sanityFetchStatic() without draftMode() (Option 1 from research) — most precise fix, preserves SSG benefits
-- Decision: generateStaticParams uses client.fetch directly (Sanity best practice)
-- Decision: E2E test handles empty Sanity — checks h3 empty state when no posts exist
-- Task 1+2 commit: 3c136e5
-- Task 3 commit: e2bd276
-
 ---
 
 ### Quick Tasks Completed
@@ -372,6 +358,20 @@ Next up: Phase 8 Plan 02 (empty state handling)
 - Branch: feat/phase-7 (worktree, not merged to main yet)
 - Remaining: Plan 03 (visual polish / remaining hero refinements)
 - Known issues: Mekong Delta label missing from map image (9 of 10 landmarks labeled), motorbike angle slightly off between Phong Nha→Hoi An
+
+**2026-03-31 — Phase 08 Plan 03 execution**
+
+- Upgraded `generateArticleJsonLd` in `src/lib/structured-data.ts`: `@type` changed from "Article" to "BlogPosting"
+- Added optional `wordCount` parameter to function signature and output
+- Blog detail page now computes word count from Portable Text body blocks and passes it to JSON-LD
+- TypeScript fix: cast body as `PortableTextBlock[]` to avoid union type narrowing issue with `.filter().flatMap()`
+- Added E2E test `"blog detail page has BlogPosting JSON-LD"` to `e2e/seo.spec.ts` — verifies @graph contains BlogPosting entity with headline, author, publisher
+- Test skips gracefully when no blog posts are seeded (expected CI behavior)
+- Pre-existing seo.spec.ts failure noted (homepage @type check at root vs @graph) — logged to deferred-items, out of scope
+- Decision: Keep function name `generateArticleJsonLd` (BlogPosting is subtype; renaming breaks callers)
+- Task 1 commit: 1778c16
+- Task 2 commit: 35a2993
+- BLOG-05 requirement addressed
 
 ## Continuity Notes
 
