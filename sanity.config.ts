@@ -56,6 +56,7 @@ function parentChildStructure(
                     S.documentList()
                       .title(`Translation — ${lang.title}`)
                       .schemaType(childType)
+                      .apiVersion("2024-01-01")
                       .filter(
                         `_type == "${childType}" && ${childRefField}._ref == $docId && language == $language`,
                       )

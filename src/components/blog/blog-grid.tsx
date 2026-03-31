@@ -2,7 +2,6 @@
 
 import { ArrowRight, BookOpen, Clock } from "lucide-react"
 import Image from "next/image"
-import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Suspense, useMemo } from "react"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
@@ -17,7 +16,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Link, usePathname, useRouter } from "@/i18n/navigation"
+import { useFilterState } from "@/hooks/use-filter-state"
+import { Link } from "@/i18n/navigation"
 import { LOCALE_TO_BCP47 } from "@/lib/constants"
 import { computeReadingTime } from "@/lib/reading-time"
 
@@ -86,25 +86,15 @@ function BlogGridSkeleton() {
 function BlogGridInner({ posts, locale }: BlogGridProps) {
   const t = useTranslations("blog")
   const tc = useTranslations("common")
-  const router = useRouter()
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
+  const { setParam, clearFilters, searchParams } = useFilterState({
+    filterKeys: ["category", "region"],
+  })
 
   const selectedCategory = searchParams.get("category") ?? ""
   const selectedRegion = searchParams.get("region") ?? ""
 
   function setFilter(key: "category" | "region", value: string) {
-    const params = new URLSearchParams(searchParams.toString())
-    if (value) {
-      params.set(key, value)
-    } else {
-      params.delete(key)
-    }
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false })
-  }
-
-  function clearFilters() {
-    router.replace(pathname, { scroll: false })
+    setParam(key, value)
   }
 
   // Compute which regions have at least one post
@@ -144,8 +134,10 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
 
   const pillBase =
     "h-9 px-4 text-sm font-semibold rounded-full transition-colors duration-150 whitespace-nowrap"
-  const pillActive = `${pillBase} bg-primary text-primary-foreground`
-  const pillInactive = `${pillBase} border border-input bg-card text-foreground hover:bg-secondary`
+  const catActive = `${pillBase} bg-primary text-primary-foreground`
+  const catInactive = `${pillBase} border border-primary/30 bg-card text-foreground hover:bg-primary/10`
+  const regActive = `${pillBase} bg-golden-hour text-white`
+  const regInactive = `${pillBase} border border-golden-hour/30 bg-card text-foreground hover:bg-golden-hour/10`
 
   return (
     <div className="mt-8">
@@ -156,7 +148,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
       >
         <button
           type="button"
-          className={!selectedCategory ? pillActive : pillInactive}
+          className={!selectedCategory ? catActive : catInactive}
           onClick={() => setFilter("category", "")}
           data-active={!selectedCategory ? "true" : "false"}
         >
@@ -173,7 +165,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
             <button
               key={cat}
               type="button"
-              className={selectedCategory === cat ? pillActive : pillInactive}
+              className={selectedCategory === cat ? catActive : catInactive}
               onClick={() => setFilter("category", selectedCategory === cat ? "" : cat)}
               data-active={selectedCategory === cat ? "true" : "false"}
             >
@@ -191,7 +183,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
         >
           <button
             type="button"
-            className={!selectedRegion ? pillActive : pillInactive}
+            className={!selectedRegion ? regActive : regInactive}
             onClick={() => setFilter("region", "")}
             data-active={!selectedRegion ? "true" : "false"}
           >
@@ -208,7 +200,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
               <button
                 key={region}
                 type="button"
-                className={selectedRegion === region ? pillActive : pillInactive}
+                className={selectedRegion === region ? regActive : regInactive}
                 onClick={() => setFilter("region", selectedRegion === region ? "" : region)}
                 data-active={selectedRegion === region ? "true" : "false"}
               >
@@ -230,7 +222,10 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
           />
         </div>
       ) : (
-        <StaggerChildren className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
+        <StaggerChildren
+          key={`${selectedCategory}:${selectedRegion}`}
+          className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10"
+        >
           {filtered.map((post, index) => {
             let categoryLabel: string | null = null
             if (post.category) {

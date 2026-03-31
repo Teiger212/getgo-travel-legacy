@@ -17,13 +17,13 @@
 | 2.1 | Component Foundation + Design System Normalization | DSGN-01, DSGN-02, DSGN-06 | Complete |
 | 2.2 | SEO + Performance + Code Quality | _(audit remediation)_ | Complete |
 | 2.3 | UX Fixes + Contact Form + UI Polish | DSGN-03 | Complete |
-| 3 | 1/2 | In Progress|  |
-| 4 | 3/4 | In Progress|  |
-| 5 | 1/3 | In Progress|  |
-| 6 | Blog Schema Migration | INFR-01 | Not Started |
+| 3 | Explore / Interactive Map | EXPL-01, EXPL-02, EXPL-03 | Complete |
+| 4 | Product Enhancements | PROD-01, PROD-02, PROD-03 | Complete |
+| 5+6 | Content Sourcing + Blog Schema Migration | CONT-01, INFR-01 | Complete |
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Complete |
-| 8 | 1/1 | Complete   | 2026-03-31 |
-| 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Not Started |
+| 8 | Blog Infrastructure | _(improvements to INFR-01 scope)_ | Complete |
+| 9.5 | Cross-Page Design Consistency | _(visual/UX coherence)_ | Complete |
+| 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Not Started |
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Not Started |
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
@@ -42,9 +42,8 @@
 
 ### Progress Summary
 
-- **Completed phases:** 0, 1, 2, 2.1, 2.2, 2.3 (6 of 12)
-- **Completed plans:** 20 of 23 (in completed phases)
-- **Current phase:** 3 — Explore / Interactive Map (UI-SPEC approved, plans created, execution not started)
+- **Completed phases:** 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9.5, 15 (13 complete)
+- **Next up:** Phase 11 — Page Polish: Tours
 
 ---
 
