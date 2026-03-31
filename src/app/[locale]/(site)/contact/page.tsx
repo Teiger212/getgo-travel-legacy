@@ -1,4 +1,5 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
+import { SiWhatsapp, SiZalo } from "@icons-pack/react-simple-icons"
+import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
@@ -72,32 +73,12 @@ function buildContactDetails(settings: SanitySiteSettings | null, t: (key: strin
   ]
 }
 
-function buildChannels(settings: SanitySiteSettings | null) {
-  const phone = settings?.contactPhone || "+84 862 522 029"
-  const email = settings?.contactEmail || "info.getgotravel@gmail.com"
-  return [
-    {
-      icon: Mail,
-      labelKey: "channelEmail" as const,
-      href: `mailto:${email}`,
-    },
-    {
-      icon: Phone,
-      labelKey: "channelCall" as const,
-      href: `tel:${phone.replace(/\s/g, "")}`,
-    },
-    {
-      icon: MessageCircle,
-      labelKey: "channelWhatsApp" as const,
-      href: `https://wa.me/${phone.replace(/[^0-9]/g, "")}`,
-    },
-    {
-      icon: MessageCircle,
-      labelKey: "channelZalo" as const,
-      href: `https://zalo.me/${phone.replace(/[^0-9]/g, "")}`,
-    },
-  ]
-}
+const CHANNEL_ICONS = [
+  { Icon: Mail, labelKey: "channelEmail" },
+  { Icon: Phone, labelKey: "channelCall" },
+  { Icon: SiWhatsapp, labelKey: "channelWhatsApp" },
+  { Icon: SiZalo, labelKey: "channelZalo" },
+] as const
 
 function ContactFormSkeleton() {
   return (
@@ -146,7 +127,15 @@ export default async function ContactPage({
   ])
 
   const contactDetails = buildContactDetails(settings, t)
-  const channels = buildChannels(settings)
+  const email = settings?.contactEmail || "info.getgotravel@gmail.com"
+  const phone = settings?.contactPhone || "+84 862 522 029"
+  const phoneDigits = phone.replace(/[^0-9]/g, "")
+  const channelHrefs: Record<string, string> = {
+    channelEmail: `mailto:${email}`,
+    channelCall: `tel:${phoneDigits}`,
+    channelWhatsApp: `https://wa.me/${phoneDigits}`,
+    channelZalo: `https://zalo.me/${phoneDigits}`,
+  }
 
   return (
     <>
@@ -206,17 +195,17 @@ export default async function ContactPage({
               <CardContent className="pt-6">
                 <p className="text-base font-medium text-foreground">{t("preferToChat")}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
-                <div className="mt-4 flex items-start justify-between">
-                  {channels.map((ch) => (
+                <div className="mt-4 flex items-start justify-between [&_svg]:size-5">
+                  {CHANNEL_ICONS.map(({ Icon, labelKey }) => (
                     <a
-                      key={ch.labelKey}
-                      href={ch.href}
+                      key={labelKey}
+                      href={channelHrefs[labelKey]}
                       className="flex flex-col items-center gap-1 transition-transform hover:-translate-y-0.5"
                     >
                       <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
-                        <ch.icon className="size-5" />
+                        <Icon />
                       </span>
-                      <span className="text-xs text-muted-foreground">{t(ch.labelKey)}</span>
+                      <span className="text-xs text-muted-foreground">{t(labelKey)}</span>
                     </a>
                   ))}
                 </div>

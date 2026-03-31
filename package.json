@@ -20,6 +20,7 @@
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^5.2.2",
+    "@icons-pack/react-simple-icons": "^13.13.0",
     "@portabletext/react": "^6.0.3",
     "@sanity/image-url": "^2.1.0",
     "@svg-maps/vietnam": "^2.0.0",
@@ -43,7 +44,6 @@
     "react-dom": "19.2.4",
     "react-hook-form": "^7.71.2",
     "resend": "^6.9.4",
-    "simple-icons": "^16.14.0",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.5.0",
     "zod": "^4.3.6"
