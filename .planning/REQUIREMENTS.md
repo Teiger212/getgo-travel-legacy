@@ -50,6 +50,15 @@ Requirements for launch-ready release. Each maps to roadmap phases.
 - [x] **INFR-03**: CI/CD pipeline via GitHub Actions — lint (Biome), typecheck (tsc), test (Vitest), build (next build)
 - [x] **INFR-04**: Locale-aware 404 page within [locale] segment respects current locale context
 
+### Blog
+
+- [ ] **BLOG-01**: Blog detail page renders without static-to-dynamic runtime error (with or without posts in Sanity)
+- [ ] **BLOG-02**: Blog listing page shows category filter pills that correctly filter posts (5 categories: Destinations, Travel Tips, Food & Culture, Cruise Guides, Itineraries)
+- [ ] **BLOG-03**: Blog listing page shows region filter pills; explore map links to `/blog?region=X` pre-select the region
+- [ ] **BLOG-04**: Each blog post displays estimated reading time
+- [ ] **BLOG-05**: Blog detail page has valid `BlogPosting` JSON-LD structured data
+- [ ] **BLOG-06**: All listing pages show user-friendly empty state when Sanity returns 0 results
+
 ## v2 Requirements
 
 Deferred to next milestone. Blocked on business decisions (payments, accounting, pricing model).
@@ -118,14 +127,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONT-01 | 5 — Content Sourcing | 5.1 | Pending |
 | INFR-01 | 6 — Blog Schema Migration | 6.1 | Pending |
 | DSGN-05 | 7 — Homepage Hero + Visual Polish | 7.1 | Pending |
+| BLOG-01 | 8 — Blog Infrastructure | 08-01 | Pending |
+| BLOG-02 | 8 — Blog Infrastructure | 08-02 | Pending |
+| BLOG-03 | 8 — Blog Infrastructure | 08-02 | Pending |
+| BLOG-04 | 8 — Blog Infrastructure | 08-02 | Pending |
+| BLOG-05 | 8 — Blog Infrastructure | 08-03 | Pending |
+| BLOG-06 | 8 — Blog Infrastructure | 08-01, 08-02 | Pending |
 
 **Coverage:**
-- v1 requirements: 21 total
-- Mapped to phases: 21
+- v1 requirements: 27 total
+- Mapped to phases: 27
 - Unmapped: 0 ✓
-
-_Note: Phase 8 (Blog Infrastructure) contains no new v1 requirements — it extends the scope of INFR-01 with improvements that depend on the Phase 6 schema migration._
 
 ---
 *Requirements defined: 2026-03-22*
-*Last updated: 2026-03-22 — QUAL-01/02/03 and CONT-01 added, phases renumbered 0-8*
+*Last updated: 2026-03-31 — BLOG-01 through BLOG-06 added for Phase 8*

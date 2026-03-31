@@ -541,7 +541,7 @@ End-to-end review of all pages in production-like build. Fix any visual regressi
 
 **Rationale:** Blog infrastructure improvements (category filtering, reading time, JSON-LD structured data) deferred to keep the Phase 6 schema migration focused. These require the parent+child schema to be in place first. JSON-LD for blog posts has SEO value and is included here as the natural follow-on.
 
-**Requirements covered:** _(no new v1 requirements — improvements to INFR-01 scope)_
+**Requirements covered:** BLOG-01, BLOG-02, BLOG-03, BLOG-04, BLOG-05, BLOG-06
 
 ### Plans
 
