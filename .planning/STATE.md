@@ -3,28 +3,28 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: "Completed quick task 260331-hm0: contact page design polish, warmer copy, channel icons in sidebar"
-last_updated: "2026-03-31T05:53:24.345Z"
+stopped_at: "Completed Phase 07 + Phase 15, merged PR #37"
+last_updated: "2026-03-31T14:30:00.000Z"
 progress:
-  total_phases: 17
-  completed_phases: 8
-  total_plans: 26
-  completed_plans: 26
+  total_phases: 24
+  completed_phases: 10
+  total_plans: 29
+  completed_plans: 29
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
-**Last updated:** 2026-03-29
-**Session:** Content migration
-**Stopped at:** Completed quick task 260331-hm0: contact page design polish, warmer copy, channel icons in sidebar
+**Last updated:** 2026-03-31
+**Session:** Contact page polish + homepage hero
+**Stopped at:** Completed Phase 07 + Phase 15, merged PR #37
 
 ---
 
 ## Current Position
 
-Phase: 04 (product-enhancements) — EXECUTING
-Plan: 4 of 4
+Phase: 07 (homepage-hero) — COMPLETE
+Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
 
@@ -33,14 +33,14 @@ Plan: 4 of 4
 | 0 | Code Quality Sweep | Complete | 3/3 |
 | 1 | CI/CD + Infrastructure Foundation | Complete | 3/3 |
 | 2 | Repositioning + Design Consistency Pass | Complete | 4/4 |
-| 2.1 | Component Foundation + Design System Normalization | Not Started | 0/? |
-| 2.2 | SEO + Performance + Code Quality | Not Started | 0/? |
-| 2.3 | UX Fixes + Contact Form + UI Polish | Not Started | 0/? |
-| 3 | Explore / Interactive Map (Complete) | Not Started | 0/3 |
-| 4 | Product Enhancements | Not Started | 0/3 |
-| 5+6 | Content Sourcing + Blog Schema Migration | In Progress | 4/6 |
-| 7 | Homepage Hero + Visual Polish | In Progress | 2/3 |
-| 8 | Blog Infrastructure | Not Started | 0/4 |
+| 2.1 | Component Foundation + Design System Normalization | Complete | 3/3 |
+| 2.2 | SEO + Performance + Code Quality | Complete | 3/3 |
+| 2.3 | UX Fixes + Contact Form + UI Polish | Complete | 4/4 |
+| 3 | Explore / Interactive Map | Complete | 2/2 |
+| 4 | Product Enhancements | Complete | 4/4 |
+| 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
+| 15 | Page Polish: Contact | Complete | via quick task |
+| 8 | Blog Infrastructure | Not Started | 0/? |
 
 ---
 
@@ -48,7 +48,7 @@ Plan: 4 of 4
 
 | Decision | Blocks | Status |
 |----------|--------|--------|
-| Email service selection (Resend vs Zoho SMTP) | Phase 2.3 contact form (decided: Resend) | Resolved |
+| Email service selection (Zoho SMTP / nodemailer) | Contact form transport | Pending — Resend removed, stub in place |
 | Booking/conversion model (inquiry form vs external) | v2 BOOK-01 | Pending — deferred to v2 |
 | Packages pricing model (fixed vs from-price variants) | v2 PKG-01 | Pending client input |
 
