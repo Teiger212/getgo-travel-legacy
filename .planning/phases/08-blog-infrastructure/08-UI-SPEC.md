@@ -55,11 +55,13 @@ Exceptions:
 | Body / excerpt | 14px (`text-sm`) | 400 (regular) | 1.625 (`leading-relaxed`) |
 | Label / meta | 12px (`text-xs`) | 400 (regular) | 1.5 |
 | Card title | 18px (`text-lg`) | 600 (semibold) | 1.375 (`leading-snug`) |
-| Page heading | 28–36px (`text-3xl`) | 700 (bold) | 1.2 (`leading-tight`) |
+| Page heading | 28–36px (`text-3xl`) | 600 (semibold) | 1.2 (`leading-tight`) |
+
+**Declared weights: 400 (regular) and 600 (semibold) only.**
 
 Notes:
-- Card titles use `text-lg leading-snug` — already established in `blog/page.tsx`
-- Filter pill labels: `text-sm font-medium` (matches Badge/Button secondary variants)
+- Card titles use `text-lg leading-snug font-semibold` — already established in `blog/page.tsx`
+- Filter pill labels: `text-sm font-semibold` (600) — no `font-medium`
 - Reading time display: `text-xs` with `Clock` icon at `size-3`, matching existing date/readTime row in blog cards
 - No CJK-specific size exceptions needed for blog phase (body sizes are universal)
 
@@ -164,7 +166,7 @@ No new visual elements needed — JSON-LD is already wired. Phase work is:
 1. Verify `generateArticleJsonLd()` output is correct (no UI changes)
 2. Add `export const dynamic = "force-dynamic"` or ensure content is seeded before removal
 
-Detail page byline: author avatar (40px circular, `object-cover`), author name (`text-sm font-medium`), date (`text-sm text-muted-foreground`), reading time (`text-sm text-muted-foreground`, `Clock size-4`). Inline flex row, `gap-3`.
+Detail page byline: author avatar (40px circular, `object-cover`), author name (`text-sm font-semibold`), date (`text-sm text-muted-foreground`), reading time (`text-sm text-muted-foreground`, `Clock size-4`). Inline flex row, `gap-3`.
 
 ---
 
