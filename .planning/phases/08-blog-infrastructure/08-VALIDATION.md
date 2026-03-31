@@ -39,10 +39,11 @@ created: 2026-03-31
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
 | 08-01-01 | 01 | 1 | INFR-01 | smoke | `pnpm exec playwright test e2e/smoke.spec.ts -g "blog"` | ✅ | ⬜ pending |
-| 08-02-01 | 02 | 1 | INFR-01 | E2E | `pnpm exec playwright test e2e/blog-filters.spec.ts` | ❌ W0 | ⬜ pending |
-| 08-02-02 | 02 | 1 | INFR-01 | E2E | `pnpm exec playwright test e2e/blog-filters.spec.ts -g "region"` | ❌ W0 | ⬜ pending |
-| 08-03-01 | 03 | 2 | INFR-01 | E2E | `pnpm exec playwright test e2e/blog-filters.spec.ts -g "reading time"` | ❌ W0 | ⬜ pending |
-| 08-03-02 | 03 | 2 | INFR-01 | E2E | `pnpm exec playwright test e2e/seo.spec.ts -g "BlogPosting"` | ✅ | ⬜ pending |
+| 08-02-00 | 02 | 2 | INFR-01 | E2E | `pnpm exec playwright test e2e/blog-filters.spec.ts --list` | ❌ W0 | ⬜ pending |
+| 08-02-01 | 02 | 2 | INFR-01 | E2E | `pnpm exec playwright test e2e/blog-filters.spec.ts -g "category"` | ❌ W0 | ⬜ pending |
+| 08-02-02 | 02 | 2 | INFR-01 | E2E | `pnpm exec playwright test e2e/blog-filters.spec.ts -g "region"` | ❌ W0 | ⬜ pending |
+| 08-02-03 | 02 | 2 | INFR-01 | E2E | `pnpm exec playwright test e2e/blog-filters.spec.ts -g "reading time"` | ❌ W0 | ⬜ pending |
+| 08-03-01 | 03 | 2 | INFR-01 | E2E | `pnpm exec playwright test e2e/seo.spec.ts -g "BlogPosting"` | ✅ | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -50,8 +51,8 @@ created: 2026-03-31
 
 ## Wave 0 Requirements
 
-- [ ] `e2e/blog-filters.spec.ts` — stubs for category pill filtering, region pre-select from URL, reading time display, empty state
-- [ ] Re-enable skipped test in `e2e/smoke.spec.ts` — "blog post page loads via navigation" (after rendering fix + seed)
+- [ ] `e2e/blog-filters.spec.ts` — stubs for category pill filtering, region pre-select from URL, reading time display, empty state (created in Plan 02, Task 0)
+- [ ] Re-enable skipped test in `e2e/smoke.spec.ts` — "blog post page loads via navigation" (Plan 01, Task 3)
 
 *Existing infrastructure covers test framework — only new spec files needed.*
 
