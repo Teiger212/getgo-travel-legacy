@@ -29,7 +29,8 @@ export async function generateStaticParams() {
     .withConfig({ useCdn: false })
     .fetch<{ slug: string }[]>(BLOG_SLUGS_QUERY)
   const uniqueSlugs = [...new Set((posts ?? []).map((p) => p.slug))]
-  return locales.flatMap((locale) => uniqueSlugs.map((slug) => ({ locale, slug })))
+  // Pre-render English only at build time; other locales build on-demand via ISR
+  return uniqueSlugs.map((slug) => ({ locale: "en", slug }))
 }
 
 export async function generateMetadata({
