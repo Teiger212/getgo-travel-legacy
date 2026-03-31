@@ -29,7 +29,7 @@
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
-| 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Not Started |
+| 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Not Started |
@@ -768,17 +768,18 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Pages:** `/contact`
 **Scope:** Visual/UX polish, form interactions, validation UX, loading/success/error states
 **Requirements covered:** _(polish pass — no new v1 requirements)_
-**Status:** Not Started
+**Status:** Complete
 **UI hint:** yes
 
-**Impeccable workflow:**
-1. `/impeccable:critique` — evaluate form approachability, field clarity, conversion friction
-2. `/impeccable:clarify` — field labels, placeholder text, error messages, success copy
-3. `/impeccable:harden` — validation edge cases, API error handling, i18n form labels
-4. `/impeccable:delight` — success state celebration, confirmation messaging
-5. `/impeccable:polish` — form spacing, field sizing, button placement, mobile keyboard handling
-
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Completed via quick task 260331-hm0 + follow-up commits on feat/phase-7:**
+1. `/impeccable:critique` — full design critique identifying 5 priority issues
+2. Copy polish — warmer conversational tone across all 5 locales
+3. Sidebar restructure — channel icons with labels inside warm-sand card, reordered (channels first)
+4. Fix doubled metadata titles across all pages (SEO bug)
+5. Real address + Google Maps embed pointing to GETGO TRAVEL place
+6. Design agent audit (UI Designer + Brand Guardian) — simplified color palette
+7. `/impeccable:delight` — inline success state, channel icon hover lift, submit button press feedback
+8. Deduplicated sidebar contact methods
 
 ---
 
