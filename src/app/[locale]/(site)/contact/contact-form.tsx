@@ -1,11 +1,10 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Loader2 } from "lucide-react"
+import { CheckCircle2, Loader2 } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useTransition } from "react"
+import { useState, useTransition } from "react"
 import { useForm } from "react-hook-form"
-import { toast } from "sonner"
 import { sendContactEmail } from "@/app/actions/contact"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -25,6 +24,8 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
   const t = useTranslations("contact")
 
   const [isPending, startTransition] = useTransition()
+  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
 
   // Build pre-filled message from booking params
   const bookingDetails = [
@@ -53,15 +54,38 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
   })
 
   function onSubmit(data: ContactFormData) {
+    setSubmitError(false)
     startTransition(async () => {
       const result = await sendContactEmail(data)
       if (result.success) {
-        toast.success(t("messageSentSuccess"))
+        setIsSubmitted(true)
         reset()
       } else {
-        toast.error(t("messageSentError"))
+        setSubmitError(true)
       }
     })
+  }
+
+  if (isSubmitted) {
+    return (
+      <div className="flex flex-col items-center justify-center py-12 text-center">
+        <div className="flex size-16 items-center justify-center rounded-full bg-primary/10">
+          <CheckCircle2 className="size-8 text-primary" />
+        </div>
+        <h3 className="mt-4 text-lg font-semibold text-foreground">{t("messageSentSuccess")}</h3>
+        <p className="mt-2 max-w-sm text-sm text-muted-foreground">{t("messageSentFollowUp")}</p>
+        <Button
+          variant="outline"
+          className="mt-6"
+          onClick={() => {
+            setIsSubmitted(false)
+            setSubmitError(false)
+          }}
+        >
+          {t("sendAnother")}
+        </Button>
+      </div>
+    )
   }
 
   return (
@@ -90,6 +114,12 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {submitError && (
+        <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4">
+          <p className="text-sm text-destructive">{t("messageSentError")}</p>
         </div>
       )}
 
@@ -147,7 +177,12 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
       <input type="hidden" {...register("product")} />
       <input type="hidden" {...register("type")} />
 
-      <Button type="submit" size="lg" disabled={isPending} className="w-full sm:w-auto">
+      <Button
+        type="submit"
+        size="lg"
+        disabled={isPending}
+        className="w-full transition-transform active:translate-y-0.5 sm:w-auto"
+      >
         {isPending ? (
           <>
             <Loader2 className="size-4 animate-spin mr-2" />

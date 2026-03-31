@@ -211,7 +211,7 @@ export default async function ContactPage({
                     <a
                       key={ch.labelKey}
                       href={ch.href}
-                      className="flex flex-col items-center gap-1"
+                      className="flex flex-col items-center gap-1 transition-transform hover:-translate-y-0.5"
                     >
                       <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
                         <ch.icon className="size-5" />
