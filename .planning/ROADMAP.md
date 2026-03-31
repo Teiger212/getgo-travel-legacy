@@ -22,9 +22,8 @@
 | 5 | 1/3 | In Progress|  |
 | 6 | Blog Schema Migration | INFR-01 | Not Started |
 | 7 | Homepage Hero + Visual Polish | DSGN-05 | Complete |
-| 8 | Blog Infrastructure | _(no new v1 req)_ | Not Started |
-| 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
-| 9.5 | 1/2 | Complete    | 2026-03-31 |
+| 8 | 1/1 | Complete   | 2026-03-31 |
+| 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Not Started |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Not Started |
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Not Started |
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
@@ -541,7 +540,7 @@ End-to-end review of all pages in production-like build. Fix any visual regressi
 
 **Rationale:** Blog infrastructure improvements (category filtering, reading time, JSON-LD structured data) deferred to keep the Phase 6 schema migration focused. These require the parent+child schema to be in place first. JSON-LD for blog posts has SEO value and is included here as the natural follow-on.
 
-**Requirements covered:** BLOG-01, BLOG-02, BLOG-03, BLOG-04, BLOG-05, BLOG-06
+**Requirements covered:** _(no new v1 requirements — improvements to INFR-01 scope)_
 
 ### Plans
 
@@ -631,26 +630,24 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 **Pages:** `/`
 **Scope:** Visual/UX polish, section rhythm, trust signal placement, CTA alignment, responsive fine-tuning
 **Requirements covered:** _(polish pass — no new v1 requirements)_
-**Status:** Complete (delivered as part of Phase 7 — Homepage Hero + Visual Polish)
+**Status:** Not Started
 **UI hint:** yes
 
-**Note:** Homepage polish was completed during Phase 7 work — hero section, section rhythm, CTA alignment, and responsive tuning were addressed alongside the hero build.
+**Impeccable workflow:**
+1. `/impeccable:critique` — evaluate page flow, hierarchy, emotional resonance
+2. `/impeccable:bolder` — break visual monotony in content sections below hero
+3. `/impeccable:clarify` — align CTAs (hero → content → bottom), sharpen copy
+4. `/impeccable:delight` — scroll reveal moments, section transitions that reward scrolling
+5. `/impeccable:polish` — spacing rhythm, alignment, section transitions
+6. `/impeccable:adapt` — mobile responsiveness, touch targets, sticky CTA behavior
 
----
+**Key critique findings (from phase 7 session):**
+- Content sections below hero are visually monotonous (alternating white/gray stripes)
+- Stats section feels disconnected (floating numbers, no narrative context)
+- Trust signals (USPs) should appear higher — before product browsing
+- Hero-to-content warmth doesn't carry through
 
-## Phase 9.5: Cross-Page Design Consistency
-
-**Rationale:** Before polishing individual pages, run a full design consistency analysis across the entire site. Pages have diverged in patterns that should be uniform — header treatments, section spacing, component usage, color tokens, typography, CTA styles. Example: Tours and Cruises pass `headerClassName` with warm sand bg to ListingPageLayout, while Blog, Explore, and Contact use the same component without it. About doesn't use ListingPageLayout at all. This phase audits and normalizes all cross-page inconsistencies so per-page polish can focus on unique content.
-
-**Pages:** All pages site-wide
-**Scope:** Full design consistency audit + fixes — header treatments, section backgrounds, spacing rhythm, typography scale, CTA patterns, card styles, color token usage, component adoption gaps
-**Requirements covered:** _(design consistency — no new v1 requirements)_
-**Status:** Planned
-**Plans:** 2/2 plans complete
-
-Plans:
-- [ ] 09.5-01-PLAN.md — Create ContentPageLayout + migrate About/Privacy/Terms pages
-- [x] 09.5-02-PLAN.md — Normalize listing headers, contact card, blog CTA, detail page grids
+**Plans:** 1/1 plans complete
 
 ---
 
