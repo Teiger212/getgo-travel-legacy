@@ -1,7 +1,8 @@
 ---
 phase: 10
 slug: page-polish-cruises
-status: draft
+status: approved
+reviewed_at: 2026-04-01
 shadcn_initialized: true
 preset: new-york / neutral / cssVariables
 created: 2026-04-01
@@ -53,7 +54,7 @@ Declared values (must be multiples of 4):
 ### Phase 10 Spacing Specifics
 
 - Gallery grid: `gap-2` between images (existing, keep)
-- Booking stub card internal spacing: `space-y-5` between sections (intentional exception — 20px fits the compact sidebar rhythm; keep as-is)
+- Booking stub card internal spacing: `space-y-4` between sections (16px — compact sidebar rhythm)
 - Results count row: `mb-4` above the product grid, flush with the filter sidebar top
 - Cabin type cards: `p-3` internal padding (intentional exception — 12px keeps cabin cards compact within the booking sidebar column; keep as-is), `space-y-2` between cards (existing, keep)
 - Detail page two-column grid: `mt-8 gap-8 lg:grid-cols-[1fr_340px]` — normalize to this standard
