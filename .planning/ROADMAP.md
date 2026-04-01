@@ -697,9 +697,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
-- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
-
+- [ ] 11-01-PLAN.md — Move ImageGallery to shared/ + wire gallery into tour detail page
+- [ ] 11-02-PLAN.md — Filter reorder (price first) + detail page grid/typography normalization
 ---
 
 ## Phase 12: Page Polish: Explore
