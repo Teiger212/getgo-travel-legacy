@@ -141,7 +141,10 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
 
       {/* Lightbox Dialog */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogContent className="max-w-[95vw] border-none bg-black/95 p-0 sm:max-w-[90vw] [&>button]:hidden">
+        <DialogContent
+          aria-describedby={undefined}
+          className="max-w-[95vw] border-none bg-black/95 p-0 sm:max-w-[90vw] [&>button]:hidden"
+        >
           <VisuallyHidden.Root>
             <DialogTitle>{labels.viewFullGallery}</DialogTitle>
           </VisuallyHidden.Root>
