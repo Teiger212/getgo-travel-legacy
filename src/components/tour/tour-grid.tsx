@@ -115,11 +115,15 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
   const sections: FilterSection[] = useMemo(
     () => [
       {
-        id: "region",
-        label: t("regionFilter"),
-        options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
-        activeValues: getParamValues("region"),
-        onChange: (value, checked) => handleMultiChange("region", value, checked),
+        id: "price",
+        label: tl("priceRange"),
+        options: [
+          { value: "under100", label: tl("priceUnder100") },
+          { value: "100to300", label: tl("price100to300") },
+          { value: "300plus", label: tl("price300plus") },
+        ],
+        activeValues: getParamValues("price"),
+        onChange: (value, checked) => handleMultiChange("price", value, checked),
       },
       {
         id: "duration",
@@ -134,15 +138,11 @@ function TourFilters({ totalCount, filteredCount }: { totalCount: number; filter
         onChange: (value, checked) => handleMultiChange("duration", value, checked),
       },
       {
-        id: "price",
-        label: tl("priceRange"),
-        options: [
-          { value: "under100", label: tl("priceUnder100") },
-          { value: "100to300", label: tl("price100to300") },
-          { value: "300plus", label: tl("price300plus") },
-        ],
-        activeValues: getParamValues("price"),
-        onChange: (value, checked) => handleMultiChange("price", value, checked),
+        id: "region",
+        label: t("regionFilter"),
+        options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
+        activeValues: getParamValues("region"),
+        onChange: (value, checked) => handleMultiChange("region", value, checked),
       },
       {
         id: "bestFor",
