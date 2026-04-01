@@ -24,7 +24,7 @@
 | 8 | Blog Infrastructure | _(improvements to INFR-01 scope)_ | Complete |
 | 9.5 | Cross-Page Design Consistency | _(visual/UX coherence)_ | Complete |
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
-| 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Not Started |
+| 10 | Page Polish: Cruises | Complete    | 2026-04-01 |
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Not Started |
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
@@ -668,7 +668,7 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 5. `/impeccable:adapt` — mobile gallery, filter sheet, booking stub responsive
 6. `/impeccable:polish` — card differentiation, image quality, spacing consistency
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
