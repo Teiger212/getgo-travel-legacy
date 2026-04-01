@@ -3,9 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 import Image from "next/image"
+import { VisuallyHidden } from "radix-ui"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
 interface GalleryImage {
@@ -141,6 +142,9 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
       {/* Lightbox Dialog */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
         <DialogContent className="max-w-[95vw] border-none bg-black/95 p-0 sm:max-w-[90vw] [&>button]:hidden">
+          <VisuallyHidden.Root>
+            <DialogTitle>{labels.viewFullGallery}</DialogTitle>
+          </VisuallyHidden.Root>
           <div className="relative flex h-[90vh] flex-col items-center justify-center">
             {/* Close button */}
             <Button

@@ -324,10 +324,10 @@ export default async function CruiseDetailPage({
                 >
                   <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                     <TabsList>
-                      {cruise.cabinTypes.map((cabin) => (
+                      {cruise.cabinTypes.map((cabin, i) => (
                         <TabsTrigger
-                          key={cabin.slug?.current}
-                          value={cabin.slug?.current ?? ""}
+                          key={`${cabin.slug?.current ?? i}-${i}`}
+                          value={cabin.slug?.current ?? `cabin-${i}`}
                           className="min-h-11"
                         >
                           {cabin.name}
@@ -335,8 +335,11 @@ export default async function CruiseDetailPage({
                       ))}
                     </TabsList>
                   </div>
-                  {cruise.cabinTypes.map((cabin) => (
-                    <TabsContent key={cabin.slug?.current} value={cabin.slug?.current ?? ""}>
+                  {cruise.cabinTypes.map((cabin, i) => (
+                    <TabsContent
+                      key={`${cabin.slug?.current ?? i}-${i}`}
+                      value={cabin.slug?.current ?? `cabin-${i}`}
+                    >
                       <Card className="mt-4">
                         <CardHeader>
                           <CardTitle>{cabin.name}</CardTitle>
