@@ -52,7 +52,7 @@ export function FilterBar({
 }: FilterBarProps) {
   const sortSelect = (
     <Select value={sort} onValueChange={onSortChange}>
-      <SelectTrigger className="h-11 w-full">
+      <SelectTrigger className="min-h-11 w-full">
         <ArrowUpDown className="mr-2 size-4 shrink-0" />
         <SelectValue />
       </SelectTrigger>
