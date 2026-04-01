@@ -127,7 +127,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
         {/* Mobile: Show all button */}
         <button
           type="button"
-          className="flex items-center justify-center gap-2 rounded-lg border border-border bg-muted py-3 text-sm font-medium text-muted-foreground md:hidden"
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-muted py-3 text-sm font-medium text-muted-foreground md:hidden"
           onClick={() => {
             setActiveIndex(0)
             setLightboxOpen(true)
@@ -146,7 +146,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-2 top-2 z-10 size-12 text-white hover:bg-white/20 sm:right-4 sm:top-4"
+              className="absolute right-2 top-2 z-10 size-12 cursor-pointer text-white hover:bg-white/20 sm:right-4 sm:top-4"
               onClick={() => setLightboxOpen(false)}
               aria-label={labels.closeGallery}
             >
@@ -163,7 +163,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:left-4"
+                className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer text-white hover:bg-white/20 sm:left-4"
                 onClick={goPrev}
                 aria-label={labels.previousImage}
               >
@@ -220,7 +220,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:right-4"
+                className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer text-white hover:bg-white/20 sm:right-4"
                 onClick={goNext}
                 aria-label={labels.nextImage}
               >
