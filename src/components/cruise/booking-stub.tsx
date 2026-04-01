@@ -184,11 +184,11 @@ export function BookingStub({
           <div className="space-y-1.5">
             <p className="text-sm font-medium text-muted-foreground">{labels.cabinType}</p>
             <div className="space-y-2" role="radiogroup" aria-label={labels.cabinType}>
-              {cabinTypes.map((cabin) => {
+              {cabinTypes.map((cabin, i) => {
                 const isSelected = cabin.slug === selectedCabin
                 return (
                   <div
-                    key={cabin.slug}
+                    key={`${cabin.slug || i}-${i}`}
                     role="radio"
                     aria-checked={isSelected}
                     tabIndex={0}
