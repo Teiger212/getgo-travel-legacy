@@ -668,7 +668,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 5. `/impeccable:adapt` — mobile gallery, filter sheet, booking stub responsive
 6. `/impeccable:polish` — card differentiation, image quality, spacing consistency
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -690,7 +694,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 5. `/impeccable:polish` — card variety, highlight presentation, spacing
 6. `/impeccable:harden` — empty state for filtered results, long tour names, CJK text overflow
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -712,7 +720,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 5. `/impeccable:bolder` — make the map feel more like an invitation to explore, less like a utility
 6. `/impeccable:polish` — region card consistency, spacing, transition smoothness
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -734,7 +746,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 5. `/impeccable:adapt` — reading experience on mobile, image sizing, line length
 6. `/impeccable:polish` — typography refinement, image placement, related content section
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -756,7 +772,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 5. `/impeccable:polish` — section flow, image treatment, spacing
 6. `/impeccable:colorize` — warm tones for storytelling sections, visual differentiation
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -833,7 +853,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 - API tier: which model? Haiku for classification, structured output to map to Sanity filters?
 - i18n: search in user's locale, cross-locale results?
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -856,7 +880,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 - Social links in footer: still generic URLs — need real accounts or removal
 - `aggregateRating: { ratingCount: 500 }` in JSON-LD — verify or remove
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -875,7 +903,11 @@ Work completed via `/gsd:quick` that falls outside formal phase execution. These
 - Language selector: filter visible locales to `["en", "vi"]` while keeping `i18n/config.ts` locales unchanged (URLs still work for ko/zh/ja, just not discoverable)
 - Vietnamese rewrite: use `/codex` consult mode with native Vietnamese language context. Review namespace by namespace (nav, home, metadata, contact, etc.). Focus on natural phrasing, local idioms, and brand voice consistency.
 
-**Plans:** TBD — scope during `/gsd:discuss-phase`
+**Plans:** 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
