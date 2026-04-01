@@ -37,6 +37,8 @@
 | 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
 | 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
+| 23 | Cruise + Cabin Type Booking | _(booking flow, cabin selection, payments)_ | Not Started |
+| 24 | Content Cleanup: Markdown Artifacts | _(strip **bold**, fix formatting in CMS content)_ | Not Started |
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
 
@@ -969,6 +971,46 @@ Plans:
 - **Display**: replace hardcoded testimonials with real reviews + platform badge, or add a dedicated "Reviews" section/page
 - **Legal**: TripAdvisor ToS on review display, Google review guidelines, Instagram embedding rights
 - **Freshness**: how often to sync? Webhook, cron, or build-time only?
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research`
+
+---
+
+## Phase 24: Content Cleanup: Markdown Artifacts
+
+**Rationale:** Many cruise and tour descriptions in Sanity contain raw markdown artifacts — `**bold**` markers, stray formatting signs — that render as literal text instead of styled content. This makes the site look unprofessional and undermines trust.
+
+**Scope:** Audit all cruise and tour content in Sanity for markdown artifacts. Build a cleanup script to strip/convert markdown to clean Portable Text or plain text. Verify no regressions in rendered output.
+**Requirements covered:** _(content quality — no existing v1 requirement)_
+**Status:** Not Started
+
+**Research areas (TBD during discuss + research):**
+- **Scope audit**: which fields are affected? (description, highlights, inclusions, cabin descriptions)
+- **Source**: are artifacts from the original scraping/import pipeline, or manual CMS entry?
+- **Fix strategy**: Sanity migration script to strip markdown, or render-time sanitization, or both?
+- **Portable Text**: if fields are block content, convert markdown to proper PT annotations; if plain text, strip markdown entirely
+- **Verification**: before/after comparison for all affected documents
+
+**Plans:** TBD — scope during `/gsd:discuss-phase --research`
+
+---
+
+## Phase 23: Cruise + Cabin Type Booking
+
+**Rationale:** The BookingStub is currently a stub that redirects to the contact form. This phase replaces it with a real booking flow — cabin type selection, date/guest confirmation, and payment integration. Converts the site from an inquiry-only funnel to direct bookings.
+
+**Scope:** End-to-end booking flow for cruises with cabin type selection. Research payment providers, build booking confirmation UI, integrate with backend/CMS.
+**Requirements covered:** _(booking conversion — extends PROD-01 booking stub)_
+**Status:** Not Started
+
+**Research areas (TBD during discuss + research):**
+- **Payment provider**: Stripe, PayOS (Vietnam), or inquiry-only with manual confirmation?
+- **Booking model**: instant confirmation vs. request-to-book with operator approval?
+- **Cabin availability**: real-time from operator API, manual in Sanity, or hybrid?
+- **Pricing**: per-cabin fixed price, dynamic by date, or seasonal tiers?
+- **Confirmation flow**: email confirmation, booking reference, guest dashboard?
+- **Cancellation policy**: refund rules, modification window
+- **Mobile UX**: bottom-sheet booking on mobile, sticky summary bar
 
 **Plans:** TBD — scope during `/gsd:discuss-phase --research`
 

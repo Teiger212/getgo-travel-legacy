@@ -183,7 +183,7 @@ export function BookingStub({
         {cabinTypes.length > 0 && (
           <div className="space-y-1.5">
             <p className="text-sm font-medium text-muted-foreground">{labels.cabinType}</p>
-            <div className="space-y-2" role="radiogroup" aria-label={labels.cabinType}>
+            <div className="space-y-2 lg:space-y-3" role="radiogroup" aria-label={labels.cabinType}>
               {cabinTypes.map((cabin, i) => {
                 const isSelected = cabin.slug === selectedCabin
                 return (
