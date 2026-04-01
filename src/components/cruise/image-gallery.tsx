@@ -2,7 +2,8 @@
 
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 import Image from "next/image"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
@@ -31,6 +32,9 @@ interface ImageGalleryProps {
 export function ImageGallery({ images, labels }: ImageGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const touchStartX = useRef<number | null>(null)
+  const touchStartY = useRef<number | null>(null)
+  const prefersReducedMotion = useReducedMotion()
 
   const goTo = useCallback(
     (index: number) => {
@@ -167,19 +171,49 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
               </Button>
             )}
 
-            {/* Active image */}
-            <div className="relative h-full w-full">
-              <Image
-                src={images[activeIndex].url}
-                alt={images[activeIndex].alt}
-                fill
-                className="object-contain"
-                sizes="90vw"
-                {...(images[activeIndex].lqip
-                  ? { placeholder: "blur" as const, blurDataURL: images[activeIndex].lqip }
-                  : {})}
-              />
-            </div>
+            {/* Active image with cross-fade transition + swipe gesture */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: prefersReducedMotion ? 1 : 0 }}
+                transition={{ duration: 0.15 }}
+                className="relative h-full w-full"
+                onTouchStart={(e) => {
+                  touchStartX.current = e.touches[0].clientX
+                  touchStartY.current = e.touches[0].clientY
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartX.current === null || touchStartY.current === null) return
+                  const deltaX = e.changedTouches[0].clientX - touchStartX.current
+                  const deltaY = e.changedTouches[0].clientY - touchStartY.current
+                  // Vertical gesture guard: ignore swipe if vertical movement exceeds horizontal
+                  if (Math.abs(deltaY) > Math.abs(deltaX)) {
+                    touchStartX.current = null
+                    touchStartY.current = null
+                    return
+                  }
+                  if (Math.abs(deltaX) > 50) {
+                    if (deltaX < 0) goNext()
+                    else goPrev()
+                  }
+                  touchStartX.current = null
+                  touchStartY.current = null
+                }}
+              >
+                <Image
+                  src={images[activeIndex].url}
+                  alt={images[activeIndex].alt}
+                  fill
+                  className="object-contain"
+                  sizes="90vw"
+                  {...(images[activeIndex].lqip
+                    ? { placeholder: "blur" as const, blurDataURL: images[activeIndex].lqip }
+                    : {})}
+                />
+              </motion.div>
+            </AnimatePresence>
 
             {/* Next button */}
             {images.length > 1 && (
