@@ -28,6 +28,8 @@ interface BookingStubLabels {
   checkInDate: string
   guests: string
   cabinType: string
+  decreaseGuests: string
+  increaseGuests: string
 }
 
 interface BookingStubProps {
@@ -118,7 +120,7 @@ export function BookingStub({
       <CardContent className="space-y-5">
         {/* Date Picker */}
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-muted-foreground">{labels.checkInDate}</p>
+          <p className="text-sm font-medium text-muted-foreground">{labels.checkInDate}</p>
           <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
             <PopoverTrigger asChild>
               <Button
@@ -145,7 +147,7 @@ export function BookingStub({
 
         {/* Guest Counter */}
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-muted-foreground">{labels.guests}</p>
+          <p className="text-sm font-medium text-muted-foreground">{labels.guests}</p>
           <div className="flex items-center justify-between">
             <Button
               variant="outline"
@@ -153,7 +155,7 @@ export function BookingStub({
               className="size-8"
               onClick={handleDecreaseGuests}
               disabled={guests <= 1}
-              aria-label="Decrease guests"
+              aria-label={labels.decreaseGuests}
             >
               <Minus className="size-3.5" />
             </Button>
@@ -170,7 +172,7 @@ export function BookingStub({
               className="size-8"
               onClick={handleIncreaseGuests}
               disabled={guests >= 20}
-              aria-label="Increase guests"
+              aria-label={labels.increaseGuests}
             >
               <Plus className="size-3.5" />
             </Button>
@@ -180,7 +182,7 @@ export function BookingStub({
         {/* Cabin Selector */}
         {cabinTypes.length > 0 && (
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted-foreground">{labels.cabinType}</p>
+            <p className="text-sm font-medium text-muted-foreground">{labels.cabinType}</p>
             <div className="space-y-2" role="radiogroup" aria-label={labels.cabinType}>
               {cabinTypes.map((cabin) => {
                 const isSelected = cabin.slug === selectedCabin
@@ -223,7 +225,7 @@ export function BookingStub({
           <Button className="h-12 w-full" size="lg" onClick={handleBookNow}>
             {labels.bookNow}
           </Button>
-          <p className="mt-2 text-center text-xs text-muted-foreground">{labels.noPaymentNote}</p>
+          <p className="mt-2 text-center text-sm text-muted-foreground">{labels.noPaymentNote}</p>
         </div>
       </CardContent>
     </Card>

@@ -170,12 +170,14 @@
     "whatsNotIncluded": "费用不含"
   },
   "booking": {
-    "bookNow": "立即预订",
+    "bookNow": "请求预订",
     "noPaymentNote": "无需付款 -- 我们将帮您规划",
     "selectDate": "选择日期",
     "checkInDate": "入住日期",
     "guests": "人数",
-    "cabinType": "船舱类型"
+    "cabinType": "船舱类型",
+    "decreaseGuests": "减少客人",
+    "increaseGuests": "增加客人"
   },
   "listing": {
     "filters": "筛选",

@@ -170,12 +170,14 @@
     "whatsNotIncluded": "불포함 사항"
   },
   "booking": {
-    "bookNow": "지금 예약",
+    "bookNow": "예약 요청",
     "noPaymentNote": "결제 불필요 -- 계획을 도와드리겠습니다",
     "selectDate": "날짜 선택",
     "checkInDate": "체크인 날짜",
     "guests": "인원",
-    "cabinType": "객실 유형"
+    "cabinType": "객실 유형",
+    "decreaseGuests": "손님 감소",
+    "increaseGuests": "손님 증가"
   },
   "listing": {
     "filters": "필터",

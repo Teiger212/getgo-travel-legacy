@@ -170,12 +170,14 @@
     "whatsNotIncluded": "含まれないもの"
   },
   "booking": {
-    "bookNow": "今すぐ予約",
+    "bookNow": "予約をリクエスト",
     "noPaymentNote": "お支払いは不要です -- プランニングをお手伝いします",
     "selectDate": "日付を選択",
     "checkInDate": "チェックイン日",
     "guests": "人数",
-    "cabinType": "客室タイプ"
+    "cabinType": "客室タイプ",
+    "decreaseGuests": "ゲスト数を減らす",
+    "increaseGuests": "ゲスト数を増やす"
   },
   "listing": {
     "filters": "フィルター",

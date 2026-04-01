@@ -429,6 +429,8 @@ export default async function CruiseDetailPage({
                 checkInDate: tb("checkInDate"),
                 guests: tb("guests"),
                 cabinType: tb("cabinType"),
+                decreaseGuests: tb("decreaseGuests"),
+                increaseGuests: tb("increaseGuests"),
               }}
             />
           </Suspense>
