@@ -222,6 +222,13 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
           <TourFilters totalCount={tours.length} filteredCount={filtered.length} />
         </div>
 
+        {/* Results count — visible in main content area per D-06 */}
+        <p className="mb-4 mt-4 text-sm text-muted-foreground lg:mt-0">
+          {filtered.length === tours.length
+            ? t("toursCount", { count: tours.length })
+            : t("toursFiltered", { filtered: filtered.length, total: tours.length })}
+        </p>
+
         {filtered.length === 0 ? (
           <div className="mt-4 lg:mt-0">
             <EmptyState

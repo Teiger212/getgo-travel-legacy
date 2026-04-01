@@ -49,6 +49,13 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
           <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
         </div>
 
+        {/* Results count — visible in main content area per D-06 */}
+        <p className="mb-4 mt-4 text-sm text-muted-foreground lg:mt-0">
+          {filtered.length === cruises.length
+            ? ct("cruisesCount", { count: cruises.length })
+            : ct("cruisesFiltered", { filtered: filtered.length, total: cruises.length })}
+        </p>
+
         {filtered.length === 0 ? (
           <div className="mt-4 lg:mt-0">
             <EmptyState
