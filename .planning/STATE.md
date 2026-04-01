@@ -358,6 +358,22 @@ Next up: Phase 8 (blog-infrastructure)
 - Remaining: Plan 03 (visual polish / remaining hero refinements)
 - Known issues: Mekong Delta label missing from map image (9 of 10 landmarks labeled), motorbike angle slightly off between Phong Nha→Hoi An
 
+**2026-04-01 — Phase 10 Plan 01 execution (worktree: agent-af764449, branch: perf/en-only-ssg)**
+
+- Added results count text ("N cruises" / "N of M cruises") above product grids on /cruises and /tours listing pages (D-06)
+- CruiseGridInner and TourGridInner: compute and render resultsText inline using existing cruisesCount/toursCount/cruisesFiltered/toursFiltered i18n keys
+- BookingStub: added decreaseGuests/increaseGuests to BookingStubLabels interface; replaced hardcoded English aria-labels with i18n labels prop values (D-08)
+- BookingStub typography: text-xs → text-sm for checkInDate, guests, cabinType labels and noPaymentNote (D-11)
+- booking.bookNow: "Book Now" → "Request to Book" across all 5 locale files (lower-pressure CTA per DESIGN.md)
+- booking.decreaseGuests and booking.increaseGuests added to all 5 locale files
+- Cruise filter sections reordered: price → duration → location → rating → bestFor (was duration → location → rating → price → bestFor) to match tours pattern (D-05)
+- Decision: cruise filter section ordering: price first aligns with tours
+- Decision: results count rendered inline in grid inner component (FilterBar's resultsText only visible in mobile sheet button, not above grid)
+- Decision: bookNow "Request to Book" wording — lower-pressure per DESIGN.md
+- Task 1 commit: ef31daf
+- Task 2 commit: 8358337
+- Task 3 commit: cfdf797
+
 ## Continuity Notes
 
 - **Next up:** Execute types.ts migration (260328-2kf) — plan + research ready at `.planning/quick/260328-2kf-migrate-hand-written-sanity-types-ts-to-/`
