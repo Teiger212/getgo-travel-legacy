@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 11 context gathered
-last_updated: "2026-04-01T05:49:27.933Z"
+stopped_at: Completed 11-01-PLAN.md
+last_updated: "2026-04-01T07:49:59.117Z"
 progress:
   total_phases: 24
   completed_phases: 10
-  total_plans: 34
-  completed_plans: 33
+  total_plans: 36
+  completed_plans: 34
 ---
 
 # STATE.md — GetGo Travel
@@ -17,13 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 11 context gathered
+**Stopped at:** Completed 11-01-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 11
+Phase: 11 (page-polish-tours) — EXECUTING
+Plan: 2 of 2
 Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
@@ -373,6 +374,19 @@ Next up: Phase 8 (blog-infrastructure)
 - Task 1 commit: ef31daf
 - Task 2 commit: 8358337
 - Task 3 commit: cfdf797
+
+**2026-04-01 — Phase 11 Plan 01 execution**
+
+- Moved ImageGallery from src/components/cruise/image-gallery.tsx to src/components/shared/image-gallery.tsx (zero logic changes)
+- Updated cruise detail page import to @/components/shared/image-gallery
+- Wired ImageGallery into tour detail page with gallery-or-single-hero conditional
+- galleryImages: mainImage first, then gallery[] entries (consistent with cruise pattern)
+- Render condition: tour.gallery?.length > 0 (source Sanity data, not derived array)
+- hero-sentinel div preserved after gallery/fallback block
+- Removed pre-existing unused locales import from tours/[slug]/page.tsx (Rule 1 auto-fix)
+- Decision: Check tour.gallery?.length > 0 (source data), not galleryImages.length (derived array always has mainImage)
+- Task 1 commit: 605cb46
+- Task 2 commit: 61ae448
 
 ## Continuity Notes
 
