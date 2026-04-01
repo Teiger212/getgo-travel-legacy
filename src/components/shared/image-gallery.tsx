@@ -69,7 +69,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
         {/* Main image */}
         <button
           type="button"
-          className="relative col-span-1 row-span-2 aspect-[4/3] cursor-pointer overflow-hidden rounded-l-xl md:col-span-2"
+          className="relative col-span-1 row-span-2 aspect-[4/3] cursor-pointer overflow-hidden rounded-xl md:rounded-l-xl md:rounded-r-none md:col-span-2"
           onClick={() => {
             setActiveIndex(0)
             setLightboxOpen(true)
@@ -229,7 +229,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
             )}
 
             {/* Thumbnail strip */}
-            <div className="absolute bottom-4 flex gap-2 overflow-x-auto rounded-lg bg-black/60 p-2">
+            <div className="absolute bottom-4 left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 gap-2 overflow-x-auto rounded-lg bg-black/60 p-2">
               {images.map((img, i) => (
                 <button
                   type="button"
