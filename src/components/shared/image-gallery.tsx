@@ -69,7 +69,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
         {/* Main image */}
         <button
           type="button"
-          className="relative col-span-1 row-span-2 aspect-[4/3] cursor-pointer overflow-hidden rounded-xl md:rounded-l-xl md:rounded-r-none md:col-span-2"
+          className="relative aspect-[4/3] cursor-pointer overflow-hidden rounded-xl md:col-span-2 md:row-span-2 md:rounded-l-xl md:rounded-r-none"
           onClick={() => {
             setActiveIndex(0)
             setLightboxOpen(true)
