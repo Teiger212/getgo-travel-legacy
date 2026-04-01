@@ -7,9 +7,9 @@ import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { BookingStub } from "@/components/cruise/booking-stub"
-import { ImageGallery } from "@/components/cruise/image-gallery"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BestForBadge } from "@/components/shared/best-for-badge"
+import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
 import { PriceDisplay } from "@/components/shared/price-display"
@@ -213,7 +213,7 @@ export default async function CruiseDetailPage({
 
         {/* Cruise Header */}
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <div className="flex flex-wrap items-center gap-2">
               {cruise.badge && <Badge>{cruise.badge}</Badge>}
               <Badge variant="outline">{tc("verified")}</Badge>
@@ -244,8 +244,8 @@ export default async function CruiseDetailPage({
 
             {cruise.bestFor && cruise.bestFor.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-2">
-                {cruise.bestFor.map((tag) => (
-                  <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
+                {cruise.bestFor.map((tag, ti) => (
+                  <BestForBadge key={`${tag}-${ti}`} label={tc(`bestFor_${tag}`)} />
                 ))}
               </div>
             )}
@@ -324,10 +324,10 @@ export default async function CruiseDetailPage({
                 >
                   <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                     <TabsList>
-                      {cruise.cabinTypes.map((cabin) => (
+                      {cruise.cabinTypes.map((cabin, i) => (
                         <TabsTrigger
-                          key={cabin.slug?.current}
-                          value={cabin.slug?.current ?? ""}
+                          key={`${cabin.slug?.current ?? i}-${i}`}
+                          value={cabin.slug?.current ?? `cabin-${i}`}
                           className="min-h-11"
                         >
                           {cabin.name}
@@ -335,8 +335,11 @@ export default async function CruiseDetailPage({
                       ))}
                     </TabsList>
                   </div>
-                  {cruise.cabinTypes.map((cabin) => (
-                    <TabsContent key={cabin.slug?.current} value={cabin.slug?.current ?? ""}>
+                  {cruise.cabinTypes.map((cabin, i) => (
+                    <TabsContent
+                      key={`${cabin.slug?.current ?? i}-${i}`}
+                      value={cabin.slug?.current ?? `cabin-${i}`}
+                    >
                       <Card className="mt-4">
                         <CardHeader>
                           <CardTitle>{cabin.name}</CardTitle>
@@ -373,8 +376,8 @@ export default async function CruiseDetailPage({
                           </p>
                           {cabin.amenities && cabin.amenities.length > 0 && (
                             <ul className="mt-3 flex flex-wrap gap-2">
-                              {cabin.amenities.map((amenity) => (
-                                <li key={amenity}>
+                              {cabin.amenities.map((amenity, ai) => (
+                                <li key={`${amenity}-${ai}`}>
                                   <Badge variant="outline" className="text-xs">
                                     {amenity}
                                   </Badge>
@@ -429,6 +432,8 @@ export default async function CruiseDetailPage({
                 checkInDate: tb("checkInDate"),
                 guests: tb("guests"),
                 cabinType: tb("cabinType"),
+                decreaseGuests: tb("decreaseGuests"),
+                increaseGuests: tb("increaseGuests"),
               }}
             />
           </Suspense>

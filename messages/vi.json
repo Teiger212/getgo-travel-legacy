@@ -170,12 +170,14 @@
     "whatsNotIncluded": "Không bao gồm"
   },
   "booking": {
-    "bookNow": "Đặt ngay",
+    "bookNow": "Yêu cầu đặt chỗ",
     "noPaymentNote": "Không cần thanh toán -- chúng tôi sẽ giúp bạn lên kế hoạch",
     "selectDate": "Chọn ngày",
     "checkInDate": "Ngày nhận phòng",
     "guests": "Khách",
-    "cabinType": "Loại cabin"
+    "cabinType": "Loại cabin",
+    "decreaseGuests": "Giảm số khách",
+    "increaseGuests": "Tăng số khách"
   },
   "listing": {
     "filters": "Bộ lọc",

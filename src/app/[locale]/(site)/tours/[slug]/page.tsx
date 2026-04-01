@@ -9,6 +9,7 @@ import { FadeIn } from "@/components/animations/fade-in"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { BestForBadge } from "@/components/shared/best-for-badge"
+import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
@@ -22,10 +23,10 @@ import {
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
-import { locales } from "@/i18n/config"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
+import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -110,6 +111,25 @@ export default async function TourDetailPage({
       : "/images/tour-placeholder.jpg"
   const mainImageLqip = tour.lqip
 
+  // Build gallery: mainImage first, then gallery entries
+  const galleryImages: { url: string; alt: string; lqip?: string }[] = []
+  if (isSanityConfigured && tour.mainImage) {
+    galleryImages.push({
+      url: urlFor(tour.mainImage).width(1200).height(800).auto("format").quality(85).url(),
+      alt: tour.mainImage?.alt || tour.name,
+      lqip: getLqip(tour),
+    })
+  }
+  if (isSanityConfigured && tour.gallery) {
+    for (const img of tour.gallery) {
+      galleryImages.push({
+        url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
+        alt: img.alt || tour.name,
+        lqip: getLqip(img),
+      })
+    }
+  }
+
   return (
     <main className="py-16 pb-20 sm:py-24 lg:pb-24">
       <JsonLdScript
@@ -126,26 +146,41 @@ export default async function TourDetailPage({
           locale={locale}
         />
 
-        {/* Hero Image */}
+        {/* Hero Image / Gallery */}
         <FadeIn direction="up">
-          <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-xl bg-neutral-200">
-            <Image
-              src={mainImageUrl}
-              alt={tour.mainImage?.alt || tour.name}
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              {...(mainImageLqip
-                ? { placeholder: "blur" as const, blurDataURL: mainImageLqip }
-                : {})}
+          {tour.gallery && tour.gallery.length > 0 ? (
+            <ImageGallery
+              images={galleryImages}
+              labels={{
+                morePhotos: tc("morePhotos", { count: "{count}" }),
+                viewAllPhotos: tc("viewAllPhotos", { count: "{count}" }),
+                viewFullGallery: tc("viewFullGallery"),
+                closeGallery: tc("closeGallery"),
+                previousImage: tc("previousImage"),
+                nextImage: tc("nextImage"),
+                goToImage: tc("goToImage", { number: "{number}" }),
+              }}
             />
-            {tour.badge && (
-              <Badge className="absolute left-4 top-4 bg-primary text-primary-foreground">
-                {tour.badge}
-              </Badge>
-            )}
-          </div>
+          ) : (
+            <div className="relative mt-4 aspect-[21/9] overflow-hidden rounded-xl bg-neutral-200">
+              <Image
+                src={mainImageUrl}
+                alt={tour.mainImage?.alt || tour.name}
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                {...(mainImageLqip
+                  ? { placeholder: "blur" as const, blurDataURL: mainImageLqip }
+                  : {})}
+              />
+              {tour.badge && (
+                <Badge className="absolute left-4 top-4 bg-primary text-primary-foreground">
+                  {tour.badge}
+                </Badge>
+              )}
+            </div>
+          )}
         </FadeIn>
 
         {/* Hero sentinel — StickyMobileCTA observes this to show/hide */}
@@ -153,7 +188,7 @@ export default async function TourDetailPage({
 
         {/* Title + Info Bar */}
         <FadeIn direction="up" delay={0.1} className="mt-8">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {tour.name}
           </h1>
 
@@ -197,9 +232,9 @@ export default async function TourDetailPage({
           )}
         </FadeIn>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-3">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
           {/* Main content */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="space-y-12">
             {/* Description */}
             {tour.description && (
               <FadeIn direction="up">

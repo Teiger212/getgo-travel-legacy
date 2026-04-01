@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 08-02-PLAN.md
-last_updated: "2026-03-31T10:02:48.401Z"
+stopped_at: Completed 11-02-PLAN.md (Phase 11 complete)
+last_updated: "2026-04-01T09:25:27.356Z"
 progress:
   total_phases: 24
-  completed_phases: 9
-  total_plans: 32
-  completed_plans: 31
+  completed_phases: 11
+  total_plans: 36
+  completed_plans: 35
 ---
 
 # STATE.md — GetGo Travel
@@ -17,13 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Completed 08-02-PLAN.md
+**Stopped at:** Completed 11-02-PLAN.md (Phase 11 complete)
 
 ---
 
 ## Current Position
 
-Phase: 9
+Phase: 11 (page-polish-tours) — COMPLETE
+Plan: 2 of 2 done
 Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
@@ -39,6 +40,8 @@ Next up: Phase 8 (blog-infrastructure)
 | 3 | Explore / Interactive Map | Complete | 2/2 |
 | 4 | Product Enhancements | Complete | 4/4 |
 | 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
+| 10 | Page Polish: Cruises | Complete | 1/1 |
+| 11 | Page Polish: Tours | Complete | 2/2 |
 | 15 | Page Polish: Contact | Complete | via quick task |
 | 8 | Blog Infrastructure | Not Started | 0/? |
 
@@ -357,6 +360,51 @@ Next up: Phase 8 (blog-infrastructure)
 - Branch: feat/phase-7 (worktree, not merged to main yet)
 - Remaining: Plan 03 (visual polish / remaining hero refinements)
 - Known issues: Mekong Delta label missing from map image (9 of 10 landmarks labeled), motorbike angle slightly off between Phong Nha→Hoi An
+
+**2026-04-01 — Phase 10 Plan 01 execution (worktree: agent-af764449, branch: perf/en-only-ssg)**
+
+- Added results count text ("N cruises" / "N of M cruises") above product grids on /cruises and /tours listing pages (D-06)
+- CruiseGridInner and TourGridInner: compute and render resultsText inline using existing cruisesCount/toursCount/cruisesFiltered/toursFiltered i18n keys
+- BookingStub: added decreaseGuests/increaseGuests to BookingStubLabels interface; replaced hardcoded English aria-labels with i18n labels prop values (D-08)
+- BookingStub typography: text-xs → text-sm for checkInDate, guests, cabinType labels and noPaymentNote (D-11)
+- booking.bookNow: "Book Now" → "Request to Book" across all 5 locale files (lower-pressure CTA per DESIGN.md)
+- booking.decreaseGuests and booking.increaseGuests added to all 5 locale files
+- Cruise filter sections reordered: price → duration → location → rating → bestFor (was duration → location → rating → price → bestFor) to match tours pattern (D-05)
+- Decision: cruise filter section ordering: price first aligns with tours
+- Decision: results count rendered inline in grid inner component (FilterBar's resultsText only visible in mobile sheet button, not above grid)
+- Decision: bookNow "Request to Book" wording — lower-pressure per DESIGN.md
+- Task 1 commit: ef31daf
+- Task 2 commit: 8358337
+- Task 3 commit: cfdf797
+
+**2026-04-01 — Phase 11 Plan 01 execution**
+
+- Moved ImageGallery from src/components/cruise/image-gallery.tsx to src/components/shared/image-gallery.tsx (zero logic changes)
+- Updated cruise detail page import to @/components/shared/image-gallery
+- Wired ImageGallery into tour detail page with gallery-or-single-hero conditional
+- galleryImages: mainImage first, then gallery[] entries (consistent with cruise pattern)
+- Render condition: tour.gallery?.length > 0 (source Sanity data, not derived array)
+- hero-sentinel div preserved after gallery/fallback block
+- Removed pre-existing unused locales import from tours/[slug]/page.tsx (Rule 1 auto-fix)
+- Decision: Check tour.gallery?.length > 0 (source data), not galleryImages.length (derived array always has mainImage)
+- Task 1 commit: 605cb46
+- Task 2 commit: 61ae448
+
+**2026-04-01 — Phase 11 Plan 02 execution**
+
+- Reordered TourFilters sections array: price moved from index 2 to index 0 (region moved from 0 to 2)
+- New order: price → duration → region → bestFor (matches Phase 10 cruise filter order)
+- Normalized tour detail grid: lg:grid-cols-3 + lg:col-span-2 → lg:grid-cols-[1fr_340px], mt-12 → mt-8, gap-12 → gap-8
+- H1 changed from font-bold to font-semibold — enforces Phase 10 two-weight rule (400 body / 600 semibold)
+- Visual QA checkpoint approved: filters price-first, 340px sidebar correct, H1 semibold, mobile single-column correct
+- CJK locale tours not yet translated (N/A for locale rendering checks)
+- Pre-existing duplicate React key in cruise grid (halong-bay-luxury-cruise) noted, out of Phase 11 scope
+- Decision: Filter order: price → duration → region → bestFor — aligns tours with Phase 10 cruise pattern
+- Decision: Fixed 340px sidebar via named column template — prevents CJK reflow on long strings
+- Decision: font-semibold H1 — Phase 10 two-weight rule enforced across both product types
+- Task 1 commit: 1bfe523
+- Task 2 commit: aa98b8b
+- Phase 11 complete (2/2 plans done)
 
 ## Continuity Notes
 

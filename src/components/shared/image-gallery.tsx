@@ -1,10 +1,12 @@
 "use client"
 
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 import Image from "next/image"
-import { useCallback, useEffect, useState } from "react"
+import { VisuallyHidden } from "radix-ui"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
 interface GalleryImage {
@@ -31,6 +33,9 @@ interface ImageGalleryProps {
 export function ImageGallery({ images, labels }: ImageGalleryProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
+  const touchStartX = useRef<number | null>(null)
+  const touchStartY = useRef<number | null>(null)
+  const prefersReducedMotion = useReducedMotion()
 
   const goTo = useCallback(
     (index: number) => {
@@ -65,7 +70,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
         {/* Main image */}
         <button
           type="button"
-          className="relative col-span-1 row-span-2 aspect-[4/3] cursor-pointer overflow-hidden rounded-l-xl md:col-span-2"
+          className="relative aspect-[4/3] cursor-pointer overflow-hidden rounded-xl md:col-span-2 md:row-span-2 md:rounded-l-xl md:rounded-r-none"
           onClick={() => {
             setActiveIndex(0)
             setLightboxOpen(true)
@@ -123,7 +128,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
         {/* Mobile: Show all button */}
         <button
           type="button"
-          className="flex items-center justify-center gap-2 rounded-lg border border-border bg-muted py-3 text-sm font-medium text-muted-foreground md:hidden"
+          className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-muted py-3 text-sm font-medium text-muted-foreground md:hidden"
           onClick={() => {
             setActiveIndex(0)
             setLightboxOpen(true)
@@ -136,13 +141,19 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
 
       {/* Lightbox Dialog */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogContent className="max-w-[95vw] border-none bg-black/95 p-0 sm:max-w-[90vw] [&>button]:hidden">
+        <DialogContent
+          aria-describedby={undefined}
+          className="max-w-[95vw] border-none bg-black/95 p-0 sm:max-w-[90vw] [&>button]:hidden"
+        >
+          <VisuallyHidden.Root>
+            <DialogTitle>{labels.viewFullGallery}</DialogTitle>
+          </VisuallyHidden.Root>
           <div className="relative flex h-[90vh] flex-col items-center justify-center">
             {/* Close button */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute right-2 top-2 z-10 size-12 text-white hover:bg-white/20 sm:right-4 sm:top-4"
+              className="absolute right-2 top-2 z-10 size-12 cursor-pointer text-white hover:bg-white/20 sm:right-4 sm:top-4"
               onClick={() => setLightboxOpen(false)}
               aria-label={labels.closeGallery}
             >
@@ -159,7 +170,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:left-4"
+                className="absolute left-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer text-white hover:bg-white/20 sm:left-4"
                 onClick={goPrev}
                 aria-label={labels.previousImage}
               >
@@ -167,26 +178,56 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
               </Button>
             )}
 
-            {/* Active image */}
-            <div className="relative h-full w-full">
-              <Image
-                src={images[activeIndex].url}
-                alt={images[activeIndex].alt}
-                fill
-                className="object-contain"
-                sizes="90vw"
-                {...(images[activeIndex].lqip
-                  ? { placeholder: "blur" as const, blurDataURL: images[activeIndex].lqip }
-                  : {})}
-              />
-            </div>
+            {/* Active image with cross-fade transition + swipe gesture */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: prefersReducedMotion ? 1 : 0 }}
+                transition={{ duration: 0.15 }}
+                className="relative h-full w-full"
+                onTouchStart={(e) => {
+                  touchStartX.current = e.touches[0].clientX
+                  touchStartY.current = e.touches[0].clientY
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartX.current === null || touchStartY.current === null) return
+                  const deltaX = e.changedTouches[0].clientX - touchStartX.current
+                  const deltaY = e.changedTouches[0].clientY - touchStartY.current
+                  // Vertical gesture guard: ignore swipe if vertical movement exceeds horizontal
+                  if (Math.abs(deltaY) > Math.abs(deltaX)) {
+                    touchStartX.current = null
+                    touchStartY.current = null
+                    return
+                  }
+                  if (Math.abs(deltaX) > 50) {
+                    if (deltaX < 0) goNext()
+                    else goPrev()
+                  }
+                  touchStartX.current = null
+                  touchStartY.current = null
+                }}
+              >
+                <Image
+                  src={images[activeIndex].url}
+                  alt={images[activeIndex].alt}
+                  fill
+                  className="object-contain"
+                  sizes="90vw"
+                  {...(images[activeIndex].lqip
+                    ? { placeholder: "blur" as const, blurDataURL: images[activeIndex].lqip }
+                    : {})}
+                />
+              </motion.div>
+            </AnimatePresence>
 
             {/* Next button */}
             {images.length > 1 && (
               <Button
                 variant="ghost"
                 size="icon"
-                className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 text-white hover:bg-white/20 sm:right-4"
+                className="absolute right-2 top-1/2 z-10 size-12 -translate-y-1/2 cursor-pointer text-white hover:bg-white/20 sm:right-4"
                 onClick={goNext}
                 aria-label={labels.nextImage}
               >
@@ -195,7 +236,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
             )}
 
             {/* Thumbnail strip */}
-            <div className="absolute bottom-4 flex gap-2 overflow-x-auto rounded-lg bg-black/60 p-2">
+            <div className="absolute bottom-4 left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 gap-2 overflow-x-auto rounded-lg bg-black/60 p-2">
               {images.map((img, i) => (
                 <button
                   type="button"

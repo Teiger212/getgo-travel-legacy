@@ -170,12 +170,14 @@
     "whatsNotIncluded": "What's Not Included"
   },
   "booking": {
-    "bookNow": "Book Now",
+    "bookNow": "Request to Book",
     "noPaymentNote": "No payment required -- we'll help you plan",
     "selectDate": "Select date",
     "checkInDate": "Check-in date",
     "guests": "Guests",
-    "cabinType": "Cabin type"
+    "cabinType": "Cabin type",
+    "decreaseGuests": "Decrease guests",
+    "increaseGuests": "Increase guests"
   },
   "listing": {
     "filters": "Filters",
