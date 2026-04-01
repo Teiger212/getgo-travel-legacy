@@ -5,6 +5,7 @@ status: draft
 shadcn_initialized: true
 preset: new-york / neutral / cssVariables
 created: 2026-04-01
+revised: 2026-04-01
 ---
 
 # Phase 10 — UI Design Contract
@@ -52,9 +53,9 @@ Declared values (must be multiples of 4):
 ### Phase 10 Spacing Specifics
 
 - Gallery grid: `gap-2` between images (existing, keep)
-- Booking stub card internal spacing: `space-y-5` between sections (existing, keep)
+- Booking stub card internal spacing: `space-y-5` between sections (intentional exception — 20px fits the compact sidebar rhythm; keep as-is)
 - Results count row: `mb-4` above the product grid, flush with the filter sidebar top
-- Cabin type cards: `p-3` internal, `space-y-2` between cards (existing, keep)
+- Cabin type cards: `p-3` internal padding (intentional exception — 12px keeps cabin cards compact within the booking sidebar column; keep as-is), `space-y-2` between cards (existing, keep)
 - Detail page two-column grid: `mt-8 gap-8 lg:grid-cols-[1fr_340px]` — normalize to this standard
 
 Exceptions: 44px minimum touch targets on all interactive elements. Source: CLAUDE.md / REQUIREMENTS.md DSGN-03. This applies to gallery nav arrows (size-12 / 48px), booking stub date picker trigger (h-11 / 44px), and guest counter buttons (size-8 / 32px — exception: these are secondary micro-controls on a desktop-only sidebar, not primary touch targets).
@@ -63,23 +64,27 @@ Exceptions: 44px minimum touch targets on all interactive elements. Source: CLAU
 
 ## Typography
 
-Inherited from Phase 9.5 UI-SPEC. Two weights only: 400 body, 600 headings.
+Inherited from Phase 9.5 UI-SPEC. Two weights only: 400 body, 600 semibold. No `font-bold` (700) in this phase.
 
 | Role | Size | Weight | Line Height |
 |------|------|--------|-------------|
-| Body / description text | 14–16px (text-sm / text-base) | 400 | 1.5 |
-| Label / metadata (duration, location, rating) | 14px (text-sm) | 400 | 1.5 |
+| Body / description text | 16px (text-base) | 400 | 1.5 |
+| Label / metadata (duration, location, rating, notes) | 14px (text-sm) | 400 | 1.5 |
 | Heading / card title / section H2 | 20–48px (text-xl → sm:text-5xl) | 600 | 1.2 |
-| Price display (card + sidebar) | 20px (text-xl) card / 28px (text-2xl) sidebar | 700 | 1.0 |
+| Price display (card + sidebar) | 20px (text-xl) card / 28px (text-2xl) sidebar | 600 | 1.0 |
+
+Scale: 4 distinct sizes only — 14px, 16px, 20px, 28px.
 
 ### Phase 10 Typography Specifics
 
 - Results count text: `text-sm text-muted-foreground` (14px / 400 weight)
 - Cabin type name: `text-sm font-semibold` (14px / 600 weight)
 - Cabin price: `text-sm font-semibold` (14px / 600 weight)
-- "No payment required" note: `text-xs text-muted-foreground` (12px / 400 weight)
+- "No payment required" note: `text-sm text-muted-foreground` (14px / 400 weight — collapsed from text-xs; see revision note below)
 - Gallery image counter (lightbox): `text-sm text-white` (14px / 400 weight)
 - "Showing N cruises" results count: `text-sm text-muted-foreground` (14px / 400 weight)
+
+**Revision note (2026-04-01):** `text-xs` (12px) was removed to stay within the 4-size maximum. The "No payment required" note now uses `text-sm` (14px). Price display changed from `font-bold` (700) to `font-semibold` (600) to enforce the two-weight rule.
 
 Source: existing component audit of `product-card.tsx`, `booking-stub.tsx`, `image-gallery.tsx`.
 
@@ -117,6 +122,20 @@ Section background rules (from Phase 9.5): no `bg-warm-sand/30` on listing page 
 
 ---
 
+## Visual Focal Point
+
+### Listing Page (`/cruises`)
+
+Primary visual anchor: cruise hero images within `ProductCard` — the `next/image` thumbnail occupying the top portion of each card. These are the first visual element travelers engage with on mobile and desktop. Supporting visual hierarchy: bestFor badge (jade-mist) and star rating (golden-hour) below the image provide the secondary focal layer.
+
+No decorative hero section on the listing page — photography in product cards is the hero. Keep the listing page header typographic-only (H1 + description text).
+
+### Detail Page (`/cruises/[slug]`)
+
+Primary visual anchor: `ImageGallery` full-width grid at the top of the content column. The main image plus thumbnail strip occupies the first viewport on desktop and scrolls naturally on mobile.
+
+---
+
 ## Component Inventory
 
 ### Modified Components (this phase)
@@ -126,7 +145,7 @@ Section background rules (from Phase 9.5): no `bg-warm-sand/30` on listing page 
 | `CruiseGrid` | Add results count row above the grid (`text-sm text-muted-foreground`, `mb-4`) — shows resultsText in main content area (D-06) | Must be cruise-specific addition; do not modify FilterBar (shared with tours, TourGrid needs separate pass) |
 | `CruiseFilters` | Pass resultsText through to the new results count row in CruiseGrid (D-06) — resultsText already computed, just surface it | No FilterBar modification |
 | `ImageGallery` | Add swipe gesture support on mobile (touch events: touchstart + touchend, delta threshold 50px) for prev/next navigation in lightbox (D-03) | Keep existing keyboard nav; add touch only |
-| `BookingStub` | Improve price hierarchy — primary price (`text-2xl font-bold`) + per-guest label on same line; "From" label smaller (`text-xs`) above price (D-08) | Desktop-only component, no mobile implications |
+| `BookingStub` | Improve price hierarchy — primary price (`text-2xl font-semibold`) + per-guest label on same line; "From" label smaller (`text-sm`) above price (D-08) | Desktop-only component, no mobile implications |
 
 ### Existing Components (unchanged this phase)
 
@@ -227,4 +246,5 @@ No third-party registries. No third-party blocks. Source: `components.json` — 
 
 *Phase: 10-page-polish-cruises*
 *UI-SPEC generated: 2026-04-01*
+*UI-SPEC revised: 2026-04-01 — fixed typography weight (700→600 on price), collapsed text-xs into text-sm, added visual focal point section, marked spacing exceptions as intentional*
 *Sources: CONTEXT.md (11 decisions), Phase 9.5 UI-SPEC (inherited design system), globals.css (color tokens), components.json (design system), cruise-grid.tsx + cruise-filters.tsx + image-gallery.tsx + booking-stub.tsx + product-card.tsx (component audit)*
