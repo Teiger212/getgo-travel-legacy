@@ -188,7 +188,7 @@ export default async function TourDetailPage({
 
         {/* Title + Info Bar */}
         <FadeIn direction="up" delay={0.1} className="mt-8">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {tour.name}
           </h1>
 
@@ -232,9 +232,9 @@ export default async function TourDetailPage({
           )}
         </FadeIn>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-3">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
           {/* Main content */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="space-y-12">
             {/* Description */}
             {tour.description && (
               <FadeIn direction="up">
