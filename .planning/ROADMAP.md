@@ -25,7 +25,7 @@
 | 9.5 | Cross-Page Design Consistency | _(visual/UX coherence)_ | Complete |
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
 | 10 | Page Polish: Cruises | Complete    | 2026-04-01 |
-| 11 | 1/2 | In Progress|  |
+| 11 | 2/2 | Complete   | 2026-04-01 |
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
@@ -694,11 +694,11 @@ Plans:
 5. `/impeccable:polish` — card variety, highlight presentation, spacing
 6. `/impeccable:harden` — empty state for filtered results, long tour names, CJK text overflow
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 11-01-PLAN.md — Move ImageGallery to shared/ + wire gallery into tour detail page
-- [ ] 11-02-PLAN.md — Filter reorder (price first) + detail page grid/typography normalization
+- [x] 11-02-PLAN.md — Filter reorder (price first) + detail page grid/typography normalization
 ---
 
 ## Phase 12: Page Polish: Explore

@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 11-01-PLAN.md
-last_updated: "2026-04-01T07:49:59.117Z"
+stopped_at: Completed 11-02-PLAN.md (Phase 11 complete)
+last_updated: "2026-04-01T09:25:27.356Z"
 progress:
   total_phases: 24
-  completed_phases: 10
+  completed_phases: 11
   total_plans: 36
-  completed_plans: 34
+  completed_plans: 35
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Completed 11-01-PLAN.md
+**Stopped at:** Completed 11-02-PLAN.md (Phase 11 complete)
 
 ---
 
 ## Current Position
 
-Phase: 11 (page-polish-tours) — EXECUTING
-Plan: 2 of 2
+Phase: 11 (page-polish-tours) — COMPLETE
+Plan: 2 of 2 done
 Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
@@ -40,6 +40,8 @@ Next up: Phase 8 (blog-infrastructure)
 | 3 | Explore / Interactive Map | Complete | 2/2 |
 | 4 | Product Enhancements | Complete | 4/4 |
 | 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
+| 10 | Page Polish: Cruises | Complete | 1/1 |
+| 11 | Page Polish: Tours | Complete | 2/2 |
 | 15 | Page Polish: Contact | Complete | via quick task |
 | 8 | Blog Infrastructure | Not Started | 0/? |
 
@@ -387,6 +389,22 @@ Next up: Phase 8 (blog-infrastructure)
 - Decision: Check tour.gallery?.length > 0 (source data), not galleryImages.length (derived array always has mainImage)
 - Task 1 commit: 605cb46
 - Task 2 commit: 61ae448
+
+**2026-04-01 — Phase 11 Plan 02 execution**
+
+- Reordered TourFilters sections array: price moved from index 2 to index 0 (region moved from 0 to 2)
+- New order: price → duration → region → bestFor (matches Phase 10 cruise filter order)
+- Normalized tour detail grid: lg:grid-cols-3 + lg:col-span-2 → lg:grid-cols-[1fr_340px], mt-12 → mt-8, gap-12 → gap-8
+- H1 changed from font-bold to font-semibold — enforces Phase 10 two-weight rule (400 body / 600 semibold)
+- Visual QA checkpoint approved: filters price-first, 340px sidebar correct, H1 semibold, mobile single-column correct
+- CJK locale tours not yet translated (N/A for locale rendering checks)
+- Pre-existing duplicate React key in cruise grid (halong-bay-luxury-cruise) noted, out of Phase 11 scope
+- Decision: Filter order: price → duration → region → bestFor — aligns tours with Phase 10 cruise pattern
+- Decision: Fixed 340px sidebar via named column template — prevents CJK reflow on long strings
+- Decision: font-semibold H1 — Phase 10 two-weight rule enforced across both product types
+- Task 1 commit: 1bfe523
+- Task 2 commit: aa98b8b
+- Phase 11 complete (2/2 plans done)
 
 ## Continuity Notes
 
