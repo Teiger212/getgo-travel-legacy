@@ -29,6 +29,17 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
   const sections: FilterSection[] = useMemo(
     () => [
       {
+        id: "price",
+        label: tl("priceRange"),
+        options: [
+          { value: "under100", label: tl("priceUnder100") },
+          { value: "100to300", label: tl("price100to300") },
+          { value: "300plus", label: tl("price300plus") },
+        ],
+        activeValues: getParamValues("price"),
+        onChange: (value, checked) => handleMultiChange("price", value, checked),
+      },
+      {
         id: "duration",
         label: t("duration"),
         options: [
@@ -59,17 +70,6 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
         ],
         activeValues: getParamValues("rating"),
         onChange: (value, checked) => handleMultiChange("rating", value, checked),
-      },
-      {
-        id: "price",
-        label: tl("priceRange"),
-        options: [
-          { value: "under100", label: tl("priceUnder100") },
-          { value: "100to300", label: tl("price100to300") },
-          { value: "300plus", label: tl("price300plus") },
-        ],
-        activeValues: getParamValues("price"),
-        onChange: (value, checked) => handleMultiChange("price", value, checked),
       },
       {
         id: "bestFor",
