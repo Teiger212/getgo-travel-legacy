@@ -24,10 +24,10 @@
 | 8 | Blog Infrastructure | _(improvements to INFR-01 scope)_ | Complete |
 | 9.5 | Cross-Page Design Consistency | _(visual/UX coherence)_ | Complete |
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
-| 10 | Page Polish: Cruises | Complete    | 2026-04-01 |
-| 11 | 2/2 | Complete   | 2026-04-01 |
-| 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
-| 13 | 2/2 | Complete    | 2026-04-02 |
+| 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Complete |
+| 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Complete |
+| 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Complete |
+| 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Complete |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
 | 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
@@ -44,8 +44,8 @@
 
 ### Progress Summary
 
-- **Completed phases:** 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9.5, 15 (13 complete)
-- **Next up:** Phase 11 — Page Polish: Tours
+- **Completed phases:** 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 15 (16 complete)
+- **Next up:** Phase 12 — Page Polish: Explore
 
 ---
 
@@ -710,7 +710,7 @@ Plans:
 **Pages:** `/explore` (may merge into homepage — TBD)
 **Scope:** Visual/UX polish, map interactions, carousel refinement, responsive behavior
 **Requirements covered:** _(polish pass — no new v1 requirements)_
-**Status:** Not Started
+**Status:** Planned
 **UI hint:** yes
 
 **Impeccable workflow:**
@@ -721,11 +721,11 @@ Plans:
 5. `/impeccable:bolder` — make the map feel more like an invitation to explore, less like a utility
 6. `/impeccable:polish` — region card consistency, spacing, transition smoothness
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
-- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
+- [x] 12-01-PLAN.md — Map interaction polish: tooltip repositioning, card scale, sticky offset, H3 semibold
+- [x] 12-02-PLAN.md — Page layout: tinted product band, tours grid differentiation, visual QA
 
 ---
 
