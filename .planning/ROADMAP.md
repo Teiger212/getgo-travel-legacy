@@ -727,10 +727,6 @@ Plans:
 - [ ] 12-01-PLAN.md — Map interaction polish: tooltip repositioning, card scale, sticky offset, H3 semibold
 - [ ] 12-02-PLAN.md — Page layout: tinted product band, tours grid differentiation, visual QA
 
-Plans:
-- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
-- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
-
 ---
 
 ## Phase 13: Page Polish: Blog
