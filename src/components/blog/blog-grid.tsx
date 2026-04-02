@@ -241,11 +241,97 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
             const readingMinutes = computeReadingTime(post.excerpt ?? "")
             const bcp47Locale = LOCALE_TO_BCP47[locale] ?? locale
 
+            if (index === 0) {
+              // Cinematic hero card — full-bleed image with overlay title + metadata (D-16)
+              return (
+                <StaggerItem key={post._id} className="sm:col-span-2 lg:col-span-2">
+                  <Link href={`/blog/${post.slug}`} className="group block">
+                    <div className="relative aspect-[5/2] sm:aspect-[3/1] rounded-xl overflow-hidden">
+                      {post.featuredImageUrl ? (
+                        <Image
+                          src={post.featuredImageUrl}
+                          alt={post.featuredImage?.alt ?? post.title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                          sizes="100vw"
+                          priority
+                          {...(post.featuredImageLqip
+                            ? {
+                                placeholder: "blur" as const,
+                                blurDataURL: post.featuredImageLqip,
+                              }
+                            : {})}
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-neutral-200 flex items-center justify-center text-neutral-400">
+                          {t("articleCoverImage")}
+                        </div>
+                      )}
+                      {/* Gradient overlay for text readability */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                      {/* Overlay content: category + title + metadata */}
+                      <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                        {categoryLabel && (
+                          <span className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-white/20 text-white backdrop-blur-sm mb-3">
+                            {categoryLabel}
+                          </span>
+                        )}
+                        <h3 className="text-2xl sm:text-3xl font-bold text-white leading-snug tracking-tight line-clamp-2">
+                          {post.title}
+                        </h3>
+                        {post.excerpt && (
+                          <p className="mt-2 text-sm text-white/80 line-clamp-2 max-w-2xl hidden sm:block">
+                            {post.excerpt}
+                          </p>
+                        )}
+                        {/* Preserved metadata: date + reading time (Sanity value only) + author */}
+                        <div className="mt-3 flex items-center gap-3 text-xs text-white/70">
+                          {post.publishedAt && (
+                            <span>
+                              {new Date(post.publishedAt).toLocaleDateString(bcp47Locale, {
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                              })}
+                            </span>
+                          )}
+                          {post.readTime && (
+                            <span className="flex items-center gap-1">
+                              <Clock className="size-3" />
+                              {t("minRead", { count: readingMinutes })}
+                            </span>
+                          )}
+                          {post.author && (
+                            <span className="flex items-center gap-1">
+                              {post.author.photoUrl && (
+                                <span className="size-4 rounded-full overflow-hidden relative inline-block flex-shrink-0">
+                                  <Image
+                                    src={post.author.photoUrl}
+                                    alt={post.author.name}
+                                    fill
+                                    className="object-cover"
+                                    {...(post.author.photoLqip
+                                      ? {
+                                          placeholder: "blur" as const,
+                                          blurDataURL: post.author.photoLqip,
+                                        }
+                                      : {})}
+                                  />
+                                </span>
+                              )}
+                              {post.author.name}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </StaggerItem>
+              )
+            }
+
             return (
-              <StaggerItem
-                key={post._id}
-                className={index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}
-              >
+              <StaggerItem key={post._id}>
                 <Card data-testid="blog-card" className="h-full flex flex-col overflow-hidden">
                   {post.featuredImageUrl ? (
                     <div className="aspect-video relative overflow-hidden">
