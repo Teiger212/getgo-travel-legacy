@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations/fade-in"
+import { ReadingProgress } from "@/components/blog/reading-progress"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { CtaSection } from "@/components/shared/cta-section"
 import { PortableText } from "@/components/shared/portable-text"
@@ -128,6 +129,9 @@ export default async function BlogPostPage({
       })
     : null
   const readTime = typedPost.readTime ?? null
+  const computedReadMinutes = wordCount ? Math.max(1, Math.round(wordCount / 200)) : null
+  const displayReadTime =
+    readTime ?? (computedReadMinutes ? `${computedReadMinutes} min read` : null)
 
   const imageUrl =
     isSanityConfigured && typedPost.featuredImage
@@ -136,6 +140,7 @@ export default async function BlogPostPage({
 
   return (
     <main className="py-16 sm:py-24">
+      <ReadingProgress articleSelector="article" />
       {post && (
         <JsonLdScript
           data={buildJsonLdGraph(
@@ -169,44 +174,16 @@ export default async function BlogPostPage({
           locale={locale}
         />
 
-        {/* Article Header */}
+        {/* Featured Image (hero-first layout) */}
         <FadeIn direction="up">
-          <header className="mt-8">
-            {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {title}
-            </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              {author?.name && (
-                <span className="flex items-center gap-1">
-                  <User className="size-4" />
-                  {author.name}
-                </span>
-              )}
-              {date && (
-                <span className="flex items-center gap-1">
-                  <Calendar className="size-4" />
-                  {date}
-                </span>
-              )}
-              {readTime && (
-                <span className="flex items-center gap-1">
-                  <Clock className="size-4" />
-                  {readTime}
-                </span>
-              )}
-            </div>
-          </header>
-
-          {/* Featured Image */}
           {typedPost.featuredImage ? (
-            <div className="mt-8 aspect-video relative rounded-xl overflow-hidden">
+            <div className="aspect-[21/9] sm:aspect-video relative sm:rounded-xl overflow-hidden -mx-4 sm:mx-0">
               <Image
-                src={urlFor(typedPost.featuredImage).width(800).height(450).url()}
+                src={urlFor(typedPost.featuredImage).width(1200).height(630).url()}
                 alt={typedPost.featuredImage?.alt || title}
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 768px"
+                sizes="100vw"
                 priority
                 {...(typedPost.featuredImageLqip
                   ? {
@@ -217,10 +194,56 @@ export default async function BlogPostPage({
               />
             </div>
           ) : (
-            <div className="mt-8 aspect-video rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400">
+            <div className="aspect-[21/9] sm:aspect-video sm:rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-400 -mx-4 sm:mx-0">
               {t("featuredArticleImage")}
             </div>
           )}
+
+          {/* Article Header */}
+          <header className="mt-6">
+            {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {title}
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              {author?.name && (
+                <span className="flex items-center gap-2">
+                  {author.photo ? (
+                    <span className="size-6 rounded-full overflow-hidden relative flex-shrink-0 inline-block">
+                      <Image
+                        src={urlFor(author.photo).width(48).height(48).url()}
+                        alt={author.name}
+                        fill
+                        className="object-cover"
+                        sizes="24px"
+                        {...(author.photoLqip
+                          ? {
+                              placeholder: "blur" as const,
+                              blurDataURL: author.photoLqip as string,
+                            }
+                          : {})}
+                      />
+                    </span>
+                  ) : (
+                    <User className="size-4" />
+                  )}
+                  {author.name}
+                </span>
+              )}
+              {date && (
+                <span className="flex items-center gap-1">
+                  <Calendar className="size-4" />
+                  {date}
+                </span>
+              )}
+              {displayReadTime && (
+                <span className="flex items-center gap-1">
+                  <Clock className="size-4" />
+                  {displayReadTime}
+                </span>
+              )}
+            </div>
+          </header>
         </FadeIn>
 
         {/* Article Body */}
@@ -258,7 +281,7 @@ export default async function BlogPostPage({
               </div>
             )}
             <div>
-              <p className="font-semibold text-foreground">{author.name}</p>
+              <p className="font-bold text-foreground">{author.name}</p>
               {author.bio && <p className="text-sm text-muted-foreground">{author.bio}</p>}
               {author.credentials && author.credentials.length > 0 && (
                 <ul className="mt-1 flex flex-wrap gap-1">
