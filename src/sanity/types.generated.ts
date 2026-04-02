@@ -950,6 +950,7 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT =
         | "travel-tips"
         | null
       featured: boolean | null
+      regions: Array<string> | null
       relatedProducts: Array<
         | {
             _type: "cruise"
@@ -1030,6 +1031,7 @@ export type BLOG_POST_BY_SLUG_QUERY_RESULT =
         | "travel-tips"
         | null
       featured: boolean | null
+      regions: Array<string> | null
       relatedProducts: Array<
         | {
             _type: "cruise"

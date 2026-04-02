@@ -261,7 +261,14 @@
       "food-drink": "음식 & 문화",
       "cruise-reviews": "크루즈 가이드",
       "planning-logistics": "여행 일정"
-    }
+    },
+    "ctaCruise": "크루즈에 관심이 있으신가요? 전체 컬렉션을 둘러보세요.",
+    "ctaTours": "탐험할 준비가 되셨나요? 이 지역의 투어를 확인하고 여행 계획을 시작하세요.",
+    "ctaBoth": "더 탐험하고 싶으신가요? 크루즈를 둘러보거나 이 지역의 투어를 발견하세요.",
+    "ctaFallback": "베트남 모험을 계획 중이신가요? 투어를 탐색하거나 연락해 주세요.",
+    "browseCruisesLink": "크루즈 둘러보기",
+    "browseToursLink": "투어 둘러보기",
+    "getInTouchLink": "문의하기"
   },
   "contact": {
     "pageTitle": "함께 여행을 계획해요",

@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 12-page-polish-explore 12-02-PLAN.md
-last_updated: "2026-04-02T10:03:15.508Z"
+stopped_at: Completed 13-02-PLAN.md
+last_updated: "2026-04-02T13:41:57.619Z"
 progress:
   total_phases: 26
-  completed_phases: 12
-  total_plans: 38
-  completed_plans: 37
+  completed_phases: 13
+  total_plans: 40
+  completed_plans: 39
 ---
 
 # STATE.md — GetGo Travel
@@ -17,13 +17,13 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Completed 12-page-polish-explore 12-02-PLAN.md
+**Stopped at:** Completed 13-02-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 13
+Phase: 14
 Plan: Not started
 Next up: Phase 8 (blog-infrastructure)
 
@@ -405,6 +405,39 @@ Next up: Phase 8 (blog-infrastructure)
 - Task 1 commit: 1bfe523
 - Task 2 commit: aa98b8b
 - Phase 11 complete (2/2 plans done)
+
+**2026-04-02 — Phase 13 Plan 01 execution**
+
+- Upgraded portable-text.tsx editorial typography: text-base sm:text-lg leading-[1.8] mb-6, font-bold headings, text-lg pull-quote blockquotes with border-l-2, full-bleed inline images
+- Created ReadingProgress client component: article-scoped via CSS selector, reduced-motion aware, mount-time init
+- Restructured blog detail page: hero image first with aspect-[21/9] cinematic ratio and mobile bleed (-mx-4)
+- Added computed reading time fallback: wordCount / 200 WPM when Sanity readTime is null
+- Author metadata row upgraded: avatar Image when available, User icon fallback
+- Bottom author block: font-semibold upgraded to font-bold
+- Decision: ReadingProgress uses articleSelector string prop (not ref) for server-to-client boundary
+- Decision: No drop cap (D-15) — CSS ::first-letter breaks CJK locales
+- Decision: Hero image aspect-[21/9] on mobile with -mx-4 bleed, aspect-video on sm+
+- Decision: Blockquote border-l-2 (not border-l-4) per D-13 for refined pull-quote aesthetic
+- Task 1 commit: b43fed8
+- Task 2 commit: 7caa379
+
+**2026-04-02 — Phase 13 Plan 02 execution**
+
+- Replaced generic CtaSection with contextual editorial CTA on blog detail page
+- Cruise review posts link to /cruises, region posts link to /tours?region=X, both shows both
+- Fallback CTA links to /tours + /contact when no category/region match
+- All CTA links use locale-aware Link from @/i18n/navigation
+- Added regions to BLOG_POST_BY_SLUG_QUERY (was missing from GROQ projection)
+- Updated generated types with regions field on both union branches
+- CTA translation keys added to all 5 locale files (Vietnamese with proper diacritics)
+- Featured blog card (index 0) upgraded to cinematic hero with full-bleed image, gradient overlay
+- Hero overlay shows title, category badge, excerpt, date, reading time (Sanity value only), author
+- Decision: regions needed in GROQ query (plan said it was there, it wasn't — auto-fixed)
+- Decision: Reading time in hero card gated on post.readTime, not computed from excerpt
+- Decision: Editorial CTA uses inline text with underlined links, no box wrapper
+- Task 1 commit: 48c6828
+- Task 2 commit: bca0892
+- Phase 13 complete (2/2 plans done)
 
 ## Continuity Notes
 

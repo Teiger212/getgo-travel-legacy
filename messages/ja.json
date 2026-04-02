@@ -261,7 +261,14 @@
       "food-drink": "グルメ＆文化",
       "cruise-reviews": "クルーズガイド",
       "planning-logistics": "旅行プラン"
-    }
+    },
+    "ctaCruise": "クルーズに興味がありますか？フルコレクションをご覧ください。",
+    "ctaTours": "探検する準備はできましたか？この地域のツアーを確認して、旅行の計画を始めましょう。",
+    "ctaBoth": "もっと探検したいですか？クルーズを閲覧するか、この地域のツアーを発見してください。",
+    "ctaFallback": "ベトナムの冒険を計画中ですか？ツアーを探索するか、お問い合わせください。",
+    "browseCruisesLink": "クルーズを見る",
+    "browseToursLink": "ツアーを見る",
+    "getInTouchLink": "お問い合わせ"
   },
   "contact": {
     "pageTitle": "一緒に旅を計画しましょう",

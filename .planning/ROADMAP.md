@@ -26,8 +26,8 @@
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Complete |
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Complete |
-| 12 | 2/2 | Complete    | 2026-04-02 |
-| 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
+| 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Complete |
+| 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Complete |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
 | 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
@@ -747,11 +747,13 @@ Plans:
 5. `/impeccable:adapt` — reading experience on mobile, image sizing, line length
 6. `/impeccable:polish` — typography refinement, image placement, related content section
 
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
-Plans:
-- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
-- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
+- [x] 13-01-PLAN.md — Editorial typography, reading progress bar, hero image bleed, article layout restructure
+- [x] 13-02-PLAN.md — Contextual editorial CTA, featured card horizontal layout, i18n keys
+
+
+
 
 ---
 
