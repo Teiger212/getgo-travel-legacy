@@ -749,9 +749,11 @@ Plans:
 
 **Plans:** 2 plans
 
-Plans:
-- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
-- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
+- [ ] 13-01-PLAN.md — Editorial typography, reading progress bar, hero image bleed, article layout restructure
+- [ ] 13-02-PLAN.md — Contextual editorial CTA, featured card horizontal layout, i18n keys
+
+
+
 
 ---
 
