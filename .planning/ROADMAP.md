@@ -26,7 +26,7 @@
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Complete |
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Complete |
-| 12 | 2/2 | Complete   | 2026-04-02 |
+| 12 | 2/2 | Complete    | 2026-04-02 |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
 | 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
