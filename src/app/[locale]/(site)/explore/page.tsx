@@ -98,64 +98,69 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         </div>
       </section>
 
-      {/* Featured Cruises */}
-      {featuredCruises.length > 0 && (
-        <section className="mt-20 sm:mt-24">
-          <div className="flex items-end justify-between">
-            <SectionHeader
-              title={t("featuredCruises")}
-              label={t("cruisesLabel")}
-              icon={<Ship className="size-5" />}
-            />
-            <Link
-              href="/cruises"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
-            >
-              {t("viewAll")}
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {featuredCruises.map((cruise) => (
-              <ProductCard
-                key={cruise.slug}
-                item={cruise}
-                href="/cruises"
-                fromLabel={tc("from")}
-                perGuestLabel={tc("perGuest")}
-              />
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Featured Products — tinted band wrapping both sections (D-07, D-09) */}
+      {(featuredCruises.length > 0 || featuredTours.length > 0) && (
+        <div className="mt-16 rounded-2xl bg-warm-sand/20 px-6 py-12 sm:mt-20 sm:px-8 sm:py-16">
+          {/* Featured Cruises */}
+          {featuredCruises.length > 0 && (
+            <section>
+              <div className="flex items-end justify-between">
+                <SectionHeader
+                  title={t("featuredCruises")}
+                  label={t("cruisesLabel")}
+                  icon={<Ship className="size-5" />}
+                />
+                <Link
+                  href="/cruises"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+                >
+                  {t("viewAll")}
+                </Link>
+              </div>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                {featuredCruises.map((cruise) => (
+                  <ProductCard
+                    key={cruise.slug}
+                    item={cruise}
+                    href="/cruises"
+                    fromLabel={tc("from")}
+                    perGuestLabel={tc("perGuest")}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
 
-      {/* Featured Tours */}
-      {featuredTours.length > 0 && (
-        <section className="mt-20 sm:mt-24">
-          <div className="flex items-end justify-between">
-            <SectionHeader
-              title={t("featuredTours")}
-              label={t("toursLabel")}
-              icon={<Compass className="size-5" />}
-            />
-            <Link
-              href="/tours"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
-            >
-              {t("viewAll")}
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {featuredTours.map((tour) => (
-              <ProductCard
-                key={tour.slug}
-                item={tour}
-                href="/tours"
-                fromLabel={tc("from")}
-                perGuestLabel={tc("perGuest")}
-              />
-            ))}
-          </div>
-        </section>
+          {/* Featured Tours — 2-col at lg for visual differentiation from cruises (D-08) */}
+          {featuredTours.length > 0 && (
+            <section className={featuredCruises.length > 0 ? "mt-16 sm:mt-20" : ""}>
+              <div className="flex items-end justify-between">
+                <SectionHeader
+                  title={t("featuredTours")}
+                  label={t("toursLabel")}
+                  icon={<Compass className="size-5" />}
+                />
+                <Link
+                  href="/tours"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-bay hover:text-emerald-bay/80"
+                >
+                  {t("viewAll")}
+                </Link>
+              </div>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:gap-8">
+                {featuredTours.map((tour) => (
+                  <ProductCard
+                    key={tour.slug}
+                    item={tour}
+                    href="/tours"
+                    fromLabel={tc("from")}
+                    perGuestLabel={tc("perGuest")}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       )}
 
       {/* CTA */}
