@@ -261,7 +261,14 @@
       "food-drink": "Ẩm Thực & Văn Hóa",
       "cruise-reviews": "Hướng Dẫn Du Thuyền",
       "planning-logistics": "Lịch Trình"
-    }
+    },
+    "ctaCruise": "Bạn quan tâm đến du thuyền? Khám phá bộ sưu tập đầy đủ của chúng tôi.",
+    "ctaTours": "Sẵn sàng khám phá? Xem các tour trong khu vực này và bắt đầu lên kế hoạch.",
+    "ctaBoth": "Muốn khám phá thêm? Xem du thuyền hoặc khám phá các tour trong khu vực.",
+    "ctaFallback": "Lên kế hoạch chuyến đi Việt Nam? Khám phá các tour hoặc liên hệ với chúng tôi.",
+    "browseCruisesLink": "Xem du thuyền",
+    "browseToursLink": "Xem các tour",
+    "getInTouchLink": "liên hệ"
   },
   "contact": {
     "pageTitle": "Hãy cùng lên kế hoạch chuyến đi",

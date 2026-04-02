@@ -7,11 +7,11 @@ import { JsonLdScript } from "next-seo"
 import { FadeIn } from "@/components/animations/fade-in"
 import { ReadingProgress } from "@/components/blog/reading-progress"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { CtaSection } from "@/components/shared/cta-section"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { locales } from "@/i18n/config"
+import { Link } from "@/i18n/navigation"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
@@ -299,18 +299,64 @@ export default async function BlogPostPage({
           </div>
         )}
 
-        <Separator className="my-10" />
-
-        {/* CTA */}
-        <CtaSection
-          title={t("readyToPlan")}
-          subtitle={t("readyToPlanDescription")}
-          primaryLabel={t("browseCruises")}
-          primaryHref="/cruises"
-          secondaryLabel={t("talkToOurTeam")}
-          secondaryHref="/contact"
-          className="mt-16 rounded-2xl bg-emerald-bay/5 p-8 sm:p-12"
-        />
+        {/* Editorial CTA — contextual catalog links (per D-01 through D-09) */}
+        <div className="mt-16 text-lg leading-relaxed text-muted-foreground">
+          {typedPost.category === "cruise-reviews" && typedPost.regions?.length ? (
+            <p>
+              {t("ctaBoth")}{" "}
+              <Link
+                href="/cruises"
+                className="text-emerald-bay underline hover:text-emerald-bay/80 transition-colors"
+              >
+                {t("browseCruisesLink")}
+              </Link>
+              {" · "}
+              <Link
+                href={`/tours?region=${typedPost.regions.join(",")}`}
+                className="text-emerald-bay underline hover:text-emerald-bay/80 transition-colors"
+              >
+                {t("browseToursLink")}
+              </Link>
+            </p>
+          ) : typedPost.category === "cruise-reviews" ? (
+            <p>
+              {t("ctaCruise")}{" "}
+              <Link
+                href="/cruises"
+                className="text-emerald-bay underline hover:text-emerald-bay/80 transition-colors"
+              >
+                {t("browseCruisesLink")}
+              </Link>
+            </p>
+          ) : typedPost.regions?.length ? (
+            <p>
+              {t("ctaTours")}{" "}
+              <Link
+                href={`/tours?region=${typedPost.regions.join(",")}`}
+                className="text-emerald-bay underline hover:text-emerald-bay/80 transition-colors"
+              >
+                {t("browseToursLink")}
+              </Link>
+            </p>
+          ) : (
+            <p>
+              {t("ctaFallback")}{" "}
+              <Link
+                href="/tours"
+                className="text-emerald-bay underline hover:text-emerald-bay/80 transition-colors"
+              >
+                {t("browseToursLink")}
+              </Link>
+              {" · "}
+              <Link
+                href="/contact"
+                className="text-emerald-bay underline hover:text-emerald-bay/80 transition-colors"
+              >
+                {t("getInTouchLink")}
+              </Link>
+            </p>
+          )}
+        </div>
       </article>
     </main>
   )

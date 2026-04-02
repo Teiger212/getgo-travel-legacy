@@ -107,7 +107,7 @@ export const BLOG_POSTS_QUERY =
 export const BLOG_POST_BY_SLUG_QUERY =
   defineQuery(`*[_type == "blogPost" && slug.current == $slug][0] {
   _id, _updatedAt, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,
-  publishedAt, category, featured,
+  publishedAt, category, featured, regions,
   relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
     ...coalesce(
       *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },

@@ -261,7 +261,14 @@
       "food-drink": "Food & Culture",
       "cruise-reviews": "Cruise Guides",
       "planning-logistics": "Itineraries"
-    }
+    },
+    "ctaCruise": "Curious about cruises? Browse our full collection and find the perfect voyage.",
+    "ctaTours": "Ready to explore? Check out tours in this region and start planning your trip.",
+    "ctaBoth": "Want to keep exploring? Browse our cruises or discover tours in the region.",
+    "ctaFallback": "Planning your Vietnam adventure? Explore our tours or get in touch — we love helping travelers find the perfect trip.",
+    "browseCruisesLink": "Browse cruises",
+    "browseToursLink": "Browse tours",
+    "getInTouchLink": "get in touch"
   },
   "contact": {
     "pageTitle": "Let's Plan Your Trip",

@@ -261,7 +261,14 @@
       "food-drink": "美食与文化",
       "cruise-reviews": "游轮指南",
       "planning-logistics": "行程规划"
-    }
+    },
+    "ctaCruise": "对游轮感兴趣？浏览我们的完整系列，找到您的完美航程。",
+    "ctaTours": "准备好探索了吗？查看该地区的旅游路线，开始规划您的旅程。",
+    "ctaBoth": "想继续探索？浏览游轮或发现该地区的旅游路线。",
+    "ctaFallback": "计划越南之旅？探索我们的旅游路线或联系我们。",
+    "browseCruisesLink": "浏览游轮",
+    "browseToursLink": "浏览旅游路线",
+    "getInTouchLink": "联系我们"
   },
   "contact": {
     "pageTitle": "一起规划您的旅程",
