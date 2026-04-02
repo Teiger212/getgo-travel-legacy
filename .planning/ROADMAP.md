@@ -26,7 +26,7 @@
 | 9 | Page Polish: Homepage | _(visual/UX/code quality)_ | Complete |
 | 10 | Page Polish: Cruises | _(visual/UX/code quality)_ | Complete |
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Complete |
-| 12 | 1/2 | In Progress|  |
+| 12 | 2/2 | Complete   | 2026-04-02 |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Not Started |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
 | 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
@@ -721,11 +721,11 @@ Plans:
 5. `/impeccable:bolder` — make the map feel more like an invitation to explore, less like a utility
 6. `/impeccable:polish` — region card consistency, spacing, transition smoothness
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 12-01-PLAN.md — Map interaction polish: tooltip repositioning, card scale, sticky offset, H3 semibold
-- [ ] 12-02-PLAN.md — Page layout: tinted product band, tours grid differentiation, visual QA
+- [x] 12-02-PLAN.md — Page layout: tinted product band, tours grid differentiation, visual QA
 
 ---
 
