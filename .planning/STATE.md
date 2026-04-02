@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 13 UI-SPEC approved
-last_updated: "2026-04-02T10:58:35.920Z"
+stopped_at: Completed 13-01-PLAN.md
+last_updated: "2026-04-02T13:09:55.220Z"
 progress:
   total_phases: 26
   completed_phases: 11
-  total_plans: 36
-  completed_plans: 35
+  total_plans: 38
+  completed_plans: 36
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 13 UI-SPEC approved
+**Stopped at:** Completed 13-01-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 11 (page-polish-tours) — COMPLETE
-Plan: 2 of 2 done
+Phase: 13 (page-polish-blog) — EXECUTING
+Plan: 2 of 2
 Next up: Phase 8 (blog-infrastructure)
 
 ## Phase Status
@@ -405,6 +405,21 @@ Next up: Phase 8 (blog-infrastructure)
 - Task 1 commit: 1bfe523
 - Task 2 commit: aa98b8b
 - Phase 11 complete (2/2 plans done)
+
+**2026-04-02 — Phase 13 Plan 01 execution**
+
+- Upgraded portable-text.tsx editorial typography: text-base sm:text-lg leading-[1.8] mb-6, font-bold headings, text-lg pull-quote blockquotes with border-l-2, full-bleed inline images
+- Created ReadingProgress client component: article-scoped via CSS selector, reduced-motion aware, mount-time init
+- Restructured blog detail page: hero image first with aspect-[21/9] cinematic ratio and mobile bleed (-mx-4)
+- Added computed reading time fallback: wordCount / 200 WPM when Sanity readTime is null
+- Author metadata row upgraded: avatar Image when available, User icon fallback
+- Bottom author block: font-semibold upgraded to font-bold
+- Decision: ReadingProgress uses articleSelector string prop (not ref) for server-to-client boundary
+- Decision: No drop cap (D-15) — CSS ::first-letter breaks CJK locales
+- Decision: Hero image aspect-[21/9] on mobile with -mx-4 bleed, aspect-video on sm+
+- Decision: Blockquote border-l-2 (not border-l-4) per D-13 for refined pull-quote aesthetic
+- Task 1 commit: b43fed8
+- Task 2 commit: 7caa379
 
 ## Continuity Notes
 
