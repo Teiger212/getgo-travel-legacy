@@ -4,7 +4,7 @@ import vietnamMapData from "@svg-maps/vietnam"
 import { AnimatePresence, motion } from "framer-motion"
 import Image from "next/image"
 import type { useTranslations } from "next-intl"
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import { regionSquareImages } from "@/data/map-manifest"
 import { provinceToRegion, type TourismRegion, tourismRegions } from "@/data/regions"
 import { Link } from "@/i18n/navigation"
@@ -53,8 +53,36 @@ export function DetailView({
     ? (vietnamMapData.locations as SvgMapLocation[]).find((loc) => loc.id === islandId)
     : null
 
+  const [tooltipCoords, setTooltipCoords] = useState<{ cx: number; cy: number } | null>(null)
+
+  const handleHoverProvince = useCallback(
+    (id: string | null, coords?: { cx: number; cy: number }) => {
+      onHoverProvince(id)
+      setTooltipCoords(id ? (coords ?? null) : null)
+    },
+    [onHoverProvince],
+  )
+
   const tooltipRegionId = hoveredProvince ? provinceToRegion[hoveredProvince] : null
   const tooltipText = tooltipRegionId ? t(`region_${tooltipRegionId}`) : null
+
+  const [vx, vy, vw, vh] = sectionViewBox[section].split(" ").map(Number)
+  const tooltipStyle: React.CSSProperties = (() => {
+    if (!tooltipCoords) {
+      // Fallback: center-top (original position)
+      return { left: "50%", top: "1rem", transform: "translateX(-50%)" }
+    }
+    const rawLeft = ((tooltipCoords.cx - vx) / vw) * 100
+    const rawTop = ((tooltipCoords.cy - vy) / vh) * 100
+    // Clamp: keep tooltip within container bounds (addresses review overflow concern)
+    const clampedLeft = Math.max(10, Math.min(90, rawLeft))
+    const clampedTop = Math.max(8, rawTop)
+    return {
+      left: `${clampedLeft}%`,
+      top: `${clampedTop}%`,
+      transform: "translateX(-50%) translateY(-120%)",
+    }
+  })()
 
   return (
     <motion.div
@@ -85,10 +113,10 @@ export function DetailView({
         {t("mapBackToOverview")}
       </button>
 
-      <h3 className="mb-6 text-2xl font-bold text-foreground">{t(sectionLabelKey[section])}</h3>
+      <h3 className="mb-6 text-2xl font-semibold text-foreground">{t(sectionLabelKey[section])}</h3>
 
       <div className="flex flex-col gap-8 md:flex-row md:gap-10 lg:gap-12">
-        <div className="relative flex-shrink-0 md:sticky md:top-24 md:w-[280px] md:self-start lg:w-[380px]">
+        <div className="relative flex-shrink-0 md:sticky md:top-20 md:w-[280px] md:self-start lg:w-[380px]">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox={sectionViewBox[section]}
@@ -109,7 +137,7 @@ export function DetailView({
                   regionId={regionId}
                   href={region?.href}
                   onHoverRegion={onHoverRegion}
-                  onHoverProvince={onHoverProvince}
+                  onHoverProvince={handleHoverProvince}
                 />
               )
             })}
@@ -167,7 +195,8 @@ export function DetailView({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: shouldReduceMotion ? 0 : 4 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
-                className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 rounded-lg bg-neutral-900/90 px-3 py-1.5 text-sm font-medium text-white shadow-lg"
+                style={tooltipStyle}
+                className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg bg-neutral-900/90 px-3 py-1.5 text-sm font-medium text-white shadow-lg"
               >
                 {tooltipText}
               </motion.div>
@@ -209,12 +238,21 @@ function ProvinceShape({
   regionId: string | undefined
   href: string | undefined
   onHoverRegion: (id: string | null) => void
-  onHoverProvince: (id: string | null) => void
+  onHoverProvince: (id: string | null, coords?: { cx: number; cy: number }) => void
 }) {
-  const handleMouseEnter = useCallback(() => {
-    onHoverProvince(id)
-    if (regionId) onHoverRegion(regionId)
-  }, [id, regionId, onHoverProvince, onHoverRegion])
+  const handleMouseEnter = useCallback(
+    (e: React.MouseEvent<SVGPathElement>) => {
+      const bbox = (e.currentTarget as SVGGeometryElement).getBBox()
+      // Guard: getBBox can return zero dimensions if element is clipped or not laid out
+      const hasValidBox = bbox.width > 0 && bbox.height > 0
+      const coords = hasValidBox
+        ? { cx: bbox.x + bbox.width / 2, cy: bbox.y + bbox.height / 2 }
+        : undefined
+      onHoverProvince(id, coords)
+      if (regionId) onHoverRegion(regionId)
+    },
+    [id, regionId, onHoverProvince, onHoverRegion],
+  )
 
   const handleMouseLeave = useCallback(() => {
     onHoverProvince(null)
@@ -277,7 +315,7 @@ function RegionCard({
     <div
       className={`group flex flex-col items-start gap-4 rounded-xl border p-4 transition-all duration-200 sm:flex-row sm:gap-5 sm:p-5 ${
         isHighlighted
-          ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md"
+          ? "border-emerald-bay/30 bg-emerald-bay/5 shadow-md scale-[1.03]"
           : "border-neutral-200 bg-background hover:border-emerald-bay/20 hover:bg-emerald-bay/5 hover:shadow-sm"
       }`}
       onMouseEnter={onHover}
