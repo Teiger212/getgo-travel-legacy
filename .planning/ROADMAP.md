@@ -27,7 +27,7 @@
 | 10 | Page Polish: Cruises | Complete    | 2026-04-01 |
 | 11 | 2/2 | Complete   | 2026-04-01 |
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Not Started |
-| 13 | 2/2 | Complete   | 2026-04-02 |
+| 13 | 2/2 | Complete    | 2026-04-02 |
 | 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
 | 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
