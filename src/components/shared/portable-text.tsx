@@ -12,14 +12,18 @@ function extractYouTubeId(url: string): string | null {
 const components: PortableTextComponents = {
   block: {
     h2: ({ children }) => (
-      <h2 className="text-2xl font-semibold text-foreground mt-8 mb-4">{children}</h2>
+      <h2 className="text-2xl font-bold text-foreground mt-10 mb-4 leading-snug tracking-tight">
+        {children}
+      </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="text-xl font-semibold text-foreground mt-6 mb-3">{children}</h3>
+      <h3 className="text-2xl font-bold text-foreground mt-8 mb-3 leading-snug">{children}</h3>
     ),
-    normal: ({ children }) => <p className="leading-relaxed text-foreground mb-4">{children}</p>,
+    normal: ({ children }) => (
+      <p className="text-base sm:text-lg leading-[1.8] text-foreground mb-6">{children}</p>
+    ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-emerald-bay pl-4 italic text-muted-foreground my-6">
+      <blockquote className="border-l-2 border-emerald-bay pl-6 py-1 italic text-lg text-muted-foreground my-8 leading-relaxed">
         {children}
       </blockquote>
     ),
@@ -33,8 +37,8 @@ const components: PortableTextComponents = {
     ),
   },
   listItem: {
-    bullet: ({ children }) => <li className="leading-relaxed">{children}</li>,
-    number: ({ children }) => <li className="leading-relaxed">{children}</li>,
+    bullet: ({ children }) => <li className="leading-[1.8]">{children}</li>,
+    number: ({ children }) => <li className="leading-[1.8]">{children}</li>,
   },
   marks: {
     strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
@@ -54,7 +58,7 @@ const components: PortableTextComponents = {
     image: ({ value }) => {
       if (!value?.asset) return null
       return (
-        <figure className="my-8">
+        <figure className="my-8 -mx-4 sm:-mx-6 lg:-mx-8">
           <Image
             src={urlFor(value).width(800).auto("format").quality(80).url()}
             alt={value.alt || ""}
