@@ -10,7 +10,6 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -288,7 +287,7 @@ export default async function BlogPostPage({
                   {author.credentials.map((cred) => (
                     <li
                       key={cred}
-                      className="text-xs text-muted-foreground bg-neutral-100 rounded px-2 py-0.5"
+                      className="text-xs text-muted-foreground bg-muted rounded px-2 py-0.5"
                     >
                       {cred}
                     </li>

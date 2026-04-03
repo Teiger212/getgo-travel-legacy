@@ -26,7 +26,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { routing } from "@/i18n/routing"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
@@ -317,10 +316,13 @@ export default async function CruiseDetailPage({
             {/* Cabin Types */}
             {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
               <>
-                <h2 className="text-xl font-semibold text-foreground">{t("cabinTypes")}</h2>
+                <h2 id="cabin-types-heading" className="text-xl font-semibold text-foreground">
+                  {t("cabinTypes")}
+                </h2>
                 <Tabs
                   defaultValue={cruise.cabinTypes[0]?.slug?.current || "deluxe"}
                   className="mt-4"
+                  aria-labelledby="cabin-types-heading"
                 >
                   <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                     <TabsList>
