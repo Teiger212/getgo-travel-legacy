@@ -50,7 +50,10 @@ test.describe("Mobile Navigation", () => {
     await expect(mobileNav.getByText(/tours/i).first()).toBeVisible()
 
     // Close by clicking a nav link (SheetClose wraps links)
-    await mobileNav.getByText(/cruises/i).first().click()
+    await mobileNav
+      .getByText(/cruises/i)
+      .first()
+      .click()
     await expect(mobileNav).not.toBeVisible()
   })
 
@@ -64,7 +67,10 @@ test.describe("Mobile Navigation", () => {
     const mobileNav = page.locator("nav[aria-label='Mobile navigation']")
     await expect(mobileNav).toBeVisible()
 
-    await mobileNav.getByText(/cruises/i).first().click()
+    await mobileNav
+      .getByText(/cruises/i)
+      .first()
+      .click()
     await page.waitForURL(/\/cruises/)
     await expect(page.locator("h1")).toBeVisible()
   })
@@ -81,19 +87,11 @@ test.describe("Cruise Filters", () => {
     const initialCount = await cards.count()
     expect(initialCount).toBeGreaterThan(0)
 
-    // On desktop, the filter bar is visible with Select triggers
-    // Order: location, duration, rating, sort
-    const desktopFilterBar = page.locator(".hidden.md\\:flex")
-    const selectTriggers = desktopFilterBar.locator("button[data-slot='select-trigger']")
-    // Duration is the second trigger (index 1)
-    const durationTrigger = selectTriggers.nth(1)
-    await expect(durationTrigger).toBeVisible()
-    await durationTrigger.click()
-
-    // Select overnight option
-    const overnightOption = page.getByRole("option", { name: /overnight|2 day/i })
-    await expect(overnightOption).toBeVisible()
-    await overnightOption.click()
+    // Desktop sidebar (hidden lg:block) has checkbox filters
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const overnightCheckbox = sidebar.locator("#duration-overnight").first()
+    await expect(overnightCheckbox).toBeVisible()
+    await overnightCheckbox.click()
 
     // URL should update with duration parameter
     await expect(page).toHaveURL(/duration=overnight/)
@@ -146,7 +144,10 @@ test.describe("Explore Map", () => {
     await expect(page.locator("main")).toBeVisible()
 
     // Click the first section button (North Vietnam) in the master view
-    const sectionButton = page.locator("button[type='button']").filter({ hasText: /North Vietnam/ }).first()
+    const sectionButton = page
+      .locator("button[type='button']")
+      .filter({ hasText: /North Vietnam/ })
+      .first()
     await expect(sectionButton).toBeVisible({ timeout: 10_000 })
     await sectionButton.click()
 
@@ -162,7 +163,10 @@ test.describe("Explore Map", () => {
     await expect(page.locator("main")).toBeVisible()
 
     // Click a section to go to detail view
-    const sectionButton = page.locator("button[type='button']").filter({ hasText: /North Vietnam/ }).first()
+    const sectionButton = page
+      .locator("button[type='button']")
+      .filter({ hasText: /North Vietnam/ })
+      .first()
     await expect(sectionButton).toBeVisible({ timeout: 10_000 })
     await sectionButton.click()
     await expect(page).toHaveURL(/section=north/, { timeout: 10_000 })

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-test.describe("Cruise Filters - Extended", () => {
+test.describe("Cruise Filters", () => {
   let pageErrors: Error[] = []
 
   test.beforeEach(async ({ page }) => {
@@ -14,44 +14,33 @@ test.describe("Cruise Filters - Extended", () => {
     expect(pageErrors, "Expected no uncaught JS errors").toHaveLength(0)
   })
 
-  test("location filter updates URL", async ({ page }) => {
+  test("location filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/cruises")
     await expect(page.locator("main")).toBeVisible()
 
-    // Wait for cruise cards to load
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    // Desktop filter bar - location is the first SelectTrigger (index 0)
-    const desktopFilterBar = page.locator(".hidden.md\\:flex")
-    const selectTriggers = desktopFilterBar.locator("button[data-slot='select-trigger']")
-    const locationTrigger = selectTriggers.nth(0)
-    await expect(locationTrigger).toBeVisible()
-    await locationTrigger.click()
-
-    const halongOption = page.getByRole("option", { name: /ha long bay/i })
-    await expect(halongOption).toBeVisible()
-    await halongOption.click()
+    // Desktop sidebar (hidden lg:block) has accordion sections with checkboxes
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const halongCheckbox = sidebar.locator("#location-halong").first()
+    await expect(halongCheckbox).toBeVisible()
+    await halongCheckbox.click()
 
     await expect(page).toHaveURL(/location=halong/)
   })
 
-  test("rating filter updates URL", async ({ page }) => {
+  test("rating filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/cruises")
     await expect(page.locator("main")).toBeVisible()
 
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    const desktopFilterBar = page.locator(".hidden.md\\:flex")
-    const selectTriggers = desktopFilterBar.locator("button[data-slot='select-trigger']")
-    const ratingTrigger = selectTriggers.nth(2)
-    await expect(ratingTrigger).toBeVisible()
-    await ratingTrigger.click()
-
-    const ratingOption = page.getByRole("option", { name: /4\+/i })
-    await expect(ratingOption).toBeVisible()
-    await ratingOption.click()
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const ratingCheckbox = sidebar.locator("#rating-4plus").first()
+    await expect(ratingCheckbox).toBeVisible()
+    await ratingCheckbox.click()
 
     await expect(page).toHaveURL(/rating=4plus/)
   })
@@ -63,9 +52,9 @@ test.describe("Cruise Filters - Extended", () => {
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    const desktopFilterBar = page.locator(".hidden.md\\:flex")
-    const selectTriggers = desktopFilterBar.locator("button[data-slot='select-trigger']")
-    const sortTrigger = selectTriggers.nth(3)
+    // Sort dropdown is in the desktop sidebar area
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const sortTrigger = sidebar.locator("button[data-slot='select-trigger']").first()
     await expect(sortTrigger).toBeVisible()
     await sortTrigger.click()
 
@@ -77,19 +66,18 @@ test.describe("Cruise Filters - Extended", () => {
   })
 
   test("clear filters resets URL", async ({ page }) => {
-    // Start with a filter applied
     await page.goto("/cruises?location=halong")
     await expect(page.locator("main")).toBeVisible()
 
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    // Find and click clear filters button
-    const clearButton = page.getByRole("button", { name: /clear/i })
+    // Clear all button appears when filters are active
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const clearButton = sidebar.getByRole("button", { name: /clear/i })
     await expect(clearButton).toBeVisible()
     await clearButton.click()
 
-    // URL should no longer contain location param
     await expect(page).not.toHaveURL(/location=/)
   })
 })
