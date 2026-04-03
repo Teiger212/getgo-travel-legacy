@@ -35,7 +35,7 @@
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
 | 19 | 1/1 | Complete    | 2026-04-03 |
 | 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Planning Complete |
-| 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
+| 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Planning Complete |
 | 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
 | 23 | Cruise + Cabin Type Booking | _(booking flow, cabin selection, payments)_ | Not Started |
 | 24 | Content Cleanup: Markdown Artifacts | _(strip **bold**, fix formatting in CMS content)_ | Not Started |
