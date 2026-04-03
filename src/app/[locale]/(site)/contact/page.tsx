@@ -1,5 +1,5 @@
 import { SiWhatsapp, SiZalo } from "@icons-pack/react-simple-icons"
-import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
@@ -137,6 +137,29 @@ export default async function ContactPage({
     channelZalo: `https://zalo.me/${phoneDigits}`,
   }
 
+  const ChannelSection = (
+    <div className="rounded-xl bg-primary/[0.04] p-5">
+      <p className="text-sm font-semibold tracking-tight text-foreground">{t("preferToChat")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
+      <div className="mt-4 grid grid-cols-4 gap-3 [&_svg]:size-6 lg:[&_svg]:size-5">
+        {CHANNEL_ICONS.map(({ Icon, labelKey }) => (
+          <a
+            key={labelKey}
+            href={channelHrefs[labelKey]}
+            className="group flex flex-col items-center gap-1.5"
+          >
+            <span className="flex size-14 items-center justify-center rounded-xl bg-white text-primary shadow-sm ring-1 ring-black/[0.04] transition-all group-hover:-translate-y-0.5 group-hover:shadow-md lg:size-12">
+              <Icon />
+            </span>
+            <span className="text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+              {t(labelKey)}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+
   return (
     <>
       <LocalBusinessJsonLd
@@ -165,6 +188,9 @@ export default async function ContactPage({
         breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
         locale={locale}
       >
+        {/* Mobile-only channels strip — appears above the form */}
+        <div className="mb-8 mt-8 block lg:hidden">{ChannelSection}</div>
+
         <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Contact Form */}
           <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
@@ -183,36 +209,20 @@ export default async function ContactPage({
                     checkin={(sp.checkin as string) ?? null}
                   />
                 </Suspense>
-                <p className="text-xs text-muted-foreground mt-6">{t("privacyNote")}</p>
+                <div className="mt-6 flex items-start gap-2 text-muted-foreground">
+                  <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
+                  <p className="text-xs">{t("privacyNote")}</p>
+                </div>
               </CardContent>
             </Card>
           </FadeIn>
 
           {/* Contact Info Sidebar */}
-          <FadeIn direction="left" delay={0.2} className="space-y-6">
-            {/* Quick contact channels — first thing travelers see */}
-            <Card>
-              <CardContent className="pt-6">
-                <p className="text-base font-medium text-foreground">{t("preferToChat")}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
-                <div className="mt-4 flex items-start justify-between [&_svg]:size-5">
-                  {CHANNEL_ICONS.map(({ Icon, labelKey }) => (
-                    <a
-                      key={labelKey}
-                      href={channelHrefs[labelKey]}
-                      className="flex flex-col items-center gap-1 transition-transform hover:-translate-y-0.5"
-                    >
-                      <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
-                        <Icon />
-                      </span>
-                      <span className="text-xs text-muted-foreground">{t(labelKey)}</span>
-                    </a>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+          <FadeIn direction="left" delay={0.2} className="flex flex-col gap-6">
+            {/* Quick contact channels — desktop only (mobile shown above) */}
+            <div className="hidden lg:block">{ChannelSection}</div>
 
-            {/* Office details */}
+            {/* Office details — always visible */}
             <div className="space-y-4">
               {contactDetails.map((item) => (
                 <div key={item.label} className="flex min-h-11 items-start gap-3">
@@ -227,8 +237,8 @@ export default async function ContactPage({
               ))}
             </div>
 
-            {/* Google Maps Embed */}
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+            {/* Google Maps Embed — always visible */}
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-muted lg:aspect-[4/3]">
               <div className="absolute inset-0 flex items-center justify-center">
                 <MapPin className="size-5 animate-pulse text-muted-foreground" />
               </div>

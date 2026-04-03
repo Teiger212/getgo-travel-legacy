@@ -297,6 +297,7 @@
     "messageSentFollowUp": "Our team in Hanoi typically replies within 2 hours during operating hours. Check your email for our response.",
     "sendAnother": "Send another message",
     "messageSentError": "Something went wrong. Please try again or email us directly.",
+    "invalidEmailDomain": "This email address doesn't look right. Please check for typos.",
     "inquiringAbout": "You're inquiring about:",
     "cabinLabel": "Cabin:",
     "guestsLabel": "Guests:",

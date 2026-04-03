@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: "Phase 14 Plan 01 -- checkpoint:human-verify pending visual QA"
-last_updated: "2026-04-02T16:54:52.061Z"
+stopped_at: "Phase 15 Plan 02 — checkpoint:human-verify Task 2"
+last_updated: "2026-04-03T09:13:53.522Z"
 progress:
   total_phases: 26
-  completed_phases: 12
-  total_plans: 38
-  completed_plans: 38
+  completed_phases: 14
+  total_plans: 42
+  completed_plans: 42
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 14 Plan 01 -- checkpoint:human-verify pending visual QA
+**Stopped at:** Phase 15 Plan 02 — checkpoint:human-verify Task 2
 
 ---
 
 ## Current Position
 
-Phase: 14 (page-polish-about) — Tasks 1+2 complete, Task 3 checkpoint:human-verify pending
-Plan: 1 of 1
+Phase: 16
+Plan: Not started
 Next up: Visual QA approval for Phase 14
 
 ## Phase Status
@@ -431,6 +431,21 @@ Next up: Visual QA approval for Phase 14
 - Task 1 commit: 2c90373
 - Task 2 commit: 6cc8543
 - Task 3 (checkpoint:human-verify) pending visual QA approval
+
+**2026-04-03 — Phase 15 Plan 02 execution (Task 1 complete)**
+
+- Scaffolded Collapsible component manually from radix-ui (shadcn CLI fails in pnpm workspace worktree)
+- Added officeDetails i18n key to all 5 locale files
+- Channel buttons (Email, Call, WhatsApp, Zalo) now appear above the form on mobile (block lg:hidden)
+- Sidebar channels desktop-only (hidden lg:block) via duplicate-render pattern
+- Sidebar Card wrapper removed — channels as bare div
+- Office details collapsible on mobile (Collapsible), always visible on desktop
+- Google Maps embed always visible (outside Collapsible)
+- Sidebar FadeIn: space-y-6 -> flex flex-col gap-6 (D-08 pattern)
+- Decision: Duplicate-render pattern for channels (not CSS order) — simpler, DOM order matches visual
+- Decision: Collapsible manually scaffolded from radix-ui (shadcn CLI pnpm workspace issue)
+- Task 1 commit: 62821be
+- Task 2 (checkpoint:human-verify) pending visual QA approval
 
 ---
 *STATE.md initialized: 2026-03-22*
