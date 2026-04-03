@@ -751,10 +751,6 @@ Plans:
 
 - [x] 13-01-PLAN.md — Editorial typography, reading progress bar, hero image bleed, article layout restructure
 - [x] 13-02-PLAN.md — Contextual editorial CTA, featured card horizontal layout, i18n keys
-
-
-
-
 ---
 
 ## Phase 14: Page Polish: About
@@ -906,11 +902,11 @@ Plans:
 - Language selector: filter visible locales to `["en", "vi"]` while keeping `i18n/config.ts` locales unchanged (URLs still work for ko/zh/ja, just not discoverable)
 - Vietnamese rewrite: use `/codex` consult mode with native Vietnamese language context. Review namespace by namespace (nav, home, metadata, contact, etc.). Focus on natural phrasing, local idioms, and brand voice consistency.
 
-**Plans:** 2 plans
+**Plans:** 1 plan
 
 Plans:
-- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
-- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
+- [ ] 19-01-PLAN.md — Disable ko/zh/ja from language switcher + rewrite Vietnamese translations via Gemini API
+
 
 ---
 
