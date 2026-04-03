@@ -97,9 +97,11 @@ function findAlteredPlaceholders(
   for (const k of Object.keys(source)) {
     const fullPath = path ? `${path}.${k}` : k
     if (typeof source[k] === "string" && k in target) {
-      const sourceMatches = (source[k] as string).match(/\{[^}]+\}/g) || []
+      const sourceMatches: string[] = Array.from((source[k] as string).match(/\{[^}]+\}/g) || [])
       const targetVal = target[k]
-      const targetMatches = (typeof targetVal === "string" ? targetVal : "").match(/\{[^}]+\}/g) || []
+      const targetMatches: string[] = Array.from(
+        (typeof targetVal === "string" ? targetVal : "").match(/\{[^}]+\}/g) || [],
+      )
       for (const ph of sourceMatches) {
         if (!targetMatches.includes(ph)) {
           altered.push(`${fullPath}: missing "${ph}" (found: ${targetMatches.join(", ") || "none"})`)
