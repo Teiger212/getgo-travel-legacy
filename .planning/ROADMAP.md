@@ -33,7 +33,7 @@
 | 16 | 2/2 | Complete    | 2026-04-03 |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
-| 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
+| 19 | 1/1 | Complete   | 2026-04-03 |
 | 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
 | 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
@@ -902,10 +902,10 @@ Plans:
 - Language selector: filter visible locales to `["en", "vi"]` while keeping `i18n/config.ts` locales unchanged (URLs still work for ko/zh/ja, just not discoverable)
 - Vietnamese rewrite: use `/codex` consult mode with native Vietnamese language context. Review namespace by namespace (nav, home, metadata, contact, etc.). Focus on natural phrasing, local idioms, and brand voice consistency.
 
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
 Plans:
-- [ ] 19-01-PLAN.md — Disable ko/zh/ja from language switcher + rewrite Vietnamese translations via Gemini API
+- [x] 19-01-PLAN.md — Disable ko/zh/ja from language switcher + rewrite Vietnamese translations via Gemini API
 
 
 ---
