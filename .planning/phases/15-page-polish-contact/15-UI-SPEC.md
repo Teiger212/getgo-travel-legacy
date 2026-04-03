@@ -21,7 +21,7 @@ created: 2026-04-03
 | Preset | new-york, baseColor: neutral, cssVariables: true |
 | Component library | Radix UI via shadcn/ui |
 | Icon library | lucide-react (primary) + @icons-pack/react-simple-icons (WhatsApp, Zalo) |
-| Font | Plus Jakarta Sans 400/500/600/700/800 via next/font/google; Lora serif for display only |
+| Font | Plus Jakarta Sans 400/500/600/800 via next/font/google; Lora serif for display only |
 
 Source: `components.json`, `globals.css`
 
@@ -56,13 +56,13 @@ Source: CONTEXT.md D-08, existing contact/page.tsx measurements, DESIGN.md mobil
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Body | 16px (text-base) | 400 (regular) | 1.5 | Form field labels, sidebar text, privacy note body |
-| Label | 14px (text-sm) | 400 (regular) | 1.5 | Muted-foreground secondary text, channel icon labels (text-xs at 12px) |
+| Label | 14px (text-sm) | 400 (regular) | 1.5 | Muted-foreground secondary text, channel icon labels |
 | Heading | 20px (text-xl / CardTitle) | 600 (semibold) | 1.2 | Card titles ("Tell Us About Your Trip"), section headings |
-| Display | 28px (text-2xl / ListingPageLayout title) | 700 (bold) | 1.2 | Page title "Let's Plan Your Trip" |
+| Display | 28px (text-2xl / ListingPageLayout title) | 600 (semibold) | 1.2 | Page title "Let's Plan Your Trip" |
 
-Two-weight rule (enforced per Phase 10/11): weight 400 for body, weight 600 for semibold headings. The display title uses weight 700 only in the ListingPageLayout component header — not repeated inside the card.
+Two-weight rule (enforced per Phase 10/11): weight 400 for body/labels, weight 600 for all headings including the display title. ListingPageLayout renders the page title at weight 600.
 
-Channel icon labels: `text-xs` (12px) weight 400 — exception to the 4-size rule, used only for icon captions in the channel strip.
+Channel icon labels: `text-sm` (14px) weight 400.
 
 Source: DESIGN.md typography, existing contact-form.tsx + page.tsx, Phase 10/11 two-weight rule
 
