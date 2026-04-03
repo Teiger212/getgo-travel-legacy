@@ -250,3 +250,15 @@ export function generateArticleJsonLd(options: {
     inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
   }
 }
+
+/**
+ * Person schema for team member structured data.
+ * Used on the About page to build knowledge graph associations.
+ */
+export function generatePersonJsonLd(members: { name: string; role?: string | null }[]) {
+  return members.map((member) => ({
+    "@type": "Person" as const,
+    name: member.name,
+    ...(member.role ? { jobTitle: member.role } : {}),
+  }))
+}

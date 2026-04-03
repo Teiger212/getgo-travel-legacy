@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 13-02-PLAN.md
-last_updated: "2026-04-02T13:41:57.619Z"
+stopped_at: "Phase 14 Plan 01 -- checkpoint:human-verify pending visual QA"
+last_updated: "2026-04-02T16:54:52.061Z"
 progress:
   total_phases: 26
-  completed_phases: 13
-  total_plans: 40
-  completed_plans: 39
+  completed_phases: 12
+  total_plans: 38
+  completed_plans: 38
 ---
 
 # STATE.md — GetGo Travel
@@ -17,15 +17,15 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Completed 13-02-PLAN.md
+**Stopped at:** Phase 14 Plan 01 -- checkpoint:human-verify pending visual QA
 
 ---
 
 ## Current Position
 
-Phase: 14
-Plan: Not started
-Next up: Phase 8 (blog-infrastructure)
+Phase: 14 (page-polish-about) — Tasks 1+2 complete, Task 3 checkpoint:human-verify pending
+Plan: 1 of 1
+Next up: Visual QA approval for Phase 14
 
 ## Phase Status
 
@@ -406,39 +406,6 @@ Next up: Phase 8 (blog-infrastructure)
 - Task 2 commit: aa98b8b
 - Phase 11 complete (2/2 plans done)
 
-**2026-04-02 — Phase 13 Plan 01 execution**
-
-- Upgraded portable-text.tsx editorial typography: text-base sm:text-lg leading-[1.8] mb-6, font-bold headings, text-lg pull-quote blockquotes with border-l-2, full-bleed inline images
-- Created ReadingProgress client component: article-scoped via CSS selector, reduced-motion aware, mount-time init
-- Restructured blog detail page: hero image first with aspect-[21/9] cinematic ratio and mobile bleed (-mx-4)
-- Added computed reading time fallback: wordCount / 200 WPM when Sanity readTime is null
-- Author metadata row upgraded: avatar Image when available, User icon fallback
-- Bottom author block: font-semibold upgraded to font-bold
-- Decision: ReadingProgress uses articleSelector string prop (not ref) for server-to-client boundary
-- Decision: No drop cap (D-15) — CSS ::first-letter breaks CJK locales
-- Decision: Hero image aspect-[21/9] on mobile with -mx-4 bleed, aspect-video on sm+
-- Decision: Blockquote border-l-2 (not border-l-4) per D-13 for refined pull-quote aesthetic
-- Task 1 commit: b43fed8
-- Task 2 commit: 7caa379
-
-**2026-04-02 — Phase 13 Plan 02 execution**
-
-- Replaced generic CtaSection with contextual editorial CTA on blog detail page
-- Cruise review posts link to /cruises, region posts link to /tours?region=X, both shows both
-- Fallback CTA links to /tours + /contact when no category/region match
-- All CTA links use locale-aware Link from @/i18n/navigation
-- Added regions to BLOG_POST_BY_SLUG_QUERY (was missing from GROQ projection)
-- Updated generated types with regions field on both union branches
-- CTA translation keys added to all 5 locale files (Vietnamese with proper diacritics)
-- Featured blog card (index 0) upgraded to cinematic hero with full-bleed image, gradient overlay
-- Hero overlay shows title, category badge, excerpt, date, reading time (Sanity value only), author
-- Decision: regions needed in GROQ query (plan said it was there, it wasn't — auto-fixed)
-- Decision: Reading time in hero card gated on post.readTime, not computed from excerpt
-- Decision: Editorial CTA uses inline text with underlined links, no box wrapper
-- Task 1 commit: 48c6828
-- Task 2 commit: bca0892
-- Phase 13 complete (2/2 plans done)
-
 ## Continuity Notes
 
 - **Next up:** Execute types.ts migration (260328-2kf) — plan + research ready at `.planning/quick/260328-2kf-migrate-hand-written-sanity-types-ts-to-/`
@@ -450,6 +417,20 @@ Next up: Phase 8 (blog-infrastructure)
 - `bestFor` tags (PROD-02) require translations in all 5 locale files — set aside time for translation coordination.
 - Blog detail E2E test skipped (2026-03-23): 0 blog posts → SSG page never pre-rendered → `sanityFetch`'s `draftMode()` call triggers static-to-dynamic error at runtime. Fix tracked as Plan 7.0 in ROADMAP.md. Research: `.planning/quick/260323-blog-static-dynamic/RESEARCH.md`.
 - Contact form resolver fixed (2026-03-23): Schema was in `"use server"` file, losing methods during serialization. Extracted to `src/lib/schemas/contact.ts` shared module. Using `zodResolver` from `@hookform/resolvers/zod` (v5 supports both zod v3 and v4 natively). All 7 validation tests pass.
+
+**2026-04-02 — Phase 14 Plan 01 execution (Tasks 1+2)**
+
+- Added `generatePersonJsonLd` to structured-data.ts: Person schema with name + jobTitle only (no worksFor/image per user decision)
+- Restructured About page: removed stats row + values card grid; added WhyChooseSection reused from homepage
+- Rebuilt team section as alternating editorial layout: photo-left/right at lg+, single-column mobile, large rectangular photos (lg:aspect-[3/4])
+- Person JSON-LD wired into @graph with team member data
+- Content robustness: photo fallback placeholder, role guard for missing roles
+- Decision: Person JSON-LD keeps name + jobTitle only -- no worksFor/image (keep simple per user decision)
+- Decision: WhyChooseSection reused verbatim -- wrapping div provides only py-16 sm:py-24
+- Decision: FadeIn direction=up for all team members (not alternating L/R) -- avoids mobile confusion per RESEARCH.md Pitfall 4
+- Task 1 commit: 2c90373
+- Task 2 commit: 6cc8543
+- Task 3 (checkpoint:human-verify) pending visual QA approval
 
 ---
 *STATE.md initialized: 2026-03-22*
