@@ -18,7 +18,7 @@ export async function sendContactEmail(data: unknown) {
       checkDisposable: true,
       verifySmtp: false,
     })
-    if (!emailResult.validMx || emailResult.isDisposable) {
+    if (emailResult.validMx === false || emailResult.isDisposable) {
       return { success: false as const, error: "invalid_email" }
     }
   } catch {

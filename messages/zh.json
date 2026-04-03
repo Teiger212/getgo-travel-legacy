@@ -306,8 +306,7 @@
     "channelEmail": "Email",
     "channelCall": "电话",
     "channelWhatsApp": "WhatsApp",
-    "channelZalo": "Zalo",
-    "officeDetails": "办公室详情"
+    "channelZalo": "Zalo"
   },
   "footer": {
     "company": "公司",

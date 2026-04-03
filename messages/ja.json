@@ -306,8 +306,7 @@
     "channelEmail": "Email",
     "channelCall": "電話",
     "channelWhatsApp": "WhatsApp",
-    "channelZalo": "Zalo",
-    "officeDetails": "オフィス情報"
+    "channelZalo": "Zalo"
   },
   "footer": {
     "company": "会社情報",

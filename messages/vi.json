@@ -306,8 +306,7 @@
     "channelEmail": "Email",
     "channelCall": "Gọi điện",
     "channelWhatsApp": "WhatsApp",
-    "channelZalo": "Zalo",
-    "officeDetails": "Thông tin văn phòng"
+    "channelZalo": "Zalo"
   },
   "footer": {
     "company": "Công ty",
