@@ -202,7 +202,7 @@ export default async function BlogPostPage({
           {/* Article Header */}
           <header className="mt-6">
             {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {title}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
