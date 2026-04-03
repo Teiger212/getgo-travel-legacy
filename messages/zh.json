@@ -297,6 +297,7 @@
     "messageSentFollowUp": "我们河内团队通常在工作时间内2小时内回复。请查看您的邮箱以获取我们的回复。",
     "sendAnother": "发送另一条消息",
     "messageSentError": "出了点问题。请重试或直接发送邮件。",
+    "invalidEmailDomain": "此电子邮件地址似乎有误。请检查是否有拼写错误。",
     "inquiringAbout": "您咨询的是：",
     "cabinLabel": "舱位：",
     "guestsLabel": "旅客：",

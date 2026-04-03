@@ -297,6 +297,7 @@
     "messageSentFollowUp": "ハノイのチームが営業時間内に通常2時間以内に返信いたします。メールをご確認ください。",
     "sendAnother": "別のメッセージを送信",
     "messageSentError": "問題が発生しました。もう一度お試しいただくか、直接メールをお送りください。",
+    "invalidEmailDomain": "このメールアドレスに問題があるようです。入力内容をご確認ください。",
     "inquiringAbout": "お問い合わせ内容：",
     "cabinLabel": "キャビン：",
     "guestsLabel": "ゲスト：",

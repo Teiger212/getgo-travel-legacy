@@ -297,6 +297,7 @@
     "messageSentFollowUp": "Đội ngũ tại Hà Nội thường phản hồi trong vòng 2 giờ trong giờ làm việc. Hãy kiểm tra email để nhận phản hồi.",
     "sendAnother": "Gửi tin nhắn khác",
     "messageSentError": "Đã xảy ra lỗi. Vui lòng thử lại hoặc gửi email trực tiếp.",
+    "invalidEmailDomain": "Địa chỉ email này không đúng. Vui lòng kiểm tra lại.",
     "inquiringAbout": "Bạn đang hỏi về:",
     "cabinLabel": "Phòng:",
     "guestsLabel": "Khách:",
