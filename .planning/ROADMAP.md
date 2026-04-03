@@ -34,7 +34,7 @@
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
 | 19 | 1/1 | Complete    | 2026-04-03 |
-| 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
+| 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Planning Complete |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
 | 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
 | 23 | Cruise + Cabin Type Booking | _(booking flow, cabin selection, payments)_ | Not Started |
@@ -928,7 +928,11 @@ Plans:
 - i18n: locale switching, Vietnamese content renders, disabled locales not in switcher
 - Cross-page: header navigation, footer links, breadcrumbs, 404 handling
 
-**Plans:** TBD — scope during `/gsd:discuss-phase --research` (evaluate test strategy, visual regression testing, CI integration)
+**Plans:** 2 plans
+
+Plans:
+- [ ] 20-01-PLAN.md — Config + i18n locale tests + BookingStub functional tests
+- [ ] 20-02-PLAN.md — Mobile viewport tests + visual regression baselines + CI E2E re-enable
 
 ---
 
