@@ -32,14 +32,14 @@ test.describe("BookingStub Interactions", () => {
   test("guest counter increments and updates URL", async ({ page }) => {
     const loaded = await navigateToCruiseDetail(page)
     if (!loaded) {
-      test.skip("No cruise cards in Sanity")
+      return test.skip()
     }
 
     // BookingStub is hidden lg:block — Desktop Chrome viewport (1280x720) is ≥1024px, so visible
     const increaseBtn = page.getByLabel(/increase guests/i)
     const bookingVisible = await increaseBtn.isVisible().catch(() => false)
     if (!bookingVisible) {
-      test.skip("BookingStub not rendered — no cabin data in Sanity")
+      return test.skip()
     }
 
     // Default count is 2
@@ -55,13 +55,13 @@ test.describe("BookingStub Interactions", () => {
   test("guest counter decrements and updates URL", async ({ page }) => {
     const loaded = await navigateToCruiseDetail(page)
     if (!loaded) {
-      test.skip("No cruise cards in Sanity")
+      return test.skip()
     }
 
     const increaseBtn = page.getByLabel(/increase guests/i)
     const bookingVisible = await increaseBtn.isVisible().catch(() => false)
     if (!bookingVisible) {
-      test.skip("BookingStub not rendered — no cabin data in Sanity")
+      return test.skip()
     }
 
     const counter = page.locator("[aria-live='polite']")
@@ -77,13 +77,13 @@ test.describe("BookingStub Interactions", () => {
   test("guest counter cannot go below 1", async ({ page }) => {
     const loaded = await navigateToCruiseDetail(page)
     if (!loaded) {
-      test.skip("No cruise cards in Sanity")
+      return test.skip()
     }
 
     const increaseBtn = page.getByLabel(/increase guests/i)
     const bookingVisible = await increaseBtn.isVisible().catch(() => false)
     if (!bookingVisible) {
-      test.skip("BookingStub not rendered — no cabin data in Sanity")
+      return test.skip()
     }
 
     // Decrement from 2 to 1
@@ -99,19 +99,19 @@ test.describe("BookingStub Interactions", () => {
   test("cabin selection updates URL", async ({ page }) => {
     const loaded = await navigateToCruiseDetail(page)
     if (!loaded) {
-      test.skip("No cruise cards in Sanity")
+      return test.skip()
     }
 
     const increaseBtn = page.getByLabel(/increase guests/i)
     const bookingVisible = await increaseBtn.isVisible().catch(() => false)
     if (!bookingVisible) {
-      test.skip("BookingStub not rendered — no cabin data in Sanity")
+      return test.skip()
     }
 
     const cabinGroup = page.getByRole("radiogroup")
     const cabinsVisible = await cabinGroup.isVisible().catch(() => false)
     if (!cabinsVisible) {
-      test.skip("No radiogroup — cabin selector not rendered")
+      return test.skip()
     }
 
     const cabins = cabinGroup.locator("[role='radio']")
@@ -131,13 +131,13 @@ test.describe("BookingStub Interactions", () => {
   test("Request to Book navigates to contact with encoded params", async ({ page }) => {
     const loaded = await navigateToCruiseDetail(page)
     if (!loaded) {
-      test.skip("No cruise cards in Sanity")
+      return test.skip()
     }
 
     const increaseBtn = page.getByLabel(/increase guests/i)
     const bookingVisible = await increaseBtn.isVisible().catch(() => false)
     if (!bookingVisible) {
-      test.skip("BookingStub not rendered — no cabin data in Sanity")
+      return test.skip()
     }
 
     // Click the CTA button (role="button", not a link)
