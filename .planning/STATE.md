@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 21 context gathered
-last_updated: "2026-04-03T15:32:18.820Z"
+stopped_at: Completed 21-01-PLAN.md
+last_updated: "2026-04-03T16:26:35.025Z"
 progress:
   total_phases: 26
   completed_phases: 2
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 6
+  completed_plans: 4
 ---
 
 # STATE.md — GetGo Travel
@@ -17,13 +17,13 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 21 context gathered
+**Stopped at:** Completed 21-01-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 17
+Phase: 20
 Plan: Not started
 Next up: Visual QA approval for Phase 14
 
@@ -446,6 +446,20 @@ Next up: Visual QA approval for Phase 14
 - Decision: Collapsible manually scaffolded from radix-ui (shadcn CLI pnpm workspace issue)
 - Task 1 commit: 62821be
 - Task 2 (checkpoint:human-verify) pending visual QA approval
+
+**2026-04-03 — Phase 21 Plan 01 execution**
+
+- Fixed Next.js build cache key: scope to next.config.ts + pnpm-lock.yaml only (was src/**)
+- Added size-limit@12.0.1 + @size-limit/file@12.0.1 as devDependencies
+- Added size-limit config in package.json: 3.5 MB gzip threshold for total JS chunks
+- Added pnpm run size script; wired into build-and-e2e CI job after pnpm run build
+- Re-enabled Playwright E2E in CI: replaced 21-line commented cache block with 3 clean steps
+- Playwright install strategy: unconditional --with-deps (no browser cache) per official docs
+- Decision: size-limit threshold 3.5 MB gzip (+25% over 2.8 MB baseline) for growth headroom
+- Decision: No Playwright browser cache -- cache restore time ≈ download time for Chromium
+- Decision: Cache key scoped to next.config.ts only -- src/** was busting 19 MB incremental cache on every PR
+- Task 1 commit: 9f13c72 (ci.yml: cache key + E2E re-enable)
+- Task 2 commit: 7bc8610 (package.json: size-limit dependency + config)
 
 ---
 *STATE.md initialized: 2026-03-22*
