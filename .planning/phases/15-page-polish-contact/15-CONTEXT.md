@@ -16,7 +16,7 @@ Polish the Contact page — form UX, validation, mobile layout, visual refinemen
 ### Form Interactions
 - **D-01:** Validation triggers on blur + on change after first error (react-hook-form `mode: "onBlur"` with `reValidateMode: "onChange"`)
 - **D-02:** Validation errors appear inline below field with red ring on input (current pattern, keep as-is)
-- **D-03:** Add MX record check in `sendContactEmail` server action — free, no API key, catches typo domains like `@gmial.com`. Use Node `dns.resolveMx()`. Not a paid verification API — overkill for a contact form.
+- **D-03:** Add email verification in `sendContactEmail` server action using `@emailcheck/email-validator-js` — free, no API key, checks MX records + disposable email detection (~2000 providers). Catches typo domains (`@gmial.com`) and throwaway emails (Mailinator, Guerrilla). Skip SMTP mailbox check (unreliable — Gmail/Outlook always return "ok"). Fail open — if DNS lookup fails, allow submission anyway.
 
 ### Mobile Layout
 - **D-04:** Channels (WhatsApp, Zalo, Call, Email) move ABOVE the form on mobile — travelers prefer chat, should be the first thing they see
@@ -72,7 +72,7 @@ No external specs — requirements fully captured in decisions above
 <specifics>
 ## Specific Ideas
 
-- MX record validation: use `dns.resolveMx()` in the server action, not client-side. Fail gracefully — if DNS lookup fails, allow submission anyway (don't block real users due to DNS issues).
+- Email validation: use `@emailcheck/email-validator-js` in the server action (MX + disposable detection, no API key). Fail open — if DNS lookup fails, allow submission anyway.
 - Mobile channel buttons should be prominent — 44px touch targets, full-width or centered row
 
 </specifics>
