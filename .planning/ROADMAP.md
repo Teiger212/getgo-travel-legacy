@@ -32,7 +32,7 @@
 | 15 | 2/2 | Complete    | 2026-04-03 |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
-| 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
+| 18 | Contact Page Functional Fixes | Complete    | 2026-04-03 |
 | 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
 | 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
@@ -883,7 +883,7 @@ Plans:
 - Social links in footer: still generic URLs — need real accounts or removal
 - `aggregateRating: { ratingCount: 500 }` in JSON-LD — verify or remove
 
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
 Plans:
 - [ ] 18-01-PLAN.md — Fix social links (real URLs, hide Instagram/YouTube) + CMS-driven aggregate rating
