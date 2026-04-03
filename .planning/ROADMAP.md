@@ -30,9 +30,9 @@
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Complete |
 | 14 | Page Polish: About | Complete    | 2026-04-03 |
 | 15 | 2/2 | Complete    | 2026-04-03 |
-| 16 | Cross-Site Design Verification | _(coherence check)_ | Complete |
+| 16 | 2/2 | Complete    | 2026-04-03 |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
-| 18 | Contact Page Functional Fixes | Complete    | 2026-04-03 |
+| 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
 | 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
 | 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
@@ -883,10 +883,11 @@ Plans:
 - Social links in footer: still generic URLs — need real accounts or removal
 - `aggregateRating: { ratingCount: 500 }` in JSON-LD — verify or remove
 
-**Plans:** 1/1 plans complete
+**Plans:** 2 plans
 
 Plans:
-- [ ] 18-01-PLAN.md — Fix social links (real URLs, hide Instagram/YouTube) + CMS-driven aggregate rating
+- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
+- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
 
 ---
 
@@ -1090,15 +1091,6 @@ After build:   /impeccable:normalize -> /impeccable:adapt -> /impeccable:polish
 Phase end:     /impeccable:audit (comprehensive check on final phase only)
 Architecture:  /improve-architecture (when patterns emerge across phases)
 ```
-
-## Backlog
-
-Items parked for future consideration. Not scheduled in any phase.
-
-| ID | Item | Context |
-|----|------|---------|
-| BL-01 | Hero motorcycle animation polish — reduce flat feel | Only ~4 of 8 sprite angles visible in practice (route is mostly north→south). Needs: drop shadow, scale variation, dust particles, gradient trail, landmark entrance animation, subtle map parallax, route curve adjustment. All GSAP, no new deps. |
-| BL-02 | Array index keys on itinerary/activity/amenity lists | Biome warns `noArrayIndexKey` on detail pages. Needs investigation into what unique keys each Sanity content type provides. |
 
 ---
 *Roadmap created: 2026-03-22*

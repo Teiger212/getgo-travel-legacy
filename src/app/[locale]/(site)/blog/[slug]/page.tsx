@@ -10,7 +10,6 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -202,7 +201,7 @@ export default async function BlogPostPage({
           {/* Article Header */}
           <header className="mt-6">
             {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {title}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
@@ -288,7 +287,7 @@ export default async function BlogPostPage({
                   {author.credentials.map((cred) => (
                     <li
                       key={cred}
-                      className="text-xs text-muted-foreground bg-neutral-100 rounded px-2 py-0.5"
+                      className="text-xs text-muted-foreground bg-muted rounded px-2 py-0.5"
                     >
                       {cred}
                     </li>
