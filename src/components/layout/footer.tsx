@@ -5,10 +5,11 @@ import { Link } from "@/i18n/navigation"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
 const fallbackSocialLinks = [
-  { platform: "Facebook", url: "https://facebook.com" },
-  { platform: "Instagram", url: "https://instagram.com" },
-  { platform: "YouTube", url: "https://youtube.com" },
-  { platform: "TripAdvisor", url: "https://tripadvisor.com" },
+  { platform: "Facebook", url: "https://www.facebook.com/GetGoTravel/" },
+  {
+    platform: "TripAdvisor",
+    url: "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html",
+  },
 ]
 
 const fallbackContact = {
@@ -124,21 +125,45 @@ export async function Footer() {
 
             {/* Social links */}
             <div className="mt-6 flex gap-3">
-              {socialLinks.map((social) => {
-                const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
-                return (
-                  <a
-                    key={social.platform}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.platform}
-                    className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-white/20 hover:text-white"
-                  >
-                    <Icon className="size-4" aria-hidden="true" />
-                  </a>
-                )
-              })}
+              {socialLinks
+                .filter((social) => {
+                  if (!social.url) return false
+                  try {
+                    const parsed = new URL(social.url)
+                    const hostname = parsed.hostname.replace("www.", "")
+                    // Skip bare domain URLs like "facebook.com" — only render real profile URLs
+                    const knownPlatforms = [
+                      "facebook.com",
+                      "instagram.com",
+                      "youtube.com",
+                      "tripadvisor.com",
+                    ]
+                    if (!knownPlatforms.includes(hostname)) return true
+                    // For known social platforms, require a path beyond just "/"
+                    const pathSegments = parsed.pathname
+                      .replace(/^\/|\/$/g, "")
+                      .split("/")
+                      .filter(Boolean)
+                    return pathSegments.length > 0
+                  } catch {
+                    return false
+                  }
+                })
+                .map((social) => {
+                  const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
+                  return (
+                    <a
+                      key={social.platform}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.platform}
+                      className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-white/20 hover:text-white"
+                    >
+                      <Icon className="size-4" aria-hidden="true" />
+                    </a>
+                  )
+                })}
             </div>
           </div>
         </div>

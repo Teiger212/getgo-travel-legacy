@@ -15,7 +15,7 @@ const ORGANIZATION = {
 }
 
 const TRIPADVISOR_URL =
-  "https://www.tripadvisor.com/Attraction_Review-g293924-d27276157-Reviews-GetGo_Travel-Hanoi.html"
+  "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html"
 
 /**
  * Wraps one or more JSON-LD entities into a single @graph object.
@@ -30,17 +30,55 @@ export function buildJsonLdGraph(...entities: Record<string, unknown>[]) {
 
 /**
  * TravelAgency schema with @id and inLanguage.
- * Accepts optional socialLinks from Sanity siteSettings.
+ * Accepts optional socialLinks from Sanity siteSettings and optional rating data.
  */
 export function generateOrganizationJsonLd(options?: {
   socialLinks?: { url: string }[]
   locale?: string
+  ratingValue?: number | null
+  ratingCount?: number | null
+  bestRating?: number | null
 }) {
   const locale = options?.locale ?? "en"
-  const socialUrls = options?.socialLinks?.map((l) => l.url) ?? []
-  // Merge social links with TripAdvisor fallback (avoid duplicates)
-  const sameAs =
-    socialUrls.length > 0 ? [...new Set([...socialUrls, TRIPADVISOR_URL])] : [TRIPADVISOR_URL]
+
+  // Filter out bare domain URLs — only include real profile URLs in sameAs
+  // A bare domain is one where the path is empty or just "/" with no meaningful segments
+  const isRealUrl = (url: string) => {
+    try {
+      const parsed = new URL(url)
+      const hostname = parsed.hostname.replace("www.", "")
+      const knownPlatforms = ["facebook.com", "instagram.com", "youtube.com", "tripadvisor.com"]
+      if (!knownPlatforms.includes(hostname)) return true
+      // For known social platforms, require a path beyond just "/"
+      const pathSegments = parsed.pathname
+        .replace(/^\/|\/$/g, "")
+        .split("/")
+        .filter(Boolean)
+      return pathSegments.length > 0
+    } catch {
+      return false
+    }
+  }
+  const realSocialUrls = options?.socialLinks?.map((l) => l.url).filter(isRealUrl) ?? []
+  const sameAs = [...new Set([...realSocialUrls, TRIPADVISOR_URL])]
+
+  const ratingValue = options?.ratingValue
+  const ratingCount = options?.ratingCount
+  const bestRating = options?.bestRating ?? 5
+
+  // Only include aggregateRating when CMS has real data
+  const aggregateRating =
+    ratingValue && ratingCount
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: String(ratingValue),
+            bestRating: String(bestRating),
+            ratingCount: String(ratingCount),
+            reviewCount: String(ratingCount),
+          },
+        }
+      : {}
 
   return {
     "@type": "TravelAgency",
@@ -53,13 +91,7 @@ export function generateOrganizationJsonLd(options?: {
       { "@type": "Person", name: "Hinh Dang" },
       { "@type": "Person", name: "Trang Dang" },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5.0",
-      bestRating: "5",
-      ratingCount: "500",
-      reviewCount: "500",
-    },
+    ...aggregateRating,
     sameAs,
     inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
   }

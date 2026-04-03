@@ -89,7 +89,7 @@ describe("generateOrganizationJsonLd()", () => {
   it("default sameAs includes TripAdvisor URL", () => {
     const result = generateOrganizationJsonLd()
     expect(result.sameAs).toContain(
-      "https://www.tripadvisor.com/Attraction_Review-g293924-d27276157-Reviews-GetGo_Travel-Hanoi.html",
+      "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html",
     )
   })
 
@@ -100,8 +100,38 @@ describe("generateOrganizationJsonLd()", () => {
     expect(result.sameAs).toContain("https://facebook.com/getgo")
     expect(result.sameAs).toContain("https://instagram.com/getgo")
     expect(result.sameAs).toContain(
-      "https://www.tripadvisor.com/Attraction_Review-g293924-d27276157-Reviews-GetGo_Travel-Hanoi.html",
+      "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html",
     )
+  })
+
+  it("filters out bare domain URLs from sameAs", () => {
+    const result = generateOrganizationJsonLd({
+      socialLinks: [
+        { url: "https://facebook.com" },
+        { url: "https://instagram.com" },
+        { url: "https://www.facebook.com/GetGoTravel/" },
+      ],
+    })
+    expect(result.sameAs).not.toContain("https://facebook.com")
+    expect(result.sameAs).not.toContain("https://instagram.com")
+    expect(result.sameAs).toContain("https://www.facebook.com/GetGoTravel/")
+  })
+
+  it("omits aggregateRating when no rating data provided", () => {
+    const result = generateOrganizationJsonLd()
+    expect(result).not.toHaveProperty("aggregateRating")
+  })
+
+  it("includes aggregateRating when rating data provided", () => {
+    const result = generateOrganizationJsonLd({
+      ratingValue: 4.8,
+      ratingCount: 120,
+      bestRating: 5,
+    })
+    expect(result.aggregateRating).toBeDefined()
+    expect((result.aggregateRating as Record<string, unknown>)["@type"]).toBe("AggregateRating")
+    expect((result.aggregateRating as Record<string, unknown>).ratingValue).toBe("4.8")
+    expect((result.aggregateRating as Record<string, unknown>).ratingCount).toBe("120")
   })
 
   it("has inLanguage defaulting to en-US", () => {
