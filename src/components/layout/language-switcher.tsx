@@ -10,9 +10,6 @@ import { usePathname, useRouter } from "@/i18n/navigation"
 const languages = [
   { code: "en", label: "English" },
   { code: "vi", label: "Tiếng Việt" },
-  { code: "zh", label: "中文" },
-  { code: "ko", label: "한국어" },
-  { code: "ja", label: "日本語" },
 ] as const
 
 export function LanguageSwitcher() {

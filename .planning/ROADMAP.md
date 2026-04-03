@@ -33,8 +33,8 @@
 | 16 | 2/2 | Complete    | 2026-04-03 |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
-| 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
-| 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
+| 19 | 1/1 | Complete    | 2026-04-03 |
+| 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Planning Complete |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
 | 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
 | 23 | Cruise + Cabin Type Booking | _(booking flow, cabin selection, payments)_ | Not Started |
@@ -751,10 +751,6 @@ Plans:
 
 - [x] 13-01-PLAN.md — Editorial typography, reading progress bar, hero image bleed, article layout restructure
 - [x] 13-02-PLAN.md — Contextual editorial CTA, featured card horizontal layout, i18n keys
-
-
-
-
 ---
 
 ## Phase 14: Page Polish: About
@@ -906,11 +902,11 @@ Plans:
 - Language selector: filter visible locales to `["en", "vi"]` while keeping `i18n/config.ts` locales unchanged (URLs still work for ko/zh/ja, just not discoverable)
 - Vietnamese rewrite: use `/codex` consult mode with native Vietnamese language context. Review namespace by namespace (nav, home, metadata, contact, etc.). Focus on natural phrasing, local idioms, and brand voice consistency.
 
-**Plans:** 2 plans
+**Plans:** 1/1 plans complete
 
 Plans:
-- [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
-- [ ] 10-02-PLAN.md — Gallery lightbox swipe + cross-fade transitions (D-03)
+- [x] 19-01-PLAN.md — Disable ko/zh/ja from language switcher + rewrite Vietnamese translations via Gemini API
+
 
 ---
 
@@ -932,7 +928,11 @@ Plans:
 - i18n: locale switching, Vietnamese content renders, disabled locales not in switcher
 - Cross-page: header navigation, footer links, breadcrumbs, 404 handling
 
-**Plans:** TBD — scope during `/gsd:discuss-phase --research` (evaluate test strategy, visual regression testing, CI integration)
+**Plans:** 2 plans
+
+Plans:
+- [ ] 20-01-PLAN.md — Config + i18n locale tests + BookingStub functional tests
+- [ ] 20-02-PLAN.md — Mobile viewport tests + visual regression baselines + CI E2E re-enable
 
 ---
 
