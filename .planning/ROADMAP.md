@@ -30,7 +30,7 @@
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Complete |
 | 14 | Page Polish: About | Complete    | 2026-04-03 |
 | 15 | 2/2 | Complete    | 2026-04-03 |
-| 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
+| 16 | Cross-Site Design Verification | _(coherence check)_ | Complete |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | Complete    | 2026-04-03 |
 | 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
