@@ -8,4 +8,13 @@
 *-SCOPE-RESEARCH.md
 *-SUMMARY.md
 DESIGN-BRIEF.md
+*-CONTEXT-DRAFT.md
+*-DECISIONS.md
+*-DESIGN-REVIEW.md
+*-IMPECCABLE-AUDIT.md
+*-AGENT-AUDIT.md
+*-UI-REVIEW.md
+*-UAT.md
+*-RESEARCH-*.md
+audit-findings*.md
 config.json
