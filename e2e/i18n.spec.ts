@@ -14,7 +14,7 @@ test.describe("i18n Language Switcher", () => {
     expect(pageErrors, "Expected no uncaught JS errors").toHaveLength(0)
   })
 
-  test("language switcher shows all locale options", async ({ page }) => {
+  test("language switcher shows only enabled locales", async ({ page }) => {
     await page.goto("/")
     await expect(page.locator("main")).toBeVisible()
 
@@ -25,16 +25,18 @@ test.describe("i18n Language Switcher", () => {
     const popover = page.locator("[data-slot='popover-content']")
     await expect(popover).toBeVisible()
 
-    // Assert all 5 locale buttons are present
+    // Phase 19 reduced switcher to en + vi only
     const localeButtons = popover.locator("button[type='button']")
-    await expect(localeButtons).toHaveCount(5)
+    await expect(localeButtons).toHaveCount(2)
 
-    // Assert all locale labels are visible
+    // Only English and Vietnamese visible
     await expect(popover.getByText("English")).toBeVisible()
     await expect(popover.getByText("Tiếng Việt")).toBeVisible()
-    await expect(popover.getByText("中文")).toBeVisible()
-    await expect(popover.getByText("한국어")).toBeVisible()
-    await expect(popover.getByText("日本語")).toBeVisible()
+
+    // Disabled locales not in switcher
+    await expect(popover.getByText("中文")).not.toBeVisible()
+    await expect(popover.getByText("한국어")).not.toBeVisible()
+    await expect(popover.getByText("日本語")).not.toBeVisible()
   })
 
   test("locale switching preserves route path", async ({ page }) => {
