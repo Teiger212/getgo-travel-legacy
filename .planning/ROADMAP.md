@@ -28,7 +28,7 @@
 | 11 | Page Polish: Tours | _(visual/UX/code quality)_ | Complete |
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Complete |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Complete |
-| 14 | Page Polish: About | _(visual/UX/code quality)_ | Not Started |
+| 14 | Page Polish: About | Complete    | 2026-04-03 |
 | 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
@@ -775,7 +775,7 @@ Plans:
 5. `/impeccable:polish` — section flow, image treatment, spacing
 6. `/impeccable:colorize` — warm tones for storytelling sections, visual differentiation
 
-**Plans:** 2 plans
+**Plans:** 1/0 plans complete
 
 Plans:
 - [ ] 10-01-PLAN.md — Results count above grids (D-06) + BookingStub polish (D-08)
