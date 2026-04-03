@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: "Completed 20-01-PLAN.md"
-last_updated: "2026-04-03T15:45:00Z"
+stopped_at: Completed 21-01-PLAN.md
+last_updated: "2026-04-03T16:33:56.305Z"
 progress:
   total_phases: 26
-  completed_phases: 16
-  total_plans: 47
-  completed_plans: 46
+  completed_phases: 3
+  total_plans: 7
+  completed_plans: 4
 ---
 
 # STATE.md — GetGo Travel
@@ -17,15 +17,15 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 20 replanned with reviews, verified
+**Stopped at:** Completed 21-01-PLAN.md
 
 ---
 
 ## Current Position
 
-Phase: 20 (e2e-test-coverage)
-Plan: 1 of 2 complete
-Next up: Phase 20 Plan 02 (visual regression baselines + mobile spec)
+Phase: 22
+Plan: Not started
+Next up: Visual QA approval for Phase 14
 
 ## Phase Status
 
@@ -447,15 +447,19 @@ Next up: Phase 20 Plan 02 (visual regression baselines + mobile spec)
 - Task 1 commit: 62821be
 - Task 2 (checkpoint:human-verify) pending visual QA approval
 
-**2026-04-03 — Phase 20 Plan 01 execution**
+**2026-04-03 — Phase 21 Plan 01 execution**
 
-- Updated playwright.config.ts: added `reducedMotion: "reduce"` to use block, added `expect.toHaveScreenshot` defaults (animations disabled, 0.02 maxDiffPixelRatio, 0.2 threshold)
-- Created e2e/i18n.spec.ts: 4 tests covering locale switcher options, path-preserving locale switch (/cruises → /vi/cruises), disabled locale routes (/ko/tours), Vietnamese homepage lang attribute
-- Created e2e/booking-stub.spec.ts: 8 tests in 2 describe blocks — BookingStub Interactions + Contact Form Pre-Fill from Booking
-- Decision: Language switcher has 5 locales (all) — research incorrectly claimed Phase 19 disabled ko/zh/ja; tests adapted to assert toHaveCount(5)
-- Decision: Contact pre-fill tests navigate via URL directly — no Sanity dependency, fully deterministic
-- Task 1 commit: 2bec9ee
-- Task 2 commit: 8ff897f
+- Fixed Next.js build cache key: scope to next.config.ts + pnpm-lock.yaml only (was src/**)
+- Added size-limit@12.0.1 + @size-limit/file@12.0.1 as devDependencies
+- Added size-limit config in package.json: 3.5 MB gzip threshold for total JS chunks
+- Added pnpm run size script; wired into build-and-e2e CI job after pnpm run build
+- Re-enabled Playwright E2E in CI: replaced 21-line commented cache block with 3 clean steps
+- Playwright install strategy: unconditional --with-deps (no browser cache) per official docs
+- Decision: size-limit threshold 3.5 MB gzip (+25% over 2.8 MB baseline) for growth headroom
+- Decision: No Playwright browser cache -- cache restore time ≈ download time for Chromium
+- Decision: Cache key scoped to next.config.ts only -- src/** was busting 19 MB incremental cache on every PR
+- Task 1 commit: 9f13c72 (ci.yml: cache key + E2E re-enable)
+- Task 2 commit: 7bc8610 (package.json: size-limit dependency + config)
 
 ---
 *STATE.md initialized: 2026-03-22*
