@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { cn } from "@/lib/utils"
 import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
+import { cn } from "@/lib/utils"
 
 interface ContactFormProps {
   product?: string | null
@@ -179,7 +179,10 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
         <Textarea
           id="message"
           placeholder={t("messagePlaceholder")}
-          className={cn("min-h-32", errors.message && "border-destructive focus-visible:ring-destructive")}
+          className={cn(
+            "min-h-32",
+            errors.message && "border-destructive focus-visible:ring-destructive",
+          )}
           {...register("message")}
         />
         {errors.message && (

@@ -139,9 +139,7 @@ export default async function ContactPage({
 
   const ChannelSection = (
     <div className="rounded-xl bg-primary/[0.04] p-5">
-      <p className="text-sm font-semibold tracking-tight text-foreground">
-        {t("preferToChat")}
-      </p>
+      <p className="text-sm font-semibold tracking-tight text-foreground">{t("preferToChat")}</p>
       <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
       <div className="mt-4 grid grid-cols-4 gap-3 [&_svg]:size-6 lg:[&_svg]:size-5">
         {CHANNEL_ICONS.map(({ Icon, labelKey }) => (
@@ -191,9 +189,7 @@ export default async function ContactPage({
         locale={locale}
       >
         {/* Mobile-only channels strip — appears above the form */}
-        <div className="mb-8 mt-8 block lg:hidden">
-          {ChannelSection}
-        </div>
+        <div className="mb-8 mt-8 block lg:hidden">{ChannelSection}</div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Contact Form */}
