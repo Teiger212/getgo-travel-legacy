@@ -30,7 +30,7 @@
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Complete |
 | 14 | Page Polish: About | Complete    | 2026-04-03 |
 | 15 | 2/2 | Complete    | 2026-04-03 |
-| 16 | 1/2 | In Progress|  |
+| 16 | 2/2 | Complete   | 2026-04-03 |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
 | 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
@@ -830,7 +830,7 @@ Plans:
 - Photography/imagery quality consistent
 - i18n: all 5 locales spot-checked for layout breakage
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 ---
 
