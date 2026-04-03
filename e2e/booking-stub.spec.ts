@@ -224,8 +224,10 @@ test.describe("Contact Form Pre-Fill from Booking", () => {
     // Product name should be properly decoded (& from %26)
     await expect(page.getByText("Lan Ha Bay & Cat Ba")).toBeVisible()
 
-    // Textarea should contain the decoded cabin name
-    const messageValue = await page.locator("#message").inputValue()
+    // Wait for react-hook-form to hydrate default values into textarea
+    const messageField = page.locator("#message")
+    await expect(messageField).not.toHaveValue("", { timeout: 5_000 })
+    const messageValue = await messageField.inputValue()
     expect(messageValue).toContain("premium deluxe")
   })
 })
