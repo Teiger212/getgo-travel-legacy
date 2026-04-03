@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 20 replanned with reviews, verified
-last_updated: "2026-04-03T15:13:03.481Z"
+stopped_at: "Completed 20-01-PLAN.md"
+last_updated: "2026-04-03T15:45:00Z"
 progress:
   total_phases: 26
   completed_phases: 16
@@ -23,9 +23,9 @@ progress:
 
 ## Current Position
 
-Phase: 20
-Plan: Not started
-Next up: Visual QA approval for Phase 14
+Phase: 20 (e2e-test-coverage)
+Plan: 1 of 2 complete
+Next up: Phase 20 Plan 02 (visual regression baselines + mobile spec)
 
 ## Phase Status
 
@@ -446,6 +446,16 @@ Next up: Visual QA approval for Phase 14
 - Decision: Collapsible manually scaffolded from radix-ui (shadcn CLI pnpm workspace issue)
 - Task 1 commit: 62821be
 - Task 2 (checkpoint:human-verify) pending visual QA approval
+
+**2026-04-03 — Phase 20 Plan 01 execution**
+
+- Updated playwright.config.ts: added `reducedMotion: "reduce"` to use block, added `expect.toHaveScreenshot` defaults (animations disabled, 0.02 maxDiffPixelRatio, 0.2 threshold)
+- Created e2e/i18n.spec.ts: 4 tests covering locale switcher options, path-preserving locale switch (/cruises → /vi/cruises), disabled locale routes (/ko/tours), Vietnamese homepage lang attribute
+- Created e2e/booking-stub.spec.ts: 8 tests in 2 describe blocks — BookingStub Interactions + Contact Form Pre-Fill from Booking
+- Decision: Language switcher has 5 locales (all) — research incorrectly claimed Phase 19 disabled ko/zh/ja; tests adapted to assert toHaveCount(5)
+- Decision: Contact pre-fill tests navigate via URL directly — no Sanity dependency, fully deterministic
+- Task 1 commit: 2bec9ee
+- Task 2 commit: 8ff897f
 
 ---
 *STATE.md initialized: 2026-03-22*

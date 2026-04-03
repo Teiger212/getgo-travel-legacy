@@ -16,7 +16,8 @@ test.describe("Locale-aware 404 page", () => {
     await expect(heading).toBeVisible()
     // The heading should NOT be English
     await expect(heading).not.toContainText("Drifted Off Course")
-    await expect(heading).toContainText("Trang Không Tìm Thấy")
+    // Phase 19 rewrote Vietnamese translations — heading is now more natural
+    await expect(heading).toContainText("Bạn đã đi lạc đường rồi")
   })
 
   test("renders Korean 404 for /ko/nonexistent-page", async ({ page }) => {

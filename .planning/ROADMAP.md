@@ -916,7 +916,7 @@ Plans:
 
 **Scope:** Expand Playwright test suite with comprehensive coverage across all pages and key user flows.
 **Requirements covered:** _(quality — no existing v1 requirement)_
-**Status:** Not Started
+**Status:** In Progress (1/2 plans complete)
 
 **Coverage targets:**
 - Hero: animation renders, CTA links, quick-link buttons, search stub present
@@ -931,7 +931,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 20-01-PLAN.md — Config + i18n locale tests + BookingStub functional tests
+- [x] 20-01-PLAN.md — Config + i18n locale tests + BookingStub functional tests (`5652874`, `aca077d`)
 - [ ] 20-02-PLAN.md — Mobile viewport tests + visual regression baselines + CI E2E re-enable
 
 ---

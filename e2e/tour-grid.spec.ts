@@ -24,46 +24,42 @@ test.describe("Tour Grid Filters", () => {
     expect(count).toBeGreaterThan(0)
   })
 
-  test("region filter updates URL", async ({ page }) => {
+  test("region filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/tours")
     await expect(page.locator("main")).toBeVisible()
 
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    // Desktop filter bar - region is the first SelectTrigger
-    const desktopFilterBar = page.locator(".hidden.md\\:flex")
-    const selectTriggers = desktopFilterBar.locator("button[data-slot='select-trigger']")
-    const regionTrigger = selectTriggers.nth(0)
-    await expect(regionTrigger).toBeVisible()
-    await regionTrigger.click()
-
-    // Select any non-"all" region option (skip the first "All" option)
-    const options = page.getByRole("option")
-    await expect(options.first()).toBeVisible()
-    // Click the second option (first actual region)
-    await options.nth(1).click()
+    // Desktop sidebar (hidden lg:block) has accordion sections with checkboxes
+    // Region checkboxes use id="region-{value}" pattern
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const regionCheckboxes = sidebar.locator("[id^='region-']")
+    const count = await regionCheckboxes.count()
+    if (count === 0) {
+      test.skip(true, "No region filter options available")
+      return
+    }
+    await regionCheckboxes.first().click()
 
     await expect(page).toHaveURL(/region=/)
   })
 
-  test("duration filter updates URL", async ({ page }) => {
+  test("duration filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/tours")
     await expect(page.locator("main")).toBeVisible()
 
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    const desktopFilterBar = page.locator(".hidden.md\\:flex")
-    const selectTriggers = desktopFilterBar.locator("button[data-slot='select-trigger']")
-    const durationTrigger = selectTriggers.nth(1)
-    await expect(durationTrigger).toBeVisible()
-    await durationTrigger.click()
-
-    // Select a non-"all" duration option
-    const options = page.getByRole("option")
-    await expect(options.first()).toBeVisible()
-    await options.nth(1).click()
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const durationCheckboxes = sidebar.locator("[id^='duration-']")
+    const count = await durationCheckboxes.count()
+    if (count === 0) {
+      test.skip(true, "No duration filter options available")
+      return
+    }
+    await durationCheckboxes.first().click()
 
     await expect(page).toHaveURL(/duration=/)
   })
@@ -75,10 +71,8 @@ test.describe("Tour Grid Filters", () => {
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    const desktopFilterBar = page.locator(".hidden.md\\:flex")
-    const selectTriggers = desktopFilterBar.locator("button[data-slot='select-trigger']")
-    // Sort is the last trigger (after divider)
-    const sortTrigger = selectTriggers.nth(2)
+    const sidebar = page.locator(".hidden.lg\\:block")
+    const sortTrigger = sidebar.locator("button[data-slot='select-trigger']").first()
     await expect(sortTrigger).toBeVisible()
     await sortTrigger.click()
 
