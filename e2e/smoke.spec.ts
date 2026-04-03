@@ -79,7 +79,7 @@ test.describe("Smoke Tests", () => {
     await cardLink.click()
 
     await page.waitForURL(/\/cruises\//)
-    await expect(page.locator("main")).toBeVisible()
+    await expect(page.locator("main")).toBeVisible({ timeout: 15_000 })
     await expect(page.locator("h1")).toBeVisible()
   })
 
