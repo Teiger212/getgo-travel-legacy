@@ -165,6 +165,29 @@ export default defineType({
         }),
       ],
     }),
+    defineField({
+      name: "ratingValue",
+      title: "Rating Value",
+      type: "number",
+      description:
+        "Average rating (e.g. 5.0). From TripAdvisor or Google Reviews. Leave empty to hide rating from search results.",
+      validation: (Rule) => Rule.min(1).max(5).precision(1),
+    }),
+    defineField({
+      name: "ratingCount",
+      title: "Rating Count",
+      type: "number",
+      description: "Total number of ratings/reviews. Update when new reviews come in.",
+      validation: (Rule) => Rule.min(0).integer(),
+    }),
+    defineField({
+      name: "bestRating",
+      title: "Best Rating",
+      type: "number",
+      description: "Maximum possible rating. Usually 5.",
+      initialValue: 5,
+      validation: (Rule) => Rule.min(1).max(10).integer(),
+    }),
   ],
   preview: {
     select: {

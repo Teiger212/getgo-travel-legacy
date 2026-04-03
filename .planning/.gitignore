@@ -1,0 +1,20 @@
+# Intermediate GSD artifacts — kept on disk for active work, excluded from git
+*-RESEARCH.md
+*-PLAN.md
+*-DISCUSSION-LOG.md
+*-VALIDATION.md
+*-UI-SPEC.md
+*-REVIEWS.md
+*-SCOPE-RESEARCH.md
+*-SUMMARY.md
+DESIGN-BRIEF.md
+*-CONTEXT-DRAFT.md
+*-DECISIONS.md
+*-DESIGN-REVIEW.md
+*-IMPECCABLE-AUDIT.md
+*-AGENT-AUDIT.md
+*-UI-REVIEW.md
+*-UAT.md
+*-RESEARCH-*.md
+audit-findings*.md
+config.json

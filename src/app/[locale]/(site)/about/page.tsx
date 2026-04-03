@@ -68,7 +68,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     >
       <JsonLdScript
         data={buildJsonLdGraph(
-          generateOrganizationJsonLd(),
+          generateOrganizationJsonLd({
+            socialLinks:
+              settings?.socialLinks?.filter((l): l is typeof l & { url: string } => !!l.url) ??
+              undefined,
+            locale,
+            ratingValue: settings?.ratingValue,
+            ratingCount: settings?.ratingCount,
+            bestRating: settings?.bestRating,
+          }),
           ...(team ? generatePersonJsonLd(team.map((m) => ({ name: m.name, role: m.role }))) : []),
         )}
         scriptKey="graph"

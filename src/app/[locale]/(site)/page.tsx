@@ -96,6 +96,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               siteSettings?.socialLinks?.filter((l): l is typeof l & { url: string } => !!l.url) ??
               undefined,
             locale,
+            ratingValue: siteSettings?.ratingValue,
+            ratingCount: siteSettings?.ratingCount,
+            bestRating: siteSettings?.bestRating,
           }),
           generateWebSiteJsonLd(locale),
         )}

@@ -160,6 +160,17 @@ export default async function ContactPage({
     </div>
   )
 
+  const aggregateRatingProp =
+    settings?.ratingValue && settings?.ratingCount
+      ? {
+          aggregateRating: {
+            ratingValue: settings.ratingValue,
+            ratingCount: settings.ratingCount,
+            bestRating: settings.bestRating ?? 5,
+          },
+        }
+      : {}
+
   return (
     <>
       <LocalBusinessJsonLd
@@ -180,7 +191,7 @@ export default async function ContactPage({
           closes: "22:00",
         }}
         priceRange="$$"
-        aggregateRating={{ ratingValue: 5.0, ratingCount: 500, bestRating: 5 }}
+        {...aggregateRatingProp}
       />
       <ListingPageLayout
         title={t("pageTitle")}
