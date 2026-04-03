@@ -1,5 +1,5 @@
 import { SiWhatsapp, SiZalo } from "@icons-pack/react-simple-icons"
-import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
@@ -8,6 +8,7 @@ import { ContactForm } from "@/app/[locale]/(site)/contact/contact-form"
 import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Skeleton } from "@/components/ui/skeleton"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -137,6 +138,27 @@ export default async function ContactPage({
     channelZalo: `https://zalo.me/${phoneDigits}`,
   }
 
+  const ChannelSection = (
+    <div>
+      <p className="text-base font-medium text-foreground">{t("preferToChat")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
+      <div className="mt-4 flex items-start justify-between [&_svg]:size-5">
+        {CHANNEL_ICONS.map(({ Icon, labelKey }) => (
+          <a
+            key={labelKey}
+            href={channelHrefs[labelKey]}
+            className="flex flex-col items-center gap-1 transition-transform hover:-translate-y-0.5"
+          >
+            <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
+              <Icon />
+            </span>
+            <span className="text-xs text-muted-foreground">{t(labelKey)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+
   return (
     <>
       <LocalBusinessJsonLd
@@ -165,6 +187,9 @@ export default async function ContactPage({
         breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
         locale={locale}
       >
+        {/* Mobile-only channels strip — appears above the form */}
+        <div className="mb-8 block lg:hidden">{ChannelSection}</div>
+
         <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Contact Form */}
           <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
@@ -183,51 +208,62 @@ export default async function ContactPage({
                     checkin={(sp.checkin as string) ?? null}
                   />
                 </Suspense>
-                <p className="text-xs text-muted-foreground mt-6">{t("privacyNote")}</p>
+                <p className="mt-6 text-xs text-muted-foreground">{t("privacyNote")}</p>
               </CardContent>
             </Card>
           </FadeIn>
 
           {/* Contact Info Sidebar */}
-          <FadeIn direction="left" delay={0.2} className="space-y-6">
-            {/* Quick contact channels — first thing travelers see */}
-            <Card>
-              <CardContent className="pt-6">
-                <p className="text-base font-medium text-foreground">{t("preferToChat")}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{t("preferToChatDescription")}</p>
-                <div className="mt-4 flex items-start justify-between [&_svg]:size-5">
-                  {CHANNEL_ICONS.map(({ Icon, labelKey }) => (
-                    <a
-                      key={labelKey}
-                      href={channelHrefs[labelKey]}
-                      className="flex flex-col items-center gap-1 transition-transform hover:-translate-y-0.5"
-                    >
-                      <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/20">
-                        <Icon />
-                      </span>
-                      <span className="text-xs text-muted-foreground">{t(labelKey)}</span>
-                    </a>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+          <FadeIn direction="left" delay={0.2} className="flex flex-col gap-6">
+            {/* Quick contact channels — desktop only (mobile shown above) */}
+            <div className="hidden lg:block">{ChannelSection}</div>
 
-            {/* Office details */}
-            <div className="space-y-4">
-              {contactDetails.map((item) => (
-                <div key={item.label} className="flex min-h-11 items-start gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <item.icon className="size-5 text-primary" />
+            {/* Office details: collapsible on mobile, always visible on desktop */}
+            <div>
+              {/* Mobile: collapsible */}
+              <div className="block lg:hidden">
+                <Collapsible>
+                  <CollapsibleTrigger className="flex w-full items-center justify-between py-2">
+                    <span className="text-sm font-medium text-foreground">
+                      {t("officeDetails")}
+                    </span>
+                    <ChevronDown className="size-4 text-muted-foreground" />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent>
+                    <div className="mt-2 space-y-4">
+                      {contactDetails.map((item) => (
+                        <div key={item.label} className="flex min-h-11 items-start gap-3">
+                          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                            <item.icon className="size-5 text-primary" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-foreground">{item.label}</p>
+                            <p className="text-sm text-muted-foreground">{item.value}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CollapsibleContent>
+                </Collapsible>
+              </div>
+
+              {/* Desktop: always visible */}
+              <div className="hidden lg:block lg:space-y-4">
+                {contactDetails.map((item) => (
+                  <div key={item.label} className="flex min-h-11 items-start gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <item.icon className="size-5 text-primary" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground">{item.label}</p>
+                      <p className="text-sm text-muted-foreground">{item.value}</p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground">{item.label}</p>
-                    <p className="text-sm text-muted-foreground">{item.value}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            {/* Google Maps Embed */}
+            {/* Google Maps Embed — always visible */}
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
               <div className="absolute inset-0 flex items-center justify-center">
                 <MapPin className="size-5 animate-pulse text-muted-foreground" />

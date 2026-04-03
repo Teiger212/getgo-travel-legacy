@@ -306,7 +306,8 @@
     "channelEmail": "Email",
     "channelCall": "Call",
     "channelWhatsApp": "WhatsApp",
-    "channelZalo": "Zalo"
+    "channelZalo": "Zalo",
+    "officeDetails": "Office Details"
   },
   "footer": {
     "company": "Company",
