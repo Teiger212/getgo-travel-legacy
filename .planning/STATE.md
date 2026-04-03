@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 15 UI-SPEC approved
-last_updated: "2026-04-03T08:02:29.619Z"
+stopped_at: "Phase 15 Plan 02 — checkpoint:human-verify Task 2"
+last_updated: "2026-04-03T08:11:36.862Z"
 progress:
   total_phases: 26
-  completed_phases: 13
+  completed_phases: 14
   total_plans: 42
-  completed_plans: 40
+  completed_plans: 42
 ---
 
 # STATE.md — GetGo Travel
@@ -17,14 +17,14 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 15 UI-SPEC approved
+**Stopped at:** Phase 15 Plan 02 — checkpoint:human-verify Task 2
 
 ---
 
 ## Current Position
 
-Phase: 15
-Plan: Not started
+Phase: 15 (page-polish-contact) — EXECUTING
+Plan: 2 of 2
 Next up: Visual QA approval for Phase 14
 
 ## Phase Status
@@ -431,6 +431,21 @@ Next up: Visual QA approval for Phase 14
 - Task 1 commit: 2c90373
 - Task 2 commit: 6cc8543
 - Task 3 (checkpoint:human-verify) pending visual QA approval
+
+**2026-04-03 — Phase 15 Plan 02 execution (Task 1 complete)**
+
+- Scaffolded Collapsible component manually from radix-ui (shadcn CLI fails in pnpm workspace worktree)
+- Added officeDetails i18n key to all 5 locale files
+- Channel buttons (Email, Call, WhatsApp, Zalo) now appear above the form on mobile (block lg:hidden)
+- Sidebar channels desktop-only (hidden lg:block) via duplicate-render pattern
+- Sidebar Card wrapper removed — channels as bare div
+- Office details collapsible on mobile (Collapsible), always visible on desktop
+- Google Maps embed always visible (outside Collapsible)
+- Sidebar FadeIn: space-y-6 -> flex flex-col gap-6 (D-08 pattern)
+- Decision: Duplicate-render pattern for channels (not CSS order) — simpler, DOM order matches visual
+- Decision: Collapsible manually scaffolded from radix-ui (shadcn CLI pnpm workspace issue)
+- Task 1 commit: 62821be
+- Task 2 (checkpoint:human-verify) pending visual QA approval
 
 ---
 *STATE.md initialized: 2026-03-22*

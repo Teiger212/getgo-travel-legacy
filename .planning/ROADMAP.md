@@ -29,7 +29,7 @@
 | 12 | Page Polish: Explore | _(visual/UX/code quality)_ | Complete |
 | 13 | Page Polish: Blog | _(visual/UX/code quality)_ | Complete |
 | 14 | Page Polish: About | Complete    | 2026-04-03 |
-| 15 | Page Polish: Contact | _(visual/UX/code quality)_ | Complete |
+| 15 | 2/2 | Complete   | 2026-04-03 |
 | 16 | Cross-Site Design Verification | _(coherence check)_ | Not Started |
 | 17 | Conversational Search | _(new feature)_ | Not Started |
 | 18 | Contact Page Functional Fixes | _(stubs, fake data)_ | Mostly Done |
@@ -830,7 +830,7 @@ Plans:
 - Photography/imagery quality consistent
 - i18n: all 5 locales spot-checked for layout breakage
 
-**Plans:** 1 plan — single cross-site verification sweep
+**Plans:** 2/2 plans complete
 
 ---
 
