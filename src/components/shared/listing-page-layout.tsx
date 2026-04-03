@@ -31,7 +31,7 @@ export function ListingPageLayout({
         {(() => {
           const heading = (
             <FadeIn direction="up" className="max-w-3xl">
-              <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+              <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
                 {title}
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:mt-6">
