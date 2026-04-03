@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 status: unknown
 stopped_at: Phase 18 context gathered
-last_updated: "2026-04-03T13:04:31.623Z"
+last_updated: "2026-04-03T13:38:38.896Z"
 progress:
   total_phases: 26
-  completed_phases: 14
-  total_plans: 42
-  completed_plans: 42
+  completed_phases: 0
+  total_plans: 1
+  completed_plans: 0
 ---
 
 # STATE.md — GetGo Travel
@@ -23,8 +23,8 @@ progress:
 
 ## Current Position
 
-Phase: 16
-Plan: Not started
+Phase: 18 (contact-page-functional-fixes) — EXECUTING
+Plan: 1 of 1
 Next up: Visual QA approval for Phase 14
 
 ## Phase Status
@@ -446,6 +446,26 @@ Next up: Visual QA approval for Phase 14
 - Decision: Collapsible manually scaffolded from radix-ui (shadcn CLI pnpm workspace issue)
 - Task 1 commit: 62821be
 - Task 2 (checkpoint:human-verify) pending visual QA approval
+
+**2026-04-03 — Phase 18 Plan 01 execution**
+
+- Added ratingValue, ratingCount, bestRating fields to siteSettings Sanity schema
+- Added rating fields to SITE_SETTINGS_QUERY GROQ projection; ran typegen
+- Footer fallbackSocialLinks: replaced bare domains with real Facebook + TripAdvisor URLs
+- Footer: path-aware bare domain filter before social links .map() — profile URLs pass, bare domains blocked
+- Updated TRIPADVISOR_URL in structured-data.ts to real URL (d34034868, Getgo_Travel)
+- generateOrganizationJsonLd: extended signature with ratingValue/ratingCount/bestRating params
+- Removed hardcoded aggregateRating 5.0/500 — conditional spread, omitted when CMS fields null
+- isRealUrl filter uses path segment check (not just hostname) for known social platforms
+- Contact page: aggregateRating prop now CMS-driven (spread from settings.ratingValue/ratingCount)
+- About page: generateOrganizationJsonLd now passes socialLinks + locale + rating from settings
+- Homepage: generateOrganizationJsonLd now passes rating fields from siteSettings
+- Unit tests: updated TripAdvisor URL, added 3 new tests (bare domain filter, conditional rating)
+- Decision: Path-aware bare domain detection — hostname alone blocks profile URLs like facebook.com/GetGoTravel/
+- Decision: aggregateRating omitted when null — fabricated ratings erode trust positioning
+- Task 1 commit: 7358cb5
+- Task 2 commit: aade11c
+- Phase 18 Plan 01 complete (1/1 plans done)
 
 ---
 *STATE.md initialized: 2026-03-22*
