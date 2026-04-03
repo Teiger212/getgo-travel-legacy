@@ -1,7 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { CheckCircle2, Loader2 } from "lucide-react"
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState, useTransition } from "react"
 import { useForm } from "react-hook-form"
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { cn } from "@/lib/utils"
 import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 
 interface ContactFormProps {
@@ -43,9 +44,12 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    mode: "onBlur",
+    reValidateMode: "onChange",
     defaultValues: {
       product: product ?? undefined,
       type: type ?? undefined,
@@ -60,6 +64,8 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
       if (result.success) {
         setIsSubmitted(true)
         reset()
+      } else if (result.error === "invalid_email") {
+        setError("email", { message: t("invalidEmailDomain") })
       } else {
         setSubmitError(true)
       }
@@ -118,8 +124,14 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
       )}
 
       {submitError && (
-        <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4">
-          <p className="text-sm text-destructive">{t("messageSentError")}</p>
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-lg border border-destructive/20 bg-destructive/5 p-4"
+        >
+          <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
+          <div className="flex-1">
+            <p className="text-sm text-destructive">{t("messageSentError")}</p>
+          </div>
         </div>
       )}
 
@@ -130,6 +142,7 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
             id="name"
             placeholder={t("namePlaceholder")}
             autoComplete="name"
+            className={cn(errors.name && "border-destructive focus-visible:ring-destructive")}
             {...register("name")}
           />
           {errors.name && <p className="text-destructive text-sm mt-1">{errors.name.message}</p>}
@@ -141,6 +154,7 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
             type="email"
             placeholder={t("emailPlaceholder")}
             autoComplete="email"
+            className={cn(errors.email && "border-destructive focus-visible:ring-destructive")}
             {...register("email")}
           />
           {errors.email && <p className="text-destructive text-sm mt-1">{errors.email.message}</p>}
@@ -165,7 +179,7 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
         <Textarea
           id="message"
           placeholder={t("messagePlaceholder")}
-          className="min-h-32"
+          className={cn("min-h-32", errors.message && "border-destructive focus-visible:ring-destructive")}
           {...register("message")}
         />
         {errors.message && (
