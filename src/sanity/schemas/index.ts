@@ -4,6 +4,7 @@ import blogPost from "./blog-post"
 import blogPostTranslation from "./blog-post-translation"
 import cruise from "./cruise"
 import cruiseTranslation from "./cruise-translation"
+import externalReview from "./external-review"
 import siteSettings from "./site-settings"
 import teamMember from "./team-member"
 import teamMemberTranslation from "./team-member-translation"
@@ -22,6 +23,7 @@ export const schemaTypes = [
   teamMemberTranslation,
   testimonial,
   testimonialTranslation,
+  externalReview,
   siteSettings,
   blockContent,
   tour,
