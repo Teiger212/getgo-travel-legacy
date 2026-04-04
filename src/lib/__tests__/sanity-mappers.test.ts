@@ -1,9 +1,14 @@
-import { describe, expect, it } from "vitest"
-import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
+import { describe, expect, it, vi } from "vitest"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
-// In test env, isSanityConfigured is false (no SANITY_PROJECT_ID),
-// so imageUrl always falls back to the placeholder path.
+// Mock isSanityConfigured as false so image URLs fall back to placeholders
+vi.mock("@/sanity/lib/client", () => ({
+  isSanityConfigured: false,
+  client: null,
+}))
+
+// Must import after vi.mock
+const { mapCruiseToCard, mapTourToCard } = await import("@/lib/sanity-mappers")
 
 const baseCruise = {
   _id: "cruise-1",
