@@ -14,8 +14,8 @@ import {
   generateWebSiteJsonLd,
 } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { FEATURED_TESTIMONIALS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
-import type { SanitySiteSettings, SanityTestimonial } from "@/sanity/types"
+import { FEATURED_EXTERNAL_REVIEWS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
+import type { SanityExternalReview, SanitySiteSettings } from "@/sanity/types"
 
 export async function generateMetadata({
   params,
@@ -63,11 +63,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [sanityTestimonials, siteSettings] = await Promise.all([
-    sanityFetch<SanityTestimonial[]>({
-      query: FEATURED_TESTIMONIALS_QUERY,
-      params: { language: locale },
-      tags: ["testimonial"],
+  const [externalReviews, siteSettings] = await Promise.all([
+    sanityFetch<SanityExternalReview[]>({
+      query: FEATURED_EXTERNAL_REVIEWS_QUERY,
+      tags: ["externalReview"],
     }),
     sanityFetch<SanitySiteSettings | null>({
       query: SITE_SETTINGS_QUERY,
@@ -76,7 +75,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     }),
   ])
 
-  const testimonials = sanityTestimonials ?? []
+  const reviews = externalReviews ?? []
   const usps = siteSettings?.usps ?? []
   const stats = siteSettings?.stats ?? []
 
@@ -126,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
         <WhyChooseSection usps={usps} stats={stats} />
-        <TestimonialsSection testimonials={testimonials} />
+        <TestimonialsSection reviews={reviews} />
         <HomeCta />
       </div>
     </main>
