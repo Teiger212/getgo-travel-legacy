@@ -38,7 +38,7 @@
 | 21 | CI/CD Research + Improvement | Complete    | 2026-04-03 |
 | 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
 | 23 | Cruise + Cabin Type Booking | _(booking flow, cabin selection, payments)_ | Not Started |
-| 24 | Content Cleanup: Markdown Artifacts | _(strip **bold**, fix formatting in CMS content)_ | Not Started |
+| 24 | 0/2 | Planned    |  |
 | 25 | Payment Processing: 2C2P Integration | _(international card deposits for cruise/tour bookings)_ | Not Started |
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
@@ -986,7 +986,7 @@ Plans:
 **Goal:** Strip all markdown syntax from plain text fields in English cruise translations via a one-time Sanity batch migration script.
 **Requirements covered:** _(content quality — no existing v1 requirement)_
 **Status:** Planning Complete
-**Plans:** 1 plan
+**Plans:** 0/2 plans executed
 
 Plans:
 - [ ] 24-01-PLAN.md — TDD stripMarkdown function + Sanity batch migration script with dry-run/confirm modes
