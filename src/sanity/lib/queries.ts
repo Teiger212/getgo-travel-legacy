@@ -270,5 +270,5 @@ export const SITE_SETTINGS_QUERY = defineQuery(`coalesce(
   heroHeadline, heroSubheadline, heroImage, "heroLqip": heroImage.asset->metadata.lqip,
   ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,
   stats, usps,
-  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks
+  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating
 }`)

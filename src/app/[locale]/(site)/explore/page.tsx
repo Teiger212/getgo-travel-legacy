@@ -100,7 +100,10 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
 
       {/* Featured Products — tinted band wrapping both sections (D-07, D-09) */}
       {(featuredCruises.length > 0 || featuredTours.length > 0) && (
-        <div className="mt-16 rounded-2xl bg-warm-sand/20 px-6 py-12 sm:mt-20 sm:px-8 sm:py-16">
+        <section
+          aria-label="Featured products"
+          className="mt-16 rounded-2xl bg-warm-sand/20 px-6 py-12 sm:mt-20 sm:px-8 sm:py-16"
+        >
           {/* Featured Cruises */}
           {featuredCruises.length > 0 && (
             <section>
@@ -160,7 +163,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
               </div>
             </section>
           )}
-        </div>
+        </section>
       )}
 
       {/* CTA */}

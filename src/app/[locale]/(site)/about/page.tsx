@@ -68,7 +68,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     >
       <JsonLdScript
         data={buildJsonLdGraph(
-          generateOrganizationJsonLd(),
+          generateOrganizationJsonLd({
+            socialLinks:
+              settings?.socialLinks?.filter((l): l is typeof l & { url: string } => !!l.url) ??
+              undefined,
+            locale,
+            ratingValue: settings?.ratingValue,
+            ratingCount: settings?.ratingCount,
+            bestRating: settings?.bestRating,
+          }),
           ...(team ? generatePersonJsonLd(team.map((m) => ({ name: m.name, role: m.role }))) : []),
         )}
         scriptKey="graph"
@@ -76,7 +84,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <div className="mt-16 flex flex-col gap-16 sm:gap-24">
         {/* Story */}
-        <section className="bg-neutral-50 -mx-4 px-4 py-12 sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8">
+        <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
               <FadeIn direction="right">

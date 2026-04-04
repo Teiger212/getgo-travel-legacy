@@ -65,7 +65,7 @@ jobs:
           fail_ci_if_error: false
 
   build-and-e2e:
-    name: Build
+    name: Build + Size + E2E
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
     steps:
@@ -80,30 +80,21 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .next/cache
-          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**') }}
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('next.config.ts') }}
           restore-keys: |
             nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
             nextjs-${{ runner.os }}-
       - run: pnpm run build
-      # TODO: Re-enable E2E tests when test suite is stable
-      # - name: Cache Playwright browsers
-      #   id: playwright-cache
-      #   uses: actions/cache@v5
-      #   with:
-      #     path: ~/.cache/ms-playwright
-      #     key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-      # - name: Install Playwright browsers
-      #   if: steps.playwright-cache.outputs.cache-hit != 'true'
-      #   run: pnpm exec playwright install --with-deps chromium
-      # - name: Install Playwright system deps
-      #   if: steps.playwright-cache.outputs.cache-hit == 'true'
-      #   run: pnpm exec playwright install-deps chromium
-      # - name: Run Playwright tests
-      #   run: pnpm exec playwright test
-      # - name: Upload test results
-      #   if: failure()
-      #   uses: actions/upload-artifact@v5
-      #   with:
-      #     name: playwright-report
-      #     path: playwright-report/
-      #     retention-days: 7
+      - name: Check bundle size
+        run: pnpm run size
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run Playwright tests
+        run: pnpm exec playwright test
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

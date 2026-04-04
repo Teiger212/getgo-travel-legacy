@@ -12,14 +12,20 @@ import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { useFilterState } from "@/hooks/use-filter-state"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import { getBestForLabels } from "@/lib/best-for-labels"
+import {
+  matchTourBestFor,
+  matchTourDuration,
+  matchTourPrice,
+  matchTourRegion,
+  sortTours,
+  type TourSortOption,
+} from "@/lib/tour-filter-helpers"
 
 export interface TourCardData extends ProductCardData {
   durationDays: number
   regions?: string[]
   highlights?: string[]
 }
-
-type SortOption = "price-asc" | "price-desc" | "rating" | "duration" | "name"
 
 const REGIONS = [
   "halong",
@@ -35,30 +41,9 @@ const REGIONS = [
   "mekong",
 ] as const
 
-function matchTourDuration(selected: string[], durationDays: number): boolean {
-  if (selected.length === 0) return true
-  return selected.some((f) => {
-    if (f === "day") return durationDays <= 1
-    if (f === "short") return durationDays >= 2 && durationDays <= 7
-    if (f === "medium") return durationDays >= 8 && durationDays <= 14
-    if (f === "long") return durationDays >= 15
-    return false
-  })
-}
-
-function matchTourPrice(selected: string[], price: number): boolean {
-  if (selected.length === 0) return true
-  return selected.some((f) => {
-    if (f === "under100") return price < 100
-    if (f === "100to300") return price >= 100 && price <= 300
-    if (f === "300plus") return price > 300
-    return false
-  })
-}
-
 function useFilteredTours(tours: TourCardData[]) {
   const searchParams = useSearchParams()
-  const sort = (searchParams.get("sort") as SortOption) ?? "rating"
+  const sort = (searchParams.get("sort") as TourSortOption) ?? "rating"
 
   const splitParam = (key: string) => {
     const v = searchParams.get(key) ?? ""
@@ -71,27 +56,16 @@ function useFilteredTours(tours: TourCardData[]) {
   const selRegion = splitParam("region")
 
   return useMemo(() => {
-    let filtered = tours.filter((t) => {
-      if (!matchTourDuration(selDuration, t.durationDays)) return false
-      if (!matchTourPrice(selPrice, t.price)) return false
-      if (
-        selBestFor.length > 0 &&
-        (!t.bestFor || !selBestFor.some((tag) => t.bestFor?.includes(tag)))
-      )
-        return false
-      if (selRegion.length > 0 && (!t.regions || !selRegion.some((r) => t.regions?.includes(r))))
-        return false
-      return true
-    })
-
-    filtered = [...filtered].sort((a, b) => {
-      if (sort === "price-asc") return a.price - b.price
-      if (sort === "price-desc") return b.price - a.price
-      if (sort === "rating") return (b.rating ?? 0) - (a.rating ?? 0)
-      if (sort === "duration") return a.durationDays - b.durationDays
-      if (sort === "name") return a.name.localeCompare(b.name)
-      return 0
-    })
+    const filtered = sortTours(
+      tours.filter((t) => {
+        if (!matchTourDuration(selDuration, t.durationDays)) return false
+        if (!matchTourPrice(selPrice, t.price)) return false
+        if (!matchTourBestFor(selBestFor, t.bestFor)) return false
+        if (!matchTourRegion(selRegion, t.regions)) return false
+        return true
+      }),
+      sort,
+    )
 
     return { filtered }
   }, [tours, sort, selDuration, selPrice, selBestFor, selRegion])
