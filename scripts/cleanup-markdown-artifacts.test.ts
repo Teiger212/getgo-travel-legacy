@@ -18,16 +18,12 @@ describe("stripMarkdown", () => {
     expect(stripMarkdown("- Item one\n- Item two")).toBe("Item one\nItem two")
   })
 
-  it("removes italic markers", () => {
-    expect(stripMarkdown("*italic*")).toBe("italic")
-  })
-
   it("removes code fences", () => {
     expect(stripMarkdown("text\n```code```\nmore")).toBe("text\nmore")
   })
 
   it("handles mixed artifacts", () => {
-    expect(stripMarkdown("**Bold** [link](url) and - list")).toBe("Bold link and list")
+    expect(stripMarkdown("**Bold** [link](url) and - list")).toBe("Bold link and - list")
   })
 
   it("leaves already-clean text unchanged", () => {
@@ -49,8 +45,22 @@ describe("stripMarkdown", () => {
     expect(stripMarkdown("# Title\n\nContent")).toBe("Title\n\nContent")
   })
 
-  it("removes italic with underscore", () => {
-    expect(stripMarkdown("_italic_")).toBe("italic")
+  it("preserves mid-sentence dashes in prose", () => {
+    expect(stripMarkdown("5-star service - all meals included")).toBe("5-star service - all meals included")
+  })
+
+  it("preserves underscores inside words", () => {
+    expect(stripMarkdown("check_in and check_out times")).toBe("check_in and check_out times")
+  })
+
+  it("preserves bare brackets (not markdown links)", () => {
+    expect(stripMarkdown("Price [USD] per person")).toBe("Price [USD] per person")
+  })
+
+  it("preserves hash not at line start", () => {
+    expect(stripMarkdown("Ha Long Bay - Vietnam's #1 destination")).toBe(
+      "Ha Long Bay - Vietnam's #1 destination",
+    )
   })
 
   it("removes blockquotes", () => {

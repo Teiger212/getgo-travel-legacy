@@ -39,22 +39,16 @@ const client = createClient({ projectId, dataset, apiVersion, useCdn: false, tok
 
 export function stripMarkdown(text: string): string {
   if (!text) return text
-  // Code fences: remove whole-line fences and their surrounding newlines
+  // Code fences: remove whole-line fences, preserving the newline between surrounding content
   let cleaned = text.replace(/\n?```[\s\S]*?```\n?/g, "\n")
   // Inline code
   cleaned = cleaned.replace(/`([^`]+)`/g, "$1")
   // Links: [anchor text](url) → anchor text
   cleaned = cleaned.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-  // Bold: **text** → text (before italic to avoid consuming **)
+  // Bold: **text** → text
   cleaned = cleaned.replace(/\*\*([^*]+)\*\*/g, "$1")
-  // List prefixes (before italic — * at line start is a list, not italic)
+  // List prefixes (line-start only: "- item" or "* item")
   cleaned = cleaned.replace(/^\s*[-*]\s+/gm, "")
-  // Inline dash used as list separator mid-sentence: " - text" → " text"
-  cleaned = cleaned.replace(/\s+-\s+/g, " ")
-  // Italic: *text* → text (only after list prefixes stripped)
-  cleaned = cleaned.replace(/\*([^*\n]+)\*/g, "$1")
-  // Italic: _text_ → text
-  cleaned = cleaned.replace(/_([^_]+)_/g, "$1")
   // Headers: ## text → text (multiline)
   cleaned = cleaned.replace(/^#{1,6}\s+/gm, "")
   // Blockquotes
