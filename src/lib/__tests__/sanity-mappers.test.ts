@@ -18,7 +18,10 @@ const baseCruise = {
   badge: "Best Seller",
   bestFor: ["couples", "families"],
   highlights: ["Kayaking", "Cave exploration"],
-  mainImage: { _type: "image", asset: { _ref: "image-abc", _type: "reference" } },
+  mainImage: {
+    _type: "image",
+    asset: { _ref: "image-Tb9Ew8CXIwaY6R1kjMvI0uRR-2000x3000-jpg", _type: "reference" },
+  },
 } as unknown as SanityCruise
 
 const baseTour = {
@@ -33,7 +36,10 @@ const baseTour = {
   description: "Explore northern Vietnam in 8 days.",
   badge: "Popular",
   highlights: ["Ha Giang Loop", "Bac Ha Market"],
-  mainImage: { _type: "image", asset: { _ref: "image-xyz", _type: "reference" } },
+  mainImage: {
+    _type: "image",
+    asset: { _ref: "image-Xb2Fw9DYJxbZ7S2lkNwJ1vSS-1600x2400-jpg", _type: "reference" },
+  },
 } as unknown as SanityTour
 
 describe("mapCruiseToCard()", () => {
