@@ -469,5 +469,19 @@ Next up: Visual QA approval for Phase 14
 - Task 1 commit: 9f13c72 (ci.yml: cache key + E2E re-enable)
 - Task 2 commit: 7bc8610 (package.json: size-limit dependency + config)
 
+**2026-04-04 — Phase 24 Plan 01 execution**
+
+- Created scripts/cleanup-markdown-artifacts.ts: regex-based migration script stripping markdown artifacts from English cruiseTranslation documents
+- Exported stripMarkdown function for unit testing; 16 unit tests written and passing (vitest)
+- Extended vitest.config.ts include pattern to scripts/**/*.test.ts (deviation Rule 3 — blocking)
+- Dry-run detected 67 documents / 126 field changes from 112 English cruise translations
+- Live migration committed (Transaction: DgvVxT5yo9RmuR6IbUNKhd) — 67 documents patched
+- Post-migration idempotency check: 0 documents need re-patching
+- Decision: List prefix regex runs before italic regex (prevents * list items being consumed by italic pattern)
+- Decision: vitest.config.ts extended to scripts/**/*.test.ts for migration script unit tests
+- Decision: Code fence regex includes surrounding newlines \\n?...\\n? to prevent blank line artifacts
+- Task 1 commit: 9f8b772 (test: RED phase unit tests)
+- Task 2 commit: 2638857 (feat: implement stripMarkdown + migration script)
+
 ---
 *STATE.md initialized: 2026-03-22*
