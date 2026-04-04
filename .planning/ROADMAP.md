@@ -981,21 +981,15 @@ Plans:
 
 ## Phase 24: Content Cleanup: Markdown Artifacts
 
-**Rationale:** Many cruise and tour descriptions in Sanity contain raw markdown artifacts — `**bold**` markers, stray formatting signs — that render as literal text instead of styled content. This makes the site look unprofessional and undermines trust.
+**Rationale:** 68 English cruise translations contain raw markdown artifacts (`**bold**`, `[link](url)`, `## headers`, `- lists`) from the scrape-and-import pipeline that render as literal text on the live site.
 
-**Scope:** Audit all cruise and tour content in Sanity for markdown artifacts. Build a cleanup script to strip/convert markdown to clean Portable Text or plain text. Verify no regressions in rendered output.
+**Goal:** Strip all markdown syntax from plain text fields in English cruise translations via a one-time Sanity batch migration script.
 **Requirements covered:** _(content quality — no existing v1 requirement)_
-**Status:** Not Started
+**Status:** Planning Complete
+**Plans:** 1 plan
 
-**Research areas (TBD during discuss + research):**
-- **Scope audit**: which fields are affected? (description, highlights, inclusions, cabin descriptions)
-- **Source**: are artifacts from the original scraping/import pipeline, or manual CMS entry?
-- **Fix strategy**: Sanity migration script to strip markdown, or render-time sanitization, or both?
-- **Portable Text**: if fields are block content, convert markdown to proper PT annotations; if plain text, strip markdown entirely
-- **Verification**: before/after comparison for all affected documents
-
-**Plans:** TBD — scope during `/gsd:discuss-phase --research`
-
+Plans:
+- [ ] 24-01-PLAN.md — TDD stripMarkdown function + Sanity batch migration script with dry-run/confirm modes
 ---
 
 ## Phase 23: Cruise + Cabin Type Booking
