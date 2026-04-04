@@ -59,10 +59,7 @@ export function TripAdvisorBadge({ className }: { className?: string }) {
   )
 }
 
-export function PlatformBadge({
-  platform,
-  className,
-}: { platform: string; className?: string }) {
+export function PlatformBadge({ platform, className }: { platform: string; className?: string }) {
   if (platform === "google") return <GoogleBadge className={className} />
   if (platform === "tripadvisor") return <TripAdvisorBadge className={className} />
   return null

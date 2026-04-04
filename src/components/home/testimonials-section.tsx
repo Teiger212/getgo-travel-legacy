@@ -4,8 +4,8 @@ import { format } from "date-fns"
 import { useTranslations } from "next-intl"
 import { AnimatedStars } from "@/components/animations/animated-stars"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
-import { SectionHeader } from "@/components/shared/section-header"
 import { PlatformBadge } from "@/components/shared/platform-badge"
+import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 
 interface ExternalReview {
@@ -81,11 +81,7 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
               <StaggerItem key={review._id}>
                 <Card className="bg-background border shadow-sm">
                   <CardContent className="pt-5 pb-4">
-                    <AnimatedStars
-                      count={review.rating ?? 0}
-                      size="sm"
-                      delay={0.3 + idx * 0.2}
-                    />
+                    <AnimatedStars count={review.rating ?? 0} size="sm" delay={0.3 + idx * 0.2} />
                     <blockquote className="mt-3 text-sm leading-relaxed text-foreground">
                       &ldquo;{review.text}&rdquo;
                     </blockquote>
