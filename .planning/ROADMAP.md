@@ -36,7 +36,7 @@
 | 19 | Translation Quality | _(disable ko/zh/ja, rewrite vi)_ | Not Started |
 | 20 | E2E Test Coverage | _(comprehensive Playwright suite)_ | Not Started |
 | 21 | CI/CD Research + Improvement | _(pipeline optimization)_ | Not Started |
-| 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
+| 22 | 1/2 | In Progress|  |
 | 23 | Cruise + Cabin Type Booking | _(booking flow, cabin selection, payments)_ | Not Started |
 | 24 | Content Cleanup: Markdown Artifacts | _(strip **bold**, fix formatting in CMS content)_ | Not Started |
 
@@ -965,10 +965,10 @@ Plans:
 **Goal:** Homepage testimonials section shows real external reviews with platform attribution badges and aggregate ratings.
 **Requirements covered:** _(trust enhancement — no existing v1 requirement)_
 **Status:** Planned
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
-- [ ] 22-01-PLAN.md — Sanity backend: externalReview schema, GROQ query, types, Studio navigation
+- [x] 22-01-PLAN.md — Sanity backend: externalReview schema, GROQ query, types, Studio navigation
 - [ ] 22-02-PLAN.md — Frontend: platform badges, TestimonialsSection refactor, homepage wiring, i18n
 
 ---
