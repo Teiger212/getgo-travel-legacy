@@ -961,20 +961,15 @@ Plans:
 
 **Rationale:** The homepage testimonials are currently hardcoded fallback data ("Sarah & James from Melbourne"). Real reviews from TripAdvisor, Google, and Instagram mentions are the strongest trust signal for travelers worried about scams. Showing verified external reviews with platform badges (TripAdvisor logo, Google stars) is dramatically more convincing than anonymous quotes on your own site.
 
-**Scope:** Aggregate and display real user reviews from external platforms. Research API availability, scraping legality, and caching strategy.
+**Scope:** Manual import of TripAdvisor and Google reviews into Sanity CMS. Display on homepage with platform badges and aggregate scores.
+**Goal:** Homepage testimonials section shows real external reviews with platform attribution badges and aggregate ratings.
 **Requirements covered:** _(trust enhancement — no existing v1 requirement)_
-**Status:** Not Started
+**Status:** Planned
+**Plans:** 2 plans
 
-**Research areas (TBD during discuss + research):**
-- **TripAdvisor**: Official Content API (requires partnership), or widget embed, or periodic scrape with attribution
-- **Google Reviews**: Google Places API (Business Profile), or Google review widget
-- **Instagram**: mentions/tags via Instagram Basic Display API or oEmbed for UGC photos
-- **Aggregation strategy**: pull reviews into Sanity at build time? Edge function? Client-side widget?
-- **Display**: replace hardcoded testimonials with real reviews + platform badge, or add a dedicated "Reviews" section/page
-- **Legal**: TripAdvisor ToS on review display, Google review guidelines, Instagram embedding rights
-- **Freshness**: how often to sync? Webhook, cron, or build-time only?
-
-**Plans:** TBD — scope during `/gsd:discuss-phase --research`
+Plans:
+- [ ] 22-01-PLAN.md — Sanity backend: externalReview schema, GROQ query, types, Studio navigation
+- [ ] 22-02-PLAN.md — Frontend: platform badges, TestimonialsSection refactor, homepage wiring, i18n
 
 ---
 
