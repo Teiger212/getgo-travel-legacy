@@ -135,6 +135,11 @@ export default defineConfig({
               childType: "teamMemberTranslation",
               childRefField: "teamMember",
             }),
+            S.listItem()
+              .title("External Reviews")
+              .icon(() => "\u2B50")
+              .id("externalReview")
+              .child(S.documentTypeList("externalReview").title("External Reviews")),
             parentChildStructure(S, {
               parentType: "testimonial",
               parentTitle: "Testimonials",
