@@ -16,8 +16,8 @@ progress:
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-04-04
-**Session:** Phase 24 — Content Cleanup
-**Stopped at:** Completed 24-02-PLAN.md
+**Session:** Phase 24 — Content Cleanup + Extended Cleanup
+**Stopped at:** Completed quick task 260404-soy
 
 ---
 
@@ -355,6 +355,7 @@ Next up: Phase 24 — Content Cleanup: Markdown Artifacts
 | 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
 | 260328-qut | Merge region/destinations into regions array | 2026-03-28 | bb33086, 0a838a1 | [260328-qut](./quick/260328-qut-merge-region-destinations-into-regions-a/) |
 | 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
+| 260404-soy | Extend content cleanup: tour translations + cruise table/image/br markdown | 2026-04-04 | 113b9b1 | [260404-soy](./quick/260404-soy-extend-content-cleanup-tour-translations/) |
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 
