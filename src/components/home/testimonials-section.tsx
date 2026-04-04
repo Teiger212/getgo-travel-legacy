@@ -1,26 +1,34 @@
 "use client"
 
+import { format } from "date-fns"
 import { useTranslations } from "next-intl"
 import { AnimatedStars } from "@/components/animations/animated-stars"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { SectionHeader } from "@/components/shared/section-header"
+import { PlatformBadge } from "@/components/shared/platform-badge"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 
-interface Testimonial {
-  name?: string | null
-  text?: string | null
-  location?: string | null
-  rating?: number | null
+interface ExternalReview {
+  _id: string
+  platform: string
+  reviewerName: string | null
+  reviewerLocation: string | null
+  rating: number | null
+  text: string | null
+  reviewDate: string | null
+  platformUrl: string
 }
 
 interface TestimonialsSectionProps {
-  testimonials: Testimonial[]
+  reviews: ExternalReview[]
 }
 
-export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
+export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
   const t = useTranslations("home")
 
-  if (testimonials.length === 0) return null
+  if (reviews.length === 0) return null
+
+  const featured = reviews[0]
 
   return (
     <section>
@@ -39,38 +47,65 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   &ldquo;
                 </span>
                 <CardContent className="relative pt-8 pb-6 sm:px-10">
-                  <AnimatedStars count={testimonials[0].rating ?? 0} />
+                  <AnimatedStars count={featured.rating ?? 0} />
                   <blockquote className="mt-6 text-xl leading-relaxed font-medium text-foreground sm:text-2xl">
-                    &ldquo;{testimonials[0].text}&rdquo;
+                    &ldquo;{featured.text}&rdquo;
                   </blockquote>
                   <div className="mt-6">
-                    <p className="font-semibold text-foreground">{testimonials[0].name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonials[0].location}</p>
+                    <p className="font-semibold text-foreground">{featured.reviewerName}</p>
+                    <p className="text-sm text-muted-foreground">{featured.reviewerLocation}</p>
+                    <div className="mt-2 flex items-center gap-3">
+                      <a
+                        href={featured.platformUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-opacity hover:opacity-80"
+                      >
+                        <PlatformBadge platform={featured.platform} />
+                      </a>
+                      {featured.reviewDate && (
+                        <span className="text-xs text-muted-foreground">
+                          {format(new Date(featured.reviewDate), "MMM yyyy")}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
             </StaggerItem>
           </StaggerChildren>
 
-          {/* Supporting testimonials — stacked */}
+          {/* Supporting reviews — stacked */}
           <StaggerChildren className="flex flex-col gap-6 lg:col-span-2" staggerDelay={0.15}>
-            {testimonials.slice(1).map((testimonial, idx) => (
-              <StaggerItem key={testimonial.name}>
+            {reviews.slice(1).map((review, idx) => (
+              <StaggerItem key={review._id}>
                 <Card className="bg-background border shadow-sm">
                   <CardContent className="pt-5 pb-4">
                     <AnimatedStars
-                      count={testimonial.rating ?? 0}
+                      count={review.rating ?? 0}
                       size="sm"
                       delay={0.3 + idx * 0.2}
                     />
                     <blockquote className="mt-3 text-sm leading-relaxed text-foreground">
-                      &ldquo;{testimonial.text}&rdquo;
+                      &ldquo;{review.text}&rdquo;
                     </blockquote>
                   </CardContent>
                   <CardFooter className="pt-0">
-                    <div>
-                      <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
-                      <p className="text-xs text-muted-foreground">{testimonial.location}</p>
+                    <div className="flex items-center justify-between w-full">
+                      <div>
+                        <p className="text-sm font-semibold text-foreground">
+                          {review.reviewerName}
+                        </p>
+                        <p className="text-xs text-muted-foreground">{review.reviewerLocation}</p>
+                      </div>
+                      <a
+                        href={review.platformUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-opacity hover:opacity-80"
+                      >
+                        <PlatformBadge platform={review.platform} />
+                      </a>
                     </div>
                   </CardFooter>
                 </Card>
