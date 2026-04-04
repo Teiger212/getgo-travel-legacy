@@ -46,9 +46,7 @@ test.describe("Mobile Components", () => {
     // Post-scroll assertion: CTA should now be visible
     await expect(page.locator(".fixed.bottom-0").first()).toBeVisible({ timeout: 3000 })
     // Assert it contains a link/button (the CTA action)
-    await expect(
-      page.locator(".fixed.bottom-0 a, .fixed.bottom-0 button").first(),
-    ).toBeVisible()
+    await expect(page.locator(".fixed.bottom-0 a, .fixed.bottom-0 button").first()).toBeVisible()
   })
 
   test("hero section renders stacked layout on mobile", async ({ page }) => {

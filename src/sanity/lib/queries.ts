@@ -160,6 +160,15 @@ export const FEATURED_TESTIMONIALS_QUERY =
 }`)
 
 // ---------------------------------------------------------------------------
+// External Reviews — flat type (no translations)
+// ---------------------------------------------------------------------------
+
+export const FEATURED_EXTERNAL_REVIEWS_QUERY =
+  defineQuery(`*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {
+  _id, platform, reviewerName, reviewerLocation, rating, text, reviewDate, platformUrl
+}`)
+
+// ---------------------------------------------------------------------------
 // Tours — parent (tour) + child (tourTranslation)
 // ---------------------------------------------------------------------------
 
