@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 25 context gathered
-last_updated: "2026-04-04T01:48:33.143Z"
+stopped_at: Completed quick/260404-soy-PLAN.md
+last_updated: "2026-04-04T13:54:03.197Z"
 progress:
   total_phases: 26
-  completed_phases: 4
-  total_plans: 7
-  completed_plans: 6
+  completed_phases: 5
+  total_plans: 8
+  completed_plans: 8
 ---
 
 # STATE.md — GetGo Travel
@@ -17,7 +17,7 @@ progress:
 **Project:** GetGo Travel v1
 **Last updated:** 2026-03-31
 **Session:** Contact page polish + homepage hero
-**Stopped at:** Phase 25 context gathered
+**Stopped at:** Completed quick/260404-soy-PLAN.md
 
 ---
 
@@ -482,6 +482,18 @@ Next up: Visual QA approval for Phase 14
 - Decision: Code fence regex includes surrounding newlines \\n?...\\n? to prevent blank line artifacts
 - Task 1 commit: 9f8b772 (test: RED phase unit tests)
 - Task 2 commit: 2638857 (feat: implement stripMarkdown + migration script)
+
+**2026-04-04 — Phase 24 Plan 02 execution (gap closure)**
+
+- Removed italic stripping from stripMarkdown (*text*, _text_) — too aggressive for prose (3* hotel, star ratings)
+- Removed mid-sentence dash stripping (\s+-\s+) — corrupts travel prose like "5-star service - all meals included"
+- Fixed code fence replacement: "" → "\n" to preserve text block separation
+- Removed 2 incorrect italic test cases; fixed "mixed artifacts" expectation
+- Added 4 prose-safety regression tests: mid-sentence dashes, underscores, bare brackets, inline hash
+- All 18 tests pass
+- Decision: Italic stripping removed — single asterisks appear in legitimate travel copy, not just markdown
+- Decision: Code fence replacement "\n" preserves newline separator; \n{3,} collapse handles over-spacing
+- Task 1 commit: 1a18846
 
 ---
 *STATE.md initialized: 2026-03-22*
