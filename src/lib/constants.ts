@@ -1,4 +1,4 @@
-export const BASE_URL = "https://getgo-travel.vercel.app"
+export const BASE_URL = "https://www.lanternroute.com"
 export const TOURS_PAGE_SIZE = 24
 
 export const LOCALE_TO_BCP47: Record<string, string> = {
