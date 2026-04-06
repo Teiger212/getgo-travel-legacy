@@ -4,6 +4,7 @@ import { Menu } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
+import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { MobileNav } from "@/components/layout/mobile-nav"
 import { Button } from "@/components/ui/button"
@@ -77,9 +78,16 @@ export function Header() {
           <LanguageSwitcher />
 
           {/* Contact CTA (desktop) */}
-          <Button asChild size="sm" variant="golden-hour" className="hidden h-9 md:inline-flex">
-            <Link href="/contact">{t("contact")}</Link>
-          </Button>
+          <ContactCtaButton
+            href="/contact"
+            label={t("contact")}
+            surface="header_contact"
+            buttonProps={{
+              className: "hidden h-9 md:inline-flex",
+              size: "sm",
+              variant: "golden-hour",
+            }}
+          />
 
           {/* Mobile hamburger */}
           <Button

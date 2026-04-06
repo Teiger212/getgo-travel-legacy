@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { GoogleAnalytics } from "@/components/layout/analytics"
+import { AnalyticsProvider } from "@/components/layout/analytics-provider"
 import { routing } from "@/i18n/routing"
 import { BASE_URL } from "@/lib/constants"
 
@@ -60,6 +61,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${plusJakartaSans.variable} ${lora.variable}`}>
       <body className="min-h-screen bg-background font-sans antialiased">
         <GoogleAnalytics />
+        <AnalyticsProvider locale={locale} />
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
