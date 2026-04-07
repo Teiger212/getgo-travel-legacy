@@ -2,6 +2,7 @@ import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/r
 import { Mail, MapPin, Phone } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
+import { getBrandName } from "@/lib/brand"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
 const fallbackSocialLinks = [
@@ -72,7 +73,7 @@ export async function Footer() {
   ]
 
   const locale = await getLocale()
-  const settings = await getCachedSiteSettings(locale)
+  const [settings, brandName] = await Promise.all([getCachedSiteSettings(locale), getBrandName()])
 
   const contactEmail = settings?.contactEmail || fallbackContact.email
   const contactPhone = settings?.contactPhone || fallbackContact.phone
@@ -172,7 +173,7 @@ export async function Footer() {
         <div className="mt-12 border-t border-white/10 pt-8">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
             <p className="text-sm text-white/50">
-              &copy; {currentYear} GetGo Travel. {tc("allRightsReserved")}
+              &copy; {currentYear} {brandName}. {tc("allRightsReserved")}
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/50">
               <Link href="/privacy" className="py-1 transition-colors hover:text-white">

@@ -1,8 +1,11 @@
 "use client"
 
+import { useLocale } from "next-intl"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
+import { readAttributionState } from "@/lib/analytics/attribution"
+import { trackContactCtaClick } from "@/lib/analytics/events"
 
 interface StickyMobileCTAProps {
   price: number
@@ -11,6 +14,8 @@ interface StickyMobileCTAProps {
   ctaLabel: string
   ctaHref: string
   heroSentinelId?: string
+  inquiryType?: string
+  product?: string
 }
 
 export function StickyMobileCTA({
@@ -20,8 +25,12 @@ export function StickyMobileCTA({
   ctaLabel,
   ctaHref,
   heroSentinelId = "hero-sentinel",
+  inquiryType,
+  product,
 }: StickyMobileCTAProps) {
   const [visible, setVisible] = useState(false)
+  const locale = useLocale()
+  const pathname = usePathname()
 
   useEffect(() => {
     const sentinel = document.getElementById(heroSentinelId)
@@ -51,7 +60,22 @@ export function StickyMobileCTA({
         <span className="text-sm text-muted-foreground"> {priceNote}</span>
       </div>
       <Button size="lg" asChild className="h-11">
-        <Link href={ctaHref}>{ctaLabel}</Link>
+        <Link
+          href={ctaHref}
+          onClick={() =>
+            trackContactCtaClick({
+              attribution: readAttributionState(),
+              destinationPath: ctaHref,
+              inquiryType,
+              locale,
+              pagePath: pathname,
+              product,
+              surface: "sticky_mobile_cta",
+            })
+          }
+        >
+          {ctaLabel}
+        </Link>
       </Button>
     </div>
   )
