@@ -2,10 +2,13 @@ import { Compass } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { BASE_URL, getBrandFromHostname } from "@/lib/constants"
+
+const brandName = getBrandFromHostname(new URL(BASE_URL).hostname)
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Page Not Found | GetGo Travel",
+    title: `Page Not Found | ${brandName}`,
     description: "The page you are looking for does not exist or has been moved.",
   }
 }
