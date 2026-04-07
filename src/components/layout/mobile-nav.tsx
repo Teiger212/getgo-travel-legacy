@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sheet"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
+import { useBrandName } from "@/lib/brand-client"
 import { cn } from "@/lib/utils"
 
 interface MobileNavProps {
@@ -24,6 +25,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const t = useTranslations("nav")
   const pathname = usePathname()
   const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
+  const brandName = useBrandName()
 
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
@@ -35,12 +37,12 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
             <Link
               href="/"
               onClick={() => onOpenChange(false)}
-              aria-label="GetGo Travel — home"
+              aria-label={`${brandName} — home`}
               className="flex items-center"
             >
               <Image
                 src="/images/logo-placeholder.png"
-                alt="GetGo Travel"
+                alt={brandName}
                 width={140}
                 height={36}
                 className="h-9 w-auto object-contain"

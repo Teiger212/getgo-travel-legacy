@@ -7,6 +7,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { GoogleAnalytics } from "@/components/layout/analytics"
 import { routing } from "@/i18n/routing"
+import { getBrandName } from "@/lib/brand"
 import { BASE_URL } from "@/lib/constants"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -34,11 +35,12 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
+  const brandName = await getBrandName()
   return {
     metadataBase: new URL(BASE_URL),
     title: {
-      template: "%s | GetGo Travel",
-      default: "GetGo Travel — Vietnam Travel Agency",
+      template: `%s | ${brandName}`,
+      default: `${brandName} — Vietnam Travel Agency`,
     },
   }
 }
