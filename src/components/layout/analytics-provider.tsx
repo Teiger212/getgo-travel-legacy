@@ -1,0 +1,43 @@
+"use client"
+
+import { useSearchParams } from "next/navigation"
+import { useEffect, useRef } from "react"
+import { usePathname } from "@/i18n/navigation"
+import { captureAttributionState } from "@/lib/analytics/attribution"
+import { getPageType, trackLandingPageView } from "@/lib/analytics/events"
+
+interface AnalyticsProviderProps {
+  locale: string
+}
+
+export function AnalyticsProvider({ locale }: AnalyticsProviderProps) {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const search = searchParams.toString()
+  const lastTrackedPage = useRef<string | null>(null)
+
+  useEffect(() => {
+    const pageKey = search ? `${pathname}?${search}` : pathname
+    if (lastTrackedPage.current === pageKey) {
+      return
+    }
+
+    lastTrackedPage.current = pageKey
+
+    const attribution = captureAttributionState({
+      locale,
+      pathname,
+      referrer: document.referrer,
+      search,
+    })
+
+    trackLandingPageView({
+      attribution,
+      locale,
+      pagePath: pageKey,
+      pageType: getPageType(pathname),
+    })
+  }, [locale, pathname, search])
+
+  return null
+}

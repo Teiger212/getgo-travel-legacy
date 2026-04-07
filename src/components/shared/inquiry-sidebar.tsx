@@ -1,8 +1,7 @@
 import type { LucideIcon } from "lucide-react"
+import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { FadeIn } from "@/components/animations/fade-in"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import { PriceDisplay } from "./price-display"
 
@@ -14,6 +13,8 @@ export interface InquirySidebarProps {
   features?: Array<{ icon: LucideIcon; label: string }>
   ctaLabel: string
   ctaHref?: string
+  inquiryType?: string
+  product?: string
   footnote?: string
   className?: string
 }
@@ -26,6 +27,8 @@ export function InquirySidebar({
   features,
   ctaLabel,
   ctaHref,
+  inquiryType,
+  product,
   footnote,
   className,
 }: InquirySidebarProps) {
@@ -41,10 +44,11 @@ export function InquirySidebar({
         <CardContent className="space-y-4">
           {features && features.length > 0 && (
             <ul className="space-y-2">
-              {features.map((feature, index) => {
+              {features.map((feature) => {
                 const Icon = feature.icon
+                const featureKey = `${feature.label}-${Icon.displayName ?? Icon.name ?? "icon"}`
                 return (
-                  <li key={index} className="flex items-center gap-2">
+                  <li key={featureKey} className="flex items-center gap-2">
                     <Icon className="size-4 shrink-0 text-muted-foreground" />
                     <span className="text-sm">{feature.label}</span>
                   </li>
@@ -52,9 +56,14 @@ export function InquirySidebar({
               })}
             </ul>
           )}
-          <Button className="w-full" size="lg" asChild>
-            <Link href={ctaHref ?? "/contact"}>{ctaLabel}</Link>
-          </Button>
+          <ContactCtaButton
+            href={ctaHref ?? "/contact"}
+            label={ctaLabel}
+            surface="inquiry_sidebar"
+            inquiryType={inquiryType}
+            product={product}
+            buttonProps={{ className: "w-full", size: "lg" }}
+          />
           {footnote && <p className="text-center text-xs text-muted-foreground">{footnote}</p>}
         </CardContent>
       </Card>
