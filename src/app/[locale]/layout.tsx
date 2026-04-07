@@ -9,6 +9,7 @@ import { Suspense } from "react"
 import { GoogleAnalytics } from "@/components/layout/analytics"
 import { AnalyticsProvider } from "@/components/layout/analytics-provider"
 import { routing } from "@/i18n/routing"
+import { getBrandName } from "@/lib/brand"
 import { BASE_URL } from "@/lib/constants"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -36,11 +37,12 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
+  const brandName = await getBrandName()
   return {
     metadataBase: new URL(BASE_URL),
     title: {
-      template: "%s | GetGo Travel",
-      default: "GetGo Travel — Vietnam Travel Agency",
+      template: `%s | ${brandName}`,
+      default: `${brandName} — Vietnam Travel Agency`,
     },
   }
 }
