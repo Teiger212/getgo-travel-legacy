@@ -5,6 +5,7 @@ import { Lora, Plus_Jakarta_Sans } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
+import { Suspense } from "react"
 import { GoogleAnalytics } from "@/components/layout/analytics"
 import { AnalyticsProvider } from "@/components/layout/analytics-provider"
 import { routing } from "@/i18n/routing"
@@ -61,7 +62,9 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${plusJakartaSans.variable} ${lora.variable}`}>
       <body className="min-h-screen bg-background font-sans antialiased">
         <GoogleAnalytics />
-        <AnalyticsProvider locale={locale} />
+        <Suspense fallback={null}>
+          <AnalyticsProvider locale={locale} />
+        </Suspense>
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
