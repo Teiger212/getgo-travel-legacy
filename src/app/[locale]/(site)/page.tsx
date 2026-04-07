@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/hero/hero-section"
 import { HomeCta } from "@/components/home/home-cta"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
+import { getBrandName } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import {
@@ -24,7 +25,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations("metadata")
+  const [t, brandName] = await Promise.all([getTranslations("metadata"), getBrandName()])
   const title = t("homeTitle")
   const description = t("homeDescription")
   const canonical = locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
@@ -39,7 +40,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "GetGo Travel",
+      siteName: brandName,
       locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
@@ -78,6 +79,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const reviews = externalReviews ?? []
   const usps = siteSettings?.usps ?? []
   const stats = siteSettings?.stats ?? []
+  const brandName = await getBrandName()
 
   return (
     <main className="-mt-16">
@@ -98,8 +100,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ratingValue: siteSettings?.ratingValue,
             ratingCount: siteSettings?.ratingCount,
             bestRating: siteSettings?.bestRating,
+            brandName,
           }),
-          generateWebSiteJsonLd(locale),
+          generateWebSiteJsonLd(locale, brandName),
         )}
         scriptKey="graph"
       />

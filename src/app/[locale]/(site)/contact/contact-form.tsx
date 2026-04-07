@@ -2,14 +2,28 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
-import { useTranslations } from "next-intl"
-import { useState, useTransition } from "react"
+import { useSearchParams } from "next/navigation"
+import { useLocale, useTranslations } from "next-intl"
+import { useEffect, useRef, useState, useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { sendContactEmail } from "@/app/actions/contact"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { usePathname } from "@/i18n/navigation"
+import {
+  captureAttributionState,
+  readAttributionState,
+  serializeAttributionSnapshot,
+} from "@/lib/analytics/attribution"
+import {
+  trackContactFormStart,
+  trackContactFormSubmit,
+  trackContactFormSuccess,
+  trackContactFormView,
+  trackQualifiedLead,
+} from "@/lib/analytics/events"
 import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 import { cn } from "@/lib/utils"
 
@@ -23,10 +37,17 @@ interface ContactFormProps {
 
 export function ContactForm({ product, type, cabin, guests, checkin }: ContactFormProps) {
   const t = useTranslations("contact")
+  const locale = useLocale()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const search = searchParams.toString()
 
   const [isPending, startTransition] = useTransition()
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState(false)
+  const [submittedAt] = useState(() => Date.now())
+  const hasTrackedView = useRef(false)
+  const hasTrackedStart = useRef(false)
 
   // Build pre-filled message from booking params
   const bookingDetails = [
@@ -45,25 +66,119 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
     handleSubmit,
     reset,
     setError,
+    setValue,
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
     mode: "onBlur",
     reValidateMode: "onChange",
     defaultValues: {
+      attributionFirstTouch: "",
+      attributionLastTouch: "",
       product: product ?? undefined,
+      submittedAt,
       type: type ?? undefined,
+      website: "",
       message: defaultMessage,
     },
   })
 
+  useEffect(() => {
+    const attribution = captureAttributionState({
+      locale,
+      pathname,
+      referrer: document.referrer,
+      search,
+    })
+
+    setValue("attributionFirstTouch", serializeAttributionSnapshot(attribution.firstTouch))
+    setValue("attributionLastTouch", serializeAttributionSnapshot(attribution.lastTouch))
+
+    if (hasTrackedView.current) {
+      return
+    }
+
+    hasTrackedView.current = true
+    trackContactFormView({
+      attribution,
+      cabin: cabin ?? undefined,
+      checkin: checkin ?? undefined,
+      guests: guests ?? undefined,
+      inquiryType: type ?? undefined,
+      locale,
+      pagePath: pathname,
+      product: product ?? undefined,
+    })
+  }, [cabin, checkin, guests, locale, pathname, product, search, setValue, type])
+
+  function trackFormStartIfNeeded() {
+    if (hasTrackedStart.current) {
+      return
+    }
+
+    hasTrackedStart.current = true
+    trackContactFormStart({
+      attribution: readAttributionState(),
+      cabin: cabin ?? undefined,
+      checkin: checkin ?? undefined,
+      guests: guests ?? undefined,
+      inquiryType: type ?? undefined,
+      locale,
+      pagePath: pathname,
+      product: product ?? undefined,
+    })
+  }
+
   function onSubmit(data: ContactFormData) {
     setSubmitError(false)
+    const attribution = readAttributionState()
+    trackContactFormSubmit({
+      attribution,
+      cabin: cabin ?? undefined,
+      checkin: checkin ?? undefined,
+      guests: guests ?? undefined,
+      inquiryType: type ?? undefined,
+      locale,
+      pagePath: pathname,
+      product: product ?? undefined,
+    })
     startTransition(async () => {
       const result = await sendContactEmail(data)
       if (result.success) {
         setIsSubmitted(true)
-        reset()
+        reset({
+          attributionFirstTouch: data.attributionFirstTouch,
+          attributionLastTouch: data.attributionLastTouch,
+          message: defaultMessage,
+          product: product ?? undefined,
+          submittedAt,
+          type: type ?? undefined,
+          website: "",
+        })
+        if (result.delivered) {
+          trackContactFormSuccess({
+            attribution,
+            cabin: cabin ?? undefined,
+            checkin: checkin ?? undefined,
+            guests: guests ?? undefined,
+            inquiryType: type ?? undefined,
+            locale,
+            pagePath: pathname,
+            product: product ?? undefined,
+          })
+        }
+        if (result.qualifiedLead) {
+          trackQualifiedLead({
+            attribution,
+            cabin: cabin ?? undefined,
+            checkin: checkin ?? undefined,
+            guests: guests ?? undefined,
+            inquiryType: type ?? undefined,
+            locale,
+            pagePath: pathname,
+            product: product ?? undefined,
+          })
+        }
       } else if (result.error === "invalid_email") {
         setError("email", { message: t("invalidEmailDomain") })
       } else {
@@ -95,7 +210,12 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
   }
 
   return (
-    <form className="space-y-6" noValidate onSubmit={handleSubmit(onSubmit)}>
+    <form
+      className="space-y-6"
+      noValidate
+      onFocusCapture={trackFormStartIfNeeded}
+      onSubmit={handleSubmit(onSubmit)}
+    >
       {product && (
         <div className="bg-muted rounded-lg p-4 mb-6">
           <p className="text-sm font-medium">
@@ -191,8 +311,22 @@ export function ContactForm({ product, type, cabin, guests, checkin }: ContactFo
       </div>
 
       {/* Hidden fields for product context */}
+      <input type="hidden" {...register("attributionFirstTouch")} />
+      <input type="hidden" {...register("attributionLastTouch")} />
       <input type="hidden" {...register("product")} />
+      <input
+        type="hidden"
+        value={submittedAt}
+        {...register("submittedAt", { valueAsNumber: true })}
+      />
       <input type="hidden" {...register("type")} />
+      <div
+        className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
+        <Label htmlFor="website">Website</Label>
+        <Input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
+      </div>
 
       <Button
         type="submit"
