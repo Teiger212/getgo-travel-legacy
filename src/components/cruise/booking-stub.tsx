@@ -3,6 +3,7 @@
 import { format } from "date-fns"
 import { Calendar as CalendarIcon, Minus, Plus } from "lucide-react"
 import { useSearchParams } from "next/navigation"
+import { useLocale } from "next-intl"
 import { useCallback, useState } from "react"
 import { PriceDisplay } from "@/components/shared/price-display"
 import { Button } from "@/components/ui/button"
@@ -10,6 +11,8 @@ import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { readAttributionState } from "@/lib/analytics/attribution"
+import { trackContactCtaClick } from "@/lib/analytics/events"
 import { cn } from "@/lib/utils"
 
 interface CabinType {
@@ -42,7 +45,7 @@ interface BookingStubProps {
 
 export function BookingStub({
   cruiseName,
-  cruiseSlug: _cruiseSlug,
+  cruiseSlug,
   price,
   cabinTypes,
   labels,
@@ -50,6 +53,7 @@ export function BookingStub({
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
+  const locale = useLocale()
 
   const defaultCabin = cabinTypes[0]?.slug ?? ""
   const selectedCabin = searchParams.get("cabin") ?? defaultCabin
@@ -101,11 +105,25 @@ export function BookingStub({
     if (checkinParam) {
       contactParams.set("checkin", checkinParam)
     }
-    router.push(`/contact?${contactParams.toString()}` as never)
-  }, [cruiseName, selectedCabin, guests, checkinParam, router])
+    const destinationPath = `/contact?${contactParams.toString()}`
+    trackContactCtaClick({
+      attribution: readAttributionState(),
+      cabin: selectedCabin,
+      checkin: checkinParam,
+      destinationPath,
+      guests: String(guests),
+      inquiryType: "cruise",
+      locale,
+      pagePath: pathname,
+      product: cruiseName,
+      surface: "booking_stub",
+    })
+    router.push(destinationPath as never)
+  }, [checkinParam, cruiseName, guests, locale, pathname, router, selectedCabin])
 
   const selectedCabinData = cabinTypes.find((c) => c.slug === selectedCabin) ?? cabinTypes[0]
   const displayPrice = selectedCabinData?.price ?? price
+  const cabinInputName = `cabin-${cruiseSlug || "selection"}`
 
   return (
     <Card className="sticky top-20 hidden lg:block">
@@ -181,31 +199,35 @@ export function BookingStub({
 
         {/* Cabin Selector */}
         {cabinTypes.length > 0 && (
-          <div className="space-y-1.5">
-            <p className="text-sm font-medium text-muted-foreground">{labels.cabinType}</p>
-            <div className="space-y-2 lg:space-y-3" role="radiogroup" aria-label={labels.cabinType}>
-              {cabinTypes.map((cabin, i) => {
+          <fieldset className="space-y-1.5">
+            <legend className="text-sm font-medium text-muted-foreground">
+              {labels.cabinType}
+            </legend>
+            <div className="space-y-2 lg:space-y-3">
+              {cabinTypes.map((cabin) => {
                 const isSelected = cabin.slug === selectedCabin
+                const cabinKey = cabin.slug || cabin.name
+                const inputId = `${cabinInputName}-${cabinKey}`
                 return (
-                  <div
-                    key={`${cabin.slug || i}-${i}`}
-                    role="radio"
-                    aria-checked={isSelected}
-                    tabIndex={0}
+                  <label
+                    key={cabinKey}
+                    htmlFor={inputId}
                     className={cn(
-                      "cursor-pointer rounded-lg border p-3 transition-colors",
+                      "block cursor-pointer rounded-lg border p-3 transition-colors focus-within:ring-2 focus-within:ring-primary",
                       isSelected
                         ? "ring-2 ring-primary border-primary"
                         : "border-border hover:border-primary/50",
                     )}
-                    onClick={() => setParam("cabin", cabin.slug)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault()
-                        setParam("cabin", cabin.slug)
-                      }
-                    }}
                   >
+                    <input
+                      id={inputId}
+                      type="radio"
+                      name={cabinInputName}
+                      value={cabin.slug}
+                      checked={isSelected}
+                      onChange={() => setParam("cabin", cabin.slug)}
+                      className="sr-only"
+                    />
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold">{cabin.name}</span>
                       <span className="text-sm font-semibold">${cabin.price}</span>
@@ -213,11 +235,11 @@ export function BookingStub({
                     {cabin.size && (
                       <p className="mt-0.5 text-xs text-muted-foreground">{cabin.size}</p>
                     )}
-                  </div>
+                  </label>
                 )
               })}
             </div>
-          </div>
+          </fieldset>
         )}
 
         {/* CTA Button */}

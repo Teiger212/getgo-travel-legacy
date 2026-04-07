@@ -11,8 +11,12 @@ describe("contactSchema", () => {
     expect(result.success).toBe(true)
   })
 
-  it("accepts optional phone, product, and type when present", () => {
+  it("accepts optional phone, product, type, and attribution fields when present", () => {
     const result = contactSchema.safeParse({
+      attributionFirstTouch:
+        '{"capturedAt":"2026-04-05T12:00:00.000Z","landingPath":"/","locale":"en"}',
+      attributionLastTouch:
+        '{"capturedAt":"2026-04-05T12:05:00.000Z","landingPath":"/contact","locale":"en"}',
       name: "Jane Doe",
       email: "jane@example.com",
       message: "Hello, I would like to book a cruise.",
@@ -34,6 +38,8 @@ describe("contactSchema", () => {
       expect(result.data.phone).toBeUndefined()
       expect(result.data.product).toBeUndefined()
       expect(result.data.type).toBeUndefined()
+      expect(result.data.attributionFirstTouch).toBeUndefined()
+      expect(result.data.attributionLastTouch).toBeUndefined()
     }
   })
 

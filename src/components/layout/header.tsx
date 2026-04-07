@@ -4,6 +4,7 @@ import { Menu } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
+import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { MobileNav } from "@/components/layout/mobile-nav"
 import { Button } from "@/components/ui/button"
@@ -15,12 +16,14 @@ import {
 } from "@/components/ui/navigation-menu"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
+import { useBrandName } from "@/lib/brand-client"
 import { cn } from "@/lib/utils"
 
 export function Header() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const t = useTranslations("nav")
   const pathname = usePathname()
+  const brandName = useBrandName()
 
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
@@ -32,10 +35,10 @@ export function Header() {
     <header className="fixed top-0 right-0 left-0 z-50 h-16 bg-background shadow-sm">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" aria-label="GetGo Travel — home" className="flex items-center">
+        <Link href="/" aria-label={`${brandName} — home`} className="flex items-center">
           <Image
             src="/images/logo-placeholder.png"
-            alt="GetGo Travel"
+            alt={brandName}
             width={140}
             height={36}
             priority
@@ -77,9 +80,16 @@ export function Header() {
           <LanguageSwitcher />
 
           {/* Contact CTA (desktop) */}
-          <Button asChild size="sm" variant="golden-hour" className="hidden h-9 md:inline-flex">
-            <Link href="/contact">{t("contact")}</Link>
-          </Button>
+          <ContactCtaButton
+            href="/contact"
+            label={t("contact")}
+            surface="header_contact"
+            buttonProps={{
+              className: "hidden h-9 md:inline-flex",
+              size: "sm",
+              variant: "golden-hour",
+            }}
+          />
 
           {/* Mobile hamburger */}
           <Button

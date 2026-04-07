@@ -3,7 +3,7 @@
  * Tests run with: pnpm exec vitest run scripts/cleanup-markdown-artifacts.test.ts
  */
 import { describe, expect, it } from "vitest"
-import { stripMarkdown } from "./cleanup-markdown-artifacts"
+import { stripMarkdown } from "./lib/strip-markdown"
 
 describe("stripMarkdown", () => {
   it("removes bold markers", () => {

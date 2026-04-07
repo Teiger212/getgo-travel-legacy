@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { BASE_URL } from "@/lib/constants"
+import { BASE_URL, DEFAULT_BRAND } from "@/lib/constants"
 import {
   buildJsonLdGraph,
   generateArticleJsonLd,
@@ -75,8 +75,13 @@ describe("generateOrganizationJsonLd()", () => {
     expect(result["@id"]).toBe(`${BASE_URL}/#organization`)
   })
 
-  it("has name GetGo Travel", () => {
+  it("uses DEFAULT_BRAND when no brandName provided", () => {
     const result = generateOrganizationJsonLd()
+    expect(result.name).toBe(DEFAULT_BRAND)
+  })
+
+  it("uses provided brandName when passed", () => {
+    const result = generateOrganizationJsonLd({ brandName: "GetGo Travel" })
     expect(result.name).toBe("GetGo Travel")
   })
 
@@ -161,8 +166,13 @@ describe("generateWebSiteJsonLd()", () => {
     expect(result["@id"]).toBe(`${BASE_URL}/#website`)
   })
 
-  it("has name GetGo Travel", () => {
+  it("uses DEFAULT_BRAND when no brandName provided", () => {
     const result = generateWebSiteJsonLd()
+    expect(result.name).toBe(DEFAULT_BRAND)
+  })
+
+  it("uses provided brandName when passed", () => {
+    const result = generateWebSiteJsonLd("en", "GetGo Travel")
     expect(result.name).toBe("GetGo Travel")
   })
 
@@ -174,6 +184,7 @@ describe("generateWebSiteJsonLd()", () => {
   it("description frames as Vietnam travel agency", () => {
     const result = generateWebSiteJsonLd()
     expect(result.description).toContain("Vietnam")
+    expect(result.description).toContain(DEFAULT_BRAND)
   })
 
   it("inLanguage is vi-VN when locale is vi", () => {

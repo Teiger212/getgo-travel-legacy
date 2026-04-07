@@ -1,11 +1,13 @@
 "use client"
 
 import { MessageCircle, ShieldCheck } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Counter } from "@/components/animations/counter"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { SectionHeader } from "@/components/shared/section-header"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
+import { readAttributionState } from "@/lib/analytics/attribution"
+import { trackContactCtaClick } from "@/lib/analytics/events"
 import { getIcon } from "@/lib/icon-map"
 
 interface Usp {
@@ -34,6 +36,8 @@ function parseStatValue(value: string): { number: number; prefix: string; suffix
 
 export function WhyChooseSection({ usps, stats }: WhyChooseSectionProps) {
   const t = useTranslations("home")
+  const locale = useLocale()
+  const pathname = usePathname()
 
   return (
     <section>
@@ -93,6 +97,15 @@ export function WhyChooseSection({ usps, stats }: WhyChooseSectionProps) {
           <Link
             href="/contact"
             className="group flex items-center gap-2.5 text-base font-medium text-emerald-bay transition-colors hover:text-emerald-bay/80"
+            onClick={() =>
+              trackContactCtaClick({
+                attribution: readAttributionState(),
+                destinationPath: "/contact",
+                locale,
+                pagePath: pathname,
+                surface: "home_why_choose",
+              })
+            }
           >
             <MessageCircle className="size-5" />
             {t("talkToOurTeam")}

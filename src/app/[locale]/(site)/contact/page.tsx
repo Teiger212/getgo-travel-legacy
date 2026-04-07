@@ -9,6 +9,7 @@ import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { getBrandName } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -22,7 +23,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations("metadata")
+  const [t, brandName] = await Promise.all([getTranslations("metadata"), getBrandName()])
   const title = t("contactTitle")
   const description = t("contactDescription")
   const canonical = locale === "en" ? `${BASE_URL}/contact` : `${BASE_URL}/${locale}/contact`
@@ -37,7 +38,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "GetGo Travel",
+      siteName: brandName,
       locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       images: [
@@ -116,7 +117,7 @@ export default async function ContactPage({
   const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
-  const [t, nt, settings] = await Promise.all([
+  const [t, nt, settings, brandName] = await Promise.all([
     getTranslations("contact"),
     getTranslations("nav"),
     sanityFetch<SanitySiteSettings | null>({
@@ -124,6 +125,7 @@ export default async function ContactPage({
       params: { language: locale },
       tags: ["siteSettings"],
     }),
+    getBrandName(),
   ])
 
   const contactDetails = buildContactDetails(settings, t)
@@ -175,7 +177,7 @@ export default async function ContactPage({
     <>
       <LocalBusinessJsonLd
         type="TravelAgency"
-        name="GetGo Travel"
+        name={brandName}
         url={BASE_URL}
         email={settings?.contactEmail || "info@getgotravel.com"}
         telephone={settings?.contactPhone || "+84-862-522-029"}
@@ -262,7 +264,7 @@ export default async function ContactPage({
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="GetGo Travel Office — 17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội"
+                title={`${brandName} Office — 17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội`}
               />
             </div>
           </FadeIn>

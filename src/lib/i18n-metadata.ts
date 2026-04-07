@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { routing } from "@/i18n/routing"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, DEFAULT_BRAND, LOCALE_TO_BCP47 } from "@/lib/constants"
 
 interface PageMetadataOptions {
   path: string
@@ -9,6 +9,7 @@ interface PageMetadataOptions {
   titleKey: string
   descriptionKey: string
   ogImagePath?: string
+  brandName?: string
 }
 
 export async function buildPageMetadata({
@@ -17,6 +18,7 @@ export async function buildPageMetadata({
   titleKey,
   descriptionKey,
   ogImagePath,
+  brandName,
 }: PageMetadataOptions): Promise<Metadata> {
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
@@ -35,7 +37,7 @@ export async function buildPageMetadata({
       title,
       description,
       url: canonical,
-      siteName: "GetGo Travel",
+      siteName: brandName ?? DEFAULT_BRAND,
       locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "website",
       ...(ogImagePath
