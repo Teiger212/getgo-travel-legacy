@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -13,6 +13,9 @@ import {
 } from "@/components/ui/sheet"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
+import { readAttributionState } from "@/lib/analytics/attribution"
+import { trackContactCtaClick } from "@/lib/analytics/events"
+import { useBrandName } from "@/lib/brand-client"
 import { cn } from "@/lib/utils"
 
 interface MobileNavProps {
@@ -22,8 +25,10 @@ interface MobileNavProps {
 
 export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const t = useTranslations("nav")
+  const locale = useLocale()
   const pathname = usePathname()
   const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
+  const brandName = useBrandName()
 
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
@@ -35,12 +40,12 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
             <Link
               href="/"
               onClick={() => onOpenChange(false)}
-              aria-label="GetGo Travel — home"
+              aria-label={`${brandName} — home`}
               className="flex items-center"
             >
               <Image
                 src="/images/logo-placeholder.png"
-                alt="GetGo Travel"
+                alt={brandName}
                 width={140}
                 height={36}
                 className="h-9 w-auto object-contain"
@@ -79,7 +84,20 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               size="lg"
               className="w-full bg-golden-hour text-white hover:bg-golden-hour/90"
             >
-              <Link href="/contact">{t("contact")}</Link>
+              <Link
+                href="/contact"
+                onClick={() =>
+                  trackContactCtaClick({
+                    attribution: readAttributionState(),
+                    destinationPath: "/contact",
+                    locale,
+                    pagePath: pathname,
+                    surface: "mobile_nav_contact",
+                  })
+                }
+              >
+                {t("contact")}
+              </Link>
             </Button>
           </SheetClose>
         </SheetFooter>

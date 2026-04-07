@@ -7,6 +7,10 @@ export const contactSchema = z.object({
   message: z.string().min(20, "Message must be at least 20 characters"),
   product: z.string().optional(),
   type: z.string().optional(),
+  attributionFirstTouch: z.string().optional(),
+  attributionLastTouch: z.string().optional(),
+  website: z.string().optional(),
+  submittedAt: z.number().int().nonnegative().optional(),
 })
 
 export type ContactFormData = z.infer<typeof contactSchema>

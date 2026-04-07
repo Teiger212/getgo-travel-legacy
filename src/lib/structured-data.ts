@@ -1,8 +1,8 @@
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, DEFAULT_BRAND, LOCALE_TO_BCP47 } from "@/lib/constants"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
 const ORGANIZATION = {
-  name: "GetGo Travel",
+  name: DEFAULT_BRAND,
   url: BASE_URL,
   email: "info@getgotravel.com",
   telephone: "+84-862-522-029",
@@ -38,6 +38,7 @@ export function generateOrganizationJsonLd(options?: {
   ratingValue?: number | null
   ratingCount?: number | null
   bestRating?: number | null
+  brandName?: string
 }) {
   const locale = options?.locale ?? "en"
 
@@ -84,6 +85,7 @@ export function generateOrganizationJsonLd(options?: {
     "@type": "TravelAgency",
     "@id": `${BASE_URL}/#organization`,
     ...ORGANIZATION,
+    name: options?.brandName ?? ORGANIZATION.name,
     description:
       "Vietnam travel agency based in Hanoi. Curated Ha Long Bay cruises, guided tours, and travel experiences across Vietnam — personally vetted by a local team since 2023.",
     foundingDate: "2023",
@@ -100,15 +102,15 @@ export function generateOrganizationJsonLd(options?: {
 /**
  * WebSite schema with @id, publisher reference, and inLanguage.
  */
-export function generateWebSiteJsonLd(locale?: string) {
+export function generateWebSiteJsonLd(locale?: string, brandName?: string) {
   const lang = locale ?? "en"
+  const brand = brandName ?? DEFAULT_BRAND
   return {
     "@type": "WebSite",
     "@id": `${BASE_URL}/#website`,
-    name: "GetGo Travel",
+    name: brand,
     url: BASE_URL,
-    description:
-      "Discover Vietnam with GetGo Travel — curated Ha Long Bay cruises, guided tours, and multi-destination experiences with transparent pricing and local expertise.",
+    description: `Discover Vietnam with ${brand} — curated Ha Long Bay cruises, guided tours, and multi-destination experiences with transparent pricing and local expertise.`,
     publisher: { "@id": `${BASE_URL}/#organization` },
     inLanguage: LOCALE_TO_BCP47[lang] ?? "en-US",
   }
@@ -242,6 +244,7 @@ export function generateArticleJsonLd(options: {
   articleSection?: string
   authorSameAs?: string[]
   wordCount?: number
+  brandName?: string
 }) {
   const {
     title,
@@ -255,6 +258,7 @@ export function generateArticleJsonLd(options: {
     articleSection,
     authorSameAs,
     wordCount,
+    brandName,
   } = options
   return {
     "@type": "BlogPosting",
@@ -274,7 +278,7 @@ export function generateArticleJsonLd(options: {
     publisher: {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,
-      name: "GetGo Travel",
+      name: brandName ?? DEFAULT_BRAND,
       logo: { "@type": "ImageObject", url: `${BASE_URL}/images/logo.png` },
     },
     isPartOf: { "@id": `${BASE_URL}/#website` },
