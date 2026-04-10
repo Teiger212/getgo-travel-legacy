@@ -63,7 +63,22 @@ public/images/map/**/*.png
 # Hero image iteration artifacts (only final .webp files are production)
 public/images/hero/*.png
 public/images/hero/*.jpg
+public/images/hero/variants/
 scripts/generate-hero-variants.ts
+
+# Root-level design iteration screenshots / working images
+# (intentional production images live under /public/images/)
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+
+# Temp working directories for content prep (team photos, scraped assets, etc.)
+/tmp-*/
+
+# Local Claude Code lock files
+.claude/scheduled_tasks.lock
+.claude/*.lock
 
 # AI tool skill directories
 .adal/
