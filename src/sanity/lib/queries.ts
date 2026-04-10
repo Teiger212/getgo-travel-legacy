@@ -11,8 +11,9 @@ import { defineQuery } from "next-sanity"
 //   )
 //
 // This resolves: requested locale → English fallback → parent fields.
-// Paginated tour queries still use translationJoin() for dynamic string building.
-// All other queries use defineQuery() with inlined fragments for type generation.
+// Paginated tour queries use translationJoin() for raw template strings.
+// All other queries use defineQuery() with template literal interpolation
+// of the shared translation field consts defined below.
 // ---------------------------------------------------------------------------
 
 /** Reusable translation subquery — used only by paginated tour queries (dynamic string building). */
@@ -25,27 +26,61 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 }
 
 // ---------------------------------------------------------------------------
-// Cruises — parent (cruise) + child (cruiseTranslation)
+// SHARED TRANSLATION FIELD PROJECTIONS
+// ---------------------------------------------------------------------------
+// Referenced via template literal interpolation inside defineQuery() below.
+// Sanity TypeGen (@sanity/codegen) walks the AST and resolves identifier
+// references in template literals via scope-binding lookup, so the static
+// string value is still analyzable for query result type generation.
+//
+// Constraint: only plain string-literal consts work — no function calls,
+// ternaries, or concatenation inside the template interpolation. Stick to
+// the pattern `${CONST_NAME}` with a top-level `const CONST_NAME = "..."`.
 // ---------------------------------------------------------------------------
 
-// Cruise list translation fields — inlined verbatim in each query below
-// (CRUISES_QUERY, FEATURED_CRUISES_QUERY, CRUISE_BY_SLUG_QUERY,
-// RELATED_CRUISES_QUERY). Keep in sync when editing any one projection:
-//
-//   name, description, badge, groupSize, highlights, bestFor
-//
-// These can't be extracted into a shared const because defineQuery() needs
-// a string literal for TypeGen to statically analyze the query. The tour
-// queries take a different route via translationSubquery() + raw template
-// strings, see below.
+/** Translation fields for cruise + tour card/list projections (identical shape). */
+const PRODUCT_LIST_TRANSLATION_FIELDS = "name, description, badge, groupSize, highlights, bestFor"
+
+/** Translation fields for cruise detail page (CRUISE_BY_SLUG_QUERY). */
+const CRUISE_DETAIL_TRANSLATION_FIELDS = `
+  name, description, badge, groupSize, highlights, fullDescription,
+  itinerary[]{ title, description, activities },
+  bookingFeatures,
+  amenities[]{ category, items },
+  includes, excludes, bestFor,
+  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
+`
+
+/** Translation fields for tour detail page (TOUR_BY_SLUG_QUERY). */
+const TOUR_DETAIL_TRANSLATION_FIELDS =
+  "name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, bestFor, seo"
+
+/** Translation fields for blog post list projections. */
+const BLOG_LIST_TRANSLATION_FIELDS = "title, excerpt, readTime"
+
+/** Translation fields for blog post detail projection. */
+const BLOG_DETAIL_TRANSLATION_FIELDS = "title, excerpt, body, readTime, seo"
+
+/** Translation fields for team member projections. */
+const TEAM_MEMBER_TRANSLATION_FIELDS = "name, role, bio"
+
+/** Translation fields for testimonial projections. */
+const TESTIMONIAL_TRANSLATION_FIELDS = "name, text"
+
+/** Minimal translation fields for relatedProducts cross-type projections in blog detail. */
+const RELATED_PRODUCT_TRANSLATION_FIELDS = "name, description"
+
+// ---------------------------------------------------------------------------
+// Cruises — parent (cruise) + child (cruiseTranslation)
+// ---------------------------------------------------------------------------
 
 export const CRUISES_QUERY =
   defineQuery(`*[_type == "cruise"] | order(isFeatured desc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured,
   ...coalesce(
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     { "name": internalName }
   )
 }`)
@@ -55,8 +90,8 @@ export const FEATURED_CRUISES_QUERY =
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount,
   ...coalesce(
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     { "name": internalName }
   )
 }`)
@@ -66,22 +101,8 @@ export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.cur
   gallery[]{ ..., "lqip": asset->metadata.lqip },
   cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured,
   ...coalesce(
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
-      name, description, badge, groupSize, highlights, fullDescription,
-      itinerary[]{ title, description, activities },
-      bookingFeatures,
-      amenities[]{ category, items },
-      includes, excludes, bestFor,
-      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
-    },
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {
-      name, description, badge, groupSize, highlights, fullDescription,
-      itinerary[]{ title, description, activities },
-      bookingFeatures,
-      amenities[]{ category, items },
-      includes, excludes, bestFor,
-      cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
-    }
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${CRUISE_DETAIL_TRANSLATION_FIELDS} },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${CRUISE_DETAIL_TRANSLATION_FIELDS} }
   )
 }`)
 
@@ -102,8 +123,8 @@ export const BLOG_POSTS_QUERY =
     "sameAs": socialLinks[].url
   },
   ...coalesce(
-    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, readTime },
-    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, readTime },
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { ${BLOG_LIST_TRANSLATION_FIELDS} },
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { ${BLOG_LIST_TRANSLATION_FIELDS} },
     { "title": internalName }
   )
 }`)
@@ -114,10 +135,10 @@ export const BLOG_POST_BY_SLUG_QUERY =
   publishedAt, category, featured, regions,
   relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
     ...coalesce(
-      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },
-      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },
-      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },
-      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
       { "name": internalName }
     )
   },
@@ -127,8 +148,8 @@ export const BLOG_POST_BY_SLUG_QUERY =
     "sameAs": socialLinks[].url
   },
   ...coalesce(
-    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, body, readTime, seo },
-    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, body, readTime, seo },
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { ${BLOG_DETAIL_TRANSLATION_FIELDS} },
+    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { ${BLOG_DETAIL_TRANSLATION_FIELDS} },
     { "title": internalName }
   )
 }`)
@@ -145,8 +166,8 @@ export const TEAM_MEMBERS_QUERY =
   defineQuery(`*[_type == "teamMember"] | order(order asc, internalName asc) {
   _id, photo, "photoLqip": photo.asset->metadata.lqip,
   ...coalesce(
-    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },
-    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio },
+    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { ${TEAM_MEMBER_TRANSLATION_FIELDS} },
+    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { ${TEAM_MEMBER_TRANSLATION_FIELDS} },
     { "name": internalName, "role": null, "bio": null }
   )
 }`)
@@ -159,8 +180,8 @@ export const FEATURED_TESTIMONIALS_QUERY =
   defineQuery(`*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {
   _id, rating,
   ...coalesce(
-    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },
-    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text },
+    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { ${TESTIMONIAL_TRANSLATION_FIELDS} },
+    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { ${TESTIMONIAL_TRANSLATION_FIELDS} },
     { "name": internalName, "text": "" }
   )
 }`)
@@ -180,20 +201,18 @@ export const FEATURED_EXTERNAL_REVIEWS_QUERY =
 
 const translationSubquery = (fields: string) => translationJoin("tourTranslation", "tour", fields)
 
-// Tour list fields shared by paginated queries (dynamic string building).
-// IMPORTANT: keep in sync with TOURS_QUERY below — they must match but can't
-// share a constant because defineQuery() requires a string literal for TypeGen.
-const TOUR_LIST_TRANSLATION_FIELDS = "name, description, badge, groupSize, highlights, bestFor"
-const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, ${translationSubquery(TOUR_LIST_TRANSLATION_FIELDS)}`
+// Raw-template paginated tour queries consume PRODUCT_LIST_TRANSLATION_FIELDS via
+// translationSubquery() string concatenation. The defineQuery()-wrapped tour queries
+// below reference the same const via template literal interpolation.
+const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, ${translationSubquery(PRODUCT_LIST_TRANSLATION_FIELDS)}`
 
-// Fields mirror TOURS_LIST_FIELDS above — duplicated for defineQuery()/TypeGen.
 export const TOURS_QUERY =
   defineQuery(`*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
   ...coalesce(
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     { "name": internalName }
   )
 }`)
@@ -218,8 +237,8 @@ export const FEATURED_TOURS_QUERY =
   defineQuery(`*[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries,
   ...coalesce(
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     { "name": internalName }
   )
 }`)
@@ -228,8 +247,8 @@ export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
   durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
   ...coalesce(
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${TOUR_DETAIL_TRANSLATION_FIELDS} },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${TOUR_DETAIL_TRANSLATION_FIELDS} },
     { "name": internalName }
   )
 }`)
@@ -247,8 +266,8 @@ export const RELATED_CRUISES_QUERY =
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount,
   ...coalesce(
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
-    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     { "name": internalName }
   )
 }`)
@@ -258,8 +277,8 @@ export const RELATED_TOURS_QUERY =
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
   ...coalesce(
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     { "name": internalName }
   )
 }`)
