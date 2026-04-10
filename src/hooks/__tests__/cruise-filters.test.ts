@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
-  matchBay,
   matchBestFor,
+  matchCruiseArea,
   matchDuration,
   matchPrice,
   matchRating,
@@ -57,50 +57,51 @@ describe("matchDuration()", () => {
   })
 })
 
-describe("matchBay()", () => {
+describe("matchCruiseArea()", () => {
   it("passes all when no filter selected", () => {
-    expect(matchBay([], "Ha Long Bay")).toBe(true)
-    expect(matchBay([], undefined)).toBe(true)
+    expect(matchCruiseArea([], "Ha Long Bay")).toBe(true)
+    expect(matchCruiseArea([], "Mekong Delta")).toBe(true)
+    expect(matchCruiseArea([], undefined)).toBe(true)
   })
 
   it("halong: matches 'ha long' (case-insensitive)", () => {
-    expect(matchBay(["halong"], "Ha Long Bay")).toBe(true)
-    expect(matchBay(["halong"], "ha long")).toBe(true)
+    expect(matchCruiseArea(["halong"], "Ha Long Bay")).toBe(true)
+    expect(matchCruiseArea(["halong"], "ha long")).toBe(true)
   })
 
   it("halong: matches 'halong' variant", () => {
-    expect(matchBay(["halong"], "Halong Bay")).toBe(true)
+    expect(matchCruiseArea(["halong"], "Halong Bay")).toBe(true)
   })
 
   it("halong: fails for unrelated bay", () => {
-    expect(matchBay(["halong"], "Bai Tu Long")).toBe(false)
+    expect(matchCruiseArea(["halong"], "Bai Tu Long")).toBe(false)
   })
 
   it("lanha: matches 'lan ha'", () => {
-    expect(matchBay(["lanha"], "Lan Ha Bay")).toBe(true)
+    expect(matchCruiseArea(["lanha"], "Lan Ha Bay")).toBe(true)
   })
 
   it("lanha: fails for ha long", () => {
-    expect(matchBay(["lanha"], "Ha Long Bay")).toBe(false)
+    expect(matchCruiseArea(["lanha"], "Ha Long Bay")).toBe(false)
   })
 
   it("baitulong: matches 'bai tu long'", () => {
-    expect(matchBay(["baitulong"], "Bai Tu Long Bay")).toBe(true)
-    expect(matchBay(["baitulong"], "bai tu long")).toBe(true)
+    expect(matchCruiseArea(["baitulong"], "Bai Tu Long Bay")).toBe(true)
+    expect(matchCruiseArea(["baitulong"], "bai tu long")).toBe(true)
   })
 
   it("baitulong: fails for ha long", () => {
-    expect(matchBay(["baitulong"], "Ha Long Bay")).toBe(false)
+    expect(matchCruiseArea(["baitulong"], "Ha Long Bay")).toBe(false)
   })
 
   it("returns false for undefined bay when filter is set", () => {
-    expect(matchBay(["halong"], undefined)).toBe(false)
+    expect(matchCruiseArea(["halong"], undefined)).toBe(false)
   })
 
   it("multiple bay filters: passes if any matches", () => {
-    expect(matchBay(["halong", "lanha"], "Lan Ha Bay")).toBe(true)
-    expect(matchBay(["halong", "lanha"], "Ha Long Bay")).toBe(true)
-    expect(matchBay(["halong", "lanha"], "Bai Tu Long Bay")).toBe(false)
+    expect(matchCruiseArea(["halong", "lanha"], "Lan Ha Bay")).toBe(true)
+    expect(matchCruiseArea(["halong", "lanha"], "Ha Long Bay")).toBe(true)
+    expect(matchCruiseArea(["halong", "lanha"], "Bai Tu Long Bay")).toBe(false)
   })
 })
 

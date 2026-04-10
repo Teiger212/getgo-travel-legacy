@@ -74,8 +74,8 @@ interface BaseProductFields {
 interface CruiseProduct extends BaseProductFields {
   type: "cruise"
   startingPrice?: number | null
-  /** Specific bay or cruise area (e.g. "Lan Ha Bay"). Cruise-specific display. */
-  bay?: string | null
+  /** Specific embarkation area for the cruise (e.g. "Lan Ha Bay", "Mekong Delta"). Neutral term — covers bays AND the Mekong river delta. Cruise-specific display. */
+  cruiseArea?: string | null
 }
 
 interface TourProduct extends BaseProductFields {

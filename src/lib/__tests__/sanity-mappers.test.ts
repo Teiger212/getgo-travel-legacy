@@ -16,7 +16,7 @@ const baseCruise = {
   slug: "ha-long-bay-2-day",
   durationDays: 2,
   durationNights: 1,
-  bay: "Ha Long Bay",
+  cruiseArea: "Ha Long Bay",
   regions: ["halong"],
   isTopPick: false,
   price: 199,
