@@ -1,10 +1,10 @@
 import { SiWhatsapp, SiZalo } from "@icons-pack/react-simple-icons"
 import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react"
 import type { Metadata } from "next"
+import dynamic from "next/dynamic"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { LocalBusinessJsonLd } from "next-seo"
 import { Suspense } from "react"
-import { ContactForm } from "@/app/[locale]/(site)/contact/contact-form"
 import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -15,6 +15,12 @@ import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
+
+// Code-split the contact form's zod + react-hook-form + resolvers bundle into
+// its own chunk so it does not get rolled into the route's main client chunk.
+const ContactForm = dynamic(() =>
+  import("@/app/[locale]/(site)/contact/contact-form").then((m) => ({ default: m.ContactForm })),
+)
 
 export async function generateMetadata({
   params,
