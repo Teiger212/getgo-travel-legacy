@@ -150,10 +150,11 @@ export const TEAM_MEMBERS_QUERY =
 
 export const FEATURED_TESTIMONIALS_QUERY =
   defineQuery(`*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {
-  _id, location, rating,
+  _id, rating,
   ...coalesce(
     *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },
-    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text }
+    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text },
+    { "name": internalName, "text": "" }
   )
 }`)
 

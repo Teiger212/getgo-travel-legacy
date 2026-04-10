@@ -112,8 +112,8 @@ describe("matchCruiseArea()", () => {
     expect(matchCruiseArea(["halong", "lanha"], "Lan Ha Bay")).toBe(true)
     expect(matchCruiseArea(["halong", "lanha"], "Ha Long Bay")).toBe(true)
     expect(matchCruiseArea(["halong", "lanha"], "Bai Tu Long Bay")).toBe(false)
-    expect(matchCruiseArea(["halong", "mekong"], "Mekong Delta")).toBe(true)
-    expect(matchCruiseArea(["halong", "mekong"], "Bai Tu Long Bay")).toBe(false)
+    expect(matchCruiseArea(["lanha", "baitulong"], "Lan Ha Bay")).toBe(true)
+    expect(matchCruiseArea(["lanha", "baitulong"], "Mekong Delta")).toBe(false)
   })
 })
 
