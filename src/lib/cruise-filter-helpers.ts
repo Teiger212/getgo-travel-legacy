@@ -22,12 +22,10 @@ export function matchDuration(selected: string[], durationDays?: number | null):
 }
 
 /**
- * Matches a cruise by its cruiseArea string (same 4 values as the old `location` field:
- * "Ha Long Bay", "Lan Ha Bay", "Bai Tu Long Bay", "Mekong Delta"). The URL param is
- * still `?location=` for backwards compatibility with inbound links and e2e tests, but
- * the underlying field on CruiseCardData is `cruiseArea`. The filter options only cover
- * the 3 Ha Long bay variants — Mekong Delta cruises don't match any of them and won't
- * be filtered out unless a non-halong filter is active.
+ * Matches a cruise by its cruiseArea string. Covers all 4 cruise embarkation areas:
+ * "Ha Long Bay", "Lan Ha Bay", "Bai Tu Long Bay", "Mekong Delta". The URL param is
+ * still `?location=` for backwards compatibility with inbound links and e2e tests,
+ * but the underlying field on CruiseCardData is `cruiseArea`.
  */
 export function matchCruiseArea(selected: string[], cruiseArea?: string): boolean {
   if (selected.length === 0) return true
@@ -36,6 +34,7 @@ export function matchCruiseArea(selected: string[], cruiseArea?: string): boolea
     if (f === "halong") return lower.includes("ha long") || lower.includes("halong")
     if (f === "lanha") return lower.includes("lan ha")
     if (f === "baitulong") return lower.includes("bai tu long")
+    if (f === "mekong") return lower.includes("mekong")
     return false
   })
 }

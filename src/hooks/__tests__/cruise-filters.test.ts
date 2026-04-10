@@ -94,14 +94,26 @@ describe("matchCruiseArea()", () => {
     expect(matchCruiseArea(["baitulong"], "Ha Long Bay")).toBe(false)
   })
 
-  it("returns false for undefined bay when filter is set", () => {
-    expect(matchCruiseArea(["halong"], undefined)).toBe(false)
+  it("mekong: matches 'Mekong Delta'", () => {
+    expect(matchCruiseArea(["mekong"], "Mekong Delta")).toBe(true)
+    expect(matchCruiseArea(["mekong"], "mekong delta")).toBe(true)
   })
 
-  it("multiple bay filters: passes if any matches", () => {
+  it("mekong: fails for Ha Long Bay", () => {
+    expect(matchCruiseArea(["mekong"], "Ha Long Bay")).toBe(false)
+  })
+
+  it("returns false for undefined cruiseArea when filter is set", () => {
+    expect(matchCruiseArea(["halong"], undefined)).toBe(false)
+    expect(matchCruiseArea(["mekong"], undefined)).toBe(false)
+  })
+
+  it("multiple cruiseArea filters: passes if any matches", () => {
     expect(matchCruiseArea(["halong", "lanha"], "Lan Ha Bay")).toBe(true)
     expect(matchCruiseArea(["halong", "lanha"], "Ha Long Bay")).toBe(true)
     expect(matchCruiseArea(["halong", "lanha"], "Bai Tu Long Bay")).toBe(false)
+    expect(matchCruiseArea(["halong", "mekong"], "Mekong Delta")).toBe(true)
+    expect(matchCruiseArea(["halong", "mekong"], "Bai Tu Long Bay")).toBe(false)
   })
 })
 
