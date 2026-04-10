@@ -164,7 +164,7 @@ export const FEATURED_TESTIMONIALS_QUERY =
 
 export const FEATURED_EXTERNAL_REVIEWS_QUERY =
   defineQuery(`*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {
-  _id, platform, reviewerName, reviewerLocation, rating, text, reviewDate, platformUrl
+  _id, platform, reviewerName, rating, text, reviewDate, platformUrl
 }`)
 
 // ---------------------------------------------------------------------------

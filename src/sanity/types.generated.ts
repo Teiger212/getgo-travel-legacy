@@ -271,7 +271,6 @@ export type ExternalReview = {
   _rev: string
   platform: "google" | "tripadvisor"
   reviewerName: string
-  reviewerLocation?: string
   rating: number
   text: string
   reviewDate?: string
@@ -1267,12 +1266,11 @@ export type FEATURED_TESTIMONIALS_QUERY_RESULT = Array<
 
 // Source: src/sanity/lib/queries.ts
 // Variable: FEATURED_EXTERNAL_REVIEWS_QUERY
-// Query: *[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {  _id, platform, reviewerName, reviewerLocation, rating, text, reviewDate, platformUrl}
+// Query: *[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {  _id, platform, reviewerName, rating, text, reviewDate, platformUrl}
 export type FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT = Array<{
   _id: string
   platform: "google" | "tripadvisor"
   reviewerName: string
-  reviewerLocation: string | null
   rating: number
   text: string
   reviewDate: string | null
@@ -1748,7 +1746,7 @@ declare module "@sanity/client" {
     '*[_type == "blogPost"] { "slug": slug.current, _updatedAt }': BLOG_SLUGS_QUERY_RESULT
     '*[_type == "teamMember"] | order(order asc, internalName asc) {\n  _id, photo, "photoLqip": photo.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }\n  )\n}': TEAM_MEMBERS_QUERY_RESULT
     '*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {\n  _id, rating,\n  ...coalesce(\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text },\n    { "name": internalName, "text": "" }\n  )\n}': FEATURED_TESTIMONIALS_QUERY_RESULT
-    '*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {\n  _id, platform, reviewerName, reviewerLocation, rating, text, reviewDate, platformUrl\n}': FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT
+    '*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {\n  _id, platform, reviewerName, rating, text, reviewDate, platformUrl\n}': FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT
     '*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, featured, regions, countries, tourType, isTopPick,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },\n    { "name": internalName }\n  )\n}': TOURS_QUERY_RESULT
     'count(*[_type == "tour"])': TOURS_COUNT_QUERY_RESULT
     'count(*[_type == "tour" && $region in regions])': TOURS_COUNT_BY_REGION_QUERY_RESULT
