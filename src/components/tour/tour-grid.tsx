@@ -219,7 +219,7 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
                 <ProductCard
                   item={{
                     ...tour,
-                    locationLabel: tour.regions?.[0] ? t(`region_${tour.regions[0]}`) : undefined,
+                    regionId: tour.regions?.[0],
                   }}
                   href="/tours"
                   fromLabel={tc("from")}

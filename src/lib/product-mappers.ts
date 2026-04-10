@@ -11,9 +11,13 @@ export function sanityCruiseToProduct(cruise: SanityCruise): BaseProduct {
     rating: cruise.rating,
     reviewCount: cruise.reviewCount,
     featured: cruise.featured,
-    duration: cruise.duration,
+    isTopPick: cruise.isTopPick,
+    regions: cruise.regions,
+    bay: cruise.bay,
+    durationDays: cruise.durationDays,
+    durationNights: cruise.durationNights,
     startingPrice: cruise.price,
-    guests: cruise.guests,
+    groupSize: cruise.groupSize,
   }
 }
 
@@ -30,8 +34,10 @@ export function sanityTourToProduct(tour: SanityTour): BaseProduct {
     reviewCount: tour.reviewCount,
     regions: tour.regions,
     featured: tour.featured,
-    duration: tour.duration,
+    isTopPick: tour.isTopPick,
     durationDays: tour.durationDays,
+    durationNights: tour.durationNights,
     startingPrice: tour.price,
+    groupSize: tour.groupSize,
   }
 }

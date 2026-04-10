@@ -62,19 +62,24 @@ interface BaseProductFields {
   reviewCount?: number | null
   regions?: string[] | null
   featured?: boolean | null
+  isTopPick?: boolean | null
+  /** Canonical trip length in days. Used for filter/sort. */
+  durationDays?: number | null
+  /** Optional overnight count used by the formatter for "X Days / Y Nights" display. */
+  durationNights?: number | null
+  /** Localized group size display (e.g. "2-15 travelers", "Max 40 guests"). Lives on translation docs post-refactor. */
+  groupSize?: string | null
 }
 
 interface CruiseProduct extends BaseProductFields {
   type: "cruise"
-  duration?: string | null
   startingPrice?: number | null
-  guests?: string | null
+  /** Specific bay or cruise area (e.g. "Lan Ha Bay"). Cruise-specific display. */
+  bay?: string | null
 }
 
 interface TourProduct extends BaseProductFields {
   type: "tour"
-  duration?: string | null
-  durationDays?: number | null
   startingPrice?: number | null
 }
 

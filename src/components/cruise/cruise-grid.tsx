@@ -13,8 +13,10 @@ import { getBestForLabels } from "@/lib/best-for-labels"
 import { CruiseFilters } from "./cruise-filters"
 
 export interface CruiseCardData extends ProductCardData {
-  guests?: string
-  location?: string
+  /** Localized group size display, pulled from cruiseTranslation.groupSize. */
+  groupSize?: string
+  /** Specific bay (e.g. "Lan Ha Bay"). Used for the cruise-specific meta chip and bay filter. */
+  bay?: string
   cabinCount?: number
 }
 
@@ -77,16 +79,16 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                   bestForLabels={bestForLabels}
                   meta={
                     <>
-                      {cruise.location && (
+                      {cruise.bay && (
                         <span className="flex items-center gap-1">
                           <MapPin className="size-3.5" />
-                          {cruise.location}
+                          {cruise.bay}
                         </span>
                       )}
-                      {cruise.guests && (
+                      {cruise.groupSize && (
                         <span className="flex items-center gap-1">
                           <Users className="size-3.5" />
-                          {cruise.guests}
+                          {cruise.groupSize}
                         </span>
                       )}
                       {cruise.cabinCount && (
