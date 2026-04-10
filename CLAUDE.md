@@ -77,6 +77,8 @@ Feature branches may run in git worktrees under `.claude/worktrees/agent-*/`. Wh
 - Use `export const metadata` in pages (must be async function for locale)
 - Add dark mode styles (light mode only)
 - Run `biome check --write --unsafe` — only use `biome check --write` (safe fixes only)
+- **Drop image assets at the repo root.** All production images go under `/public/images/` (served by Next.js). Design iteration screenshots and scratch images don't belong in the repo at all — keep them in a working directory outside the project. The repo's `.gitignore` enforces this as a safety net (`/*.png`, `/*.jpg`, etc.), but the convention comes first.
+- Run `git add -A` or `git add .` blindly. Use explicit file paths to avoid accidentally committing untracked working files (screenshots, scratch dirs, lock files).
 
 ## Review Checklist (project-specific)
 When running `/review` or `/qa`, check for these in addition to the standard checklist:

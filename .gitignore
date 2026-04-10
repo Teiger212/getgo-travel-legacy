@@ -66,12 +66,18 @@ public/images/hero/*.jpg
 public/images/hero/variants/
 scripts/generate-hero-variants.ts
 
-# Root-level design iteration screenshots / working images
-# (intentional production images live under /public/images/)
+# Image assets MUST NEVER live at the repo root.
+# All production images go under /public/images/ (served by Next.js).
+# Local design iteration screenshots and scratch images don't belong in the
+# repo at all — keep them in a separate working directory outside the project.
+# These patterns are a safety net to catch accidental drops at root.
 /*.png
 /*.jpg
 /*.jpeg
 /*.webp
+/*.gif
+/*.svg
+/*.avif
 
 # Temp working directories for content prep (team photos, scraped assets, etc.)
 /tmp-*/
