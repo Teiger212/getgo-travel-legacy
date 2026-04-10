@@ -97,10 +97,10 @@
     "fourPlusStars": "Từ 4 sao trở lên",
     "fourHalfPlusStars": "Từ 4.5 sao trở lên",
     "location": "Địa điểm",
-    "allLocations": "Tất cả địa điểm",
     "locationHalong": "Vịnh Hạ Long",
     "locationLanha": "Vịnh Lan Hạ",
     "locationBaitulong": "Vịnh Bái Tử Long",
+    "locationMekong": "Đồng bằng sông Cửu Long",
     "filtersAndSort": "Bộ lọc & Sắp xếp",
     "cruisesCount": "{count} du thuyền",
     "cruisesFiltered": "{filtered} trong {total} du thuyền",
@@ -436,5 +436,10 @@
     "termsTitle": "Điều khoản dịch vụ",
     "privacyBody": "Chính sách quyền riêng tư của chúng tôi hiện đang được cập nhật. Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi qua email: info.getgotravel@gmail.com.",
     "termsBody": "Điều khoản dịch vụ của chúng tôi hiện đang được cập nhật. Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi qua email: info.getgotravel@gmail.com."
+  },
+  "durationFormat": {
+    "dayTrip": "Chuyến trong ngày",
+    "daysOnly": "{days, plural, other {# ngày}}",
+    "daysNights": "{days, plural, other {# ngày}} / {nights, plural, other {# đêm}}"
   }
 }

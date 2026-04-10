@@ -15,10 +15,13 @@ const baseCruise = {
   mainImage: mockImage,
   rating: 4.7,
   reviewCount: 50,
-  featured: true,
-  duration: "2 days",
+  isFeatured: true,
+  cruiseArea: "Ha Long Bay",
+  regions: ["halong"],
+  durationDays: 2,
+  durationNights: 1,
   price: 299,
-  guests: "2–10",
+  groupSize: "2–10",
 } as unknown as SanityCruise
 
 const baseTour = {
@@ -31,10 +34,11 @@ const baseTour = {
   rating: 4.9,
   reviewCount: 30,
   regions: ["northeast", "northwest"],
-  featured: false,
-  duration: "8 days",
+  isFeatured: false,
   durationDays: 8,
+  durationNights: 7,
   price: 950,
+  groupSize: "2-15 travelers",
 } as unknown as SanityTour
 
 describe("sanityCruiseToProduct()", () => {
@@ -57,10 +61,11 @@ describe("sanityCruiseToProduct()", () => {
     expect(product.reviewCount).toBe(50)
   })
 
-  it("maps featured and duration", () => {
+  it("maps isFeatured, durationDays, and durationNights", () => {
     const product = sanityCruiseToProduct(baseCruise)
-    expect(product.featured).toBe(true)
-    expect(product.duration).toBe("2 days")
+    expect(product.isFeatured).toBe(true)
+    expect(product.durationDays).toBe(2)
+    expect(product.durationNights).toBe(1)
   })
 
   it("maps startingPrice from price field", () => {
@@ -73,11 +78,17 @@ describe("sanityCruiseToProduct()", () => {
     expect(product.image).toEqual(mockImage)
   })
 
-  it("maps guests field (cruise-specific)", () => {
+  it("maps groupSize field", () => {
+    const product = sanityCruiseToProduct(baseCruise)
+    expect(product.groupSize).toBe("2–10")
+  })
+
+  it("maps cruiseArea and regions (cruise-specific where)", () => {
     const product = sanityCruiseToProduct(baseCruise)
     if (product.type === "cruise") {
-      expect(product.guests).toBe("2–10")
+      expect(product.cruiseArea).toBe("Ha Long Bay")
     }
+    expect(product.regions).toEqual(["halong"])
   })
 
   it("handles null/undefined optional fields", () => {
@@ -86,9 +97,9 @@ describe("sanityCruiseToProduct()", () => {
       description: null,
       rating: null,
       reviewCount: null,
-      featured: null,
+      isFeatured: null,
       mainImage: null,
-      guests: null,
+      groupSize: null,
     } as unknown as SanityCruise
     const product = sanityCruiseToProduct(cruise)
     expect(product.description).toBeNull()
@@ -110,11 +121,11 @@ describe("sanityTourToProduct()", () => {
     expect(product.name).toBe("Northern Vietnam Tour")
   })
 
-  it("maps rating, reviewCount, featured", () => {
+  it("maps rating, reviewCount, isFeatured", () => {
     const product = sanityTourToProduct(baseTour)
     expect(product.rating).toBe(4.9)
     expect(product.reviewCount).toBe(30)
-    expect(product.featured).toBe(false)
+    expect(product.isFeatured).toBe(false)
   })
 
   it("maps regions", () => {
@@ -122,12 +133,10 @@ describe("sanityTourToProduct()", () => {
     expect(product.regions).toEqual(["northeast", "northwest"])
   })
 
-  it("maps duration and durationDays (tour-specific)", () => {
+  it("maps durationDays and durationNights", () => {
     const product = sanityTourToProduct(baseTour)
-    expect(product.duration).toBe("8 days")
-    if (product.type === "tour") {
-      expect(product.durationDays).toBe(8)
-    }
+    expect(product.durationDays).toBe(8)
+    expect(product.durationNights).toBe(7)
   })
 
   it("maps startingPrice from price field", () => {

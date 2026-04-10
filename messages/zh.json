@@ -97,10 +97,10 @@
     "fourPlusStars": "4星以上",
     "fourHalfPlusStars": "4.5星以上",
     "location": "位置",
-    "allLocations": "所有位置",
     "locationHalong": "下龙湾",
     "locationLanha": "兰夏湾",
     "locationBaitulong": "拜子龙湾",
+    "locationMekong": "湄公河三角洲",
     "filtersAndSort": "筛选与排序",
     "cruisesCount": "{count} 艘邮轮",
     "cruisesFiltered": "{total} 艘邮轮中的 {filtered} 艘",
@@ -436,5 +436,10 @@
     "termsTitle": "Terms of Service",
     "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
     "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
+  },
+  "durationFormat": {
+    "dayTrip": "一日游",
+    "daysOnly": "{days, plural, other {#天}}",
+    "daysNights": "{days, plural, other {#天}}{nights, plural, other {#晚}}"
   }
 }

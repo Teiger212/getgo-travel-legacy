@@ -42,18 +42,18 @@ export default defineType({
       group: "content",
     }),
     defineField({
-      name: "duration",
-      title: "Duration",
-      type: "string",
-      group: "content",
-      description: 'e.g. "15 Days / 14 Nights"',
-    }),
-    defineField({
       name: "badge",
       title: "Badge",
       type: "string",
       group: "content",
       description: 'e.g. "Best Seller", "Most Popular"',
+    }),
+    defineField({
+      name: "groupSize",
+      title: "Group Size",
+      type: "string",
+      group: "content",
+      description: 'e.g. "2-15 travelers", "Max 40 guests"',
     }),
     defineField({
       name: "priceNote",

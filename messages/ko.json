@@ -97,10 +97,10 @@
     "fourPlusStars": "4점 이상",
     "fourHalfPlusStars": "4.5점 이상",
     "location": "위치",
-    "allLocations": "전체 위치",
     "locationHalong": "하롱베이",
     "locationLanha": "란하베이",
     "locationBaitulong": "바이뚜롱베이",
+    "locationMekong": "메콩 삼각주",
     "filtersAndSort": "필터 및 정렬",
     "cruisesCount": "{count}개 크루즈",
     "cruisesFiltered": "{total}개 중 {filtered}개 크루즈",
@@ -436,5 +436,10 @@
     "termsTitle": "Terms of Service",
     "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
     "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
+  },
+  "durationFormat": {
+    "dayTrip": "당일 여행",
+    "daysOnly": "{days, plural, other {#일}}",
+    "daysNights": "{days, plural, other {#일}} {nights, plural, other {#박}}"
   }
 }

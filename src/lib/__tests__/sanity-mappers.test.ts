@@ -14,13 +14,16 @@ const baseCruise = {
   _id: "cruise-1",
   name: "Ha Long Bay 2-Day Cruise",
   slug: "ha-long-bay-2-day",
-  duration: "2 days / 1 night",
+  durationDays: 2,
   durationNights: 1,
+  cruiseArea: "Ha Long Bay",
+  regions: ["halong"],
   price: 199,
   rating: 4.7,
   reviewCount: 82,
   description: "A beautiful cruise through Ha Long Bay.",
   badge: "Best Seller",
+  groupSize: "Max 40 guests",
   bestFor: ["couples", "families"],
   highlights: ["Kayaking", "Cave exploration"],
   mainImage: {
@@ -33,8 +36,9 @@ const baseTour = {
   _id: "tour-1",
   name: "Northern Vietnam Explorer",
   slug: "northern-vietnam-explorer",
-  duration: "8 days",
   durationDays: 8,
+  durationNights: 7,
+  regions: ["northeast"],
   price: 850,
   rating: 4.9,
   reviewCount: 35,
@@ -48,12 +52,21 @@ const baseTour = {
 } as unknown as SanityTour
 
 describe("mapCruiseToCard()", () => {
-  it("maps name, slug, duration, price correctly", () => {
+  it("maps name, slug, durationDays/Nights, price correctly", () => {
     const card = mapCruiseToCard(baseCruise)
     expect(card.name).toBe("Ha Long Bay 2-Day Cruise")
     expect(card.slug).toBe("ha-long-bay-2-day")
-    expect(card.duration).toBe("2 days / 1 night")
+    expect(card.durationDays).toBe(2)
+    expect(card.durationNights).toBe(1)
     expect(card.price).toBe(199)
+  })
+
+  it("maps cruiseArea as raw display string (not regionId)", () => {
+    const card = mapCruiseToCard(baseCruise)
+    expect(card.cruiseArea).toBe("Ha Long Bay")
+    // Cruises must NOT populate regionId — all 3 Ha Long variants share "halong"
+    // which would mislabel Lan Ha / Bai Tu Long cards as "Ha Long Bay".
+    expect(card.regionId).toBeUndefined()
   })
 
   it("maps rating and reviewCount", () => {
@@ -113,11 +126,12 @@ describe("mapCruiseToCard()", () => {
 })
 
 describe("mapTourToCard()", () => {
-  it("maps name, slug, duration, price correctly", () => {
+  it("maps name, slug, durationDays/Nights, price correctly", () => {
     const card = mapTourToCard(baseTour)
     expect(card.name).toBe("Northern Vietnam Explorer")
     expect(card.slug).toBe("northern-vietnam-explorer")
-    expect(card.duration).toBe("8 days")
+    expect(card.durationDays).toBe(8)
+    expect(card.durationNights).toBe(7)
     expect(card.price).toBe(850)
   })
 

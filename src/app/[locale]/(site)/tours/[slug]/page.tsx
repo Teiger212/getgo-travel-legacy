@@ -25,6 +25,7 @@ import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getBrandName } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { formatDuration } from "@/lib/format-duration"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getLqip } from "@/lib/utils"
@@ -97,10 +98,11 @@ export default async function TourDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, nt, tc, tour] = await Promise.all([
+  const [t, nt, tc, tdurationFormat, tour] = await Promise.all([
     getTranslations("tours"),
     getTranslations("nav"),
     getTranslations("common"),
+    getTranslations("durationFormat"),
     getCachedTour(slug, locale),
   ])
 
@@ -196,7 +198,7 @@ export default async function TourDetailPage({
           <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Clock className="size-4" />
-              {tour.duration}
+              {formatDuration(tour.durationDays, tour.durationNights, tdurationFormat)}
             </span>
             {tour.groupSize && (
               <span className="flex items-center gap-1.5">

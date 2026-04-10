@@ -9,6 +9,20 @@ interface MapOptions {
   imageHeight?: number
 }
 
+/**
+ * Maps a Sanity cruise doc to the UI-shape `ProductCardData`.
+ *
+ * Pure function — no `t` parameter. Duration display is derived at render time
+ * by `<ProductCardDuration>` from the numeric fields. Cruises expose their
+ * embarkation area via `cruiseArea` (the raw English enum value stored in
+ * Sanity: "Ha Long Bay", "Lan Ha Bay", "Bai Tu Long Bay", "Mekong Delta") —
+ * NOT via `regionId`, because `regions[0]` is always "halong" for all 3 Ha Long
+ * variants and would mislabel Lan Ha Bay / Bai Tu Long Bay cruises.
+ *
+ * Translation into the active locale happens at the render site via
+ * `<ProductCardCruiseAreaLabel>` which maps the raw value to the existing
+ * `cruises.locationXxx` i18n keys used by the filter UI.
+ */
 export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): ProductCardData {
   const { imageWidth = 800, imageHeight = 500 } = opts
   return {
@@ -24,7 +38,8 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
             .url()
         : "/images/cruise-placeholder.jpg",
     lqip: getLqip(cruise),
-    duration: cruise.duration ?? "",
+    durationDays: cruise.durationDays ?? 1,
+    durationNights: cruise.durationNights,
     price: cruise.price ?? 0,
     rating: cruise.rating ?? undefined,
     reviewCount: cruise.reviewCount ?? undefined,
@@ -32,6 +47,7 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
     badge: cruise.badge ?? undefined,
     bestFor: cruise.bestFor ?? undefined,
     highlights: cruise.highlights ?? undefined,
+    cruiseArea: cruise.cruiseArea ?? undefined,
   }
 }
 
@@ -53,12 +69,14 @@ export function mapTourToCard(
             .url()
         : "/images/tour-placeholder.jpg",
     lqip: getLqip(tour),
-    duration: tour.duration ?? "",
+    durationDays: tour.durationDays ?? 1,
+    durationNights: tour.durationNights,
     price: tour.price ?? 0,
     rating: tour.rating ?? undefined,
     reviewCount: tour.reviewCount ?? undefined,
     description: tour.description ?? "",
     badge: tour.badge ?? undefined,
     highlights: tour.highlights ?? undefined,
+    regionId: tour.regions?.[0] ?? undefined,
   }
 }

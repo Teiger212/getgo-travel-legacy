@@ -1,7 +1,10 @@
-import { Clock, MapPin, Star } from "lucide-react"
+import { MapPin, Star } from "lucide-react"
 import Image from "next/image"
 import type { ReactNode } from "react"
 import { BestForBadge } from "@/components/shared/best-for-badge"
+import { ProductCardCruiseAreaLabel } from "@/components/shared/product-card-cruise-area-label"
+import { ProductCardDuration } from "@/components/shared/product-card-duration"
+import { ProductCardLocationLabel } from "@/components/shared/product-card-location-label"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
@@ -14,14 +17,20 @@ export interface ProductCardData {
   slug: string
   imageUrl: string
   lqip?: string
-  duration: string
+  /** Canonical trip length in days. Used by ProductCardDuration to render localized display. */
+  durationDays: number
+  /** Optional overnight count used by the formatter for "X Days / Y Nights" display. */
+  durationNights?: number | null
   price: number
   rating?: number
   reviewCount?: number
   description: string
   badge?: string
   highlights?: string[]
-  locationLabel?: string
+  /** Raw region ID (e.g. "halong"), not a pre-translated label. Translation happens in the render subcomponent. Used by tours. */
+  regionId?: string
+  /** Raw embarkation area display string (e.g. "Lan Ha Bay", "Mekong Delta"). Used by cruises — takes precedence over regionId when set. */
+  cruiseArea?: string
   bestFor?: string[]
 }
 
@@ -65,10 +74,7 @@ export function ProductCard({
         <CardHeader className="pb-3">
           <CardTitle className="text-lg">{item.name}</CardTitle>
           <div className="flex flex-wrap gap-3 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Clock className="size-3.5" />
-              {item.duration}
-            </span>
+            <ProductCardDuration days={item.durationDays} nights={item.durationNights} />
             {item.rating != null && item.rating > 0 && (
               <span className="flex items-center gap-1">
                 <Star className="size-3.5 fill-golden-hour text-golden-hour" />
@@ -76,12 +82,17 @@ export function ProductCard({
                 {item.reviewCount != null && ` (${item.reviewCount})`}
               </span>
             )}
-            {item.locationLabel && (
+            {item.cruiseArea ? (
               <span className="flex items-center gap-1">
                 <MapPin className="size-3.5" />
-                {item.locationLabel}
+                <ProductCardCruiseAreaLabel cruiseArea={item.cruiseArea} />
               </span>
-            )}
+            ) : item.regionId ? (
+              <span className="flex items-center gap-1">
+                <MapPin className="size-3.5" />
+                <ProductCardLocationLabel regionId={item.regionId} />
+              </span>
+            ) : null}
             {meta}
           </div>
         </CardHeader>
