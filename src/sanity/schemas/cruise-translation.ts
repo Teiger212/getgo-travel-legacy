@@ -36,13 +36,6 @@ export default defineType({
       rows: 3,
     }),
     defineField({
-      name: "duration",
-      title: "Duration",
-      type: "string",
-      group: "content",
-      description: 'e.g. "2 Days / 1 Night"',
-    }),
-    defineField({
       name: "badge",
       title: "Badge",
       type: "string",
@@ -50,11 +43,11 @@ export default defineType({
       description: 'e.g. "Best Seller", "Top Rated"',
     }),
     defineField({
-      name: "guests",
-      title: "Guests",
+      name: "groupSize",
+      title: "Group Size",
       type: "string",
       group: "content",
-      description: 'e.g. "Max 40 guests"',
+      description: 'e.g. "Max 40 guests", "2-15 travelers"',
     }),
     defineField({
       name: "highlights",
