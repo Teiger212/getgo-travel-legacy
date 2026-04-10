@@ -131,35 +131,4 @@
 
 **Scope:** small. ~80 lines in `page.tsx`, ~30 lines per section wrapper, 2 new translation keys in `messages/*.json`. No new data layer, no new components beyond thin wrappers.
 
----
-
-## `isTopPick` field is a ghost — render it or delete it
-
-**Context:** Discovered on 2026-04-10 while investigating why featured products aren't showing on the homepage. The `isTopPick: boolean` field is present throughout the stack but never rendered.
-
-**What's plumbed:**
-- `src/sanity/schemas/fields/product.ts` — field declared in `sharedProductFields` factory (added during the cruise/tour shape refactor, re-introduced from the closed PR #79 "TopPickCard" feature)
-- `src/sanity/schemas/cruise.ts` + `tour.ts` — both parent docs have the field via the factory
-- `src/sanity/lib/queries.ts` — all cruise and tour queries project `isTopPick`
-- `src/sanity/types.generated.ts` — typed through TypeGen on all query result types
-- `src/lib/sanity-mappers.ts` — mapped into `ProductCardData.isTopPick`
-- `src/lib/product-mappers.ts` — also maps it
-- `src/components/shared/product-card.tsx` — `ProductCardData.isTopPick?: boolean` field declared
-
-**What renders it:** nothing. Zero components read `item.isTopPick` anywhere in `src/`. The field travels the entire stack from CMS to card type and then dead-ends.
-
-**Staging editorial data:** zero cruises and zero tours have `isTopPick == true`. Editors haven't used it because there's nothing to see when they toggle it.
-
-**Two valid paths:**
-
-1. **Implement the visual treatment** — add a "Top Pick" badge, ribbon, or highlight to `ProductCard` that renders when `item.isTopPick === true`. Requires a design decision (what does "Top Pick" look like vs the existing `badge` field and `featured` flag?). Once visible, editors can start marking real products and the data-to-UI cycle closes.
-
-2. **Delete the field entirely** — remove from `sharedProductFields`, all queries, mappers, and types. Stop carrying dead code. If someone later designs a visual treatment, the schema addition is cheap (~15 min with `sharedProductFields`). This is the "don't pay for what you don't use" path.
-
-**Recommended:** **Option 2 (delete)** unless there's a concrete design for the visual treatment in the next sprint. Carrying zombie schema creates drift risk — mappers, queries, and types all have to stay in sync for a field with no consumers, and any refactor touching them has to reason about a behavior that doesn't exist. Delete now, re-add with the real feature later.
-
-**The counterargument:** `isTopPick` differs from `featured` in a meaningful way — `featured` is "show this prominently" while `isTopPick` would be "our editorial top choice, stronger than featured." That distinction IS useful for a travel agency positioning itself on curation. But intent without implementation is just schema pollution.
-
-**When:** Decide during the homepage featured products follow-up. If the design pass for featured sections also produces a "Top Pick" visual, keep and implement. Otherwise delete.
-
-**Owner:** TBD. Not a launch blocker either way.
+**Field naming:** the boolean field on cruise + tour parent docs is `isFeatured` (renamed from `featured` in commit `55e2a9d` for boolean naming convention). The GROQ query filter is `isFeatured == true`. Blog, testimonial, and externalReview kept the older `featured` field name since they're different concepts with different lifecycles.
