@@ -28,10 +28,16 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 // Cruises — parent (cruise) + child (cruiseTranslation)
 // ---------------------------------------------------------------------------
 
-// Cruise list translation fields shared across list/featured/related queries.
-// IMPORTANT: keep in sync with the inlined projections below — they must match but
-// can't share a constant because defineQuery() requires a string literal for TypeGen.
-const CRUISE_LIST_TRANSLATION_FIELDS = "name, description, badge, groupSize, highlights, bestFor"
+// Cruise list translation fields — inlined verbatim in each query below
+// (CRUISES_QUERY, FEATURED_CRUISES_QUERY, CRUISE_BY_SLUG_QUERY,
+// RELATED_CRUISES_QUERY). Keep in sync when editing any one projection:
+//
+//   name, description, badge, groupSize, highlights, bestFor
+//
+// These can't be extracted into a shared const because defineQuery() needs
+// a string literal for TypeGen to statically analyze the query. The tour
+// queries take a different route via translationSubquery() + raw template
+// strings, see below.
 
 export const CRUISES_QUERY =
   defineQuery(`*[_type == "cruise"] | order(isFeatured desc, internalName asc) {
