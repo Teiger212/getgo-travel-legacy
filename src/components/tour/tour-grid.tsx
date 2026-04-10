@@ -210,7 +210,7 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
           <TopPickCard
             item={{
               ...topPick,
-              category: topPick.regions?.[0] ? t(`region_${topPick.regions[0]}`) : undefined,
+              locationLabel: topPick.regions?.[0] ? t(`region_${topPick.regions[0]}`) : undefined,
             }}
             href={`/tours/${topPick.slug}`}
             fromLabel={tc("from")}

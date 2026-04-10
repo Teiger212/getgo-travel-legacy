@@ -28,7 +28,7 @@ export function TopPickCard({ item, fromLabel, perGuestLabel, href }: TopPickCar
       <div className="relative w-full md:w-2/5 aspect-[16/9] md:aspect-auto">
         <Image
           src={item.imageUrl}
-          alt={item.title}
+          alt={item.name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
@@ -38,14 +38,18 @@ export function TopPickCard({ item, fromLabel, perGuestLabel, href }: TopPickCar
       <div className="flex flex-col flex-1 p-6 md:p-8">
         <div className="mb-auto">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-amber-600 text-sm font-bold tracking-widest uppercase">
-              {item.category}
-            </span>
-            <span className="text-neutral-300">•</span>
+            {item.locationLabel && (
+              <>
+                <span className="text-amber-600 text-sm font-bold tracking-widest uppercase">
+                  {item.locationLabel}
+                </span>
+                <span className="text-neutral-300">•</span>
+              </>
+            )}
             <span className="text-neutral-500 text-sm">{item.duration}</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-navy-900 mb-4 group-hover:text-teal-700 transition-colors">
-            {item.title}
+            {item.name}
           </h2>
           <p className="text-neutral-600 line-clamp-2 md:line-clamp-3 mb-6">{item.description}</p>
         </div>
@@ -55,11 +59,7 @@ export function TopPickCard({ item, fromLabel, perGuestLabel, href }: TopPickCar
             <p className="text-xs text-neutral-500 font-medium uppercase tracking-wider mb-1">
               {fromLabel}
             </p>
-            <PriceDisplay
-              amount={item.price}
-              currency={item.currency || "USD"}
-              className="text-3xl font-black text-navy-900"
-            />
+            <PriceDisplay price={item.price} size="lg" className="font-black text-navy-900" />
             <p className="text-xs text-neutral-500">{perGuestLabel}</p>
           </div>
 

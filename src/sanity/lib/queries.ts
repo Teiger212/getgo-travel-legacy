@@ -60,7 +60,7 @@ export const FEATURED_CRUISES_QUERY =
 export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   gallery[]{ ..., "lqip": asset->metadata.lqip },
-  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured,
+  location, launchYear, cabinCount, durationNights, price, rating, reviewCount, featured, isTopPick,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
       name, description, duration, badge, guests, highlights, fullDescription,
@@ -220,7 +220,7 @@ export const FEATURED_TOURS_QUERY =
 
 export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
-  durationDays, price, rating, reviewCount, featured, regions, countries, tourType, groupSize,
+  durationDays, price, rating, reviewCount, featured, regions, countries, tourType, groupSize, isTopPick,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, duration, badge, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, duration, badge, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
