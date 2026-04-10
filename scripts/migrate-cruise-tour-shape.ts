@@ -103,6 +103,8 @@ interface TourParent {
   groupSize?: string | null
   isTopPick?: boolean | null
   durationNights?: number | null
+  /** True if `durationNights` is an explicitly set key in the Sanity doc (including null). */
+  hasDurationNightsKey: boolean
 }
 
 interface TourTranslation {
@@ -252,7 +254,8 @@ async function main() {
         internalName,
         groupSize,
         isTopPick,
-        durationNights
+        durationNights,
+        "hasDurationNightsKey": defined(durationNights)
       }
     `),
     client.fetch<TourTranslation[]>(`
@@ -432,11 +435,15 @@ async function main() {
         continue
       }
 
+      // Treat empty strings as absent — don't propagate "" into groupSize
+      const rawGuests = t.guests ?? null
+      const cleanGuests = rawGuests != null && rawGuests.trim() !== "" ? rawGuests : null
+
       translationPatches.push({
         docId: t._id,
         language: t.language,
-        oldGuests: t.guests ?? null,
-        newGroupSize: t.guests ?? null,
+        oldGuests: rawGuests,
+        newGroupSize: cleanGuests,
         hadDuration: t.duration != null,
       })
     }
@@ -516,11 +523,15 @@ async function main() {
         continue
       }
 
+      // Treat empty strings as absent — don't propagate "" into groupSize
+      const cleanGroupSize =
+        snapshotValue != null && snapshotValue.trim() !== "" ? snapshotValue : null
+
       translationPatches.push({
         docId: t._id,
         language: t.language,
         tourId: t.tourId,
-        newGroupSize: snapshotValue,
+        newGroupSize: cleanGroupSize,
         hadDuration: t.duration != null,
       })
     }
@@ -598,12 +609,14 @@ async function main() {
     let skippedAlreadyMigrated = 0
 
     for (const tour of tours) {
-      // Idempotency: if groupSize is already unset AND isTopPick is set AND durationNights is set/null, fully migrated
+      // Idempotency: detect full migration via the three reliable signals
       const groupSizeMigrated = tour.groupSize == null
       const isTopPickSet = tour.isTopPick != null
-      const durationNightsFieldExists = "durationNights" in tour // presence, not value
+      // Use GROQ `defined()` result, not JS `"key" in obj` (GROQ projections
+      // return the key with null value even when absent)
+      const durationNightsExists = tour.hasDurationNightsKey === true
 
-      if (groupSizeMigrated && isTopPickSet && durationNightsFieldExists) {
+      if (groupSizeMigrated && isTopPickSet && durationNightsExists) {
         skippedAlreadyMigrated++
         continue
       }
@@ -613,7 +626,7 @@ async function main() {
         name: tour.internalName,
         hadGroupSize: tour.groupSize != null,
         setIsTopPickFalse: tour.isTopPick == null,
-        setDurationNightsNull: !durationNightsFieldExists,
+        setDurationNightsNull: !durationNightsExists,
       })
     }
 
