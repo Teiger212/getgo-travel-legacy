@@ -14,6 +14,7 @@ export function AnalyticsProvider({ locale }: AnalyticsProviderProps) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const search = searchParams.toString()
+  const lastTrackedPage = useRef<string | null>(null)
   const isProduction = process.env.NODE_ENV === "production"
 
   useEffect(() => {
