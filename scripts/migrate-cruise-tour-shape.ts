@@ -157,9 +157,17 @@ async function loadOrCreateSnapshot(
   tours: TourParent[],
   dataset: string,
 ): Promise<GroupSizeSnapshot> {
-  // Find most recent snapshot file on disk (resume-safe)
+  // Find most recent snapshot file on disk (resume-safe), scoped to this dataset.
+  // Snapshots from other datasets MUST NOT be loaded — doing so would skip
+  // migrations on tourIds that don't exist in the current dataset and silently
+  // unset groupSize on parent docs that never got their translation written.
   const snapshotDir = OUT_DIR
   mkdirSync(snapshotDir, { recursive: true })
+
+  // Filename convention: `tour-groupsize-snapshot-<dataset>-<timestamp>.json`
+  // Legacy files without a dataset in the name are ignored on load (safer to
+  // recreate than risk cross-dataset contamination).
+  const prefix = `tour-groupsize-snapshot-${dataset}-`
 
   const existingFiles: string[] = []
   try {
@@ -167,7 +175,7 @@ async function loadOrCreateSnapshot(
     const files = fs.readdirSync(snapshotDir)
     existingFiles.push(
       ...files
-        .filter((f) => f.startsWith("tour-groupsize-snapshot-"))
+        .filter((f) => f.startsWith(prefix))
         .sort()
         .reverse(),
     )
@@ -179,13 +187,25 @@ async function loadOrCreateSnapshot(
     const latest = resolve(snapshotDir, existingFiles[0])
     if (existsSync(latest)) {
       const loaded = JSON.parse(readFileSync(latest, "utf8")) as GroupSizeSnapshot
+      // Defensive: verify the payload's dataset field matches the current one.
+      // Catches the case where someone hand-renamed a legacy file.
+      if (loaded.dataset !== dataset) {
+        throw new Error(
+          `[snapshot] REFUSING to load snapshot from different dataset: ` +
+            `file=${latest}, snapshot.dataset="${loaded.dataset}", current="${dataset}". ` +
+            `Delete the offending file or rerun from a clean snapshot.`,
+        )
+      }
       console.log(`[snapshot] Resumed from existing snapshot: ${latest}`)
-      console.log(`           Taken at: ${loaded.takenAt}, entries: ${loaded.entries.length}`)
+      console.log(
+        `           Dataset: ${loaded.dataset}, taken at: ${loaded.takenAt}, entries: ${loaded.entries.length}`,
+      )
       return loaded
     }
   }
 
-  // Create fresh snapshot
+  // Create fresh snapshot. Dataset is embedded in BOTH the filename AND the
+  // payload so load-time validation can catch tampering.
   const snapshot: GroupSizeSnapshot = {
     takenAt: new Date().toISOString(),
     dataset,
@@ -196,10 +216,10 @@ async function loadOrCreateSnapshot(
     })),
   }
 
-  const snapshotPath = resolve(snapshotDir, `tour-groupsize-snapshot-${timestamp}.json`)
+  const snapshotPath = resolve(snapshotDir, `${prefix}${timestamp}.json`)
   writeFileSync(snapshotPath, JSON.stringify(snapshot, null, 2))
   console.log(`[snapshot] Created fresh snapshot: ${snapshotPath}`)
-  console.log(`           Entries: ${snapshot.entries.length}`)
+  console.log(`           Dataset: ${dataset}, entries: ${snapshot.entries.length}`)
 
   return snapshot
 }
