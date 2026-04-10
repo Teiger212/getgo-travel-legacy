@@ -34,9 +34,9 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 const CRUISE_LIST_TRANSLATION_FIELDS = "name, description, badge, groupSize, highlights, bestFor"
 
 export const CRUISES_QUERY =
-  defineQuery(`*[_type == "cruise"] | order(featured desc, internalName asc) {
+  defineQuery(`*[_type == "cruise"] | order(isFeatured desc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, featured, isTopPick,
+  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
@@ -45,9 +45,9 @@ export const CRUISES_QUERY =
 }`)
 
 export const FEATURED_CRUISES_QUERY =
-  defineQuery(`*[_type == "cruise" && featured == true] | order(internalName asc) [0...3] {
+  defineQuery(`*[_type == "cruise" && isFeatured == true] | order(internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, isTopPick,
+  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
@@ -58,7 +58,7 @@ export const FEATURED_CRUISES_QUERY =
 export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   gallery[]{ ..., "lqip": asset->metadata.lqip },
-  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, featured, isTopPick,
+  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {
       name, description, badge, groupSize, highlights, fullDescription,
@@ -178,13 +178,13 @@ const translationSubquery = (fields: string) => translationJoin("tourTranslation
 // IMPORTANT: keep in sync with TOURS_QUERY below — they must match but can't
 // share a constant because defineQuery() requires a string literal for TypeGen.
 const TOUR_LIST_TRANSLATION_FIELDS = "name, description, badge, groupSize, highlights, bestFor"
-const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, featured, regions, countries, tourType, isTopPick, ${translationSubquery(TOUR_LIST_TRANSLATION_FIELDS)}`
+const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, ${translationSubquery(TOUR_LIST_TRANSLATION_FIELDS)}`
 
 // Fields mirror TOURS_LIST_FIELDS above — duplicated for defineQuery()/TypeGen.
 export const TOURS_QUERY =
-  defineQuery(`*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) {
+  defineQuery(`*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  durationDays, durationNights, price, rating, reviewCount, featured, regions, countries, tourType, isTopPick,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
@@ -195,13 +195,13 @@ export const TOURS_QUERY =
 // Note: These use raw template strings (not groq``) because groq tagged
 // templates don't support numeric interpolation for pagination slicing.
 export function toursPaginatedQuery(start: number, end: number) {
-  return `*[_type == "tour"] | order(featured desc, durationDays asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
+  return `*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
 }
 
 export const TOURS_COUNT_QUERY = defineQuery(`count(*[_type == "tour"])`)
 
 export function toursPaginatedByRegionQuery(start: number, end: number) {
-  return `*[_type == "tour" && $region in regions] | order(featured desc, price asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
+  return `*[_type == "tour" && $region in regions] | order(isFeatured desc, price asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
 }
 
 export const TOURS_COUNT_BY_REGION_QUERY = defineQuery(
@@ -209,8 +209,8 @@ export const TOURS_COUNT_BY_REGION_QUERY = defineQuery(
 )
 
 export const FEATURED_TOURS_QUERY =
-  defineQuery(`*[_type == "tour" && featured == true] | order(internalName asc) [0...3] {
-  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, isTopPick,
+  defineQuery(`*[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
@@ -220,7 +220,7 @@ export const FEATURED_TOURS_QUERY =
 
 export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
-  durationDays, durationNights, price, rating, reviewCount, featured, regions, countries, tourType, isTopPick,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, bestFor, seo },
@@ -237,9 +237,9 @@ export const TOUR_SLUGS_QUERY = defineQuery(
 // ---------------------------------------------------------------------------
 
 export const RELATED_CRUISES_QUERY =
-  defineQuery(`*[_type == "cruise" && slug.current != $slug] | order(featured desc, internalName asc) [0...3] {
+  defineQuery(`*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, isTopPick,
+  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
@@ -248,9 +248,9 @@ export const RELATED_CRUISES_QUERY =
 }`)
 
 export const RELATED_TOURS_QUERY =
-  defineQuery(`*[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(featured desc, durationDays asc, internalName asc) [0...3] {
+  defineQuery(`*[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(isFeatured desc, durationDays asc, internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  durationDays, durationNights, price, rating, reviewCount, featured, regions, countries, tourType, isTopPick,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },

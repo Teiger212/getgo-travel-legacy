@@ -20,7 +20,6 @@
  *     - "Ha Long Bay" | "Lan Ha Bay" | "Bai Tu Long Bay" → ["halong"]
  *     - "Mekong Delta" → ["mekong"]
  *   - Set `durationDays = (durationNights ?? 0) + 1` (audit guarantees non-null)
- *   - Set `isTopPick = false` if unset
  *   - Unset `location`
  *
  * Batch 2: Cruise translation docs (~112)
@@ -33,7 +32,6 @@
  *   - Unset `duration`
  *
  * Batch 3: Tour parent docs (~286)        ← runs AFTER Batch 4
- *   - Set `isTopPick = false` if unset
  *   - Set `durationNights = null` (new optional field, editors populate later)
  *   - Unset `groupSize` (now lives on translation doc)
  *
@@ -86,7 +84,6 @@ interface CruiseParent {
   regions?: string[] | null
   durationNights: number | null
   durationDays?: number | null
-  isTopPick?: boolean | null
 }
 
 interface CruiseTranslation {
@@ -101,7 +98,6 @@ interface TourParent {
   _id: string
   internalName: string
   groupSize?: string | null
-  isTopPick?: boolean | null
   durationNights?: number | null
   /** True if `durationNights` is an explicitly set key in the Sanity doc (including null). */
   hasDurationNightsKey: boolean
@@ -255,8 +251,7 @@ async function main() {
         bay,
         regions,
         durationNights,
-        durationDays,
-        isTopPick
+        durationDays
       }
     `),
     client.fetch<CruiseTranslation[]>(`
@@ -273,7 +268,6 @@ async function main() {
         _id,
         internalName,
         groupSize,
-        isTopPick,
         durationNights,
         "hasDurationNightsKey": defined(durationNights)
       }
@@ -336,7 +330,6 @@ async function main() {
       newBay: string
       newRegions: string[]
       newDurationDays: number
-      setIsTopPickFalse: boolean
     }
 
     const cruisePatches: CruisePatch[] = []
@@ -378,7 +371,6 @@ async function main() {
         newBay: loc,
         newRegions: regions,
         newDurationDays: days,
-        setIsTopPickFalse: cruise.isTopPick == null,
       })
     }
 
@@ -389,7 +381,7 @@ async function main() {
       "cruise parent patches",
       cruisePatches,
       (p) =>
-        `${p.name}: location="${p.oldLocation}" → bay="${p.newBay}", regions=${JSON.stringify(p.newRegions)}, durationDays=${p.newDurationDays}, isTopPick=${p.setIsTopPickFalse ? "false" : "(already set)"}`,
+        `${p.name}: location="${p.oldLocation}" → bay="${p.newBay}", regions=${JSON.stringify(p.newRegions)}, durationDays=${p.newDurationDays}`,
     )
 
     const batch1LogPath = resolve(OUT_DIR, `migration-batch1-preview-${timestamp}.json`)
@@ -401,13 +393,13 @@ async function main() {
       const tx = client.transaction()
       for (const p of cruisePatches) {
         tx.patch(p.docId, (patch) => {
-          const set: Record<string, unknown> = {
-            bay: p.newBay,
-            regions: p.newRegions,
-            durationDays: p.newDurationDays,
-          }
-          if (p.setIsTopPickFalse) set.isTopPick = false
-          return patch.set(set).unset(["location"])
+          return patch
+            .set({
+              bay: p.newBay,
+              regions: p.newRegions,
+              durationDays: p.newDurationDays,
+            })
+            .unset(["location"])
         })
       }
       const result = await tx.commit()
@@ -621,7 +613,6 @@ async function main() {
       docId: string
       name: string
       hadGroupSize: boolean
-      setIsTopPickFalse: boolean
       setDurationNightsNull: boolean
     }
 
@@ -629,14 +620,13 @@ async function main() {
     let skippedAlreadyMigrated = 0
 
     for (const tour of tours) {
-      // Idempotency: detect full migration via the three reliable signals
+      // Idempotency: detect full migration via the two reliable signals
       const groupSizeMigrated = tour.groupSize == null
-      const isTopPickSet = tour.isTopPick != null
       // Use GROQ `defined()` result, not JS `"key" in obj` (GROQ projections
       // return the key with null value even when absent)
       const durationNightsExists = tour.hasDurationNightsKey === true
 
-      if (groupSizeMigrated && isTopPickSet && durationNightsExists) {
+      if (groupSizeMigrated && durationNightsExists) {
         skippedAlreadyMigrated++
         continue
       }
@@ -645,7 +635,6 @@ async function main() {
         docId: tour._id,
         name: tour.internalName,
         hadGroupSize: tour.groupSize != null,
-        setIsTopPickFalse: tour.isTopPick == null,
         setDurationNightsNull: !durationNightsExists,
       })
     }
@@ -655,7 +644,6 @@ async function main() {
     printSampleDiffs("tour parent patches", tourPatches, (p) => {
       const ops = []
       if (p.hadGroupSize) ops.push("groupSize removed (moved to translation)")
-      if (p.setIsTopPickFalse) ops.push("isTopPick=false")
       if (p.setDurationNightsNull) ops.push("durationNights=null (field init)")
       return `${p.name}: ${ops.join(", ")}`
     })
@@ -670,7 +658,6 @@ async function main() {
       for (const p of tourPatches) {
         tx.patch(p.docId, (patch) => {
           const set: Record<string, unknown> = {}
-          if (p.setIsTopPickFalse) set.isTopPick = false
           if (p.setDurationNightsNull) set.durationNights = null
           const unset: string[] = []
           if (p.hadGroupSize) unset.push("groupSize")

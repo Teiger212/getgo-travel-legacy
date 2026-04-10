@@ -45,7 +45,6 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
     reviewCount: cruise.reviewCount ?? undefined,
     description: cruise.description ?? "",
     badge: cruise.badge ?? undefined,
-    isTopPick: cruise.isTopPick ?? false,
     bestFor: cruise.bestFor ?? undefined,
     highlights: cruise.highlights ?? undefined,
     cruiseArea: cruise.cruiseArea ?? undefined,
@@ -77,7 +76,6 @@ export function mapTourToCard(
     reviewCount: tour.reviewCount ?? undefined,
     description: tour.description ?? "",
     badge: tour.badge ?? undefined,
-    isTopPick: tour.isTopPick ?? false,
     highlights: tour.highlights ?? undefined,
     regionId: tour.regions?.[0] ?? undefined,
   }

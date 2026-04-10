@@ -15,7 +15,7 @@ import { slugField } from "./slug"
  * tour.
  *
  * Field order in Studio: internalName → slug → regions → durationDays →
- * rating → reviewCount → featured → price → isTopPick → media fields.
+ * rating → reviewCount → isFeatured → price → media fields.
  * Each schema adds its own doc-specific fields (cruise: cruiseArea, launchYear,
  * cabinCount, durationNights; tour: countries, tourType, durationNights).
  */
@@ -55,10 +55,12 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       group: "details",
     }),
     defineField({
-      name: "featured",
+      name: "isFeatured",
       title: "Featured",
       type: "boolean",
       group: "details",
+      description:
+        "Surface this product as an editorially featured pick. Featured products appear in the /explore featured sections and sort to the top of listing pages.",
       initialValue: false,
     }),
     defineField({
@@ -66,14 +68,6 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       title: "Starting Price (USD)",
       type: "number",
       group: "details",
-    }),
-    defineField({
-      name: "isTopPick",
-      title: "Top Pick",
-      type: "boolean",
-      group: "details",
-      description: "Surface this product as a highlighted top pick in listings.",
-      initialValue: false,
     }),
     ...mediaFields,
   ]

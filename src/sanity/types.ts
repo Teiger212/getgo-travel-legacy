@@ -61,8 +61,7 @@ interface BaseProductFields {
   rating?: number | null
   reviewCount?: number | null
   regions?: string[] | null
-  featured?: boolean | null
-  isTopPick?: boolean | null
+  isFeatured?: boolean | null
   /** Canonical trip length in days. Used for filter/sort. */
   durationDays?: number | null
   /** Optional overnight count used by the formatter for "X Days / Y Nights" display. */

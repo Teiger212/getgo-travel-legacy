@@ -26,7 +26,6 @@ export interface ProductCardData {
   reviewCount?: number
   description: string
   badge?: string
-  isTopPick?: boolean
   highlights?: string[]
   /** Raw region ID (e.g. "halong"), not a pre-translated label. Translation happens in the render subcomponent. Used by tours. */
   regionId?: string

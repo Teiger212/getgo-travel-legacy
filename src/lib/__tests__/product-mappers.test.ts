@@ -15,8 +15,7 @@ const baseCruise = {
   mainImage: mockImage,
   rating: 4.7,
   reviewCount: 50,
-  featured: true,
-  isTopPick: false,
+  isFeatured: true,
   cruiseArea: "Ha Long Bay",
   regions: ["halong"],
   durationDays: 2,
@@ -35,8 +34,7 @@ const baseTour = {
   rating: 4.9,
   reviewCount: 30,
   regions: ["northeast", "northwest"],
-  featured: false,
-  isTopPick: false,
+  isFeatured: false,
   durationDays: 8,
   durationNights: 7,
   price: 950,
@@ -63,9 +61,9 @@ describe("sanityCruiseToProduct()", () => {
     expect(product.reviewCount).toBe(50)
   })
 
-  it("maps featured, durationDays, and durationNights", () => {
+  it("maps isFeatured, durationDays, and durationNights", () => {
     const product = sanityCruiseToProduct(baseCruise)
-    expect(product.featured).toBe(true)
+    expect(product.isFeatured).toBe(true)
     expect(product.durationDays).toBe(2)
     expect(product.durationNights).toBe(1)
   })
@@ -99,7 +97,7 @@ describe("sanityCruiseToProduct()", () => {
       description: null,
       rating: null,
       reviewCount: null,
-      featured: null,
+      isFeatured: null,
       mainImage: null,
       groupSize: null,
     } as unknown as SanityCruise
@@ -123,11 +121,11 @@ describe("sanityTourToProduct()", () => {
     expect(product.name).toBe("Northern Vietnam Tour")
   })
 
-  it("maps rating, reviewCount, featured", () => {
+  it("maps rating, reviewCount, isFeatured", () => {
     const product = sanityTourToProduct(baseTour)
     expect(product.rating).toBe(4.9)
     expect(product.reviewCount).toBe(30)
-    expect(product.featured).toBe(false)
+    expect(product.isFeatured).toBe(false)
   })
 
   it("maps regions", () => {
