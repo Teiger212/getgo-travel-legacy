@@ -85,10 +85,9 @@ jobs:
               projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
               dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
               apiVersion: "2024-01-01",
-              token: process.env.SANITY_API_TOKEN,
-              useCdn: false,
+              useCdn: true,
             })
-            c.fetch("count(*[_type==\"cruise\"])").then(n => console.log("CRUISE_COUNT:", n))
+            c.fetch("{\"cruise\":count(*[_type==\"cruise\"]),\"tour\":count(*[_type==\"tour\"]),\"withCA\":count(*[_type==\"cruise\" && defined(cruiseArea)]),\"withLoc\":count(*[_type==\"cruise\" && defined(location)])}").then(r => console.log("SANITY_DATASET_FINGERPRINT:", JSON.stringify(r)))
           '
       - name: Cache Next.js build
         uses: actions/cache@v5
