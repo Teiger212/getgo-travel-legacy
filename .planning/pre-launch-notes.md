@@ -38,3 +38,38 @@
 **When:** Next data quality pass, before launch OR during the first post-launch audit. Not a launch blocker.
 
 **Owner:** TBD (editorial)
+
+---
+
+## Verify 24+ cruises with implausible `durationDays` (>= 5 days)
+
+**Context:** During the cruise/tour shape refactor migration dry-run on 2026-04-10, the cruise `durationDays` distribution revealed an additional cluster of data quality issues NOT caught by `scripts/audit-duration-strings.ts` (because the parent and translation values are internally consistent — both are wrong together).
+
+**Distribution on staging after the migration:**
+```
+1 day:       11 cruises  (day trips — correct)
+2 days:      24 cruises  (overnight 1N — typical)
+3 days:      43 cruises  (2N — common)
+4 days:       1 cruise   (3N — plausible)
+5 days:      15 cruises  SUSPECT
+6 days:       1 cruise   SUSPECT
+7 days:       3 cruises  SUSPECT
+8 days:       3 cruises  SUSPECT
+9 days:       3 cruises  SUSPECT
+10+ days:    ~9 cruises  SUSPECT
+```
+
+**Reality check:** typical Ha Long Bay and Mekong Delta cruises are 1-3 days (0-2 nights). Luxury cruises occasionally run 4 days / 3 nights. Anything >= 5 days is almost certainly a data entry error where the import pipeline captured the wrong value as `durationNights` (possibly confused with something like number of cabins, deck count, or page-view metadata).
+
+**Impact if left as-is:** these ~33 cruises show as multi-week trips in filter buckets and card metadata. Not broken, just implausible and would damage credibility if a traveler compared against industry norms.
+
+**What to verify for each:**
+1. Open the cruise in Sanity Studio
+2. Check `cruiseTranslation.itinerary[]` — a 16-day cruise should have 16 day entries, a 2-day cruise should have 2
+3. Cross-reference the source page on indochinatodaytravel.com via Jina Reader
+4. Update `durationNights` on the parent cruise doc in Studio to the correct value (usually 0, 1, 2, or 3)
+5. Re-run `scripts/audit-duration-strings.ts` to verify everything still passes
+
+**Owner:** TBD (editorial). Same data quality pass as the 7 "luxury 5-star" note above — these two concerns belong together.
+
+**When:** Next data quality pass. Before launch is ideal; post-launch is acceptable because the wrong values don't break anything, just look implausible.
