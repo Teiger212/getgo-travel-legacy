@@ -15,8 +15,8 @@ import { CruiseFilters } from "./cruise-filters"
 export interface CruiseCardData extends ProductCardData {
   /** Localized group size display, pulled from cruiseTranslation.groupSize. */
   groupSize?: string
-  /** Specific bay (e.g. "Lan Ha Bay"). Used for the cruise-specific meta chip and bay filter. */
-  bay?: string
+  /** Embarkation area (e.g. "Lan Ha Bay", "Mekong Delta"). Covers bays AND the Mekong river delta. Used for the cruise-specific meta chip and the area filter. */
+  cruiseArea?: string
   cabinCount?: number
 }
 
@@ -79,10 +79,10 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                   bestForLabels={bestForLabels}
                   meta={
                     <>
-                      {cruise.bay && (
+                      {cruise.cruiseArea && (
                         <span className="flex items-center gap-1">
                           <MapPin className="size-3.5" />
-                          {cruise.bay}
+                          {cruise.cruiseArea}
                         </span>
                       )}
                       {cruise.groupSize && (

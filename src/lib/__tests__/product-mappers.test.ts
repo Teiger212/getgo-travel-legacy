@@ -17,7 +17,7 @@ const baseCruise = {
   reviewCount: 50,
   featured: true,
   isTopPick: false,
-  bay: "Ha Long Bay",
+  cruiseArea: "Ha Long Bay",
   regions: ["halong"],
   durationDays: 2,
   durationNights: 1,
@@ -85,10 +85,10 @@ describe("sanityCruiseToProduct()", () => {
     expect(product.groupSize).toBe("2–10")
   })
 
-  it("maps bay and regions (cruise-specific where)", () => {
+  it("maps cruiseArea and regions (cruise-specific where)", () => {
     const product = sanityCruiseToProduct(baseCruise)
     if (product.type === "cruise") {
-      expect(product.bay).toBe("Ha Long Bay")
+      expect(product.cruiseArea).toBe("Ha Long Bay")
     }
     expect(product.regions).toEqual(["halong"])
   })

@@ -22,13 +22,16 @@ export function matchDuration(selected: string[], durationDays?: number | null):
 }
 
 /**
- * Matches a cruise by its bay string (same 4 values as the old `location` field).
- * The URL param is still `?location=` for backwards compatibility with inbound
- * links and e2e tests, but the underlying field on CruiseCardData is now `bay`.
+ * Matches a cruise by its cruiseArea string (same 4 values as the old `location` field:
+ * "Ha Long Bay", "Lan Ha Bay", "Bai Tu Long Bay", "Mekong Delta"). The URL param is
+ * still `?location=` for backwards compatibility with inbound links and e2e tests, but
+ * the underlying field on CruiseCardData is `cruiseArea`. The filter options only cover
+ * the 3 Ha Long bay variants — Mekong Delta cruises don't match any of them and won't
+ * be filtered out unless a non-halong filter is active.
  */
-export function matchBay(selected: string[], bay?: string): boolean {
+export function matchCruiseArea(selected: string[], cruiseArea?: string): boolean {
   if (selected.length === 0) return true
-  const lower = (bay || "").toLowerCase()
+  const lower = (cruiseArea || "").toLowerCase()
   return selected.some((f) => {
     if (f === "halong") return lower.includes("ha long") || lower.includes("halong")
     if (f === "lanha") return lower.includes("lan ha")

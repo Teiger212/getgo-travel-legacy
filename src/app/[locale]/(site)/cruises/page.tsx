@@ -47,7 +47,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
     return {
       ...mapCruiseToCard(c),
       groupSize: c.groupSize ?? undefined,
-      bay: c.bay ?? undefined,
+      cruiseArea: c.cruiseArea ?? undefined,
       cabinCount: c.cabinCount ?? undefined,
     }
   })

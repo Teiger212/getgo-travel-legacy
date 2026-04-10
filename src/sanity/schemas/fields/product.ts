@@ -16,7 +16,7 @@ import { slugField } from "./slug"
  *
  * Field order in Studio: internalName → slug → regions → durationDays →
  * rating → reviewCount → featured → price → isTopPick → media fields.
- * Each schema adds its own doc-specific fields (cruise: bay, launchYear,
+ * Each schema adds its own doc-specific fields (cruise: cruiseArea, launchYear,
  * cabinCount, durationNights; tour: countries, tourType, durationNights).
  */
 export function sharedProductFields(docType: "cruise" | "tour") {

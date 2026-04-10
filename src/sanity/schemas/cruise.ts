@@ -12,12 +12,12 @@ export default defineType({
   fields: [
     ...sharedProductFields("cruise"),
     defineField({
-      name: "bay",
-      title: "Bay",
+      name: "cruiseArea",
+      title: "Cruise Area",
       type: "string",
       group: "details",
       description:
-        "Specific bay or cruise area. Used for display and the cruise-specific bay filter.",
+        "Specific embarkation area for the cruise. Covers bays (Ha Long / Lan Ha / Bai Tu Long) and the Mekong Delta. Neutral term avoids calling the Mekong a bay — it is a river delta. Used for display and the cruise-specific area filter.",
       options: {
         list: [
           { title: "Ha Long Bay", value: "Ha Long Bay" },

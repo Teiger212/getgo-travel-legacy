@@ -13,7 +13,7 @@ export function sanityCruiseToProduct(cruise: SanityCruise): BaseProduct {
     featured: cruise.featured,
     isTopPick: cruise.isTopPick,
     regions: cruise.regions,
-    bay: cruise.bay,
+    cruiseArea: cruise.cruiseArea,
     durationDays: cruise.durationDays,
     durationNights: cruise.durationNights,
     startingPrice: cruise.price,

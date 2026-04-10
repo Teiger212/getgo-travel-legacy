@@ -3,8 +3,8 @@
 import { useSearchParams } from "next/navigation"
 import { useMemo } from "react"
 import {
-  matchBay,
   matchBestFor,
+  matchCruiseArea,
   matchDuration,
   matchPrice,
   matchRating,
@@ -19,7 +19,7 @@ export function useFilteredCruises<
     rating?: number
     name: string
     durationDays: number
-    bay?: string
+    cruiseArea?: string
     bestFor?: string[]
   },
 >(cruises: T[]) {
@@ -35,7 +35,7 @@ export function useFilteredCruises<
   const selDuration = splitParam("duration")
   const selRating = splitParam("rating")
   // URL param stays `?location=` for backwards compatibility (inbound links,
-  // e2e tests). The underlying field on CruiseCardData is now `bay`.
+  // e2e tests). The underlying field on CruiseCardData is `cruiseArea`.
   const selLocation = splitParam("location")
   const selPrice = splitParam("price")
   const selBestFor = splitParam("bestFor")
@@ -43,7 +43,7 @@ export function useFilteredCruises<
   return useMemo(() => {
     const filtered = cruises.filter((c) => {
       if (!matchDuration(selDuration, c.durationDays)) return false
-      if (!matchBay(selLocation, c.bay)) return false
+      if (!matchCruiseArea(selLocation, c.cruiseArea)) return false
       if (!matchRating(selRating, c.rating)) return false
       if (!matchPrice(selPrice, c.price)) return false
       if (!matchBestFor(selBestFor, c.bestFor)) return false
