@@ -30,7 +30,7 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
   const featured = reviews[0]
 
   return (
-    <section>
+    <section data-testid="testimonials-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={t("testimonialsTitle")} subtitle={t("testimonialsDescription")} />
 
