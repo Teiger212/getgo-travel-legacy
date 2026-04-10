@@ -64,10 +64,12 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${plusJakartaSans.variable} ${lora.variable}`}>
       <body className="min-h-screen bg-background font-sans antialiased">
         <GoogleAnalytics />
-        <Suspense fallback={null}>
-          <AnalyticsProvider locale={locale} />
-        </Suspense>
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
+          <Suspense fallback={null}>
+            <AnalyticsProvider locale={locale} />
+          </Suspense>
+          {children}
+        </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
       </body>
