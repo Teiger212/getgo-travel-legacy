@@ -436,5 +436,10 @@
     "termsTitle": "Terms of Service",
     "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
     "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
+  },
+  "durationFormat": {
+    "dayTrip": "一日游",
+    "daysOnly": "{days, plural, other {#天}}",
+    "daysNights": "{days, plural, other {#天}}{nights, plural, other {#晚}}"
   }
 }
