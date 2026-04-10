@@ -77,6 +77,19 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
+      - name: Diagnose Sanity dataset (TEMP — revert after confirming)
+        run: |
+          pnpm exec tsx -e '
+            import { createClient } from "@sanity/client"
+            const c = createClient({
+              projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+              dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+              apiVersion: "2024-01-01",
+              token: process.env.SANITY_API_TOKEN,
+              useCdn: false,
+            })
+            c.fetch("count(*[_type==\"cruise\"])").then(n => console.log("CRUISE_COUNT:", n))
+          '
       - name: Cache Next.js build
         uses: actions/cache@v5
         with:
