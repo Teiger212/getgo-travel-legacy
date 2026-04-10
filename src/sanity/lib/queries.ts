@@ -140,7 +140,8 @@ export const TEAM_MEMBERS_QUERY =
   _id, photo, "photoLqip": photo.asset->metadata.lqip,
   ...coalesce(
     *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },
-    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio }
+    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio },
+    { "name": internalName, "role": null, "bio": null }
   )
 }`)
 
@@ -211,8 +212,8 @@ export const FEATURED_TOURS_QUERY =
   defineQuery(`*[_type == "tour" && featured == true] | order(internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, isTopPick,
   ...coalesce(
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize },
-    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights, bestFor },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights, bestFor },
     { "name": internalName }
   )
 }`)
