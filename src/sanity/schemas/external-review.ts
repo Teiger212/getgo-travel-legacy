@@ -26,12 +26,6 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "reviewerLocation",
-      title: "Reviewer Location",
-      type: "string",
-      description: 'e.g. "Sydney, Australia" -- copy from platform if provided',
-    }),
-    defineField({
       name: "rating",
       title: "Rating",
       type: "number",
