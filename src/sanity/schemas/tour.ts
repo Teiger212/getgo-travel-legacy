@@ -124,6 +124,22 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
+      name: "isTopPick",
+      title: "Top Pick",
+      type: "boolean",
+      group: "details",
+      initialValue: false,
+      description: "Display this tour as a 'Top Pick' for conversion strategy.",
+    }),
+    defineField({
+      name: "topPickReason",
+      title: "Top Pick Reason",
+      type: "text",
+      group: "details",
+      description: "Short reason why this is a top pick (e.g., 'Best Value', 'Most Luxurious').",
+      hidden: ({ document }) => !document?.isTopPick,
+    }),
+    defineField({
       name: "groupSize",
       title: "Group Size",
       type: "string",

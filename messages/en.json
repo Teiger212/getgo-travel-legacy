@@ -33,7 +33,7 @@
   "hero": {
     "tagline": "Fall in love with Vietnam",
     "subCopy": "Cruises, tours, and curated travel experiences across Vietnam.",
-    "exploreTours": "Explore tours",
+    "exploreTours": "View best options",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
     "searchButton": "Search",
@@ -346,6 +346,23 @@
     "termsDescription": "GetGo Travel terms of service. Read our terms and conditions for using our website and booking our travel services."
   },
   "explore": {
+    "selector": {
+      "title": "Find Your Perfect Trip",
+      "description": "Select your preferences and we'll show you the best matches.",
+      "tripLength": "Trip Length",
+      "budget": "Budget",
+      "travelStyle": "Travel Style",
+      "showMatches": "Show Best Matches"
+    },
+    "shortcuts": {
+      "bestCruises": "Best Cruises",
+      "bestCruisesDesc": "Handpicked Ha Long Bay experiences",
+      "allTours": "All Tours",
+      "allToursDesc": "Guided adventures across Vietnam",
+      "topPicks": "Top Picks",
+      "topPicksDesc": "Our team's favorite experiences",
+      "viewBestOptions": "View Best Options"
+    },
     "pageTitle": "Choose Your Destination",
     "pageDescription": "From the limestone karsts of Ha Long Bay to the emerald rice terraces of Sapa — discover the destinations that make Vietnam unforgettable. Click a region to explore cruises and tours in that area.",
     "mapLabel": "Interactive map of Vietnam tourism regions",
@@ -395,8 +412,8 @@
     "toursLabel": "Tours",
     "featuredTours": "Popular Vietnam Tours",
     "viewAll": "View all →",
-    "seeTours": "See tours",
-    "seeBlogPosts": "Read blog posts",
+    "seeTours": "View best options",
+    "seeBlogPosts": "Explore guides",
     "regionsCarouselLabel": "Vietnam regions carousel",
     "ctaTitle": "Not sure where to start?",
     "ctaDescription": "Our team has personally explored every destination we recommend. Tell us what you are looking for and we will help you find the perfect experience.",

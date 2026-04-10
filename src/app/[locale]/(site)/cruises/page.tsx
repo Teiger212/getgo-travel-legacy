@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
+import { GuidedSelector } from "@/components/conversion/GuidedSelector"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { BASE_URL } from "@/lib/constants"
@@ -75,6 +76,9 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
         )}
         scriptKey="graph"
       />
+      <div className="mb-12">
+        <GuidedSelector />
+      </div>
       <CruiseGrid cruises={cruiseCards} />
     </ListingPageLayout>
   )

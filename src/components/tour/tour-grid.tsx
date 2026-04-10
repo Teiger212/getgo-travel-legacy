@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { Suspense, useMemo } from "react"
+import { TopPickCard } from "@/components/conversion/TopPickCard"
 import { EmptyState } from "@/components/shared/empty-state"
 import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
 import type { FilterSection } from "@/components/shared/filter-sidebar"
@@ -184,6 +185,8 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
   const bestForLabels = getBestForLabels(tc)
 
   const { filtered } = useFilteredTours(tours)
+  const topPick = filtered.find((t) => t.isTopPick)
+  const remainingTours = topPick ? filtered.filter((t) => t.slug !== topPick.slug) : filtered
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
@@ -203,6 +206,18 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
             : t("toursFiltered", { filtered: filtered.length, total: tours.length })}
         </p>
 
+        {topPick && (
+          <TopPickCard
+            item={{
+              ...topPick,
+              category: topPick.regions?.[0] ? t(`region_${topPick.regions[0]}`) : undefined,
+            }}
+            href={`/tours/${topPick.slug}`}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        )}
+
         {filtered.length === 0 ? (
           <div className="mt-4 lg:mt-0">
             <EmptyState
@@ -214,7 +229,7 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
           </div>
         ) : (
           <StaggerGrid>
-            {filtered.map((tour) => (
+            {remainingTours.map((tour) => (
               <StaggerGridItem key={tour.slug}>
                 <ProductCard
                   item={{

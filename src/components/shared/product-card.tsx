@@ -20,6 +20,7 @@ export interface ProductCardData {
   reviewCount?: number
   description: string
   badge?: string
+  isTopPick?: boolean
   highlights?: string[]
   locationLabel?: string
   bestFor?: string[]

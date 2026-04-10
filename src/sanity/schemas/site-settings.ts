@@ -188,6 +188,32 @@ export default defineType({
       initialValue: 5,
       validation: (Rule) => Rule.min(1).max(10).integer(),
     }),
+    defineField({
+      name: "decisionShortcuts",
+      title: "Decision Shortcuts",
+      type: "array",
+      description: "Shortcuts to help users make quick decisions on the homepage or landing pages.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "shortcut",
+          title: "Shortcut",
+          fields: [
+            defineField({ name: "title", title: "Title", type: "string" }),
+            defineField({ name: "subtitle", title: "Subtitle", type: "string" }),
+            defineField({
+              name: "targetLink",
+              title: "Target Link",
+              type: "string",
+              description: "Internal path or external URL",
+            }),
+          ],
+          preview: {
+            select: { title: "title", subtitle: "subtitle" },
+          },
+        }),
+      ],
+    }),
   ],
   preview: {
     select: {

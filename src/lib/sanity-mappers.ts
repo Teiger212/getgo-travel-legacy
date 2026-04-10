@@ -14,6 +14,7 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
   return {
     name: cruise.name,
     slug: cruise.slug,
+    isTopPick: cruise.isTopPick ?? false,
     imageUrl:
       isSanityConfigured && cruise.mainImage
         ? urlFor(cruise.mainImage)
@@ -43,6 +44,7 @@ export function mapTourToCard(
   return {
     name: tour.name,
     slug: tour.slug,
+    isTopPick: tour.isTopPick ?? false,
     imageUrl:
       isSanityConfigured && tour.mainImage
         ? urlFor(tour.mainImage)

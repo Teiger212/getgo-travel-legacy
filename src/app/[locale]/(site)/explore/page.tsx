@@ -3,6 +3,8 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
+import { DecisionShortcuts } from "@/components/conversion/DecisionShortcuts"
+import { GuidedSelector } from "@/components/conversion/GuidedSelector"
 import { RegionCarousel } from "@/components/explore/region-carousel"
 import { VietnamMap } from "@/components/explore/vietnam-map"
 import { CtaSection } from "@/components/shared/cta-section"
@@ -81,6 +83,13 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         )}
         scriptKey="graph"
       />
+
+      <DecisionShortcuts t={t} />
+
+      <div className="mt-8">
+        <GuidedSelector />
+      </div>
+
       {/* Map Section */}
       <section className="mt-12">
         {/* Desktop: Interactive SVG map */}
