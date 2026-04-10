@@ -2,6 +2,7 @@ import { MapPin, Star } from "lucide-react"
 import Image from "next/image"
 import type { ReactNode } from "react"
 import { BestForBadge } from "@/components/shared/best-for-badge"
+import { ProductCardCruiseAreaLabel } from "@/components/shared/product-card-cruise-area-label"
 import { ProductCardDuration } from "@/components/shared/product-card-duration"
 import { ProductCardLocationLabel } from "@/components/shared/product-card-location-label"
 import { Badge } from "@/components/ui/badge"
@@ -27,8 +28,10 @@ export interface ProductCardData {
   badge?: string
   isTopPick?: boolean
   highlights?: string[]
-  /** Raw region ID (e.g. "halong"), not a pre-translated label. Translation happens in the render subcomponent. */
+  /** Raw region ID (e.g. "halong"), not a pre-translated label. Translation happens in the render subcomponent. Used by tours. */
   regionId?: string
+  /** Raw embarkation area display string (e.g. "Lan Ha Bay", "Mekong Delta"). Used by cruises — takes precedence over regionId when set. */
+  cruiseArea?: string
   bestFor?: string[]
 }
 
@@ -80,12 +83,17 @@ export function ProductCard({
                 {item.reviewCount != null && ` (${item.reviewCount})`}
               </span>
             )}
-            {item.regionId && (
+            {item.cruiseArea ? (
+              <span className="flex items-center gap-1">
+                <MapPin className="size-3.5" />
+                <ProductCardCruiseAreaLabel cruiseArea={item.cruiseArea} />
+              </span>
+            ) : item.regionId ? (
               <span className="flex items-center gap-1">
                 <MapPin className="size-3.5" />
                 <ProductCardLocationLabel regionId={item.regionId} />
               </span>
-            )}
+            ) : null}
             {meta}
           </div>
         </CardHeader>

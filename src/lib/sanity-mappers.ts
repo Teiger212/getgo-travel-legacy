@@ -13,10 +13,15 @@ interface MapOptions {
  * Maps a Sanity cruise doc to the UI-shape `ProductCardData`.
  *
  * Pure function — no `t` parameter. Duration display is derived at render time
- * by `<ProductCardDuration>` from the numeric fields. Region label rendering is
- * done at render time by `<ProductCardLocationLabel>` from the raw region ID.
- * This keeps the mapper safe to call from server actions and mapper-level
- * contexts that don't have an i18n translator in scope.
+ * by `<ProductCardDuration>` from the numeric fields. Cruises expose their
+ * embarkation area via `cruiseArea` (the raw English enum value stored in
+ * Sanity: "Ha Long Bay", "Lan Ha Bay", "Bai Tu Long Bay", "Mekong Delta") —
+ * NOT via `regionId`, because `regions[0]` is always "halong" for all 3 Ha Long
+ * variants and would mislabel Lan Ha Bay / Bai Tu Long Bay cruises.
+ *
+ * Translation into the active locale happens at the render site via
+ * `<ProductCardCruiseAreaLabel>` which maps the raw value to the existing
+ * `cruises.locationXxx` i18n keys used by the filter UI.
  */
 export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): ProductCardData {
   const { imageWidth = 800, imageHeight = 500 } = opts
@@ -43,7 +48,7 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
     isTopPick: cruise.isTopPick ?? false,
     bestFor: cruise.bestFor ?? undefined,
     highlights: cruise.highlights ?? undefined,
-    regionId: cruise.regions?.[0] ?? undefined,
+    cruiseArea: cruise.cruiseArea ?? undefined,
   }
 }
 

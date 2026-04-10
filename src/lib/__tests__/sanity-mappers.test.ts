@@ -63,9 +63,12 @@ describe("mapCruiseToCard()", () => {
     expect(card.price).toBe(199)
   })
 
-  it("maps regionId from regions[0]", () => {
+  it("maps cruiseArea as raw display string (not regionId)", () => {
     const card = mapCruiseToCard(baseCruise)
-    expect(card.regionId).toBe("halong")
+    expect(card.cruiseArea).toBe("Ha Long Bay")
+    // Cruises must NOT populate regionId — all 3 Ha Long variants share "halong"
+    // which would mislabel Lan Ha / Bai Tu Long cards as "Ha Long Bay".
+    expect(card.regionId).toBeUndefined()
   })
 
   it("maps rating and reviewCount", () => {

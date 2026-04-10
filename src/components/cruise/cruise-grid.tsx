@@ -1,6 +1,6 @@
 "use client"
 
-import { MapPin, Users } from "lucide-react"
+import { Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Suspense, useCallback } from "react"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -15,8 +15,6 @@ import { CruiseFilters } from "./cruise-filters"
 export interface CruiseCardData extends ProductCardData {
   /** Localized group size display, pulled from cruiseTranslation.groupSize. */
   groupSize?: string
-  /** Embarkation area (e.g. "Lan Ha Bay", "Mekong Delta"). Covers bays AND the Mekong river delta. Used for the cruise-specific meta chip and the area filter. */
-  cruiseArea?: string
   cabinCount?: number
 }
 
@@ -79,12 +77,6 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                   bestForLabels={bestForLabels}
                   meta={
                     <>
-                      {cruise.cruiseArea && (
-                        <span className="flex items-center gap-1">
-                          <MapPin className="size-3.5" />
-                          {cruise.cruiseArea}
-                        </span>
-                      )}
                       {cruise.groupSize && (
                         <span className="flex items-center gap-1">
                           <Users className="size-3.5" />
