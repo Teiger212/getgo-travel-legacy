@@ -105,3 +105,61 @@
 **Not recommended:** Option 2 (parent+child migration). The pattern doesn't fit the data shape, and the cost is high for no real architectural win.
 
 **Owner:** TBD. Not a launch blocker — current state works correctly because both existing docs follow the convention. Risk only manifests if someone adds a new locale's siteSettings doc without knowing the convention.
+
+---
+
+## Homepage featured products section missing (follow-up branch)
+
+**Context:** Discovered on 2026-04-10 during the cruise/tour shape refactor (`refactor/cruise-tour-shape-alignment`, PR #82). The data layer fully supports featured products — `FEATURED_CRUISES_QUERY` and `FEATURED_TOURS_QUERY` both exist in `src/sanity/lib/queries.ts`, filter on `featured == true`, and limit to 3 results each. Real editorial data exists on staging:
+- **5 cruises** marked `featured: true`: Ha Long Bay 5 Star, Heritage (Lan Ha), La Casta (Lan Ha), La Regina Grand (Lan Ha), Apollo Premium
+- **3 tours** marked `featured: true`: Ho Chi Minh + Cu Chi Tunnels, Ninh Binh Full Day with Hang Mua Peak, Northern Soul of Vietnam (5 Day)
+
+**The gap:** the homepage (`src/app/[locale]/(site)/page.tsx`) doesn't render any products. It has Hero → WhyChoose → Testimonials → CTA, and that's it. The only consumer of the FEATURED queries is `src/app/[locale]/(site)/explore/page.tsx`, which is a side route with lower traffic than the homepage. Result: editorial work marking products as featured is invisible to most visitors.
+
+**Historical note:** homepage featured products WERE on a previous version of the homepage — see `src/app/[locale]/(site)/page.main-backup.bak` (commit `911fe36`, 2026-03-30, "chore: restore phase 7 homepage, save main homepage as backup"). The swap back to phase 7 was intentional, but the plan was always to re-introduce featured products later.
+
+**What to do:**
+1. Add `FeaturedCruisesSection` + `FeaturedToursSection` to the homepage above Testimonials
+2. Wire up `FEATURED_CRUISES_QUERY` + `FEATURED_TOURS_QUERY` in `page.tsx`'s `Promise.all`
+3. Map results via existing `mapCruiseToCard` / `mapTourToCard` (no new mapper code needed — the refactor's mapper is already correct)
+4. Reuse existing `ProductCard` component for rendering
+5. Crib layout patterns from `page.main-backup.bak` but don't restore the whole file — just the featured section blocks
+
+**Why it matters:** this is also the real-world end-to-end test of the cruise/tour shape refactor. Right now the new schema shape is only rendered on `/explore` (side route) and `/cruises` + `/tours` listing pages. Homepage rendering would validate the full stack on the most-visited surface and catch any drift between the refactored shape and the consuming components.
+
+**When:** Follow-up PR, separate branch (e.g. `feat/homepage-featured-products`). Not a launch blocker but should land before launch — the homepage is the primary discovery surface and should showcase the curated inventory.
+
+**Scope:** small. ~80 lines in `page.tsx`, ~30 lines per section wrapper, 2 new translation keys in `messages/*.json`. No new data layer, no new components beyond thin wrappers.
+
+---
+
+## `isTopPick` field is a ghost — render it or delete it
+
+**Context:** Discovered on 2026-04-10 while investigating why featured products aren't showing on the homepage. The `isTopPick: boolean` field is present throughout the stack but never rendered.
+
+**What's plumbed:**
+- `src/sanity/schemas/fields/product.ts` — field declared in `sharedProductFields` factory (added during the cruise/tour shape refactor, re-introduced from the closed PR #79 "TopPickCard" feature)
+- `src/sanity/schemas/cruise.ts` + `tour.ts` — both parent docs have the field via the factory
+- `src/sanity/lib/queries.ts` — all cruise and tour queries project `isTopPick`
+- `src/sanity/types.generated.ts` — typed through TypeGen on all query result types
+- `src/lib/sanity-mappers.ts` — mapped into `ProductCardData.isTopPick`
+- `src/lib/product-mappers.ts` — also maps it
+- `src/components/shared/product-card.tsx` — `ProductCardData.isTopPick?: boolean` field declared
+
+**What renders it:** nothing. Zero components read `item.isTopPick` anywhere in `src/`. The field travels the entire stack from CMS to card type and then dead-ends.
+
+**Staging editorial data:** zero cruises and zero tours have `isTopPick == true`. Editors haven't used it because there's nothing to see when they toggle it.
+
+**Two valid paths:**
+
+1. **Implement the visual treatment** — add a "Top Pick" badge, ribbon, or highlight to `ProductCard` that renders when `item.isTopPick === true`. Requires a design decision (what does "Top Pick" look like vs the existing `badge` field and `featured` flag?). Once visible, editors can start marking real products and the data-to-UI cycle closes.
+
+2. **Delete the field entirely** — remove from `sharedProductFields`, all queries, mappers, and types. Stop carrying dead code. If someone later designs a visual treatment, the schema addition is cheap (~15 min with `sharedProductFields`). This is the "don't pay for what you don't use" path.
+
+**Recommended:** **Option 2 (delete)** unless there's a concrete design for the visual treatment in the next sprint. Carrying zombie schema creates drift risk — mappers, queries, and types all have to stay in sync for a field with no consumers, and any refactor touching them has to reason about a behavior that doesn't exist. Delete now, re-add with the real feature later.
+
+**The counterargument:** `isTopPick` differs from `featured` in a meaningful way — `featured` is "show this prominently" while `isTopPick` would be "our editorial top choice, stronger than featured." That distinction IS useful for a travel agency positioning itself on curation. But intent without implementation is just schema pollution.
+
+**When:** Decide during the homepage featured products follow-up. If the design pass for featured sections also produces a "Top Pick" visual, keep and implement. Otherwise delete.
+
+**Owner:** TBD. Not a launch blocker either way.
