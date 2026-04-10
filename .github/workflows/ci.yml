@@ -77,18 +77,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - name: Diagnose Sanity dataset (TEMP — revert after confirming)
-        run: |
-          pnpm exec tsx -e '
-            import { createClient } from "@sanity/client"
-            const c = createClient({
-              projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-              dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
-              apiVersion: "2024-01-01",
-              useCdn: true,
-            })
-            c.fetch("{\"cruise\":count(*[_type==\"cruise\"]),\"tour\":count(*[_type==\"tour\"]),\"withCA\":count(*[_type==\"cruise\" && defined(cruiseArea)]),\"withLoc\":count(*[_type==\"cruise\" && defined(location)])}").then(r => console.log("SANITY_DATASET_FINGERPRINT:", JSON.stringify(r)))
-          '
       - name: Cache Next.js build
         uses: actions/cache@v5
         with:
