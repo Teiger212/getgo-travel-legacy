@@ -36,7 +36,7 @@ Next up: TBD — Phase 8 (Blog Infrastructure), Phase 22 (Real Social Proof), or
 | 4 | Product Enhancements | Complete | 4/4 |
 | 5+6 | Content Sourcing + Blog Migration | Complete | melded scope |
 | 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
-| 8 | Blog Infrastructure | Not Started | 0/? |
+| 8 | Blog Infrastructure | Complete | — |
 | 9 | Page Polish: Homepage | Complete | ad-hoc |
 | 9.5 | Cross-Page Design Consistency | Complete | ad-hoc |
 | 10 | Page Polish: Cruises | Complete | 1/1 |
