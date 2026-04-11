@@ -42,6 +42,45 @@
     "quickMap": "地域マップ",
     "scrollHint": "スクロールして探索"
   },
+  "guidedSelector": {
+    "step": "{total}ステップ中 {current}ステップ目",
+    "back": "戻る",
+    "findingTrips": "ぴったりの旅を探しています…",
+    "tripLength": {
+      "question": "旅行期間はどのくらいですか？",
+      "short": "2〜3日",
+      "medium": "4〜7日",
+      "long": "8日以上"
+    },
+    "budget": {
+      "question": "ご予算はいかがですか？",
+      "budget": "お手頃",
+      "mid": "スタンダード",
+      "luxury": "ラグジュアリー"
+    },
+    "group": {
+      "question": "誰と旅しますか？",
+      "solo": "一人旅",
+      "couple": "パートナーと",
+      "family": "家族旅行",
+      "group": "友人グループ"
+    }
+  },
+  "decisionShortcuts": {
+    "cruises": {
+      "title": "ハロン湾クルーズ",
+      "description": "UNESCO世界遺産の海景を巡る宿泊クルーズ"
+    },
+    "tours": {
+      "title": "ベトナムガイドツアー",
+      "description": "地元の専門ガイドと巡る複数日程の旅"
+    },
+    "explore": {
+      "title": "地域別に探す",
+      "description": "インタラクティブマップで目的地を探索"
+    },
+    "cta": "選択肢を見る"
+  },
   "common": {
     "from": "料金",
     "perGuest": "/ 1名様",

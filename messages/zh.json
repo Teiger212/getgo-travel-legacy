@@ -42,6 +42,45 @@
     "quickMap": "地区地图",
     "scrollHint": "向下滚动探索"
   },
+  "guidedSelector": {
+    "step": "第 {current} 步，共 {total} 步",
+    "back": "返回",
+    "findingTrips": "正在为您寻找合适的行程…",
+    "tripLength": {
+      "question": "您的行程有多长？",
+      "short": "2–3天",
+      "medium": "4–7天",
+      "long": "8天以上"
+    },
+    "budget": {
+      "question": "您的预算是多少？",
+      "budget": "经济实惠",
+      "mid": "中等消费",
+      "luxury": "豪华出行"
+    },
+    "group": {
+      "question": "和谁一起旅行？",
+      "solo": "独自出行",
+      "couple": "和伴侣",
+      "family": "家庭出游",
+      "group": "朋友团体"
+    }
+  },
+  "decisionShortcuts": {
+    "cruises": {
+      "title": "下龙湾游轮",
+      "description": "在UNESCO世界遗产海湾上过夜游轮之旅"
+    },
+    "tours": {
+      "title": "越南导游团",
+      "description": "由专业本地导游带领的多日行程"
+    },
+    "explore": {
+      "title": "按地区探索",
+      "description": "通过互动地图浏览目的地"
+    },
+    "cta": "查看选项"
+  },
   "common": {
     "from": "起价",
     "perGuest": "/ 每人",

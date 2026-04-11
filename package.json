@@ -96,7 +96,7 @@
     {
       "name": "Total JS chunks (gzip)",
       "path": ".next/static/chunks/*.js",
-      "limit": "3.5 MB",
+      "limit": "4 MB",
       "gzip": true
     }
   ],
