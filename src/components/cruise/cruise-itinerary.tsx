@@ -1,0 +1,51 @@
+import { FadeIn } from "@/components/animations/fade-in"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+
+type CruiseItineraryDay = {
+  title?: string | null
+  activities?: { time?: string | null; activity?: string | null }[] | null
+}
+
+type CruiseItineraryProps = {
+  itinerary: CruiseItineraryDay[]
+  heading: string
+}
+
+export function CruiseItinerary({ itinerary, heading }: CruiseItineraryProps) {
+  if (!itinerary || itinerary.length === 0) return null
+
+  return (
+    <FadeIn>
+      <h2 className="text-xl font-semibold text-foreground">{heading}</h2>
+      <Accordion
+        type="single"
+        collapsible
+        className="mt-4"
+        defaultValue={itinerary.length === 1 ? "day-1" : undefined}
+      >
+        {itinerary.map((day, dayIndex) => (
+          <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
+            <AccordionTrigger className="text-base font-medium">{day.title}</AccordionTrigger>
+            <AccordionContent>
+              <ul className="space-y-3 text-muted-foreground">
+                {(day.activities ?? []).map((activity, actIndex) => (
+                  <li key={actIndex} className="flex items-start gap-2">
+                    <span className="mt-1 text-xs font-medium text-neutral-400">
+                      {activity.time}
+                    </span>
+                    {activity.activity}
+                  </li>
+                ))}
+              </ul>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </FadeIn>
+  )
+}

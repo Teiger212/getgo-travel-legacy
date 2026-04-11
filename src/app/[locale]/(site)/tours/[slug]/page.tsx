@@ -1,4 +1,4 @@
-import { Check, Clock, Globe, Hotel, MapPin, Star, Users, Utensils } from "lucide-react"
+import { Check, Clock, Globe, MapPin, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
@@ -8,20 +8,15 @@ import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { BestForBadge } from "@/components/shared/best-for-badge"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
+import { ProductDetailHeader } from "@/components/shared/product-detail-header"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
+import { TourItinerary } from "@/components/tour/tour-itinerary"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getBrandName } from "@/lib/brand"
@@ -191,50 +186,31 @@ export default async function TourDetailPage({
         <div id="hero-sentinel" />
 
         {/* Title + Info Bar */}
-        <FadeIn direction="up" delay={0.1} className="mt-8">
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            {tour.name}
-          </h1>
-
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1.5">
-              <Clock className="size-4" />
-              {formatDuration(tour.durationDays, tour.durationNights, tdurationFormat)}
-            </span>
-            {tour.groupSize && (
-              <span className="flex items-center gap-1.5">
-                <Users className="size-4" />
-                {tour.groupSize}
-              </span>
-            )}
-            {tour.regions && tour.regions.length > 0 && (
-              <span className="flex items-center gap-1.5">
-                <MapPin className="size-4" />
-                {tour.regions.map((r) => t(`region_${r}`)).join(", ")}
-              </span>
-            )}
-            {tour.countries && tour.countries.length > 0 && (
-              <span className="flex items-center gap-1.5">
-                <Globe className="size-4" />
-                {tour.countries.join(", ")}
-              </span>
-            )}
-            {tour.rating != null && tour.reviewCount != null && tour.reviewCount > 0 && (
-              <span className="flex items-center gap-1.5">
-                <Star className="size-4 fill-golden-hour text-golden-hour" />
-                {tour.rating} ({tour.reviewCount} {tc("reviews")})
-              </span>
-            )}
-          </div>
-
-          {tour.bestFor && tour.bestFor.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {tour.bestFor.map((tag) => (
-                <BestForBadge key={tag} label={tc(`bestFor_${tag}`)} />
-              ))}
-            </div>
-          )}
-        </FadeIn>
+        <ProductDetailHeader
+          wrapInFadeIn
+          title={tour.name}
+          meta={[
+            {
+              icon: Clock,
+              label: formatDuration(tour.durationDays, tour.durationNights, tdurationFormat),
+            },
+            ...(tour.groupSize ? [{ icon: Users, label: tour.groupSize }] : []),
+            ...(tour.regions?.length
+              ? [{ icon: MapPin, label: tour.regions.map((r) => t(`region_${r}`)).join(", ") }]
+              : []),
+            ...(tour.countries?.length ? [{ icon: Globe, label: tour.countries.join(", ") }] : []),
+            ...(tour.rating != null && tour.reviewCount != null && tour.reviewCount > 0
+              ? [
+                  {
+                    icon: Star,
+                    label: `${tour.rating} (${tour.reviewCount} ${tc("reviews")})`,
+                    iconClassName: "fill-golden-hour text-golden-hour",
+                  },
+                ]
+              : []),
+          ]}
+          bestFor={tour.bestFor?.map((tag) => ({ key: tag, label: tc(`bestFor_${tag}`) }))}
+        />
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
           {/* Main content */}
@@ -273,51 +249,11 @@ export default async function TourDetailPage({
             )}
 
             {/* Itinerary */}
-            {tour.itinerary && tour.itinerary.length > 0 && (
-              <FadeIn direction="up">
-                <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
-                <Accordion
-                  type="single"
-                  collapsible
-                  className="mt-4"
-                  defaultValue={
-                    tour.itinerary.length === 1 ? `day-${tour.itinerary[0].dayNumber}` : undefined
-                  }
-                >
-                  {tour.itinerary.map((day) => (
-                    <AccordionItem key={day.dayNumber} value={`day-${day.dayNumber}`}>
-                      <AccordionTrigger className="text-left">
-                        <span className="flex items-center gap-3">
-                          <Badge variant="outline" className="shrink-0">
-                            {t("day")} {day.dayNumber}
-                          </Badge>
-                          <span className="font-medium">{day.title}</span>
-                        </span>
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        {day.description && (
-                          <p className="mb-4 text-muted-foreground">{day.description}</p>
-                        )}
-                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                          {day.meals && (
-                            <span className="flex items-center gap-1.5">
-                              <Utensils className="size-3.5" />
-                              {day.meals}
-                            </span>
-                          )}
-                          {day.accommodation && (
-                            <span className="flex items-center gap-1.5">
-                              <Hotel className="size-3.5" />
-                              {day.accommodation}
-                            </span>
-                          )}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </FadeIn>
-            )}
+            <TourItinerary
+              itinerary={tour.itinerary ?? []}
+              heading={t("itinerary")}
+              dayLabel={t("day")}
+            />
 
             {/* Includes / Excludes */}
             <FadeIn direction="up">
