@@ -53,18 +53,14 @@ test.describe("Mobile Components", () => {
     await page.goto("/")
     await expect(page.locator("main")).toBeVisible()
 
-    // Mobile hero container visible: div with md:hidden containing h1
-    const mobileHero = page.locator(".md\\:hidden").filter({ has: page.locator("h1") })
-    await expect(mobileHero).toBeVisible()
-
-    // h1 inside mobile hero is visible (use first() to avoid strict mode - desktop h1 also in DOM)
-    await expect(page.locator("h1").first()).toBeVisible()
+    // h1 visible in the single responsive layout
+    await expect(page.locator("h1")).toBeVisible()
 
     // Guided selector is the mobile CTA — step 1 question is visible
-    await expect(page.getByText(/how long is your trip/i).first()).toBeVisible()
+    await expect(page.getByText(/how long is your trip/i)).toBeVisible()
 
-    // Desktop grid NOT visible (hidden by default, md:block shows it)
-    await expect(page.locator(".hidden.md\\:block").first()).not.toBeVisible()
+    // Quick links are hidden on mobile (md:flex)
+    await expect(page.getByTestId("hero-cta")).not.toBeVisible()
 
     // No horizontal overflow
     const overflows = await page.evaluate(
