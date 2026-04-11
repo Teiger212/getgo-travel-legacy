@@ -136,22 +136,3 @@ body {
     min-height: 100svh;
   }
 }
-
-/* View Transitions API — native crossfade between route navigations.
-   Enabled via experimental.viewTransition in next.config.ts. */
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 280ms;
-  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
-}
