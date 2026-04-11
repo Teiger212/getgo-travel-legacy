@@ -88,10 +88,11 @@ export default async function BlogPostPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, tc, nt, post, brandName] = await Promise.all([
+  const [t, tc, nt, te, post, brandName] = await Promise.all([
     getTranslations("blogDetail"),
     getTranslations("common"),
     getTranslations("nav"),
+    getTranslations("explore"),
     getCachedBlogPostStatic(slug, locale),
     getBrandName(),
   ])
@@ -306,8 +307,16 @@ export default async function BlogPostPage({
         <BlogEditorialCta
           category={typedPost.category}
           regions={typedPost.regions}
+          regionNames={typedPost.regions
+            ?.map((r) => {
+              try {
+                return te(`region_${r}` as Parameters<typeof te>[0])
+              } catch {
+                return null
+              }
+            })
+            .filter((n): n is string => Boolean(n))}
           labels={{
-            ctaBoth: t("ctaBoth"),
             ctaCruise: t("ctaCruise"),
             ctaTours: t("ctaTours"),
             ctaFallback: t("ctaFallback"),
