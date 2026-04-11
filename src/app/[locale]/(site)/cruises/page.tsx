@@ -4,6 +4,7 @@ import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { BASE_URL } from "@/lib/constants"
+import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
@@ -26,8 +27,14 @@ export async function generateMetadata({
   })
 }
 
-export default async function CruisesPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
+export default async function CruisesPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
   const [t, nt, sanityCruises] = await Promise.all([
@@ -50,6 +57,8 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
       cabinCount: c.cabinCount ?? undefined,
     }
   })
+
+  const { filtered, totalCount, filteredCount } = filterAndSortCruises(cruiseCards, sp)
 
   const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`
   const collectionItems = cruises.map((c) => ({
@@ -77,7 +86,7 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
         )}
         scriptKey="graph"
       />
-      <CruiseGrid cruises={cruiseCards} />
+      <CruiseGrid cruises={filtered} totalCount={totalCount} filteredCount={filteredCount} />
     </ListingPageLayout>
   )
 }
