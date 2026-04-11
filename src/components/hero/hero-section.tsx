@@ -1,10 +1,10 @@
 "use client"
 
-import { Compass, Map as MapIcon, Search, Ship } from "lucide-react"
+import { Compass, Map as MapIcon, Ship } from "lucide-react"
 import dynamic from "next/dynamic"
 import { useTranslations } from "next-intl"
-import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
+import { HeroGuidedSelector } from "./hero-guided-selector"
 
 // Code-split GSAP + hero animation into its own chunk.
 // SSR stays enabled so the static SVG (map + first landmark) renders server-side
@@ -34,29 +34,9 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           </h1>
           <p className="mt-3 text-center text-base text-muted-foreground">{resolvedSubheadline}</p>
 
-          {/* Search stub */}
           <div className="mt-8 w-full max-w-sm">
-            <div className="flex cursor-default items-center rounded-full bg-white/90 shadow-lg">
-              <Search className="ml-4 size-5 shrink-0 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder={t("searchPlaceholder")}
-                className="w-full cursor-default bg-transparent py-3.5 pl-3 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-                disabled
-                aria-label={t("searchPlaceholder")}
-              />
-              <span className="mr-1.5 shrink-0 rounded-full bg-emerald-bay px-5 py-2 text-sm font-semibold text-white">
-                {t("searchButton")}
-              </span>
-            </div>
-            <p className="mt-2 text-center text-xs text-muted-foreground">{t("searchHint")}</p>
+            <HeroGuidedSelector />
           </div>
-
-          <Button size="lg" asChild className="mt-6 min-h-[44px]">
-            <Link href="/tours" data-testid="hero-cta">
-              {t("exploreTours")}
-            </Link>
-          </Button>
         </div>
       </div>
 
@@ -77,22 +57,8 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             {resolvedSubheadline}
           </p>
 
-          {/* Search stub */}
-          <div className="mt-20 ml-4 max-w-lg">
-            <div className="flex cursor-default items-center rounded-full bg-white/90 shadow-lg">
-              <Search className="ml-5 size-5 shrink-0 text-muted-foreground" />
-              <input
-                type="text"
-                placeholder={t("searchPlaceholder")}
-                className="w-full cursor-default bg-transparent py-4 pl-3 pr-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
-                disabled
-                aria-label={t("searchPlaceholder")}
-              />
-              <span className="mr-2 shrink-0 rounded-full bg-emerald-bay px-6 py-2.5 text-sm font-semibold text-white">
-                {t("searchButton")}
-              </span>
-            </div>
-            <p className="mt-2 ml-5 text-xs text-muted-foreground">{t("searchHint")}</p>
+          <div className="mt-16 ml-4 max-w-lg">
+            <HeroGuidedSelector />
           </div>
 
           {/* Quick-link navigation — editorial text links */}
