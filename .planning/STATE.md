@@ -370,6 +370,7 @@ Next up: Phase 25 — Decision Engine Completion
 | 260406-eql | Dynamic brand name based on domain (GetGo Travel / Lantern Route) | 2026-04-06 | 5fe771e | [260406-eql](./quick/260406-eql-dynamic-brand-name-based-on-domain-getgo/) |
 | 260411-w0d | Encrypt .env.local with dotenvx, remove from gitignore | 2026-04-11 | 2bc8b63 | [260411-w0d](./quick/260411-w0d-migrate-plaintext-env-local-secrets-to-d/) |
 | 260412-2jh | Extract ProductDetailHeader + 4 detail page components (tour/cruise/blog) | 2026-04-12 | 93f18e1, ea3dd6b, 4d03fdb, a2460f8 | [260412-2jh](./quick/260412-2jh-extract-productdetailheader-shared-compo/) |
+| 260412-57l | Refactor hero-section to single responsive layout, remove duplicate HeroGuidedSelector | 2026-04-12 | 1d799c3, 336f972 | [260412-57l](./quick/260412-57l-refactor-hero-section-to-single-responsi/) |
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 
