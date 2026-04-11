@@ -24,8 +24,6 @@ export interface FilterSection {
 
 interface FilterSidebarProps {
   sections: FilterSection[]
-  resultsCount: number
-  resultsLabel: string
   clearAllLabel: string
   onClearAll: () => void
   hasActiveFilters: boolean
@@ -33,8 +31,6 @@ interface FilterSidebarProps {
 
 export function FilterSidebar({
   sections,
-  resultsCount,
-  resultsLabel,
   clearAllLabel,
   onClearAll,
   hasActiveFilters,
@@ -88,10 +84,6 @@ export function FilterSidebar({
           </AccordionItem>
         ))}
       </Accordion>
-
-      <p className="pt-2 text-sm text-muted-foreground">
-        {resultsLabel.replace("{count}", String(resultsCount))}
-      </p>
     </div>
   )
 }

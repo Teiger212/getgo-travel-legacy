@@ -186,55 +186,46 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
   const { filtered } = useFilteredTours(tours)
 
   return (
-    <div className="mt-8">
-      {/* Results count — above filters */}
-      <p className="mb-4 text-sm text-muted-foreground">
-        {filtered.length === tours.length
-          ? t("toursCount", { count: tours.length })
-          : t("toursFiltered", { filtered: filtered.length, total: tours.length })}
-      </p>
+    <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
+      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+        <TourFilters totalCount={tours.length} filteredCount={filtered.length} />
+      </aside>
 
-      <div className="lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
-        <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+      <div>
+        <div className="lg:hidden">
           <TourFilters totalCount={tours.length} filteredCount={filtered.length} />
-        </aside>
-
-        <div>
-          <div className="lg:hidden">
-            <TourFilters totalCount={tours.length} filteredCount={filtered.length} />
-          </div>
-
-          {filtered.length === 0 ? (
-            <div className="mt-4 lg:mt-0">
-              <EmptyState
-                heading={t("noResults")}
-                body={tc("emptyStateBody")}
-                clearLabel={tc("clearFilters")}
-                onClearFilters={() => router.replace(pathname, { scroll: false })}
-              />
-            </div>
-          ) : (
-            <StaggerGrid>
-              {filtered.map((tour, index) => (
-                <StaggerGridItem key={tour.slug}>
-                  <ProductCard
-                    item={{
-                      ...tour,
-                      regionId: tour.regions?.[0],
-                    }}
-                    href="/tours"
-                    fromLabel={tc("from")}
-                    perGuestLabel={tc("perGuest")}
-                    bestForLabels={bestForLabels}
-                    // Mark the first row (desktop 3-col) as priority so the LCP image
-                    // is preloaded instead of waiting for lazy hydration.
-                    priority={index < 3}
-                  />
-                </StaggerGridItem>
-              ))}
-            </StaggerGrid>
-          )}
         </div>
+
+        {filtered.length === 0 ? (
+          <div className="mt-4 lg:mt-0">
+            <EmptyState
+              heading={t("noResults")}
+              body={tc("emptyStateBody")}
+              clearLabel={tc("clearFilters")}
+              onClearFilters={() => router.replace(pathname, { scroll: false })}
+            />
+          </div>
+        ) : (
+          <StaggerGrid>
+            {filtered.map((tour, index) => (
+              <StaggerGridItem key={tour.slug}>
+                <ProductCard
+                  item={{
+                    ...tour,
+                    regionId: tour.regions?.[0],
+                  }}
+                  href="/tours"
+                  fromLabel={tc("from")}
+                  perGuestLabel={tc("perGuest")}
+                  bestForLabels={bestForLabels}
+                  // Mark the first row (desktop 3-col) as priority so the LCP image
+                  // is preloaded instead of waiting for lazy hydration.
+                  priority={index < 3}
+                />
+              </StaggerGridItem>
+            ))}
+          </StaggerGrid>
+        )}
       </div>
     </div>
   )
