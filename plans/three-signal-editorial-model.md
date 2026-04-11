@@ -21,7 +21,7 @@ Durable decisions that apply across all phases. If any of these need to change, 
 
 - **Migration script pattern:** dotenv config + Sanity client + dry-run default + `--confirm` flag for live writes + dataset-scoped snapshot + idempotent re-runs. Inherited from existing migrations in `scripts/` (e.g. `migrate-cruise-tour-shape.ts`, `rename-featured-and-unset-isTopPick.ts`).
 
-- **Editorial ownership (launch period):** founder. `isFeatured` dual-gate policy (quality + commercial, quality is primary) is documented in `docs/PMF-GTM-STRATEGY.md` Section 2.5.1 with 6 trust guardrails. Delegation revisited when the team grows.
+- **Editorial ownership (launch period):** founder. `isFeatured` dual-gate policy (quality + commercial, quality is primary) is documented in `.planning/EDITORIAL-POLICY.md` (committed, canonical) with 6 trust guardrails. Strategic rationale for the approach lives in `docs/PMF-GTM-STRATEGY.md` Section 2.5.1 (gitignored). Delegation revisited when the team grows.
 
 - **"No 'featured' in user copy" rule:** internal code and i18n key names on `/explore` rename to `handpicked*`. English display strings are already compliant and stay unchanged.
 
@@ -137,7 +137,7 @@ Pure internal renaming. No user-visible behavior change. No schema impact. Compl
 
 ### What to build
 
-Document the three-signal editorial model as canonical policy in `docs/PMF-GTM-STRATEGY.md` Section 2.5.1. Include the dual-gate definition for `isFeatured`, the 6 trust guardrails, and the current ownership note (founder, launch period, delegation deferred).
+Document the three-signal editorial model as canonical policy. Create a committed `.planning/EDITORIAL-POLICY.md` (reachable from any clone) with the dual-gate definition, 6 trust guardrails, canonical enum values, and ownership note. Mirror the strategic rationale (WHY) into `docs/PMF-GTM-STRATEGY.md` Section 2.5.1 as a rationale-only surface pointing at the committed policy.
 
 Update `.planning/pre-launch-notes.md`: remove the "Hero Featured Card component — needs deliberation before wiring" section (resolved by the three-signal model), update the "Homepage featured products section missing" entry to reference the new model, and add three new deferred-work entries:
 - Editorial population backlog (400 empty bestFor tags + zero badge values)
@@ -148,7 +148,8 @@ No code changes, pure docs commit. Should land LAST so commit references from ea
 
 ### Acceptance criteria
 
-- [ ] `docs/PMF-GTM-STRATEGY.md` Section 2.5.1 contains a "Three-signal editorial model" subsection
+- [ ] `.planning/EDITORIAL-POLICY.md` (committed, canonical) exists with the three-signal model, enum values, dual-gate definition, 6 guardrails, and ownership note
+- [ ] `docs/PMF-GTM-STRATEGY.md` Section 2.5.1 points to `.planning/EDITORIAL-POLICY.md` and holds only the strategic rationale for WHY we chose this approach
 - [ ] The subsection documents the dual-gate definition for `isFeatured` (quality primary, commercial secondary)
 - [ ] The subsection lists all 6 trust guardrails
 - [ ] The subsection names the current editorial owner (founder) and the delegation-deferred note
