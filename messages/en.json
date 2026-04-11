@@ -42,6 +42,44 @@
     "quickMap": "Regional Map",
     "scrollHint": "Scroll to explore"
   },
+  "guidedSelector": {
+    "step": "Step {current} of {total}",
+    "back": "Back",
+    "findingTrips": "Finding your trips…",
+    "tripLength": {
+      "question": "How long is your trip?",
+      "short": "2–3 days",
+      "medium": "4–7 days",
+      "long": "8+ days"
+    },
+    "budget": {
+      "question": "What’s your budget?",
+      "budget": "Value",
+      "mid": "Mid-range",
+      "luxury": "Luxury"
+    },
+    "style": {
+      "question": "What’s your travel style?",
+      "relaxed": "Relaxed",
+      "adventure": "Adventure",
+      "culture": "Culture"
+    }
+  },
+  "decisionShortcuts": {
+    "cruises": {
+      "title": "Ha Long Bay Cruises",
+      "description": "Overnight cruises through UNESCO-listed seascapes"
+    },
+    "tours": {
+      "title": "Guided Vietnam Tours",
+      "description": "Multi-day itineraries with expert local guides"
+    },
+    "explore": {
+      "title": "Explore by Region",
+      "description": "Browse destinations on an interactive map"
+    },
+    "cta": "View options"
+  },
   "common": {
     "from": "From",
     "perGuest": "/ guest",

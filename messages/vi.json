@@ -42,6 +42,44 @@
     "quickMap": "Bản đồ",
     "scrollHint": "Cuộn để khám phá"
   },
+  "guidedSelector": {
+    "step": "Bước {current} / {total}",
+    "back": "Quay lại",
+    "findingTrips": "Đang tìm chuyến đi phù hợp…",
+    "tripLength": {
+      "question": "Chuyến đi của bạn kéo dài bao lâu?",
+      "short": "2–3 ngày",
+      "medium": "4–7 ngày",
+      "long": "8+ ngày"
+    },
+    "budget": {
+      "question": "Ngân sách của bạn là bao nhiêu?",
+      "budget": "Tiết kiệm",
+      "mid": "Tầm trung",
+      "luxury": "Cao cấp"
+    },
+    "style": {
+      "question": "Phong cách du lịch của bạn?",
+      "relaxed": "Thư giãn",
+      "adventure": "Khám phá",
+      "culture": "Văn hoá"
+    }
+  },
+  "decisionShortcuts": {
+    "cruises": {
+      "title": "Du thuyền Vịnh Hạ Long",
+      "description": "Nghỉ đêm trên du thuyền qua vịnh được UNESCO công nhận"
+    },
+    "tours": {
+      "title": "Tour Việt Nam có hướng dẫn viên",
+      "description": "Hành trình nhiều ngày cùng hướng dẫn viên địa phương chuyên nghiệp"
+    },
+    "explore": {
+      "title": "Khám phá theo vùng",
+      "description": "Duyệt điểm đến qua bản đồ tương tác"
+    },
+    "cta": "Xem lựa chọn"
+  },
   "common": {
     "from": "Từ",
     "perGuest": "/ khách",

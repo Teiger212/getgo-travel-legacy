@@ -42,6 +42,44 @@
     "quickMap": "지역 지도",
     "scrollHint": "스크롤하여 탐색"
   },
+  "guidedSelector": {
+    "step": "{total}단계 중 {current}단계",
+    "back": "뒤로",
+    "findingTrips": "맞춤 여행을 찾는 중…",
+    "tripLength": {
+      "question": "여행 기간은 얼마나 되시나요?",
+      "short": "2–3일",
+      "medium": "4–7일",
+      "long": "8일 이상"
+    },
+    "budget": {
+      "question": "예산은 어느 정도인가요?",
+      "budget": "알뜰",
+      "mid": "중간",
+      "luxury": "럭셔리"
+    },
+    "style": {
+      "question": "선호하는 여행 스타일은?",
+      "relaxed": "여유로운",
+      "adventure": "모험적인",
+      "culture": "문화 탐방"
+    }
+  },
+  "decisionShortcuts": {
+    "cruises": {
+      "title": "하롱베이 크루즈",
+      "description": "UNESCO 세계유산 해안을 유람하는 1박 크루즈"
+    },
+    "tours": {
+      "title": "베트남 가이드 투어",
+      "description": "현지 전문 가이드와 함께하는 다일 여행"
+    },
+    "explore": {
+      "title": "지역별 탐색",
+      "description": "인터랙티브 지도로 여행지를 둘러보세요"
+    },
+    "cta": "옵션 보기"
+  },
   "common": {
     "from": "최저",
     "perGuest": "/ 1인",
