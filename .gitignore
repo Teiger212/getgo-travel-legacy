@@ -16,7 +16,7 @@ dist/
 pnpm-debug.log*
 
 # Environment
-# .env.local is encrypted via dotenvx — safe to commit
+# .env.production and .env.development are encrypted via dotenvx — safe to commit
 .env.development.local
 .env.test.local
 .env.production.local
