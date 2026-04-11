@@ -60,8 +60,8 @@ test.describe("Mobile Components", () => {
     // h1 inside mobile hero is visible (use first() to avoid strict mode - desktop h1 also in DOM)
     await expect(page.locator("h1").first()).toBeVisible()
 
-    // CTA button is visible and actionable
-    await expect(page.locator("[data-testid='hero-cta']").first()).toBeVisible()
+    // Guided selector is the mobile CTA — step 1 question is visible
+    await expect(page.getByText(/how long is your trip/i).first()).toBeVisible()
 
     // Desktop grid NOT visible (hidden by default, md:block shows it)
     await expect(page.locator(".hidden.md\\:block").first()).not.toBeVisible()
