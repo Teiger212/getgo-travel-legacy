@@ -75,12 +75,10 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
             {resolvedSubheadline}
           </p>
 
-          <div className="mt-16 ml-4 max-w-lg">
-            <HeroGuidedSelector />
-          </div>
+          <HeroGuidedSelector className="mt-8 ml-4 max-w-lg" />
 
           {/* Quick-link navigation — editorial text links */}
-          <div className="mt-14 ml-4 flex max-w-lg gap-12">
+          <div className="mt-6 ml-4 flex max-w-lg gap-12">
             <Link
               href="/tours"
               data-testid="hero-cta"

@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { useRouter } from "@/i18n/navigation"
+import { cn } from "@/lib/utils"
 
 type Step = 0 | 1 | 2
 type TripLength = "short" | "medium" | "long"
@@ -32,7 +33,7 @@ const BUDGET_TO_PRICE: Record<Budget, string> = {
   luxury: "300plus",
 }
 
-export function HeroGuidedSelector() {
+export function HeroGuidedSelector({ className }: { className?: string }) {
   const t = useTranslations("guidedSelector")
   const router = useRouter()
 
@@ -97,7 +98,7 @@ export function HeroGuidedSelector() {
   }
 
   return (
-    <div className="rounded-2xl bg-white/90 p-5 shadow-lg backdrop-blur-sm">
+    <div className={cn("rounded-2xl bg-white/90 p-5 shadow-lg backdrop-blur-sm", className)}>
       {/* Progress indicator */}
       <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
         {t("step", { current: step + 1, total: 3 })}
