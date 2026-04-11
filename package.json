@@ -4,9 +4,9 @@
   "private": true,
   "packageManager": "pnpm@10.32.1",
   "scripts": {
-    "dev": "dotenvx run -- next dev",
-    "build": "dotenvx run -- next build",
-    "start": "dotenvx run -- next start",
+    "dev": "dotenvx run -f .env -f .env.local -- next dev",
+    "build": "dotenvx run -f .env -f .env.local -- next build",
+    "start": "dotenvx run -f .env -f .env.local -- next start",
     "lint": "biome check src/",
     "lint:fix": "biome check --write src/",
     "format": "biome format --write src/",
