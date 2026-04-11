@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
+import { DecisionShortcuts } from "@/components/conversion/decision-shortcuts"
 import { HeroSection } from "@/components/hero/hero-section"
 import { HomeCta } from "@/components/home/home-cta"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
@@ -128,6 +129,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         className="relative z-10 h-16 bg-gradient-to-b from-parchment to-background md:h-24"
         aria-hidden="true"
       />
+
+      <DecisionShortcuts />
 
       <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
         <WhyChooseSection usps={usps} stats={stats} />
