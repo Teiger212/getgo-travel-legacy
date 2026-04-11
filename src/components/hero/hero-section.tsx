@@ -1,10 +1,17 @@
 "use client"
 
 import { Compass, Map as MapIcon, Search, Ship } from "lucide-react"
+import dynamic from "next/dynamic"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
-import { HeroRouteAnimation } from "./hero-route-animation"
+
+// Code-split GSAP + hero animation into its own chunk.
+// SSR stays enabled so the static SVG (map + first landmark) renders server-side
+// with no CLS; GSAP runtime (~30–50 KB) is fetched separately during hydration.
+const HeroRouteAnimation = dynamic(() =>
+  import("./hero-route-animation").then((m) => ({ default: m.HeroRouteAnimation })),
+)
 
 interface HeroSectionProps {
   headline?: string

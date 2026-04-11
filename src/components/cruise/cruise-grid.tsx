@@ -67,7 +67,7 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
           </div>
         ) : (
           <StaggerGrid>
-            {filtered.map((cruise) => (
+            {filtered.map((cruise, index) => (
               <StaggerGridItem key={cruise.slug}>
                 <ProductCard
                   item={cruise}
@@ -75,6 +75,9 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                   fromLabel={tc("from")}
                   perGuestLabel={tc("perGuest")}
                   bestForLabels={bestForLabels}
+                  // Mark the first row (desktop 3-col) as priority so the LCP image
+                  // is preloaded instead of waiting for lazy hydration.
+                  priority={index < 3}
                   meta={
                     <>
                       {cruise.groupSize && (
