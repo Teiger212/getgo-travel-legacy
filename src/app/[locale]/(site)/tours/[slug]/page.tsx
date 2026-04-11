@@ -1,4 +1,4 @@
-import { Check, Clock, Globe, Hotel, MapPin, Star, Users, Utensils } from "lucide-react"
+import { Check, Clock, Globe, MapPin, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
@@ -16,12 +16,7 @@ import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-la
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
+import { TourItinerary } from "@/components/tour/tour-itinerary"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getBrandName } from "@/lib/brand"
@@ -254,51 +249,11 @@ export default async function TourDetailPage({
             )}
 
             {/* Itinerary */}
-            {tour.itinerary && tour.itinerary.length > 0 && (
-              <FadeIn direction="up">
-                <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
-                <Accordion
-                  type="single"
-                  collapsible
-                  className="mt-4"
-                  defaultValue={
-                    tour.itinerary.length === 1 ? `day-${tour.itinerary[0].dayNumber}` : undefined
-                  }
-                >
-                  {tour.itinerary.map((day) => (
-                    <AccordionItem key={day.dayNumber} value={`day-${day.dayNumber}`}>
-                      <AccordionTrigger className="text-left">
-                        <span className="flex items-center gap-3">
-                          <Badge variant="outline" className="shrink-0">
-                            {t("day")} {day.dayNumber}
-                          </Badge>
-                          <span className="font-medium">{day.title}</span>
-                        </span>
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        {day.description && (
-                          <p className="mb-4 text-muted-foreground">{day.description}</p>
-                        )}
-                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                          {day.meals && (
-                            <span className="flex items-center gap-1.5">
-                              <Utensils className="size-3.5" />
-                              {day.meals}
-                            </span>
-                          )}
-                          {day.accommodation && (
-                            <span className="flex items-center gap-1.5">
-                              <Hotel className="size-3.5" />
-                              {day.accommodation}
-                            </span>
-                          )}
-                        </div>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </FadeIn>
-            )}
+            <TourItinerary
+              itinerary={tour.itinerary ?? []}
+              heading={t("itinerary")}
+              dayLabel={t("day")}
+            />
 
             {/* Includes / Excludes */}
             <FadeIn direction="up">
