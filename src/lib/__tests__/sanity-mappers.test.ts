@@ -22,7 +22,7 @@ const baseCruise = {
   rating: 4.7,
   reviewCount: 82,
   description: "A beautiful cruise through Ha Long Bay.",
-  badge: "Best Seller",
+  badge: "bestSeller",
   groupSize: "Max 40 guests",
   bestFor: ["couples", "families"],
   highlights: ["Kayaking", "Cave exploration"],
@@ -43,7 +43,7 @@ const baseTour = {
   rating: 4.9,
   reviewCount: 35,
   description: "Explore northern Vietnam in 8 days.",
-  badge: "Popular",
+  badge: "topRated",
   highlights: ["Ha Giang Loop", "Bac Ha Market"],
   mainImage: {
     _type: "image",
@@ -78,7 +78,7 @@ describe("mapCruiseToCard()", () => {
   it("maps description, badge, bestFor, highlights", () => {
     const card = mapCruiseToCard(baseCruise)
     expect(card.description).toBe("A beautiful cruise through Ha Long Bay.")
-    expect(card.badge).toBe("Best Seller")
+    expect(card.badge).toBe("bestSeller")
     expect(card.bestFor).toEqual(["couples", "families"])
     expect(card.highlights).toEqual(["Kayaking", "Cave exploration"])
   })
@@ -144,7 +144,7 @@ describe("mapTourToCard()", () => {
   it("maps description, badge, highlights", () => {
     const card = mapTourToCard(baseTour)
     expect(card.description).toBe("Explore northern Vietnam in 8 days.")
-    expect(card.badge).toBe("Popular")
+    expect(card.badge).toBe("topRated")
     expect(card.highlights).toEqual(["Ha Giang Loop", "Bac Ha Market"])
   })
 

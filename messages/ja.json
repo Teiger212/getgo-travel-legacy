@@ -391,9 +391,9 @@
     "region_mekong_desc": "水上マーケット、果樹園、川辺の暮らし",
     "region_mekong_detail": "迷路のような水路を船で巡り、夜明けの水上マーケットでトロピカルフルーツを値切り、ココナッツ椰子の林を自転車で駆け抜け、ベトナムで最も新鮮な川魚料理を堪能しましょう。",
     "cruisesLabel": "クルーズ",
-    "featuredCruises": "人気のハロン湾クルーズ",
+    "handpickedCruises": "人気のハロン湾クルーズ",
     "toursLabel": "ツアー",
-    "featuredTours": "人気のベトナムツアー",
+    "handpickedTours": "人気のベトナムツアー",
     "viewAll": "すべて見る →",
     "seeTours": "ツアーを見る",
     "seeBlogPosts": "ブログ記事を読む",
@@ -441,5 +441,16 @@
     "dayTrip": "日帰り",
     "daysOnly": "{days, plural, other {#日}}",
     "daysNights": "{days, plural, other {#日}}{nights, plural, other {#泊}}"
+  },
+  "__badgeComment": "TODO: native-speaker review. Current values are machine-translated placeholders pending post-launch translation quality pass (zh/ko/ja are not exposed in the language switcher).",
+  "badge": {
+    "bestSeller": "ベストセラー",
+    "topRated": "高評価",
+    "newArrival": "新着",
+    "limitedTime": "期間限定",
+    "familyOwned": "家族経営",
+    "smallGroup": "少人数グループ",
+    "authenticExperience": "本格体験",
+    "ecoFriendly": "エコフレンドリー"
   }
 }

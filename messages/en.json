@@ -391,9 +391,9 @@
     "region_mekong_desc": "Floating markets, fruit orchards, and river life",
     "region_mekong_detail": "Navigate a maze of waterways by boat, barter for tropical fruit at dawn floating markets, cycle through coconut palm groves, and taste the freshest river seafood in Vietnam.",
     "cruisesLabel": "Cruises",
-    "featuredCruises": "Top Ha Long Bay Cruises",
+    "handpickedCruises": "Top Ha Long Bay Cruises",
     "toursLabel": "Tours",
-    "featuredTours": "Popular Vietnam Tours",
+    "handpickedTours": "Popular Vietnam Tours",
     "viewAll": "View all →",
     "seeTours": "See tours",
     "seeBlogPosts": "Read blog posts",
@@ -441,5 +441,15 @@
     "dayTrip": "Day trip",
     "daysOnly": "{days, plural, =1 {# Day} other {# Days}}",
     "daysNights": "{days, plural, =1 {# Day} other {# Days}} / {nights, plural, =1 {# Night} other {# Nights}}"
+  },
+  "badge": {
+    "bestSeller": "Best Seller",
+    "topRated": "Top Rated",
+    "newArrival": "New Arrival",
+    "limitedTime": "Limited Time",
+    "familyOwned": "Family Owned",
+    "smallGroup": "Small Group",
+    "authenticExperience": "Authentic Experience",
+    "ecoFriendly": "Eco Friendly"
   }
 }

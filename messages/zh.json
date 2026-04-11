@@ -391,9 +391,9 @@
     "region_mekong_desc": "水上市场、果园和河畔生活",
     "region_mekong_detail": "乘船穿梭于纵横交错的水道之间，在晨曦中的水上市场挑选热带鲜果，骑行穿过椰林小径，品尝越南最鲜美的河鲜。",
     "cruisesLabel": "邮轮",
-    "featuredCruises": "精选下龙湾邮轮",
+    "handpickedCruises": "精选下龙湾邮轮",
     "toursLabel": "旅游线路",
-    "featuredTours": "热门越南线路",
+    "handpickedTours": "热门越南线路",
     "viewAll": "查看全部 →",
     "seeTours": "查看旅游",
     "seeBlogPosts": "阅读博客文章",
@@ -441,5 +441,16 @@
     "dayTrip": "一日游",
     "daysOnly": "{days, plural, other {#天}}",
     "daysNights": "{days, plural, other {#天}}{nights, plural, other {#晚}}"
+  },
+  "__badgeComment": "TODO: native-speaker review. Current values are machine-translated placeholders pending post-launch translation quality pass (zh/ko/ja are not exposed in the language switcher).",
+  "badge": {
+    "bestSeller": "畅销",
+    "topRated": "高评分",
+    "newArrival": "新品",
+    "limitedTime": "限时",
+    "familyOwned": "家族经营",
+    "smallGroup": "小团",
+    "authenticExperience": "原汁原味",
+    "ecoFriendly": "环保"
   }
 }

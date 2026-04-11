@@ -1,4 +1,6 @@
-import { defineField } from "sanity"
+import { defineArrayMember, defineField } from "sanity"
+import { BADGE_OPTIONS } from "./badge"
+import { BEST_FOR_OPTIONS } from "./best-for"
 import { mediaFields } from "./media"
 import { regionsField } from "./regions"
 import { slugField } from "./slug"
@@ -15,9 +17,15 @@ import { slugField } from "./slug"
  * tour.
  *
  * Field order in Studio: internalName → slug → regions → durationDays →
- * rating → reviewCount → isFeatured → price → media fields.
+ * rating → reviewCount → isFeatured → badge → bestFor → price → media fields.
  * Each schema adds its own doc-specific fields (cruise: cruiseArea, launchYear,
  * cabinCount, durationNights; tour: countries, tourType, durationNights).
+ *
+ * `bestFor` lives on the parent (not the translation doc) because the tag IDs
+ * (`"couples"`, `"luxury"`) are language-agnostic metadata — display strings
+ * are resolved at render time via `bestFor_*` i18n keys. Keeping the array on
+ * the parent means tagging 400 products isn't a 5x-per-locale chore as more
+ * languages are added.
  */
 export function sharedProductFields(docType: "cruise" | "tour") {
   return [
@@ -62,6 +70,29 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       description:
         "Surface this product as an editorially featured pick. Featured products appear in the /explore featured sections and sort to the top of listing pages.",
       initialValue: false,
+    }),
+    defineField({
+      name: "badge",
+      title: "Badge",
+      type: "string",
+      group: "details",
+      description:
+        "Optional single editorial claim shown on the card image corner. Pick AT MOST ONE — the strongest claim wins. Language-agnostic ID; display comes from badge.* i18n keys.",
+      options: {
+        list: BADGE_OPTIONS,
+      },
+    }),
+    defineField({
+      name: "bestFor",
+      title: "Best For",
+      type: "array",
+      group: "details",
+      description:
+        "Audience segment tags. Drives the Best For filter on listing pages and the card pills. Tag IDs are language-agnostic; display strings come from bestFor_* i18n keys.",
+      of: [defineArrayMember({ type: "string" })],
+      options: {
+        list: BEST_FOR_OPTIONS,
+      },
     }),
     defineField({
       name: "price",

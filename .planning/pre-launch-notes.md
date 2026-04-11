@@ -133,6 +133,18 @@
 
 **Field naming:** the boolean field on cruise + tour parent docs is `isFeatured` (renamed from `featured` in commit `55e2a9d` for boolean naming convention). The GROQ query filter is `isFeatured == true`. Blog, testimonial, and externalReview kept the older `featured` field name since they're different concepts with different lifecycles.
 
+**Three-signal editorial model (PR #85):** when this follow-up lands, it must respect the three-signal model codified in `.planning/EDITORIAL-POLICY.md` — specifically the guardrail that **the word "featured" never appears in user-visible copy**. The section headers on the homepage should use "Handpicked" / "Top" / "Our picks" framing, NOT "Featured Cruises" / "Featured Tours". The new `badge` enum (cruise/tour parent, 8 values: `bestSeller, topRated, newArrival, limitedTime, familyOwned, smallGroup, authenticExperience, ecoFriendly`) and the parent-level `bestFor` tags are both available on the products — the homepage cards will naturally render them via `ProductCard` once populated. See `.planning/EDITORIAL-POLICY.md` for the canonical rules and enum values.
+
+**Related: Hero Featured Card deliberation** (exists on the parallel `feat/decision-engine` branch as a pre-launch-notes entry added in commit `9e556b1`). When that branch merges, its "Hero Featured Card component — needs deliberation before wiring" section should be RESOLVED and removed — the three-signal model answers all 6 of its open questions:
+1. "What does the hero card do that ProductCard doesn't?" → Hero variant for a single editorially-curated product; picks via `isFeatured` candidate pool
+2. "Where does it live?" → Homepage above WhyChoose AND optionally above listing grids (use the same component)
+3. "One placement or multiple?" → Bundled with this homepage featured products work
+4. "Multiple featured products?" → Hero renders the first `isFeatured` product that matches the active `bestFor` filter (segment-aware); fallback to first `isFeatured` overall with no filter
+5. "Badge collision?" → Hero eyebrow reads from `badge` enum if set (e.g. "BEST SELLER"), falls back to soft-voice like "HANDPICKED" if no badge
+6. "Relationship to homepage featured products follow-up?" → Bundle them. This entry IS the home for the hero card work.
+
+The hero card component should probably land as part of this same follow-up PR, not as a separate branch — the two concepts are the same shape of work.
+
 ---
 
 ## Catalogue Grid — Islands Architecture Refactor
@@ -171,3 +183,200 @@ All three Core Web Vitals are still inside "Good" thresholds, but render-delay-d
 - Baseline: chrome-devtools trace on `/cruises` and `/tours`, record LCP / CLS / render-delay / DOMSize insight.
 - After refactor: same trace, expect LCP render-delay to drop by 50–70% (the hydration cost is gone). CLS should stay flat or improve. DOMSize insight may still fire (node count is the same) but matters less when most of those nodes are server-rendered.
 - Regression check: filters still work, URL state still syncs, locale switching still works, empty-state CTA still fires.
+
+---
+
+## Derive a unified `Product` type from TypeGen (replaces hand-written `BaseProductFields`)
+
+**Context:** Discovered on 2026-04-11 during Phase 2 of the three-signal editorial model work (PRD #84). After the cruise/tour shape alignment refactor merged (PR #82) and the `bestFor` + `badge` moves landed (phases 1 + 2 of the current PR #85), cruise and tour parent docs share **~80% of their fields** (24 shared / 30 cruise total / 27 tour total):
+
+- **Shared (24):** `_id, slug, name, description, mainImage, lqip, gallery, internalName, regions, durationDays, durationNights, rating, reviewCount, isFeatured, badge, bestFor, price, groupSize, highlights, fullDescription, includes, excludes, seo` + `itinerary` (name only — shapes differ, see below)
+- **Cruise-only (6):** `cruiseArea, launchYear, cabinCount, bookingFeatures, amenities, cabinTypes`
+- **Tour-only (3):** `countries, tourType, priceNote`
+
+### The current state is broken
+
+The hand-written `BaseProductFields` / `CruiseProduct` / `TourProduct` / `BaseProduct` discriminated union in `src/sanity/types.ts` is:
+
+1. **Stale by construction.** It duplicates a subset of fields that already exist in `types.generated.ts` (auto-generated from GROQ queries). `badge?: string | null` is hand-typed as a plain string even though TypeGen knows it's the 8-value enum. Every schema change requires manual sync of a type nobody reads.
+2. **Consumed only by dead code.** `product-mappers.ts` (`sanityCruiseToProduct` / `sanityTourToProduct`) uses `BaseProduct` as its return type, but `product-mappers.ts` is only imported by its own test file (`product-mappers.test.ts`). Zero production consumers. Whole chain is dead code still type-checking.
+3. **Incomplete.** The `CruiseProduct` / `TourProduct` variants only list 1-2 extension fields each, missing `launchYear`, `cabinCount`, `cabinTypes`, `bookingFeatures`, `amenities`, `countries`, `tourType`, `priceNote`, plus the `itinerary` shape divergence (cruise itinerary has `activities: [{ time, activity }]`, tour itinerary has `dayNumber, meals, accommodation`).
+
+### What "correct" looks like
+
+Derive a `Product` discriminated union from the GROQ-generated types using TypeScript utility types. Never hand-write the field list:
+
+```ts
+// src/sanity/types.ts — REPLACE BaseProductFields + BaseProduct
+type ProductBase = Pick<
+  SanityCruise,
+  | "_id" | "slug" | "name" | "description" | "mainImage" | "lqip"
+  | "regions" | "durationDays" | "durationNights" | "rating" | "reviewCount"
+  | "isFeatured" | "badge" | "bestFor" | "price" | "groupSize"
+  | "highlights" | "fullDescription" | "includes" | "excludes" | "seo"
+>
+
+type CruiseExt = ProductBase & {
+  type: "cruise"
+  cruiseArea: SanityCruise["cruiseArea"]
+  launchYear: SanityCruise["launchYear"]
+  cabinCount: SanityCruise["cabinCount"]
+  bookingFeatures: SanityCruise["bookingFeatures"]
+  amenities: SanityCruise["amenities"]
+  cabinTypes: SanityCruise["cabinTypes"]
+  itinerary: SanityCruise["itinerary"]  // timed-activities shape
+}
+
+type TourExt = ProductBase & {
+  type: "tour"
+  countries: SanityTour["countries"]
+  tourType: SanityTour["tourType"]
+  priceNote: SanityTour["priceNote"]
+  itinerary: SanityTour["itinerary"]  // meals + accommodation shape
+}
+
+export type Product = CruiseExt | TourExt
+```
+
+**Why this is strictly better:**
+- Auto-derived via `Pick<>` — updates automatically when GROQ queries change
+- Handles `itinerary` shape divergence honestly (each variant has its own correctly-typed itinerary)
+- Discriminated via `type: "cruise" | "tour"` — narrows cleanly for type-specific access
+- Captures ALL extension fields, not just a couple
+
+### Concrete consumers driving this work (imminent)
+
+1. **Hero card component (next PR).** A featured hero card that picks one editorially-curated product regardless of type. Should render a cruise or a tour with the same component. `Product` type makes this a single-component-one-prop shape instead of two parallel components.
+
+2. **`<RelatedProducts>` mixing cruise + tour.** Current implementation at `src/components/shared/related-products.tsx` (64 lines) takes a `type: "cruise" | "tour"` prop and fetches ONLY same-type suggestions via `RELATED_CRUISES_QUERY` or `RELATED_TOURS_QUERY`. Desired behavior: a cruise detail page shows some related cruises AND some related tours (e.g., "if you're interested in this Ha Long cruise, you might also like these Ha Long bay tours"). Needs a mixed-type result set, which requires either (a) a combined query with tagged results, or (b) two queries merged at the render layer. Both approaches benefit from a unified `Product` type to render the mixed list uniformly.
+
+3. **Cruises on `/explore` region pages.** Currently `src/data/regions.ts` has every region's `href` pointing at `/tours?region=X`. Clicking Ha Long on the map takes the user to filtered tours only — cruises are nowhere on the explore path even though Ha Long Bay is primarily a cruise destination. Desired: the Ha Long region page (or `/explore` experience for Ha Long specifically) shows both cruises AND tours for that region. UX for the mix is TBD, but the data layer needs to support fetching both types by region and rendering them uniformly. Again benefits from `Product`.
+
+### Delete list
+
+Once `Product` lands with a real consumer, delete:
+
+- `BaseProductFields`, `CruiseProduct`, `TourProduct`, `BaseProduct` interfaces in `src/sanity/types.ts`
+- `src/lib/product-mappers.ts` (`sanityCruiseToProduct`, `sanityTourToProduct`) — dead code
+- `src/lib/__tests__/product-mappers.test.ts` — only exists to test the dead code
+- `export type { BaseProduct }` re-export in `src/components/shared/product-card.tsx` — ghost import
+
+### When to do it
+
+**Bundled with the first concrete consumer PR.** Likely the hero card component PR — that's the natural home for introducing `Product`. Alternative triggers: mixed related products or `/explore` cruise integration. Whichever lands first becomes the driver.
+
+**Not in this PR (#85).** Scope discipline — this PR is about the three-signal editorial model, not type architecture. Doing both muddies the review surface and delays shipping Phase 3+4 for a refactor that has no current consumer.
+
+### Scope estimate
+
+~1-2 hours for the type work itself:
+- 30 min: derive `Product` type from TypeGen, verify it compiles against all existing `SanityCruise` / `SanityTour` usages (29 call sites)
+- 15 min: delete dead code (`BaseProductFields` + `product-mappers.ts` + test + re-export)
+- 30 min: update `<RelatedProducts>` or first hero card consumer to use `Product`
+- 15 min: run full verification (tsc, tests, build, CI)
+
+Plus whatever the genuine new feature work is (hero card, mixed related, explore cruises — those are the real cost drivers).
+
+### Related reading
+
+- Post-refactor shared field count: verified 2026-04-11 via field-by-field comparison of `CRUISE_BY_SLUG_QUERY_RESULT` vs `TOUR_BY_SLUG_QUERY_RESULT` in `src/sanity/types.generated.ts`
+- Current `BaseProductFields` + dead code: `src/sanity/types.ts:54-89`, `src/lib/product-mappers.ts`, `src/components/shared/product-card.tsx:14` (ghost re-export)
+
+---
+
+## Editorial population backlog — `bestFor` and `badge` on products
+
+**Context:** PR #85 (the three-signal editorial model work) landed the schema, queries, mapping, and render path for `bestFor` (audience segment tags) and `badge` (single editorial claim) on cruise and tour parent docs. Both are fully wired and rendering end-to-end. **But neither has any editorial data yet.** Staging shows:
+
+- `count(*[_type == "cruise" && defined(bestFor)])` = **0** (out of 112 cruises)
+- `count(*[_type == "tour" && defined(bestFor)])` = **0** (out of 286 tours)
+- `count(*[_type == "cruise" && defined(badge)])` = **0**
+- `count(*[_type == "tour" && defined(badge)])` = **0**
+
+The filter sidebar on `/cruises` and `/tours` has a "Best For" checkbox section that lists all 10 bestFor values, but every tag filters to zero results today because no product is tagged. Similarly, card corners never show badge pills because no product has a badge set.
+
+**What needs to happen:** editorial team (currently: founder) tags a **small initial batch of 30-50 products, then reacts to what happens before deciding whether to expand**. This is intentional — full-catalog tagging is NOT the goal. The smart move is a small experiment that surfaces unknowns early (taxonomy gaps, inconsistent judgment calls, unclear tag semantics) before committing to the 398-product sweep.
+
+**First batch target: 30-50 products total** across cruise + tour. Approximate effort for the batch:
+
+- **`bestFor`**: 1-3 tags per product × 30-50 products = ~60-150 tagging operations. Each one requires reading the product description and making a judgment call. Estimate: ~1-2 hours of focused editorial work.
+- **`badge`**: optional, conservative. Probably ~5-15 products in the first batch get a badge — the ones with obviously verifiable claims ("Top Rated" for products with `rating >= 4.8`, "New Arrival" for recent imports). ~30 min.
+
+**When:** after launch OR late pre-launch, not immediately. The site works without editorial data — cards just don't show segment pills or corner badges. The filter UX is degraded (selecting "honeymoon" shows no results) but not broken. **The homepage featured products follow-up should NOT block on this work** — featured is driven by `isFeatured` which already has 5+3 products marked.
+
+**Process:**
+
+1. **Start with the 8 already-isFeatured products** (5 cruises + 3 tours). They're the highest-visibility products — shown on `/explore` and (post-homepage-featured-PR) the homepage, and they're the hero card candidate pool for any future hero component. Tag these first so the segment-targeted hero card has real data to work against. ~20 tagging operations total.
+
+2. **Add another 20-40 products** chosen by whatever feels natural — products with obvious segment fit, flagship Ha Long cruises, or just the ones the founder has strong opinions about. No need to be systematic.
+
+3. **Stop. Look at the data. React.** Questions to answer before deciding whether to continue:
+   - Did any tag feel forced? (sign the taxonomy needs adjustment)
+   - Did a category consistently miss a tag the founder wanted to express? (sign a new enum value is needed)
+   - Did the filter UX on `/cruises?bestFor=honeymoon` actually return useful results for users who landed there?
+   - Did editors find the tagging cognitively expensive? (sign the UX in Sanity Studio needs tuning)
+
+4. **Decide what to do with the remaining ~350 products** based on what the first batch teaches. Options range from "keep adding gradually as time permits" to "the first batch was enough, stop" to "the taxonomy needs a rethink before we continue."
+
+**Editorial guidelines (to be drafted):** there should be a short written doc in `.planning/` with examples of how to tag — e.g., "a luxury Ha Long Bay overnight cruise aimed at couples should tag `[couples, luxury, honeymoon]`, not all 10 tags. Be selective. If everything is tagged 'luxury', nothing is luxury." Drafting this doc is a by-product of the first batch — write it after tagging the first ~10 products, when the patterns become clear.
+
+**Editorial guidelines (to be drafted):** there should be a short written doc in `docs/` with examples of how to tag — e.g., "a luxury Ha Long Bay overnight cruise aimed at couples should tag `[couples, luxury, honeymoon]`, not all 10 tags. Be selective. If everything is tagged 'luxury', nothing is luxury."
+
+**Owner:** founder, for launch period. Once delegated, can split — content editor tags bestFor, commercial/ops person sets badges that require verification (bestSeller needs booking data, topRated needs rating threshold).
+
+---
+
+## vi conversational polish pass
+
+**Context:** PR #85 introduced the `badge.*` i18n namespace and the `explore.handpicked*` rename. Vietnamese translations for these (and inherited translations from prior work including `guidedSelector`, `decisionShortcuts`, `durationFormat`, `bestFor_*`, etc.) are **functional but stiff**. They read like a professional non-native speaker's drafts — grammatically correct, technically accurate, but missing the natural/conversational register that marketing copy needs.
+
+**Examples of the stiffness:**
+- Badge: `bestSeller → "Bán chạy nhất"` (literal "best-selling most") — correct but reads formal/commercial, not warm
+- Guided selector: `"Chưa biết bắt đầu từ đâu?"` (literally "don't know where to start?") — grammatically fine but rigid phrasing
+- Decision shortcuts: `"Du thuyền Vịnh Hạ Long"` (literal "Ha Long Bay Cruises") — no brand warmth, just product category
+
+**Who should fix this:** a native Vietnamese speaker with marketing copy instincts — ideally someone on the GetGo team who understands the "local friend" voice the brand wants (warm, conversational, knowledgeable, not corporate). A native translator without marketing sensibility would improve grammar but not necessarily land the voice.
+
+**Scope:** every namespace in `messages/vi.json`, not just the new ones from PR #85. The whole file needs a pass. Particularly high-leverage namespaces:
+- `home` (hero, section headers, CTAs)
+- `cruises` + `tours` (listing headers, filter labels)
+- `decisionShortcuts` (homepage landing surface)
+- `guidedSelector` (explore page landing surface)
+- `badge` (card eyebrow claims — these are seen on every card)
+- `bestFor_*` (traveler segment names — user-selected filter labels)
+- `contact` (form labels, confirmation messaging)
+
+**When:** post-launch or late-stage pre-launch. Shippable as-is — vi is functional and Vietnamese users can navigate the site without confusion. The polish pass is about quality, not correctness.
+
+**Shippable baseline:** current state.
+
+**Target:** warm, natural Vietnamese that reads like the copy was written by a Vietnamese marketing writer, not translated from English. The test: show a sample page to a native Vietnamese speaker with marketing experience and ask "does this feel like it was written for you, or like it was translated into your language?" The current state fails the test politely.
+
+**Owner:** TBD — external freelancer or a Vietnamese-speaking team member. Not a developer task.
+
+---
+
+## zh / ko / ja quality translation pass
+
+**Context:** PR #85 added new `badge.*` i18n keys with machine-translated placeholders for Chinese, Korean, and Japanese. These 3 locales are **not exposed in the language switcher** (launch plan is en + vi only — the language switcher at `src/components/layout/language-switcher.tsx` only lists those two). The zh/ko/ja routes still exist (`/zh/...`, `/ko/...`, `/ja/...`) and next-intl needs keys present in all 5 locale files to avoid missing-key errors during SSR, but users cannot reach them from the UI. Edge-case visitors arrive via direct URL or search engine indexing.
+
+**Current state of the zh/ko/ja locale files:**
+- All keys are present (required — next-intl throws on missing keys)
+- Values are a mix of: (a) placeholder English strings, (b) machine-translated drafts (the new `badge.*` namespace in PR #85 uses this tier, flagged with a `__badgeComment` TODO marker), (c) some founder-drafted strings in earlier namespaces that were not native-speaker-reviewed
+- Quality is inconsistent across namespaces — some are OK, others are rough
+
+**Why it matters:** SEO indexing. Google indexes the zh/ko/ja URLs whether or not the language switcher exposes them. Search traffic from Chinese / Korean / Japanese queries will hit these pages and see the rough translations. This damages trust at first impression for markets where GetGo might eventually want to grow.
+
+**What needs to happen:** native-speaker translation quality pass for all namespaces in `messages/zh.json`, `messages/ko.json`, `messages/ja.json`. Unlike the vi pass (which is polish on functional translations), this is closer to translation-from-scratch for some namespaces.
+
+**Two paths (not mutually exclusive):**
+
+1. **Commission native-speaker translation for all 3 locales now.** Cost: freelancer rates × 3 languages × ~500 keys per locale. Could be $500-$2000 depending on quality tier. Timeline: 1-4 weeks depending on the translator.
+
+2. **Wait until you're ready to LAUNCH those locales,** then do the translation work as part of the market expansion project (per PMF-GTM Section 2.4 Phase D — "Market Expansion" 3-6 months post-launch). Until then, accept the rough placeholders for edge-case visitors and SEO.
+
+**Recommendation:** Path 2 — defer. The cost of native translation work for markets you're not actively pursuing at launch isn't justified. The rough placeholders don't hurt you if nobody is actively marketing the site in those markets, and the SEO damage is limited if there's no inbound search traffic yet. When you decide to launch Chinese market (Phase D per PMF-GTM roadmap), that's the moment to commission the translation work.
+
+**Quick win available now:** the `__badgeComment` TODO markers in `messages/zh.json`, `messages/ko.json`, `messages/ja.json` should be removed once translations are reviewed. They're currently just metadata reminders — harmless at runtime (next-intl ignores unknown top-level keys starting with `__`) but clutter the file.
+
+**Owner:** TBD. Post-launch or Phase D expansion trigger.

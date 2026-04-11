@@ -62,11 +62,15 @@ interface BaseProductFields {
   reviewCount?: number | null
   regions?: string[] | null
   isFeatured?: boolean | null
+  /** Canonical badge enum ID (e.g. "bestSeller"). See src/sanity/schemas/fields/badge.ts for values. Display resolved via badge.* i18n keys. */
+  badge?: string | null
+  /** Audience segment tags. Language-agnostic IDs; display strings come from bestFor_* i18n keys. Lives on parent doc post-refactor. */
+  bestFor?: string[] | null
   /** Canonical trip length in days. Used for filter/sort. */
   durationDays?: number | null
   /** Optional overnight count used by the formatter for "X Days / Y Nights" display. */
   durationNights?: number | null
-  /** Localized group size display (e.g. "2-15 travelers", "Max 40 guests"). Lives on translation docs post-refactor. */
+  /** Localized group size display (e.g. "2-15 travelers", "Max 40 guests"). Lives on translation docs. */
   groupSize?: string | null
 }
 

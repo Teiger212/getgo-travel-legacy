@@ -391,9 +391,9 @@
     "region_mekong_desc": "Chợ nổi, vườn trái cây và cuộc sống sông nước",
     "region_mekong_detail": "Len lỏi trên mê cung kênh rạch bằng thuyền, trả giá mua trái cây nhiệt đới ở chợ nổi lúc bình minh, đạp xe xuyên vườn dừa và thưởng thức hải sản sông tươi ngon nhất Việt Nam.",
     "cruisesLabel": "Du thuyền",
-    "featuredCruises": "Du thuyền Vịnh Hạ Long nổi bật",
+    "handpickedCruises": "Du thuyền Vịnh Hạ Long nổi bật",
     "toursLabel": "Tour",
-    "featuredTours": "Tour Việt Nam phổ biến",
+    "handpickedTours": "Tour Việt Nam phổ biến",
     "viewAll": "Xem tất cả →",
     "seeTours": "Xem tour",
     "seeBlogPosts": "Đọc bài viết",
@@ -441,5 +441,15 @@
     "dayTrip": "Chuyến trong ngày",
     "daysOnly": "{days, plural, other {# ngày}}",
     "daysNights": "{days, plural, other {# ngày}} / {nights, plural, other {# đêm}}"
+  },
+  "badge": {
+    "bestSeller": "Bán chạy nhất",
+    "topRated": "Đánh giá cao",
+    "newArrival": "Mới",
+    "limitedTime": "Số lượng có hạn",
+    "familyOwned": "Gia đình tự quản",
+    "smallGroup": "Nhóm nhỏ",
+    "authenticExperience": "Trải nghiệm đích thực",
+    "ecoFriendly": "Thân thiện với môi trường"
   }
 }
