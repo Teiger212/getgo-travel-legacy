@@ -6,6 +6,7 @@ import { TourGrid } from "@/components/tour/tour-grid"
 import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
+import { filterAndSortTours } from "@/lib/tour-filter-helpers"
 import { fetchAllTours } from "./actions"
 
 export async function generateMetadata({
@@ -23,8 +24,14 @@ export async function generateMetadata({
   })
 }
 
-export default async function ToursPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
+export default async function ToursPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
   const [t, nt, allTours] = await Promise.all([
@@ -32,6 +39,8 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
     getTranslations("nav"),
     fetchAllTours(locale),
   ])
+
+  const { filtered, totalCount, filteredCount } = filterAndSortTours(allTours, sp)
 
   const pageUrl = locale === "en" ? `${BASE_URL}/tours` : `${BASE_URL}/${locale}/tours`
 
@@ -53,7 +62,7 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
         )}
         scriptKey="graph"
       />
-      <TourGrid tours={allTours} />
+      <TourGrid tours={filtered} totalCount={totalCount} filteredCount={filteredCount} />
     </ListingPageLayout>
   )
 }
