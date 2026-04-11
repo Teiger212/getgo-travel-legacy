@@ -58,11 +58,12 @@
       "mid": "중간",
       "luxury": "럭셔리"
     },
-    "style": {
-      "question": "선호하는 여행 스타일은?",
-      "relaxed": "여유로운",
-      "adventure": "모험적인",
-      "culture": "문화 탐방"
+    "group": {
+      "question": "누구와 함께 여행하나요?",
+      "solo": "혼자",
+      "couple": "파트너와 함께",
+      "family": "가족",
+      "group": "친구 그룹"
     }
   },
   "decisionShortcuts": {

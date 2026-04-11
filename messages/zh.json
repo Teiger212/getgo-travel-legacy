@@ -58,11 +58,12 @@
       "mid": "中等消费",
       "luxury": "豪华出行"
     },
-    "style": {
-      "question": "您偏好哪种旅行方式？",
-      "relaxed": "轻松悠闲",
-      "adventure": "探险刺激",
-      "culture": "文化体验"
+    "group": {
+      "question": "和谁一起旅行？",
+      "solo": "独自出行",
+      "couple": "和伴侣",
+      "family": "家庭出游",
+      "group": "朋友团体"
     }
   },
   "decisionShortcuts": {

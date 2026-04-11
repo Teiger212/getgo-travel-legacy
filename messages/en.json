@@ -58,11 +58,12 @@
       "mid": "Mid-range",
       "luxury": "Luxury"
     },
-    "style": {
-      "question": "What’s your travel style?",
-      "relaxed": "Relaxed",
-      "adventure": "Adventure",
-      "culture": "Culture"
+    "group": {
+      "question": "Traveling with…?",
+      "solo": "Just me",
+      "couple": "My partner",
+      "family": "Family",
+      "group": "Group of friends"
     }
   },
   "decisionShortcuts": {

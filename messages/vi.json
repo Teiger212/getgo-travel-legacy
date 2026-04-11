@@ -58,11 +58,12 @@
       "mid": "Tầm trung",
       "luxury": "Cao cấp"
     },
-    "style": {
-      "question": "Phong cách du lịch của bạn?",
-      "relaxed": "Thư giãn",
-      "adventure": "Khám phá",
-      "culture": "Văn hoá"
+    "group": {
+      "question": "Bạn đi cùng ai?",
+      "solo": "Chỉ mình tôi",
+      "couple": "Cùng bạn đời",
+      "family": "Gia đình",
+      "group": "Nhóm bạn bè"
     }
   },
   "decisionShortcuts": {

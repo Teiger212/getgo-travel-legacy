@@ -9,7 +9,7 @@ import { useRouter } from "@/i18n/navigation"
 type Step = 0 | 1 | 2
 type TripLength = "short" | "medium" | "long"
 type Budget = "budget" | "mid" | "luxury"
-type Style = "relaxed" | "adventure" | "culture"
+type Group = "solo" | "couple" | "family" | "group"
 
 const QUESTIONS = [
   {
@@ -21,8 +21,8 @@ const QUESTIONS = [
     options: ["budget", "mid", "luxury"] as Budget[],
   },
   {
-    key: "style",
-    options: ["relaxed", "adventure", "culture"] as Style[],
+    key: "group",
+    options: ["solo", "couple", "family", "group"] as Group[],
   },
 ] as const
 
@@ -39,13 +39,13 @@ export function HeroGuidedSelector() {
   const [step, setStep] = useState<Step>(0)
   const [length, setLength] = useState<TripLength | null>(null)
   const [budget, setBudget] = useState<Budget | null>(null)
-  const [style, setStyle] = useState<Style | null>(null)
+  const [group, setGroup] = useState<Group | null>(null)
   const [navigating, setNavigating] = useState(false)
   const [direction, setDirection] = useState<"forward" | "back">("forward")
 
   const question = QUESTIONS[step]
 
-  function handleSelect(opt: TripLength | Budget | Style) {
+  function handleSelect(opt: TripLength | Budget | Group) {
     if (step === 0) {
       setLength(opt as TripLength)
       setDirection("forward")
@@ -55,14 +55,14 @@ export function HeroGuidedSelector() {
       setDirection("forward")
       setStep(2)
     } else {
-      const selectedStyle = opt as Style
-      setStyle(selectedStyle)
+      const selectedGroup = opt as Group
+      setGroup(selectedGroup)
       setNavigating(true)
 
       const resolvedBudget = budget ?? "mid"
       const params = new URLSearchParams()
       params.set("price", BUDGET_TO_PRICE[resolvedBudget])
-      params.set("style", selectedStyle)
+      params.set("group", selectedGroup)
       if (length) params.set("length", length)
 
       const destination = length === "short" ? "/cruises" : "/tours"
@@ -79,7 +79,7 @@ export function HeroGuidedSelector() {
       setLength(null)
       setStep(0)
     } else if (step === 2) {
-      setBudget(null)
+      setGroup(null)
       setStep(1)
     }
   }

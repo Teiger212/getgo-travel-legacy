@@ -58,11 +58,12 @@
       "mid": "スタンダード",
       "luxury": "ラグジュアリー"
     },
-    "style": {
-      "question": "旅のスタイルは？",
-      "relaxed": "のんびり",
-      "adventure": "アドベンチャー",
-      "culture": "文化体験"
+    "group": {
+      "question": "誰と旅しますか？",
+      "solo": "一人旅",
+      "couple": "パートナーと",
+      "family": "家族旅行",
+      "group": "友人グループ"
     }
   },
   "decisionShortcuts": {
