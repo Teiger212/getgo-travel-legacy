@@ -8,12 +8,12 @@ import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { BookingStub } from "@/components/cruise/booking-stub"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
-import { BestForBadge } from "@/components/shared/best-for-badge"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
 import { PriceDisplay } from "@/components/shared/price-display"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
+import { ProductDetailHeader } from "@/components/shared/product-detail-header"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
@@ -219,47 +219,45 @@ export default async function CruiseDetailPage({
         {/* Cruise Header */}
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {cruise.badge && (
-                <Badge>
-                  <ProductCardBadgeLabel badge={cruise.badge} />
-                </Badge>
-              )}
-              <Badge variant="outline">{tc("verified")}</Badge>
-            </div>
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              {cruise.name}
-            </h1>
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <Clock className="size-4" />
-                {formatDuration(cruise.durationDays, cruise.durationNights, tdurationFormat)}
-              </span>
-              {cruise.rating != null && cruise.reviewCount != null && cruise.reviewCount > 0 && (
-                <span className="flex items-center gap-1">
-                  <Star className="size-4 fill-golden-hour text-golden-hour" />
-                  {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
-                </span>
-              )}
-              {cruise.groupSize && (
-                <span className="flex items-center gap-1">
-                  <Users className="size-4" />
-                  {cruise.groupSize}
-                </span>
-              )}
-              <span className="flex items-center gap-1">
-                <MapPin className="size-4" />
-                {t("haLongBay")}
-              </span>
-            </div>
-
-            {cruise.bestFor && cruise.bestFor.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-2">
-                {cruise.bestFor.map((tag, ti) => (
-                  <BestForBadge key={`${tag}-${ti}`} label={tc(`bestFor_${tag}`)} />
-                ))}
-              </div>
-            )}
+            <ProductDetailHeader
+              metaGapClass="gap-1"
+              title={cruise.name}
+              badges={
+                <>
+                  {cruise.badge && (
+                    <Badge>
+                      <ProductCardBadgeLabel badge={cruise.badge} />
+                    </Badge>
+                  )}
+                  <Badge variant="outline">{tc("verified")}</Badge>
+                </>
+              }
+              meta={[
+                {
+                  icon: Clock,
+                  label: formatDuration(
+                    cruise.durationDays,
+                    cruise.durationNights,
+                    tdurationFormat,
+                  ),
+                },
+                ...(cruise.rating != null && cruise.reviewCount != null && cruise.reviewCount > 0
+                  ? [
+                      {
+                        icon: Star,
+                        label: `${cruise.rating} (${cruise.reviewCount} ${tc("reviews")})`,
+                        iconClassName: "fill-golden-hour text-golden-hour",
+                      },
+                    ]
+                  : []),
+                ...(cruise.groupSize ? [{ icon: Users, label: cruise.groupSize }] : []),
+                { icon: MapPin, label: t("haLongBay") },
+              ]}
+              bestFor={cruise.bestFor?.map((tag, ti) => ({
+                key: `${tag}-${ti}`,
+                label: tc(`bestFor_${tag}`),
+              }))}
+            />
 
             <Separator className="my-8" />
 
