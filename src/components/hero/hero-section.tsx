@@ -1,17 +1,37 @@
 "use client"
 
 import { Compass, Map as MapIcon, Ship } from "lucide-react"
-import dynamic from "next/dynamic"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { HeroGuidedSelector } from "./hero-guided-selector"
 
-// Code-split GSAP + hero animation into its own chunk.
-// SSR stays enabled so the static SVG (map + first landmark) renders server-side
-// with no CLS; GSAP runtime (~30–50 KB) is fetched separately during hydration.
-const HeroRouteAnimation = dynamic(() =>
-  import("./hero-route-animation").then((m) => ({ default: m.HeroRouteAnimation })),
-)
+const VIDEO_SRC = "/experiments/v1-latest.mp4"
+
+const videoMaskStyle: React.CSSProperties = {
+  maskImage:
+    "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+  maskComposite: "intersect",
+  WebkitMaskImage:
+    "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+  WebkitMaskComposite: "source-in",
+}
+
+function HeroVideo({ className }: { className?: string }) {
+  return (
+    <div className={className}>
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="h-full w-full object-cover mix-blend-multiply"
+        style={videoMaskStyle}
+      >
+        <source src={VIDEO_SRC} type="video/mp4" />
+      </video>
+    </div>
+  )
+}
 
 interface HeroSectionProps {
   headline?: string
@@ -27,7 +47,7 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
     <section className="relative min-h-screen bg-parchment -mt-16 pt-16">
       {/* MOBILE: Map then content, stacked vertically */}
       <div className="flex flex-col items-center px-6 pb-8 md:hidden">
-        <HeroRouteAnimation className="w-full max-w-xs" showLabels={false} />
+        <HeroVideo className="w-full max-w-xs aspect-[4/5] overflow-hidden" />
         <div className="flex flex-col items-center">
           <h1 className="text-center font-serif text-4xl font-bold leading-[1.1] text-foreground md:text-5xl">
             {resolvedHeadline}
@@ -42,10 +62,8 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
 
       {/* DESKTOP: Side-by-side layout */}
       <div className="relative mx-auto hidden max-w-7xl px-8 pb-12 md:block">
-        {/* Map */}
-        <div className="w-[38%]">
-          <HeroRouteAnimation className="w-full" />
-        </div>
+        {/* Video */}
+        <HeroVideo className="w-[38%] aspect-[4/9.3] overflow-hidden" />
 
         {/* Text + search + CTA — editorial spacing, generous vertical rhythm */}
         <div className="absolute top-[14%] right-8 left-[40%] flex flex-col px-4">
