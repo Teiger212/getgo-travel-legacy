@@ -295,14 +295,30 @@ Plus whatever the genuine new feature work is (hero card, mixed related, explore
 
 The filter sidebar on `/cruises` and `/tours` has a "Best For" checkbox section that lists all 10 bestFor values, but every tag filters to zero results today because no product is tagged. Similarly, card corners never show badge pills because no product has a badge set.
 
-**What needs to happen:** editorial team (currently: founder) walks through the 398 products and tags them. Approximate effort:
+**What needs to happen:** editorial team (currently: founder) tags a **small initial batch of 30-50 products, then reacts to what happens before deciding whether to expand**. This is intentional — full-catalog tagging is NOT the goal. The smart move is a small experiment that surfaces unknowns early (taxonomy gaps, inconsistent judgment calls, unclear tag semantics) before committing to the 398-product sweep.
 
-- **`bestFor`**: ~1-3 tags per product × 398 products = ~400-1200 tagging operations. Each one requires reading the product description and making a judgment call about which segments the product fits. Estimate: ~5-10 hours of focused editorial work, possibly parallelizable across multiple sessions.
-- **`badge`**: single value per product, mostly optional. Editor should set badges conservatively — not every product gets one. Estimate: ~30-50 products get a badge (the ones with verifiable claims like "Top Rated" or legitimate "New Arrival" / "Limited Time" status). ~1-2 hours.
+**First batch target: 30-50 products total** across cruise + tour. Approximate effort for the batch:
 
-**When:** before launch, not immediately. The site works without editorial data — cards just don't show segment pills or corner badges. The filter UX is degraded (selecting "honeymoon" shows no results) but not broken. **The homepage featured products follow-up should NOT block on this work** — featured is driven by `isFeatured` which already has 5+3 products marked.
+- **`bestFor`**: 1-3 tags per product × 30-50 products = ~60-150 tagging operations. Each one requires reading the product description and making a judgment call. Estimate: ~1-2 hours of focused editorial work.
+- **`badge`**: optional, conservative. Probably ~5-15 products in the first batch get a badge — the ones with obviously verifiable claims ("Top Rated" for products with `rating >= 4.8`, "New Arrival" for recent imports). ~30 min.
 
-**Process suggestion:** don't try to do all 398 at once. Start with the 5 cruises + 3 tours already marked `isFeatured` — those are your highest-visibility products and get shown on `/explore` and (post-homepage-featured-PR) the homepage. Tag those first, get real signal from users, then expand. The `isFeatured` set is also the set that'll render on the hero card when it's built, so they need segment data first for the hero-card segment-targeting to work.
+**When:** after launch OR late pre-launch, not immediately. The site works without editorial data — cards just don't show segment pills or corner badges. The filter UX is degraded (selecting "honeymoon" shows no results) but not broken. **The homepage featured products follow-up should NOT block on this work** — featured is driven by `isFeatured` which already has 5+3 products marked.
+
+**Process:**
+
+1. **Start with the 8 already-isFeatured products** (5 cruises + 3 tours). They're the highest-visibility products — shown on `/explore` and (post-homepage-featured-PR) the homepage, and they're the hero card candidate pool for any future hero component. Tag these first so the segment-targeted hero card has real data to work against. ~20 tagging operations total.
+
+2. **Add another 20-40 products** chosen by whatever feels natural — products with obvious segment fit, flagship Ha Long cruises, or just the ones the founder has strong opinions about. No need to be systematic.
+
+3. **Stop. Look at the data. React.** Questions to answer before deciding whether to continue:
+   - Did any tag feel forced? (sign the taxonomy needs adjustment)
+   - Did a category consistently miss a tag the founder wanted to express? (sign a new enum value is needed)
+   - Did the filter UX on `/cruises?bestFor=honeymoon` actually return useful results for users who landed there?
+   - Did editors find the tagging cognitively expensive? (sign the UX in Sanity Studio needs tuning)
+
+4. **Decide what to do with the remaining ~350 products** based on what the first batch teaches. Options range from "keep adding gradually as time permits" to "the first batch was enough, stop" to "the taxonomy needs a rethink before we continue."
+
+**Editorial guidelines (to be drafted):** there should be a short written doc in `.planning/` with examples of how to tag — e.g., "a luxury Ha Long Bay overnight cruise aimed at couples should tag `[couples, luxury, honeymoon]`, not all 10 tags. Be selective. If everything is tagged 'luxury', nothing is luxury." Drafting this doc is a by-product of the first batch — write it after tagging the first ~10 products, when the patterns become clear.
 
 **Editorial guidelines (to be drafted):** there should be a short written doc in `docs/` with examples of how to tag — e.g., "a luxury Ha Long Bay overnight cruise aimed at couples should tag `[couples, luxury, honeymoon]`, not all 10 tags. Be selective. If everything is tagged 'luxury', nothing is luxury."
 
