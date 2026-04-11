@@ -133,6 +133,18 @@
 
 **Field naming:** the boolean field on cruise + tour parent docs is `isFeatured` (renamed from `featured` in commit `55e2a9d` for boolean naming convention). The GROQ query filter is `isFeatured == true`. Blog, testimonial, and externalReview kept the older `featured` field name since they're different concepts with different lifecycles.
 
+**Three-signal editorial model (PR #85):** when this follow-up lands, it should respect the three-signal model codified in `docs/PMF-GTM-STRATEGY.md` Section 2.5.1 — specifically the guardrail that **the word "featured" never appears in user-visible copy**. The section headers on the homepage should use "Handpicked" / "Top" / "Our picks" framing, NOT "Featured Cruises" / "Featured Tours". The new `badge` enum (cruise/tour parent, 8 values: `bestSeller, topRated, newArrival, limitedTime, familyOwned, smallGroup, authenticExperience, ecoFriendly`) and the parent-level `bestFor` tags are both available on the products — the homepage cards will naturally render them via `ProductCard` once populated.
+
+**Related: Hero Featured Card deliberation** (exists on the parallel `feat/decision-engine` branch as a pre-launch-notes entry added in commit `9e556b1`). When that branch merges, its "Hero Featured Card component — needs deliberation before wiring" section should be RESOLVED and removed — the three-signal model answers all 6 of its open questions:
+1. "What does the hero card do that ProductCard doesn't?" → Hero variant for a single editorially-curated product; picks via `isFeatured` candidate pool
+2. "Where does it live?" → Homepage above WhyChoose AND optionally above listing grids (use the same component)
+3. "One placement or multiple?" → Bundled with this homepage featured products work
+4. "Multiple featured products?" → Hero renders the first `isFeatured` product that matches the active `bestFor` filter (segment-aware); fallback to first `isFeatured` overall with no filter
+5. "Badge collision?" → Hero eyebrow reads from `badge` enum if set (e.g. "BEST SELLER"), falls back to soft-voice like "HANDPICKED" if no badge
+6. "Relationship to homepage featured products follow-up?" → Bundle them. This entry IS the home for the hero card work.
+
+The hero card component should probably land as part of this same follow-up PR, not as a separate branch — the two concepts are the same shape of work.
+
 ---
 
 ## Catalogue Grid — Islands Architecture Refactor
@@ -269,3 +281,86 @@ Plus whatever the genuine new feature work is (hero card, mixed related, explore
 
 - Post-refactor shared field count: verified 2026-04-11 via field-by-field comparison of `CRUISE_BY_SLUG_QUERY_RESULT` vs `TOUR_BY_SLUG_QUERY_RESULT` in `src/sanity/types.generated.ts`
 - Current `BaseProductFields` + dead code: `src/sanity/types.ts:54-89`, `src/lib/product-mappers.ts`, `src/components/shared/product-card.tsx:14` (ghost re-export)
+
+---
+
+## Editorial population backlog — `bestFor` and `badge` on products
+
+**Context:** PR #85 (the three-signal editorial model work) landed the schema, queries, mapping, and render path for `bestFor` (audience segment tags) and `badge` (single editorial claim) on cruise and tour parent docs. Both are fully wired and rendering end-to-end. **But neither has any editorial data yet.** Staging shows:
+
+- `count(*[_type == "cruise" && defined(bestFor)])` = **0** (out of 112 cruises)
+- `count(*[_type == "tour" && defined(bestFor)])` = **0** (out of 286 tours)
+- `count(*[_type == "cruise" && defined(badge)])` = **0**
+- `count(*[_type == "tour" && defined(badge)])` = **0**
+
+The filter sidebar on `/cruises` and `/tours` has a "Best For" checkbox section that lists all 10 bestFor values, but every tag filters to zero results today because no product is tagged. Similarly, card corners never show badge pills because no product has a badge set.
+
+**What needs to happen:** editorial team (currently: founder) walks through the 398 products and tags them. Approximate effort:
+
+- **`bestFor`**: ~1-3 tags per product × 398 products = ~400-1200 tagging operations. Each one requires reading the product description and making a judgment call about which segments the product fits. Estimate: ~5-10 hours of focused editorial work, possibly parallelizable across multiple sessions.
+- **`badge`**: single value per product, mostly optional. Editor should set badges conservatively — not every product gets one. Estimate: ~30-50 products get a badge (the ones with verifiable claims like "Top Rated" or legitimate "New Arrival" / "Limited Time" status). ~1-2 hours.
+
+**When:** before launch, not immediately. The site works without editorial data — cards just don't show segment pills or corner badges. The filter UX is degraded (selecting "honeymoon" shows no results) but not broken. **The homepage featured products follow-up should NOT block on this work** — featured is driven by `isFeatured` which already has 5+3 products marked.
+
+**Process suggestion:** don't try to do all 398 at once. Start with the 5 cruises + 3 tours already marked `isFeatured` — those are your highest-visibility products and get shown on `/explore` and (post-homepage-featured-PR) the homepage. Tag those first, get real signal from users, then expand. The `isFeatured` set is also the set that'll render on the hero card when it's built, so they need segment data first for the hero-card segment-targeting to work.
+
+**Editorial guidelines (to be drafted):** there should be a short written doc in `docs/` with examples of how to tag — e.g., "a luxury Ha Long Bay overnight cruise aimed at couples should tag `[couples, luxury, honeymoon]`, not all 10 tags. Be selective. If everything is tagged 'luxury', nothing is luxury."
+
+**Owner:** founder, for launch period. Once delegated, can split — content editor tags bestFor, commercial/ops person sets badges that require verification (bestSeller needs booking data, topRated needs rating threshold).
+
+---
+
+## vi conversational polish pass
+
+**Context:** PR #85 introduced the `badge.*` i18n namespace and the `explore.handpicked*` rename. Vietnamese translations for these (and inherited translations from prior work including `guidedSelector`, `decisionShortcuts`, `durationFormat`, `bestFor_*`, etc.) are **functional but stiff**. They read like a professional non-native speaker's drafts — grammatically correct, technically accurate, but missing the natural/conversational register that marketing copy needs.
+
+**Examples of the stiffness:**
+- Badge: `bestSeller → "Bán chạy nhất"` (literal "best-selling most") — correct but reads formal/commercial, not warm
+- Guided selector: `"Chưa biết bắt đầu từ đâu?"` (literally "don't know where to start?") — grammatically fine but rigid phrasing
+- Decision shortcuts: `"Du thuyền Vịnh Hạ Long"` (literal "Ha Long Bay Cruises") — no brand warmth, just product category
+
+**Who should fix this:** a native Vietnamese speaker with marketing copy instincts — ideally someone on the GetGo team who understands the "local friend" voice the brand wants (warm, conversational, knowledgeable, not corporate). A native translator without marketing sensibility would improve grammar but not necessarily land the voice.
+
+**Scope:** every namespace in `messages/vi.json`, not just the new ones from PR #85. The whole file needs a pass. Particularly high-leverage namespaces:
+- `home` (hero, section headers, CTAs)
+- `cruises` + `tours` (listing headers, filter labels)
+- `decisionShortcuts` (homepage landing surface)
+- `guidedSelector` (explore page landing surface)
+- `badge` (card eyebrow claims — these are seen on every card)
+- `bestFor_*` (traveler segment names — user-selected filter labels)
+- `contact` (form labels, confirmation messaging)
+
+**When:** post-launch or late-stage pre-launch. Shippable as-is — vi is functional and Vietnamese users can navigate the site without confusion. The polish pass is about quality, not correctness.
+
+**Shippable baseline:** current state.
+
+**Target:** warm, natural Vietnamese that reads like the copy was written by a Vietnamese marketing writer, not translated from English. The test: show a sample page to a native Vietnamese speaker with marketing experience and ask "does this feel like it was written for you, or like it was translated into your language?" The current state fails the test politely.
+
+**Owner:** TBD — external freelancer or a Vietnamese-speaking team member. Not a developer task.
+
+---
+
+## zh / ko / ja quality translation pass
+
+**Context:** PR #85 added new `badge.*` i18n keys with machine-translated placeholders for Chinese, Korean, and Japanese. These 3 locales are **not exposed in the language switcher** (launch plan is en + vi only — the language switcher at `src/components/layout/language-switcher.tsx` only lists those two). The zh/ko/ja routes still exist (`/zh/...`, `/ko/...`, `/ja/...`) and next-intl needs keys present in all 5 locale files to avoid missing-key errors during SSR, but users cannot reach them from the UI. Edge-case visitors arrive via direct URL or search engine indexing.
+
+**Current state of the zh/ko/ja locale files:**
+- All keys are present (required — next-intl throws on missing keys)
+- Values are a mix of: (a) placeholder English strings, (b) machine-translated drafts (the new `badge.*` namespace in PR #85 uses this tier, flagged with a `__badgeComment` TODO marker), (c) some founder-drafted strings in earlier namespaces that were not native-speaker-reviewed
+- Quality is inconsistent across namespaces — some are OK, others are rough
+
+**Why it matters:** SEO indexing. Google indexes the zh/ko/ja URLs whether or not the language switcher exposes them. Search traffic from Chinese / Korean / Japanese queries will hit these pages and see the rough translations. This damages trust at first impression for markets where GetGo might eventually want to grow.
+
+**What needs to happen:** native-speaker translation quality pass for all namespaces in `messages/zh.json`, `messages/ko.json`, `messages/ja.json`. Unlike the vi pass (which is polish on functional translations), this is closer to translation-from-scratch for some namespaces.
+
+**Two paths (not mutually exclusive):**
+
+1. **Commission native-speaker translation for all 3 locales now.** Cost: freelancer rates × 3 languages × ~500 keys per locale. Could be $500-$2000 depending on quality tier. Timeline: 1-4 weeks depending on the translator.
+
+2. **Wait until you're ready to LAUNCH those locales,** then do the translation work as part of the market expansion project (per PMF-GTM Section 2.4 Phase D — "Market Expansion" 3-6 months post-launch). Until then, accept the rough placeholders for edge-case visitors and SEO.
+
+**Recommendation:** Path 2 — defer. The cost of native translation work for markets you're not actively pursuing at launch isn't justified. The rough placeholders don't hurt you if nobody is actively marketing the site in those markets, and the SEO damage is limited if there's no inbound search traffic yet. When you decide to launch Chinese market (Phase D per PMF-GTM roadmap), that's the moment to commission the translation work.
+
+**Quick win available now:** the `__badgeComment` TODO markers in `messages/zh.json`, `messages/ko.json`, `messages/ja.json` should be removed once translations are reviewed. They're currently just metadata reminders — harmless at runtime (next-intl ignores unknown top-level keys starting with `__`) but clutter the file.
+
+**Owner:** TBD. Post-launch or Phase D expansion trigger.
