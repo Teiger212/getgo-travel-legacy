@@ -1,7 +1,6 @@
 "use client"
 
-import { format } from "date-fns"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { AnimatedStars } from "@/components/animations/animated-stars"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { PlatformBadge } from "@/components/shared/platform-badge"
@@ -24,6 +23,7 @@ interface TestimonialsSectionProps {
 
 export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
   const t = useTranslations("home")
+  const locale = useLocale()
 
   if (reviews.length === 0) return null
 
@@ -63,7 +63,10 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
                       </a>
                       {featured.reviewDate && (
                         <span className="text-xs text-muted-foreground">
-                          {format(new Date(featured.reviewDate), "MMM yyyy")}
+                          {new Intl.DateTimeFormat(locale, {
+                            month: "short",
+                            year: "numeric",
+                          }).format(new Date(featured.reviewDate))}
                         </span>
                       )}
                     </div>

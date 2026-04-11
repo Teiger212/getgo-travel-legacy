@@ -70,7 +70,8 @@ export function BookingStub({
       const params = new URLSearchParams(searchParams.toString())
       if (value) params.set(key, value)
       else params.delete(key)
-      router.replace(`${pathname}?${params.toString()}` as never, { scroll: false })
+      const query = params.toString()
+      router.replace(`${pathname}${query ? `?${query}` : ""}`, { scroll: false })
     },
     [searchParams, router, pathname],
   )
@@ -118,7 +119,7 @@ export function BookingStub({
       product: cruiseName,
       surface: "booking_stub",
     })
-    router.push(destinationPath as never)
+    router.push({ pathname: "/contact", query: Object.fromEntries(contactParams.entries()) })
   }, [checkinParam, cruiseName, guests, locale, pathname, router, selectedCabin])
 
   const selectedCabinData = cabinTypes.find((c) => c.slug === selectedCabin) ?? cabinTypes[0]
