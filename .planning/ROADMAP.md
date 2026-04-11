@@ -38,15 +38,18 @@
 | 21 | CI/CD Research + Improvement | Complete    | 2026-04-03 |
 | 22 | Real Social Proof | _(TripAdvisor, Instagram, Google reviews)_ | Not Started |
 | 23 | Cruise + Cabin Type Booking | _(booking flow, cabin selection, payments)_ | Not Started |
-| 24 | 0/2 | Complete    | 2026-04-04 |
-| 25 | Payment Processing: 2C2P Integration | _(international card deposits for cruise/tour bookings)_ | Not Started |
+| 24 | Content Cleanup: Markdown Artifacts | _(content quality)_ | Complete |
+| 25 | Decision Engine Completion | _(homepage featured products, hero card, CTA copy)_ | Not Started |
+| 26 | Analytics & Tracking | _(GA events, Search Console, conversion tracking)_ | Not Started |
+| 27 | Email Collection | _(newsletter sign-up, lead capture, nurture)_ | Not Started |
+| 28 | Social Proof Patterns | _("X travelers chose this", ratings near CTAs)_ | Not Started |
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
 
 ### Progress Summary
 
-- **Completed phases:** 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 15 (16 complete)
-- **Next up:** Phase 12 — Page Polish: Explore
+- **Completed phases:** 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 24 (24 complete)
+- **Next up:** Phase 25 — Decision Engine Completion
 
 ---
 
@@ -1086,6 +1089,52 @@ After build:   /impeccable:normalize -> /impeccable:adapt -> /impeccable:polish
 Phase end:     /impeccable:audit (comprehensive check on final phase only)
 Architecture:  /improve-architecture (when patterns emerge across phases)
 ```
+
+---
+
+## Phase 25: Decision Engine Completion
+
+**Rationale:** The decision engine components are partially live (`feat/decision-engine` branch). The remaining gaps — homepage featured products, featured hero card above grids, CTA copy upgrade, social proof framing — are the highest-leverage conversion improvements before launch. Source: PMF-GTM §2.5.1.
+
+**Status:** Not Started
+
+**Plans:**
+- 25-01: Homepage featured products section (FEATURED_CRUISES_QUERY + FEATURED_TOURS_QUERY wired into homepage; reuse ProductCard; respect three-signal editorial model — no "featured" in user-visible copy)
+- 25-02: Featured hero card above /cruises and /tours grids (single editorially-curated product, badge eyebrow, social-proof framing "Most travelers choose this")
+- 25-03: CTA copy upgrade across site ("See tours" → "View best options", "Compare top cruises", etc.) + merge `feat/decision-engine` branch
+
+---
+
+## Phase 26: Analytics & Tracking
+
+**Rationale:** Launch without analytics is flying blind. GA goals, conversion events, and Search Console must be wired before launch so Day 1 data is clean. Source: PMF-GTM §2.4 Phase A.
+
+**Status:** Not Started
+
+**Plans:**
+- 26-01: GA4 goal events (contact form submit, product page view, CTA click, inquiry intent signals); verify Google Search Console sitemap submission; set up basic conversion funnel tracking
+
+---
+
+## Phase 27: Email Collection
+
+**Rationale:** Travelers research over 14-60 days. Capturing email before they're ready to book lets us nurture them back. Currently no collection mechanism exists. Source: PMF-GTM §2.2 Tier 3 / Part 3 gap 12.
+
+**Status:** Not Started
+
+**Plans:**
+- 27-01: Newsletter/lead capture UI (blog subscription, exit-intent or inline CTA); integrate with email provider (TBD — Resend list or Zoho); confirmation email flow
+
+---
+
+## Phase 28: Social Proof Patterns
+
+**Rationale:** Surfacing phrases like "Highest rated by 200+ travelers" or "Booked 15 times this month" near CTAs borrows other travelers' judgment and directly reduces decision friction and scam anxiety. Source: PMF-GTM §2.5.1 item 5-6.
+
+**Status:** Not Started
+
+**Plans:**
+- 28-01: Social proof component near product CTAs (review count + rating, booking frequency signals); wire into cruise/tour detail pages and product cards where data exists
 
 ---
 *Roadmap created: 2026-03-22*

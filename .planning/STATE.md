@@ -20,7 +20,7 @@ last_updated: "2026-04-11T00:00:00.000Z"
 
 Phase: 24 — Complete
 Plan: 2/2 done
-Next up: TBD — Phase 8 (Blog Infrastructure), Phase 22 (Real Social Proof), or Phase 23 (Cruise Booking)
+Next up: Phase 25 — Decision Engine Completion
 
 ## Phase Status
 
@@ -54,6 +54,10 @@ Next up: TBD — Phase 8 (Blog Infrastructure), Phase 22 (Real Social Proof), or
 | 24 | Content Cleanup: Markdown Artifacts | Complete | 2/2 |
 | 17 | Conversational Search | Not Started | — |
 | 23 | Cruise + Cabin Type Booking | Not Started | — |
+| 25 | Decision Engine Completion | Not Started | — |
+| 26 | Analytics & Tracking | Not Started | — |
+| 27 | Email Collection | Not Started | — |
+| 28 | Social Proof Patterns | Not Started | — |
 
 ---
 
@@ -73,6 +77,7 @@ Next up: TBD — Phase 8 (Blog Infrastructure), Phase 22 (Real Social Proof), or
 
 - Phase 25 removed: Payment Processing (2C2P) — vendor undecided, may use local fulfillment company instead. Removed from ROADMAP on 2026-04-11.
 - Phase 5+6 melded: Phases 5 and 6 executed together in `05+06-content-sourcing-blog-migration/` due to a branching error. Phase 6 is not outstanding.
+- Phases 25-28 added (2026-04-11): Decision Engine Completion, Analytics & Tracking, Email Collection, Social Proof Patterns — derived from PMF-GTM-STRATEGY.md.
 
 ---
 
