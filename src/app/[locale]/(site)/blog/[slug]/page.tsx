@@ -317,7 +317,6 @@ export default async function BlogPostPage({
             })
             .filter((n): n is string => Boolean(n))}
           labels={{
-            ctaBoth: t("ctaBoth"),
             ctaCruise: t("ctaCruise"),
             ctaTours: t("ctaTours"),
             ctaFallback: t("ctaFallback"),
