@@ -17,14 +17,36 @@ test.describe("HeroGuidedSelector", () => {
   })
 
   test("renders step 1 on homepage", async ({ page }) => {
-    // Step indicator visible — use first() because mobile + desktop both render the selector
-    await expect(page.getByText(/step 1 of 3/i).first()).toBeVisible()
+    // Step indicator visible — filter to visible instance (mobile + desktop both render the selector)
+    await expect(
+      page
+        .getByText(/step 1 of 3/i)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
     // Step 1 question visible
-    await expect(page.getByText(/how long is your trip/i).first()).toBeVisible()
+    await expect(
+      page
+        .getByText(/how long is your trip/i)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
     // All 3 options visible
-    await expect(page.getByRole("button", { name: /2.+3 days/i }).first()).toBeVisible()
-    await expect(page.getByRole("button", { name: /4.+7 days/i }).first()).toBeVisible()
-    await expect(page.getByRole("button", { name: /8\+/i }).first()).toBeVisible()
+    await expect(
+      page
+        .getByRole("button", { name: /2.+3 days/i })
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
+    await expect(
+      page
+        .getByRole("button", { name: /4.+7 days/i })
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
+    await expect(
+      page.getByRole("button", { name: /8\+/i }).filter({ visible: true }).first(),
+    ).toBeVisible()
   })
 
   test("advances to step 2 on selection", async ({ page }) => {
@@ -50,13 +72,29 @@ test.describe("HeroGuidedSelector", () => {
   test("back button returns to previous step", async ({ page }) => {
     await page
       .getByRole("button", { name: /4.+7 days/i })
+      .filter({ visible: true })
       .first()
       .click()
-    await expect(page.getByText(/step 2 of 3/i).first()).toBeVisible()
+    await expect(
+      page
+        .getByText(/step 2 of 3/i)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
 
-    await page.getByRole("button", { name: /back/i }).first().click()
-    await expect(page.getByText(/step 1 of 3/i).first()).toBeVisible()
-    await expect(page.getByText(/how long is your trip/i).first()).toBeVisible()
+    await page.getByRole("button", { name: /back/i }).filter({ visible: true }).first().click()
+    await expect(
+      page
+        .getByText(/step 1 of 3/i)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
+    await expect(
+      page
+        .getByText(/how long is your trip/i)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible()
   })
 
   test("short trip routes to /cruises with params", async ({ page }) => {
