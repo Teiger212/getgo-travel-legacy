@@ -1,5 +1,4 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
-import { BEST_FOR_OPTIONS } from "./fields/best-for"
 import { inclusionFields } from "./fields/inclusions"
 import { languageField } from "./fields/language"
 import { seoFields } from "./fields/seo"
@@ -162,17 +161,6 @@ export default defineType({
       ],
     }),
     ...inclusionFields,
-    defineField({
-      name: "bestFor",
-      title: "Best For",
-      type: "array",
-      group: "content",
-      description: "Traveler types this product suits best",
-      of: [defineArrayMember({ type: "string" })],
-      options: {
-        list: BEST_FOR_OPTIONS,
-      },
-    }),
     defineField({
       name: "cabinTypes",
       title: "Cabin Types",

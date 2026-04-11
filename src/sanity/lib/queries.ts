@@ -39,7 +39,7 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 // ---------------------------------------------------------------------------
 
 /** Translation fields for cruise + tour card/list projections (identical shape). */
-const PRODUCT_LIST_TRANSLATION_FIELDS = "name, description, badge, groupSize, highlights, bestFor"
+const PRODUCT_LIST_TRANSLATION_FIELDS = "name, description, badge, groupSize, highlights"
 
 /** Translation fields for cruise detail page (CRUISE_BY_SLUG_QUERY). */
 const CRUISE_DETAIL_TRANSLATION_FIELDS = `
@@ -47,13 +47,13 @@ const CRUISE_DETAIL_TRANSLATION_FIELDS = `
   itinerary[]{ title, description, activities },
   bookingFeatures,
   amenities[]{ category, items },
-  includes, excludes, bestFor,
+  includes, excludes,
   cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
 `
 
 /** Translation fields for tour detail page (TOUR_BY_SLUG_QUERY). */
 const TOUR_DETAIL_TRANSLATION_FIELDS =
-  "name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, bestFor, seo"
+  "name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, seo"
 
 /** Translation fields for blog post list projections. */
 const BLOG_LIST_TRANSLATION_FIELDS = "title, excerpt, readTime"
@@ -77,7 +77,7 @@ const RELATED_PRODUCT_TRANSLATION_FIELDS = "name, description"
 export const CRUISES_QUERY =
   defineQuery(`*[_type == "cruise"] | order(isFeatured desc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured,
+  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, bestFor,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
@@ -88,7 +88,7 @@ export const CRUISES_QUERY =
 export const FEATURED_CRUISES_QUERY =
   defineQuery(`*[_type == "cruise" && isFeatured == true] | order(internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount,
+  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, bestFor,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
@@ -99,7 +99,7 @@ export const FEATURED_CRUISES_QUERY =
 export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   gallery[]{ ..., "lqip": asset->metadata.lqip },
-  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured,
+  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, bestFor,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${CRUISE_DETAIL_TRANSLATION_FIELDS} },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${CRUISE_DETAIL_TRANSLATION_FIELDS} }
@@ -204,12 +204,12 @@ const translationSubquery = (fields: string) => translationJoin("tourTranslation
 // Raw-template paginated tour queries consume PRODUCT_LIST_TRANSLATION_FIELDS via
 // translationSubquery() string concatenation. The defineQuery()-wrapped tour queries
 // below reference the same const via template literal interpolation.
-const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, ${translationSubquery(PRODUCT_LIST_TRANSLATION_FIELDS)}`
+const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor, ${translationSubquery(PRODUCT_LIST_TRANSLATION_FIELDS)}`
 
 export const TOURS_QUERY =
   defineQuery(`*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
@@ -235,7 +235,7 @@ export const TOURS_COUNT_BY_REGION_QUERY = defineQuery(
 
 export const FEATURED_TOURS_QUERY =
   defineQuery(`*[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {
-  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries,
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, bestFor,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
@@ -245,7 +245,7 @@ export const FEATURED_TOURS_QUERY =
 
 export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
-  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${TOUR_DETAIL_TRANSLATION_FIELDS} },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${TOUR_DETAIL_TRANSLATION_FIELDS} },
@@ -264,7 +264,7 @@ export const TOUR_SLUGS_QUERY = defineQuery(
 export const RELATED_CRUISES_QUERY =
   defineQuery(`*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount,
+  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, bestFor,
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
@@ -275,7 +275,7 @@ export const RELATED_CRUISES_QUERY =
 export const RELATED_TOURS_QUERY =
   defineQuery(`*[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(isFeatured desc, durationDays asc, internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
-  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType,
+  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
