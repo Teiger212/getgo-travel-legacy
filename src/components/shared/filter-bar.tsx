@@ -70,11 +70,10 @@ export function FilterBar({
     <>
       {/* Desktop sidebar content */}
       <div className="hidden lg:block">
+        <p className="mb-3 text-sm text-muted-foreground">{resultsText}</p>
         <div className="mb-4">{sortSelect}</div>
         <FilterSidebar
           sections={sections}
-          resultsCount={filteredCount}
-          resultsLabel={resultsText}
           clearAllLabel={clearAllLabel}
           onClearAll={onClearAll}
           hasActiveFilters={hasActiveFilters}
@@ -119,8 +118,6 @@ export function FilterBar({
               <div className="max-h-[60vh] overflow-y-auto px-6 py-2">
                 <FilterSidebar
                   sections={sections}
-                  resultsCount={filteredCount}
-                  resultsLabel={resultsText}
                   clearAllLabel={clearAllLabel}
                   onClearAll={onClearAll}
                   hasActiveFilters={false}
@@ -137,6 +134,7 @@ export function FilterBar({
           <div className="flex-1">{sortSelect}</div>
         </div>
       </div>
+      <p className="my-3 text-sm text-muted-foreground lg:hidden">{resultsText}</p>
     </>
   )
 }

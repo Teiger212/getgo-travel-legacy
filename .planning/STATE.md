@@ -1,31 +1,26 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: milestone
-status: unknown
+milestone_name: v1.0 Launch
+status: in_progress
 stopped_at: Completed 24-02-PLAN.md
-last_updated: "2026-04-04T13:34:27.283Z"
-progress:
-  total_phases: 26
-  completed_phases: 3
-  total_plans: 9
-  completed_plans: 6
+last_updated: "2026-04-11T00:00:00.000Z"
 ---
 
 # STATE.md — GetGo Travel
 
 **Project:** GetGo Travel v1
-**Last updated:** 2026-04-04
-**Session:** Phase 24 — Content Cleanup + Extended Cleanup
-**Stopped at:** Completed quick task 260406-eql
+**Last updated:** 2026-04-11
+**Session:** Maintenance — GSD health repair, codebase remap, STATE.md cleanup
+**Stopped at:** Phase 24 complete (24-02-PLAN.md done)
 
 ---
 
 ## Current Position
 
-Phase: 24
-Plan: Not started
-Next up: Phase 24 — Content Cleanup: Markdown Artifacts
+Phase: 24 — Complete
+Plan: 2/2 done
+Next up: Phase 25 — Decision Engine Completion
 
 ## Phase Status
 
@@ -39,9 +34,16 @@ Next up: Phase 24 — Content Cleanup: Markdown Artifacts
 | 2.3 | UX Fixes + Contact Form + UI Polish | Complete | 4/4 |
 | 3 | Explore / Interactive Map | Complete | 2/2 |
 | 4 | Product Enhancements | Complete | 4/4 |
+| 5+6 | Content Sourcing + Blog Migration | Complete | melded scope |
 | 7 | Homepage Hero + Visual Polish | Complete | 3/3 |
+| 8 | Blog Infrastructure | Complete | — |
+| 9 | Page Polish: Homepage | Complete | ad-hoc |
+| 9.5 | Cross-Page Design Consistency | Complete | ad-hoc |
 | 10 | Page Polish: Cruises | Complete | 1/1 |
 | 11 | Page Polish: Tours | Complete | 2/2 |
+| 12 | Page Polish: Explore | Complete | ad-hoc |
+| 13 | Page Polish: Blog | Complete | ad-hoc |
+| 14 | Page Polish: About | Complete | ad-hoc |
 | 15 | Page Polish: Contact | Complete | via quick task |
 | 16 | Cross-Site Design Verification | Complete | 2/2 |
 | 18 | Contact Page Functional Fixes | Complete | 1/1 |
@@ -49,7 +51,14 @@ Next up: Phase 24 — Content Cleanup: Markdown Artifacts
 | 20 | E2E Test Coverage | Complete | 2/2 |
 | 21 | CI/CD Research + Improvement | Complete | 1/1 |
 | 22 | Real Social Proof | Complete | 2/2 |
-| 8 | Blog Infrastructure | Not Started | 0/? |
+| 24 | Content Cleanup: Markdown Artifacts | Complete | 2/2 |
+| 17 | Conversational Search | Not Started | — |
+| 23 | Cruise + Cabin Type Booking | Not Started | — |
+| 25 | Decision Engine Completion | Not Started | — |
+| 26 | Analytics & Tracking | Not Started | — |
+| 27 | Email Collection | Not Started | — |
+| 28 | Social Proof Patterns | Not Started | — |
+| 29 | Content Quality Audit & Cleanup | Not Started | — |
 
 ---
 
@@ -67,7 +76,9 @@ Next up: Phase 24 — Content Cleanup: Markdown Artifacts
 
 ### Roadmap Evolution
 
-- Phase 25 added: Payment Processing — 2C2P integration for international card deposits
+- Phase 25 removed: Payment Processing (2C2P) — vendor undecided, may use local fulfillment company instead. Removed from ROADMAP on 2026-04-11.
+- Phase 5+6 melded: Phases 5 and 6 executed together in `05+06-content-sourcing-blog-migration/` due to a branching error. Phase 6 is not outstanding.
+- Phases 25-28 added (2026-04-11): Decision Engine Completion, Analytics & Tracking, Email Collection, Social Proof Patterns — derived from PMF-GTM-STRATEGY.md.
 
 ---
 
@@ -357,6 +368,8 @@ Next up: Phase 24 — Content Cleanup: Markdown Artifacts
 | 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
 | 260404-soy | Extend content cleanup: tour translations + cruise table/image/br markdown | 2026-04-04 | 113b9b1 | [260404-soy](./quick/260404-soy-extend-content-cleanup-tour-translations/) |
 | 260406-eql | Dynamic brand name based on domain (GetGo Travel / Lantern Route) | 2026-04-06 | 5fe771e | [260406-eql](./quick/260406-eql-dynamic-brand-name-based-on-domain-getgo/) |
+| 260411-w0d | Encrypt .env.local with dotenvx, remove from gitignore | 2026-04-11 | 2bc8b63 | [260411-w0d](./quick/260411-w0d-migrate-plaintext-env-local-secrets-to-d/) |
+| 260412-2jh | Extract ProductDetailHeader + 4 detail page components (tour/cruise/blog) | 2026-04-12 | 93f18e1, ea3dd6b, 4d03fdb, a2460f8 | [260412-2jh](./quick/260412-2jh-extract-productdetailheader-shared-compo/) |
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 
