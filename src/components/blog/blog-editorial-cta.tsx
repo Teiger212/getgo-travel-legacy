@@ -33,6 +33,9 @@ export function BlogEditorialCta({
   const toursLinkText = regionLabel
     ? `${labels.browseToursLink} in ${regionLabel}`
     : labels.browseToursLink
+  const cruisesLinkText = regionLabel
+    ? `${labels.browseCruisesLink} in ${regionLabel}`
+    : labels.browseCruisesLink
 
   return (
     <div className="mt-16 border-t border-emerald-bay/10 pt-10">
@@ -41,7 +44,7 @@ export function BlogEditorialCta({
           <>
             {labels.ctaBoth}{" "}
             <Link href="/cruises" className={linkClass}>
-              {labels.browseCruisesLink}
+              {cruisesLinkText}
             </Link>
             {" · "}
             <Link href={`/tours?region=${regions.join(",")}`} className={linkClass}>
@@ -52,7 +55,7 @@ export function BlogEditorialCta({
           <>
             {labels.ctaCruise}{" "}
             <Link href="/cruises" className={linkClass}>
-              {labels.browseCruisesLink}
+              {cruisesLinkText}
             </Link>
           </>
         ) : regions?.length ? (
