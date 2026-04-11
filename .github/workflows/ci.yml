@@ -65,8 +65,8 @@ jobs:
           files: ./coverage/lcov.info
           fail_ci_if_error: false
 
-  build-and-e2e:
-    name: Build + Size + E2E
+  build:
+    name: Build + Size
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
     steps:
@@ -88,6 +88,35 @@ jobs:
       - run: pnpm run build
       - name: Check bundle size
         run: pnpm run size
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: nextjs-build
+          path: .next/
+          retention-days: 1
+
+  e2e:
+    name: E2E (shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
+    needs: [build]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3]
+        shardTotal: [3]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+      - run: pnpm install --frozen-lockfile
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: nextjs-build
+          path: .next/
       - name: Cache Playwright browsers
         uses: actions/cache@v5
         id: playwright-cache
@@ -101,11 +130,11 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium
       - name: Run Playwright tests
-        run: pnpm exec playwright test
+        run: pnpm exec playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-shard-${{ matrix.shardIndex }}
           path: playwright-report/
           retention-days: 7
