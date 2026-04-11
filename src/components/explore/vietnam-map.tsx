@@ -1,19 +1,13 @@
 "use client"
 
 import { AnimatePresence, useReducedMotion } from "framer-motion"
-import dynamic from "next/dynamic"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import type { SectionId } from "./map-data"
+import { DetailView } from "./map-detail-view"
 import { MasterView } from "./map-section-picker"
-
-// Code-split the SVG detail view (~20–35 KB) — only needed when the user drills
-// into a region via ?section=… so the initial /explore load stays lean.
-const DetailView = dynamic(() =>
-  import("./map-detail-view").then((m) => ({ default: m.DetailView })),
-)
 
 interface VietnamMapProps {
   className?: string
