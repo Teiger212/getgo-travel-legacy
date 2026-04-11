@@ -132,3 +132,101 @@
 **Scope:** small. ~80 lines in `page.tsx`, ~30 lines per section wrapper, 2 new translation keys in `messages/*.json`. No new data layer, no new components beyond thin wrappers.
 
 **Field naming:** the boolean field on cruise + tour parent docs is `isFeatured` (renamed from `featured` in commit `55e2a9d` for boolean naming convention). The GROQ query filter is `isFeatured == true`. Blog, testimonial, and externalReview kept the older `featured` field name since they're different concepts with different lifecycles.
+
+---
+
+## Derive a unified `Product` type from TypeGen (replaces hand-written `BaseProductFields`)
+
+**Context:** Discovered on 2026-04-11 during Phase 2 of the three-signal editorial model work (PRD #84). After the cruise/tour shape alignment refactor merged (PR #82) and the `bestFor` + `badge` moves landed (phases 1 + 2 of the current PR #85), cruise and tour parent docs share **~80% of their fields** (24 shared / 30 cruise total / 27 tour total):
+
+- **Shared (24):** `_id, slug, name, description, mainImage, lqip, gallery, internalName, regions, durationDays, durationNights, rating, reviewCount, isFeatured, badge, bestFor, price, groupSize, highlights, fullDescription, includes, excludes, seo` + `itinerary` (name only — shapes differ, see below)
+- **Cruise-only (6):** `cruiseArea, launchYear, cabinCount, bookingFeatures, amenities, cabinTypes`
+- **Tour-only (3):** `countries, tourType, priceNote`
+
+### The current state is broken
+
+The hand-written `BaseProductFields` / `CruiseProduct` / `TourProduct` / `BaseProduct` discriminated union in `src/sanity/types.ts` is:
+
+1. **Stale by construction.** It duplicates a subset of fields that already exist in `types.generated.ts` (auto-generated from GROQ queries). `badge?: string | null` is hand-typed as a plain string even though TypeGen knows it's the 8-value enum. Every schema change requires manual sync of a type nobody reads.
+2. **Consumed only by dead code.** `product-mappers.ts` (`sanityCruiseToProduct` / `sanityTourToProduct`) uses `BaseProduct` as its return type, but `product-mappers.ts` is only imported by its own test file (`product-mappers.test.ts`). Zero production consumers. Whole chain is dead code still type-checking.
+3. **Incomplete.** The `CruiseProduct` / `TourProduct` variants only list 1-2 extension fields each, missing `launchYear`, `cabinCount`, `cabinTypes`, `bookingFeatures`, `amenities`, `countries`, `tourType`, `priceNote`, plus the `itinerary` shape divergence (cruise itinerary has `activities: [{ time, activity }]`, tour itinerary has `dayNumber, meals, accommodation`).
+
+### What "correct" looks like
+
+Derive a `Product` discriminated union from the GROQ-generated types using TypeScript utility types. Never hand-write the field list:
+
+```ts
+// src/sanity/types.ts — REPLACE BaseProductFields + BaseProduct
+type ProductBase = Pick<
+  SanityCruise,
+  | "_id" | "slug" | "name" | "description" | "mainImage" | "lqip"
+  | "regions" | "durationDays" | "durationNights" | "rating" | "reviewCount"
+  | "isFeatured" | "badge" | "bestFor" | "price" | "groupSize"
+  | "highlights" | "fullDescription" | "includes" | "excludes" | "seo"
+>
+
+type CruiseExt = ProductBase & {
+  type: "cruise"
+  cruiseArea: SanityCruise["cruiseArea"]
+  launchYear: SanityCruise["launchYear"]
+  cabinCount: SanityCruise["cabinCount"]
+  bookingFeatures: SanityCruise["bookingFeatures"]
+  amenities: SanityCruise["amenities"]
+  cabinTypes: SanityCruise["cabinTypes"]
+  itinerary: SanityCruise["itinerary"]  // timed-activities shape
+}
+
+type TourExt = ProductBase & {
+  type: "tour"
+  countries: SanityTour["countries"]
+  tourType: SanityTour["tourType"]
+  priceNote: SanityTour["priceNote"]
+  itinerary: SanityTour["itinerary"]  // meals + accommodation shape
+}
+
+export type Product = CruiseExt | TourExt
+```
+
+**Why this is strictly better:**
+- Auto-derived via `Pick<>` — updates automatically when GROQ queries change
+- Handles `itinerary` shape divergence honestly (each variant has its own correctly-typed itinerary)
+- Discriminated via `type: "cruise" | "tour"` — narrows cleanly for type-specific access
+- Captures ALL extension fields, not just a couple
+
+### Concrete consumers driving this work (imminent)
+
+1. **Hero card component (next PR).** A featured hero card that picks one editorially-curated product regardless of type. Should render a cruise or a tour with the same component. `Product` type makes this a single-component-one-prop shape instead of two parallel components.
+
+2. **`<RelatedProducts>` mixing cruise + tour.** Current implementation at `src/components/shared/related-products.tsx` (64 lines) takes a `type: "cruise" | "tour"` prop and fetches ONLY same-type suggestions via `RELATED_CRUISES_QUERY` or `RELATED_TOURS_QUERY`. Desired behavior: a cruise detail page shows some related cruises AND some related tours (e.g., "if you're interested in this Ha Long cruise, you might also like these Ha Long bay tours"). Needs a mixed-type result set, which requires either (a) a combined query with tagged results, or (b) two queries merged at the render layer. Both approaches benefit from a unified `Product` type to render the mixed list uniformly.
+
+3. **Cruises on `/explore` region pages.** Currently `src/data/regions.ts` has every region's `href` pointing at `/tours?region=X`. Clicking Ha Long on the map takes the user to filtered tours only — cruises are nowhere on the explore path even though Ha Long Bay is primarily a cruise destination. Desired: the Ha Long region page (or `/explore` experience for Ha Long specifically) shows both cruises AND tours for that region. UX for the mix is TBD, but the data layer needs to support fetching both types by region and rendering them uniformly. Again benefits from `Product`.
+
+### Delete list
+
+Once `Product` lands with a real consumer, delete:
+
+- `BaseProductFields`, `CruiseProduct`, `TourProduct`, `BaseProduct` interfaces in `src/sanity/types.ts`
+- `src/lib/product-mappers.ts` (`sanityCruiseToProduct`, `sanityTourToProduct`) — dead code
+- `src/lib/__tests__/product-mappers.test.ts` — only exists to test the dead code
+- `export type { BaseProduct }` re-export in `src/components/shared/product-card.tsx` — ghost import
+
+### When to do it
+
+**Bundled with the first concrete consumer PR.** Likely the hero card component PR — that's the natural home for introducing `Product`. Alternative triggers: mixed related products or `/explore` cruise integration. Whichever lands first becomes the driver.
+
+**Not in this PR (#85).** Scope discipline — this PR is about the three-signal editorial model, not type architecture. Doing both muddies the review surface and delays shipping Phase 3+4 for a refactor that has no current consumer.
+
+### Scope estimate
+
+~1-2 hours for the type work itself:
+- 30 min: derive `Product` type from TypeGen, verify it compiles against all existing `SanityCruise` / `SanityTour` usages (29 call sites)
+- 15 min: delete dead code (`BaseProductFields` + `product-mappers.ts` + test + re-export)
+- 30 min: update `<RelatedProducts>` or first hero card consumer to use `Product`
+- 15 min: run full verification (tsc, tests, build, CI)
+
+Plus whatever the genuine new feature work is (hero card, mixed related, explore cruises — those are the real cost drivers).
+
+### Related reading
+
+- Post-refactor shared field count: verified 2026-04-11 via field-by-field comparison of `CRUISE_BY_SLUG_QUERY_RESULT` vs `TOUR_BY_SLUG_QUERY_RESULT` in `src/sanity/types.generated.ts`
+- Current `BaseProductFields` + dead code: `src/sanity/types.ts:54-89`, `src/lib/product-mappers.ts`, `src/components/shared/product-card.tsx:14` (ghost re-export)
