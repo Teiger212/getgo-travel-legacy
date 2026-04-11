@@ -42,12 +42,14 @@ export default async function CruisesPage({ params }: { params: Promise<{ locale
 
   const cruises = sanityCruises ?? []
 
-  const cruiseCards = cruises.map((cruise) => ({
-    ...mapCruiseToCard(cruise as SanityCruise),
-    guests: "guests" in cruise ? (cruise.guests ?? undefined) : undefined,
-    location: "location" in cruise ? (cruise.location ?? undefined) : undefined,
-    cabinCount: "cabinCount" in cruise ? (cruise.cabinCount ?? undefined) : undefined,
-  }))
+  const cruiseCards = cruises.map((cruise) => {
+    const c = cruise as SanityCruise
+    return {
+      ...mapCruiseToCard(c),
+      groupSize: c.groupSize ?? undefined,
+      cabinCount: c.cabinCount ?? undefined,
+    }
+  })
 
   const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`
   const collectionItems = cruises.map((c) => ({

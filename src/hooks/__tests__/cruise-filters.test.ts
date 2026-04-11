@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
 import {
   matchBestFor,
+  matchCruiseArea,
   matchDuration,
-  matchLocation,
   matchPrice,
   matchRating,
   sortCruises,
@@ -10,97 +10,110 @@ import {
 
 describe("matchDuration()", () => {
   it("passes all when no filter selected", () => {
-    expect(matchDuration([], 0)).toBe(true)
     expect(matchDuration([], 1)).toBe(true)
-    expect(matchDuration([], 3)).toBe(true)
+    expect(matchDuration([], 2)).toBe(true)
+    expect(matchDuration([], 5)).toBe(true)
     expect(matchDuration([], null)).toBe(true)
   })
 
-  it("day trip: passes when durationNights is 0", () => {
-    expect(matchDuration(["day"], 0)).toBe(true)
+  it("day trip: passes when durationDays is 1", () => {
+    expect(matchDuration(["day"], 1)).toBe(true)
   })
 
-  it("day trip: passes when durationNights is null (day trip without nights)", () => {
+  it("day trip: passes when durationDays is null (treated as day)", () => {
     expect(matchDuration(["day"], null)).toBe(true)
   })
 
-  it("day trip: fails for overnight", () => {
-    expect(matchDuration(["day"], 1)).toBe(false)
+  it("day trip: fails for overnight (2 days)", () => {
+    expect(matchDuration(["day"], 2)).toBe(false)
   })
 
-  it("overnight: passes when durationNights is 1", () => {
-    expect(matchDuration(["overnight"], 1)).toBe(true)
+  it("overnight: passes when durationDays is 2", () => {
+    expect(matchDuration(["overnight"], 2)).toBe(true)
   })
 
-  it("overnight: fails for day trip", () => {
-    expect(matchDuration(["overnight"], 0)).toBe(false)
+  it("overnight: fails for day trip (1 day)", () => {
+    expect(matchDuration(["overnight"], 1)).toBe(false)
   })
 
-  it("overnight: fails for multi-night", () => {
-    expect(matchDuration(["overnight"], 3)).toBe(false)
+  it("overnight: fails for multi-night (4 days)", () => {
+    expect(matchDuration(["overnight"], 4)).toBe(false)
   })
 
-  it("multi: passes when durationNights >= 2", () => {
-    expect(matchDuration(["multi"], 2)).toBe(true)
-    expect(matchDuration(["multi"], 5)).toBe(true)
+  it("multi: passes when durationDays >= 3", () => {
+    expect(matchDuration(["multi"], 3)).toBe(true)
+    expect(matchDuration(["multi"], 6)).toBe(true)
   })
 
   it("multi: fails for day trip and overnight", () => {
-    expect(matchDuration(["multi"], 0)).toBe(false)
     expect(matchDuration(["multi"], 1)).toBe(false)
+    expect(matchDuration(["multi"], 2)).toBe(false)
   })
 
   it("multiple selections: passes if any matches", () => {
-    expect(matchDuration(["day", "overnight"], 0)).toBe(true)
     expect(matchDuration(["day", "overnight"], 1)).toBe(true)
-    expect(matchDuration(["day", "overnight"], 3)).toBe(false)
+    expect(matchDuration(["day", "overnight"], 2)).toBe(true)
+    expect(matchDuration(["day", "overnight"], 4)).toBe(false)
   })
 })
 
-describe("matchLocation()", () => {
+describe("matchCruiseArea()", () => {
   it("passes all when no filter selected", () => {
-    expect(matchLocation([], "Ha Long Bay")).toBe(true)
-    expect(matchLocation([], undefined)).toBe(true)
+    expect(matchCruiseArea([], "Ha Long Bay")).toBe(true)
+    expect(matchCruiseArea([], "Mekong Delta")).toBe(true)
+    expect(matchCruiseArea([], undefined)).toBe(true)
   })
 
   it("halong: matches 'ha long' (case-insensitive)", () => {
-    expect(matchLocation(["halong"], "Ha Long Bay")).toBe(true)
-    expect(matchLocation(["halong"], "ha long")).toBe(true)
+    expect(matchCruiseArea(["halong"], "Ha Long Bay")).toBe(true)
+    expect(matchCruiseArea(["halong"], "ha long")).toBe(true)
   })
 
   it("halong: matches 'halong' variant", () => {
-    expect(matchLocation(["halong"], "Halong Bay")).toBe(true)
+    expect(matchCruiseArea(["halong"], "Halong Bay")).toBe(true)
   })
 
-  it("halong: fails for unrelated location", () => {
-    expect(matchLocation(["halong"], "Bai Tu Long")).toBe(false)
+  it("halong: fails for unrelated bay", () => {
+    expect(matchCruiseArea(["halong"], "Bai Tu Long")).toBe(false)
   })
 
   it("lanha: matches 'lan ha'", () => {
-    expect(matchLocation(["lanha"], "Lan Ha Bay")).toBe(true)
+    expect(matchCruiseArea(["lanha"], "Lan Ha Bay")).toBe(true)
   })
 
   it("lanha: fails for ha long", () => {
-    expect(matchLocation(["lanha"], "Ha Long Bay")).toBe(false)
+    expect(matchCruiseArea(["lanha"], "Ha Long Bay")).toBe(false)
   })
 
   it("baitulong: matches 'bai tu long'", () => {
-    expect(matchLocation(["baitulong"], "Bai Tu Long Bay")).toBe(true)
-    expect(matchLocation(["baitulong"], "bai tu long")).toBe(true)
+    expect(matchCruiseArea(["baitulong"], "Bai Tu Long Bay")).toBe(true)
+    expect(matchCruiseArea(["baitulong"], "bai tu long")).toBe(true)
   })
 
   it("baitulong: fails for ha long", () => {
-    expect(matchLocation(["baitulong"], "Ha Long Bay")).toBe(false)
+    expect(matchCruiseArea(["baitulong"], "Ha Long Bay")).toBe(false)
   })
 
-  it("returns false for undefined location when filter is set", () => {
-    expect(matchLocation(["halong"], undefined)).toBe(false)
+  it("mekong: matches 'Mekong Delta'", () => {
+    expect(matchCruiseArea(["mekong"], "Mekong Delta")).toBe(true)
+    expect(matchCruiseArea(["mekong"], "mekong delta")).toBe(true)
   })
 
-  it("multiple location filters: passes if any matches", () => {
-    expect(matchLocation(["halong", "lanha"], "Lan Ha Bay")).toBe(true)
-    expect(matchLocation(["halong", "lanha"], "Ha Long Bay")).toBe(true)
-    expect(matchLocation(["halong", "lanha"], "Bai Tu Long Bay")).toBe(false)
+  it("mekong: fails for Ha Long Bay", () => {
+    expect(matchCruiseArea(["mekong"], "Ha Long Bay")).toBe(false)
+  })
+
+  it("returns false for undefined cruiseArea when filter is set", () => {
+    expect(matchCruiseArea(["halong"], undefined)).toBe(false)
+    expect(matchCruiseArea(["mekong"], undefined)).toBe(false)
+  })
+
+  it("multiple cruiseArea filters: passes if any matches", () => {
+    expect(matchCruiseArea(["halong", "lanha"], "Lan Ha Bay")).toBe(true)
+    expect(matchCruiseArea(["halong", "lanha"], "Ha Long Bay")).toBe(true)
+    expect(matchCruiseArea(["halong", "lanha"], "Bai Tu Long Bay")).toBe(false)
+    expect(matchCruiseArea(["lanha", "baitulong"], "Lan Ha Bay")).toBe(true)
+    expect(matchCruiseArea(["lanha", "baitulong"], "Mekong Delta")).toBe(false)
   })
 })
 

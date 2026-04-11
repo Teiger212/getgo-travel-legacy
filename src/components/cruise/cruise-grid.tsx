@@ -1,6 +1,6 @@
 "use client"
 
-import { MapPin, Users } from "lucide-react"
+import { Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Suspense, useCallback } from "react"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -13,8 +13,8 @@ import { getBestForLabels } from "@/lib/best-for-labels"
 import { CruiseFilters } from "./cruise-filters"
 
 export interface CruiseCardData extends ProductCardData {
-  guests?: string
-  location?: string
+  /** Localized group size display, pulled from cruiseTranslation.groupSize. */
+  groupSize?: string
   cabinCount?: number
 }
 
@@ -80,16 +80,10 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                   priority={index < 3}
                   meta={
                     <>
-                      {cruise.location && (
-                        <span className="flex items-center gap-1">
-                          <MapPin className="size-3.5" />
-                          {cruise.location}
-                        </span>
-                      )}
-                      {cruise.guests && (
+                      {cruise.groupSize && (
                         <span className="flex items-center gap-1">
                           <Users className="size-3.5" />
-                          {cruise.guests}
+                          {cruise.groupSize}
                         </span>
                       )}
                       {cruise.cabinCount && (

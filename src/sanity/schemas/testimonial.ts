@@ -13,15 +13,10 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "location",
-      title: "Location",
-      type: "string",
-      description: 'e.g. "Sydney, Australia"',
-    }),
-    defineField({
       name: "rating",
       title: "Rating",
       type: "number",
+      description: "Rating from 1 (poor) to 5 (excellent).",
       validation: (rule) => rule.min(1).max(5),
     }),
     defineField({
@@ -39,12 +34,12 @@ export default defineType({
   preview: {
     select: {
       title: "internalName",
-      subtitle: "location",
+      rating: "rating",
     },
-    prepare({ title, subtitle }) {
+    prepare({ title, rating }) {
       return {
         title: title || "(untitled)",
-        subtitle: subtitle || "",
+        subtitle: rating != null ? `${rating}/5 stars` : "",
       }
     },
   },

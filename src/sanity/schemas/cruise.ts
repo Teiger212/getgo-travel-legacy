@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity"
-import { mediaFields } from "./fields/media"
+import { sharedProductFields } from "./fields/product"
 
 export default defineType({
   name: "cruise",
@@ -10,40 +10,14 @@ export default defineType({
     { name: "media", title: "Media" },
   ],
   fields: [
+    ...sharedProductFields("cruise"),
     defineField({
-      name: "internalName",
-      title: "Internal Name",
+      name: "cruiseArea",
+      title: "Cruise Area",
       type: "string",
       group: "details",
       description:
-        "For Studio identification only — not shown on the site. Translations have the localized cruise name.",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "slug",
-      title: "Slug",
-      type: "slug",
-      group: "details",
-      options: {
-        source: "internalName",
-        isUnique: async (slug, context) => {
-          const { document, getClient } = context
-          const client = getClient({ apiVersion: "2024-01-01" })
-          const id = document?._id.replace(/^drafts\./, "")
-          const count = await client.fetch(
-            `count(*[_type == "cruise" && slug.current == $slug && !(_id in [$id, $draftId])])`,
-            { slug, id, draftId: `drafts.${id}` },
-          )
-          return count === 0
-        },
-      },
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "location",
-      title: "Location",
-      type: "string",
-      group: "details",
+        "Specific embarkation area for the cruise. Covers bays (Ha Long / Lan Ha / Bai Tu Long) and the Mekong Delta. Neutral term avoids calling the Mekong a bay — it is a river delta. Used for display and the cruise-specific area filter.",
       options: {
         list: [
           { title: "Ha Long Bay", value: "Ha Long Bay" },
@@ -70,35 +44,9 @@ export default defineType({
       title: "Duration (Nights)",
       type: "number",
       group: "details",
-      description: "Numeric value for filtering/sorting",
+      description:
+        "Number of overnight stays aboard the cruise. 0 = day trip. Used for cruise-specific display; filter/sort uses durationDays (shared).",
     }),
-    defineField({
-      name: "rating",
-      title: "Rating",
-      type: "number",
-      group: "details",
-      validation: (rule) => rule.min(0).max(5),
-    }),
-    defineField({
-      name: "reviewCount",
-      title: "Review Count",
-      type: "number",
-      group: "details",
-    }),
-    defineField({
-      name: "featured",
-      title: "Featured",
-      type: "boolean",
-      group: "details",
-      initialValue: false,
-    }),
-    defineField({
-      name: "price",
-      title: "Starting Price (USD)",
-      type: "number",
-      group: "details",
-    }),
-    ...mediaFields,
   ],
   preview: {
     select: {

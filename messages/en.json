@@ -97,10 +97,10 @@
     "fourPlusStars": "4+ stars",
     "fourHalfPlusStars": "4.5+ stars",
     "location": "Location",
-    "allLocations": "All locations",
     "locationHalong": "Ha Long Bay",
     "locationLanha": "Lan Ha Bay",
     "locationBaitulong": "Bai Tu Long Bay",
+    "locationMekong": "Mekong Delta",
     "filtersAndSort": "Filters & Sort",
     "cruisesCount": "{count} cruises",
     "cruisesFiltered": "{filtered} of {total} cruises",
@@ -436,5 +436,10 @@
     "termsTitle": "Terms of Service",
     "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
     "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
+  },
+  "durationFormat": {
+    "dayTrip": "Day trip",
+    "daysOnly": "{days, plural, =1 {# Day} other {# Days}}",
+    "daysNights": "{days, plural, =1 {# Day} other {# Days}} / {nights, plural, =1 {# Night} other {# Nights}}"
   }
 }

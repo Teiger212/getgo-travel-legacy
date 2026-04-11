@@ -28,6 +28,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { getBrandName } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { formatDuration } from "@/lib/format-duration"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { getLqip } from "@/lib/utils"
@@ -74,7 +75,9 @@ export async function generateMetadata({
     }
   }
 
-  const title = cruise.seo?.metaTitle || `${cruise.name} — ${cruise.duration}`
+  const tdurationFormat = await getTranslations({ locale, namespace: "durationFormat" })
+  const durationLabel = formatDuration(cruise.durationDays, cruise.durationNights, tdurationFormat)
+  const title = cruise.seo?.metaTitle || `${cruise.name} — ${durationLabel}`
   const description =
     cruise.seo?.metaDescription ||
     cruise.description ||
@@ -112,11 +115,12 @@ export default async function CruiseDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, tc, tb, nt, sanityCruise] = await Promise.all([
+  const [t, tc, tb, nt, tdurationFormat, sanityCruise] = await Promise.all([
     getTranslations("cruiseDetail"),
     getTranslations("common"),
     getTranslations("booking"),
     getTranslations("nav"),
+    getTranslations("durationFormat"),
     getCachedCruise(slug, locale),
   ])
 
@@ -224,7 +228,7 @@ export default async function CruiseDetailPage({
             <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
                 <Clock className="size-4" />
-                {cruise.duration}
+                {formatDuration(cruise.durationDays, cruise.durationNights, tdurationFormat)}
               </span>
               {cruise.rating != null && cruise.reviewCount != null && cruise.reviewCount > 0 && (
                 <span className="flex items-center gap-1">
@@ -232,10 +236,12 @@ export default async function CruiseDetailPage({
                   {cruise.rating} ({cruise.reviewCount} {tc("reviews")})
                 </span>
               )}
-              <span className="flex items-center gap-1">
-                <Users className="size-4" />
-                {cruise.guests}
-              </span>
+              {cruise.groupSize && (
+                <span className="flex items-center gap-1">
+                  <Users className="size-4" />
+                  {cruise.groupSize}
+                </span>
+              )}
               <span className="flex items-center gap-1">
                 <MapPin className="size-4" />
                 {t("haLongBay")}

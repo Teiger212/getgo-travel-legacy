@@ -57,6 +57,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "halong", label: t("locationHalong") },
           { value: "lanha", label: t("locationLanha") },
           { value: "baitulong", label: t("locationBaitulong") },
+          { value: "mekong", label: t("locationMekong") },
         ],
         activeValues: getParamValues("location"),
         onChange: (value, checked) => handleMultiChange("location", value, checked),

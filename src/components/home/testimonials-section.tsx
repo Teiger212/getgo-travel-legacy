@@ -12,7 +12,6 @@ interface ExternalReview {
   _id: string
   platform: string
   reviewerName: string | null
-  reviewerLocation: string | null
   rating: number | null
   text: string | null
   reviewDate: string | null
@@ -31,7 +30,7 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
   const featured = reviews[0]
 
   return (
-    <section>
+    <section data-testid="testimonials-section">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader title={t("testimonialsTitle")} subtitle={t("testimonialsDescription")} />
 
@@ -53,7 +52,6 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
                   </blockquote>
                   <div className="mt-6">
                     <p className="font-semibold text-foreground">{featured.reviewerName}</p>
-                    <p className="text-sm text-muted-foreground">{featured.reviewerLocation}</p>
                     <div className="mt-2 flex items-center gap-3">
                       <a
                         href={featured.platformUrl}
@@ -92,7 +90,6 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
                         <p className="text-sm font-semibold text-foreground">
                           {review.reviewerName}
                         </p>
-                        <p className="text-xs text-muted-foreground">{review.reviewerLocation}</p>
                       </div>
                       <a
                         href={review.platformUrl}
