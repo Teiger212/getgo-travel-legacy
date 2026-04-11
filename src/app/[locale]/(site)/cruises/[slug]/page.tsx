@@ -1,32 +1,24 @@
 import { Camera, Clock, MapPin, Star, Users } from "lucide-react"
 import type { Metadata } from "next"
-import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { BookingStub } from "@/components/cruise/booking-stub"
+import { CabinTypesTabs } from "@/components/cruise/cabin-types-tabs"
+import { CruiseItinerary } from "@/components/cruise/cruise-itinerary"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
-import { PriceDisplay } from "@/components/shared/price-display"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { getBrandName } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { formatDuration } from "@/lib/format-duration"
@@ -276,37 +268,7 @@ export default async function CruiseDetailPage({
             <Separator className="my-8" />
 
             {/* Itinerary */}
-            {cruise.itinerary && cruise.itinerary.length > 0 && (
-              <FadeIn>
-                <h2 className="text-xl font-semibold text-foreground">{t("itinerary")}</h2>
-                <Accordion
-                  type="single"
-                  collapsible
-                  className="mt-4"
-                  defaultValue={cruise.itinerary.length === 1 ? "day-1" : undefined}
-                >
-                  {cruise.itinerary.map((day, dayIndex) => (
-                    <AccordionItem key={dayIndex} value={`day-${dayIndex + 1}`}>
-                      <AccordionTrigger className="text-base font-medium">
-                        {day.title}
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <ul className="space-y-3 text-muted-foreground">
-                          {(day.activities ?? []).map((activity, actIndex) => (
-                            <li key={actIndex} className="flex items-start gap-2">
-                              <span className="mt-1 text-xs font-medium text-neutral-400">
-                                {activity.time}
-                              </span>
-                              {activity.activity}
-                            </li>
-                          ))}
-                        </ul>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </FadeIn>
-            )}
+            <CruiseItinerary itinerary={cruise.itinerary ?? []} heading={t("itinerary")} />
 
             {/* Inclusions / Exclusions — per D-02 */}
             {cruise.includes?.length || cruise.excludes?.length ? (
@@ -324,93 +286,13 @@ export default async function CruiseDetailPage({
             ) : null}
 
             {/* Cabin Types */}
-            {cruise.cabinTypes && cruise.cabinTypes.length > 0 && (
-              <>
-                <h2 id="cabin-types-heading" className="text-xl font-semibold text-foreground">
-                  {t("cabinTypes")}
-                </h2>
-                <Tabs
-                  defaultValue={cruise.cabinTypes[0]?.slug?.current || "deluxe"}
-                  className="mt-4"
-                  aria-labelledby="cabin-types-heading"
-                >
-                  <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-                    <TabsList>
-                      {cruise.cabinTypes.map((cabin, i) => (
-                        <TabsTrigger
-                          key={`${cabin.slug?.current ?? i}-${i}`}
-                          value={cabin.slug?.current ?? `cabin-${i}`}
-                          className="min-h-11"
-                        >
-                          {cabin.name}
-                        </TabsTrigger>
-                      ))}
-                    </TabsList>
-                  </div>
-                  {cruise.cabinTypes.map((cabin, i) => (
-                    <TabsContent
-                      key={`${cabin.slug?.current ?? i}-${i}`}
-                      value={cabin.slug?.current ?? `cabin-${i}`}
-                    >
-                      <Card className="mt-4">
-                        <CardHeader>
-                          <CardTitle>{cabin.name}</CardTitle>
-                          <CardDescription>
-                            {cabin.size
-                              ? `${cabin.size} with ${cabin.subtitle ?? "private balcony"}`
-                              : (cabin.subtitle ?? "")}
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          {"image" in cabin && cabin.image ? (
-                            <div className="relative mb-4 aspect-video rounded-lg bg-neutral-200">
-                              <Image
-                                src={urlFor(cabin.image).width(700).height(394).url()}
-                                alt={cabin.name ?? ""}
-                                fill
-                                className="rounded-lg object-cover"
-                                sizes="(max-width: 1024px) 100vw, 66vw"
-                                {...("imageLqip" in cabin && cabin.imageLqip
-                                  ? {
-                                      placeholder: "blur" as const,
-                                      blurDataURL: cabin.imageLqip as string,
-                                    }
-                                  : {})}
-                              />
-                            </div>
-                          ) : (
-                            <div className="mb-4 flex aspect-video items-center justify-center rounded-lg bg-neutral-200 text-sm text-neutral-400">
-                              {cabin.name} {tc("photo")}
-                            </div>
-                          )}
-                          <p className="text-sm leading-relaxed text-muted-foreground">
-                            {cabin.description}
-                          </p>
-                          {cabin.amenities && cabin.amenities.length > 0 && (
-                            <ul className="mt-3 flex flex-wrap gap-2">
-                              {cabin.amenities.map((amenity, ai) => (
-                                <li key={`${amenity}-${ai}`}>
-                                  <Badge variant="outline" className="text-xs">
-                                    {amenity}
-                                  </Badge>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                          <PriceDisplay
-                            price={cabin.price ?? 0}
-                            prefix={tc("from")}
-                            suffix={tc("perGuest")}
-                            size="sm"
-                            className="mt-4"
-                          />
-                        </CardContent>
-                      </Card>
-                    </TabsContent>
-                  ))}
-                </Tabs>
-              </>
-            )}
+            <CabinTypesTabs
+              cabinTypes={cruise.cabinTypes ?? []}
+              heading={t("cabinTypes")}
+              fromLabel={tc("from")}
+              perGuestLabel={tc("perGuest")}
+              photoLabel={tc("photo")}
+            />
           </div>
 
           {/* Booking Sidebar */}
