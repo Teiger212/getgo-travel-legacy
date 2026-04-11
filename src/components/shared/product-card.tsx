@@ -34,6 +34,9 @@ interface ProductCardProps {
   fromLabel: string
   perGuestLabel: string
   bestForLabels?: Record<string, string>
+  /** When true, the card's image is marked priority for LCP (eager + fetchpriority=high).
+   *  Use on the first row of a catalogue grid (typically first 3 cards). */
+  priority?: boolean
 }
 
 export function ProductCard({
@@ -43,6 +46,7 @@ export function ProductCard({
   fromLabel,
   perGuestLabel,
   bestForLabels,
+  priority,
 }: ProductCardProps) {
   return (
     <Link href={`${href}/${item.slug}`} className="group block h-full">
@@ -54,6 +58,7 @@ export function ProductCard({
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            priority={priority}
             {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
           />
           {item.badge && (

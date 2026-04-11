@@ -214,7 +214,7 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
           </div>
         ) : (
           <StaggerGrid>
-            {filtered.map((tour) => (
+            {filtered.map((tour, index) => (
               <StaggerGridItem key={tour.slug}>
                 <ProductCard
                   item={{
@@ -225,6 +225,9 @@ function TourGridInner({ tours }: { tours: TourCardData[] }) {
                   fromLabel={tc("from")}
                   perGuestLabel={tc("perGuest")}
                   bestForLabels={bestForLabels}
+                  // Mark the first row (desktop 3-col) as priority so the LCP image
+                  // is preloaded instead of waiting for lazy hydration.
+                  priority={index < 3}
                 />
               </StaggerGridItem>
             ))}
