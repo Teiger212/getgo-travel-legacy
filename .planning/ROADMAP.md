@@ -43,6 +43,7 @@
 | 26 | Analytics & Tracking | _(GA events, Search Console, conversion tracking)_ | Not Started |
 | 27 | Email Collection | _(newsletter sign-up, lead capture, nurture)_ | Not Started |
 | 28 | Social Proof Patterns | _("X travelers chose this", ratings near CTAs)_ | Not Started |
+| 29 | Content Quality Audit & Cleanup | _(markdown artifacts, bad includes/excludes, LLM artifacts)_ | Not Started |
 
 **Coverage:** 21 / 21 v1 requirements mapped (100%)
 
@@ -1135,6 +1136,19 @@ Architecture:  /improve-architecture (when patterns emerge across phases)
 
 **Plans:**
 - 28-01: Social proof component near product CTAs (review count + rating, booking frequency signals); wire into cruise/tour detail pages and product cards where data exists
+
+---
+
+## Phase 29: Content Quality Audit & Cleanup
+
+**Rationale:** LLM-generated product content is inconsistent and contains artifacts that damage credibility: markdown syntax in plain-text fields, irrelevant text in includes/excludes, hallucinated details, off-brand copy, duplicate/redundant information. A systematic audit pass across all cruises and tours is needed before launch. Source: founder observation post-import.
+
+**Status:** Not Started
+
+**Plans:**
+- 29-01: Audit pipeline — script to flag suspect content patterns (markdown in plain-text fields, overlong includes/excludes items, suspicious characters, placeholder text); output report per product
+- 29-02: Bulk cleanup pass — fix flagged items in Sanity Studio or via migration script; normalize includes/excludes to clean bullet-point lists; remove off-topic content
+- 29-03: Spot-check review — manual review of high-visibility products (isFeatured, top-rated) to catch anything the script missed; verify brand voice consistency
 
 ---
 *Roadmap created: 2026-03-22*
