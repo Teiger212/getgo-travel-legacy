@@ -60,7 +60,6 @@ export type TourTranslation = {
   name: string
   description?: string
   fullDescription?: BlockContent
-  badge?: string
   groupSize?: string
   priceNote?: string
   highlights?: Array<string>
@@ -154,6 +153,15 @@ export type Tour = {
   rating?: number
   reviewCount?: number
   isFeatured?: boolean
+  badge?:
+    | "bestSeller"
+    | "topRated"
+    | "newArrival"
+    | "limitedTime"
+    | "familyOwned"
+    | "smallGroup"
+    | "authenticExperience"
+    | "ecoFriendly"
   bestFor?: Array<string>
   price?: number
   mainImage?: MainImage
@@ -452,7 +460,6 @@ export type CruiseTranslation = {
   language: "en" | "vi" | "zh" | "ko" | "ja"
   name: string
   description?: string
-  badge?: string
   groupSize?: string
   highlights?: Array<string>
   fullDescription?: BlockContent
@@ -528,6 +535,15 @@ export type Cruise = {
   rating?: number
   reviewCount?: number
   isFeatured?: boolean
+  badge?:
+    | "bestSeller"
+    | "topRated"
+    | "newArrival"
+    | "limitedTime"
+    | "familyOwned"
+    | "smallGroup"
+    | "authenticExperience"
+    | "ecoFriendly"
   bestFor?: Array<string>
   price?: number
   mainImage?: MainImage
@@ -681,7 +697,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: CRUISES_QUERY
-// Query: *[_type == "cruise"] | order(isFeatured desc, internalName asc) {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },    { "name": internalName }  )}
+// Query: *[_type == "cruise"] | order(isFeatured desc, internalName asc) {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, badge, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
 export type CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
@@ -710,10 +726,19 @@ export type CRUISES_QUERY_RESULT = Array<
       rating: number | null
       reviewCount: number | null
       isFeatured: boolean | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
-      badge: string | null
       groupSize: string | null
       highlights: Array<string> | null
     }
@@ -744,6 +769,16 @@ export type CRUISES_QUERY_RESULT = Array<
       rating: number | null
       reviewCount: number | null
       isFeatured: boolean | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
     }
@@ -751,7 +786,7 @@ export type CRUISES_QUERY_RESULT = Array<
 
 // Source: src/sanity/lib/queries.ts
 // Variable: FEATURED_CRUISES_QUERY
-// Query: *[_type == "cruise" && isFeatured == true] | order(internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },    { "name": internalName }  )}
+// Query: *[_type == "cruise" && isFeatured == true] | order(internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
 export type FEATURED_CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
@@ -777,10 +812,19 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
       price: number | null
       rating: number | null
       reviewCount: number | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
-      badge: string | null
       groupSize: string | null
       highlights: Array<string> | null
     }
@@ -808,6 +852,16 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
       price: number | null
       rating: number | null
       reviewCount: number | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
     }
@@ -815,7 +869,7 @@ export type FEATURED_CRUISES_QUERY_RESULT = Array<
 
 // Source: src/sanity/lib/queries.ts
 // Variable: CRUISE_BY_SLUG_QUERY
-// Query: *[_type == "cruise" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  gallery[]{ ..., "lqip": asset->metadata.lqip },  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {   name, description, badge, groupSize, highlights, fullDescription,  itinerary[]{ title, description, activities },  bookingFeatures,  amenities[]{ category, items },  includes, excludes,  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {   name, description, badge, groupSize, highlights, fullDescription,  itinerary[]{ title, description, activities },  bookingFeatures,  amenities[]{ category, items },  includes, excludes,  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo }  )}
+// Query: *[_type == "cruise" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  gallery[]{ ..., "lqip": asset->metadata.lqip },  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, badge, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] {   name, description, groupSize, highlights, fullDescription,  itinerary[]{ title, description, activities },  bookingFeatures,  amenities[]{ category, items },  includes, excludes,  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] {   name, description, groupSize, highlights, fullDescription,  itinerary[]{ title, description, activities },  bookingFeatures,  amenities[]{ category, items },  includes, excludes,  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo }  )}
 export type CRUISE_BY_SLUG_QUERY_RESULT =
   | {
       _id: string
@@ -854,10 +908,19 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
       rating: number | null
       reviewCount: number | null
       isFeatured: boolean | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
-      badge: string | null
       groupSize: string | null
       highlights: Array<string> | null
       fullDescription: BlockContent | null
@@ -941,6 +1004,16 @@ export type CRUISE_BY_SLUG_QUERY_RESULT =
       rating: number | null
       reviewCount: number | null
       isFeatured: boolean | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
     }
   | null
@@ -1277,7 +1350,7 @@ export type FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: TOURS_QUERY
-// Query: *[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },    { "name": internalName }  )}
+// Query: *[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
 export type TOURS_QUERY_RESULT = Array<
   | {
       _id: string
@@ -1305,10 +1378,19 @@ export type TOURS_QUERY_RESULT = Array<
       > | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
-      badge: string | null
       groupSize: string | null
       highlights: Array<string> | null
     }
@@ -1338,6 +1420,16 @@ export type TOURS_QUERY_RESULT = Array<
       > | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
     }
@@ -1355,7 +1447,7 @@ export type TOURS_COUNT_BY_REGION_QUERY_RESULT = number
 
 // Source: src/sanity/lib/queries.ts
 // Variable: FEATURED_TOURS_QUERY
-// Query: *[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },    { "name": internalName }  )}
+// Query: *[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, badge, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
 export type FEATURED_TOURS_QUERY_RESULT = Array<
   | {
       _id: string
@@ -1381,10 +1473,19 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
         | "southCoast"
       > | null
       countries: Array<string> | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
-      badge: string | null
       groupSize: string | null
       highlights: Array<string> | null
     }
@@ -1412,6 +1513,16 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
         | "southCoast"
       > | null
       countries: Array<string> | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
     }
@@ -1419,7 +1530,7 @@ export type FEATURED_TOURS_QUERY_RESULT = Array<
 
 // Source: src/sanity/lib/queries.ts
 // Variable: TOUR_BY_SLUG_QUERY
-// Query: *[_type == "tour" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },    { "name": internalName }  )}
+// Query: *[_type == "tour" && slug.current == $slug][0] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },    { "name": internalName }  )}
 export type TOUR_BY_SLUG_QUERY_RESULT =
   | {
       _id: string
@@ -1457,11 +1568,20 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
       > | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
       fullDescription: BlockContent | null
-      badge: string | null
       groupSize: string | null
       priceNote: string | null
       highlights: Array<string> | null
@@ -1514,6 +1634,16 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
       > | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
     }
@@ -1529,7 +1659,7 @@ export type TOUR_SLUGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: RELATED_CRUISES_QUERY
-// Query: *[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },    { "name": internalName }  )}
+// Query: *[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,  ...coalesce(    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
 export type RELATED_CRUISES_QUERY_RESULT = Array<
   | {
       _id: string
@@ -1555,10 +1685,19 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
       price: number | null
       rating: number | null
       reviewCount: number | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
-      badge: string | null
       groupSize: string | null
       highlights: Array<string> | null
     }
@@ -1586,6 +1725,16 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
       price: number | null
       rating: number | null
       reviewCount: number | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
     }
@@ -1593,7 +1742,7 @@ export type RELATED_CRUISES_QUERY_RESULT = Array<
 
 // Source: src/sanity/lib/queries.ts
 // Variable: RELATED_TOURS_QUERY
-// Query: *[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(isFeatured desc, durationDays asc, internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },    { "name": internalName }  )}
+// Query: *[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(isFeatured desc, durationDays asc, internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
 export type RELATED_TOURS_QUERY_RESULT = Array<
   | {
       _id: string
@@ -1621,10 +1770,19 @@ export type RELATED_TOURS_QUERY_RESULT = Array<
       > | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
       description: string | null
-      badge: string | null
       groupSize: string | null
       highlights: Array<string> | null
     }
@@ -1654,6 +1812,16 @@ export type RELATED_TOURS_QUERY_RESULT = Array<
       > | null
       countries: Array<string> | null
       tourType: "adventure" | "cultural" | "family" | "group" | "luxury" | "private" | null
+      badge:
+        | "authenticExperience"
+        | "bestSeller"
+        | "ecoFriendly"
+        | "familyOwned"
+        | "limitedTime"
+        | "newArrival"
+        | "smallGroup"
+        | "topRated"
+        | null
       bestFor: Array<string> | null
       name: string
     }
@@ -1732,9 +1900,9 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 import "@sanity/client"
 declare module "@sanity/client" {
   interface SanityQueries {
-    '*[_type == "cruise"] | order(isFeatured desc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },\n    { "name": internalName }\n  )\n}': CRUISES_QUERY_RESULT
-    '*[_type == "cruise" && isFeatured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },\n    { "name": internalName }\n  )\n}': FEATURED_CRUISES_QUERY_RESULT
-    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { \n  name, description, badge, groupSize, highlights, fullDescription,\n  itinerary[]{ title, description, activities },\n  bookingFeatures,\n  amenities[]{ category, items },\n  includes, excludes,\n  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo\n },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { \n  name, description, badge, groupSize, highlights, fullDescription,\n  itinerary[]{ title, description, activities },\n  bookingFeatures,\n  amenities[]{ category, items },\n  includes, excludes,\n  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo\n }\n  )\n}': CRUISE_BY_SLUG_QUERY_RESULT
+    '*[_type == "cruise"] | order(isFeatured desc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, badge, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': CRUISES_QUERY_RESULT
+    '*[_type == "cruise" && isFeatured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': FEATURED_CRUISES_QUERY_RESULT
+    '*[_type == "cruise" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  gallery[]{ ..., "lqip": asset->metadata.lqip },\n  cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, badge, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { \n  name, description, groupSize, highlights, fullDescription,\n  itinerary[]{ title, description, activities },\n  bookingFeatures,\n  amenities[]{ category, items },\n  includes, excludes,\n  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo\n },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { \n  name, description, groupSize, highlights, fullDescription,\n  itinerary[]{ title, description, activities },\n  bookingFeatures,\n  amenities[]{ category, items },\n  includes, excludes,\n  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo\n }\n  )\n}': CRUISE_BY_SLUG_QUERY_RESULT
     '*[_type == "cruise"] { "slug": slug.current, _updatedAt }': CRUISE_SLUGS_QUERY_RESULT
     '*[_type == "blogPost"] | order(featured desc, publishedAt desc) {\n  _id, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,\n  publishedAt, category, featured, regions,\n  "author": author->{\n    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,\n    "sameAs": socialLinks[].url\n  },\n  ...coalesce(\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, readTime },\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, readTime },\n    { "title": internalName }\n  )\n}': BLOG_POSTS_QUERY_RESULT
     '*[_type == "blogPost" && slug.current == $slug][0] {\n  _id, _updatedAt, "slug": slug.current, featuredImage, "featuredImageLqip": featuredImage.asset->metadata.lqip,\n  publishedAt, category, featured, regions,\n  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },\n      { "name": internalName }\n    )\n  },\n  "author": author->{\n    name, "slug": slug.current, photo, "photoLqip": photo.asset->metadata.lqip,\n    bio, credentials,\n    "sameAs": socialLinks[].url\n  },\n  ...coalesce(\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == $language][0] { title, excerpt, body, readTime, seo },\n    *[_type == "blogPostTranslation" && blogPost._ref == ^._id && language == "en"][0] { title, excerpt, body, readTime, seo },\n    { "title": internalName }\n  )\n}': BLOG_POST_BY_SLUG_QUERY_RESULT
@@ -1742,14 +1910,14 @@ declare module "@sanity/client" {
     '*[_type == "teamMember"] | order(order asc, internalName asc) {\n  _id, photo, "photoLqip": photo.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio },\n    { "name": internalName, "role": null, "bio": null }\n  )\n}': TEAM_MEMBERS_QUERY_RESULT
     '*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {\n  _id, rating,\n  ...coalesce(\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text },\n    { "name": internalName, "text": "" }\n  )\n}': FEATURED_TESTIMONIALS_QUERY_RESULT
     '*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {\n  _id, platform, reviewerName, rating, text, reviewDate, platformUrl\n}': FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT
-    '*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },\n    { "name": internalName }\n  )\n}': TOURS_QUERY_RESULT
+    '*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': TOURS_QUERY_RESULT
     'count(*[_type == "tour"])': TOURS_COUNT_QUERY_RESULT
     'count(*[_type == "tour" && $region in regions])': TOURS_COUNT_BY_REGION_QUERY_RESULT
-    '*[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },\n    { "name": internalName }\n  )\n}': FEATURED_TOURS_QUERY_RESULT
-    '*[_type == "tour" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, badge, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    { "name": internalName }\n  )\n}': TOUR_BY_SLUG_QUERY_RESULT
+    '*[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': FEATURED_TOURS_QUERY_RESULT
+    '*[_type == "tour" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    { "name": internalName }\n  )\n}': TOUR_BY_SLUG_QUERY_RESULT
     '*[_type == "tour"] { "slug": slug.current, _updatedAt }': TOUR_SLUGS_QUERY_RESULT
-    '*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },\n    { "name": internalName }\n  )\n}': RELATED_CRUISES_QUERY_RESULT
-    '*[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(isFeatured desc, durationDays asc, internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, badge, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, badge, groupSize, highlights },\n    { "name": internalName }\n  )\n}': RELATED_TOURS_QUERY_RESULT
+    '*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,\n  ...coalesce(\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': RELATED_CRUISES_QUERY_RESULT
+    '*[_type == "tour" && slug.current != $slug && ($region == "" || $region in regions)] | order(isFeatured desc, durationDays asc, internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': RELATED_TOURS_QUERY_RESULT
     'coalesce(\n  *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],\n  *[_type == "siteSettings" && _id == "siteSettings-en"][0],\n  *[_type == "siteSettings" && _id == "siteSettings"][0]\n) {\n  heroHeadline, heroSubheadline, heroImage, "heroLqip": heroImage.asset->metadata.lqip,\n  ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,\n  stats, usps,\n  contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating\n}': SITE_SETTINGS_QUERY_RESULT
   }
 }

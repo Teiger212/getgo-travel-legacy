@@ -441,5 +441,15 @@
     "dayTrip": "Chuyến trong ngày",
     "daysOnly": "{days, plural, other {# ngày}}",
     "daysNights": "{days, plural, other {# ngày}} / {nights, plural, other {# đêm}}"
+  },
+  "badge": {
+    "bestSeller": "Bán chạy nhất",
+    "topRated": "Đánh giá cao",
+    "newArrival": "Mới",
+    "limitedTime": "Số lượng có hạn",
+    "familyOwned": "Gia đình tự quản",
+    "smallGroup": "Nhóm nhỏ",
+    "authenticExperience": "Trải nghiệm đích thực",
+    "ecoFriendly": "Thân thiện với môi trường"
   }
 }

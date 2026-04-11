@@ -41,13 +41,6 @@ export default defineType({
       group: "content",
     }),
     defineField({
-      name: "badge",
-      title: "Badge",
-      type: "string",
-      group: "content",
-      description: 'e.g. "Best Seller", "Most Popular"',
-    }),
-    defineField({
       name: "groupSize",
       title: "Group Size",
       type: "string",

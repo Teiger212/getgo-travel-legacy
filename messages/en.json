@@ -441,5 +441,15 @@
     "dayTrip": "Day trip",
     "daysOnly": "{days, plural, =1 {# Day} other {# Days}}",
     "daysNights": "{days, plural, =1 {# Day} other {# Days}} / {nights, plural, =1 {# Night} other {# Nights}}"
+  },
+  "badge": {
+    "bestSeller": "Best Seller",
+    "topRated": "Top Rated",
+    "newArrival": "New Arrival",
+    "limitedTime": "Limited Time",
+    "familyOwned": "Family Owned",
+    "smallGroup": "Small Group",
+    "authenticExperience": "Authentic Experience",
+    "ecoFriendly": "Eco Friendly"
   }
 }

@@ -441,5 +441,16 @@
     "dayTrip": "日帰り",
     "daysOnly": "{days, plural, other {#日}}",
     "daysNights": "{days, plural, other {#日}}{nights, plural, other {#泊}}"
+  },
+  "__badgeComment": "TODO: native-speaker review. Current values are machine-translated placeholders pending post-launch translation quality pass (zh/ko/ja are not exposed in the language switcher).",
+  "badge": {
+    "bestSeller": "ベストセラー",
+    "topRated": "高評価",
+    "newArrival": "新着",
+    "limitedTime": "期間限定",
+    "familyOwned": "家族経営",
+    "smallGroup": "少人数グループ",
+    "authenticExperience": "本格体験",
+    "ecoFriendly": "エコフレンドリー"
   }
 }

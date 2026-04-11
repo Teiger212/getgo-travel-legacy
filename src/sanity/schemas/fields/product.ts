@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField } from "sanity"
+import { BADGE_OPTIONS } from "./badge"
 import { BEST_FOR_OPTIONS } from "./best-for"
 import { mediaFields } from "./media"
 import { regionsField } from "./regions"
@@ -16,7 +17,7 @@ import { slugField } from "./slug"
  * tour.
  *
  * Field order in Studio: internalName → slug → regions → durationDays →
- * rating → reviewCount → isFeatured → bestFor → price → media fields.
+ * rating → reviewCount → isFeatured → badge → bestFor → price → media fields.
  * Each schema adds its own doc-specific fields (cruise: cruiseArea, launchYear,
  * cabinCount, durationNights; tour: countries, tourType, durationNights).
  *
@@ -69,6 +70,17 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       description:
         "Surface this product as an editorially featured pick. Featured products appear in the /explore featured sections and sort to the top of listing pages.",
       initialValue: false,
+    }),
+    defineField({
+      name: "badge",
+      title: "Badge",
+      type: "string",
+      group: "details",
+      description:
+        "Optional single editorial claim shown on the card image corner. Pick AT MOST ONE — the strongest claim wins. Language-agnostic ID; display comes from badge.* i18n keys.",
+      options: {
+        list: BADGE_OPTIONS,
+      },
     }),
     defineField({
       name: "bestFor",

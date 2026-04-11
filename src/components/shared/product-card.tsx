@@ -2,6 +2,7 @@ import { MapPin, Star } from "lucide-react"
 import Image from "next/image"
 import type { ReactNode } from "react"
 import { BestForBadge } from "@/components/shared/best-for-badge"
+import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductCardCruiseAreaLabel } from "@/components/shared/product-card-cruise-area-label"
 import { ProductCardDuration } from "@/components/shared/product-card-duration"
 import { ProductCardLocationLabel } from "@/components/shared/product-card-location-label"
@@ -25,6 +26,7 @@ export interface ProductCardData {
   rating?: number
   reviewCount?: number
   description: string
+  /** Canonical badge enum ID (e.g. "bestSeller"). Display string resolved via badge.* i18n keys by ProductCardBadgeLabel. */
   badge?: string
   highlights?: string[]
   /** Raw region ID (e.g. "halong"), not a pre-translated label. Translation happens in the render subcomponent. Used by tours. */
@@ -67,7 +69,7 @@ export function ProductCard({
           />
           {item.badge && (
             <Badge className="absolute left-3 top-3 bg-primary text-primary-foreground">
-              {item.badge}
+              <ProductCardBadgeLabel badge={item.badge} />
             </Badge>
           )}
         </div>

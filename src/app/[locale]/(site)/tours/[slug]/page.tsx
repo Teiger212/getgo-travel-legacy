@@ -13,6 +13,7 @@ import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
+import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
@@ -179,7 +180,7 @@ export default async function TourDetailPage({
               />
               {tour.badge && (
                 <Badge className="absolute left-4 top-4 bg-primary text-primary-foreground">
-                  {tour.badge}
+                  <ProductCardBadgeLabel badge={tour.badge} />
                 </Badge>
               )}
             </div>

@@ -441,5 +441,16 @@
     "dayTrip": "당일 여행",
     "daysOnly": "{days, plural, other {#일}}",
     "daysNights": "{days, plural, other {#일}} {nights, plural, other {#박}}"
+  },
+  "__badgeComment": "TODO: native-speaker review. Current values are machine-translated placeholders pending post-launch translation quality pass (zh/ko/ja are not exposed in the language switcher).",
+  "badge": {
+    "bestSeller": "베스트셀러",
+    "topRated": "최고 평점",
+    "newArrival": "신상품",
+    "limitedTime": "기간 한정",
+    "familyOwned": "가족 경영",
+    "smallGroup": "소규모 그룹",
+    "authenticExperience": "정통 체험",
+    "ecoFriendly": "친환경"
   }
 }

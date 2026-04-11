@@ -13,6 +13,7 @@ import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
 import { PriceDisplay } from "@/components/shared/price-display"
+import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import {
@@ -219,7 +220,11 @@ export default async function CruiseDetailPage({
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
             <div className="flex flex-wrap items-center gap-2">
-              {cruise.badge && <Badge>{cruise.badge}</Badge>}
+              {cruise.badge && (
+                <Badge>
+                  <ProductCardBadgeLabel badge={cruise.badge} />
+                </Badge>
+              )}
               <Badge variant="outline">{tc("verified")}</Badge>
             </div>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
