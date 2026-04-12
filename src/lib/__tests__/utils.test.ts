@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { cn } from "@/lib/utils"
+import { cn, readMultiParam } from "@/lib/utils"
 
 describe("cn()", () => {
   it("merges class names", () => {
@@ -20,5 +20,43 @@ describe("cn()", () => {
 
   it("returns empty string with no args", () => {
     expect(cn()).toBe("")
+  })
+})
+
+describe("readMultiParam()", () => {
+  it("returns empty array when key missing", () => {
+    expect(readMultiParam({}, "duration")).toEqual([])
+  })
+
+  it("returns empty array when value is undefined", () => {
+    expect(readMultiParam({ duration: undefined }, "duration")).toEqual([])
+  })
+
+  it("parses a single string value", () => {
+    expect(readMultiParam({ duration: "day" }, "duration")).toEqual(["day"])
+  })
+
+  it("splits comma-separated string", () => {
+    expect(readMultiParam({ duration: "day,short,long" }, "duration")).toEqual([
+      "day",
+      "short",
+      "long",
+    ])
+  })
+
+  it("joins array values then splits on comma", () => {
+    expect(readMultiParam({ duration: ["day", "short"] }, "duration")).toEqual(["day", "short"])
+  })
+
+  it("filters out empty strings from split", () => {
+    expect(readMultiParam({ duration: "day,,short" }, "duration")).toEqual(["day", "short"])
+  })
+
+  it("handles array with comma-separated items", () => {
+    expect(readMultiParam({ duration: ["day,short", "long"] }, "duration")).toEqual([
+      "day",
+      "short",
+      "long",
+    ])
   })
 })
