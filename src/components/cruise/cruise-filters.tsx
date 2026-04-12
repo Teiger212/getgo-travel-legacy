@@ -1,10 +1,13 @@
 "use client"
 
-import { useTranslations } from "next-intl"
-import { useMemo } from "react"
+import { useLocale, useTranslations } from "next-intl"
+import { useCallback, useMemo } from "react"
 import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
 import type { FilterSection } from "@/components/shared/filter-sidebar"
 import { useFilterState } from "@/hooks/use-filter-state"
+import { usePathname } from "@/i18n/navigation"
+import { readAttributionState } from "@/lib/analytics/attribution"
+import { trackFilterApplied } from "@/lib/analytics/events"
 import { CRUISE_FILTER_KEYS } from "@/lib/cruise-filter-helpers"
 
 interface CruiseFiltersProps {
@@ -16,6 +19,8 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
   const t = useTranslations("cruises")
   const tl = useTranslations("listing")
   const tc = useTranslations("common")
+  const locale = useLocale()
+  const pathname = usePathname()
 
   const {
     sort,
@@ -26,6 +31,38 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
     activeCount,
     hasActiveFilters,
   } = useFilterState({ filterKeys: [...CRUISE_FILTER_KEYS] })
+
+  const trackedHandleMultiChange = useCallback(
+    (key: string, value: string, checked: boolean) => {
+      trackFilterApplied({
+        attribution: readAttributionState(),
+        action: checked ? "add" : "remove",
+        filterKey: key,
+        filterValue: value,
+        locale,
+        page: "cruises",
+        pagePath: pathname,
+      })
+      handleMultiChange(key, value, checked)
+    },
+    [handleMultiChange, locale, pathname],
+  )
+
+  const trackedSetSort = useCallback(
+    (v: string) => {
+      trackFilterApplied({
+        attribution: readAttributionState(),
+        action: "set",
+        filterKey: "sort",
+        filterValue: v,
+        locale,
+        page: "cruises",
+        pagePath: pathname,
+      })
+      setParam("sort", v)
+    },
+    [setParam, locale, pathname],
+  )
 
   const sections: FilterSection[] = useMemo(
     () => [
@@ -38,7 +75,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "300plus", label: tl("price300plus") },
         ],
         activeValues: getParamValues("price"),
-        onChange: (value, checked) => handleMultiChange("price", value, checked),
+        onChange: (value, checked) => trackedHandleMultiChange("price", value, checked),
       },
       {
         id: "duration",
@@ -49,7 +86,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "multi", label: t("multiDay") },
         ],
         activeValues: getParamValues("duration"),
-        onChange: (value, checked) => handleMultiChange("duration", value, checked),
+        onChange: (value, checked) => trackedHandleMultiChange("duration", value, checked),
       },
       {
         id: "location",
@@ -61,7 +98,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "mekong", label: t("locationMekong") },
         ],
         activeValues: getParamValues("location"),
-        onChange: (value, checked) => handleMultiChange("location", value, checked),
+        onChange: (value, checked) => trackedHandleMultiChange("location", value, checked),
       },
       {
         id: "rating",
@@ -71,7 +108,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "4.5plus", label: t("fourHalfPlusStars") },
         ],
         activeValues: getParamValues("rating"),
-        onChange: (value, checked) => handleMultiChange("rating", value, checked),
+        onChange: (value, checked) => trackedHandleMultiChange("rating", value, checked),
       },
       {
         id: "bestFor",
@@ -89,10 +126,10 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
           { value: "budget", label: tc("bestFor_budget") },
         ],
         activeValues: getParamValues("bestFor"),
-        onChange: (value, checked) => handleMultiChange("bestFor", value, checked),
+        onChange: (value, checked) => trackedHandleMultiChange("bestFor", value, checked),
       },
     ],
-    [t, tl, tc, getParamValues, handleMultiChange],
+    [t, tl, tc, getParamValues, trackedHandleMultiChange],
   )
 
   const sortOptions: SortOptionConfig[] = useMemo(
@@ -115,7 +152,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
       sections={sections}
       sortOptions={sortOptions}
       sort={sort}
-      onSortChange={(v) => setParam("sort", v)}
+      onSortChange={trackedSetSort}
       totalCount={totalCount}
       filteredCount={filteredCount}
       resultsText={resultsText}

@@ -1,4 +1,9 @@
-import { Link } from "@/i18n/navigation"
+"use client"
+
+import { useLocale } from "next-intl"
+import { Link, usePathname } from "@/i18n/navigation"
+import { readAttributionState } from "@/lib/analytics/attribution"
+import { trackLaunchEvent } from "@/lib/analytics/events"
 
 type BlogEditorialCtaProps = {
   category?: string | null
@@ -23,6 +28,9 @@ export function BlogEditorialCta({
   regionNames,
   labels,
 }: BlogEditorialCtaProps) {
+  const locale = useLocale()
+  const pathname = usePathname()
+
   const regionLabel = regionNames?.length
     ? regionNames.length === 1
       ? regionNames[0]
@@ -49,7 +57,29 @@ export function BlogEditorialCta({
     <div className="mt-16 border-t border-emerald-bay/10 pt-10">
       <p className="text-base leading-relaxed text-muted-foreground">
         {copy}{" "}
-        <Link href={href} className={linkClass}>
+        <Link
+          href={href}
+          className={linkClass}
+          onClick={() => {
+            const attribution = readAttributionState()
+            const snapshot = attribution?.lastTouch ?? attribution?.firstTouch
+            trackLaunchEvent("cta_click", {
+              locale,
+              page_path: pathname,
+              cta_surface: "blog_cta",
+              destination_path: href,
+              destination_type: isCruise ? "cruises" : "tours",
+              ...(snapshot
+                ? {
+                    attribution_source: snapshot.utmSource,
+                    attribution_medium: snapshot.utmMedium,
+                    attribution_campaign: snapshot.utmCampaign,
+                    attribution_referrer: snapshot.referrer,
+                  }
+                : {}),
+            })
+          }}
+        >
           {linkText}
         </Link>
       </p>

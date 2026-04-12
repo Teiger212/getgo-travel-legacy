@@ -3,11 +3,13 @@
 import vietnamMapData from "@svg-maps/vietnam"
 import { AnimatePresence, motion } from "framer-motion"
 import Image from "next/image"
-import type { useTranslations } from "next-intl"
+import { useLocale, type useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
 import { regionSquareImages } from "@/data/map-manifest"
 import { provinceToRegion, type TourismRegion, tourismRegions } from "@/data/regions"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
+import { readAttributionState } from "@/lib/analytics/attribution"
+import { trackLaunchEvent } from "@/lib/analytics/events"
 import {
   defaultColor,
   getFill,
@@ -292,8 +294,31 @@ function RegionCard({
   onHover: () => void
   onLeave: () => void
 }) {
+  const locale = useLocale()
+  const pathname = usePathname()
   const thumb = regionSquareImages[region.id]
   const colors = regionColors[region.id] ?? defaultColor
+
+  const trackRegionClick = (destination: "tours" | "blog") => {
+    const attribution = readAttributionState()
+    const snapshot = attribution?.lastTouch ?? attribution?.firstTouch
+    trackLaunchEvent("cta_click", {
+      locale,
+      page_path: pathname,
+      cta_surface: "explore_region",
+      region_slug: region.id,
+      destination_path: destination === "tours" ? region.href : `/blog?region=${region.id}`,
+      destination_type: destination,
+      ...(snapshot
+        ? {
+            attribution_source: snapshot.utmSource,
+            attribution_medium: snapshot.utmMedium,
+            attribution_campaign: snapshot.utmCampaign,
+            attribution_referrer: snapshot.referrer,
+          }
+        : {}),
+    })
+  }
 
   const arrowIcon = (
     <svg
@@ -345,6 +370,7 @@ function RegionCard({
           <Link
             href={region.href}
             className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-bay"
+            onClick={() => trackRegionClick("tours")}
           >
             {t("seeTours")}
             {arrowIcon}
@@ -352,6 +378,7 @@ function RegionCard({
           <Link
             href={`/blog?region=${region.id}`}
             className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-bay"
+            onClick={() => trackRegionClick("blog")}
           >
             {t("seeBlogPosts")}
             {arrowIcon}
