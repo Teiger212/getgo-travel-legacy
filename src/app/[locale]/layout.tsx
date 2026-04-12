@@ -10,6 +10,7 @@ import { GoogleAnalytics } from "@/components/layout/analytics"
 import { AnalyticsProvider } from "@/components/layout/analytics-provider"
 import { routing } from "@/i18n/routing"
 import { getBrandName } from "@/lib/brand"
+import { CLIENT_NAMESPACES } from "@/lib/client-namespaces"
 import { BASE_URL } from "@/lib/constants"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -59,24 +60,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   const allMessages = await getMessages()
-  // Only ship namespaces used by client components — server-only namespaces
-  // (cruiseDetail, booking, about, blogDetail, footer, metadata, etc.) stay server-side.
-  const CLIENT_NAMESPACES = [
-    "badge",
-    "blog",
-    "common",
-    "contact",
-    "cruises",
-    "durationFormat",
-    "error",
-    "explore",
-    "guidedSelector",
-    "hero",
-    "home",
-    "listing",
-    "nav",
-    "tours",
-  ] as const
+  // Only ship namespaces used by client components — see src/lib/client-namespaces.ts
   const messages = Object.fromEntries(
     CLIENT_NAMESPACES.map((key) => [key, allMessages[key]]).filter(([, v]) => v != null),
   )
