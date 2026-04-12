@@ -98,11 +98,30 @@ jobs:
 
       - name: Wait for Vercel preview
         if: steps.vercel-check.outputs.deploy == 'true'
-        uses: patrickedqvist/wait-for-vercel-preview@v1.3.2
         id: vercel
-        with:
-          token: ${{ secrets.VERCEL_DEPLOY_PAT }}
-          max_timeout: 300
+        env:
+          GH_TOKEN: ${{ secrets.VERCEL_DEPLOY_PAT }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          echo "Waiting for Vercel deployment (SHA: $PR_SHA)..."
+          for i in $(seq 1 60); do
+            STATUSES_URL=$(gh api "/repos/$GH_REPO/deployments" \
+              --jq "[.[] | select(.sha == \"$PR_SHA\")][0].statuses_url" 2>/dev/null | tr -d '"')
+            if [ -n "$STATUSES_URL" ] && [ "$STATUSES_URL" != "null" ]; then
+              PREVIEW_URL=$(gh api "$STATUSES_URL" \
+                --jq "[.[] | select(.state == \"success\")][0].environment_url" 2>/dev/null | tr -d '"')
+              if [ -n "$PREVIEW_URL" ] && [ "$PREVIEW_URL" != "null" ]; then
+                echo "url=$PREVIEW_URL" >> $GITHUB_OUTPUT
+                echo "Preview ready: $PREVIEW_URL"
+                exit 0
+              fi
+            fi
+            echo "Attempt $i/60 — waiting 10s..."
+            sleep 10
+          done
+          echo "Timed out waiting for Vercel preview deployment"
+          exit 1
 
       - name: Cache Playwright browsers
         if: steps.vercel-check.outputs.deploy == 'true'
