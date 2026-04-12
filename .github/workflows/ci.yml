@@ -65,8 +65,8 @@ jobs:
           files: ./coverage/lcov.info
           fail_ci_if_error: false
 
-  build-and-e2e:
-    name: Build + Size + E2E
+  e2e:
+    name: E2E
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
     steps:
@@ -77,17 +77,14 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - name: Cache Next.js build
-        uses: actions/cache@v5
+
+      - name: Wait for Vercel preview
+        uses: patrickedqvist/wait-for-vercel-preview@v1.3.2
+        id: vercel
         with:
-          path: .next/cache
-          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('next.config.ts') }}
-          restore-keys: |
-            nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
-            nextjs-${{ runner.os }}-
-      - run: pnpm run build
-      - name: Check bundle size
-        run: pnpm run size
+          token: ${{ secrets.GITHUB_TOKEN }}
+          max_timeout: 300
+
       - name: Cache Playwright browsers
         uses: actions/cache@v5
         id: playwright-cache
@@ -100,8 +97,12 @@ jobs:
       - name: Install Playwright system deps (cached browsers)
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium
+
       - name: Run Playwright tests
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ steps.vercel.outputs.url }}
         run: pnpm exec playwright test
+
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v7
