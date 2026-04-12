@@ -3,6 +3,10 @@
  * Extracted from use-filtered-cruises.ts for testability.
  */
 
+import { readMultiParam } from "@/lib/utils"
+
+export const CRUISE_FILTER_KEYS = ["duration", "rating", "location", "price", "bestFor"] as const
+
 /**
  * Matches a cruise by its durationDays (canonical sort/filter field).
  *
@@ -81,13 +85,6 @@ export function sortCruises<T extends { price: number; rating?: number; name: st
 
 type RawSearchParams = Record<string, string | string[] | undefined>
 
-function readMulti(sp: RawSearchParams, key: string): string[] {
-  const v = sp[key]
-  if (!v) return []
-  const raw = Array.isArray(v) ? v.join(",") : v
-  return raw.split(",").filter(Boolean)
-}
-
 export interface CruiseFilterInput {
   price: number
   rating?: number
@@ -101,12 +98,12 @@ export function filterAndSortCruises<T extends CruiseFilterInput>(
   cruises: T[],
   searchParams: RawSearchParams,
 ): { filtered: T[]; totalCount: number; filteredCount: number; sort: SortOption } {
-  const sort = (readMulti(searchParams, "sort")[0] as SortOption) ?? "rating"
-  const selDuration = readMulti(searchParams, "duration")
-  const selRating = readMulti(searchParams, "rating")
-  const selLocation = readMulti(searchParams, "location")
-  const selPrice = readMulti(searchParams, "price")
-  const selBestFor = readMulti(searchParams, "bestFor")
+  const sort = (readMultiParam(searchParams, "sort")[0] as SortOption) ?? "rating"
+  const selDuration = readMultiParam(searchParams, "duration")
+  const selRating = readMultiParam(searchParams, "rating")
+  const selLocation = readMultiParam(searchParams, "location")
+  const selPrice = readMultiParam(searchParams, "price")
+  const selBestFor = readMultiParam(searchParams, "bestFor")
 
   const matched = cruises.filter((c) => {
     if (!matchDuration(selDuration, c.durationDays)) return false

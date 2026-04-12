@@ -4,7 +4,7 @@ import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { BASE_URL } from "@/lib/constants"
-import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
+import { CRUISE_FILTER_KEYS, filterAndSortCruises } from "@/lib/cruise-filter-helpers"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
@@ -66,7 +66,6 @@ export default async function CruisesPage({
     }
   })
 
-  const CRUISE_FILTER_KEYS = ["duration", "rating", "location", "price", "bestFor"]
   const hasActiveFilters = CRUISE_FILTER_KEYS.some((key) => {
     const v = sp[key]
     return v !== undefined && v !== ""

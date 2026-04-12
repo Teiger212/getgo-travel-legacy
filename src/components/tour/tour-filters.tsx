@@ -5,6 +5,7 @@ import { useMemo } from "react"
 import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
 import type { FilterSection } from "@/components/shared/filter-sidebar"
 import { useFilterState } from "@/hooks/use-filter-state"
+import { TOUR_FILTER_KEYS } from "@/lib/tour-filter-helpers"
 
 const REGIONS = [
   "halong",
@@ -39,7 +40,7 @@ export function TourFilters({
     clearFilters,
     activeCount,
     hasActiveFilters,
-  } = useFilterState({ filterKeys: ["region", "duration", "price", "bestFor"] })
+  } = useFilterState({ filterKeys: [...TOUR_FILTER_KEYS] })
 
   const sections: FilterSection[] = useMemo(
     () => [

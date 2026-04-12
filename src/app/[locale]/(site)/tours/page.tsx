@@ -7,7 +7,7 @@ import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
-import { filterAndSortTours } from "@/lib/tour-filter-helpers"
+import { filterAndSortTours, TOUR_FILTER_KEYS } from "@/lib/tour-filter-helpers"
 import { pickRandomFeaturedCard } from "@/lib/utils"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
@@ -52,7 +52,6 @@ export default async function ToursPage({
     }),
   ])
 
-  const TOUR_FILTER_KEYS = ["duration", "price", "bestFor", "region"]
   const hasActiveFilters = TOUR_FILTER_KEYS.some((key) => {
     const v = sp[key]
     return v !== undefined && v !== ""
