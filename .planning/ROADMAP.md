@@ -17,7 +17,7 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 | # | Phase | Notes | Status |
 |---|-------|-------|--------|
 | 23 | Cruise + Cabin Type Booking | Booking flow, cabin selection, payments | Not Started |
-| 25 | Decision Engine Completion | Featured hero card, CTA copy upgrade, branch cleanup | Planning |
+| 25 | 1/2 | In Progress|  |
 | 26 | Analytics & Tracking | GA events, Search Console, conversion tracking | Not Started |
 | 27 | Email Collection | Newsletter sign-up, lead capture, nurture | Not Started |
 | 28 | Social Proof Patterns | "X travelers chose this", ratings near CTAs | Not Started |
@@ -54,10 +54,10 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 
 **Status:** Planning
 
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
-- [ ] 25-01-PLAN.md — FeaturedHeroCard component + wire into /cruises and /tours
+- [x] 25-01-PLAN.md — FeaturedHeroCard component + wire into /cruises and /tours
 - [ ] 25-02-PLAN.md — CTA copy upgrade site-wide + delete feat/decision-engine branch
 
 ---
