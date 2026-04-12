@@ -95,6 +95,7 @@ jobs:
           path: .next/
           retention-days: 1
           if-no-files-found: error
+          include-hidden-files: true
 
   e2e:
     name: E2E (shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
