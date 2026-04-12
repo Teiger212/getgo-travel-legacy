@@ -18,6 +18,8 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { FEATURED_CRUISES_QUERY, FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
+export const revalidate = 14400 // 4 hours
+
 export async function generateMetadata({
   params,
 }: {

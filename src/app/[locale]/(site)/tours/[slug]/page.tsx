@@ -30,6 +30,8 @@ import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetc
 import { urlFor } from "@/sanity/lib/image"
 import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 
+export const revalidate = 14400 // 4 hours
+
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({
     query: TOUR_SLUGS_QUERY,

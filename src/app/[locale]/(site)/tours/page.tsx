@@ -8,10 +8,13 @@ import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { filterAndSortTours } from "@/lib/tour-filter-helpers"
+import { pickRandomFeaturedCard } from "@/lib/utils"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
 import { fetchAllTours } from "./actions"
+
+export const revalidate = 14400 // 4 hours
 
 export async function generateMetadata({
   params,
@@ -55,8 +58,8 @@ export default async function ToursPage({
     return v !== undefined && v !== ""
   })
 
-  const featuredHero =
-    !hasActiveFilters && featuredTours?.[0] ? mapTourToCard(featuredTours[0] as SanityTour) : null
+  const featuredPick = !hasActiveFilters ? pickRandomFeaturedCard(featuredTours) : null
+  const featuredHero = featuredPick ? mapTourToCard(featuredPick as SanityTour) : null
 
   const { filtered, totalCount, filteredCount } = filterAndSortTours(allTours, sp)
 

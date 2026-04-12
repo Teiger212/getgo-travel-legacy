@@ -8,9 +8,12 @@ import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
+import { pickRandomFeaturedCard } from "@/lib/utils"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { CRUISES_QUERY, FEATURED_CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
+
+export const revalidate = 14400 // 4 hours
 
 export async function generateMetadata({
   params,
@@ -69,10 +72,8 @@ export default async function CruisesPage({
     return v !== undefined && v !== ""
   })
 
-  const featuredHero =
-    !hasActiveFilters && featuredCruises?.[0]
-      ? mapCruiseToCard(featuredCruises[0] as SanityCruise)
-      : null
+  const featuredPick = !hasActiveFilters ? pickRandomFeaturedCard(featuredCruises) : null
+  const featuredHero = featuredPick ? mapCruiseToCard(featuredPick as SanityCruise) : null
 
   const { filtered, totalCount, filteredCount } = filterAndSortCruises(cruiseCards, sp)
 

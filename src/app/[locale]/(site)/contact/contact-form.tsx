@@ -27,20 +27,18 @@ import {
 import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
 import { cn } from "@/lib/utils"
 
-interface ContactFormProps {
-  product?: string | null
-  type?: string | null
-  cabin?: string | null
-  guests?: string | null
-  checkin?: string | null
-}
-
-export function ContactForm({ product, type, cabin, guests, checkin }: ContactFormProps) {
+export function ContactForm() {
   const t = useTranslations("contact")
   const locale = useLocale()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const search = searchParams.toString()
+
+  const product = searchParams.get("product")
+  const type = searchParams.get("type")
+  const cabin = searchParams.get("cabin")
+  const guests = searchParams.get("guests")
+  const checkin = searchParams.get("checkin")
 
   const [isPending, startTransition] = useTransition()
   const [isSubmitted, setIsSubmitted] = useState(false)

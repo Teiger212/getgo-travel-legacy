@@ -34,6 +34,8 @@ export async function generateStaticParams() {
   return uniqueSlugs.map((slug) => ({ locale: "en", slug }))
 }
 
+export const revalidate = 86400 // 24 hours
+
 export async function generateMetadata({
   params,
 }: {

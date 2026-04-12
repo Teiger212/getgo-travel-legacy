@@ -58,7 +58,28 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const messages = await getMessages()
+  const allMessages = await getMessages()
+  // Only ship namespaces used by client components — server-only namespaces
+  // (cruiseDetail, booking, about, blogDetail, footer, metadata, etc.) stay server-side.
+  const CLIENT_NAMESPACES = [
+    "badge",
+    "blog",
+    "common",
+    "contact",
+    "cruises",
+    "durationFormat",
+    "error",
+    "explore",
+    "guidedSelector",
+    "hero",
+    "home",
+    "listing",
+    "nav",
+    "tours",
+  ] as const
+  const messages = Object.fromEntries(
+    CLIENT_NAMESPACES.map((key) => [key, allMessages[key]]).filter(([, v]) => v != null),
+  )
 
   return (
     <html lang={locale} className={`${plusJakartaSans.variable} ${lora.variable}`}>
