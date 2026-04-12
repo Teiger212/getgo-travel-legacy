@@ -49,7 +49,7 @@ export function FilterSidebar({
         </div>
       )}
 
-      <Accordion type="multiple" defaultValue={sections.map((s) => s.id)}>
+      <Accordion type="multiple">
         {sections.map((section) => (
           <AccordionItem key={section.id} value={section.id}>
             <AccordionTrigger className="py-4 text-sm font-semibold hover:no-underline">
