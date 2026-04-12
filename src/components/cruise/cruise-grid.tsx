@@ -1,8 +1,10 @@
 import { Users } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import { EmptyState } from "@/components/shared/empty-state"
+import { FeaturedHeroCard } from "@/components/shared/featured-hero-card"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
-import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
+import { RevealableGrid } from "@/components/shared/revealable-grid"
+import { StaggerGridItem } from "@/components/shared/stagger-grid"
 import { getBestForLabels } from "@/lib/best-for-labels"
 import { CruiseFilters } from "./cruise-filters"
 
@@ -16,9 +18,15 @@ interface CruiseGridProps {
   cruises: CruiseCardData[]
   totalCount: number
   filteredCount: number
+  featuredItem?: ProductCardData | null
 }
 
-export async function CruiseGrid({ cruises, totalCount, filteredCount }: CruiseGridProps) {
+export async function CruiseGrid({
+  cruises,
+  totalCount,
+  filteredCount,
+  featuredItem,
+}: CruiseGridProps) {
   const ct = await getTranslations("cruises")
   const tc = await getTranslations("common")
 
@@ -27,16 +35,27 @@ export async function CruiseGrid({ cruises, totalCount, filteredCount }: CruiseG
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
       {/* Desktop sidebar — sticky, scrollable if tall */}
-      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain">
         <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
       </aside>
 
       {/* Main content column: mobile filter bar + product grid */}
-      <div>
+      <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-3">
         {/* Mobile filter trigger bar — only visible below lg breakpoint */}
         <div className="lg:hidden">
           <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>
+
+        {featuredItem && (
+          <FeaturedHeroCard
+            item={featuredItem}
+            href="/cruises"
+            editorPickLabel={tc("editorsPick")}
+            viewLabel={tc("viewThisCruise")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        )}
 
         {cruises.length === 0 ? (
           <div className="mt-4 lg:mt-0">
@@ -47,8 +66,8 @@ export async function CruiseGrid({ cruises, totalCount, filteredCount }: CruiseG
             />
           </div>
         ) : (
-          <StaggerGrid>
-            {cruises.map((cruise, index) => (
+          <RevealableGrid
+            cards={cruises.map((cruise, index) => (
               <StaggerGridItem key={cruise.slug}>
                 <ProductCard
                   item={cruise}
@@ -75,7 +94,7 @@ export async function CruiseGrid({ cruises, totalCount, filteredCount }: CruiseG
                 />
               </StaggerGridItem>
             ))}
-          </StaggerGrid>
+          />
         )}
       </div>
     </div>

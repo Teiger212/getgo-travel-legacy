@@ -13,7 +13,7 @@
     "heroHeadlineFallback": "Wake Up to Limestone Peaks Rising from Emerald Waters",
     "heroImageAlt": "Scenic view of Ha Long Bay, Vietnam",
     "heroSubheadlineFallback": "Cruises, tours and experiences across Vietnam — handpicked by locals.",
-    "exploreCruises": "Explore Cruises",
+    "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "About Us",
     "popularCruisesTitle": "Popular Cruises",
     "popularCruisesDescription": "Handpicked by our team and loved by thousands of travelers. Every cruise below has been personally vetted for quality, safety, and value.",
@@ -24,16 +24,16 @@
     "verifiedReview": "Verified review",
     "ctaTitle": "Ready to Explore Vietnam?",
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
-    "findYourCruise": "Explore Vietnam",
-    "exploreTheMap": "Explore the Map",
+    "findYourCruise": "Start planning your trip",
+    "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "Talk to Our Team",
-    "viewAllCruises": "View All Cruises",
+    "viewAllCruises": "Compare all cruises",
     "statsHeading": "Our Track Record"
   },
   "hero": {
     "tagline": "Fall in love with Vietnam",
     "subCopy": "Cruises, tours, and curated travel experiences across Vietnam.",
-    "exploreTours": "Explore tours",
+    "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
     "searchButton": "Search",
@@ -79,7 +79,7 @@
       "title": "Explore by Region",
       "description": "Browse destinations on an interactive map"
     },
-    "cta": "View options"
+    "cta": "Compare options"
   },
   "common": {
     "from": "From",
@@ -95,7 +95,7 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "Clear filters",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now",
+    "inquireNow": "Ask about this trip",
     "bestFor": "Best For",
     "bestFor_couples": "Couples",
     "bestFor_families": "Families",
@@ -113,7 +113,10 @@
     "closeGallery": "Close gallery",
     "previousImage": "Previous image",
     "nextImage": "Next image",
-    "goToImage": "Go to image {number}"
+    "goToImage": "Go to image {number}",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",
@@ -246,7 +249,7 @@
     "ctaTitle": "Have Questions? We Love to Chat.",
     "ctaButton": "Start Planning",
     "ctaDescription": "Whether you are just starting to dream about Vietnam or ready to book, our team is here to help — no pressure, no obligation.",
-    "browseCruises": "Browse Cruises"
+    "browseCruises": "Compare cruises"
   },
   "blog": {
     "pageTitle": "Travel Journal",
@@ -282,8 +285,8 @@
     },
     "ctaTitle": "Ready to Explore Vietnam?",
     "ctaDescription": "From Ha Long Bay cruises to guided tours across the country, we help you find the perfect experience.",
-    "ctaCruises": "Browse Cruises",
-    "ctaTours": "Explore Tours"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "blogDetail": {
     "breadcrumbHome": "Home",
@@ -291,7 +294,7 @@
     "featuredArticleImage": "Featured article image",
     "readyToPlan": "Ready to Explore Vietnam?",
     "readyToPlanDescription": "Our team has personally explored every destination we recommend. Tell us what matters most to you and we will match you with the right experience.",
-    "browseCruises": "Browse Cruises",
+    "browseCruises": "Compare cruises",
     "talkToOurTeam": "Talk to Our Team",
     "noContent": "This article has no content yet.",
     "authorLabel": "Written by",
@@ -306,8 +309,8 @@
     "ctaTours": "Ready to explore? Check out tours in this region and start planning your trip.",
     "ctaBoth": "Want to keep exploring? Browse our cruises or discover tours in the region.",
     "ctaFallback": "Planning your Vietnam adventure? Explore our tours or get in touch — we love helping travelers find the perfect trip.",
-    "browseCruisesLink": "Browse cruises",
-    "browseToursLink": "Browse tours",
+    "browseCruisesLink": "Compare cruises",
+    "browseToursLink": "Explore Vietnam tours",
     "getInTouchLink": "get in touch"
   },
   "contact": {
@@ -351,7 +354,7 @@
   "footer": {
     "company": "Company",
     "cruises": "Cruises",
-    "resources": "Resources",
+    "discover": "Discover",
     "contact": "Contact",
     "about": "About",
     "team": "Team",
@@ -433,14 +436,14 @@
     "handpickedCruises": "Top Ha Long Bay Cruises",
     "toursLabel": "Tours",
     "handpickedTours": "Popular Vietnam Tours",
-    "viewAll": "View all →",
-    "seeTours": "See tours",
+    "viewAll": "See all options →",
+    "seeTours": "Browse tours in this region",
     "seeBlogPosts": "Read blog posts",
     "regionsCarouselLabel": "Vietnam regions carousel",
     "ctaTitle": "Not sure where to start?",
     "ctaDescription": "Our team has personally explored every destination we recommend. Tell us what you are looking for and we will help you find the perfect experience.",
-    "ctaCruises": "Browse cruises",
-    "ctaTours": "Browse tours"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "error": {
     "title": "Something Went Wrong",
@@ -460,7 +463,7 @@
     "heading": "You've Drifted Off Course",
     "description": "The page you are looking for does not exist — it may have been moved or the link might be outdated. Let us help you find your way back.",
     "backHome": "Back to Homepage",
-    "browseCruises": "Browse Cruises",
+    "browseCruises": "Compare cruises",
     "metaTitle": "Page Not Found | GetGo Travel",
     "metaDescription": "The page you are looking for does not exist or has been moved."
   },

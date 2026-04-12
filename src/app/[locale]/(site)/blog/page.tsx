@@ -14,6 +14,8 @@ import { urlFor } from "@/sanity/lib/image"
 import { BLOG_POSTS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPostListItem } from "@/sanity/types"
 
+export const revalidate = 3600 // 1 hour
+
 export async function generateMetadata({
   params,
 }: {

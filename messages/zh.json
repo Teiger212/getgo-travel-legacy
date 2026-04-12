@@ -13,7 +13,7 @@
     "heroHeadlineFallback": "在翡翠般的碧水中醒来，石灰岩峰峦尽收眼底",
     "heroImageAlt": "越南下龙湾风景",
     "heroSubheadlineFallback": "游轮、旅行团和体验遍布越南——由当地人精心挑选。",
-    "exploreCruises": "探索邮轮",
+    "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "观看我们的故事",
     "popularCruisesTitle": "热门邮轮",
     "popularCruisesDescription": "由我们的团队精心挑选，深受数千名旅行者的喜爱。以下每艘邮轮均经过我们在品质、安全和性价比方面的亲自审核。",
@@ -24,16 +24,16 @@
     "verifiedReview": "已验证评论",
     "ctaTitle": "准备好探索越南了吗？",
     "ctaDescription": "告诉我们您的出行日期、团队人数和预算，我们的旅行顾问将为您量身定制完美行程——无需预付，没有任何压力。",
-    "findYourCruise": "寻找您的邮轮",
-    "exploreTheMap": "探索地图",
+    "findYourCruise": "Start planning your trip",
+    "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "联系我们的团队",
-    "viewAllCruises": "查看所有邮轮",
+    "viewAllCruises": "Compare all cruises",
     "statsHeading": "我们的业绩"
   },
   "hero": {
     "tagline": "爱上越南",
     "subCopy": "游轮、旅游和精选越南旅行体验。",
-    "exploreTours": "探索旅游",
+    "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "你想去哪里？",
     "searchHint": "试试'家庭游轮'或'沙坝徒步'",
     "searchButton": "搜索",
@@ -79,7 +79,7 @@
       "title": "按地区探索",
       "description": "通过互动地图浏览目的地"
     },
-    "cta": "查看选项"
+    "cta": "Compare options"
   },
   "common": {
     "from": "起价",
@@ -95,7 +95,7 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "清除筛选",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now",
+    "inquireNow": "Ask about this trip",
     "bestFor": "适合人群",
     "bestFor_couples": "情侣",
     "bestFor_families": "家庭",
@@ -113,7 +113,10 @@
     "closeGallery": "关闭图库",
     "previousImage": "上一张",
     "nextImage": "下一张",
-    "goToImage": "转到第 {number} 张"
+    "goToImage": "转到第 {number} 张",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
@@ -246,7 +249,7 @@
     "ctaTitle": "有任何问题？欢迎随时联系我们。",
     "ctaButton": "开始规划",
     "ctaDescription": "无论您是刚开始憧憬越南之旅还是准备预订，我们的团队都随时为您服务——没有压力，没有义务。",
-    "browseCruises": "浏览邮轮"
+    "browseCruises": "Compare cruises"
   },
   "blog": {
     "pageTitle": "旅行日志",
@@ -282,8 +285,8 @@
     },
     "ctaTitle": "准备探索越南了吗？",
     "ctaDescription": "从下龙湾游船到全国各地的导游之旅，我们帮您找到完美的体验。",
-    "ctaCruises": "浏览游船",
-    "ctaTours": "探索旅游"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "blogDetail": {
     "breadcrumbHome": "首页",
@@ -291,7 +294,7 @@
     "featuredArticleImage": "精选文章图片",
     "readyToPlan": "准备好规划您的下龙湾邮轮之旅了吗？",
     "readyToPlanDescription": "我们的团队亲自体验过每一条推荐航线。告诉我们您最看重什么，我们将为您匹配最合适的体验。",
-    "browseCruises": "浏览邮轮",
+    "browseCruises": "Compare cruises",
     "talkToOurTeam": "联系我们的团队",
     "noContent": "本文暂无内容。",
     "authorLabel": "作者",
@@ -306,8 +309,8 @@
     "ctaTours": "准备好探索了吗？查看该地区的旅游路线，开始规划您的旅程。",
     "ctaBoth": "想继续探索？浏览游轮或发现该地区的旅游路线。",
     "ctaFallback": "计划越南之旅？探索我们的旅游路线或联系我们。",
-    "browseCruisesLink": "浏览游轮",
-    "browseToursLink": "浏览旅游路线",
+    "browseCruisesLink": "比较游轮",
+    "browseToursLink": "探索越南旅游",
     "getInTouchLink": "联系我们"
   },
   "contact": {
@@ -351,7 +354,7 @@
   "footer": {
     "company": "公司",
     "cruises": "邮轮",
-    "resources": "资源",
+    "discover": "探索",
     "contact": "联系方式",
     "about": "关于我们",
     "team": "团队",
@@ -433,14 +436,14 @@
     "handpickedCruises": "精选下龙湾邮轮",
     "toursLabel": "旅游线路",
     "handpickedTours": "热门越南线路",
-    "viewAll": "查看全部 →",
-    "seeTours": "查看旅游",
+    "viewAll": "See all options →",
+    "seeTours": "Browse tours in this region",
     "seeBlogPosts": "阅读博客文章",
     "regionsCarouselLabel": "越南地区轮播",
     "ctaTitle": "不确定从哪里开始？",
     "ctaDescription": "我们的团队亲自探索了我们推荐的每一个目的地。告诉我们您在寻找什么，我们将帮您找到完美的体验。",
-    "ctaCruises": "浏览邮轮",
-    "ctaTours": "浏览线路"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "error": {
     "title": "出现了问题",
@@ -460,7 +463,7 @@
     "heading": "页面未找到",
     "description": "您正在寻找的页面不存在——可能已被移动或链接已过期。让我们帮您找到正确的方向。",
     "backHome": "返回首页",
-    "browseCruises": "浏览游轮",
+    "browseCruises": "Compare cruises",
     "metaTitle": "页面未找到 | GetGo Travel",
     "metaDescription": "您正在寻找的页面不存在或已被移动。"
   },

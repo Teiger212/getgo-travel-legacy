@@ -65,6 +65,33 @@ test.describe("Cruise Filters", () => {
     await expect(page).toHaveURL(/sort=price-asc/)
   })
 
+  test("featured hero card visible with no filters", async ({ page }) => {
+    await page.goto("/cruises")
+    await expect(page.locator("main")).toBeVisible()
+
+    const cards = page.locator("[data-slot='card']")
+    await expect(cards.first()).toBeVisible()
+
+    // Editor's Pick badge only renders when a featured item is present
+    const editorsPick = page.getByText("Editor's Pick")
+    if ((await editorsPick.count()) === 0) {
+      test.skip(true, "No featured cruise configured in Sanity")
+      return
+    }
+    await expect(editorsPick.first()).toBeVisible()
+  })
+
+  test("featured hero card hidden when filter is active", async ({ page }) => {
+    await page.goto("/cruises?location=halong")
+    await expect(page.locator("main")).toBeVisible()
+
+    const cards = page.locator("[data-slot='card']")
+    await expect(cards.first()).toBeVisible()
+
+    // Featured hero card must not render when any filter is active
+    await expect(page.getByText("Editor's Pick")).toHaveCount(0)
+  })
+
   test("clear filters resets URL", async ({ page }) => {
     await page.goto("/cruises?location=halong")
     await expect(page.locator("main")).toBeVisible()

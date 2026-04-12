@@ -13,7 +13,7 @@
     "heroHeadlineFallback": "エメラルドグリーンの海から立ち上がる石灰岩の峰々とともに目覚める",
     "heroImageAlt": "ベトナム・ハロン湾の景色",
     "heroSubheadlineFallback": "ベトナム全土のクルーズ、ツアー、体験 — 地元のプロが厳選。",
-    "exploreCruises": "クルーズを探す",
+    "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "私たちのストーリーを見る",
     "popularCruisesTitle": "人気のクルーズ",
     "popularCruisesDescription": "私たちのチームが厳選し、数千人のお客様に愛されてきたクルーズです。品質・安全性・コストパフォーマンスをすべて直接確認しています。",
@@ -24,16 +24,16 @@
     "verifiedReview": "認証済みレビュー",
     "ctaTitle": "ベトナムを探検する準備はできましたか？",
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
-    "findYourCruise": "クルーズを見つける",
-    "exploreTheMap": "マップを探索する",
+    "findYourCruise": "Start planning your trip",
+    "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "スタッフに相談する",
-    "viewAllCruises": "すべてのクルーズを見る",
+    "viewAllCruises": "Compare all cruises",
     "statsHeading": "私たちの実績"
   },
   "hero": {
     "tagline": "ベトナムに恋をする",
     "subCopy": "ベトナム全土のクルーズ、ツアー、厳選された旅行体験。",
-    "exploreTours": "ツアーを探す",
+    "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "どこに行きたいですか？",
     "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
     "searchButton": "検索",
@@ -79,7 +79,7 @@
       "title": "地域別に探す",
       "description": "インタラクティブマップで目的地を探索"
     },
-    "cta": "選択肢を見る"
+    "cta": "Compare options"
   },
   "common": {
     "from": "料金",
@@ -95,7 +95,7 @@
     "emptyStateBody": "Try adjusting your filters to see more options.",
     "clearFilters": "フィルターをクリア",
     "youMightAlsoLike": "You Might Also Like",
-    "inquireNow": "Inquire Now",
+    "inquireNow": "Ask about this trip",
     "bestFor": "おすすめ",
     "bestFor_couples": "カップル",
     "bestFor_families": "ファミリー",
@@ -113,7 +113,10 @@
     "closeGallery": "ギャラリーを閉じる",
     "previousImage": "前の画像",
     "nextImage": "次の画像",
-    "goToImage": "{number}番目の画像へ"
+    "goToImage": "{number}番目の画像へ",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",
@@ -246,7 +249,7 @@
     "ctaTitle": "ご質問がありますか？お気軽にどうぞ。",
     "ctaButton": "計画を始める",
     "ctaDescription": "ベトナムの旅を夢見始めたばかりの方も、ご予約の準備ができている方も、私たちのチームがお手伝いいたします。無理な勧誘は一切ありません。",
-    "browseCruises": "クルーズを見る"
+    "browseCruises": "Compare cruises"
   },
   "blog": {
     "pageTitle": "トラベルジャーナル",
@@ -282,8 +285,8 @@
     },
     "ctaTitle": "ベトナムを探検する準備はできましたか？",
     "ctaDescription": "ハロン湾クルーズから全国のガイドツアーまで、最高の体験をお探しします。",
-    "ctaCruises": "クルーズを見る",
-    "ctaTours": "ツアーを探す"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "blogDetail": {
     "breadcrumbHome": "ホーム",
@@ -291,7 +294,7 @@
     "featuredArticleImage": "注目記事の画像",
     "readyToPlan": "ハロン湾クルーズを計画しませんか？",
     "readyToPlanDescription": "私たちのチームは、おすすめするすべてのクルーズに実際に乗船しています。ご希望をお聞かせいただければ、ぴったりの体験をご提案いたします。",
-    "browseCruises": "クルーズを見る",
+    "browseCruises": "Compare cruises",
     "talkToOurTeam": "スタッフに相談する",
     "noContent": "この記事にはまだ内容がありません。",
     "authorLabel": "著者",
@@ -306,8 +309,8 @@
     "ctaTours": "探検する準備はできましたか？この地域のツアーを確認して、旅行の計画を始めましょう。",
     "ctaBoth": "もっと探検したいですか？クルーズを閲覧するか、この地域のツアーを発見してください。",
     "ctaFallback": "ベトナムの冒険を計画中ですか？ツアーを探索するか、お問い合わせください。",
-    "browseCruisesLink": "クルーズを見る",
-    "browseToursLink": "ツアーを見る",
+    "browseCruisesLink": "クルーズを比較する",
+    "browseToursLink": "ベトナムツアーを探す",
     "getInTouchLink": "お問い合わせ"
   },
   "contact": {
@@ -351,7 +354,7 @@
   "footer": {
     "company": "会社情報",
     "cruises": "クルーズ",
-    "resources": "お役立ち情報",
+    "discover": "探索",
     "contact": "お問い合わせ",
     "about": "私たちについて",
     "team": "チーム",
@@ -433,14 +436,14 @@
     "handpickedCruises": "人気のハロン湾クルーズ",
     "toursLabel": "ツアー",
     "handpickedTours": "人気のベトナムツアー",
-    "viewAll": "すべて見る →",
-    "seeTours": "ツアーを見る",
+    "viewAll": "See all options →",
+    "seeTours": "Browse tours in this region",
     "seeBlogPosts": "ブログ記事を読む",
     "regionsCarouselLabel": "ベトナム地域カルーセル",
     "ctaTitle": "どこから始めればいいか分からない？",
     "ctaDescription": "私たちのチームはおすすめするすべての目的地を実際に訪れています。お探しのものを教えてください。最適な体験をお探しします。",
-    "ctaCruises": "クルーズを見る",
-    "ctaTours": "ツアーを見る"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "error": {
     "title": "問題が発生しました",
@@ -460,7 +463,7 @@
     "heading": "ページが見つかりません",
     "description": "お探しのページは存在しません — 移動されたか、リンクが期限切れの可能性があります。正しい方向をお探しするお手伝いをいたします。",
     "backHome": "ホームページに戻る",
-    "browseCruises": "クルーズを見る",
+    "browseCruises": "Compare cruises",
     "metaTitle": "ページが見つかりません | GetGo Travel",
     "metaDescription": "お探しのページは存在しないか、移動されています。"
   },

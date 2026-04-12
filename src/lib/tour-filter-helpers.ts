@@ -3,6 +3,10 @@
  * Extracted from tour-grid.tsx for testability.
  */
 
+import { readMultiParam } from "@/lib/utils"
+
+export const TOUR_FILTER_KEYS = ["duration", "price", "bestFor", "region"] as const
+
 export function matchTourDuration(selected: string[], durationDays: number): boolean {
   if (selected.length === 0) return true
   return selected.some((f) => {
@@ -53,13 +57,6 @@ export function sortTours<
 
 type RawSearchParams = Record<string, string | string[] | undefined>
 
-function readMulti(sp: RawSearchParams, key: string): string[] {
-  const v = sp[key]
-  if (!v) return []
-  const raw = Array.isArray(v) ? v.join(",") : v
-  return raw.split(",").filter(Boolean)
-}
-
 export interface TourFilterInput {
   price: number
   rating?: number
@@ -73,11 +70,11 @@ export function filterAndSortTours<T extends TourFilterInput>(
   tours: T[],
   searchParams: RawSearchParams,
 ): { filtered: T[]; totalCount: number; filteredCount: number; sort: TourSortOption } {
-  const sort = (readMulti(searchParams, "sort")[0] as TourSortOption) ?? "rating"
-  const selDuration = readMulti(searchParams, "duration")
-  const selPrice = readMulti(searchParams, "price")
-  const selBestFor = readMulti(searchParams, "bestFor")
-  const selRegion = readMulti(searchParams, "region")
+  const sort = (readMultiParam(searchParams, "sort")[0] as TourSortOption) ?? "rating"
+  const selDuration = readMultiParam(searchParams, "duration")
+  const selPrice = readMultiParam(searchParams, "price")
+  const selBestFor = readMultiParam(searchParams, "bestFor")
+  const selRegion = readMultiParam(searchParams, "region")
 
   const matched = tours.filter((t) => {
     if (!matchTourDuration(selDuration, t.durationDays)) return false

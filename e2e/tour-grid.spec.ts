@@ -64,6 +64,28 @@ test.describe("Tour Grid Filters", () => {
     await expect(page).toHaveURL(/duration=/)
   })
 
+  test("featured hero card visible with no filters", async ({ page }) => {
+    await page.goto("/tours")
+    await expect(page.locator("main")).toBeVisible()
+
+    const cards = page.locator("[data-slot='card']")
+    await expect(cards.first()).toBeVisible()
+
+    const editorsPick = page.getByText("Editor's Pick")
+    if ((await editorsPick.count()) === 0) {
+      test.skip(true, "No featured tour configured in Sanity")
+      return
+    }
+    await expect(editorsPick.first()).toBeVisible()
+  })
+
+  test("featured hero card hidden when filter is active", async ({ page }) => {
+    await page.goto("/tours?duration=day")
+    await expect(page.locator("main")).toBeVisible()
+
+    await expect(page.getByText("Editor's Pick")).toHaveCount(0)
+  })
+
   test("sort filter updates URL", async ({ page }) => {
     await page.goto("/tours")
     await expect(page.locator("main")).toBeVisible()

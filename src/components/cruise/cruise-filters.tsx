@@ -5,6 +5,7 @@ import { useMemo } from "react"
 import { FilterBar, type SortOptionConfig } from "@/components/shared/filter-bar"
 import type { FilterSection } from "@/components/shared/filter-sidebar"
 import { useFilterState } from "@/hooks/use-filter-state"
+import { CRUISE_FILTER_KEYS } from "@/lib/cruise-filter-helpers"
 
 interface CruiseFiltersProps {
   totalCount: number
@@ -24,7 +25,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
     clearFilters,
     activeCount,
     hasActiveFilters,
-  } = useFilterState({ filterKeys: ["duration", "rating", "location", "price", "bestFor"] })
+  } = useFilterState({ filterKeys: [...CRUISE_FILTER_KEYS] })
 
   const sections: FilterSection[] = useMemo(
     () => [

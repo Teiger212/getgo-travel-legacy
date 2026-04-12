@@ -113,14 +113,10 @@ function ContactFormSkeleton() {
   )
 }
 
-export default async function ContactPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>
-  searchParams: Promise<Record<string, string | string[] | undefined>>
-}) {
-  const [{ locale }, sp] = await Promise.all([params, searchParams])
+export const revalidate = 86400 // 24 hours — contact info from Sanity, no request-time deps
+
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
   setRequestLocale(locale)
 
   const [t, nt, settings, brandName] = await Promise.all([
@@ -220,13 +216,7 @@ export default async function ContactPage({
               </CardHeader>
               <CardContent>
                 <Suspense fallback={<ContactFormSkeleton />}>
-                  <ContactForm
-                    product={(sp.product as string) ?? null}
-                    type={(sp.type as string) ?? null}
-                    cabin={(sp.cabin as string) ?? null}
-                    guests={(sp.guests as string) ?? null}
-                    checkin={(sp.checkin as string) ?? null}
-                  />
+                  <ContactForm />
                 </Suspense>
                 <div className="mt-6 flex items-start gap-2 text-muted-foreground">
                   <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />

@@ -31,6 +31,8 @@ import { urlFor } from "@/sanity/lib/image"
 import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
+export const revalidate = 14400 // 4 hours
+
 export async function generateStaticParams() {
   const slugs = await sanityFetch<{ slug: string }[]>({
     query: CRUISE_SLUGS_QUERY,

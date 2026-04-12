@@ -18,6 +18,8 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { FEATURED_EXTERNAL_REVIEWS_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityExternalReview, SanitySiteSettings } from "@/sanity/types"
 
+export const revalidate = 14400 // 4 hours
+
 export async function generateMetadata({
   params,
 }: {

@@ -16,7 +16,6 @@ const fallbackSocialLinks = [
 const fallbackContact = {
   email: "info.getgotravel@gmail.com",
   phone: "+84 862 522 029",
-  address: "17D P. Hàng Da, Hàng Bông, Hoàn Kiếm, Hà Nội",
 }
 
 const socialIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -26,163 +25,134 @@ const socialIconMap: Record<string, React.ComponentType<{ className?: string }>>
   TripAdvisor: SiTripadvisor,
 }
 
-function FooterLinkGroup({
-  title,
-  links,
-}: {
-  title: string
-  links: { href: string; label: string }[]
-}) {
-  return (
-    <div>
-      <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-jade-mist">
-        {title}
-      </h3>
-      <ul className="space-y-1.5">
-        {links.map((link) => (
-          <li key={link.href + link.label}>
-            <Link
-              href={link.href}
-              className="inline-block py-1.5 text-sm text-white/70 transition-colors hover:text-white"
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+function isValidSocialUrl(social: { url?: string | null }): boolean {
+  if (!social.url) return false
+  try {
+    const parsed = new URL(social.url)
+    const hostname = parsed.hostname.replace("www.", "")
+    const knownPlatforms = ["facebook.com", "instagram.com", "youtube.com", "tripadvisor.com"]
+    if (!knownPlatforms.includes(hostname)) return true
+    return (
+      parsed.pathname
+        .replace(/^\/|\/$/g, "")
+        .split("/")
+        .filter(Boolean).length > 0
+    )
+  } catch {
+    return false
+  }
 }
 
 export async function Footer() {
   const t = await getTranslations("footer")
   const tc = await getTranslations("common")
 
-  const companyLinks = [
-    { href: "/about", label: t("about") },
-    { href: "/about#team", label: t("team") },
-  ]
-
-  const cruiseLinks = [{ href: "/cruises", label: t("allCruises") }]
-
-  const tourLinks = [{ href: "/tours", label: t("allTours") }]
-
-  const resourceLinks = [
-    { href: "/blog", label: t("blog") },
-    { href: "/explore", label: t("explore") },
-  ]
-
   const locale = await getLocale()
   const [settings, brandName] = await Promise.all([getCachedSiteSettings(locale), getBrandName()])
 
   const contactEmail = settings?.contactEmail || fallbackContact.email
   const contactPhone = settings?.contactPhone || fallbackContact.phone
-  const officeAddress = settings?.officeAddress || fallbackContact.address
-  const socialLinks = settings?.socialLinks?.length ? settings.socialLinks : fallbackSocialLinks
+  const socialLinks = (
+    settings?.socialLinks?.length ? settings.socialLinks : fallbackSocialLinks
+  ).filter(isValidSocialUrl)
 
   const currentYear = new Date().getFullYear()
 
+  const linkCls = "block py-1 text-sm text-white/60 transition-colors hover:text-white/90"
+  const contactCls =
+    "flex items-center gap-2 py-1 text-sm text-white/60 transition-colors hover:text-white/90"
+  const headingCls = "mb-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-jade-mist/80"
+
   return (
     <footer className="bg-midnight-karst text-white" role="contentinfo">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-        {/* Main footer grid */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-12">
-          <FooterLinkGroup title={t("company")} links={companyLinks} />
-          <FooterLinkGroup title={t("cruises")} links={cruiseLinks} />
-          <FooterLinkGroup title={t("tours")} links={tourLinks} />
-          <FooterLinkGroup title={t("resources")} links={resourceLinks} />
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
+        {/*
+          Flat 4-col CSS grid.
+          Mobile (grid-cols-2): Discover fills cols 1-2, then Company section below.
+          Desktop (lg:grid-cols-4): Discover cols 1-2, Company cols 3-4 — same row band.
+          Headers explicit at row-start-1; content at row-start-2/3.
+        */}
+        <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-4 lg:gap-x-10">
+          {/* ── Discover ──────────────────── cols 1-2 ── */}
+          <h3 className={`col-span-2 ${headingCls}`}>{t("discover")}</h3>
 
-          {/* Contact column */}
-          <div>
-            <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-jade-mist">
-              {t("contact")}
-            </h3>
-            <ul className="space-y-1">
-              <li>
-                <a
-                  href={`mailto:${contactEmail}`}
-                  className="flex items-center gap-2 py-1.5 text-sm text-white/70 transition-colors hover:text-white"
-                >
-                  <Mail className="size-4 shrink-0" aria-hidden="true" />
-                  {contactEmail}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${contactPhone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-2 py-1.5 text-sm text-white/70 transition-colors hover:text-white"
-                >
-                  <Phone className="size-4 shrink-0" aria-hidden="true" />
-                  {contactPhone}
-                </a>
-              </li>
-              <li>
-                <span className="flex items-start gap-2 py-1.5 text-sm text-white/70">
-                  <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  {officeAddress}
-                </span>
-              </li>
-            </ul>
+          <Link href="/cruises" className={linkCls}>
+            {t("allCruises")}
+          </Link>
+          <Link href="/blog" className={linkCls}>
+            {t("blog")}
+          </Link>
+          <Link href="/tours" className={linkCls}>
+            {t("allTours")}
+          </Link>
+          <Link href="/explore" className={linkCls}>
+            {t("explore")}
+          </Link>
 
-            {/* Social links */}
-            <div className="mt-6 flex gap-3">
-              {socialLinks
-                .filter((social) => {
-                  if (!social.url) return false
-                  try {
-                    const parsed = new URL(social.url)
-                    const hostname = parsed.hostname.replace("www.", "")
-                    // Skip bare domain URLs like "facebook.com" — only render real profile URLs
-                    const knownPlatforms = [
-                      "facebook.com",
-                      "instagram.com",
-                      "youtube.com",
-                      "tripadvisor.com",
-                    ]
-                    if (!knownPlatforms.includes(hostname)) return true
-                    // For known social platforms, require a path beyond just "/"
-                    const pathSegments = parsed.pathname
-                      .replace(/^\/|\/$/g, "")
-                      .split("/")
-                      .filter(Boolean)
-                    return pathSegments.length > 0
-                  } catch {
-                    return false
-                  }
-                })
-                .map((social) => {
-                  const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
-                  return (
-                    <a
-                      key={social.platform}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.platform}
-                      className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors hover:bg-white/20 hover:text-white"
-                    >
-                      <Icon className="size-4" aria-hidden="true" />
-                    </a>
-                  )
-                })}
-            </div>
+          {/* ── Company ───────────────────── cols 3-4 ── */}
+          {/* Company header — col 3, row 1 */}
+          <h3 className={`mt-5 ${headingCls} lg:col-start-3 lg:row-start-1 lg:mt-0`}>
+            {t("company")}
+          </h3>
+
+          {/* Social icons — col 4, row 1 */}
+          <div className="mt-5 flex items-center gap-4 lg:col-start-4 lg:row-start-1 lg:mt-0">
+            {socialLinks.map((social, index) => {
+              const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
+              return (
+                <a
+                  key={social.platform ?? social.url ?? String(index)}
+                  href={social.url ?? ""}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.platform ?? undefined}
+                  className="text-white/40 transition-colors hover:text-white/80"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </a>
+              )
+            })}
           </div>
+
+          {/* Col 3 — nav links */}
+          <Link href="/about" className={`${linkCls} lg:col-start-3 lg:row-start-2`}>
+            {t("about")}
+          </Link>
+          <Link href="/about#team" className={`${linkCls} lg:col-start-3 lg:row-start-3`}>
+            {t("team")}
+          </Link>
+
+          {/* Col 4 — contact */}
+          <a
+            href={`mailto:${contactEmail}`}
+            className={`${contactCls} lg:col-start-4 lg:row-start-2`}
+          >
+            <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{contactEmail}</span>
+          </a>
+          <a
+            href={`tel:${contactPhone.replace(/\s/g, "")}`}
+            className={`${contactCls} lg:col-start-4 lg:row-start-3`}
+          >
+            <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+            {contactPhone}
+          </a>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 border-t border-white/10 pt-8">
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-            <p className="text-sm text-white/50">
+        <div className="mt-4 border-t border-white/[0.07] pt-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-white/40">
               &copy; {currentYear} {brandName}. {tc("allRightsReserved")}
             </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/50">
-              <Link href="/privacy" className="py-1 transition-colors hover:text-white">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/40">
+              <Link href="/privacy" className="transition-colors hover:text-white/60">
                 {t("privacyPolicy")}
               </Link>
-              <Link href="/terms" className="py-1 transition-colors hover:text-white">
+              <Link href="/terms" className="transition-colors hover:text-white/60">
                 {t("termsOfService")}
               </Link>
-              <span className="py-1">{t("vnatLicense")}</span>
+              <span>{t("vnatLicense")}</span>
             </div>
           </div>
         </div>

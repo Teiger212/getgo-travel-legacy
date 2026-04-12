@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 
+export const revalidate = false // fully static — no data fetching
+
 export async function generateMetadata({
   params,
 }: {

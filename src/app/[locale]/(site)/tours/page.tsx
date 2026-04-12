@@ -5,9 +5,16 @@ import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { TourGrid } from "@/components/tour/tour-grid"
 import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
-import { filterAndSortTours } from "@/lib/tour-filter-helpers"
+import { filterAndSortTours, TOUR_FILTER_KEYS } from "@/lib/tour-filter-helpers"
+import { pickRandomFeaturedCard } from "@/lib/utils"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
+import type { SanityTour } from "@/sanity/types"
 import { fetchAllTours } from "./actions"
+
+export const revalidate = 14400 // 4 hours
 
 export async function generateMetadata({
   params,
@@ -34,13 +41,29 @@ export default async function ToursPage({
   const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
-  const [t, nt, allTours] = await Promise.all([
+  const [t, nt, allTours, featuredTours] = await Promise.all([
     getTranslations("tours"),
     getTranslations("nav"),
     fetchAllTours(locale),
+    sanityFetch<SanityTour[]>({
+      query: FEATURED_TOURS_QUERY,
+      params: { language: locale },
+      tags: ["tour"],
+    }),
   ])
 
-  const { filtered, totalCount, filteredCount } = filterAndSortTours(allTours, sp)
+  const hasActiveFilters = TOUR_FILTER_KEYS.some((key) => {
+    const v = sp[key]
+    return v !== undefined && v !== ""
+  })
+
+  const featuredPick = !hasActiveFilters ? pickRandomFeaturedCard(featuredTours) : null
+  const featuredHero = featuredPick ? mapTourToCard(featuredPick as SanityTour) : null
+
+  const cardsForGrid = featuredHero
+    ? allTours.filter((c) => c.slug !== featuredHero.slug)
+    : allTours
+  const { filtered, totalCount, filteredCount } = filterAndSortTours(cardsForGrid, sp)
 
   const pageUrl = locale === "en" ? `${BASE_URL}/tours` : `${BASE_URL}/${locale}/tours`
 
@@ -62,7 +85,12 @@ export default async function ToursPage({
         )}
         scriptKey="graph"
       />
-      <TourGrid tours={filtered} totalCount={totalCount} filteredCount={filteredCount} />
+      <TourGrid
+        tours={filtered}
+        totalCount={totalCount}
+        filteredCount={filteredCount}
+        featuredItem={featuredHero}
+      />
     </ListingPageLayout>
   )
 }

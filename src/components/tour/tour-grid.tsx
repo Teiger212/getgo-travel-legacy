@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server"
 import { EmptyState } from "@/components/shared/empty-state"
+import { FeaturedHeroCard } from "@/components/shared/featured-hero-card"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
-import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
+import { RevealableGrid } from "@/components/shared/revealable-grid"
+import { StaggerGridItem } from "@/components/shared/stagger-grid"
 import { getBestForLabels } from "@/lib/best-for-labels"
 import { TourFilters } from "./tour-filters"
 
@@ -15,9 +17,10 @@ interface TourGridProps {
   tours: TourCardData[]
   totalCount: number
   filteredCount: number
+  featuredItem?: ProductCardData | null
 }
 
-export async function TourGrid({ tours, totalCount, filteredCount }: TourGridProps) {
+export async function TourGrid({ tours, totalCount, filteredCount, featuredItem }: TourGridProps) {
   const t = await getTranslations("tours")
   const tc = await getTranslations("common")
 
@@ -25,14 +28,25 @@ export async function TourGrid({ tours, totalCount, filteredCount }: TourGridPro
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
-      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain">
         <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
       </aside>
 
-      <div>
+      <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-3">
         <div className="lg:hidden">
           <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>
+
+        {featuredItem && (
+          <FeaturedHeroCard
+            item={featuredItem}
+            href="/tours"
+            editorPickLabel={tc("editorsPick")}
+            viewLabel={tc("viewThisTour")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        )}
 
         {tours.length === 0 ? (
           <div className="mt-4 lg:mt-0">
@@ -43,8 +57,8 @@ export async function TourGrid({ tours, totalCount, filteredCount }: TourGridPro
             />
           </div>
         ) : (
-          <StaggerGrid>
-            {tours.map((tour, index) => (
+          <RevealableGrid
+            cards={tours.map((tour, index) => (
               <StaggerGridItem key={tour.slug}>
                 <ProductCard
                   item={{
@@ -59,7 +73,7 @@ export async function TourGrid({ tours, totalCount, filteredCount }: TourGridPro
                 />
               </StaggerGridItem>
             ))}
-          </StaggerGrid>
+          />
         )}
       </div>
     </div>

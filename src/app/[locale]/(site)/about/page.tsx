@@ -20,6 +20,8 @@ import { urlFor } from "@/sanity/lib/image"
 import { SITE_SETTINGS_QUERY, TEAM_MEMBERS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings, SanityTeamMember } from "@/sanity/types"
 
+export const revalidate = 86400 // 24 hours
+
 export async function generateMetadata({
   params,
 }: {

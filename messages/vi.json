@@ -13,7 +13,7 @@
     "heroHeadlineFallback": "Thức dậy giữa những đỉnh núi đá vôi vươn lên từ làn nước xanh ngọc",
     "heroImageAlt": "Cảnh đẹp Vịnh Hạ Long, Việt Nam",
     "heroSubheadlineFallback": "Du thuyền, tour và trải nghiệm khắp Việt Nam — được lựa chọn bởi người địa phương.",
-    "exploreCruises": "Khám phá du thuyền",
+    "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "Tìm hiểu về chúng tôi",
     "popularCruisesTitle": "Du thuyền phổ biến",
     "popularCruisesDescription": "Được đội ngũ chúng tôi chọn lọc kỹ lưỡng và yêu thích bởi hàng nghìn du khách. Mỗi du thuyền dưới đây đều đã được kiểm tra trực tiếp về chất lượng, an toàn và giá trị.",
@@ -24,16 +24,16 @@
     "verifiedReview": "Đánh giá đã xác minh",
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
-    "findYourCruise": "Khám phá Việt Nam",
-    "exploreTheMap": "Khám phá bản đồ",
+    "findYourCruise": "Start planning your trip",
+    "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "Trò chuyện cùng đội ngũ",
-    "viewAllCruises": "Xem tất cả du thuyền",
+    "viewAllCruises": "Compare all cruises",
     "statsHeading": "Thành tích của chúng tôi"
   },
   "hero": {
     "tagline": "Phải lòng Việt Nam",
     "subCopy": "Du thuyền, tour và trải nghiệm du lịch được tuyển chọn trên khắp Việt Nam.",
-    "exploreTours": "Khám phá tour",
+    "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Bạn muốn đi đâu?",
     "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
     "searchButton": "Tìm kiếm",
@@ -79,7 +79,7 @@
       "title": "Khám phá theo vùng",
       "description": "Duyệt điểm đến qua bản đồ tương tác"
     },
-    "cta": "Xem lựa chọn"
+    "cta": "Compare options"
   },
   "common": {
     "from": "Từ",
@@ -95,7 +95,7 @@
     "emptyStateBody": "Bạn hãy thử điều chỉnh bộ lọc để xem thêm lựa chọn nhé.",
     "clearFilters": "Xóa bộ lọc",
     "youMightAlsoLike": "Bạn có thể thích",
-    "inquireNow": "Liên hệ ngay",
+    "inquireNow": "Ask about this trip",
     "bestFor": "Phù hợp với",
     "bestFor_couples": "Cặp đôi",
     "bestFor_families": "Gia đình",
@@ -113,7 +113,10 @@
     "closeGallery": "Đóng bộ sưu tập",
     "previousImage": "Ảnh trước",
     "nextImage": "Ảnh tiếp theo",
-    "goToImage": "Đi đến ảnh {number}"
+    "goToImage": "Đi đến ảnh {number}",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "Du thuyền Vịnh Hạ Long",
@@ -246,7 +249,7 @@
     "ctaTitle": "Có câu hỏi? Chúng tôi rất vui được trò chuyện.",
     "ctaButton": "Bắt đầu lên kế hoạch",
     "ctaDescription": "Dù bạn chỉ mới bắt đầu mơ về Việt Nam hay đã sẵn sàng đặt chuyến, đội ngũ chúng tôi luôn sẵn lòng hỗ trợ — không áp lực, không ràng buộc.",
-    "browseCruises": "Xem du thuyền"
+    "browseCruises": "Compare cruises"
   },
   "blog": {
     "pageTitle": "Nhật ký du lịch",
@@ -282,8 +285,8 @@
     },
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Từ du thuyền Vịnh Hạ Long đến các tour du lịch khắp đất nước, chúng tôi giúp bạn tìm trải nghiệm hoàn hảo.",
-    "ctaCruises": "Khám phá Du thuyền",
-    "ctaTours": "Khám phá Tour"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "blogDetail": {
     "breadcrumbHome": "Trang chủ",
@@ -291,7 +294,7 @@
     "featuredArticleImage": "Ảnh bài viết nổi bật",
     "readyToPlan": "Sẵn sàng khám phá Việt Nam?",
     "readyToPlanDescription": "Đội ngũ chúng tôi đã đích thân khám phá mọi điểm đến mà chúng tôi giới thiệu. Hãy cho chúng tôi biết điều gì quan trọng nhất với bạn và chúng tôi sẽ gợi ý trải nghiệm phù hợp.",
-    "browseCruises": "Xem du thuyền",
+    "browseCruises": "Compare cruises",
     "talkToOurTeam": "Trò chuyện cùng đội ngũ",
     "noContent": "Bài viết chưa có nội dung.",
     "authorLabel": "Viết bởi",
@@ -306,8 +309,8 @@
     "ctaTours": "Sẵn sàng khám phá? Xem các tour trong khu vực này và bắt đầu lên kế hoạch cho chuyến đi của bạn.",
     "ctaBoth": "Bạn muốn khám phá thêm? Xem du thuyền hoặc khám phá các tour trong khu vực.",
     "ctaFallback": "Bạn đang lên kế hoạch cho chuyến phiêu lưu Việt Nam? Khám phá các tour của chúng tôi hoặc liên hệ ngay — chúng tôi rất vui được giúp bạn tìm chuyến đi hoàn hảo.",
-    "browseCruisesLink": "Xem du thuyền",
-    "browseToursLink": "Xem các tour",
+    "browseCruisesLink": "So sánh du thuyền",
+    "browseToursLink": "Khám phá tour Việt Nam",
     "getInTouchLink": "liên hệ"
   },
   "contact": {
@@ -351,7 +354,7 @@
   "footer": {
     "company": "Công ty",
     "cruises": "Du thuyền",
-    "resources": "Tài nguyên",
+    "discover": "Khám Phá",
     "contact": "Liên hệ",
     "about": "Về chúng tôi",
     "team": "Đội ngũ",
@@ -433,14 +436,14 @@
     "handpickedCruises": "Du thuyền Vịnh Hạ Long nổi bật",
     "toursLabel": "Tour",
     "handpickedTours": "Tour Việt Nam phổ biến",
-    "viewAll": "Xem tất cả →",
-    "seeTours": "Xem tour",
+    "viewAll": "See all options →",
+    "seeTours": "Browse tours in this region",
     "seeBlogPosts": "Đọc bài viết",
     "regionsCarouselLabel": "Băng chuyền vùng du lịch Việt Nam",
     "ctaTitle": "Chưa biết bắt đầu từ đâu?",
     "ctaDescription": "Đội ngũ của chúng tôi đã trực tiếp khám phá mọi điểm đến mà chúng tôi giới thiệu. Hãy cho chúng tôi biết bạn đang tìm kiếm gì và chúng tôi sẽ giúp bạn tìm trải nghiệm hoàn hảo nhé.",
-    "ctaCruises": "Khám phá du thuyền",
-    "ctaTours": "Khám phá tour"
+    "ctaCruises": "Compare cruises",
+    "ctaTours": "Browse Vietnam tours"
   },
   "error": {
     "title": "Đã xảy ra lỗi",
@@ -460,7 +463,7 @@
     "heading": "Bạn đã đi lạc đường rồi",
     "description": "Trang bạn đang tìm không tồn tại — có thể đã bị di chuyển hoặc liên kết đã hết hạn. Hãy để chúng tôi giúp bạn tìm đường quay lại.",
     "backHome": "Về Trang Chủ",
-    "browseCruises": "Khám phá Du thuyền",
+    "browseCruises": "Compare cruises",
     "metaTitle": "Không Tìm Thấy Trang | GetGo Travel",
     "metaDescription": "Trang bạn đang tìm không tồn tại hoặc đã bị di chuyển."
   },

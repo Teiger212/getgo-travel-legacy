@@ -4,13 +4,16 @@ import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { BASE_URL } from "@/lib/constants"
-import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
+import { CRUISE_FILTER_KEYS, filterAndSortCruises } from "@/lib/cruise-filter-helpers"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
+import { pickRandomFeaturedCard } from "@/lib/utils"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { CRUISES_QUERY } from "@/sanity/lib/queries"
+import { CRUISES_QUERY, FEATURED_CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
+
+export const revalidate = 14400 // 4 hours
 
 export async function generateMetadata({
   params,
@@ -37,11 +40,16 @@ export default async function CruisesPage({
   const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
-  const [t, nt, sanityCruises] = await Promise.all([
+  const [t, nt, sanityCruises, featuredCruises] = await Promise.all([
     getTranslations("cruises"),
     getTranslations("nav"),
     sanityFetch<SanityCruise[]>({
       query: CRUISES_QUERY,
+      params: { language: locale },
+      tags: ["cruise"],
+    }),
+    sanityFetch<SanityCruise[]>({
+      query: FEATURED_CRUISES_QUERY,
       params: { language: locale },
       tags: ["cruise"],
     }),
@@ -58,7 +66,18 @@ export default async function CruisesPage({
     }
   })
 
-  const { filtered, totalCount, filteredCount } = filterAndSortCruises(cruiseCards, sp)
+  const hasActiveFilters = CRUISE_FILTER_KEYS.some((key) => {
+    const v = sp[key]
+    return v !== undefined && v !== ""
+  })
+
+  const featuredPick = !hasActiveFilters ? pickRandomFeaturedCard(featuredCruises) : null
+  const featuredHero = featuredPick ? mapCruiseToCard(featuredPick as SanityCruise) : null
+
+  const cardsForGrid = featuredHero
+    ? cruiseCards.filter((c) => c.slug !== featuredHero.slug)
+    : cruiseCards
+  const { filtered, totalCount, filteredCount } = filterAndSortCruises(cardsForGrid, sp)
 
   const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`
   const collectionItems = cruises.map((c) => ({
@@ -86,7 +105,12 @@ export default async function CruisesPage({
         )}
         scriptKey="graph"
       />
-      <CruiseGrid cruises={filtered} totalCount={totalCount} filteredCount={filteredCount} />
+      <CruiseGrid
+        cruises={filtered}
+        totalCount={totalCount}
+        filteredCount={filteredCount}
+        featuredItem={featuredHero}
+      />
     </ListingPageLayout>
   )
 }
