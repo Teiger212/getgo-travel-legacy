@@ -63,6 +63,7 @@ jobs:
 
   e2e:
     name: E2E
+    if: github.event_name == 'pull_request'
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
     permissions:
@@ -71,14 +72,31 @@ jobs:
       statuses: read
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Check if Vercel will deploy
+        id: vercel-check
+        run: |
+          if git diff --quiet HEAD^ HEAD -- src/ public/ messages/ next.config.ts postcss.config.mjs package.json pnpm-lock.yaml tsconfig.json; then
+            echo "deploy=false" >> $GITHUB_OUTPUT
+            echo "No deployable files changed — skipping E2E"
+          else
+            echo "deploy=true" >> $GITHUB_OUTPUT
+          fi
+
       - uses: pnpm/action-setup@v5
+        if: steps.vercel-check.outputs.deploy == 'true'
       - uses: actions/setup-node@v6
+        if: steps.vercel-check.outputs.deploy == 'true'
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
+        if: steps.vercel-check.outputs.deploy == 'true'
 
       - name: Wait for Vercel preview
+        if: steps.vercel-check.outputs.deploy == 'true'
         uses: patrickedqvist/wait-for-vercel-preview@v1.3.2
         id: vercel
         with:
@@ -86,19 +104,23 @@ jobs:
           max_timeout: 300
 
       - name: Cache Playwright browsers
+        if: steps.vercel-check.outputs.deploy == 'true'
         uses: actions/cache@v5
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
       - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.vercel-check.outputs.deploy == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium
+
       - name: Install Playwright system deps (cached browsers)
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        if: steps.vercel-check.outputs.deploy == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium
 
       - name: Run Playwright tests
+        if: steps.vercel-check.outputs.deploy == 'true'
         env:
           PLAYWRIGHT_BASE_URL: ${{ steps.vercel.outputs.url }}
         run: pnpm exec playwright test
