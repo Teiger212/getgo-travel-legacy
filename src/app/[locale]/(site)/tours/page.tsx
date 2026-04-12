@@ -5,8 +5,12 @@ import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { TourGrid } from "@/components/tour/tour-grid"
 import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { filterAndSortTours } from "@/lib/tour-filter-helpers"
+import { sanityFetch } from "@/sanity/lib/fetch"
+import { FEATURED_TOURS_QUERY } from "@/sanity/lib/queries"
+import type { SanityTour } from "@/sanity/types"
 import { fetchAllTours } from "./actions"
 
 export async function generateMetadata({
@@ -34,11 +38,25 @@ export default async function ToursPage({
   const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
-  const [t, nt, allTours] = await Promise.all([
+  const [t, nt, allTours, featuredTours] = await Promise.all([
     getTranslations("tours"),
     getTranslations("nav"),
     fetchAllTours(locale),
+    sanityFetch<SanityTour[]>({
+      query: FEATURED_TOURS_QUERY,
+      params: { language: locale },
+      tags: ["tour"],
+    }),
   ])
+
+  const TOUR_FILTER_KEYS = ["duration", "price", "bestFor", "region"]
+  const hasActiveFilters = TOUR_FILTER_KEYS.some((key) => {
+    const v = sp[key]
+    return v !== undefined && v !== ""
+  })
+
+  const featuredHero =
+    !hasActiveFilters && featuredTours?.[0] ? mapTourToCard(featuredTours[0] as SanityTour) : null
 
   const { filtered, totalCount, filteredCount } = filterAndSortTours(allTours, sp)
 
@@ -62,7 +80,12 @@ export default async function ToursPage({
         )}
         scriptKey="graph"
       />
-      <TourGrid tours={filtered} totalCount={totalCount} filteredCount={filteredCount} />
+      <TourGrid
+        tours={filtered}
+        totalCount={totalCount}
+        filteredCount={filteredCount}
+        featuredItem={featuredHero}
+      />
     </ListingPageLayout>
   )
 }

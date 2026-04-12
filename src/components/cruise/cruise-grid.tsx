@@ -1,6 +1,7 @@
 import { Users } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import { EmptyState } from "@/components/shared/empty-state"
+import { FeaturedHeroCard } from "@/components/shared/featured-hero-card"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { getBestForLabels } from "@/lib/best-for-labels"
@@ -16,9 +17,15 @@ interface CruiseGridProps {
   cruises: CruiseCardData[]
   totalCount: number
   filteredCount: number
+  featuredItem?: ProductCardData | null
 }
 
-export async function CruiseGrid({ cruises, totalCount, filteredCount }: CruiseGridProps) {
+export async function CruiseGrid({
+  cruises,
+  totalCount,
+  filteredCount,
+  featuredItem,
+}: CruiseGridProps) {
   const ct = await getTranslations("cruises")
   const tc = await getTranslations("common")
 
@@ -37,6 +44,17 @@ export async function CruiseGrid({ cruises, totalCount, filteredCount }: CruiseG
         <div className="lg:hidden">
           <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>
+
+        {featuredItem && (
+          <FeaturedHeroCard
+            item={featuredItem}
+            href="/cruises"
+            editorPickLabel={tc("editorsPick")}
+            viewLabel={tc("viewThisCruise")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        )}
 
         {cruises.length === 0 ? (
           <div className="mt-4 lg:mt-0">

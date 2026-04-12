@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server"
 import { EmptyState } from "@/components/shared/empty-state"
+import { FeaturedHeroCard } from "@/components/shared/featured-hero-card"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
 import { getBestForLabels } from "@/lib/best-for-labels"
@@ -15,9 +16,10 @@ interface TourGridProps {
   tours: TourCardData[]
   totalCount: number
   filteredCount: number
+  featuredItem?: ProductCardData | null
 }
 
-export async function TourGrid({ tours, totalCount, filteredCount }: TourGridProps) {
+export async function TourGrid({ tours, totalCount, filteredCount, featuredItem }: TourGridProps) {
   const t = await getTranslations("tours")
   const tc = await getTranslations("common")
 
@@ -33,6 +35,17 @@ export async function TourGrid({ tours, totalCount, filteredCount }: TourGridPro
         <div className="lg:hidden">
           <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>
+
+        {featuredItem && (
+          <FeaturedHeroCard
+            item={featuredItem}
+            href="/tours"
+            editorPickLabel={tc("editorsPick")}
+            viewLabel={tc("viewThisTour")}
+            fromLabel={tc("from")}
+            perGuestLabel={tc("perGuest")}
+          />
+        )}
 
         {tours.length === 0 ? (
           <div className="mt-4 lg:mt-0">

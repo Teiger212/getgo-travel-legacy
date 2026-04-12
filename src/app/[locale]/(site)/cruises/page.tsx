@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { CRUISES_QUERY } from "@/sanity/lib/queries"
+import { CRUISES_QUERY, FEATURED_CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
 export async function generateMetadata({
@@ -37,11 +37,16 @@ export default async function CruisesPage({
   const [{ locale }, sp] = await Promise.all([params, searchParams])
   setRequestLocale(locale)
 
-  const [t, nt, sanityCruises] = await Promise.all([
+  const [t, nt, sanityCruises, featuredCruises] = await Promise.all([
     getTranslations("cruises"),
     getTranslations("nav"),
     sanityFetch<SanityCruise[]>({
       query: CRUISES_QUERY,
+      params: { language: locale },
+      tags: ["cruise"],
+    }),
+    sanityFetch<SanityCruise[]>({
+      query: FEATURED_CRUISES_QUERY,
       params: { language: locale },
       tags: ["cruise"],
     }),
@@ -57,6 +62,17 @@ export default async function CruisesPage({
       cabinCount: c.cabinCount ?? undefined,
     }
   })
+
+  const CRUISE_FILTER_KEYS = ["duration", "rating", "location", "price", "bestFor"]
+  const hasActiveFilters = CRUISE_FILTER_KEYS.some((key) => {
+    const v = sp[key]
+    return v !== undefined && v !== ""
+  })
+
+  const featuredHero =
+    !hasActiveFilters && featuredCruises?.[0]
+      ? mapCruiseToCard(featuredCruises[0] as SanityCruise)
+      : null
 
   const { filtered, totalCount, filteredCount } = filterAndSortCruises(cruiseCards, sp)
 
@@ -86,7 +102,12 @@ export default async function CruisesPage({
         )}
         scriptKey="graph"
       />
-      <CruiseGrid cruises={filtered} totalCount={totalCount} filteredCount={filteredCount} />
+      <CruiseGrid
+        cruises={filtered}
+        totalCount={totalCount}
+        filteredCount={filteredCount}
+        featuredItem={featuredHero}
+      />
     </ListingPageLayout>
   )
 }
