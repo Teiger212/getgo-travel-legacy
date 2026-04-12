@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /studio
+Disallow: /api/
+Disallow: /_next/
+Allow: /
+
+Sitemap: https://www.lanternroute.com/sitemap.xml
