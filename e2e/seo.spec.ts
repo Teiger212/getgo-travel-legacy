@@ -77,15 +77,17 @@ test.describe("SEO Metadata", () => {
   })
 
   test("cruise detail page has SEO metadata and JSON-LD", async ({ page }) => {
-    // Navigate to a cruise detail page
+    // Get a cruise slug from the listing, then navigate directly to avoid
+    // client-side nav leaving stale og:type="website" in the DOM alongside
+    // the detail page's og:type="article" (Next.js metadata reconciliation timing)
     await page.goto("/cruises")
     await expect(page.locator("main")).toBeVisible()
 
     const cardLink = page.locator("a[href*='/cruises/']").first()
     await expect(cardLink).toBeVisible()
-    await cardLink.click()
+    const href = await cardLink.getAttribute("href")
+    await page.goto(href!)
 
-    await page.waitForURL(/\/cruises\//)
     await expect(page.locator("h1")).toBeVisible()
 
     // Title may be set after streaming completes — wait for it

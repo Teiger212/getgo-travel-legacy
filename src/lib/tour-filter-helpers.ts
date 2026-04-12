@@ -50,3 +50,43 @@ export function sortTours<
     return 0
   })
 }
+
+type RawSearchParams = Record<string, string | string[] | undefined>
+
+function readMulti(sp: RawSearchParams, key: string): string[] {
+  const v = sp[key]
+  if (!v) return []
+  const raw = Array.isArray(v) ? v.join(",") : v
+  return raw.split(",").filter(Boolean)
+}
+
+export interface TourFilterInput {
+  price: number
+  rating?: number
+  name: string
+  durationDays: number
+  regions?: string[]
+  bestFor?: string[]
+}
+
+export function filterAndSortTours<T extends TourFilterInput>(
+  tours: T[],
+  searchParams: RawSearchParams,
+): { filtered: T[]; totalCount: number; filteredCount: number; sort: TourSortOption } {
+  const sort = (readMulti(searchParams, "sort")[0] as TourSortOption) ?? "rating"
+  const selDuration = readMulti(searchParams, "duration")
+  const selPrice = readMulti(searchParams, "price")
+  const selBestFor = readMulti(searchParams, "bestFor")
+  const selRegion = readMulti(searchParams, "region")
+
+  const matched = tours.filter((t) => {
+    if (!matchTourDuration(selDuration, t.durationDays)) return false
+    if (!matchTourPrice(selPrice, t.price)) return false
+    if (!matchTourBestFor(selBestFor, t.bestFor)) return false
+    if (!matchTourRegion(selRegion, t.regions)) return false
+    return true
+  })
+
+  const filtered = sortTours(matched, sort)
+  return { filtered, totalCount: tours.length, filteredCount: filtered.length, sort }
+}

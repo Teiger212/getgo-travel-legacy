@@ -1,10 +1,16 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: v1.0 Launch
-status: in_progress
-stopped_at: Completed 24-02-PLAN.md
-last_updated: "2026-04-11T00:00:00.000Z"
+milestone_name: milestone
+status: unknown
+stopped_at: Completed 260412-5t1-01-PLAN.md
+last_updated: "2026-04-11T21:19:40.503Z"
+progress:
+  total_phases: 31
+  completed_phases: 5
+  total_plans: 11
+  completed_plans: 9
+  percent: 82
 ---
 
 # STATE.md — GetGo Travel
@@ -12,7 +18,7 @@ last_updated: "2026-04-11T00:00:00.000Z"
 **Project:** GetGo Travel v1
 **Last updated:** 2026-04-11
 **Session:** Maintenance — GSD health repair, codebase remap, STATE.md cleanup
-**Stopped at:** Phase 24 complete (24-02-PLAN.md done)
+**Stopped at:** Completed 260412-5t1-01-PLAN.md
 
 ---
 
@@ -371,6 +377,7 @@ Next up: Phase 25 — Decision Engine Completion
 | 260411-w0d | Encrypt .env.local with dotenvx, remove from gitignore | 2026-04-11 | 2bc8b63 | [260411-w0d](./quick/260411-w0d-migrate-plaintext-env-local-secrets-to-d/) |
 | 260412-2jh | Extract ProductDetailHeader + 4 detail page components (tour/cruise/blog) | 2026-04-12 | 93f18e1, ea3dd6b, 4d03fdb, a2460f8 | [260412-2jh](./quick/260412-2jh-extract-productdetailheader-shared-compo/) |
 | 260412-57l | Refactor hero-section to single responsive layout, remove duplicate HeroGuidedSelector | 2026-04-12 | 1d799c3, 336f972 | [260412-57l](./quick/260412-57l-refactor-hero-section-to-single-responsi/) |
+| 260412-5t1 | Move catalogue filtering to server-side, CruiseGrid+TourGrid now server components | 2026-04-12 | 9a6a8cf, 5cd1d70, 4966f1b, 1b3e956, d971b13 | [260412-5t1](./quick/260412-5t1-move-catalogue-filtering-to-server-side-/) |
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 

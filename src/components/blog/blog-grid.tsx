@@ -301,7 +301,7 @@ function BlogCard({
 function BlogGridInner({ posts, locale }: BlogGridProps) {
   const t = useTranslations("blog")
   const tc = useTranslations("common")
-  const { setParam, clearFilters, searchParams } = useFilterState({
+  const { setParam, searchParams } = useFilterState({
     filterKeys: ["category", "region"],
   })
 
@@ -342,6 +342,7 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
           heading={t("storiesComingSoon")}
           body={t("storiesComingSoonBody")}
           clearLabel={tc("clearFilters")}
+          showClear={false}
         />
       </div>
     )
@@ -433,7 +434,6 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
             heading={t("noMatchHeading")}
             body={t("noMatchBody")}
             clearLabel={tc("clearFilters")}
-            onClearFilters={clearFilters}
           />
         </div>
       ) : (

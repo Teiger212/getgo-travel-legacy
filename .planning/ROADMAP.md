@@ -332,7 +332,8 @@ Plans:
 - ProductCard — entire card clickable, remove redundant button
 - Empty states with "Clear filters" on all listing pages
 - Homepage CTA text fixes (broader wording)
-- Blog detail CTA broader framing
+- Blog detail CTA broader framing + visual polish (currently plain muted text, needs more presence)
+- Hero section: merge mobile/desktop into single responsive layout — currently both are in the DOM (CSS hidden), causes duplicate interactive state and test complexity
 - Contact form description update
 
 **Contact Form (D-23 to D-24):**

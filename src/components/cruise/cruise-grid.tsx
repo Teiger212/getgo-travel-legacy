@@ -1,14 +1,8 @@
-"use client"
-
 import { Users } from "lucide-react"
-import { useTranslations } from "next-intl"
-import { Suspense, useCallback } from "react"
+import { getTranslations } from "next-intl/server"
 import { EmptyState } from "@/components/shared/empty-state"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
-import { ProductGridSkeleton } from "@/components/shared/product-grid-skeleton"
 import { StaggerGrid, StaggerGridItem } from "@/components/shared/stagger-grid"
-import { useFilteredCruises } from "@/hooks/use-filtered-cruises"
-import { usePathname, useRouter } from "@/i18n/navigation"
 import { getBestForLabels } from "@/lib/best-for-labels"
 import { CruiseFilters } from "./cruise-filters"
 
@@ -20,18 +14,13 @@ export interface CruiseCardData extends ProductCardData {
 
 interface CruiseGridProps {
   cruises: CruiseCardData[]
+  totalCount: number
+  filteredCount: number
 }
 
-function CruiseGridInner({ cruises }: CruiseGridProps) {
-  const ct = useTranslations("cruises")
-  const tc = useTranslations("common")
-  const { filtered } = useFilteredCruises(cruises)
-  const router = useRouter()
-  const pathname = usePathname()
-
-  const clearFilters = useCallback(() => {
-    router.replace(pathname, { scroll: false })
-  }, [router, pathname])
+export async function CruiseGrid({ cruises, totalCount, filteredCount }: CruiseGridProps) {
+  const ct = await getTranslations("cruises")
+  const tc = await getTranslations("common")
 
   const bestForLabels = getBestForLabels(tc)
 
@@ -39,28 +28,27 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
       {/* Desktop sidebar — sticky, scrollable if tall */}
       <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
+        <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
       </aside>
 
       {/* Main content column: mobile filter bar + product grid */}
       <div>
         {/* Mobile filter trigger bar — only visible below lg breakpoint */}
         <div className="lg:hidden">
-          <CruiseFilters totalCount={cruises.length} filteredCount={filtered.length} />
+          <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>
 
-        {filtered.length === 0 ? (
+        {cruises.length === 0 ? (
           <div className="mt-4 lg:mt-0">
             <EmptyState
               heading={ct("noResults")}
               body={tc("emptyStateBody")}
               clearLabel={tc("clearFilters")}
-              onClearFilters={clearFilters}
             />
           </div>
         ) : (
           <StaggerGrid>
-            {filtered.map((cruise, index) => (
+            {cruises.map((cruise, index) => (
               <StaggerGridItem key={cruise.slug}>
                 <ProductCard
                   item={cruise}
@@ -68,8 +56,6 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
                   fromLabel={tc("from")}
                   perGuestLabel={tc("perGuest")}
                   bestForLabels={bestForLabels}
-                  // Mark the first row (desktop 3-col) as priority so the LCP image
-                  // is preloaded instead of waiting for lazy hydration.
                   priority={index < 3}
                   meta={
                     <>
@@ -93,13 +79,5 @@ function CruiseGridInner({ cruises }: CruiseGridProps) {
         )}
       </div>
     </div>
-  )
-}
-
-export function CruiseGrid({ cruises }: CruiseGridProps) {
-  return (
-    <Suspense fallback={<ProductGridSkeleton />}>
-      <CruiseGridInner cruises={cruises} />
-    </Suspense>
   )
 }

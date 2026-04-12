@@ -78,3 +78,45 @@ export function sortCruises<T extends { price: number; rating?: number; name: st
     return 0
   })
 }
+
+type RawSearchParams = Record<string, string | string[] | undefined>
+
+function readMulti(sp: RawSearchParams, key: string): string[] {
+  const v = sp[key]
+  if (!v) return []
+  const raw = Array.isArray(v) ? v.join(",") : v
+  return raw.split(",").filter(Boolean)
+}
+
+export interface CruiseFilterInput {
+  price: number
+  rating?: number
+  name: string
+  durationDays: number
+  cruiseArea?: string
+  bestFor?: string[]
+}
+
+export function filterAndSortCruises<T extends CruiseFilterInput>(
+  cruises: T[],
+  searchParams: RawSearchParams,
+): { filtered: T[]; totalCount: number; filteredCount: number; sort: SortOption } {
+  const sort = (readMulti(searchParams, "sort")[0] as SortOption) ?? "rating"
+  const selDuration = readMulti(searchParams, "duration")
+  const selRating = readMulti(searchParams, "rating")
+  const selLocation = readMulti(searchParams, "location")
+  const selPrice = readMulti(searchParams, "price")
+  const selBestFor = readMulti(searchParams, "bestFor")
+
+  const matched = cruises.filter((c) => {
+    if (!matchDuration(selDuration, c.durationDays)) return false
+    if (!matchCruiseArea(selLocation, c.cruiseArea)) return false
+    if (!matchRating(selRating, c.rating)) return false
+    if (!matchPrice(selPrice, c.price)) return false
+    if (!matchBestFor(selBestFor, c.bestFor)) return false
+    return true
+  })
+
+  const filtered = sortCruises(matched, sort)
+  return { filtered, totalCount: cruises.length, filteredCount: filtered.length, sort }
+}
