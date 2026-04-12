@@ -18,7 +18,7 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 |---|-------|-------|--------|
 | 23 | Cruise + Cabin Type Booking | Booking flow, cabin selection, payments | Not Started |
 | 25 | 1/2 | In Progress|  |
-| 26 | Analytics & Tracking | GA events, Search Console, conversion tracking | Not Started |
+| 26 | 1/1 | Complete   | 2026-04-12 |
 | 27 | Email Collection | Newsletter sign-up, lead capture, nurture | Not Started |
 | 28 | Social Proof Patterns | "X travelers chose this", ratings near CTAs | Not Started |
 | 29 | Content Quality Audit & Cleanup | Markdown artifacts, LLM artifacts, bad copy | Not Started |
@@ -70,10 +70,10 @@ Plans:
 
 **Status:** Planning
 
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
 Plans:
-- [ ] 26-01-PLAN.md — Extend events library with `filter_applied`; wire tracking into vietnam-map + map-detail-view (explore_map, explore_region), blog-editorial-cta (blog_cta), cruise-filters + tour-filters (filter_applied); create public/robots.txt; document GSC submission steps in SUMMARY
+- [x] 26-01-PLAN.md — Extend events library with `filter_applied`; wire tracking into vietnam-map + map-detail-view (explore_map, explore_region), blog-editorial-cta (blog_cta), cruise-filters + tour-filters (filter_applied); create public/robots.txt; document GSC submission steps in SUMMARY
 
 ---
 
