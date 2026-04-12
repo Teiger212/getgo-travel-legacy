@@ -82,7 +82,7 @@ jobs:
         uses: patrickedqvist/wait-for-vercel-preview@v1.3.2
         id: vercel
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.VERCEL_DEPLOY_PAT }}
           max_timeout: 300
 
       - name: Cache Playwright browsers
