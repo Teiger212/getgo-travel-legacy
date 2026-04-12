@@ -13,10 +13,6 @@ concurrency:
 env:
   NODE_VERSION: "22"
   DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
-  NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID }}
-  NEXT_PUBLIC_SANITY_DATASET: ${{ secrets.NEXT_PUBLIC_SANITY_DATASET }}
-  SANITY_API_TOKEN: ${{ secrets.SANITY_API_TOKEN }}
-  NEXT_PUBLIC_SANITY_API_VERSION: "2024-01-01"
   NEXT_PUBLIC_SITE_URL: "https://www.lanternroute.com"
 
 jobs:
@@ -65,43 +61,71 @@ jobs:
           files: ./coverage/lcov.info
           fail_ci_if_error: false
 
-  build-and-e2e:
-    name: Build + Size + E2E
+  e2e:
+    name: E2E
+    if: github.event_name == 'pull_request'
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      statuses: read
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+
+      - name: Check if Vercel will deploy
+        id: vercel-check
+        run: |
+          if git diff --quiet HEAD^ HEAD -- src/ public/ messages/ next.config.ts postcss.config.mjs package.json pnpm-lock.yaml tsconfig.json; then
+            echo "deploy=false" >> $GITHUB_OUTPUT
+            echo "No deployable files changed — skipping E2E"
+          else
+            echo "deploy=true" >> $GITHUB_OUTPUT
+          fi
+
       - uses: pnpm/action-setup@v5
+        if: steps.vercel-check.outputs.deploy == 'true'
       - uses: actions/setup-node@v6
+        if: steps.vercel-check.outputs.deploy == 'true'
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - name: Cache Next.js build
-        uses: actions/cache@v5
+        if: steps.vercel-check.outputs.deploy == 'true'
+
+      - name: Wait for Vercel preview
+        if: steps.vercel-check.outputs.deploy == 'true'
+        uses: patrickedqvist/wait-for-vercel-preview@v1.3.2
+        id: vercel
         with:
-          path: .next/cache
-          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('next.config.ts') }}
-          restore-keys: |
-            nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
-            nextjs-${{ runner.os }}-
-      - run: pnpm run build
-      - name: Check bundle size
-        run: pnpm run size
+          token: ${{ secrets.VERCEL_DEPLOY_PAT }}
+          max_timeout: 300
+
       - name: Cache Playwright browsers
+        if: steps.vercel-check.outputs.deploy == 'true'
         uses: actions/cache@v5
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
       - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.vercel-check.outputs.deploy == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: pnpm exec playwright install --with-deps chromium
+
       - name: Install Playwright system deps (cached browsers)
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        if: steps.vercel-check.outputs.deploy == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium
+
       - name: Run Playwright tests
+        if: steps.vercel-check.outputs.deploy == 'true'
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ steps.vercel.outputs.url }}
         run: pnpm exec playwright test
+
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v7
