@@ -61,7 +61,10 @@ export default async function ToursPage({
   const featuredPick = !hasActiveFilters ? pickRandomFeaturedCard(featuredTours) : null
   const featuredHero = featuredPick ? mapTourToCard(featuredPick as SanityTour) : null
 
-  const { filtered, totalCount, filteredCount } = filterAndSortTours(allTours, sp)
+  const cardsForGrid = featuredHero
+    ? allTours.filter((c) => c.slug !== featuredHero.slug)
+    : allTours
+  const { filtered, totalCount, filteredCount } = filterAndSortTours(cardsForGrid, sp)
 
   const pageUrl = locale === "en" ? `${BASE_URL}/tours` : `${BASE_URL}/${locale}/tours`
 

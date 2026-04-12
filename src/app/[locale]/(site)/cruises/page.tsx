@@ -75,7 +75,10 @@ export default async function CruisesPage({
   const featuredPick = !hasActiveFilters ? pickRandomFeaturedCard(featuredCruises) : null
   const featuredHero = featuredPick ? mapCruiseToCard(featuredPick as SanityCruise) : null
 
-  const { filtered, totalCount, filteredCount } = filterAndSortCruises(cruiseCards, sp)
+  const cardsForGrid = featuredHero
+    ? cruiseCards.filter((c) => c.slug !== featuredHero.slug)
+    : cruiseCards
+  const { filtered, totalCount, filteredCount } = filterAndSortCruises(cardsForGrid, sp)
 
   const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`
   const collectionItems = cruises.map((c) => ({
