@@ -113,7 +113,10 @@
     "closeGallery": "ギャラリーを閉じる",
     "previousImage": "前の画像",
     "nextImage": "次の画像",
-    "goToImage": "{number}番目の画像へ"
+    "goToImage": "{number}番目の画像へ",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",

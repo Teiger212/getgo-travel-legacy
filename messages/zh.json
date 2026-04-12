@@ -113,7 +113,10 @@
     "closeGallery": "关闭图库",
     "previousImage": "上一张",
     "nextImage": "下一张",
-    "goToImage": "转到第 {number} 张"
+    "goToImage": "转到第 {number} 张",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",

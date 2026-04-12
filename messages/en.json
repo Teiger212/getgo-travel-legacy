@@ -113,7 +113,10 @@
     "closeGallery": "Close gallery",
     "previousImage": "Previous image",
     "nextImage": "Next image",
-    "goToImage": "Go to image {number}"
+    "goToImage": "Go to image {number}",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",

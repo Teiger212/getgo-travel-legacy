@@ -113,7 +113,10 @@
     "closeGallery": "갤러리 닫기",
     "previousImage": "이전 이미지",
     "nextImage": "다음 이미지",
-    "goToImage": "{number}번째 이미지로 이동"
+    "goToImage": "{number}번째 이미지로 이동",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "하롱베이 크루즈",

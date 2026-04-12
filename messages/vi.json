@@ -113,7 +113,10 @@
     "closeGallery": "Đóng bộ sưu tập",
     "previousImage": "Ảnh trước",
     "nextImage": "Ảnh tiếp theo",
-    "goToImage": "Đi đến ảnh {number}"
+    "goToImage": "Đi đến ảnh {number}",
+    "editorsPick": "Editor's Pick",
+    "viewThisCruise": "View this cruise",
+    "viewThisTour": "View this tour"
   },
   "cruises": {
     "pageTitle": "Du thuyền Vịnh Hạ Long",
