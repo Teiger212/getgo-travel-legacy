@@ -70,6 +70,7 @@ jobs:
     needs: [lint, typecheck, test]
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       deployments: read
     steps:
       - uses: actions/checkout@v6
