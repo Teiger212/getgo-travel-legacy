@@ -16,6 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 import { useFilterState } from "@/hooks/use-filter-state"
 import { Link } from "@/i18n/navigation"
 import { LOCALE_TO_BCP47 } from "@/lib/constants"
@@ -73,10 +74,10 @@ function BlogGridSkeleton() {
   return (
     <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
       {Array.from({ length: 6 }).map((_, i) => (
-        <div key={i} className="animate-pulse">
-          <div className="aspect-video bg-neutral-200 rounded-lg" />
-          <div className="mt-4 h-4 bg-neutral-200 rounded w-3/4" />
-          <div className="mt-2 h-3 bg-neutral-200 rounded w-1/2" />
+        <div key={i}>
+          <Skeleton className="aspect-video rounded-lg" />
+          <Skeleton className="mt-4 h-4 w-3/4" />
+          <Skeleton className="mt-2 h-3 w-1/2" />
         </div>
       ))}
     </div>

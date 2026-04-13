@@ -9,6 +9,7 @@ import { CtaSection } from "@/components/shared/cta-section"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { ProductCard, type ProductCardData } from "@/components/shared/product-card"
 import { SectionHeader } from "@/components/shared/section-header"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
@@ -87,9 +88,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
       <section className="mt-12">
         {/* Desktop: Interactive SVG map */}
         <div className="mt-8 hidden lg:block">
-          <Suspense
-            fallback={<div className="h-[600px] animate-pulse rounded-2xl bg-neutral-200" />}
-          >
+          <Suspense fallback={<Skeleton className="h-[600px] rounded-2xl" />}>
             <VietnamMap />
           </Suspense>
         </div>

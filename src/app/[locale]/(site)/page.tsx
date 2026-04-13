@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/hero/hero-section"
 import { HomeCta } from "@/components/home/home-cta"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
+import { Skeleton } from "@/components/ui/skeleton"
 import { getBrandName } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -113,8 +114,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         fallback={
           <section className="relative flex min-h-screen items-center justify-center bg-parchment -mt-16">
             <div className="text-center">
-              <div className="mx-auto h-12 w-48 animate-pulse rounded bg-neutral-200" />
-              <div className="mx-auto mt-4 h-6 w-64 animate-pulse rounded bg-neutral-200" />
+              <Skeleton className="mx-auto h-12 w-48" />
+              <Skeleton className="mx-auto mt-4 h-6 w-64" />
             </div>
           </section>
         }
