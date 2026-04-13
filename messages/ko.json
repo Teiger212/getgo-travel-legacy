@@ -511,7 +511,13 @@
       "empty": "아직 저장된 항목이 없습니다. 크루즈나 투어의 하트 아이콘을 탭하여 관심 목록을 시작하세요.",
       "removeLabel": "제거",
       "emailMe": "관심 목록 이메일로 받기",
-      "close": "닫기"
+      "close": "닫기",
+      "itemsCount": "{count, plural, other {#개 저장됨}}",
+      "clearAll": "모두 지우기",
+      "clearConfirmTitle": "관심 목록을 지우시겠습니까?",
+      "clearConfirmDescription": "저장된 {count}개 항목이 모두 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+      "clearConfirmAction": "모두 지우기",
+      "clearConfirmCancel": "취소"
     },
     "emailForm": {
       "heading": "관심 목록과 예약 전 확인 사항을 보내드립니다",

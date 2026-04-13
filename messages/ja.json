@@ -511,7 +511,13 @@
       "empty": "まだ保存されていません。クルーズやツアーのハートアイコンをタップしてリストを始めましょう。",
       "removeLabel": "削除",
       "emailMe": "リストをメールで送る",
-      "close": "閉じる"
+      "close": "閉じる",
+      "itemsCount": "{count, plural, other {#件保存済み}}",
+      "clearAll": "すべてクリア",
+      "clearConfirmTitle": "お気に入りリストをクリアしますか？",
+      "clearConfirmDescription": "保存済みの{count}件すべてを削除します。この操作は元に戻せません。",
+      "clearConfirmAction": "すべてクリア",
+      "clearConfirmCancel": "キャンセル"
     },
     "emailForm": {
       "heading": "お気に入りリストと予約前の確認事項をお送りします",

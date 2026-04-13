@@ -3,6 +3,17 @@
 import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -27,7 +38,7 @@ interface ShortlistDrawerProps {
 export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
   const t = useTranslations("shortlist.drawer")
   const locale = useLocale()
-  const { items, count, remove } = useShortlist()
+  const { items, count, remove, clear } = useShortlist()
   const [resolved, setResolved] = useState<ResolvedItem[]>([])
   const [loading, setLoading] = useState(false)
   const [showForm, setShowForm] = useState(false)
@@ -91,7 +102,35 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
           </div>
         ) : (
           <>
-            <div className="flex-1 overflow-y-auto px-4 pt-4">
+            <div className="flex items-center justify-between px-4 pt-4 text-xs text-muted-foreground">
+              <span>{t("itemsCount", { count })}</span>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <button type="button" className="cursor-pointer underline hover:text-destructive">
+                    {t("clearAll")}
+                  </button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>{t("clearConfirmTitle")}</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {t("clearConfirmDescription", { count })}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>{t("clearConfirmCancel")}</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={clear}
+                      className="bg-destructive text-white hover:bg-destructive/90"
+                    >
+                      {t("clearConfirmAction")}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-4 pt-3">
               {loading && resolved.length === 0 ? (
                 <ul className="space-y-4" aria-busy="true">
                   {items.map((i) => (

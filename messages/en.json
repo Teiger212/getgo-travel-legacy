@@ -510,7 +510,13 @@
       "empty": "Nothing saved yet. Tap the heart on any cruise or tour to start your shortlist.",
       "removeLabel": "Remove",
       "emailMe": "Email me my shortlist",
-      "close": "Close"
+      "close": "Close",
+      "itemsCount": "{count, plural, =1 {1 saved} other {# saved}}",
+      "clearAll": "Clear all",
+      "clearConfirmTitle": "Clear your shortlist?",
+      "clearConfirmDescription": "This will remove all {count} saved items. You can't undo this.",
+      "clearConfirmAction": "Clear all",
+      "clearConfirmCancel": "Cancel"
     },
     "emailForm": {
       "heading": "We'll send your shortlist + a few things to check before booking",

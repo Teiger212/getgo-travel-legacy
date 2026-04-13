@@ -511,7 +511,13 @@
       "empty": "暂无收藏。点击任意邮轮或旅游线路上的心形图标，开始您的收藏列表。",
       "removeLabel": "移除",
       "emailMe": "将收藏列表发送到邮箱",
-      "close": "关闭"
+      "close": "关闭",
+      "itemsCount": "{count, plural, other {已保存 #}}",
+      "clearAll": "清空列表",
+      "clearConfirmTitle": "清空您的收藏列表？",
+      "clearConfirmDescription": "这将移除全部 {count} 项已保存的内容。此操作无法撤销。",
+      "clearConfirmAction": "清空列表",
+      "clearConfirmCancel": "取消"
     },
     "emailForm": {
       "heading": "我们将发送您的收藏列表及预订前需注意的事项",
