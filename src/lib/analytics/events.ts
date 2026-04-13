@@ -17,6 +17,7 @@ export type LaunchAnalyticsEvent =
   | "contact_form_submit"
   | "contact_form_success"
   | "qualified_lead"
+  | "filter_applied"
 
 interface EventContext {
   locale: string
@@ -201,5 +202,35 @@ export function trackQualifiedLead(context: EventContext) {
     checkin: context.checkin,
     delivery_confirmed: true,
     ...buildAttributionParams(context.attribution),
+  })
+}
+
+interface FilterAppliedContext {
+  locale: string
+  pagePath: string
+  page: string
+  filterKey: string
+  filterValue: string
+  action: "add" | "remove" | "set"
+  attribution?: AttributionState
+}
+
+export function trackFilterApplied({
+  action,
+  attribution,
+  filterKey,
+  filterValue,
+  locale,
+  page,
+  pagePath,
+}: FilterAppliedContext) {
+  trackLaunchEvent("filter_applied", {
+    locale,
+    page_path: pagePath,
+    page,
+    filter_key: filterKey,
+    filter_value: filterValue,
+    filter_action: action,
+    ...buildAttributionParams(attribution),
   })
 }

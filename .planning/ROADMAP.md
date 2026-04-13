@@ -1,7 +1,7 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
-**Last updated:** 2026-04-12
+**Last updated:** 2026-04-13
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
 ---
@@ -18,7 +18,7 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 |---|-------|-------|--------|
 | 23 | Cruise + Cabin Type Booking | Booking flow, cabin selection, payments | Not Started |
 | 25 | 1/2 | In Progress|  |
-| 26 | Analytics & Tracking | GA events, Search Console, conversion tracking | Not Started |
+| 26 | 1/1 | Complete   | 2026-04-12 |
 | 27 | Email Collection | Newsletter sign-up, lead capture, nurture | Not Started |
 | 28 | Social Proof Patterns | "X travelers chose this", ratings near CTAs | Not Started |
 | 29 | Content Quality Audit & Cleanup | Markdown artifacts, LLM artifacts, bad copy | Not Started |
@@ -66,10 +66,14 @@ Plans:
 
 **Rationale:** Launch without analytics is flying blind. GA goals, conversion events, and Search Console must be wired before launch so Day 1 data is clean. Source: PMF-GTM §2.4 Phase A.
 
-**Status:** Not Started
+**Goal:** Close the three remaining analytics gaps before launch — (1) add tracking for explore map section/region clicks, blog CTA clicks, and filter usage on /cruises and /tours; (2) ship a public `robots.txt` that blocks internal routes and points to the sitemap; (3) document Google Search Console submission steps so the user can verify manually. Vercel Analytics is already enabled (2026-04-13).
 
-**Plans:**
-- 26-01: GA4 goal events (contact form submit, product page view, CTA click, inquiry intent signals); verify Google Search Console sitemap submission; set up basic conversion funnel tracking
+**Status:** Planning
+
+**Plans:** 1/1 plans complete
+
+Plans:
+- [x] 26-01-PLAN.md — Extend events library with `filter_applied`; wire tracking into vietnam-map + map-detail-view (explore_map, explore_region), blog-editorial-cta (blog_cta), cruise-filters + tour-filters (filter_applied); create public/robots.txt; document GSC submission steps in SUMMARY
 
 ---
 
@@ -121,4 +125,4 @@ Plans:
 
 ---
 
-*Roadmap created: 2026-03-22 | Trimmed: 2026-04-12 — archived completed phases 0–24 to STATE.md*
+*Roadmap created: 2026-03-22 | Trimmed: 2026-04-12 — archived completed phases 0–24 to STATE.md | Phase 26 plan finalized: 2026-04-13*
