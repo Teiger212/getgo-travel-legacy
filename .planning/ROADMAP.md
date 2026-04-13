@@ -20,7 +20,6 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 | 25 | 1/2 | In Progress|  |
 | 26 | 1/1 | Complete   | 2026-04-12 |
 | 27 | Email Collection | Newsletter sign-up, lead capture, nurture | Not Started |
-| 28 | Social Proof Patterns | "X travelers chose this", ratings near CTAs | Not Started |
 | 29 | Content Quality Audit & Cleanup | Markdown artifacts, LLM artifacts, bad copy | Not Started |
 
 **Next up:** Phase 25 — Decision Engine Completion
@@ -88,17 +87,6 @@ Plans:
 
 ---
 
-## Phase 28: Social Proof Patterns
-
-**Rationale:** Surfacing phrases like "Highest rated by 200+ travelers" or "Booked 15 times this month" near CTAs borrows other travelers' judgment and directly reduces decision friction and scam anxiety. Source: PMF-GTM §2.5.1 item 5-6.
-
-**Status:** Not Started
-
-**Plans:**
-- 28-01: Social proof component near product CTAs (review count + rating, booking frequency signals); wire into cruise/tour detail pages and product cards where data exists
-
----
-
 ## Phase 29: Content Quality Audit & Cleanup
 
 **Rationale:** LLM-generated product content is inconsistent and contains artifacts that damage credibility: markdown syntax in plain-text fields, irrelevant text in includes/excludes, hallucinated details, off-brand copy, duplicate/redundant information. A systematic audit pass across all cruises and tours is needed before launch. Source: founder observation post-import.
@@ -116,11 +104,11 @@ Plans:
 
 | Skill | When to invoke | Phases |
 |-------|----------------|--------|
-| `/impeccable:critique` | Before starting design changes — evaluate current state for highest-impact fixes. | 25, 28 |
-| `/impeccable:frontend-design` | When building new UI components that need high design quality. | 23, 25, 28 |
-| `/impeccable:polish` | After feature implementation — alignment, spacing, consistency. | 25, 28 |
-| `/impeccable:adapt` | After desktop UI — verify responsive behavior across breakpoints. | 23, 25, 28 |
-| `/impeccable:clarify` | When UX copy or microcopy needs improvement. | 25 (CTA copy), 28 (social proof framing) |
+| `/impeccable:critique` | Before starting design changes — evaluate current state for highest-impact fixes. | 25 |
+| `/impeccable:frontend-design` | When building new UI components that need high design quality. | 23, 25 |
+| `/impeccable:polish` | After feature implementation — alignment, spacing, consistency. | 25 |
+| `/impeccable:adapt` | After desktop UI — verify responsive behavior across breakpoints. | 23, 25 |
+| `/impeccable:clarify` | When UX copy or microcopy needs improvement. | 25 (CTA copy) |
 | `/impeccable:audit` | Comprehensive quality audit before milestone completion. | Before launch |
 
 ---
