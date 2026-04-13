@@ -23,7 +23,7 @@ export function ShortlistBadge({ className }: ShortlistBadgeProps) {
         onClick={() => setOpen(true)}
         aria-label={t("aria", { count })}
         className={cn(
-          "relative inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-emerald-bay",
+          "relative inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary hover:text-emerald-bay focus-visible:outline-2 focus-visible:outline-emerald-bay",
           className,
         )}
       >

@@ -125,7 +125,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                         <button
                           type="button"
                           onClick={() => remove(r._id)}
-                          className="mt-1 text-xs text-muted-foreground underline hover:text-foreground"
+                          className="mt-1 cursor-pointer text-xs text-muted-foreground underline hover:text-foreground"
                         >
                           {t("removeLabel")}
                         </button>

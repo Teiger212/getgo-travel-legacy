@@ -42,7 +42,7 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
         aria-pressed={saved}
         onClick={onClick}
         className={cn(
-          "absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full md:h-9 md:w-9",
+          "absolute right-3 top-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full md:h-9 md:w-9",
           "bg-white/90 shadow-md backdrop-blur-sm transition-transform",
           "hover:scale-105 focus-visible:outline-2 focus-visible:outline-emerald-bay",
           saved && "bg-emerald-bay text-white",
@@ -61,7 +61,7 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
       aria-pressed={saved}
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium md:px-3 md:py-2 md:text-xs",
+        "inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium md:px-3 md:py-2 md:text-xs",
         "border-emerald-bay text-emerald-bay hover:bg-emerald-bay/5",
         saved && "bg-emerald-bay text-white hover:bg-emerald-bay/90",
         className,
