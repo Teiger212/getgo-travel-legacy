@@ -12,6 +12,8 @@ const mocks = vi.hoisted(() => ({
   })),
   isSpamSubmission: vi.fn(),
   verifyEmail: vi.fn(),
+  resendSend: vi.fn(),
+  ResendCtor: vi.fn(),
 }))
 
 vi.mock("@emailcheck/email-validator-js", () => ({
@@ -24,7 +26,22 @@ vi.mock("@/lib/contact-inquiry", () => ({
   isSpamSubmission: mocks.isSpamSubmission,
 }))
 
+vi.mock("resend", () => ({
+  Resend: class MockResend {
+    emails = { send: mocks.resendSend }
+    constructor(apiKey: string) {
+      mocks.ResendCtor(apiKey)
+    }
+  },
+}))
+
 import { sendContactEmail } from "@/app/actions/contact"
+
+const VALID_INPUT = {
+  email: "traveler@example.com",
+  message: "We are planning a three day cruise and need family cabin recommendations.",
+  name: "Taylor Guest",
+} as const
 
 describe("sendContactEmail", () => {
   beforeEach(() => {
@@ -34,21 +51,14 @@ describe("sendContactEmail", () => {
     mocks.getInquiryRecipients.mockClear()
     mocks.isSpamSubmission.mockReset()
     mocks.verifyEmail.mockReset()
-
-    global.fetch = vi.fn(async () => ({
-      ok: true,
-      text: async () => "",
-    })) as unknown as typeof fetch
+    mocks.resendSend.mockReset()
+    mocks.ResendCtor.mockClear()
   })
 
   it("returns a non-delivered success for spam submissions and does not hit delivery", async () => {
     mocks.isSpamSubmission.mockReturnValue(true)
 
-    const result = await sendContactEmail({
-      email: "traveler@example.com",
-      message: "We are planning a three day cruise and need family cabin recommendations.",
-      name: "Taylor Guest",
-    })
+    const result = await sendContactEmail(VALID_INPUT)
 
     expect(result).toEqual({
       success: true,
@@ -56,20 +66,26 @@ describe("sendContactEmail", () => {
       ignoredAsSpam: true,
       qualifiedLead: false,
     })
-    expect(global.fetch).not.toHaveBeenCalled()
+    expect(mocks.resendSend).not.toHaveBeenCalled()
+  })
+
+  it("rejects disposable or invalid-MX email before delivery", async () => {
+    mocks.isSpamSubmission.mockReturnValue(false)
+    mocks.verifyEmail.mockResolvedValue({ validMx: false, isDisposable: false })
+
+    const result = await sendContactEmail(VALID_INPUT)
+
+    expect(result).toEqual({ success: false, error: "invalid_email" })
+    expect(mocks.resendSend).not.toHaveBeenCalled()
   })
 
   it("fires the delivered/qualified result only after successful transport", async () => {
     mocks.isSpamSubmission.mockReturnValue(false)
-    mocks.verifyEmail.mockResolvedValue({
-      isDisposable: false,
-      validMx: true,
-    })
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.resendSend.mockResolvedValue({ data: { id: "msg_123" }, error: null })
 
     const result = await sendContactEmail({
-      email: "traveler@example.com",
-      message: "We are planning a three day cruise and need family cabin recommendations.",
-      name: "Taylor Guest",
+      ...VALID_INPUT,
       product: "Heritage Line",
       type: "cruise",
     })
@@ -79,6 +95,48 @@ describe("sendContactEmail", () => {
       delivered: true,
       qualifiedLead: true,
     })
-    expect(global.fetch).toHaveBeenCalledTimes(1)
+    expect(mocks.resendSend).toHaveBeenCalledTimes(1)
+  })
+
+  it("retries transient 503 failures and succeeds on a later attempt", async () => {
+    mocks.isSpamSubmission.mockReturnValue(false)
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.resendSend
+      .mockResolvedValueOnce({ data: null, error: { statusCode: 503, message: "unavailable" } })
+      .mockResolvedValueOnce({ data: null, error: { statusCode: 503, message: "unavailable" } })
+      .mockResolvedValueOnce({ data: { id: "msg_ok" }, error: null })
+
+    const result = await sendContactEmail(VALID_INPUT)
+
+    expect(result).toEqual({
+      success: true,
+      delivered: true,
+      qualifiedLead: true,
+    })
+    expect(mocks.resendSend).toHaveBeenCalledTimes(3)
+  })
+
+  it("does not retry persistent 400 failures", async () => {
+    mocks.isSpamSubmission.mockReturnValue(false)
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.resendSend.mockResolvedValue({
+      data: null,
+      error: { statusCode: 400, message: "bad request" },
+    })
+
+    const result = await sendContactEmail(VALID_INPUT)
+
+    expect(result).toEqual({ success: false, error: "delivery_failed" })
+    expect(mocks.resendSend).toHaveBeenCalledTimes(1)
+  })
+
+  it("instantiates the Resend SDK with the env API key", async () => {
+    mocks.isSpamSubmission.mockReturnValue(false)
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.resendSend.mockResolvedValue({ data: { id: "msg_123" }, error: null })
+
+    await sendContactEmail(VALID_INPUT)
+
+    expect(mocks.ResendCtor).toHaveBeenCalledWith("test-resend-key")
   })
 })
