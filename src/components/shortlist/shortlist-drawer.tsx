@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -101,12 +102,12 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                   return (
                     <li key={r._id} className="flex gap-3">
                       {r.imageUrl && (
-                        // biome-ignore lint/performance/noImgElement: drawer preview from absolute Sanity URL
-                        <img
+                        <Image
                           src={r.imageUrl}
                           alt=""
+                          width={96}
+                          height={64}
                           className="h-16 w-24 flex-none rounded-lg bg-neutral-100 object-cover"
-                          loading="lazy"
                         />
                       )}
                       <div className="min-w-0 flex-1">
