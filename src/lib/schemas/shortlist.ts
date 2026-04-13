@@ -8,7 +8,7 @@ export const shortlistItemSchema = z.object({
 })
 
 export const shortlistStateSchema = z.object({
-  items: z.array(shortlistItemSchema).max(50),
+  items: z.array(shortlistItemSchema).max(30),
   locale: z.enum(["en", "vi", "zh", "ko", "ja"]),
   version: z.literal(1),
 })

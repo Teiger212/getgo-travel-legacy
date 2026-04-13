@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import type { ShortlistItem, ShortlistState } from "./storage"
 import {
   COOKIE_MAX_AGE,
   COOKIE_NAME,
+  clearShortlist,
   KEY,
   MAX_ITEMS,
-  clearShortlist,
   readShortlist,
   writeShortlist,
 } from "./storage"
-import type { ShortlistItem, ShortlistState } from "./storage"
 
 function clearCookies() {
   document.cookie.split(";").forEach((c) => {
@@ -68,9 +68,7 @@ describe("shortlist storage", () => {
 
     // Check Set-Cookie header attrs via document.cookie string — jsdom stores raw value
     // Verify cookie name present (value is URL-encoded JSON)
-    const cookieVal = document.cookie
-      .split(";")
-      .find((c) => c.trim().startsWith(`${COOKIE_NAME}=`))
+    const cookieVal = document.cookie.split(";").find((c) => c.trim().startsWith(`${COOKIE_NAME}=`))
     expect(cookieVal).toBeDefined()
   })
 
@@ -84,21 +82,21 @@ describe("shortlist storage", () => {
     expect(document.cookie).toContain(COOKIE_NAME)
   })
 
-  it("Test 5: writeShortlist clamps to MAX_ITEMS (50) most-recently-saved items", () => {
-    const items: ShortlistItem[] = Array.from({ length: 55 }, (_, i) => ({
+  it("Test 5: writeShortlist clamps to MAX_ITEMS (30) most-recently-saved items", () => {
+    const items: ShortlistItem[] = Array.from({ length: 35 }, (_, i) => ({
       id: `item-${i}`,
       slug: `slug-${i}`,
       productType: "cruise",
-      savedAt: i, // item 54 has highest savedAt
+      savedAt: i, // item 34 has highest savedAt
     }))
     const state: ShortlistState = { items, locale: "en", version: 1 }
     writeShortlist(state)
 
     const read = readShortlist()
     expect(read.items).toHaveLength(MAX_ITEMS)
-    // Should keep the 50 with highest savedAt (items 5-54)
+    // Should keep the 30 with highest savedAt (items 5-34)
     const ids = read.items.map((item) => item.id)
-    expect(ids).toContain("item-54")
+    expect(ids).toContain("item-34")
     expect(ids).toContain("item-5")
     expect(ids).not.toContain("item-4")
     expect(ids).not.toContain("item-0")
@@ -113,9 +111,7 @@ describe("shortlist storage", () => {
     expect(localStorage.getItem(KEY)).toBeNull()
     // Cookie should be cleared (Max-Age=0 removes it)
     // jsdom removes the cookie entry after Max-Age=0
-    const cookieVal = document.cookie
-      .split(";")
-      .find((c) => c.trim().startsWith(`${COOKIE_NAME}=`))
+    const cookieVal = document.cookie.split(";").find((c) => c.trim().startsWith(`${COOKIE_NAME}=`))
     expect(cookieVal).toBeUndefined()
   })
 
@@ -145,7 +141,7 @@ describe("shortlist constants", () => {
     expect(COOKIE_MAX_AGE).toBe(60 * 24 * 60 * 60)
   })
 
-  it("MAX_ITEMS is 50", () => {
-    expect(MAX_ITEMS).toBe(50)
+  it("MAX_ITEMS is 30", () => {
+    expect(MAX_ITEMS).toBe(30)
   })
 })

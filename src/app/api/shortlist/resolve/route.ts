@@ -4,9 +4,9 @@ import { urlFor } from "@/sanity/lib/image"
 
 // GET /api/shortlist/resolve?ids=id1,id2,...&lang=en
 // Returns lightweight product details for rendering the shortlist drawer.
-// Hard cap of 50 IDs. Only public product fields are returned.
+// Hard cap of 30 IDs (mirrors storage MAX_ITEMS). Only public product fields returned.
 
-const MAX_IDS = 50
+const MAX_IDS = 30
 
 const RESOLVE_QUERY = `*[_id in $ids]{
   _id,
