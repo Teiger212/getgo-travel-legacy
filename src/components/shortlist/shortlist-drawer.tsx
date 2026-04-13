@@ -15,7 +15,6 @@ interface ResolvedItem {
   name: string
   price?: number
   imageUrl?: string
-  lqip?: string
 }
 
 interface ShortlistDrawerProps {
@@ -107,15 +106,6 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                           src={r.imageUrl}
                           alt=""
                           className="h-16 w-24 flex-none rounded-lg bg-neutral-100 object-cover"
-                          style={
-                            r.lqip
-                              ? {
-                                  backgroundImage: `url(${r.lqip})`,
-                                  backgroundSize: "cover",
-                                  backgroundPosition: "center",
-                                }
-                              : undefined
-                          }
                           loading="lazy"
                         />
                       )}
