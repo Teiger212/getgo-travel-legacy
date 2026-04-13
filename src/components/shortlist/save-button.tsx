@@ -1,0 +1,76 @@
+"use client"
+
+import { Heart } from "lucide-react"
+import { useTranslations } from "next-intl"
+import type { MouseEvent } from "react"
+import { useShortlist } from "@/hooks/use-shortlist"
+import { cn } from "@/lib/utils"
+
+interface SaveButtonProps {
+  product: {
+    id: string
+    slug: string
+    productType: "cruise" | "tour"
+    name: string
+  }
+  surface: "card" | "detail"
+  className?: string
+}
+
+export function SaveButton({ product, surface, className }: SaveButtonProps) {
+  const t = useTranslations("shortlist.saveButton")
+  const { isSaved, toggleItem, hydrated } = useShortlist()
+  const saved = hydrated && isSaved(product.id)
+
+  const onClick = (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault()
+    e.stopPropagation()
+    toggleItem({
+      id: product.id,
+      slug: product.slug,
+      productType: product.productType,
+    })
+  }
+
+  const label = saved
+    ? t("ariaRemove", { name: product.name })
+    : t("aria", { name: product.name })
+
+  if (surface === "card") {
+    return (
+      <button
+        type="button"
+        aria-label={label}
+        aria-pressed={saved}
+        onClick={onClick}
+        className={cn(
+          "absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full",
+          "bg-white/90 shadow-md backdrop-blur-sm transition-transform",
+          "hover:scale-105 focus-visible:outline-2 focus-visible:outline-emerald-bay",
+          saved && "bg-emerald-bay text-white",
+          className,
+        )}
+      >
+        <Heart className="h-5 w-5" fill={saved ? "currentColor" : "none"} />
+      </button>
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={saved}
+      onClick={onClick}
+      className={cn(
+        "inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium",
+        "border-emerald-bay text-emerald-bay hover:bg-emerald-bay/5",
+        saved && "bg-emerald-bay text-white hover:bg-emerald-bay/90",
+        className,
+      )}
+    >
+      <Heart className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
+      {saved ? t("labelSaved") : t("labelSave")}
+    </button>
+  )
+}

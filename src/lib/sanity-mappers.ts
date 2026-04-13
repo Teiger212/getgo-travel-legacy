@@ -26,6 +26,8 @@ interface MapOptions {
 export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): ProductCardData {
   const { imageWidth = 800, imageHeight = 500 } = opts
   return {
+    id: cruise._id,
+    productType: "cruise",
     name: cruise.name,
     slug: cruise.slug,
     imageUrl:
@@ -57,6 +59,8 @@ export function mapTourToCard(
 ): ProductCardData & { highlights?: string[] } {
   const { imageWidth = 800, imageHeight = 500 } = opts
   return {
+    id: tour._id,
+    productType: "tour",
     name: tour.name,
     slug: tour.slug,
     imageUrl:
