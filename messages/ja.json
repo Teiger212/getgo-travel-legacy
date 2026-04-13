@@ -494,5 +494,64 @@
     "smallGroup": "少人数グループ",
     "authenticExperience": "本格体験",
     "ecoFriendly": "エコフレンドリー"
+  },
+  "shortlist": {
+    "saveButton": {
+      "aria": "{name}をお気に入りリストに保存",
+      "ariaRemove": "お気に入りリストから{name}を削除",
+      "labelSave": "保存",
+      "labelSaved": "保存済み"
+    },
+    "badge": {
+      "aria": "お気に入りリストを見る（{count}件保存済み）",
+      "label": "お気に入りリスト"
+    },
+    "drawer": {
+      "title": "お気に入りリスト",
+      "empty": "まだ保存されていません。クルーズやツアーのハートアイコンをタップしてリストを始めましょう。",
+      "removeLabel": "削除",
+      "emailMe": "リストをメールで送る",
+      "close": "閉じる"
+    },
+    "emailForm": {
+      "heading": "お気に入りリストと予約前の確認事項をお送りします",
+      "emailLabel": "メールアドレス",
+      "emailPlaceholder": "you@example.com",
+      "consent": "保存したリストとフォローアップメールの受信に同意します。いつでも配信停止できます。",
+      "privacyLink": "プライバシーポリシー",
+      "submit": "リストを送ってもらう",
+      "sending": "送信中\u2026",
+      "success": "受信トレイをご確認ください — リストが届きます。",
+      "errorGeneric": "エラーが発生しました。再試行するか、{email}までお問い合わせください。",
+      "errorInvalidEmail": "メールアドレスが正しくないようです。確認してからもう一度お試しください。"
+    },
+    "email1": {
+      "subjectCruise": "ハロン湾のお気に入りリスト — クルーズ{count}件保存済み",
+      "subjectTour": "ベトナムのお気に入りリスト — ツアー{count}件保存済み",
+      "subjectMixed": "ベトナム旅行のお気に入りリスト",
+      "preheader": "保存した内容と、予約前に確認すべきことをまとめました。",
+      "heading": "保存した内容はこちらです",
+      "tipsHeadingCruise": "ハロン湾クルーズを予約する前に確認したい3つのこと",
+      "tipsHeadingTour": "ベトナムツアーを予約する前に確認したい3つのこと",
+      "replyCta": "ご質問はこのメールに返信してください — チームの担当者が直接お答えします。",
+      "unsubscribe": "配信停止",
+      "viewDetails": "詳細を見る"
+    },
+    "email2": {
+      "subject": "まだベトナム旅行を考えていますか？",
+      "preheader": "率直に話し合いたい場合は、いつでもご連絡ください。",
+      "heading": "プレッシャーなし — ちょっとご確認です",
+      "body": "旅行者は通常、数週間かけて選択肢を絞り込みます。実際にこれらのクルーズに乗ったことがある人と選択肢を話し合いたい場合は、返信するだけでご連絡いただけます。",
+      "cta": "チームに相談する",
+      "unsubscribe": "配信停止"
+    },
+    "unsubscribe": {
+      "metadata": {
+        "title": "配信停止しました"
+      },
+      "heading": "配信停止しました",
+      "body": "これ以上ショートリストメールをお送りしません。いつでも引き続き閲覧・保存できます。",
+      "backHome": "ホームに戻る"
+    }
   }
 }
