@@ -19,7 +19,7 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 | 23 | Cruise + Cabin Type Booking | Booking flow, cabin selection, payments | Not Started |
 | 25 | Decision Engine Completion | 2/2 plans merged (PR #93, #94) | Complete (2026-04-12) |
 | 26 | Analytics & Tracking | 1/1 | Complete (2026-04-12) |
-| 27 | Shortlist Capture & Nurture | Save-your-shortlist + 2-email Resend sequence | Not Started |
+| 27 | Shortlist Capture & Nurture | 4 plans planned (2026-04-13) | Planning |
 | 29 | Content Quality Audit & Cleanup | Markdown artifacts, LLM artifacts, bad copy | Not Started |
 
 **Next up:** Phase 27 — Shortlist Capture & Nurture
@@ -86,16 +86,19 @@ Plans:
 
 **Scope:** "Save for later" button on cruise (and possibly tour) cards/detail pages. Client-side shortlist state, then email gate when user wants to save/send. Two-email sequence via Resend: (1) immediate side-by-side comparison + decision-aid copy in the local-friend voice; (2) 48hr "still deciding?" follow-up with team reply-to CTA for the consultation funnel. Reply-to a real address (not noreply@).
 
-**Status:** Not Started
+**Status:** Planning (4 plans ready)
 
-**Plans:**
-- 27-01: Save-button UI + client-side shortlist state + email gate; Resend transport setup; two-email template (immediate comparison + 48hr nurture); team reply-to wiring; consent/unsubscribe handling
+**Plans:** 4 plans across 3 waves
+- [ ] 27-01-PLAN.md — Foundation: Resend + React Email deps, sanityWriteClient, nurtureJob schema, shortlist storage (localStorage + 60-day cookie), zod schemas, i18n keys in all 5 locales (Wave 1, autonomous)
+- [ ] 27-02-PLAN.md — UI: useShortlist hook, SaveButton on ProductCard + detail pages, ShortlistBadge + ShortlistDrawer, ShortlistEmailForm with unchecked consent + honeypot (Wave 2, human-verify checkpoint)
+- [ ] 27-03-PLAN.md — Email transport: migrate contact.ts to Resend SDK, React Email components (comparison + nurture) in all 5 locales, sendShortlistEmailAction with retry/schedule/idempotency (Wave 2, autonomous)
+- [ ] 27-04-PLAN.md — Lifecycle + analytics: cancelNurture on click/contact/unsubscribe, GET+POST unsubscribe route (RFC 8058), 4 new GA4 events + lead_source attribution, DMARC verification checkpoint (Wave 3, human-verify checkpoint)
 
-**Open questions** (see `research/questions.md`):
-- Cruises only for v1, or cruises + tours?
-- Soft email gate (browse → save → email when ready) or hard gate (email upfront)?
-- 48hr follow-up trigger — always, or only if no booking/engagement?
-- GDPR / double opt-in for international list?
+**Open questions resolved** (originally in `research/questions.md`):
+- Cruises AND tours (D-01)
+- Soft email gate, triggered by explicit user action (D-05)
+- 48hr follow-up sends conditionally; cancelled on click / contact-form / unsubscribe (D-08)
+- Single unchecked consent checkbox satisfies GDPR + PDPA + PDPD (D-11)
 
 ---
 
