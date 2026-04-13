@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-stopped_at: Phase 27 Wave 2 paused — resume with --interactive
-last_updated: "2026-04-14T00:00:00.000Z"
+status: human_verification_required
+stopped_at: Phase 27 Plan 02 Tasks 1-3 complete; Task 4 awaits human walkthrough
+last_updated: "2026-04-14T00:35:00.000Z"
 progress:
   total_phases: 5
   completed_phases: 2
@@ -17,25 +17,28 @@ progress:
 
 **Project:** GetGo Travel v1
 **Last updated:** 2026-04-14
-**Session:** Phase 27 Wave 2 paused after 3 failed subagent attempts (2 timeouts + 1 prompt-too-long)
-**Stopped at:** Wave 2 paused at `b96b006` — resume with `/gsd-execute-phase 27 --interactive`
+**Session:** Phase 27 Plan 02 tasks 1-3 shipped via `--interactive`; now paused for human walkthrough (task 4)
+**Stopped at:** `b0d4017` — SUMMARY.md written; reviewer needs to sign off on dev-server walkthrough before plan 02 closes
 
 ---
 
 ## Current Position
 
 Phase: 27 (shortlist-capture-nurture) — EXECUTING
-Plan: 2 of 4 (Wave 2 in progress)
-Phase branch HEAD: `b96b006465a3277c85f72af3b59e4e02c7a2af47`
+Plan: 2 of 4 (Wave 2 — 3/4 tasks complete)
+Phase branch HEAD: `b0d4017`
 
-**Wave 2 partial state (plan 27-02):**
-- Done on branch: useShortlist hook + tests (`caa594a`), SaveButton on ProductCard + e2e scaffolds (`443cdba`), ShortlistDrawer failing tests (`4056393`)
-- Remaining: ShortlistDrawer impl, email form + tests, detail CTA, ShortlistBadge in header, `/api/shortlist/resolve` route, detail page edits, e2e flesh-out, SUMMARY.md
+**Wave 2 plan 27-02 state:**
+- Task 1 (useShortlist + SaveButton + ProductCard): complete — `caa594a`, `443cdba`
+- Task 2 (ShortlistDrawer + Badge + header + detail CTAs + resolve API): complete — `4056393`, `846df45`
+- Task 3 (ShortlistEmailForm + 8 behavior tests): complete — `7068aea`
+- Task 4 (human verification + SUMMARY): SUMMARY committed as `b0d4017`; human walkthrough still required
+- Tests: 41/41 green (shortlist hook 6 + save-button 5 + drawer 6 + email form 8 + storage 12 + i18n parity 4); `tsc --noEmit` clean
 
 **Wave 2 plan 27-03 (email transport):** not started — 0 commits
 
-**Resume command:** `/gsd-execute-phase 27 --interactive`
-Reason: subagent sessions can't fit the remaining plan payload; interactive inline execution bypasses stream-idle timeouts.
+**Resume command after human sign-off:** `/gsd-execute-phase 27 --interactive`
+  - Continue to plan 27-03 (email transport + React Email templates + server action) once the reviewer approves the dev-server walkthrough on a mobile viewport.
 
 Next up after phase 27: Phase 25 — Decision Engine Completion
 
