@@ -239,7 +239,7 @@ async function main(): Promise<void> {
   console.log(`Extracting ${remaining.length} remaining (${existingSlugs.size} already done)...\n`)
 
   if (remaining.length > 0 && !dryRun) {
-    const { chromium } = await import("playwright")
+    const { chromium } = await import("@playwright/test")
     const browser = await chromium.launch({ headless: true })
     const page = await browser.newPage()
 

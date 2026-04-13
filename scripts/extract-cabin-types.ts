@@ -222,7 +222,7 @@ async function main() {
 
   const ai = new GoogleGenAI({ apiKey })
 
-  const { chromium } = await import("playwright")
+  const { chromium } = await import("@playwright/test")
   const browser = await chromium.launch({ headless: true })
   const page = await browser.newPage()
 

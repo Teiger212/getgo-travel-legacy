@@ -24,7 +24,7 @@
  */
 import { readFileSync, writeFileSync } from "fs"
 import { resolve } from "path"
-import { chromium } from "playwright"
+import { chromium } from "@playwright/test"
 
 const outDir = resolve(__dirname, "output")
 const resultsPath = resolve(outDir, "rescrape-results.json")

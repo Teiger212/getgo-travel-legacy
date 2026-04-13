@@ -26,7 +26,7 @@ dotenv.config({ path: ".env.local" })
 
 import { existsSync, readFileSync, writeFileSync } from "fs"
 import { resolve } from "path"
-import { chromium } from "playwright"
+import { chromium } from "@playwright/test"
 import { createClient } from "next-sanity"
 
 const outDir = resolve(__dirname, "output")

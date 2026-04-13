@@ -381,7 +381,7 @@ async function stepExtract(): Promise<void> {
   }
 
   // Launch Playwright
-  const { chromium } = await import("playwright")
+  const { chromium } = await import("@playwright/test")
   const browser = await chromium.launch({ headless: true })
   const page = await browser.newPage()
 
