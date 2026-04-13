@@ -15,6 +15,7 @@ interface ResolvedItem {
   name: string
   price?: number
   imageUrl?: string
+  lqip?: string
 }
 
 interface ShortlistDrawerProps {
@@ -27,22 +28,31 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
   const locale = useLocale()
   const { items, count, remove } = useShortlist()
   const [resolved, setResolved] = useState<ResolvedItem[]>([])
+  const [loading, setLoading] = useState(false)
   const [showForm, setShowForm] = useState(false)
 
   useEffect(() => {
     if (!open || items.length === 0) {
       setResolved([])
+      setLoading(false)
       return
     }
     const ids = items.map((i) => i.id).join(",")
     let cancelled = false
+    setLoading(true)
     fetch(`/api/shortlist/resolve?ids=${ids}&lang=${locale}`)
       .then((r) => (r.ok ? r.json() : { items: [] }))
       .then((data: { items: ResolvedItem[] }) => {
-        if (!cancelled) setResolved(data.items ?? [])
+        if (!cancelled) {
+          setResolved(data.items ?? [])
+          setLoading(false)
+        }
       })
       .catch(() => {
-        if (!cancelled) setResolved([])
+        if (!cancelled) {
+          setResolved([])
+          setLoading(false)
+        }
       })
     return () => {
       cancelled = true
@@ -71,6 +81,19 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                 onOpenChange(false)
               }}
             />
+          ) : loading && resolved.length === 0 ? (
+            <ul className="mt-4 space-y-4" aria-busy="true">
+              {items.map((i) => (
+                <li key={i.id} className="flex gap-3">
+                  <div className="h-16 w-24 flex-none animate-pulse rounded-lg bg-neutral-200" />
+                  <div className="min-w-0 flex-1 space-y-2 py-1">
+                    <div className="h-4 w-3/4 animate-pulse rounded bg-neutral-200" />
+                    <div className="h-3 w-1/3 animate-pulse rounded bg-neutral-200" />
+                    <div className="h-3 w-16 animate-pulse rounded bg-neutral-100" />
+                  </div>
+                </li>
+              ))}
+            </ul>
           ) : (
             <>
               <ul className="mt-4 space-y-4">
@@ -83,7 +106,16 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                         <img
                           src={r.imageUrl}
                           alt=""
-                          className="h-16 w-24 flex-none rounded-lg object-cover"
+                          className="h-16 w-24 flex-none rounded-lg bg-neutral-100 object-cover"
+                          style={
+                            r.lqip
+                              ? {
+                                  backgroundImage: `url(${r.lqip})`,
+                                  backgroundSize: "cover",
+                                  backgroundPosition: "center",
+                                }
+                              : undefined
+                          }
                           loading="lazy"
                         />
                       )}
