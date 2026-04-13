@@ -21,8 +21,10 @@ test.describe("Cruise Filters", () => {
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    // Desktop sidebar (hidden lg:block) has accordion sections with checkboxes
+    // Desktop sidebar (hidden lg:block) has accordion sections with checkboxes.
+    // Sections are collapsed by default — expand before asserting checkbox.
     const sidebar = page.locator(".hidden.lg\\:block")
+    await sidebar.getByRole("button", { name: "Location" }).click()
     const halongCheckbox = sidebar.locator("#location-halong").first()
     await expect(halongCheckbox).toBeVisible()
     await halongCheckbox.click()
@@ -38,6 +40,7 @@ test.describe("Cruise Filters", () => {
     await expect(cards.first()).toBeVisible()
 
     const sidebar = page.locator(".hidden.lg\\:block")
+    await sidebar.getByRole("button", { name: "Rating" }).click()
     const ratingCheckbox = sidebar.locator("#rating-4plus").first()
     await expect(ratingCheckbox).toBeVisible()
     await ratingCheckbox.click()

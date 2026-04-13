@@ -87,8 +87,10 @@ test.describe("Cruise Filters", () => {
     const initialCount = await cards.count()
     expect(initialCount).toBeGreaterThan(0)
 
-    // Desktop sidebar (hidden lg:block) has checkbox filters
+    // Desktop sidebar (hidden lg:block) has checkbox filters.
+    // Sections are collapsed by default — expand before asserting checkbox.
     const sidebar = page.locator(".hidden.lg\\:block")
+    await sidebar.getByRole("button", { name: "Duration" }).click()
     const overnightCheckbox = sidebar.locator("#duration-overnight").first()
     await expect(overnightCheckbox).toBeVisible()
     await overnightCheckbox.click()
