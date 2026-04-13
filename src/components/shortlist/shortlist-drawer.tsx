@@ -67,7 +67,11 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
+      <SheetContent
+        side="right"
+        className="flex w-full flex-col sm:max-w-md"
+        onOpenAutoFocus={(e) => e.preventDefault()}
+      >
         <SheetHeader>
           <SheetTitle>{t("title")}</SheetTitle>
         </SheetHeader>
@@ -142,7 +146,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
               )}
             </div>
 
-            <div className="shrink-0 border-t px-4 py-4">
+            <div className="shrink-0 px-4 py-4">
               <Button
                 type="button"
                 onClick={() => setShowForm(true)}
