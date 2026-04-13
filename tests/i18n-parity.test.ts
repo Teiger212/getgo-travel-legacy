@@ -11,7 +11,13 @@ function collectKeys(obj: Dict, prefix = ""): string[] {
   const keys: string[] = []
   for (const [k, v] of Object.entries(obj)) {
     const next = prefix ? `${prefix}.${k}` : k
-    if (v && typeof v === "object" && !Array.isArray(v)) {
+    if (Array.isArray(v)) {
+      // Walk arrays with indexed paths so length drift (e.g. tipsCruise[3] in en but not vi)
+      // is caught by the same key-set equality check as object drift.
+      for (let i = 0; i < v.length; i++) {
+        keys.push(`${next}.${i}`)
+      }
+    } else if (v && typeof v === "object") {
       keys.push(...collectKeys(v as Dict, next))
     } else {
       keys.push(next)

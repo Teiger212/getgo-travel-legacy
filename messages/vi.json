@@ -538,6 +538,16 @@
       "heading": "Đây là những gì bạn đã lưu",
       "tipsHeadingCruise": "3 điều cần kiểm tra trước khi đặt du thuyền Vịnh Hạ Long",
       "tipsHeadingTour": "3 điều cần kiểm tra trước khi đặt tour Việt Nam",
+      "tipsCruise": [
+        "Kiểm tra xem hành trình có bao gồm chèo kayak hoặc dừng ở bãi biển không — những trải nghiệm tuyệt nhất ở Vịnh Hạ Long diễn ra bên ngoài tàu chính.",
+        "Xác nhận vị trí cabin — tầng thấp êm hơn nhưng tầng cao có tầm nhìn đẹp hơn.",
+        "Hỏi xem có bao gồm đưa đón từ Hà Nội không — đây là quãng đường 3 tiếng mỗi chiều."
+      ],
+      "tipsTour": [
+        "Xác nhận phí vào cửa có được bao gồm không — mức này chênh lệch rất nhiều và cộng dồn lại khá lớn.",
+        "Hỏi về quy mô nhóm — tour nhóm nhỏ (≤12) là trải nghiệm khác hẳn so với tour xe buýt.",
+        "Kiểm tra nhịp độ — 'thoải mái' với bên này có thể là 12 giờ trên đường với bên khác."
+      ],
       "replyCta": "Câu hỏi? Chỉ cần trả lời email này — một thành viên thực sự trong nhóm của chúng tôi sẽ liên lạc.",
       "unsubscribe": "Hủy đăng ký",
       "viewDetails": "Xem chi tiết"

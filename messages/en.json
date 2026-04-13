@@ -538,6 +538,16 @@
       "heading": "Here's what you saved",
       "tipsHeadingCruise": "3 things we'd check before booking a Ha Long Bay cruise",
       "tipsHeadingTour": "3 things we'd check before booking a Vietnam tour",
+      "tipsCruise": [
+        "Check if the itinerary includes kayaking or a beach stop — Ha Long Bay's best experiences happen off the main boat.",
+        "Confirm cabin location — lower decks are steadier but higher decks have the views.",
+        "Ask whether transfers from Hanoi are included — it's a 3-hour drive each way."
+      ],
+      "tipsTour": [
+        "Confirm whether entrance fees are included — this varies widely and adds up.",
+        "Ask about group size — small-group tours (≤12) are a different experience than bus tours.",
+        "Check the pace — 'comfortable' for one operator can mean 12 hours on the road."
+      ],
       "replyCta": "Questions? Just reply to this email — a real person on our team will get back to you.",
       "unsubscribe": "Unsubscribe",
       "viewDetails": "View details"
