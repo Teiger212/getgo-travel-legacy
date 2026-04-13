@@ -1,5 +1,6 @@
 import Image from "next/image"
 import type { ProductCardData } from "@/components/shared/product-card"
+import { SaveButton } from "@/components/shortlist/save-button"
 import { Link } from "@/i18n/navigation"
 
 interface FeaturedHeroCardProps {
@@ -41,6 +42,17 @@ export function FeaturedHeroCard({
             sizes="(max-width: 768px) 100vw, 40vw"
             {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
           />
+          {item.id && item.productType && (
+            <SaveButton
+              product={{
+                id: item.id,
+                slug: item.slug,
+                productType: item.productType,
+                name: item.name,
+              }}
+              surface="card"
+            />
+          )}
         </div>
 
         {/* Content */}

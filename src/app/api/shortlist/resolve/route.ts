@@ -13,6 +13,7 @@ const RESOLVE_QUERY = `*[_id in $ids]{
   _type,
   "slug": slug.current,
   mainImage,
+  "lqip": mainImage.asset->metadata.lqip,
   price,
   ...select(
     _type == "cruise" => {
@@ -38,6 +39,7 @@ type ResolveHit = {
   _type: string
   slug?: string
   mainImage?: Parameters<typeof urlFor>[0]
+  lqip?: string
   price?: number
   name?: string
 }
@@ -71,6 +73,7 @@ export async function GET(req: NextRequest) {
     imageUrl: hit.mainImage
       ? urlFor(hit.mainImage).width(160).height(120).auto("format").quality(80).url()
       : undefined,
+    lqip: hit.lqip,
   }))
 
   return NextResponse.json({ items })

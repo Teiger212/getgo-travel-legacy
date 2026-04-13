@@ -28,6 +28,7 @@ interface ResolvedItem {
   name: string
   price?: number
   imageUrl?: string
+  lqip?: string
 }
 
 interface ShortlistDrawerProps {
@@ -157,6 +158,9 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                             width={96}
                             height={64}
                             className="h-16 w-24 flex-none rounded-lg bg-neutral-200 object-cover"
+                            {...(r.lqip
+                              ? { placeholder: "blur" as const, blurDataURL: r.lqip }
+                              : {})}
                           />
                         )}
                         <div className="min-w-0 flex-1">
