@@ -16,6 +16,7 @@ import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-la
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
+import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -252,6 +253,15 @@ export default async function CruiseDetailPage({
                 label: tc(`bestFor_${tag}`),
               }))}
             />
+
+            <div className="mt-6">
+              <DetailSaveCta
+                id={cruise._id}
+                slug={cruise.slug}
+                productType="cruise"
+                name={cruise.name}
+              />
+            </div>
 
             <Separator className="my-8" />
 

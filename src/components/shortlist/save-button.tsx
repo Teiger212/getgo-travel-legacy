@@ -32,9 +32,7 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
     })
   }
 
-  const label = saved
-    ? t("ariaRemove", { name: product.name })
-    : t("aria", { name: product.name })
+  const label = saved ? t("ariaRemove", { name: product.name }) : t("aria", { name: product.name })
 
   if (surface === "card") {
     return (
