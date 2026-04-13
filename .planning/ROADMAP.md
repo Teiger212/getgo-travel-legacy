@@ -19,7 +19,7 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 | 23 | Cruise + Cabin Type Booking | Booking flow, cabin selection, payments | Not Started |
 | 25 | Decision Engine Completion | 2/2 plans merged (PR #93, #94) | Complete (2026-04-12) |
 | 26 | Analytics & Tracking | 1/1 | Complete (2026-04-12) |
-| 27 | Shortlist Capture & Nurture | 4 plans planned (2026-04-13) | Planning |
+| 27 | 1/4 | In Progress|  |
 | 29 | Content Quality Audit & Cleanup | Markdown artifacts, LLM artifacts, bad copy | Not Started |
 
 **Next up:** Phase 27 — Shortlist Capture & Nurture
@@ -88,8 +88,8 @@ Plans:
 
 **Status:** Planning (4 plans ready)
 
-**Plans:** 4 plans across 3 waves
-- [ ] 27-01-PLAN.md — Foundation: Resend + React Email deps, sanityWriteClient, nurtureJob schema, shortlist storage (localStorage + 60-day cookie), zod schemas, i18n keys in all 5 locales (Wave 1, autonomous)
+**Plans:** 1/4 plans executed
+- [x] 27-01-PLAN.md — Foundation: Resend + React Email deps, sanityWriteClient, nurtureJob schema, shortlist storage (localStorage + 60-day cookie), zod schemas, i18n keys in all 5 locales (Wave 1, autonomous)
 - [ ] 27-02-PLAN.md — UI: useShortlist hook, SaveButton on ProductCard + detail pages, ShortlistBadge + ShortlistDrawer, ShortlistEmailForm with unchecked consent + honeypot (Wave 2, human-verify checkpoint)
 - [ ] 27-03-PLAN.md — Email transport: migrate contact.ts to Resend SDK, React Email components (comparison + nurture) in all 5 locales, sendShortlistEmailAction with retry/schedule/idempotency (Wave 2, autonomous)
 - [ ] 27-04-PLAN.md — Lifecycle + analytics: cancelNurture on click/contact/unsubscribe, GET+POST unsubscribe route (RFC 8058), 4 new GA4 events + lead_source attribution, DMARC verification checkpoint (Wave 3, human-verify checkpoint)
