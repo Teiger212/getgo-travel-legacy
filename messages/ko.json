@@ -494,5 +494,64 @@
     "smallGroup": "소규모 그룹",
     "authenticExperience": "정통 체험",
     "ecoFriendly": "친환경"
+  },
+  "shortlist": {
+    "saveButton": {
+      "aria": "{name}을(를) 관심 목록에 저장",
+      "ariaRemove": "관심 목록에서 {name} 제거",
+      "labelSave": "저장",
+      "labelSaved": "저장됨"
+    },
+    "badge": {
+      "aria": "관심 목록 보기 ({count}개 저장됨)",
+      "label": "관심 목록"
+    },
+    "drawer": {
+      "title": "내 관심 목록",
+      "empty": "아직 저장된 항목이 없습니다. 크루즈나 투어의 하트 아이콘을 탭하여 관심 목록을 시작하세요.",
+      "removeLabel": "제거",
+      "emailMe": "관심 목록 이메일로 받기",
+      "close": "닫기"
+    },
+    "emailForm": {
+      "heading": "관심 목록과 예약 전 확인 사항을 보내드립니다",
+      "emailLabel": "이메일 주소",
+      "emailPlaceholder": "you@example.com",
+      "consent": "저장한 목록과 후속 이메일 수신에 동의합니다. 언제든 구독 해지할 수 있습니다.",
+      "privacyLink": "개인정보 처리방침",
+      "submit": "관심 목록 받기",
+      "sending": "전송 중\u2026",
+      "success": "받은 편지함을 확인하세요 — 관심 목록이 전송되었습니다.",
+      "errorGeneric": "오류가 발생했습니다. 다시 시도하거나 {email}로 문의해 주세요.",
+      "errorInvalidEmail": "이메일 주소가 올바르지 않습니다. 다시 확인해 주세요."
+    },
+    "email1": {
+      "subjectCruise": "하롱베이 관심 목록 — 크루즈 {count}개 저장됨",
+      "subjectTour": "베트남 관심 목록 — 투어 {count}개 저장됨",
+      "subjectMixed": "베트남 여행 관심 목록",
+      "preheader": "저장하신 항목과 예약 전 확인할 사항들입니다.",
+      "heading": "저장하신 항목입니다",
+      "tipsHeadingCruise": "하롱베이 크루즈 예약 전 확인할 3가지",
+      "tipsHeadingTour": "베트남 투어 예약 전 확인할 3가지",
+      "replyCta": "질문이 있으신가요? 이 이메일에 회신해 주세요 — 팀의 실제 담당자가 답변드립니다.",
+      "unsubscribe": "구독 해지",
+      "viewDetails": "자세히 보기"
+    },
+    "email2": {
+      "subject": "베트남 여행 아직 고민 중이신가요?",
+      "preheader": "편하게 이야기 나누고 싶으시면 저희가 여기 있습니다.",
+      "heading": "부담 없이 — 그냥 확인차 연락드립니다",
+      "body": "여행자들은 보통 몇 주에 걸쳐 선택을 좁혀나갑니다. 실제로 이 크루즈를 경험한 사람과 옵션을 이야기해보고 싶으시다면, 언제든 회신해 주세요.",
+      "cta": "팀에 문의하기",
+      "unsubscribe": "구독 해지"
+    },
+    "unsubscribe": {
+      "metadata": {
+        "title": "구독 해지됨"
+      },
+      "heading": "구독이 해지되었습니다",
+      "body": "더 이상 관심 목록 이메일을 보내드리지 않습니다. 언제든지 계속 탐색하고 저장할 수 있습니다.",
+      "backHome": "홈으로 돌아가기"
+    }
   }
 }
