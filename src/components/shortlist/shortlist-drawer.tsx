@@ -67,85 +67,93 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
+      <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
         <SheetHeader>
           <SheetTitle>{t("title")}</SheetTitle>
         </SheetHeader>
 
-        <div className="px-4 pb-6">
-          {count === 0 ? (
+        {count === 0 ? (
+          <div className="flex-1 px-4 pb-6">
             <p className="mt-8 text-sm text-muted-foreground">{t("empty")}</p>
-          ) : showForm ? (
+          </div>
+        ) : showForm ? (
+          <div className="flex-1 overflow-y-auto px-4 pb-6">
             <ShortlistEmailForm
               onSuccess={() => {
                 setShowForm(false)
                 onOpenChange(false)
               }}
             />
-          ) : loading && resolved.length === 0 ? (
-            <ul className="mt-4 space-y-4" aria-busy="true">
-              {items.map((i) => (
-                <li key={i.id} className="flex gap-3">
-                  <Skeleton className="h-16 w-24 flex-none rounded-lg" />
-                  <div className="min-w-0 flex-1 space-y-2 py-1">
-                    <Skeleton className="h-4 w-3/4" />
-                    <Skeleton className="h-3 w-1/3" />
-                    <Skeleton className="h-3 w-16" />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <>
-              <ul className="mt-4 space-y-4">
-                {resolved.map((r) => {
-                  const detailHref = `/${r._type === "cruise" ? "cruises" : "tours"}/${r.slug.current}`
-                  return (
-                    <li key={r._id} className="flex gap-3">
-                      {r.imageUrl && (
-                        <Image
-                          src={r.imageUrl}
-                          alt=""
-                          width={96}
-                          height={64}
-                          className="h-16 w-24 flex-none rounded-lg bg-neutral-200 object-cover"
-                        />
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <Link
-                          href={detailHref}
-                          onClick={() => onOpenChange(false)}
-                          className="block truncate font-medium text-foreground hover:text-emerald-bay"
-                        >
-                          {r.name}
-                        </Link>
-                        {typeof r.price === "number" && (
-                          <p className="text-xs text-muted-foreground">${r.price}</p>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => remove(r._id)}
-                          className="mt-1 cursor-pointer text-xs text-muted-foreground underline hover:text-foreground"
-                        >
-                          {t("removeLabel")}
-                        </button>
+          </div>
+        ) : (
+          <>
+            <div className="flex-1 overflow-y-auto px-4 pt-4">
+              {loading && resolved.length === 0 ? (
+                <ul className="space-y-4" aria-busy="true">
+                  {items.map((i) => (
+                    <li key={i.id} className="flex gap-3">
+                      <Skeleton className="h-16 w-24 flex-none rounded-lg" />
+                      <div className="min-w-0 flex-1 space-y-2 py-1">
+                        <Skeleton className="h-4 w-3/4" />
+                        <Skeleton className="h-3 w-1/3" />
+                        <Skeleton className="h-3 w-16" />
                       </div>
                     </li>
-                  )
-                })}
-              </ul>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="space-y-4">
+                  {resolved.map((r) => {
+                    const detailHref = `/${r._type === "cruise" ? "cruises" : "tours"}/${r.slug.current}`
+                    return (
+                      <li key={r._id} className="flex gap-3">
+                        {r.imageUrl && (
+                          <Image
+                            src={r.imageUrl}
+                            alt=""
+                            width={96}
+                            height={64}
+                            className="h-16 w-24 flex-none rounded-lg bg-neutral-200 object-cover"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <Link
+                            href={detailHref}
+                            onClick={() => onOpenChange(false)}
+                            className="block truncate font-medium text-foreground hover:text-emerald-bay"
+                          >
+                            {r.name}
+                          </Link>
+                          {typeof r.price === "number" && (
+                            <p className="text-xs text-muted-foreground">${r.price}</p>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => remove(r._id)}
+                            className="mt-1 cursor-pointer text-xs text-muted-foreground underline hover:text-foreground"
+                          >
+                            {t("removeLabel")}
+                          </button>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </div>
 
+            <div className="shrink-0 border-t px-4 py-4">
               <Button
                 type="button"
                 onClick={() => setShowForm(true)}
                 disabled={count === 0}
-                className="mt-6 w-full"
+                className="w-full"
               >
                 {t("emailMe")}
               </Button>
-            </>
-          )}
-        </div>
+            </div>
+          </>
+        )}
       </SheetContent>
     </Sheet>
   )
