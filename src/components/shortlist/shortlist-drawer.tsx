@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Skeleton } from "@/components/ui/skeleton"
 import { useShortlist } from "@/hooks/use-shortlist"
 import { Link } from "@/i18n/navigation"
 import { ShortlistEmailForm } from "./shortlist-email-form"
@@ -85,11 +86,11 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
             <ul className="mt-4 space-y-4" aria-busy="true">
               {items.map((i) => (
                 <li key={i.id} className="flex gap-3">
-                  <div className="h-16 w-24 flex-none animate-pulse rounded-lg bg-neutral-200" />
+                  <Skeleton className="h-16 w-24 flex-none rounded-lg" />
                   <div className="min-w-0 flex-1 space-y-2 py-1">
-                    <div className="h-4 w-3/4 animate-pulse rounded bg-neutral-200" />
-                    <div className="h-3 w-1/3 animate-pulse rounded bg-neutral-200" />
-                    <div className="h-3 w-16 animate-pulse rounded bg-neutral-100" />
+                    <Skeleton className="h-4 w-3/4" />
+                    <Skeleton className="h-3 w-1/3" />
+                    <Skeleton className="h-3 w-16" />
                   </div>
                 </li>
               ))}
@@ -107,7 +108,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                           alt=""
                           width={96}
                           height={64}
-                          className="h-16 w-24 flex-none rounded-lg bg-neutral-100 object-cover"
+                          className="h-16 w-24 flex-none rounded-lg bg-neutral-200 object-cover"
                         />
                       )}
                       <div className="min-w-0 flex-1">
