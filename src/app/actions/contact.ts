@@ -4,6 +4,7 @@ import { verifyEmail } from "@emailcheck/email-validator-js"
 import { Resend } from "resend"
 import { buildInquiryEmail, getInquiryRecipients, isSpamSubmission } from "@/lib/contact-inquiry"
 import { contactSchema } from "@/lib/schemas/contact"
+import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
 
 const TRANSIENT_RETRY_STATUSES = new Set([408, 409, 425, 429, 500, 502, 503, 504])
 const MAX_ATTEMPTS = 3
@@ -100,6 +101,15 @@ export async function sendContactEmail(data: unknown) {
   if (!delivery.ok) {
     return { success: false as const, error: "delivery_failed" } satisfies ContactSubmissionResult
   }
+
+  // Fire-and-forget: a successful inquiry means the user is already in the
+  // funnel, so any pending shortlist nurture Email 2 for this address is
+  // redundant. Not awaited — we never want Sanity/Resend latency to hold up
+  // the form response.
+  cancelNurtureByEmail(parsed.data.email.trim(), "contact_form").catch(() => {
+    // Non-blocking: runtime logs the failure. A stuck cancel doesn't fail
+    // the user's contact submission.
+  })
 
   return {
     success: true as const,

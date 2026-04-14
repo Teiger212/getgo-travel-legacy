@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   verifyEmail: vi.fn(),
   resendSend: vi.fn(),
   ResendCtor: vi.fn(),
+  cancelNurtureByEmail: vi.fn(),
 }))
 
 vi.mock("@emailcheck/email-validator-js", () => ({
@@ -35,6 +36,10 @@ vi.mock("resend", () => ({
   },
 }))
 
+vi.mock("@/lib/shortlist/email-skip-check", () => ({
+  cancelNurtureByEmail: mocks.cancelNurtureByEmail,
+}))
+
 import { sendContactEmail } from "@/app/actions/contact"
 
 const VALID_INPUT = {
@@ -53,6 +58,8 @@ describe("sendContactEmail", () => {
     mocks.verifyEmail.mockReset()
     mocks.resendSend.mockReset()
     mocks.ResendCtor.mockClear()
+    mocks.cancelNurtureByEmail.mockReset()
+    mocks.cancelNurtureByEmail.mockResolvedValue({ cancelled: 0 })
   })
 
   it("returns a non-delivered success for spam submissions and does not hit delivery", async () => {
@@ -138,5 +145,47 @@ describe("sendContactEmail", () => {
     await sendContactEmail(VALID_INPUT)
 
     expect(mocks.ResendCtor).toHaveBeenCalledWith("test-resend-key")
+  })
+
+  it("fires cancelNurtureByEmail after successful delivery (fire-and-forget)", async () => {
+    mocks.isSpamSubmission.mockReturnValue(false)
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.resendSend.mockResolvedValue({ data: { id: "msg_123" }, error: null })
+
+    await sendContactEmail(VALID_INPUT)
+
+    expect(mocks.cancelNurtureByEmail).toHaveBeenCalledWith("traveler@example.com", "contact_form")
+  })
+
+  it("does not call cancelNurtureByEmail on delivery failure", async () => {
+    mocks.isSpamSubmission.mockReturnValue(false)
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.resendSend.mockResolvedValue({
+      data: null,
+      error: { statusCode: 400, message: "bad request" },
+    })
+
+    await sendContactEmail(VALID_INPUT)
+
+    expect(mocks.cancelNurtureByEmail).not.toHaveBeenCalled()
+  })
+
+  it("does not call cancelNurtureByEmail for spam submissions", async () => {
+    mocks.isSpamSubmission.mockReturnValue(true)
+
+    await sendContactEmail(VALID_INPUT)
+
+    expect(mocks.cancelNurtureByEmail).not.toHaveBeenCalled()
+  })
+
+  it("swallows cancelNurtureByEmail failures (never fails the contact response)", async () => {
+    mocks.isSpamSubmission.mockReturnValue(false)
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
+    mocks.resendSend.mockResolvedValue({ data: { id: "msg_123" }, error: null })
+    mocks.cancelNurtureByEmail.mockRejectedValueOnce(new Error("sanity down"))
+
+    const result = await sendContactEmail(VALID_INPUT)
+
+    expect(result).toEqual({ success: true, delivered: true, qualifiedLead: true })
   })
 })
