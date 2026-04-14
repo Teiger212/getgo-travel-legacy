@@ -58,6 +58,11 @@ vi.mock("@/i18n/navigation", () => ({
       {children}
     </a>
   ),
+  usePathname: () => "/",
+}))
+
+vi.mock("@/lib/analytics/events", () => ({
+  trackShortlistCapture: vi.fn(),
 }))
 
 import { KEY } from "@/lib/shortlist/storage"
