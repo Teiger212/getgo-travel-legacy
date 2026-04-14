@@ -1,9 +1,11 @@
 "use client"
 
 import { Heart } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import type { MouseEvent } from "react"
 import { useShortlist } from "@/hooks/use-shortlist"
+import { usePathname } from "@/i18n/navigation"
+import { trackShortlistSave } from "@/lib/analytics/events"
 import { cn } from "@/lib/utils"
 
 interface SaveButtonProps {
@@ -19,6 +21,8 @@ interface SaveButtonProps {
 
 export function SaveButton({ product, surface, className }: SaveButtonProps) {
   const t = useTranslations("shortlist.saveButton")
+  const locale = useLocale()
+  const pagePath = usePathname()
   const { isSaved, toggleItem, hydrated } = useShortlist()
   const saved = hydrated && isSaved(product.id)
 
@@ -29,6 +33,15 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
       id: product.id,
       slug: product.slug,
       productType: product.productType,
+    })
+    // Fire after the toggle — `saved` is pre-toggle state, so the action we
+    // just performed is the inverse. Use it directly.
+    trackShortlistSave({
+      locale,
+      pagePath,
+      action: saved ? "remove" : "add",
+      productType: product.productType,
+      productSlug: product.slug,
     })
   }
 

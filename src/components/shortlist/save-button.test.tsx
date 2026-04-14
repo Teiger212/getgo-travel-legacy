@@ -14,6 +14,15 @@ vi.mock("next-intl", () => ({
   },
 }))
 
+vi.mock("@/i18n/navigation", () => ({
+  usePathname: () => "/cruises",
+}))
+
+const trackShortlistSave = vi.fn()
+vi.mock("@/lib/analytics/events", () => ({
+  trackShortlistSave: (...args: unknown[]) => trackShortlistSave(...args),
+}))
+
 import { KEY } from "@/lib/shortlist/storage"
 import { SaveButton } from "./save-button"
 
@@ -26,6 +35,7 @@ const PRODUCT = {
 
 beforeEach(() => {
   localStorage.clear()
+  trackShortlistSave.mockReset()
 })
 
 afterEach(() => {
@@ -79,5 +89,31 @@ describe("SaveButton", () => {
     expect(detailR.container.querySelector("button")?.className).not.toMatch(/absolute/)
     // detail variant shows a text label
     expect(detailR.container.textContent).toMatch(/Save|Saved/)
+  })
+
+  it("fires trackShortlistSave with action='add' on first click", async () => {
+    render(<SaveButton product={PRODUCT} surface="card" />)
+    const user = userEvent.setup()
+    await user.click(screen.getByRole("button"))
+
+    expect(trackShortlistSave).toHaveBeenCalledTimes(1)
+    expect(trackShortlistSave).toHaveBeenCalledWith({
+      locale: "en",
+      pagePath: "/cruises",
+      action: "add",
+      productType: "cruise",
+      productSlug: "halong-lux",
+    })
+  })
+
+  it("fires trackShortlistSave with action='remove' when toggling a saved item", async () => {
+    render(<SaveButton product={PRODUCT} surface="card" />)
+    const user = userEvent.setup()
+    const btn = screen.getByRole("button")
+    await user.click(btn) // add
+    await user.click(btn) // remove
+
+    expect(trackShortlistSave).toHaveBeenCalledTimes(2)
+    expect(trackShortlistSave.mock.calls[1][0].action).toBe("remove")
   })
 })
