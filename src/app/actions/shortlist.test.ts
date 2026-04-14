@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
   determineProductType: vi.fn(),
   getShortlistRecipients: vi.fn(),
   getShortlistUnsubscribeUrl: vi.fn(),
+  cancelNurtureByEmail: vi.fn(),
 }))
 
 vi.mock("@emailcheck/email-validator-js", () => ({
@@ -55,6 +56,10 @@ vi.mock("@/lib/shortlist-email", () => ({
   determineProductType: mocks.determineProductType,
   getShortlistRecipients: mocks.getShortlistRecipients,
   getShortlistUnsubscribeUrl: mocks.getShortlistUnsubscribeUrl,
+}))
+
+vi.mock("@/lib/shortlist/email-skip-check", () => ({
+  cancelNurtureByEmail: mocks.cancelNurtureByEmail,
 }))
 
 import { sendShortlistEmailAction } from "@/app/actions/shortlist"
@@ -130,6 +135,8 @@ function configureHappyPath() {
   mocks.writePatch.mockReturnValue({ set: mocks.writePatchSet })
 
   mocks.resendSend.mockResolvedValue({ data: { id: "resend-msg-1" }, error: null })
+
+  mocks.cancelNurtureByEmail.mockResolvedValue({ cancelled: 0 })
 }
 
 describe("sendShortlistEmailAction", () => {
@@ -152,6 +159,7 @@ describe("sendShortlistEmailAction", () => {
     mocks.determineProductType.mockReset()
     mocks.getShortlistRecipients.mockReset()
     mocks.getShortlistUnsubscribeUrl.mockReset()
+    mocks.cancelNurtureByEmail.mockReset()
   })
 
   it("delivers Email 1 and schedules Email 2 on the happy path", async () => {
@@ -352,5 +360,66 @@ describe("sendShortlistEmailAction", () => {
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       })
     }
+  })
+
+  it("cancels prior nurtureJobs for the same email before creating the new one", async () => {
+    configureHappyPath()
+    mocks.cancelNurtureByEmail.mockResolvedValue({ cancelled: 1 })
+
+    await sendShortlistEmailAction(VALID_INPUT)
+
+    expect(mocks.cancelNurtureByEmail).toHaveBeenCalledWith(VALID_INPUT.email, "list_updated")
+
+    // Cancel must be invoked BEFORE the new job is created (list-updated race guard).
+    const cancelOrder = mocks.cancelNurtureByEmail.mock.invocationCallOrder[0]
+    const createOrder = mocks.writeCreate.mock.invocationCallOrder[0]
+    expect(cancelOrder).toBeLessThan(createOrder)
+  })
+
+  it("still creates the new job if cancel throws (best-effort)", async () => {
+    configureHappyPath()
+    mocks.cancelNurtureByEmail.mockRejectedValue(new Error("sanity flaky"))
+
+    const result = await sendShortlistEmailAction(VALID_INPUT)
+
+    expect(result).toEqual({ success: true, delivered: true, jobId: "job-id" })
+    expect(mocks.writeCreate).toHaveBeenCalledTimes(1)
+    expect(mocks.resendSend).toHaveBeenCalledTimes(2)
+  })
+
+  it("skips cancel on an idempotent replay (no list change, no stale nurture to cancel)", async () => {
+    configureHappyPath()
+
+    // Idempotency hit: first fetch returns an existing job, action bails early.
+    mocks.clientFetch.mockReset()
+    mocks.clientFetch.mockResolvedValueOnce({ _id: "existing-job" })
+
+    const result = await sendShortlistEmailAction(VALID_INPUT)
+
+    expect(result).toEqual({ success: true, delivered: true, jobId: "existing-job" })
+    expect(mocks.cancelNurtureByEmail).not.toHaveBeenCalled()
+    expect(mocks.writeCreate).not.toHaveBeenCalled()
+    expect(mocks.resendSend).not.toHaveBeenCalled()
+  })
+
+  it("idempotency query excludes terminal statuses so cancelled jobs don't block fresh sends", async () => {
+    // Regression guard: without the status filter, a user who cancels a
+    // submission (list_updated / click / unsubscribe) then resubmits the same
+    // shortlist within 24h would be silently short-circuited on the cancelled
+    // doc. The GROQ query must reject cancelled/sent/failed/skipped status.
+    configureHappyPath()
+
+    await sendShortlistEmailAction(VALID_INPUT)
+
+    const idempotencyQueryCall = mocks.clientFetch.mock.calls.find(
+      ([query]) => typeof query === "string" && query.includes("idempotencyKey"),
+    )
+    expect(idempotencyQueryCall).toBeDefined()
+    const queryStr = idempotencyQueryCall?.[0] as string
+    expect(queryStr).toContain('"cancelled"')
+    expect(queryStr).toContain('"sent"')
+    expect(queryStr).toContain('"failed_email1"')
+    expect(queryStr).toContain('"skipped"')
+    expect(queryStr).toMatch(/!\(status in \[/)
   })
 })

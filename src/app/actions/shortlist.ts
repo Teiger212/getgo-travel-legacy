@@ -7,6 +7,7 @@ import { BASE_URL } from "@/lib/constants"
 import { isSpamSubmission } from "@/lib/contact-inquiry"
 import type { ContactFormData } from "@/lib/schemas/contact"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
+import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
 import {
   buildIdempotencyKey,
   buildShortlistEmail1,
@@ -35,7 +36,11 @@ export type ShortlistEmailResult =
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
 // 24h window on the idempotency lookup; matches the nurture cancellation window.
-const IDEMPOTENCY_QUERY = groq`*[_type=="nurtureJob" && idempotencyKey==$key && dateTime(createdAt) > dateTime(now()) - 60*60*24][0]{ _id }`
+// Exclude terminal statuses so a user who cancelled a prior send (list_updated,
+// click, unsubscribe, manual) or who hit a persistent failure (failed_email1)
+// can retry with the same payload and get a fresh send instead of a silent
+// "already sent" short-circuit on a dead job.
+const IDEMPOTENCY_QUERY = groq`*[_type=="nurtureJob" && idempotencyKey==$key && !(status in ["cancelled","sent","failed_email1","skipped"]) && dateTime(createdAt) > dateTime(now()) - 60*60*24][0]{ _id }`
 
 // Coalesce translation name → parent name; fallback the region label from
 // cruise (cruiseArea) or tour (regionId) shapes in one pass.
@@ -131,6 +136,16 @@ export async function sendShortlistEmailAction(
   const existing = await findIdempotentJob(idempotencyKey)
   if (existing) {
     return { success: true, delivered: true, jobId: existing._id }
+  }
+
+  // 4a. Cancel any prior active nurture for this email — the user has changed
+  // their shortlist (different idempotency key), so previously scheduled
+  // Email 2s would be stale if left in place. Awaited so the cancel settles
+  // before we schedule the replacement, avoiding a stacked-send race.
+  try {
+    await cancelNurtureByEmail(input.email, "list_updated")
+  } catch {
+    // Best-effort — a cancel failure shouldn't block a new legitimate send.
   }
 
   // 5. Hydrate product data for the template
