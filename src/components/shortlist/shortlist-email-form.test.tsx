@@ -36,6 +36,12 @@ vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
     <a href={href}>{children}</a>
   ),
+  usePathname: () => "/cruises",
+}))
+
+const trackShortlistCapture = vi.fn()
+vi.mock("@/lib/analytics/events", () => ({
+  trackShortlistCapture: (...args: unknown[]) => trackShortlistCapture(...args),
 }))
 
 vi.mock("@/hooks/use-shortlist", () => ({
@@ -57,6 +63,7 @@ import { ShortlistEmailForm } from "./shortlist-email-form"
 
 beforeEach(() => {
   mockAction.mockReset()
+  trackShortlistCapture.mockReset()
 })
 
 afterEach(() => {
@@ -186,5 +193,50 @@ describe("ShortlistEmailForm", () => {
     const wrapper = honeypot.closest('[aria-hidden="true"]')
     expect(wrapper).not.toBeNull()
     expect(wrapper?.className).toMatch(/-left-\[9999px\]/)
+  })
+
+  it("fires trackShortlistCapture on successful submit with product_count + product_types", async () => {
+    mockAction.mockResolvedValue({ success: true, delivered: true, jobId: "job-1" })
+    render(<ShortlistEmailForm />)
+
+    const user = userEvent.setup()
+    await user.type(screen.getByLabelText(/Email address/i), "traveler@example.com")
+    await user.click(screen.getByLabelText(/I agree/i))
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Send shortlist/i })).toBeEnabled(),
+    )
+    await act(async () => {
+      await user.click(screen.getByRole("button", { name: /Send shortlist/i }))
+    })
+
+    await waitFor(() => expect(trackShortlistCapture).toHaveBeenCalledTimes(1))
+    expect(trackShortlistCapture).toHaveBeenCalledWith({
+      locale: "en",
+      pagePath: "/cruises",
+      productCount: 1,
+      productTypes: "cruise",
+    })
+  })
+
+  it("does not fire trackShortlistCapture on failed submit", async () => {
+    mockAction.mockResolvedValue({
+      success: false,
+      error: "invalid",
+      code: "invalid_email",
+    })
+    render(<ShortlistEmailForm />)
+
+    const user = userEvent.setup()
+    await user.type(screen.getByLabelText(/Email address/i), "traveler@example.com")
+    await user.click(screen.getByLabelText(/I agree/i))
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Send shortlist/i })).toBeEnabled(),
+    )
+    await act(async () => {
+      await user.click(screen.getByRole("button", { name: /Send shortlist/i }))
+    })
+
+    await waitFor(() => expect(mockAction).toHaveBeenCalledTimes(1))
+    expect(trackShortlistCapture).not.toHaveBeenCalled()
   })
 })

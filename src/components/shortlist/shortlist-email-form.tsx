@@ -8,7 +8,8 @@ import { sendShortlistEmailAction } from "@/app/actions/shortlist"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useShortlist } from "@/hooks/use-shortlist"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
+import { trackShortlistCapture } from "@/lib/analytics/events"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
 
 type FormStatus = "idle" | "submitting" | "success" | "error_email" | "error_generic"
@@ -25,6 +26,7 @@ export function ShortlistEmailForm({
 }: ShortlistEmailFormProps) {
   const t = useTranslations("shortlist.emailForm")
   const locale = useLocale() as ShortlistEmailInput["locale"]
+  const pagePath = usePathname()
   const { items } = useShortlist()
   const mountedAt = useRef<number>(Date.now())
   const [status, setStatus] = useState<FormStatus>("idle")
@@ -59,6 +61,17 @@ export function ShortlistEmailForm({
         state: { items, locale, version: 1 },
       })
       if (result.success) {
+        // Infer product mix for analytics (mirrors determineProductType on
+        // the server but cheap enough to compute inline).
+        const types = new Set(items.map((i) => i.productType))
+        const productTypes =
+          types.size === 1 ? ((items[0]?.productType ?? "cruise") as "cruise" | "tour") : "mixed"
+        trackShortlistCapture({
+          locale,
+          pagePath,
+          productCount: items.length,
+          productTypes,
+        })
         setStatus("success")
         onSuccess?.()
         return
