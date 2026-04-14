@@ -91,13 +91,14 @@ describe("analytics/events — shortlist + lead_source", () => {
         productTypes: "cruise",
         attribution: {
           firstTouch: {
+            capturedAt: new Date().toISOString(),
             landingPath: "/",
             locale: "en",
             referrer: "google",
             utmSource: "google",
             utmMedium: "organic",
-            timestamp: Date.now(),
           },
+          lastTouch: null,
         },
       })
 
