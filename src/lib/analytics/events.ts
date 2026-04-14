@@ -2,6 +2,22 @@
 
 import type { AttributionState } from "@/lib/analytics/attribution"
 
+// Analytics event contract.
+//
+// Single sink: every event goes through `trackLaunchEvent`, which today
+// dispatches to `window.gtag` (GA4). When a second destination lands
+// (PostHog, Segment, server-side mirror via `posthog-node`), the adapter
+// goes in `trackLaunchEvent` and nowhere else — component call sites are
+// already decoupled.
+//
+// Stable contract:
+// - Event names are snake_case and treated as durable (GA4 funnels and
+//   dashboards reference them by string). Rename = breaking change.
+// - Payload keys are snake_case. Values are scalar (string | number |
+//   boolean). Null/undefined is stripped by `cleanPayload`.
+// - Attribution is always merged via `buildAttributionParams(ctx.attribution)`
+//   — never hand-rolled per event.
+
 declare global {
   interface Window {
     dataLayer?: unknown[]
@@ -18,6 +34,10 @@ export type LaunchAnalyticsEvent =
   | "contact_form_success"
   | "qualified_lead"
   | "filter_applied"
+  | "shortlist_save"
+  | "shortlist_capture"
+  | "shortlist_email_click"
+  | "shortlist_unsubscribe"
 
 interface EventContext {
   locale: string
@@ -191,7 +211,7 @@ export function trackContactFormSuccess(context: EventContext) {
   })
 }
 
-export function trackQualifiedLead(context: EventContext) {
+export function trackQualifiedLead(context: EventContext & { leadSource?: string }) {
   trackLaunchEvent("qualified_lead", {
     locale: context.locale,
     page_path: context.pagePath,
@@ -201,6 +221,7 @@ export function trackQualifiedLead(context: EventContext) {
     guests: context.guests,
     checkin: context.checkin,
     delivery_confirmed: true,
+    lead_source: context.leadSource,
     ...buildAttributionParams(context.attribution),
   })
 }
@@ -231,6 +252,108 @@ export function trackFilterApplied({
     filter_key: filterKey,
     filter_value: filterValue,
     filter_action: action,
+    ...buildAttributionParams(attribution),
+  })
+}
+
+interface ShortlistSaveContext {
+  locale: string
+  pagePath: string
+  action: "add" | "remove"
+  productType: "cruise" | "tour"
+  productSlug: string
+  attribution?: AttributionState
+}
+
+export function trackShortlistSave({
+  action,
+  attribution,
+  locale,
+  pagePath,
+  productSlug,
+  productType,
+}: ShortlistSaveContext) {
+  trackLaunchEvent("shortlist_save", {
+    locale,
+    page_path: pagePath,
+    action,
+    product_type: productType,
+    product_slug: productSlug,
+    ...buildAttributionParams(attribution),
+  })
+}
+
+interface ShortlistCaptureContext {
+  locale: string
+  pagePath: string
+  productCount: number
+  productTypes: "cruise" | "tour" | "mixed"
+  attribution?: AttributionState
+}
+
+export function trackShortlistCapture({
+  attribution,
+  locale,
+  pagePath,
+  productCount,
+  productTypes,
+}: ShortlistCaptureContext) {
+  trackLaunchEvent("shortlist_capture", {
+    locale,
+    page_path: pagePath,
+    product_count: productCount,
+    product_types: productTypes,
+    ...buildAttributionParams(attribution),
+  })
+}
+
+interface ShortlistEmailClickContext {
+  locale: string
+  pagePath: string
+  jobId: string
+  productSlug?: string
+  utmCampaign?: string
+  attribution?: AttributionState
+}
+
+export function trackShortlistEmailClick({
+  attribution,
+  jobId,
+  locale,
+  pagePath,
+  productSlug,
+  utmCampaign,
+}: ShortlistEmailClickContext) {
+  trackLaunchEvent("shortlist_email_click", {
+    locale,
+    page_path: pagePath,
+    job_id: jobId,
+    product_slug: productSlug,
+    utm_campaign: utmCampaign,
+    ...buildAttributionParams(attribution),
+  })
+}
+
+interface ShortlistUnsubscribeContext {
+  locale: string
+  pagePath: string
+  jobId: string
+  via: "one_click" | "link"
+  attribution?: AttributionState
+}
+
+export function trackShortlistUnsubscribe({
+  attribution,
+  jobId,
+  locale,
+  pagePath,
+  via,
+}: ShortlistUnsubscribeContext) {
+  trackLaunchEvent("shortlist_unsubscribe", {
+    locale,
+    page_path: pagePath,
+    job_id: jobId,
+    via,
     ...buildAttributionParams(attribution),
   })
 }
