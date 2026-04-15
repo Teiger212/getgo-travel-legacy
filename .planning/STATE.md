@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: human_verification_required
-stopped_at: Phase 27 Plan 02 Tasks 1-3 complete; Task 4 awaits human walkthrough
-last_updated: "2026-04-14T00:35:00.000Z"
+stopped_at: Phase 27 Plan 03 Tasks 1-3 complete (T3 @ 64b1a15); Resend subdomain verified, ready for end-to-end smoke test
+last_updated: "2026-04-14T04:00:00.000Z"
 progress:
   total_phases: 5
   completed_phases: 2
@@ -25,20 +25,30 @@ progress:
 ## Current Position
 
 Phase: 27 (shortlist-capture-nurture) — EXECUTING
-Plan: 2 of 4 (Wave 2 — 3/4 tasks complete)
-Phase branch HEAD: `b0d4017`
+Plan: 3 of 4 (Wave 2 — 3/3 tasks complete, SUMMARY pending)
+Phase branch HEAD: `64b1a15`
 
 **Wave 2 plan 27-02 state:**
 - Task 1 (useShortlist + SaveButton + ProductCard): complete — `caa594a`, `443cdba`
 - Task 2 (ShortlistDrawer + Badge + header + detail CTAs + resolve API): complete — `4056393`, `846df45`
 - Task 3 (ShortlistEmailForm + 8 behavior tests): complete — `7068aea`
 - Task 4 (human verification + SUMMARY): SUMMARY committed as `b0d4017`; human walkthrough still required
-- Tests: 41/41 green (shortlist hook 6 + save-button 5 + drawer 6 + email form 8 + storage 12 + i18n parity 4); `tsc --noEmit` clean
 
-**Wave 2 plan 27-03 (email transport):** not started — 0 commits
+**Wave 2 plan 27-03 state:**
+- Task 1 (contact action → Resend SDK): complete — `3505a24`
+- Task 2 (React Email templates + shortlist-email builder): complete — `d27f85b`
+- Task 3 (sendShortlistEmailAction with retry/schedule/idempotency): complete — `64b1a15`; 12/12 vitest green, tsc + build clean
+- SUMMARY (27-03-SUMMARY.md): not written
+- Env: both envs now carry RESEND_API_KEY + RESEND_FROM_EMAIL=`Lantern Route <hello@hello.lanternroute.com>` (encrypted via dotenvx). Both API keys burned in chat — rotate before go-live.
 
-**Resume command after human sign-off:** `/gsd-execute-phase 27 --interactive`
-  - Continue to plan 27-03 (email transport + React Email templates + server action) once the reviewer approves the dev-server walkthrough on a mobile viewport.
+**Resend DNS state (2026-04-14, verified):**
+- Apex `lanternroute.com` — verified in Resend (id `ecbaa109-5223-4249-bd56-954abb174c0f`). Kept as dormant optionality; not used for sending.
+- Subdomain `hello.lanternroute.com` — verified in Resend (id `37b1423a-194c-46a7-bba2-81f9154ef209`). This is the production sender. DKIM+SPF+MX all in Namecheap.
+- Reputation hedge: all real traffic sends from subdomain; apex reputation stays neutral.
+- See memory: `project_resend_domain.md`
+
+**Resume command:** `/gsd-execute-phase 27 --interactive`
+  - Next: run end-to-end smoke test (form submit → inbox + Resend dashboard + Sanity nurtureJob), then write 27-03-SUMMARY.md, then start plan 27-04 (cancellation + unsubscribe + DMARC checkpoint)
 
 Next up after phase 27: Phase 25 — Decision Engine Completion
 
