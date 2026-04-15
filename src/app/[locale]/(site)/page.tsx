@@ -124,8 +124,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }
       >
         <HeroSection
-          headline={siteSettings?.heroHeadline || undefined}
-          subheadline={siteSettings?.heroSubheadline || undefined}
+          headline={brand.heroHeadline?.[locale] ?? siteSettings?.heroHeadline ?? undefined}
+          subheadline={
+            brand.heroSubheadline?.[locale] ?? siteSettings?.heroSubheadline ?? undefined
+          }
         />
       </Suspense>
 
