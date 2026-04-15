@@ -476,8 +476,8 @@
   "legal": {
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Service",
-    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
-    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at <email></email>.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at <email></email>."
   },
   "durationFormat": {
     "dayTrip": "日帰り",

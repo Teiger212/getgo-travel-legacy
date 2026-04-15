@@ -9,15 +9,43 @@ export const LOCALE_TO_BCP47: Record<string, string> = {
   ja: "ja-JP",
 }
 
-export const BRAND_MAP: Record<string, string> = {
-  "getgo-travel.vercel.app": "GetGo Travel",
-  "lanternroute.com": "Lantern Route",
-  "www.lanternroute.com": "Lantern Route",
+export interface BrandConfig {
+  name: string
+  email: string
 }
 
-export const DEFAULT_BRAND = "Lantern Route"
+export const BRAND_CONFIG: Record<string, BrandConfig> = {
+  "getgo-travel.vercel.app": {
+    name: "GetGo Travel",
+    email: "info@getgotravel.com",
+  },
+  "lanternroute.com": {
+    name: "Lantern Route",
+    email: "hello@lanternroute.com",
+  },
+  "www.lanternroute.com": {
+    name: "Lantern Route",
+    email: "hello@lanternroute.com",
+  },
+}
+
+export const DEFAULT_BRAND_CONFIG: BrandConfig = {
+  name: "Lantern Route",
+  email: "hello@lanternroute.com",
+}
 
 /** Pure function — no server/client deps. Safe to import anywhere. */
-export function getBrandFromHostname(hostname: string): string {
-  return BRAND_MAP[hostname] ?? DEFAULT_BRAND
+export function getBrandConfigFromHostname(hostname: string): BrandConfig {
+  return BRAND_CONFIG[hostname] ?? DEFAULT_BRAND_CONFIG
 }
+
+/** Backward-compatible wrapper — returns just the brand display name. */
+export function getBrandFromHostname(hostname: string): string {
+  return getBrandConfigFromHostname(hostname).name
+}
+
+export const BRAND_MAP: Record<string, string> = Object.fromEntries(
+  Object.entries(BRAND_CONFIG).map(([host, cfg]) => [host, cfg.name]),
+)
+
+export const DEFAULT_BRAND = DEFAULT_BRAND_CONFIG.name

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
+import { getBrandEmail } from "@/lib/brand"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 
 export const revalidate = false // fully static — no data fetching
@@ -27,7 +28,11 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt] = await Promise.all([getTranslations("legal"), getTranslations("nav")])
+  const [t, nt, email] = await Promise.all([
+    getTranslations("legal"),
+    getTranslations("nav"),
+    getBrandEmail(),
+  ])
 
   return (
     <ContentPageLayout
@@ -37,11 +42,13 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
     >
       <div className="mt-12 prose prose-lg max-w-none">
         <p className="text-muted-foreground">
-          {t("termsBody").split("info.getgotravel@gmail.com")[0]}
-          <a href="mailto:info.getgotravel@gmail.com" className="text-primary hover:underline">
-            info.getgotravel@gmail.com
-          </a>
-          {t("termsBody").split("info.getgotravel@gmail.com")[1]}
+          {t.rich("termsBody", {
+            email: () => (
+              <a href={`mailto:${email}`} className="text-primary hover:underline">
+                {email}
+              </a>
+            ),
+          })}
         </p>
       </div>
     </ContentPageLayout>

@@ -2,7 +2,7 @@ import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/r
 import { Mail, MapPin, Phone } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
-import { getBrandName } from "@/lib/brand"
+import { getBrand } from "@/lib/brand"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
 const fallbackSocialLinks = [
@@ -13,10 +13,7 @@ const fallbackSocialLinks = [
   },
 ]
 
-const fallbackContact = {
-  email: "info.getgotravel@gmail.com",
-  phone: "+84 862 522 029",
-}
+const fallbackPhone = "+84 862 522 029"
 
 const socialIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Facebook: SiFacebook,
@@ -48,10 +45,11 @@ export async function Footer() {
   const tc = await getTranslations("common")
 
   const locale = await getLocale()
-  const [settings, brandName] = await Promise.all([getCachedSiteSettings(locale), getBrandName()])
+  const [settings, brand] = await Promise.all([getCachedSiteSettings(locale), getBrand()])
+  const brandName = brand.name
 
-  const contactEmail = settings?.contactEmail || fallbackContact.email
-  const contactPhone = settings?.contactPhone || fallbackContact.phone
+  const contactEmail = settings?.contactEmail || brand.email
+  const contactPhone = settings?.contactPhone || fallbackPhone
   const socialLinks = (
     settings?.socialLinks?.length ? settings.socialLinks : fallbackSocialLinks
   ).filter(isValidSocialUrl)
