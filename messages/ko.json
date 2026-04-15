@@ -240,7 +240,7 @@
     "ourStory": "우리의 이야기",
     "storyParagraph1": "2023년, 공동 창립자 Hinh Dang과 Trang Dang은 기존과는 다른 방식의 여행 회사를 만들기로 했습니다. 너무 많은 여행자들이 가짜 사진, 숨겨진 비용, 현실과 다른 약속에 속아 베트남에서 실망하는 모습을 보아왔기에, 더 나은 것을 만들기로 결심했습니다.",
     "storyParagraph2": "Hinh과 Trang은 하롱베이의 모든 크루즈 선박을 직접 방문하고 베트남과 캄보디아 전역의 투어 운영사를 검증하기 시작했습니다 — 숙소를 확인하고, 음식을 먹어보고, 가이드와 대화하고, 안전 기록을 점검했습니다. 기준을 통과한 경험만 추천 목록에 올렸고, 나머지는 제외했습니다. 두 사람의 좌우명은 회사 슬로건이 되었습니다: 꿈꾸는 곳이 어디든, 저희가 실현해 드리겠습니다.",
-    "storyParagraph3": "현재 GetGo Travel은 저희의 기준을 공유하는 엄선된 크루즈 및 투어 운영사들과 함께하고 있습니다. 500명 이상의 여행자들이 정직한 정보, 투명한 가격, 그리고 하노이 중심부에 위치한 진심으로 최선을 다하는 현지 팀과 함께 베트남을 올바르게 경험할 수 있도록 도왔습니다.",
+    "storyParagraph3": "현재 GetGo Travel은 저희의 기준을 공유하는 엄선된 크루즈 및 투어 운영사들과 함께하고 있습니다. 5,000명 이상의 여행자들이 정직한 정보, 투명한 가격, 그리고 하노이 중심부에 위치한 진심으로 최선을 다하는 현지 팀과 함께 베트남을 올바르게 경험할 수 있도록 도왔습니다.",
     "teamPhotoPlaceholder": "팀 사진",
     "whatWeBelieve": "우리가 믿는 가치",
     "whatWeBelieveDescription": "벽에 걸어놓은 회사 가치가 아닙니다. 매일 의사결정을 내리는 기준입니다.",
@@ -476,8 +476,8 @@
   "legal": {
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Service",
-    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
-    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at <email></email>.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at <email></email>."
   },
   "durationFormat": {
     "dayTrip": "당일 여행",

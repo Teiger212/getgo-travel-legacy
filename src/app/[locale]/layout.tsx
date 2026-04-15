@@ -9,7 +9,7 @@ import { Suspense } from "react"
 import { GoogleAnalytics } from "@/components/layout/analytics"
 import { AnalyticsProvider } from "@/components/layout/analytics-provider"
 import { routing } from "@/i18n/routing"
-import { getBrandName } from "@/lib/brand"
+import { getBrand } from "@/lib/brand"
 import { CLIENT_NAMESPACES } from "@/lib/client-namespaces"
 import { BASE_URL } from "@/lib/constants"
 
@@ -38,7 +38,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const brandName = await getBrandName()
+  const { name: brandName } = await getBrand()
   return {
     metadataBase: new URL(BASE_URL),
     title: {

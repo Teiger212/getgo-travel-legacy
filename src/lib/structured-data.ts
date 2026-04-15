@@ -1,10 +1,10 @@
-import { BASE_URL, DEFAULT_BRAND, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, DEFAULT_BRAND, DEFAULT_BRAND_CONFIG, LOCALE_TO_BCP47 } from "@/lib/constants"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
 const ORGANIZATION = {
   name: DEFAULT_BRAND,
   url: BASE_URL,
-  email: "info@getgotravel.com",
+  email: DEFAULT_BRAND_CONFIG.email,
   telephone: "+84-862-522-029",
   address: {
     "@type": "PostalAddress",
@@ -39,6 +39,7 @@ export function generateOrganizationJsonLd(options?: {
   ratingCount?: number | null
   bestRating?: number | null
   brandName?: string
+  email?: string
 }) {
   const locale = options?.locale ?? "en"
 
@@ -86,6 +87,7 @@ export function generateOrganizationJsonLd(options?: {
     "@id": `${BASE_URL}/#organization`,
     ...ORGANIZATION,
     name: options?.brandName ?? ORGANIZATION.name,
+    email: options?.email ?? ORGANIZATION.email,
     description:
       "Vietnam travel agency based in Hanoi. Curated Ha Long Bay cruises, guided tours, and travel experiences across Vietnam — personally vetted by a local team since 2023.",
     foundingDate: "2023",

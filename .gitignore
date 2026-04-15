@@ -1,5 +1,6 @@
 # Dependencies
-node_modules/
+# (no trailing slash so it matches both real dirs and symlinks used by worktrees)
+node_modules
 
 # Next.js
 .next/

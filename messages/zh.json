@@ -240,7 +240,7 @@
     "ourStory": "我们的故事",
     "storyParagraph1": "2023年，联合创始人 Hinh Dang 和 Trang Dang 决心打造一家与众不同的旅行公司。他们目睹了太多旅行者满怀期待来到越南却大失所望——被虚假照片、隐藏费用和与实际不符的承诺所误导——于是决定做得更好。",
     "storyParagraph2": "Hinh 和 Trang 开始亲自走访下龙湾的每一艘邮轮，并审核越南和柬埔寨各地的旅行社——检查住宿、品尝餐食、与导游交流、核查安全记录。通过考核的体验进入推荐名单，其余则不予推荐。他们的座右铭成了公司的口号：您梦想去哪里，我们就帮您实现。",
-    "storyParagraph3": "如今，GetGo Travel 与一批精心甄选的邮轮和旅行社合作，他们与我们有着同样的标准。我们已帮助超过500名旅行者以正确的方式体验越南——提供真实信息、透明定价，以及一支位于河内市中心、真心致力于把每件事做好的本地团队。",
+    "storyParagraph3": "如今，GetGo Travel 与一批精心甄选的邮轮和旅行社合作，他们与我们有着同样的标准。我们已帮助超过5,000名旅行者以正确的方式体验越南——提供真实信息、透明定价，以及一支位于河内市中心、真心致力于把每件事做好的本地团队。",
     "teamPhotoPlaceholder": "团队照片占位图",
     "whatWeBelieve": "我们的信念",
     "whatWeBelieveDescription": "这不是贴在墙上的企业标语，而是我们每天做决策的准则。",
@@ -476,8 +476,8 @@
   "legal": {
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Service",
-    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at info.getgotravel@gmail.com.",
-    "termsBody": "Our terms of service are currently being updated. For questions, contact us at info.getgotravel@gmail.com."
+    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at <email></email>.",
+    "termsBody": "Our terms of service are currently being updated. For questions, contact us at <email></email>."
   },
   "durationFormat": {
     "dayTrip": "一日游",

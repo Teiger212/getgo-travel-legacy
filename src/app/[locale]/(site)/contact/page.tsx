@@ -9,7 +9,7 @@ import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { getBrandName } from "@/lib/brand"
+import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -29,7 +29,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, brandName] = await Promise.all([getTranslations("metadata"), getBrandName()])
+  const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
+  const brandName = brand.name
   const title = t("contactTitle")
   const description = t("contactDescription")
   const canonical = locale === "en" ? `${BASE_URL}/contact` : `${BASE_URL}/${locale}/contact`
@@ -119,7 +120,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt, settings, brandName] = await Promise.all([
+  const [t, nt, settings, brand] = await Promise.all([
     getTranslations("contact"),
     getTranslations("nav"),
     sanityFetch<SanitySiteSettings | null>({
@@ -127,11 +128,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       params: { language: locale },
       tags: ["siteSettings"],
     }),
-    getBrandName(),
+    getBrand(),
   ])
+  const brandName = brand.name
 
   const contactDetails = buildContactDetails(settings, t)
-  const email = settings?.contactEmail || "info.getgotravel@gmail.com"
+  const email = settings?.contactEmail || brand.email
   const phone = settings?.contactPhone || "+84 862 522 029"
   const phoneDigits = phone.replace(/[^0-9]/g, "")
   const channelHrefs: Record<string, string> = {
@@ -181,7 +183,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         type="TravelAgency"
         name={brandName}
         url={BASE_URL}
-        email={settings?.contactEmail || "info@getgotravel.com"}
+        email={settings?.contactEmail || brand.email}
         telephone={settings?.contactPhone || "+84-862-522-029"}
         address={{
           streetAddress: "17D P. Hàng Da",

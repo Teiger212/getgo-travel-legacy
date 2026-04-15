@@ -27,7 +27,14 @@ export function Counter({
 }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-64px" })
+  // SSR + first render use `target` so crawlers see the real value, not 0.
+  // `mounted` flips to true after hydration, switching to the animated count.
+  const [mounted, setMounted] = useState(false)
   const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!isInView) return
@@ -71,9 +78,10 @@ export function Counter({
       initial={{ opacity: 0, y: 12 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay }}
+      suppressHydrationWarning
     >
       {prefix}
-      {count.toLocaleString()}
+      {(mounted ? count : target).toLocaleString()}
       {suffix}
     </motion.span>
   )
