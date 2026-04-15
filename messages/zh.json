@@ -494,5 +494,80 @@
     "smallGroup": "小团",
     "authenticExperience": "原汁原味",
     "ecoFriendly": "环保"
+  },
+  "shortlist": {
+    "saveButton": {
+      "aria": "将 {name} 保存到您的收藏列表",
+      "ariaRemove": "从您的收藏列表中移除 {name}",
+      "labelSave": "收藏",
+      "labelSaved": "已收藏"
+    },
+    "badge": {
+      "aria": "查看您的收藏列表（已保存 {count} 项）",
+      "label": "收藏列表"
+    },
+    "drawer": {
+      "title": "您的收藏列表",
+      "empty": "暂无收藏。点击任意邮轮或旅游线路上的心形图标，开始您的收藏列表。",
+      "removeLabel": "移除",
+      "emailMe": "将收藏列表发送到邮箱",
+      "close": "关闭",
+      "itemsCount": "{count, plural, other {已保存 #}}",
+      "clearAll": "清空列表",
+      "clearConfirmTitle": "清空您的收藏列表？",
+      "clearConfirmDescription": "这将移除全部 {count} 项已保存的内容。此操作无法撤销。",
+      "clearConfirmAction": "清空列表",
+      "clearConfirmCancel": "取消"
+    },
+    "emailForm": {
+      "heading": "我们将发送您的收藏列表及预订前需注意的事项",
+      "emailLabel": "电子邮箱地址",
+      "emailPlaceholder": "you@example.com",
+      "consent": "我同意接收我保存的清单和一封跟进邮件。可随时取消订阅。",
+      "privacyLink": "隐私政策",
+      "submit": "发送我的收藏列表",
+      "sending": "发送中\u2026",
+      "success": "请查看您的收件箱 — 收藏列表正在路上。",
+      "errorGeneric": "出现错误，请重试或联系 {email}。",
+      "errorInvalidEmail": "邮箱地址格式不正确，请检查后重试。"
+    },
+    "email1": {
+      "subjectCruise": "您的下龙湾收藏列表 — 已保存 {count} 艘邮轮",
+      "subjectTour": "您的越南收藏列表 — 已保存 {count} 条旅游线路",
+      "subjectMixed": "您的越南旅行收藏列表",
+      "preheader": "您保存的内容，以及预订前我们会检查的几件事。",
+      "heading": "这是您保存的内容",
+      "tipsHeadingCruise": "预订下龙湾邮轮前需检查的3件事",
+      "tipsHeadingTour": "预订越南旅游线路前需检查的3件事",
+      "tipsCruise": [
+        "确认行程是否包含皮划艇或沙滩停靠——下龙湾最精彩的体验都发生在主船之外。",
+        "确认舱位楼层——低层更平稳，高层视野更佳。",
+        "询问是否包含从河内的接送——单程车程3小时。"
+      ],
+      "tipsTour": [
+        "确认门票费用是否已包含——各家差异很大，加起来不是小数目。",
+        "询问团队规模——小团（≤12人）与大巴团的体验完全不同。",
+        "确认行程节奏——有的公司说'舒适'其实意味着一天12小时在路上。"
+      ],
+      "replyCta": "有问题？直接回复此邮件 — 我们团队的真实工作人员将与您联系。",
+      "unsubscribe": "取消订阅",
+      "viewDetails": "查看详情"
+    },
+    "email2": {
+      "subject": "还在考虑越南之旅吗？",
+      "preheader": "如果您想畅所欲言，我们在这里。",
+      "heading": "不着急 — 只是来问候一下",
+      "body": "旅行者通常需要几周时间来做出决定。如果您想与真正乘坐过这些邮轮的人交流，我们随时恭候。",
+      "cta": "联系我们的团队",
+      "unsubscribe": "取消订阅"
+    },
+    "unsubscribe": {
+      "metadata": {
+        "title": "已取消订阅"
+      },
+      "heading": "您已取消订阅",
+      "body": "我们将不再发送收藏列表邮件。您随时可以继续浏览和收藏。",
+      "backHome": "返回首页"
+    }
   }
 }

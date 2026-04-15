@@ -493,5 +493,80 @@
     "smallGroup": "Small Group",
     "authenticExperience": "Authentic Experience",
     "ecoFriendly": "Eco Friendly"
+  },
+  "shortlist": {
+    "saveButton": {
+      "aria": "Save {name} to your shortlist",
+      "ariaRemove": "Remove {name} from your shortlist",
+      "labelSave": "Save",
+      "labelSaved": "Saved"
+    },
+    "badge": {
+      "aria": "View your shortlist ({count} saved)",
+      "label": "Shortlist"
+    },
+    "drawer": {
+      "title": "Your shortlist",
+      "empty": "Nothing saved yet. Tap the heart on any cruise or tour to start your shortlist.",
+      "removeLabel": "Remove",
+      "emailMe": "Email me my shortlist",
+      "close": "Close",
+      "itemsCount": "{count, plural, =1 {1 saved} other {# saved}}",
+      "clearAll": "Clear all",
+      "clearConfirmTitle": "Clear your shortlist?",
+      "clearConfirmDescription": "This will remove all {count} saved items. You can't undo this.",
+      "clearConfirmAction": "Clear all",
+      "clearConfirmCancel": "Cancel"
+    },
+    "emailForm": {
+      "heading": "We'll send your shortlist + a few things to check before booking",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "consent": "I agree to receive my saved shortlist and a follow-up email. Unsubscribe anytime.",
+      "privacyLink": "Privacy policy",
+      "submit": "Send me my shortlist",
+      "sending": "Sending\u2026",
+      "success": "Check your inbox — your shortlist is on the way.",
+      "errorGeneric": "Something went wrong. Please try again or reach us at {email}.",
+      "errorInvalidEmail": "That email doesn't look right. Please check and try again."
+    },
+    "email1": {
+      "subjectCruise": "Your Ha Long Bay shortlist — {count} cruises saved",
+      "subjectTour": "Your Vietnam shortlist — {count} tours saved",
+      "subjectMixed": "Your Vietnam travel shortlist",
+      "preheader": "What you saved, and a few things we'd check before booking.",
+      "heading": "Here's what you saved",
+      "tipsHeadingCruise": "3 things we'd check before booking a Ha Long Bay cruise",
+      "tipsHeadingTour": "3 things we'd check before booking a Vietnam tour",
+      "tipsCruise": [
+        "Check if the itinerary includes kayaking or a beach stop — Ha Long Bay's best experiences happen off the main boat.",
+        "Confirm cabin location — lower decks are steadier but higher decks have the views.",
+        "Ask whether transfers from Hanoi are included — it's a 3-hour drive each way."
+      ],
+      "tipsTour": [
+        "Confirm whether entrance fees are included — this varies widely and adds up.",
+        "Ask about group size — small-group tours (≤12) are a different experience than bus tours.",
+        "Check the pace — 'comfortable' for one operator can mean 12 hours on the road."
+      ],
+      "replyCta": "Questions? Just reply to this email — a real person on our team will get back to you.",
+      "unsubscribe": "Unsubscribe",
+      "viewDetails": "View details"
+    },
+    "email2": {
+      "subject": "Still thinking about your Vietnam trip?",
+      "preheader": "We're here if you want to think out loud.",
+      "heading": "No pressure — just checking in",
+      "body": "Travelers usually spend a few weeks narrowing down. If you'd like to talk through options with someone who has actually sailed these cruises, we're a reply away.",
+      "cta": "Talk to our team",
+      "unsubscribe": "Unsubscribe"
+    },
+    "unsubscribe": {
+      "metadata": {
+        "title": "Unsubscribed"
+      },
+      "heading": "You've been unsubscribed",
+      "body": "We won't send you any more shortlist emails. You can still browse and save anytime.",
+      "backHome": "Back to homepage"
+    }
   }
 }

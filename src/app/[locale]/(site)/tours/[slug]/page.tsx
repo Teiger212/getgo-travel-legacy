@@ -16,6 +16,7 @@ import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-la
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
+import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
 import { TourItinerary } from "@/components/tour/tour-itinerary"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -213,6 +214,10 @@ export default async function TourDetailPage({
           ]}
           bestFor={tour.bestFor?.map((tag) => ({ key: tag, label: tc(`bestFor_${tag}`) }))}
         />
+
+        <div className="mt-6">
+          <DetailSaveCta id={tour._id} slug={tour.slug} productType="tour" name={tour.name} />
+        </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
           {/* Main content */}

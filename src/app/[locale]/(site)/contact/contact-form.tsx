@@ -166,12 +166,18 @@ export function ContactForm() {
           })
         }
         if (result.qualifiedLead) {
+          // Read the shortlist cookie client-side — its presence means the
+          // user captured a shortlist earlier in the same session/device,
+          // which is the signal we want `lead_source: "shortlist"` to carry.
+          const hasShortlistCookie =
+            typeof document !== "undefined" && document.cookie.includes("getgo_shortlist_v1=")
           trackQualifiedLead({
             attribution,
             cabin: cabin ?? undefined,
             checkin: checkin ?? undefined,
             guests: guests ?? undefined,
             inquiryType: type ?? undefined,
+            leadSource: hasShortlistCookie ? "shortlist" : undefined,
             locale,
             pagePath: pathname,
             product: product ?? undefined,

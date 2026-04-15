@@ -6,6 +6,7 @@ import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-la
 import { ProductCardCruiseAreaLabel } from "@/components/shared/product-card-cruise-area-label"
 import { ProductCardDuration } from "@/components/shared/product-card-duration"
 import { ProductCardLocationLabel } from "@/components/shared/product-card-location-label"
+import { SaveButton } from "@/components/shortlist/save-button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
@@ -14,6 +15,10 @@ import type { BaseProduct } from "@/sanity/types"
 export type { BaseProduct }
 
 export interface ProductCardData {
+  /** Sanity _id — required for shortlist save affordance. Optional only for fixtures/legacy callers. */
+  id?: string
+  /** Discriminator for shortlist + analytics. Optional only for fixtures/legacy callers. */
+  productType?: "cruise" | "tour"
   name: string
   slug: string
   imageUrl: string
@@ -60,7 +65,7 @@ export function ProductCard({
   priority,
 }: ProductCardProps) {
   return (
-    <Link href={`${href}/${item.slug}`} className="group block h-full">
+    <Link href={`${href}/${item.slug}`} data-testid="product-card" className="group block h-full">
       <Card className="flex h-full flex-col overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
@@ -72,6 +77,17 @@ export function ProductCard({
             priority={priority}
             {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
           />
+          {item.id && item.productType && (
+            <SaveButton
+              product={{
+                id: item.id,
+                slug: item.slug,
+                productType: item.productType,
+                name: item.name,
+              }}
+              surface="card"
+            />
+          )}
           {item.badge && (
             <Badge className="absolute left-3 top-3 bg-primary text-primary-foreground">
               <ProductCardBadgeLabel badge={item.badge} />

@@ -2,6 +2,25 @@
 
 All notable changes to GetGo Travel will be documented in this file.
 
+## [0.17.0.0] - 2026-04-15
+
+### Added
+- Shortlist "Save for later" button on every product card and detail page for cruises and tours, with keyboard + screen-reader accessibility
+- Shortlist header badge and side drawer that let guests review, remove, and email their saved picks
+- Email capture inside the drawer with consent checkbox, honeypot, and timing-based spam gating
+- Two-email Resend nurture sequence: immediate comparison email with 3 decision-aid tips per product type, plus a 48-hour "still deciding?" follow-up, localized in all 5 languages
+- Automatic cancellation of the 48-hour follow-up when guests click a link in the first email, submit the contact form, explicitly unsubscribe, or update their shortlist
+- RFC 8058 one-click unsubscribe (GET + POST) with a locale-aware confirmation page, paired with `List-Unsubscribe` headers for Gmail/Yahoo native unsubscribe
+- Four new GA4 events — `shortlist_save`, `shortlist_capture`, `shortlist_email_click`, `shortlist_unsubscribe` — plus `lead_source: "shortlist"` attribution on qualified leads that came in via the shortlist flow
+- `/api/shortlist/click` redirect with open-redirect protection and UTM preservation so inbox clicks land on the right page with attribution intact
+
+### Changed
+- Contact form now auto-cancels any pending shortlist nurture email for the same address on successful send, so nobody gets a follow-up after they've already reached out
+- Sheet close button now shows a pointer cursor on hover
+
+### Fixed
+- i18n parity walker recurses into arrays so locale parity tests catch missing tip entries in nested message trees
+
 ## [0.16.1.0] - 2026-04-12
 
 ### Added

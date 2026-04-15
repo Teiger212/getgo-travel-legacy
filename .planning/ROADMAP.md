@@ -1,7 +1,7 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
-**Last updated:** 2026-04-13
+**Last updated:** 2026-04-13 (Phase 27 reframed via /gsd-explore)
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
 ---
@@ -17,13 +17,12 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 | # | Phase | Notes | Status |
 |---|-------|-------|--------|
 | 23 | Cruise + Cabin Type Booking | Booking flow, cabin selection, payments | Not Started |
-| 25 | 1/2 | In Progress|  |
-| 26 | 1/1 | Complete   | 2026-04-12 |
-| 27 | Email Collection | Newsletter sign-up, lead capture, nurture | Not Started |
-| 28 | Social Proof Patterns | "X travelers chose this", ratings near CTAs | Not Started |
+| 25 | Decision Engine Completion | 2/2 plans merged (PR #93, #94) | Complete (2026-04-12) |
+| 26 | Analytics & Tracking | 1/1 | Complete (2026-04-12) |
+| 27 | 3/4 | In Progress|  |
 | 29 | Content Quality Audit & Cleanup | Markdown artifacts, LLM artifacts, bad copy | Not Started |
 
-**Next up:** Phase 25 — Decision Engine Completion
+**Next up:** Phase 27 — Shortlist Capture & Nurture
 
 ---
 
@@ -50,15 +49,17 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 
 ## Phase 25: Decision Engine Completion
 
-**Rationale:** The decision engine components are partially live (`feat/decision-engine` branch). The remaining gaps — featured hero card above grids, CTA copy upgrade — are the highest-leverage conversion improvements before launch. Source: PMF-GTM §2.5.1.
+**Rationale:** The decision engine components were partially live (`feat/decision-engine` branch). The remaining gaps — featured hero card above grids, CTA copy upgrade — were the highest-leverage conversion improvements before launch. Source: PMF-GTM §2.5.1.
 
-**Status:** Planning
+**Note:** "Decision Engine" overstates what was built — this phase shipped the editorial-pick FeaturedHeroCard (driven by `isFeatured == true` in Sanity, no scoring) plus a CTA copy upgrade across all 5 locales. No scoring algorithm was introduced.
 
-**Plans:** 1/2 plans executed
+**Status:** Complete (2026-04-12)
+
+**Plans:** 2/2 plans complete
 
 Plans:
-- [x] 25-01-PLAN.md — FeaturedHeroCard component + wire into /cruises and /tours
-- [ ] 25-02-PLAN.md — CTA copy upgrade site-wide + delete feat/decision-engine branch
+- [x] 25-01-PLAN.md — FeaturedHeroCard component + wire into /cruises and /tours (PR #93)
+- [x] 25-02-PLAN.md — CTA copy upgrade site-wide + delete feat/decision-engine branch (PR #94)
 
 ---
 
@@ -77,25 +78,27 @@ Plans:
 
 ---
 
-## Phase 27: Email Collection
+## Phase 27: Shortlist Capture & Nurture
 
 **Rationale:** Travelers research over 14-60 days. Capturing email before they're ready to book lets us nurture them back. Currently no collection mechanism exists. Source: PMF-GTM §2.2 Tier 3 / Part 3 gap 12.
 
-**Status:** Not Started
+**Reframe (2026-04-13):** Original "newsletter / exit-intent" framing dropped — generic newsletter signup has no offer, blog isn't where research traffic concentrates, and exit-intent doesn't work on mobile (60% of traffic). Considered a trip-match quiz as the lead magnet but discovered Phase 25 has no scoring logic, so a quiz would require schema work + ~3-4 weeks. Quiz deferred to post-launch (see `seeds/trip-match-quiz-v2.md`). v1 ships **save-your-shortlist** instead — uses existing catalogue data, captures real buying intent. Full reasoning in `notes/phase-27-shortlist-capture.md`.
 
-**Plans:**
-- 27-01: Newsletter/lead capture UI (blog subscription, exit-intent or inline CTA); integrate with email provider (TBD — Resend list or Zoho); confirmation email flow
+**Scope:** "Save for later" button on cruise (and possibly tour) cards/detail pages. Client-side shortlist state, then email gate when user wants to save/send. Two-email sequence via Resend: (1) immediate side-by-side comparison + decision-aid copy in the local-friend voice; (2) 48hr "still deciding?" follow-up with team reply-to CTA for the consultation funnel. Reply-to a real address (not noreply@).
 
----
+**Status:** Planning (4 plans ready)
 
-## Phase 28: Social Proof Patterns
+**Plans:** 3/4 plans executed
+- [x] 27-01-PLAN.md — Foundation: Resend + React Email deps, sanityWriteClient, nurtureJob schema, shortlist storage (localStorage + 60-day cookie), zod schemas, i18n keys in all 5 locales (Wave 1, autonomous)
+- [x] 27-02-PLAN.md — UI: useShortlist hook, SaveButton on ProductCard + detail pages, ShortlistBadge + ShortlistDrawer, ShortlistEmailForm with unchecked consent + honeypot (Wave 2, human-verify checkpoint)
+- [x] 27-03-PLAN.md — Email transport: migrate contact.ts to Resend SDK, React Email components (comparison + nurture) in all 5 locales, sendShortlistEmailAction with retry/schedule/idempotency (Wave 2, autonomous)
+- [ ] 27-04-PLAN.md — Lifecycle + analytics: cancelNurture on click/contact/unsubscribe, GET+POST unsubscribe route (RFC 8058), 4 new GA4 events + lead_source attribution, DMARC verification checkpoint (Wave 3, human-verify checkpoint)
 
-**Rationale:** Surfacing phrases like "Highest rated by 200+ travelers" or "Booked 15 times this month" near CTAs borrows other travelers' judgment and directly reduces decision friction and scam anxiety. Source: PMF-GTM §2.5.1 item 5-6.
-
-**Status:** Not Started
-
-**Plans:**
-- 28-01: Social proof component near product CTAs (review count + rating, booking frequency signals); wire into cruise/tour detail pages and product cards where data exists
+**Open questions resolved** (originally in `research/questions.md`):
+- Cruises AND tours (D-01)
+- Soft email gate, triggered by explicit user action (D-05)
+- 48hr follow-up sends conditionally; cancelled on click / contact-form / unsubscribe (D-08)
+- Single unchecked consent checkbox satisfies GDPR + PDPA + PDPD (D-11)
 
 ---
 
@@ -116,13 +119,13 @@ Plans:
 
 | Skill | When to invoke | Phases |
 |-------|----------------|--------|
-| `/impeccable:critique` | Before starting design changes — evaluate current state for highest-impact fixes. | 25, 28 |
-| `/impeccable:frontend-design` | When building new UI components that need high design quality. | 23, 25, 28 |
-| `/impeccable:polish` | After feature implementation — alignment, spacing, consistency. | 25, 28 |
-| `/impeccable:adapt` | After desktop UI — verify responsive behavior across breakpoints. | 23, 25, 28 |
-| `/impeccable:clarify` | When UX copy or microcopy needs improvement. | 25 (CTA copy), 28 (social proof framing) |
+| `/impeccable:critique` | Before starting design changes — evaluate current state for highest-impact fixes. | 25 |
+| `/impeccable:frontend-design` | When building new UI components that need high design quality. | 23, 25 |
+| `/impeccable:polish` | After feature implementation — alignment, spacing, consistency. | 25 |
+| `/impeccable:adapt` | After desktop UI — verify responsive behavior across breakpoints. | 23, 25 |
+| `/impeccable:clarify` | When UX copy or microcopy needs improvement. | 25 (CTA copy) |
 | `/impeccable:audit` | Comprehensive quality audit before milestone completion. | Before launch |
 
 ---
 
-*Roadmap created: 2026-03-22 | Trimmed: 2026-04-12 — archived completed phases 0–24 to STATE.md | Phase 26 plan finalized: 2026-04-13*
+*Roadmap created: 2026-03-22 | Trimmed: 2026-04-12 — archived completed phases 0–24 to STATE.md | Phase 26 plan finalized: 2026-04-13 | Phase 25 marked complete + Phase 27 reframed to Shortlist Capture & Nurture: 2026-04-13*

@@ -7,6 +7,7 @@ import { useCallback, useState } from "react"
 import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { MobileNav } from "@/components/layout/mobile-nav"
+import { ShortlistBadge } from "@/components/shortlist/shortlist-badge"
 import { Button } from "@/components/ui/button"
 import {
   NavigationMenu,
@@ -77,6 +78,7 @@ export function Header() {
 
         {/* Right side actions */}
         <div className="flex items-center gap-2">
+          <ShortlistBadge />
           <LanguageSwitcher />
 
           {/* Contact CTA (desktop) */}

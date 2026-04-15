@@ -493,5 +493,80 @@
     "smallGroup": "Nhóm nhỏ",
     "authenticExperience": "Trải nghiệm đích thực",
     "ecoFriendly": "Thân thiện với môi trường"
+  },
+  "shortlist": {
+    "saveButton": {
+      "aria": "Lưu {name} vào danh sách của bạn",
+      "ariaRemove": "Xóa {name} khỏi danh sách của bạn",
+      "labelSave": "Lưu",
+      "labelSaved": "Đã lưu"
+    },
+    "badge": {
+      "aria": "Xem danh sách của bạn ({count} đã lưu)",
+      "label": "Danh sách"
+    },
+    "drawer": {
+      "title": "Danh sách của bạn",
+      "empty": "Chưa có gì được lưu. Nhấn vào biểu tượng tim trên bất kỳ du thuyền hoặc tour nào để bắt đầu danh sách.",
+      "removeLabel": "Xóa",
+      "emailMe": "Gửi danh sách qua email",
+      "close": "Đóng",
+      "itemsCount": "{count, plural, other {Đã lưu #}}",
+      "clearAll": "Xóa tất cả",
+      "clearConfirmTitle": "Xóa danh sách của bạn?",
+      "clearConfirmDescription": "Thao tác này sẽ xóa tất cả {count} mục đã lưu. Không thể hoàn tác.",
+      "clearConfirmAction": "Xóa tất cả",
+      "clearConfirmCancel": "Hủy"
+    },
+    "emailForm": {
+      "heading": "Chúng tôi sẽ gửi danh sách + một vài điều cần kiểm tra trước khi đặt",
+      "emailLabel": "Địa chỉ email",
+      "emailPlaceholder": "you@example.com",
+      "consent": "Tôi đồng ý nhận danh sách đã lưu và một email nhắc tiếp theo. Có thể hủy bất cứ lúc nào.",
+      "privacyLink": "Chính sách bảo mật",
+      "submit": "Gửi danh sách cho tôi",
+      "sending": "Đang gửi\u2026",
+      "success": "Kiểm tra hộp thư — danh sách của bạn đang trên đường.",
+      "errorGeneric": "Có lỗi xảy ra. Vui lòng thử lại hoặc liên hệ {email}.",
+      "errorInvalidEmail": "Email có vẻ không đúng. Vui lòng kiểm tra lại."
+    },
+    "email1": {
+      "subjectCruise": "Danh sách Vịnh Hạ Long của bạn — {count} du thuyền đã lưu",
+      "subjectTour": "Danh sách Việt Nam của bạn — {count} tour đã lưu",
+      "subjectMixed": "Danh sách du lịch Việt Nam của bạn",
+      "preheader": "Những gì bạn đã lưu và vài điều chúng tôi sẽ kiểm tra trước khi đặt.",
+      "heading": "Đây là những gì bạn đã lưu",
+      "tipsHeadingCruise": "3 điều cần kiểm tra trước khi đặt du thuyền Vịnh Hạ Long",
+      "tipsHeadingTour": "3 điều cần kiểm tra trước khi đặt tour Việt Nam",
+      "tipsCruise": [
+        "Kiểm tra xem hành trình có bao gồm chèo kayak hoặc dừng ở bãi biển không — những trải nghiệm tuyệt nhất ở Vịnh Hạ Long diễn ra bên ngoài tàu chính.",
+        "Xác nhận vị trí cabin — tầng thấp êm hơn nhưng tầng cao có tầm nhìn đẹp hơn.",
+        "Hỏi xem có bao gồm đưa đón từ Hà Nội không — đây là quãng đường 3 tiếng mỗi chiều."
+      ],
+      "tipsTour": [
+        "Xác nhận phí vào cửa có được bao gồm không — mức này chênh lệch rất nhiều và cộng dồn lại khá lớn.",
+        "Hỏi về quy mô nhóm — tour nhóm nhỏ (≤12) là trải nghiệm khác hẳn so với tour xe buýt.",
+        "Kiểm tra nhịp độ — 'thoải mái' với bên này có thể là 12 giờ trên đường với bên khác."
+      ],
+      "replyCta": "Câu hỏi? Chỉ cần trả lời email này — một thành viên thực sự trong nhóm của chúng tôi sẽ liên lạc.",
+      "unsubscribe": "Hủy đăng ký",
+      "viewDetails": "Xem chi tiết"
+    },
+    "email2": {
+      "subject": "Bạn vẫn đang nghĩ về chuyến đi Việt Nam?",
+      "preheader": "Chúng tôi ở đây nếu bạn muốn trao đổi.",
+      "heading": "Không áp lực — chỉ hỏi thăm",
+      "body": "Du khách thường dành vài tuần để thu hẹp lựa chọn. Nếu bạn muốn trao đổi với người đã thực sự đi trên những du thuyền này, chúng tôi chỉ cách một email.",
+      "cta": "Nói chuyện với nhóm của chúng tôi",
+      "unsubscribe": "Hủy đăng ký"
+    },
+    "unsubscribe": {
+      "metadata": {
+        "title": "Đã hủy đăng ký"
+      },
+      "heading": "Bạn đã hủy đăng ký",
+      "body": "Chúng tôi sẽ không gửi thêm email danh sách. Bạn vẫn có thể duyệt và lưu bất cứ lúc nào.",
+      "backHome": "Về trang chủ"
+    }
   }
 }

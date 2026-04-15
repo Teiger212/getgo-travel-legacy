@@ -1,11 +1,13 @@
 "use server"
 
 import { verifyEmail } from "@emailcheck/email-validator-js"
+import { Resend } from "resend"
 import { buildInquiryEmail, getInquiryRecipients, isSpamSubmission } from "@/lib/contact-inquiry"
 import { contactSchema } from "@/lib/schemas/contact"
+import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
 
-const RESEND_API_URL = "https://api.resend.com/emails"
 const TRANSIENT_RETRY_STATUSES = new Set([408, 409, 425, 429, 500, 502, 503, 504])
+const MAX_ATTEMPTS = 3
 
 export type ContactSubmissionResult =
   | {
@@ -29,40 +31,34 @@ async function sendInquiryWithResend(data: ReturnType<typeof contactSchema.parse
     return { ok: false as const, reason: "missing_api_key" }
   }
 
+  const resend = new Resend(apiKey)
   const { from, to } = getInquiryRecipients(process.env)
   const email = buildInquiryEmail(data)
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const response = await fetch(RESEND_API_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        html: email.html,
-        reply_to: data.email.trim(),
-        subject: email.subject,
-        text: email.text,
-        to: [to],
-      }),
-      cache: "no-store",
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    const { data: sent, error } = await resend.emails.send({
+      from,
+      to: [to],
+      subject: email.subject,
+      html: email.html,
+      text: email.text,
+      replyTo: data.email.trim(),
     })
 
-    if (response.ok) {
+    if (!error && sent) {
       return { ok: true as const }
     }
 
-    const errorText = await response.text()
-    if (attempt < 2 && TRANSIENT_RETRY_STATUSES.has(response.status)) {
+    const status = error?.statusCode
+    const isTransient = typeof status === "number" && TRANSIENT_RETRY_STATUSES.has(status)
+    if (attempt < MAX_ATTEMPTS - 1 && isTransient) {
       await sleep(250 * (attempt + 1))
       continue
     }
 
     console.error("[contact] resend delivery failed", {
-      reason: errorText.slice(0, 300),
-      status: response.status,
+      reason: error?.message?.slice(0, 300) ?? "unknown",
+      status,
     })
 
     return { ok: false as const, reason: "delivery_failed" }
@@ -105,6 +101,15 @@ export async function sendContactEmail(data: unknown) {
   if (!delivery.ok) {
     return { success: false as const, error: "delivery_failed" } satisfies ContactSubmissionResult
   }
+
+  // Fire-and-forget: a successful inquiry means the user is already in the
+  // funnel, so any pending shortlist nurture Email 2 for this address is
+  // redundant. Not awaited — we never want Sanity/Resend latency to hold up
+  // the form response.
+  cancelNurtureByEmail(parsed.data.email.trim(), "contact_form").catch(() => {
+    // Non-blocking: runtime logs the failure. A stuck cancel doesn't fail
+    // the user's contact submission.
+  })
 
   return {
     success: true as const,
