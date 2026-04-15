@@ -7,5 +7,11 @@ test("clicking save on a ProductCard does not navigate", async ({ page }) => {
   const urlBefore = page.url()
   await saveBtn.click()
   await expect(page).toHaveURL(urlBefore)
-  await expect(saveBtn).toHaveAttribute("aria-pressed", "true")
+  // Wait for aria-label to flip — proves useShortlist committed the write.
+  // Clicking before hydration can leave aria-pressed stuck on "false".
+  await expect(card.getByRole("button", { name: /Remove .* from your shortlist/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+    { timeout: 10_000 },
+  )
 })
