@@ -29,17 +29,19 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
   const onClick = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
     e.stopPropagation()
+    // Read fresh — `saved` is gated on `hydrated` for SSR-safe rendering, but
+    // the click can fire before hydration commits, which would mis-label a
+    // remove as an add in analytics. toggleItem already re-reads from storage.
+    const wasSaved = isSaved(product.id)
     toggleItem({
       id: product.id,
       slug: product.slug,
       productType: product.productType,
     })
-    // Fire after the toggle — `saved` is pre-toggle state, so the action we
-    // just performed is the inverse. Use it directly.
     trackShortlistSave({
       locale,
       pagePath,
-      action: saved ? "remove" : "add",
+      action: wasSaved ? "remove" : "add",
       productType: product.productType,
       productSlug: product.slug,
     })
