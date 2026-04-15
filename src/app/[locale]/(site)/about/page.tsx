@@ -8,6 +8,7 @@ import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
+import { getBrand } from "@/lib/brand"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import {
   buildJsonLdGraph,
@@ -41,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, tc, nt, sanityTeam, settings] = await Promise.all([
+  const [t, tc, nt, sanityTeam, settings, brand] = await Promise.all([
     getTranslations("about"),
     getTranslations("common"),
     getTranslations("nav"),
@@ -55,6 +56,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       params: { language: locale },
       tags: ["siteSettings"],
     }),
+    getBrand(),
   ])
 
   const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
@@ -78,6 +80,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ratingValue: settings?.ratingValue,
             ratingCount: settings?.ratingCount,
             bestRating: settings?.bestRating,
+            brandName: brand.name,
+            email: brand.email,
           }),
           ...(team ? generatePersonJsonLd(team.map((m) => ({ name: m.name, role: m.role }))) : []),
         )}

@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { CheckCircle2, Loader2 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useRef, useState } from "react"
 import { useForm } from "react-hook-form"
@@ -88,15 +89,26 @@ export function ShortlistEmailForm({
 
   if (status === "success") {
     return (
-      <p role="status" className="mt-6 rounded-lg bg-emerald-bay/10 p-4 text-sm text-emerald-bay">
-        {t("success")}
-      </p>
+      <div
+        role="status"
+        className="mt-6 flex items-start gap-3 rounded-lg border border-emerald-bay/20 bg-emerald-bay/5 p-4 text-sm text-emerald-bay motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+      >
+        <CheckCircle2
+          className="mt-0.5 h-5 w-5 flex-none motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500"
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+        <div className="space-y-1.5">
+          <p className="leading-relaxed">{t("success")}</p>
+          <p className="text-xs text-emerald-bay/75">{t("successHint")}</p>
+        </div>
+      </div>
     )
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
-      <h3 className="text-lg font-semibold text-foreground">{t("heading")}</h3>
+    <form onSubmit={onSubmit} className="mt-6 space-y-5" noValidate>
+      <h3 className="text-lg font-semibold tracking-tight text-foreground">{t("heading")}</h3>
 
       <input type="hidden" {...register("locale")} value={locale} />
       <input
@@ -105,7 +117,7 @@ export function ShortlistEmailForm({
         {...register("submittedAt", { valueAsNumber: true })}
       />
 
-      {/* Honeypot — visually hidden, not a part of zod validation */}
+      {/* Honeypot — visually hidden, not part of zod validation */}
       <div
         className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
         aria-hidden="true"
@@ -120,7 +132,7 @@ export function ShortlistEmailForm({
         />
       </div>
 
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         <label htmlFor="shortlist-email" className="block text-sm font-medium text-foreground">
           {t("emailLabel")}
         </label>
@@ -129,35 +141,40 @@ export function ShortlistEmailForm({
           type="email"
           autoComplete="email"
           placeholder={t("emailPlaceholder")}
+          aria-invalid={status === "error_email" || undefined}
           {...register("email")}
         />
       </div>
 
-      <label className="flex items-start gap-2 text-sm text-foreground">
+      <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-foreground">
         <input
           type="checkbox"
-          className="mt-0.5 h-4 w-4 rounded border border-input text-primary focus-visible:outline-2 focus-visible:outline-emerald-bay"
+          className="mt-0.5 h-4 w-4 flex-none cursor-pointer rounded border border-input text-emerald-bay accent-emerald-bay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
           {...register("consent")}
         />
         <span>
           {t("consent")}{" "}
-          <Link href="/privacy" className="underline hover:text-emerald-bay">
+          <Link
+            href="/privacy"
+            className="underline underline-offset-2 transition-colors hover:text-emerald-bay"
+          >
             {t("privacyLink")}
           </Link>
         </span>
       </label>
 
       <Button type="submit" disabled={!isValid || !consent || submitting} className="w-full">
+        {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
         {submitting ? t("sending") : t("submit")}
       </Button>
 
       {status === "error_email" && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {t("errorInvalidEmail")}
         </p>
       )}
       {status === "error_generic" && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {t("errorGeneric", { email: replyToEmail })}
         </p>
       )}

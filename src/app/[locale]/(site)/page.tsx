@@ -7,7 +7,7 @@ import { HomeCta } from "@/components/home/home-cta"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { Skeleton } from "@/components/ui/skeleton"
-import { getBrandName } from "@/lib/brand"
+import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import {
@@ -28,7 +28,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, brandName] = await Promise.all([getTranslations("metadata"), getBrandName()])
+  const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
+  const brandName = brand.name
   const title = t("homeTitle")
   const description = t("homeDescription")
   const canonical = locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
@@ -82,7 +83,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const reviews = externalReviews ?? []
   const usps = siteSettings?.usps ?? []
   const stats = siteSettings?.stats ?? []
-  const brandName = await getBrandName()
+  const brand = await getBrand()
+  const brandName = brand.name
 
   return (
     <main className="-mt-16">
@@ -104,6 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ratingCount: siteSettings?.ratingCount,
             bestRating: siteSettings?.bestRating,
             brandName,
+            email: brand.email,
           }),
           generateWebSiteJsonLd(locale, brandName),
         )}

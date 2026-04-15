@@ -20,7 +20,7 @@ import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
-import { getBrandName } from "@/lib/brand"
+import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { formatDuration } from "@/lib/format-duration"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
@@ -90,7 +90,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: await getBrandName(),
+      siteName: (await getBrand()).name,
       locale: LOCALE_TO_BCP47[locale] ?? locale,
       type: "article",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
