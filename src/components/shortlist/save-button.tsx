@@ -34,8 +34,6 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
       slug: product.slug,
       productType: product.productType,
     })
-    // Fire after the toggle — `saved` is pre-toggle state, so the action we
-    // just performed is the inverse. Use it directly.
     trackShortlistSave({
       locale,
       pagePath,
