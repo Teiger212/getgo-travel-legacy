@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
-import { getBrandEmail } from "@/lib/brand"
+import { getBrand } from "@/lib/brand"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 
 export const revalidate = false // fully static — no data fetching
@@ -28,11 +28,12 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt, email] = await Promise.all([
+  const [t, nt, brand] = await Promise.all([
     getTranslations("legal"),
     getTranslations("nav"),
-    getBrandEmail(),
+    getBrand(),
   ])
+  const { email } = brand
 
   return (
     <ContentPageLayout
