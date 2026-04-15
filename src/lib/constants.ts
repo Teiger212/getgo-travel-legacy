@@ -34,9 +34,19 @@ export const DEFAULT_BRAND_CONFIG: BrandConfig = {
   email: "hello@lanternroute.com",
 }
 
+const GETGO_CONFIG: BrandConfig = {
+  name: "GetGo Travel",
+  email: "info@getgotravel.com",
+}
+
 /** Pure function — no server/client deps. Safe to import anywhere. */
 export function getBrandConfigFromHostname(hostname: string): BrandConfig {
-  return BRAND_CONFIG[hostname] ?? DEFAULT_BRAND_CONFIG
+  if (BRAND_CONFIG[hostname]) return BRAND_CONFIG[hostname]
+  // Vercel previews (e.g. getgo-travel-abc123-teiger212s-projects.vercel.app)
+  // show the GetGo Travel brand so demos to partners read naturally. Production
+  // (lanternroute.com) stays on Lantern Route via the exact-match above.
+  if (hostname.endsWith(".vercel.app")) return GETGO_CONFIG
+  return DEFAULT_BRAND_CONFIG
 }
 
 /** Backward-compatible wrapper — returns just the brand display name. */
