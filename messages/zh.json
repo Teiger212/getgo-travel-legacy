@@ -528,6 +528,7 @@
       "submit": "发送我的收藏列表",
       "sending": "发送中\u2026",
       "success": "请查看您的收件箱 — 收藏列表正在路上。",
+      "successHint": "邮件通常在一分钟内送达。若未看到，请检查促销或垃圾邮件文件夹。",
       "errorGeneric": "出现错误，请重试或联系 {email}。",
       "errorInvalidEmail": "邮箱地址格式不正确，请检查后重试。"
     },

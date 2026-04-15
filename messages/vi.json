@@ -527,6 +527,7 @@
       "submit": "Gửi danh sách cho tôi",
       "sending": "Đang gửi\u2026",
       "success": "Kiểm tra hộp thư — danh sách của bạn đang trên đường.",
+      "successHint": "Email thường đến trong vòng một phút. Nếu chưa thấy, hãy kiểm tra mục Quảng cáo hoặc Thư rác.",
       "errorGeneric": "Có lỗi xảy ra. Vui lòng thử lại hoặc liên hệ {email}.",
       "errorInvalidEmail": "Email có vẻ không đúng. Vui lòng kiểm tra lại."
     },

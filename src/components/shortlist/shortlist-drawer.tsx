@@ -1,5 +1,7 @@
 "use client"
 
+import { AnimatePresence, motion } from "framer-motion"
+import { Heart, X } from "lucide-react"
 import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
@@ -89,8 +91,11 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
         </SheetHeader>
 
         {count === 0 ? (
-          <div className="flex-1 px-4 pb-6">
-            <p className="mt-8 text-sm text-muted-foreground">{t("empty")}</p>
+          <div className="flex flex-1 flex-col items-center justify-center px-6 pb-12 text-center">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
+              <Heart className="h-7 w-7 text-muted-foreground" strokeWidth={1.75} />
+            </div>
+            <p className="max-w-[24ch] text-sm text-muted-foreground">{t("empty")}</p>
           </div>
         ) : showForm ? (
           <div className="flex-1 overflow-y-auto px-4 pb-6">
@@ -103,11 +108,14 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
           </div>
         ) : (
           <>
-            <div className="flex items-center justify-between px-4 pt-4 text-xs text-muted-foreground">
-              <span>{t("itemsCount", { count })}</span>
+            <div className="flex items-center justify-between border-b border-border px-4 pb-3 pt-2 text-xs text-muted-foreground">
+              <span className="font-medium">{t("itemsCount", { count })}</span>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <button type="button" className="cursor-pointer underline hover:text-destructive">
+                  <button
+                    type="button"
+                    className="cursor-pointer rounded transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+                  >
                     {t("clearAll")}
                   </button>
                 </AlertDialogTrigger>
@@ -131,7 +139,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
               </AlertDialog>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-4 pt-3">
+            <div className="flex-1 overflow-y-auto px-4 py-3">
               {loading && resolved.length === 0 ? (
                 <ul className="space-y-4" aria-busy="true">
                   {items.map((i) => (
@@ -147,49 +155,72 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                 </ul>
               ) : (
                 <ul className="space-y-4">
-                  {resolved.map((r) => {
-                    const detailHref = `/${r._type === "cruise" ? "cruises" : "tours"}/${r.slug.current}`
-                    return (
-                      <li key={r._id} className="flex gap-3">
-                        {r.imageUrl && (
-                          <Image
-                            src={r.imageUrl}
-                            alt=""
-                            width={96}
-                            height={64}
-                            className="h-16 w-24 flex-none rounded-lg bg-neutral-200 object-cover"
-                            {...(r.lqip
-                              ? { placeholder: "blur" as const, blurDataURL: r.lqip }
-                              : {})}
-                          />
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <Link
-                            href={detailHref}
-                            onClick={() => onOpenChange(false)}
-                            className="block truncate font-medium text-foreground hover:text-emerald-bay"
-                          >
-                            {r.name}
-                          </Link>
-                          {typeof r.price === "number" && (
-                            <p className="text-xs text-muted-foreground">${r.price}</p>
+                  <AnimatePresence initial={false}>
+                    {resolved.map((r) => {
+                      const detailHref = `/${r._type === "cruise" ? "cruises" : "tours"}/${r.slug.current}`
+                      return (
+                        <motion.li
+                          key={r._id}
+                          layout
+                          initial={false}
+                          exit={{
+                            opacity: 0,
+                            x: 24,
+                            transition: { duration: 0.22, ease: [0.25, 1, 0.5, 1] },
+                          }}
+                          className="group flex gap-3"
+                        >
+                          {r.imageUrl && (
+                            <Link
+                              href={detailHref}
+                              onClick={() => onOpenChange(false)}
+                              tabIndex={-1}
+                              aria-hidden="true"
+                              className="flex-none overflow-hidden rounded-lg"
+                            >
+                              <Image
+                                src={r.imageUrl}
+                                alt=""
+                                width={96}
+                                height={64}
+                                className="h-16 w-24 bg-neutral-200 object-cover transition-transform duration-300 group-hover:scale-105"
+                                {...(r.lqip
+                                  ? { placeholder: "blur" as const, blurDataURL: r.lqip }
+                                  : {})}
+                              />
+                            </Link>
                           )}
-                          <button
-                            type="button"
-                            onClick={() => remove(r._id)}
-                            className="mt-1 cursor-pointer text-xs text-muted-foreground underline hover:text-foreground"
-                          >
-                            {t("removeLabel")}
-                          </button>
-                        </div>
-                      </li>
-                    )
-                  })}
+                          <div className="min-w-0 flex-1">
+                            <Link
+                              href={detailHref}
+                              onClick={() => onOpenChange(false)}
+                              className="block truncate font-medium text-foreground transition-colors hover:text-emerald-bay focus-visible:outline-none focus-visible:text-emerald-bay focus-visible:underline"
+                            >
+                              {r.name}
+                            </Link>
+                            {typeof r.price === "number" && (
+                              <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                                ${r.price}
+                              </p>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => remove(r._id)}
+                              className="mt-1.5 inline-flex cursor-pointer items-center gap-1 rounded text-xs text-muted-foreground transition-colors hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-bay"
+                            >
+                              <X className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                              {t("removeLabel")}
+                            </button>
+                          </div>
+                        </motion.li>
+                      )
+                    })}
+                  </AnimatePresence>
                 </ul>
               )}
             </div>
 
-            <div className="shrink-0 px-4 py-4">
+            <div className="shrink-0 border-t border-border px-4 py-4">
               <Button
                 type="button"
                 onClick={() => setShowForm(true)}
