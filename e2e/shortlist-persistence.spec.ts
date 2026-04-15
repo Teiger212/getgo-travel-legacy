@@ -7,14 +7,12 @@ test("shortlist survives page reload", async ({ page }) => {
   // Wait for aria-label to flip — proves useShortlist committed the write to
   // localStorage before we reload. Clicking before hydration can otherwise
   // leave the store untouched.
-  await expect(card.getByRole("button", { name: /Remove .* from your shortlist/ })).toBeVisible({
-    timeout: 10_000,
-  })
+  await expect(card.getByRole("button", { name: /Remove .* from your shortlist/ })).toBeVisible()
   await page.reload()
   await expect(
     page
       .locator("[data-testid='product-card']")
       .first()
       .getByRole("button", { name: /Remove .* from your shortlist/ }),
-  ).toHaveAttribute("aria-pressed", "true", { timeout: 10_000 })
+  ).toHaveAttribute("aria-pressed", "true")
 })

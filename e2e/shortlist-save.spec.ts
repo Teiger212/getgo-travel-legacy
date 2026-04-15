@@ -12,6 +12,5 @@ test("clicking save on a ProductCard does not navigate", async ({ page }) => {
   await expect(card.getByRole("button", { name: /Remove .* from your shortlist/ })).toHaveAttribute(
     "aria-pressed",
     "true",
-    { timeout: 10_000 },
   )
 })
