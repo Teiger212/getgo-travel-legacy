@@ -43,7 +43,7 @@ const NEW_USPS: Array<{ icon: string; title: string; description: string }> = [
     icon: "HandCoins",
     title: "Honest pricing",
     description:
-      "We won't tell you we're the cheapest. We will tell you exactly what you're paying for, what you're not, and when a cheaper option would actually serve you better.",
+      "We will tell you exactly what you're paying for, what you're not, and when a cheaper option would actually serve you better.",
   },
   {
     icon: "Compass",

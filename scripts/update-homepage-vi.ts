@@ -53,7 +53,7 @@ const NEW_USPS: Array<{ icon: string; title: string; description: string }> = [
     icon: "HandCoins",
     title: "Giá cả trung thực",
     description:
-      "Chúng tôi sẽ không nói rằng mình rẻ nhất. Chúng tôi sẽ nói chính xác bạn đang trả cho điều gì, điều gì không bao gồm, và khi nào một lựa chọn rẻ hơn thực sự sẽ phù hợp với bạn hơn.",
+      "Chúng tôi sẽ nói chính xác bạn đang trả cho điều gì, điều gì không bao gồm, và khi nào một lựa chọn rẻ hơn thực sự sẽ phù hợp với bạn hơn.",
   },
   {
     icon: "Compass",
