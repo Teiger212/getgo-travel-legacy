@@ -40,12 +40,15 @@ describe("stripMarkdown", () => {
     expect(stripMarkdown("* Item one\n* Item two")).toBe("Item one\nItem two")
   })
 
-  it("removes italic with asterisks", () => {
-    expect(stripMarkdown("*italic text*")).toBe("italic text")
+  it("preserves single-asterisk patterns in prose (e.g. '3* hotel')", () => {
+    // Phase 29: italic stripping removed because it corrupts legitimate prose.
+    expect(stripMarkdown("3* hotel with great views")).toBe("3* hotel with great views")
   })
 
-  it("removes italic with underscores", () => {
-    expect(stripMarkdown("_italic text_")).toBe("italic text")
+  it("preserves underscored identifiers in prose (e.g. 'check_in')", () => {
+    expect(stripMarkdown("Tour begins with check_in at the hotel")).toBe(
+      "Tour begins with check_in at the hotel",
+    )
   })
 
   it("removes fenced code blocks", () => {
@@ -143,5 +146,80 @@ describe("stripMarkdown", () => {
 
   it("removes image markdown before processing links", () => {
     expect(stripMarkdown("![alt](img.gif) [link text](url)")).toBe("link text")
+  })
+
+  // Phase 29: literal escape sequences from JSON-stringified pasted content
+
+  it("converts \\\\n escape sequences to real newlines", () => {
+    expect(stripMarkdown("Day 1: Hanoi\\nDay 2: Sapa")).toBe("Day 1: Hanoi\nDay 2: Sapa")
+  })
+
+  it("converts \\\\t to tab", () => {
+    expect(stripMarkdown("Time:\\t10am")).toBe("Time:\t10am")
+  })
+
+  it("strips \\\\r carriage returns entirely", () => {
+    expect(stripMarkdown("line one\\rline two")).toBe("line oneline two")
+  })
+
+  it("unescapes forward slashes (\\\\/ → /)", () => {
+    expect(stripMarkdown("departures Tue\\/Thu\\/Sat")).toBe("departures Tue/Thu/Sat")
+  })
+
+  it("unescapes asterisks (\\\\* → *)", () => {
+    expect(stripMarkdown("rated 5\\* by guests")).toBe("rated 5* by guests")
+  })
+
+  it("unescapes quotes (\\\\\" → \" and \\\\' → ')", () => {
+    expect(stripMarkdown("the \\\"luxury\\\" cabin and the captain\\'s table")).toBe(
+      'the "luxury" cabin and the captain\'s table',
+    )
+  })
+
+  // Phase 29: many-slash collapse
+
+  it("collapses 3+ consecutive slashes to one", () => {
+    expect(stripMarkdown("see ////docs/itinerary")).toBe("see /docs/itinerary")
+  })
+
+  it("preserves https:// URLs (only 2 slashes — not many)", () => {
+    expect(stripMarkdown("Visit https://www.lanternroute.com/cruises today")).toBe(
+      "Visit https://www.lanternroute.com/cruises today",
+    )
+  })
+
+  it("preserves single slashes in dates and paths", () => {
+    expect(stripMarkdown("Tour runs 12/25 to 1/5 in /halong-bay region")).toBe(
+      "Tour runs 12/25 to 1/5 in /halong-bay region",
+    )
+  })
+
+  // Phase 29: HTML entities
+
+  it("decodes &amp; to ampersand", () => {
+    expect(stripMarkdown("food &amp; drink included")).toBe("food & drink included")
+  })
+
+  it("decodes &quot; and &apos; to quotes", () => {
+    expect(stripMarkdown("the &quot;deluxe&quot; suite, captain&apos;s favorite")).toBe(
+      "the \"deluxe\" suite, captain's favorite",
+    )
+  })
+
+  it("decodes &#39; numeric entity to apostrophe", () => {
+    expect(stripMarkdown("guest&#39;s choice")).toBe("guest's choice")
+  })
+
+  it("decodes &nbsp; to space", () => {
+    expect(stripMarkdown("includes&nbsp;all meals")).toBe("includes all meals")
+  })
+
+  it("decodes &lt; and &gt; to angle brackets", () => {
+    expect(stripMarkdown("groups &lt;10 guests &gt;5 years")).toBe("groups <10 guests >5 years")
+  })
+
+  it("idempotent on already-clean prose with single-asterisk and underscores", () => {
+    const input = "3* hotel with check_in at 2pm. Visit https://example.com for 5/10 dates."
+    expect(stripMarkdown(input)).toBe(input)
   })
 })
