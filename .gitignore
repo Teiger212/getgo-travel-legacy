@@ -139,4 +139,5 @@ scripts/output/
 __pycache__/
 *.pyc
 .claude/worktrees/
+.worktrees/
 .gstack/
