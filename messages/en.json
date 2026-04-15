@@ -527,6 +527,7 @@
       "submit": "Send me my shortlist",
       "sending": "Sending\u2026",
       "success": "Check your inbox — your shortlist is on the way.",
+      "successHint": "It usually arrives within a minute. If you don't see it, peek in Promotions or Spam.",
       "errorGeneric": "Something went wrong. Please try again or reach us at {email}.",
       "errorInvalidEmail": "That email doesn't look right. Please check and try again."
     },
