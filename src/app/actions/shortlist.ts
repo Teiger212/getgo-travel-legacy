@@ -230,6 +230,13 @@ export async function sendShortlistEmailAction(
   }
 
   if (!email1Id) {
+    console.error("[shortlist] email1 send failed", {
+      statusCode: lastError?.statusCode,
+      message: lastError?.message,
+      from: recipients.from,
+      to: input.email,
+      jobId: job._id,
+    })
     await sanityWriteClient
       .patch(job._id)
       .set({
