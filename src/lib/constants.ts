@@ -24,10 +24,6 @@ export interface BrandConfig {
 }
 
 export const BRAND_CONFIG: Record<string, BrandConfig> = {
-  "getgo-travel.vercel.app": {
-    name: "GetGo Travel",
-    email: "info@getgotravel.com",
-  },
   "lanternroute.com": {
     name: "Lantern Route",
     email: "hello@lanternroute.com",
@@ -36,6 +32,10 @@ export const BRAND_CONFIG: Record<string, BrandConfig> = {
     name: "Lantern Route",
     email: "hello@lanternroute.com",
   },
+  // All *.vercel.app hostnames (production alias + per-deployment previews)
+  // are handled uniformly by the suffix fallback in
+  // getBrandConfigFromHostname → GETGO_CONFIG. Keeping a separate exact-key
+  // entry here would let it drift out of sync with the GetGo overrides.
 }
 
 export const DEFAULT_BRAND_CONFIG: BrandConfig = {
