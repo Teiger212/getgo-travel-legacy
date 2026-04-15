@@ -1,13 +1,14 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { cancelNurture } from "@/lib/shortlist/email-skip-check"
 
 // GET /api/shortlist/click?jobId=<id>&to=/cruises/<slug>&utm_*=...
 //
-// Click tracker for Email 1. Cancels the scheduled Email 2 for the given
-// jobId (fire-and-forget so the redirect isn't blocked), preserves any utm_*
-// params the inbox kept, and 302s to the in-site target `to`. Only in-site
-// paths are honored — any external `to` falls back to `/` (open-redirect
-// defense, threat T-27-12).
+// Click tracker for Email 1. Preserves any utm_* params the inbox kept and
+// 302s to the in-site target `to`. Only in-site paths are honored — any
+// external `to` falls back to `/` (open-redirect defense, threat T-27-12).
+//
+// A click is NOT a commitment signal for a 14-60 day travel research cycle,
+// so Email 2 ("still deciding?") stays scheduled. Cancellation now fires only
+// on explicit intent: contact-form submit, unsubscribe, or shortlist update.
 
 function safeRedirectTarget(raw: string | null): string {
   if (!raw) return "/"
@@ -18,7 +19,6 @@ function safeRedirectTarget(raw: string | null): string {
 }
 
 export async function GET(req: NextRequest) {
-  const jobId = req.nextUrl.searchParams.get("jobId")
   const target = safeRedirectTarget(req.nextUrl.searchParams.get("to"))
 
   const url = new URL(target, req.nextUrl.origin)
@@ -28,14 +28,6 @@ export async function GET(req: NextRequest) {
     if (k.startsWith("utm_") && !url.searchParams.has(k)) {
       url.searchParams.set(k, v)
     }
-  }
-
-  if (jobId) {
-    // Fire-and-forget: do not block the redirect on Sanity/Resend latency.
-    cancelNurture(jobId, "click").catch(() => {
-      // Errors are non-fatal — Resend may already have sent Email 2, or the
-      // job may be unknown. Either way, the user still lands on their page.
-    })
   }
 
   return NextResponse.redirect(url, { status: 302 })

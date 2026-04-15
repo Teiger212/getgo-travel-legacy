@@ -218,9 +218,10 @@ describe("buildShortlistTrackUrl", () => {
 })
 
 describe("getShortlistRecipients", () => {
-  it("reads from env variables when present", () => {
+  it("composes Name <email> from RESEND_FROM_NAME + RESEND_FROM_EMAIL", () => {
     const recipients = getShortlistRecipients({
-      RESEND_FROM_EMAIL: "Test <test@example.com>",
+      RESEND_FROM_NAME: "Test",
+      RESEND_FROM_EMAIL: "test@example.com",
       SHORTLIST_REPLY_TO: "support@example.com",
     } as unknown as NodeJS.ProcessEnv)
     expect(recipients.from).toBe("Test <test@example.com>")
@@ -229,7 +230,7 @@ describe("getShortlistRecipients", () => {
 
   it("falls back to brand defaults when env is empty", () => {
     const recipients = getShortlistRecipients({} as NodeJS.ProcessEnv)
-    expect(recipients.from).toContain("lanternroute.com")
+    expect(recipients.from).toBe("Lantern Route <hello@hello.lanternroute.com>")
     expect(recipients.replyTo).toContain("lanternroute.com")
   })
 })

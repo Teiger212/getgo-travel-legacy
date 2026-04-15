@@ -59,14 +59,16 @@ export function getShortlistUnsubscribeUrl(jobId: string): string {
 }
 
 /**
- * Default sender + reply-to for shortlist email. The verified Resend sender
- * (apex or subdomain) is supplied via env so the transport can be flipped
- * without code changes when DKIM for a new domain verifies.
+ * Default sender + reply-to for shortlist email. Splits RESEND_FROM_EMAIL
+ * (address) and RESEND_FROM_NAME (display) so this matches the contact-form
+ * sender contract (contact-inquiry.ts). Single source of truth per env var:
+ * both paths read the same values and produce the same `Name <email>` string.
  */
 export function getShortlistRecipients(env: NodeJS.ProcessEnv = process.env): ShortlistRecipients {
-  const from = env.RESEND_FROM_EMAIL?.trim() || "Lantern Route <hello@hello.lanternroute.com>"
+  const fromEmail = env.RESEND_FROM_EMAIL?.trim() || "hello@hello.lanternroute.com"
+  const fromName = env.RESEND_FROM_NAME?.trim() || "Lantern Route"
   const replyTo = env.SHORTLIST_REPLY_TO?.trim() || "hello@lanternroute.com"
-  return { from, replyTo }
+  return { from: `${fromName} <${fromEmail}>`, replyTo }
 }
 
 export async function buildShortlistEmail1(args: {

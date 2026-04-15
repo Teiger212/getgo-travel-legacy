@@ -1,13 +1,5 @@
 import { NextRequest } from "next/server"
-import { beforeEach, describe, expect, it, vi } from "vitest"
-
-const mocks = vi.hoisted(() => ({
-  cancelNurture: vi.fn(),
-}))
-
-vi.mock("@/lib/shortlist/email-skip-check", () => ({
-  cancelNurture: mocks.cancelNurture,
-}))
+import { describe, expect, it } from "vitest"
 
 import { GET } from "@/app/api/shortlist/click/route"
 
@@ -16,18 +8,12 @@ function makeReq(query: string) {
 }
 
 describe("GET /api/shortlist/click", () => {
-  beforeEach(() => {
-    mocks.cancelNurture.mockReset()
-    mocks.cancelNurture.mockResolvedValue({ cancelled: true })
-  })
-
-  it("calls cancelNurture(jobId, 'click') and 302s to the in-site `to`", async () => {
+  it("302s to the in-site `to`", async () => {
     const res = await GET(makeReq("?jobId=job-1&to=/cruises/halong-lux"))
 
     expect(res.status).toBe(302)
     const location = res.headers.get("location") ?? ""
     expect(location).toContain("/cruises/halong-lux")
-    expect(mocks.cancelNurture).toHaveBeenCalledWith("job-1", "click")
   })
 
   it("redirects even when jobId is missing (no server error on malformed inbox links)", async () => {
@@ -35,7 +21,6 @@ describe("GET /api/shortlist/click", () => {
 
     expect(res.status).toBe(302)
     expect(res.headers.get("location")).toContain("/tours/mekong-3d")
-    expect(mocks.cancelNurture).not.toHaveBeenCalled()
   })
 
   it("defends against open-redirect: external `to` falls back to /", async () => {
