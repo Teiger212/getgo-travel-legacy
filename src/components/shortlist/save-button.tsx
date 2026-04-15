@@ -29,10 +29,6 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
   const onClick = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
     e.stopPropagation()
-    // Read fresh — `saved` is gated on `hydrated` for SSR-safe rendering, but
-    // the click can fire before hydration commits, which would mis-label a
-    // remove as an add in analytics. toggleItem already re-reads from storage.
-    const wasSaved = isSaved(product.id)
     toggleItem({
       id: product.id,
       slug: product.slug,
@@ -41,7 +37,7 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
     trackShortlistSave({
       locale,
       pagePath,
-      action: wasSaved ? "remove" : "add",
+      action: saved ? "remove" : "add",
       productType: product.productType,
       productSlug: product.slug,
     })
