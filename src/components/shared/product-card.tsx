@@ -65,11 +65,7 @@ export function ProductCard({
   priority,
 }: ProductCardProps) {
   return (
-    <Link
-      href={`${href}/${item.slug}`}
-      data-testid="product-card"
-      className="group block h-full"
-    >
+    <Link href={`${href}/${item.slug}`} data-testid="product-card" className="group block h-full">
       <Card className="flex h-full flex-col overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image

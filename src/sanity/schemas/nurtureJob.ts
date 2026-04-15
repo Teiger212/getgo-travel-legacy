@@ -26,7 +26,15 @@ export default defineType({
       name: "status",
       type: "string",
       options: {
-        list: ["pending", "scheduled", "scheduled_partial", "sent", "cancelled", "failed_email1", "skipped"],
+        list: [
+          "pending",
+          "scheduled",
+          "scheduled_partial",
+          "sent",
+          "cancelled",
+          "failed_email1",
+          "skipped",
+        ],
       },
       initialValue: "pending",
       validation: (r) => r.required(),
