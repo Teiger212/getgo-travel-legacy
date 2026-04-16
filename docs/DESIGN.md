@@ -32,7 +32,6 @@ International travelers (Western, Asian) researching and booking Vietnam travel 
 **Warm & organic** — gentle easing, natural-feeling transitions, slight bounce on reveals. Handcrafted feel, not mechanical. Like the watercolor hero — organic, not corporate.
 
 - Scroll reveals: Framer Motion FadeIn/StaggerChildren with soft easing
-- Hero animation: GSAP MotionPath (heavier, isolated to homepage only)
 - Hover states: subtle scale/shadow shifts, not dramatic transforms
 - Page transitions: quick fades, no heavy slide-ins
 - Always respect `prefers-reduced-motion` — show content immediately, no animation
@@ -61,4 +60,4 @@ Palette tokens work but are open to adjustment during polish phases — not lock
 - Hero: Parchment `#f5f0e8` — hero background (not yet tokenized)
 
 ## Typography
-Plus Jakarta Sans (400, 500, 600, 700, 800) via `next/font/google`. Single family for both headings and body, differentiated by weight and size. CJK fallback via `:lang()` selectors (system fonts, no bandwidth overhead).
+**Plus Jakarta Sans** (400, 500, 600, 700, 800) via `next/font/google` — body text, UI elements, navigation. **Lora** serif (400, 500, 600, 700) — hero headlines and editorial emphasis. The pairing gives editorial warmth (serif headlines) with clean readability (sans-serif body). CJK fallback via `:lang()` selectors (system fonts, no bandwidth overhead).
