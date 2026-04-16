@@ -92,7 +92,7 @@ export async function generateMetadata({
       url: canonical,
       siteName: (await getBrand()).name,
       locale: LOCALE_TO_BCP47[locale] ?? locale,
-      type: "article",
+      type: "website",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
