@@ -14,6 +14,7 @@ import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
 import { PortableText } from "@/components/shared/portable-text"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
+import { RelatedProductsSkeleton } from "@/components/shared/product-grid-skeleton"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
@@ -25,8 +26,8 @@ import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
 import { formatDuration } from "@/lib/format-duration"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
-import { getLqip } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -156,30 +157,7 @@ export default async function CruiseDetailPage({
         {/* Gallery */}
         <FadeIn>
           {(() => {
-            const galleryImages: { url: string; alt: string; lqip?: string }[] = []
-
-            if (isSanityConfigured && "mainImage" in cruise && cruise.mainImage) {
-              galleryImages.push({
-                url: urlFor(cruise.mainImage)
-                  .width(1200)
-                  .height(800)
-                  .auto("format")
-                  .quality(85)
-                  .url(),
-                alt: cruise.mainImage?.alt || cruise.name,
-                lqip: getLqip(cruise),
-              })
-            }
-
-            if (isSanityConfigured && "gallery" in cruise && cruise.gallery) {
-              for (const img of cruise.gallery) {
-                galleryImages.push({
-                  url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
-                  alt: img.alt || cruise.name,
-                  lqip: getLqip(img),
-                })
-              }
-            }
+            const galleryImages = buildGalleryImages(cruise)
 
             return galleryImages.length > 0 ? (
               <ImageGallery
@@ -356,22 +334,7 @@ export default async function CruiseDetailPage({
           </Suspense>
         </div>
 
-        <Suspense
-          fallback={
-            <div className="space-y-4">
-              <Skeleton className="h-8 w-48" />
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="space-y-3">
-                    <Skeleton className="aspect-video w-full rounded-lg" />
-                    <Skeleton className="h-5 w-3/4" />
-                    <Skeleton className="h-4 w-1/2" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          }
-        >
+        <Suspense fallback={<RelatedProductsSkeleton />}>
           <RelatedProducts
             type="cruise"
             currentSlug={slug}

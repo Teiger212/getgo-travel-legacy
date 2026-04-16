@@ -8,6 +8,7 @@ import { useFilterState } from "@/hooks/use-filter-state"
 import { usePathname } from "@/i18n/navigation"
 import { readAttributionState } from "@/lib/analytics/attribution"
 import { trackFilterApplied } from "@/lib/analytics/events"
+import { buildBestForFilterOptions } from "@/lib/best-for-labels"
 import { TOUR_FILTER_KEYS } from "@/lib/tour-filter-helpers"
 
 const REGIONS = [
@@ -114,18 +115,7 @@ export function TourFilters({
       {
         id: "bestFor",
         label: tc("bestFor") ?? "Best For",
-        options: [
-          { value: "couples", label: tc("bestFor_couples") },
-          { value: "families", label: tc("bestFor_families") },
-          { value: "solo", label: tc("bestFor_solo") },
-          { value: "groups", label: tc("bestFor_groups") },
-          { value: "adventure", label: tc("bestFor_adventure") },
-          { value: "luxury", label: tc("bestFor_luxury") },
-          { value: "honeymoon", label: tc("bestFor_honeymoon") },
-          { value: "photography", label: tc("bestFor_photography") },
-          { value: "culture", label: tc("bestFor_culture") },
-          { value: "budget", label: tc("bestFor_budget") },
-        ],
+        options: buildBestForFilterOptions(tc),
         activeValues: getParamValues("bestFor"),
         onChange: (value, checked) => trackedHandleMultiChange("bestFor", value, checked),
       },

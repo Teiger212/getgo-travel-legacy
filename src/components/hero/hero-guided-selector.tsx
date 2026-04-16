@@ -12,20 +12,16 @@ type TripLength = "short" | "medium" | "long"
 type Budget = "budget" | "mid" | "luxury"
 type Group = "solo" | "couple" | "family" | "group"
 
-const QUESTIONS = [
-  {
-    key: "tripLength",
-    options: ["short", "medium", "long"] as TripLength[],
-  },
-  {
-    key: "budget",
-    options: ["budget", "mid", "luxury"] as Budget[],
-  },
-  {
-    key: "group",
-    options: ["solo", "couple", "family", "group"] as Group[],
-  },
-] as const
+interface QuestionDef<T extends string> {
+  key: string
+  options: readonly T[]
+}
+
+const QUESTIONS: [QuestionDef<TripLength>, QuestionDef<Budget>, QuestionDef<Group>] = [
+  { key: "tripLength", options: ["short", "medium", "long"] },
+  { key: "budget", options: ["budget", "mid", "luxury"] },
+  { key: "group", options: ["solo", "couple", "family", "group"] },
+]
 
 const BUDGET_TO_PRICE: Record<Budget, string> = {
   budget: "under100",
@@ -40,13 +36,14 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
   const [step, setStep] = useState<Step>(0)
   const [length, setLength] = useState<TripLength | null>(null)
   const [budget, setBudget] = useState<Budget | null>(null)
-  const [group, setGroup] = useState<Group | null>(null)
+  const [, setGroup] = useState<Group | null>(null)
   const [navigating, setNavigating] = useState(false)
   const [direction, setDirection] = useState<"forward" | "back">("forward")
 
   const question = QUESTIONS[step]
 
-  function handleSelect(opt: TripLength | Budget | Group) {
+  // Each step renders only its own typed options, so the string arg is safe.
+  function handleSelect(opt: string) {
     if (step === 0) {
       setLength(opt as TripLength)
       setDirection("forward")
@@ -56,14 +53,13 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
       setDirection("forward")
       setStep(2)
     } else {
-      const selectedGroup = opt as Group
-      setGroup(selectedGroup)
+      setGroup(opt as Group)
       setNavigating(true)
 
       const resolvedBudget = budget ?? "mid"
       const params = new URLSearchParams()
       params.set("price", BUDGET_TO_PRICE[resolvedBudget])
-      params.set("group", selectedGroup)
+      params.set("group", opt)
       if (length) params.set("length", length)
 
       const destination = length === "short" ? "/cruises" : "/tours"

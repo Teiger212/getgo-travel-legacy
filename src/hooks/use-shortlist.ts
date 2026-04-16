@@ -1,19 +1,18 @@
 "use client"
 
-import { useLocale } from "next-intl"
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react"
+import { useTypedLocale } from "@/hooks/use-typed-locale"
 import {
   clearShortlist,
   getShortlistServerSnapshot,
   getShortlistSnapshot,
   type ShortlistItem,
-  type ShortlistState,
   subscribeShortlist,
   writeShortlist,
 } from "@/lib/shortlist/storage"
 
 export function useShortlist() {
-  const locale = useLocale() as ShortlistState["locale"]
+  const locale = useTypedLocale()
   const state = useSyncExternalStore(
     subscribeShortlist,
     getShortlistSnapshot,

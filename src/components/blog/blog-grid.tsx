@@ -89,11 +89,8 @@ function getCategoryLabel(
   t: ReturnType<typeof useTranslations<"blog">>,
 ): string | null {
   if (!category) return null
-  try {
-    return t(`categories.${category}`)
-  } catch {
-    return category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-  }
+  const key = `categories.${category}` as Parameters<typeof t>[0]
+  return t.has(key) ? t(key) : category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
 function FeaturedRow({
@@ -372,12 +369,10 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
           {t("filterAll")}
         </button>
         {CATEGORIES.map((cat) => {
-          let label: string
-          try {
-            label = t(`categories.${cat}`)
-          } catch {
-            label = cat.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-          }
+          const catKey = `categories.${cat}` as Parameters<typeof t>[0]
+          const label = t.has(catKey)
+            ? t(catKey)
+            : cat.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
           return (
             <button
               key={cat}
@@ -407,12 +402,8 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
             {t("filterAll")}
           </button>
           {availableRegions.map((region) => {
-            let label: string
-            try {
-              label = t(`regions.${region}`)
-            } catch {
-              label = region
-            }
+            const regionKey = `regions.${region}` as Parameters<typeof t>[0]
+            const label = t.has(regionKey) ? t(regionKey) : region
             return (
               <button
                 key={region}

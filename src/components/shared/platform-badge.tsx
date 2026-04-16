@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
 
-export function GoogleBadge({ className }: { className?: string }) {
+function GoogleBadge({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
       <svg
@@ -34,7 +34,7 @@ export function GoogleBadge({ className }: { className?: string }) {
   )
 }
 
-export function TripAdvisorBadge({ className }: { className?: string }) {
+function TripAdvisorBadge({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
       <svg

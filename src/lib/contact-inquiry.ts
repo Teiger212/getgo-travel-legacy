@@ -64,7 +64,10 @@ function buildAttributionSummary(label: string, value: string | undefined): stri
   ]
 }
 
-export function isSpamSubmission(data: ContactFormData, now = Date.now()): boolean {
+export function isSpamSubmission(
+  data: Pick<ContactFormData, "website" | "submittedAt">,
+  now = Date.now(),
+): boolean {
   if (data.website?.trim()) {
     return true
   }

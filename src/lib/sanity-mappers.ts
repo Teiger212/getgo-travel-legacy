@@ -84,3 +84,42 @@ export function mapTourToCard(
     regionId: tour.regions?.[0] ?? undefined,
   }
 }
+
+export interface GalleryImage {
+  url: string
+  alt: string
+  lqip?: string
+}
+
+/**
+ * Builds a gallery image array from a Sanity product's mainImage + gallery fields.
+ * Used by both cruise and tour detail pages to avoid duplicating the
+ * urlFor().width(1200).height(800).auto("format").quality(85) chain.
+ */
+export function buildGalleryImages(product: {
+  mainImage?: { alt?: string } | null
+  gallery?: Array<{ alt?: string }> | null
+  name: string
+}): GalleryImage[] {
+  const images: GalleryImage[] = []
+
+  if (isSanityConfigured && product.mainImage) {
+    images.push({
+      url: urlFor(product.mainImage).width(1200).height(800).auto("format").quality(85).url(),
+      alt: product.mainImage.alt || product.name,
+      lqip: getLqip(product),
+    })
+  }
+
+  if (isSanityConfigured && product.gallery) {
+    for (const img of product.gallery) {
+      images.push({
+        url: urlFor(img).width(1200).height(800).auto("format").quality(85).url(),
+        alt: img.alt || product.name,
+        lqip: getLqip(img),
+      })
+    }
+  }
+
+  return images
+}
