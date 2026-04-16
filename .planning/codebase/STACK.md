@@ -1,157 +1,116 @@
 # Technology Stack
 
-**Analysis Date:** 2026-04-11
+> Last updated: 2026-04-16
 
-## Languages
+## Runtime & Framework
+- **Node.js Runtime**: Next.js 16.2.1 (App Router)
+- **React Version**: 19.2.4 with React 19 JSX transform
+- **TypeScript**: 5.9.3 (strict mode enabled)
+- **Package Manager**: pnpm 10.32.1
 
-**Primary:**
-- TypeScript 5.x - Full application, strict mode enabled (`src/` directory, configuration in `tsconfig.json`)
+## Next.js Configuration
+- **File**: `next.config.ts`
+- **Plugin**: next-intl v4.9.1 via `createNextIntlPlugin("./src/i18n/request.ts")`
+- **Image Formats**: AVIF + WebP with remote pattern: `cdn.sanity.io`
+- **Security Headers** (applied to all non-studio routes):
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: DENY`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+  - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+  - CSP: allows Google Analytics, Vercel Analytics, Sanity CDN, YouTube embeds
 
-**Secondary:**
-- JavaScript - PostCSS configuration (`postcss.config.mjs`)
+## Internationalization
+- **Package**: next-intl v4.9.1
+- **Locales**: 5 languages (en=default, vi, zh, ko, ja)
+- **Setup**: `src/i18n/request.ts` + `src/i18n/routing.ts`
+- **Router Proxy**: `src/proxy.ts` (Next.js 16 middleware via `createMiddleware`)
+- **Translations**: `messages/{locale}.json`
+- **Vietnamese locale pack**: `@sanity/locale-vi-vn` for Sanity Studio
 
-## Runtime
+## UI & Styling
+- **CSS Framework**: Tailwind CSS v4 (with `@tailwindcss/postcss` v4)
+- **Component Library**: shadcn/ui (via Radix UI v1.4.3 primitives)
+- **Utilities**: clsx + tailwind-merge (via `cn()` helper), class-variance-authority
 
-**Environment:**
-- Node.js - Specified via package manager, development and production execution
-- Package Manager: pnpm 10.32.1 with lockfile (`pnpm-lock.yaml`)
+## Form & Data Validation
+- **Form**: react-hook-form v7.72.1
+- **Resolvers**: @hookform/resolvers v5.2.2
+- **Validation**: zod v4.3.6 (TypeScript-first schema validation)
+- **Email validation**: @emailcheck/email-validator-js v3.4.3 (MX record checks)
 
-**Runtime Execution:**
-- Next.js 16.2.1 App Router with React 19.2.4 (JSX transform via `react-jsx`)
-- dotenvx 1.59.1 for environment variable management (scripts: `dev`, `build`, `start` use `dotenvx run --`)
+## Animation & Motion
+- **Framer Motion**: v12.36.0+ (declarative animations, scroll reveals)
+- **Carousel**: Embla Carousel React v8.6.0
 
-## Frameworks
+## Headless CMS
+- **Sanity.io v5.20.0** (via next-sanity v12.2.2)
+- **Config**: `sanity.config.ts` with structure tool + vision plugin
+- **Client**: `src/sanity/lib/client.ts` with CDN enabled
+- **API Version**: 2024-01-01
+- **Schema Types**: `src/sanity/schemas/*.ts` (24 files including field schemas)
+- **Data Fetching**: `src/sanity/lib/fetch.ts` (with `sanityFetch` wrapper)
+- **Type Generation**: `pnpm typegen` — auto-generates from schemas + GROQ queries
 
-**Core Web:**
-- Next.js 16.2.1 - Full-stack React framework with App Router
-- React 19.2.4 - UI rendering engine with React 19 JSX transform
-- next-intl 4.8.3 - Internationalization for 5 locales (en, vi, zh, ko, ja) via `src/i18n/request.ts`
+## Metadata & SEO
+- **next-seo**: v7.2.0 (JSON-LD via `<JsonLdScript>`)
+- **Structured data**: `src/lib/structured-data.ts` — TravelAgency, TouristTrip, BlogPosting, CollectionPage, Person, WebSite schemas
 
-**Component Library & Styling:**
-- Tailwind CSS 4 - Utility-first CSS via `@tailwindcss/postcss` plugin (`postcss.config.mjs`)
-- shadcn/ui - Accessible component primitives built on Radix UI
-- Radix UI 1.4.3 - Headless UI components (`components/ui/` directory)
-- class-variance-authority 0.7.1 - Component variant management
-- clsx 2.1.1, tailwind-merge 3.5.0 - Class composition utilities via `cn()` helper
+## Components & UI
+- **Date Picker**: react-day-picker v9.14.0
+- **Portable Text**: @portabletext/react v6.0.3 (Sanity block content)
+- **Icons**: lucide-react v1.7.0 + @icons-pack/react-simple-icons v13.13.0
+- **Theme Support**: next-themes v0.4.6 (light mode only at launch)
+- **Toast Notifications**: sonner v2.0.7
 
-**Typography:**
-- Plus Jakarta Sans via `next/font/google` (400, 500, 600, 700, 800 weights)
-- Lora serif for hero headlines via `next/font/google`
+## Email
+- **Resend**: v6.10.0 (transactional email delivery)
+- **React Email**: v4.0.0 + @react-email/components v0.5.0 + @react-email/render v2.0.0
+- **Email templates**: `src/emails/` directory
+- **Dev preview**: `pnpm email:dev`
 
-**Forms & Validation:**
-- react-hook-form 7.72.1 - Form state management
-- @hookform/resolvers 5.2.2 - Schema integration
-- zod 4.3.6 - TypeScript-first schema validation
-- react-day-picker 9.14.0 - Date input component
+## Maps & Geography
+- **SVG Maps**: @svg-maps/vietnam v2.0.0 (Vietnamese regional boundaries)
 
-**Animation & Motion:**
-- Framer Motion 12.36.0 - Declarative animations, scroll reveals
-- gsap 3.14.2, @gsap/react 2.1.2 - GSAP for advanced motion (hero animations)
-- Embla Carousel React 8.6.0 - Carousel component
+## AI & Content Generation (dev/scripts only)
+- **Google GenAI SDK**: @google/genai v1.47.0 (Gemini Flash for content scripts)
+- **Anthropic SDK**: @anthropic-ai/sdk v0.80.0 (content audit scripts)
+- **OpenAI SDK**: openai v6.34.0 (content generation)
+- **Web Crawling**: @mendable/firecrawl-js v4.18.0 + firecrawl v4.18.0
 
-**Testing:**
-- Vitest 4.1.0 - Unit/integration test runner (`vitest.config.ts`)
-- @playwright/test 1.58.2 - E2E browser automation tests
-- @testing-library/react 16.3.2, @testing-library/jest-dom 6.9.1 - Component testing utilities
-- @testing-library/user-event 14.6.1 - User interaction simulation
-- jsdom 29.0.1 - DOM environment for tests
-- msw 2.12.14 - Mock Service Worker for API mocking
-- @vitest/coverage-v8 4.1.0 - Code coverage reporting
+## Analytics
+- **Vercel Analytics**: @vercel/analytics v2.0.1
+- **Vercel Speed Insights**: @vercel/speed-insights v2.0.0
+- **Google Analytics 4**: via GTM script in `src/components/layout/analytics.tsx`
 
-**Build & Dev Tools:**
-- Biome 2.4.8 - Unified formatter + linter (replaces ESLint, configuration: `biome.json`)
-- tsx 4.21.0 - TypeScript script executor for `scripts/` directory
-- size-limit 12.0.1 - JavaScript bundle size tracking
+## Image Processing
+- **sharp**: v0.34.5 (image optimization, LQIP generation — used by Next.js and scripts)
 
-**Code Organization:**
-- husky 9.1.7 - Git hooks manager
-- lint-staged 16.4.0 - Pre-commit linting and formatting
+## Testing
+- **Unit/Integration**: Vitest v4.1.4 + @vitejs/plugin-react v6.0.1
+  - Environment: `node` (not jsdom)
+  - Coverage: v8 provider via @vitest/coverage-v8
+  - Setup: `vitest.setup.ts` with @testing-library/jest-dom
+  - DOM testing: jsdom v29.0.1 + @testing-library/react v16.3.2
+- **E2E Testing**: @playwright/test v1.59.1
+  - 18 spec files in `e2e/` directory
+  - Browsers: Chromium headless shell
 
-## Key Dependencies
+## Code Quality & Tooling
+- **Formatter & Linter**: Biome v2.4.10 (replaces ESLint)
+  - Indentation: 2 spaces, line width: 100, LF line endings
+  - Double quotes, semicolons as-needed, trailing commas
+  - Scripts directory excluded from linting
+- **TypeScript Checker**: `pnpm exec tsc --noEmit`
+- **Pre-commit**: husky v9.1.7 + lint-staged v16.4.0 (runs `biome check --write`)
+- **Task Runner**: tsx v4.21.0 (TypeScript script executor)
+- **Bundle Size**: size-limit v12.0.1 (4 MB gzip limit on JS chunks)
+- **Env Management**: @dotenvx/dotenvx v1.59.1 (encrypted env files)
 
-**Critical:**
-- next-sanity 12.2.1 - Sanity.io client integration (`src/sanity/lib/client.ts`)
-- @sanity/image-url 2.1.0 - Image asset URL builder with LQIP support
-- sanity 5.18.0 - Headless CMS with Studio (`sanity.config.ts`, Studio at `/studio`)
+## Date & Time
+- **date-fns**: v4.1.0 (date manipulation utilities)
 
-**Content & Data:**
-- @portabletext/react 6.0.3 - Sanity rich text (block content) renderer
-- date-fns 4.1.0 - Date manipulation utilities
-- @svg-maps/vietnam 2.0.0 - Vietnam regional boundary SVG maps
-
-**Images & Media:**
-- sharp 0.34.5 - Image optimization, LQIP generation for Sanity assets
-- next/image - Built-in Next.js image optimization with AVIF + WebP formats
-
-**SEO & Metadata:**
-- next-seo 7.2.0 - JSON-LD structured data (TouristTrip, Article, BreadcrumbList)
-- lucide-react 1.7.0 - SVG icon library
-- @icons-pack/react-simple-icons 13.13.0 - Social media icons
-
-**UI Utilities:**
-- next-themes 0.4.6 - Theme provider (light mode only at launch)
-- sonner 2.0.7 - Toast notification library
-
-**Email & Contact:**
-- @emailcheck/email-validator-js 3.4.3 - Email validation with MX lookup and disposable check
-
-**Analytics & Monitoring:**
-- @vercel/analytics 2.0.1 - Vercel Web Analytics
-- @vercel/speed-insights 2.0.0 - Vercel Speed Insights (Core Web Vitals)
-
-**AI & Automation (Script-Only):**
-- @google/generative-ai 0.24.1 - Google Gemini API for map generation (`scripts/generate-map-variants.ts`)
-- @google/genai 1.47.0 - Alternative Google AI SDK
-- @anthropic-ai/sdk 0.80.0 - Anthropic Claude API (reserved for future use)
-- @mendable/firecrawl-js 4.18.0 - Web scraping with LLM extraction (`scripts/scrape-*.ts`)
-- firecrawl 4.18.0 - Firecrawl SDK (duplicate registration)
-
-## Configuration
-
-**Environment:**
-- File: `.env.example` (production) + `.env.local` (git-ignored)
-- Variables prefixed with `NEXT_PUBLIC_` exposed to browser
-- Server-only variables: `SANITY_API_TOKEN`, `ZOHO_*`, `RESEND_API_KEY`, `GOOGLE_API_KEY`, `SANITY_*_SECRET`
-- Public variables: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_SITE_URL`
-
-**Build Configuration:**
-- `next.config.ts` - Image formats (AVIF + WebP), remote patterns (cdn.sanity.io), security headers (CSP, HSTS, X-Frame-Options)
-- `tsconfig.json` - Target ES2017, strict mode, bundler resolution, path alias `@/*` → `./src/*`
-- `biome.json` - 2-space indentation, 100-char line width, double quotes, trailing commas, `asNeeded` semicolons
-- `vitest.config.ts` - jsdom environment, setup files, coverage reporting (v8)
-- `postcss.config.mjs` - Tailwind CSS v4 plugin
-- `components.json` - shadcn/ui component alias configuration
-
-**Git Configuration:**
-- `.gitignore` - Excludes root-level images (`/*.png`, `/*.jpg`, etc.), Sanity Studio, Next.js build artifacts
-- `biome.json` - VCS integration with git, uses `.gitignore`, default branch: main
-- Git worktrees supported via `.claude/worktrees/agent-*/` pattern
-
-**Code Quality Gates:**
-- Biome linter: type-aware imports, exhaustive dependencies, hook placement
-- Pre-commit hooks via husky + lint-staged (runs `biome check --write --no-errors-on-unmatched`)
-- Bundle size limit: 3.5 MB (gzip) for total JS chunks
-
-## Platform Requirements
-
-**Development:**
-- Node.js (via pnpm lockfile compatibility)
-- pnpm 10.32.1
-- TypeScript 5.x
-- Available port 3000 for dev server
-
-**Production:**
-- Vercel deployment (optimized for Next.js 16)
-- Environment variables: Sanity credentials, analytics ID, email service keys
-- CDN: Sanity CDN for image assets (`cdn.sanity.io`)
-- Security headers enforced via `next.config.ts`
-
-**Deployment-Specific:**
-- Analytics: Google Analytics 4 Measurement ID
-- Speed monitoring: Vercel Speed Insights
-- Email delivery: Resend API
-- CMS: Sanity v3 with CDN and API token
-
----
-
-*Stack analysis: 2026-04-11*
+## Environment Variables
+- **Config**: `.env.development` + `.env.production` (managed by dotenvx)
+- **Public Variables**: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION`, `NEXT_PUBLIC_GA_ID`
+- **Server-Only**: `SANITY_API_TOKEN`, `SANITY_REVALIDATE_SECRET`, `RESEND_API_KEY`, `DRAFT_SECRET`

@@ -1,362 +1,109 @@
-# Testing Patterns
-
-**Analysis Date:** 2026-04-11
-
-## Test Framework
-
-**Runner:**
-- Vitest v4.1.0 (replaces Jest)
-- Config: `vitest.config.ts` at project root
-- Environment: jsdom (browser-like environment)
-- Globals: enabled (no import of `describe`, `it`, `expect` required)
-
-**Assertion Library:**
-- Vitest built-in assertions
-- `@testing-library/jest-dom` via `vitest.setup.ts` for DOM matchers
-
-**Run Commands:**
-```bash
-pnpm test                   # Run all tests once
-pnpm test:watch            # Watch mode for development
-pnpm test:coverage         # Generate coverage report (v8 provider, lcov format)
-```
-
-**Coverage:**
-- Provider: v8
-- Reporters: text (console), lcov (file)
-- Output directory: `./coverage`
-- No enforced target (0% by default)
-
-## Test File Organization
-
-**Location:**
-- Colocated pattern: `src/lib/__tests__/utils.test.ts` (alongside source)
-- Unit tests: typically under `__tests__/` subdirectory within feature folder
-- E2E tests: root-level `/e2e/` directory with `.spec.ts` extension
-
-**Naming:**
-- Unit tests: `{feature}.test.ts` (e.g., `utils.test.ts`, `cruise-filters.test.ts`)
-- E2E tests: `{feature}.spec.ts` (e.g., `smoke.spec.ts`, `contact-form.spec.ts`)
-
-**Structure:**
-```
-src/
-├── lib/
-│   ├── utils.ts
-│   ├── __tests__/
-│   │   ├── utils.test.ts
-│   │   ├── contact-schema.test.ts
-│   │   └── structured-data.test.ts
-├── hooks/
-│   ├── use-brand-name.ts
-│   └── __tests__/
-│       └── cruise-filters.test.ts
-├── sanity/
-│   └── lib/
-│       ├── fetch.ts
-│       └── __tests__/
-│           └── fetch.test.ts
-e2e/
-├── smoke.spec.ts
-├── contact-form.spec.ts
-├── cruise-filters.spec.ts
-└── ...
-```
-
-## Test Structure
-
-**Suite Organization:**
-```typescript
-import { describe, expect, it } from "vitest"
-
-describe("featureName()", () => {
-  it("specific behavior: success case", () => {
-    expect(result).toBe(expected)
-  })
-
-  it("specific behavior: error case", () => {
-    expect(result).toEqual(expectedError)
-  })
-
-  describe("nested context", () => {
-    it("more specific case", () => {
-      expect(result).toBe(expected)
-    })
-  })
-})
-```
-
-**Patterns:**
-- Setup: `beforeEach()` hooks for test isolation, mocking state
-- Teardown: `afterEach()` hooks for cleanup (reset mocks, clear state)
-- Assertions: Use Vitest built-in `expect()` with chainable matchers
-
-**Example from `src/lib/__tests__/utils.test.ts`:**
-```typescript
-describe("cn()", () => {
-  it("merges class names", () => {
-    expect(cn("foo", "bar")).toBe("foo bar")
-  })
-
-  it("deduplicates conflicting Tailwind classes (tailwind-merge)", () => {
-    expect(cn("p-4", "p-2")).toBe("p-2")
-  })
-
-  it("handles falsy values gracefully", () => {
-    expect(cn("foo", undefined, "bar")).toBe("foo bar")
-  })
-})
-```
-
-## Mocking
-
-**Framework:** `vi` from vitest
-
-**Patterns:**
-- `vi.mock()` for module mocking (entire files)
-- `vi.fn()` for function mocks
-- `vi.hoisted()` for mocks accessed before imports (allows mutation)
-
-**Hoisted mocks (used in async module tests):**
-```typescript
-const mocks = vi.hoisted(() => ({
-  buildInquiryEmail: vi.fn(() => ({ html: "...", subject: "..." })),
-  getInquiryRecipients: vi.fn(() => ({ from: "...", to: "..." })),
-}))
-
-vi.mock("@/lib/contact-inquiry", () => ({
-  buildInquiryEmail: mocks.buildInquiryEmail,
-  getInquiryRecipients: mocks.getInquiryRecipients,
-}))
-
-describe("sendContactEmail", () => {
-  beforeEach(() => {
-    mocks.buildInquiryEmail.mockClear()
-    mocks.getInquiryRecipients.mockClear()
-  })
-  // ... tests
-})
-```
-
-**Example from `src/sanity/lib/__tests__/fetch.test.ts`:**
-```typescript
-vi.mock("next/headers", () => ({
-  draftMode: vi.fn().mockResolvedValue({ isEnabled: false }),
-}))
-
-vi.mock("@/sanity/lib/client", () => ({
-  get isSanityConfigured() {
-    return mockClientState.isSanityConfigured
-  },
-  get client() {
-    if (!mockClientState.isSanityConfigured) return null
-    return {
-      fetch: mockClientState.fetchFn,
-    }
-  },
-}))
-```
-
-**What to Mock:**
-- External APIs (Resend, Sanity client)
-- Next.js internals (`next/headers`, `next/navigation`)
-- Environment-specific behavior (draft mode, server config)
-
-**What NOT to Mock:**
-- Pure utility functions (cn(), getLqip())
-- Filter/sort helpers without side effects
-- Schema validators (Zod)
-- Internal business logic — test real behavior
-
-## Fixtures and Factories
-
-**Test Data:**
-- Inline objects for simple cases
-- Reusable constants for repeated shapes
-- No dedicated fixture library (keep dependencies light)
-
-**Example from `src/hooks/__tests__/cruise-filters.test.ts`:**
-```typescript
-describe("sortCruises()", () => {
-  const cruises = [
-    { name: "Zephyr", price: 300, rating: 4.2 },
-    { name: "Aurora", price: 100, rating: 4.9 },
-    { name: "Mist", price: 200, rating: 4.5 },
-  ]
-
-  it("sorts by rating descending (default)", () => {
-    const sorted = sortCruises(cruises, "rating")
-    expect(sorted[0].name).toBe("Aurora")
-  })
-})
-```
-
-**Location:**
-- Inline within test files (no external fixture files)
-- Repeat test data when each test needs different inputs
-- Extract shared test data only if used across multiple describe blocks
-
-## Coverage
-
-**Requirements:** None enforced (0% by default, no CI gate)
-
-**View Coverage:**
-```bash
-pnpm test:coverage
-# View report at ./coverage/index.html
-```
-
-**Coverage files generated:**
-- `./coverage/` directory with lcov HTML report
-- Used for manual review, not gated by CI
-
-## Test Types
-
-**Unit Tests:**
-- Scope: Pure functions, utilities, helpers
-- Approach: Test happy path + edge cases + error conditions
-- Location: `src/lib/__tests__/`, `src/hooks/__tests__/`
-- Examples: filter helpers, validators, data mappers
-
-**Integration Tests:**
-- Scope: Data fetching, mocked APIs, schema validation
-- Approach: Mock external dependencies (Sanity, Resend), test data flow
-- Location: `src/sanity/lib/__tests__/`, `src/app/actions/*.test.ts`
-- Example from `src/app/actions/contact.test.ts`: Mocks email builder, Resend API, spam detector
-
-**E2E Tests:**
-- Framework: Playwright v1.58.2
-- Scope: Full user flows (navigation, form submission, filtering)
-- Approach: No mocks — test against real localhost dev server
-- Location: `/e2e/` directory with `.spec.ts` files
-- Config: `playwright.config.ts` (auto-generated by `pnpm exec playwright install chromium`)
-
-## Common Patterns
-
-**Async Testing:**
-```typescript
-it("calls client.fetch with correct params", async () => {
-  mockClientState.fetchFn.mockResolvedValueOnce([{ _id: "1" }])
-  const { sanityFetch } = await import("@/sanity/lib/fetch")
-
-  const result = await sanityFetch({
-    query: "*[_type == 'cruise']",
-    params: { language: "en" },
-  })
-
-  expect(mockClientState.fetchFn).toHaveBeenCalledWith(
-    "*[_type == 'cruise']",
-    { language: "en" },
-    expect.any(Object)
-  )
-})
-```
-
-**Error Testing (Zod schema validation):**
-```typescript
-it("fails when name is missing", () => {
-  const result = contactSchema.safeParse({
-    email: "jane@example.com",
-    message: "Hello, I would like to book a cruise.",
-  })
-  expect(result.success).toBe(false)
-})
-
-it("fails when name is empty string", () => {
-  const result = contactSchema.safeParse({
-    name: "",
-    email: "jane@example.com",
-    message: "Hello, I would like to book a cruise.",
-  })
-  expect(result.success).toBe(false)
-})
-```
-
-**E2E: Page Error Tracking:**
-```typescript
-test.describe("Smoke Tests", () => {
-  let pageErrors: Error[] = []
-
-  test.beforeEach(async ({ page }) => {
-    pageErrors = []
-    page.on("pageerror", (error) => {
-      pageErrors.push(error)
-    })
-  })
-
-  test.afterEach(async () => {
-    expect(pageErrors, "Expected no uncaught JS errors").toHaveLength(0)
-  })
-
-  test("homepage loads", async ({ page }) => {
-    await page.goto("/")
-    await expect(page.locator("main")).toBeVisible()
-    const title = await page.title()
-    expect(title).toBeTruthy()
-  })
-})
-```
-
-**E2E: Form Testing with Validation:**
-```typescript
-test("shows validation errors on empty submission", async ({ page }) => {
-  await page.goto("/contact")
-  await expect(page.locator("main")).toBeVisible()
-
-  const submitButton = page.locator("button[type='submit']")
-  await submitButton.click()
-
-  const errors = page.locator("p.text-destructive")
-  await expect(errors.first()).toBeVisible()
-  await expect(page.getByText("Name is required")).toBeVisible()
-})
-
-test("shows invalid email error", async ({ page }) => {
-  await page.fill("#name", "Test User")
-  await page.fill("#email", "not-an-email")
-  await page.fill("#message", "This is a test message that is long enough to pass validation")
-
-  const submitButton = page.locator("button[type='submit']")
-  await submitButton.click()
-
-  await expect(page.getByText("Invalid email address")).toBeVisible()
-})
-```
-
-**E2E: Navigation Testing:**
-```typescript
-test("cruise detail page loads via navigation", async ({ page }) => {
-  await page.goto("/cruises")
-  await expect(page.locator("main")).toBeVisible()
-
-  // Click the first cruise product card
-  const cardLink = page.locator("a[href*='/cruises/']").first()
-  await expect(cardLink).toBeVisible()
-  await cardLink.click()
-
-  await page.waitForURL(/\/cruises\//)
-  await expect(page.locator("main")).toBeVisible({ timeout: 15_000 })
-  await expect(page.locator("h1")).toBeVisible()
-})
-```
-
-## Mocking Strategy
-
-**Sanity Fetch Mock (common pattern):**
-- Mock `@/sanity/lib/client` with configurable `isSanityConfigured` getter
-- Mock `next/headers` for `draftMode()`
-- Use hoisted state to mutate mock behavior per test
-- Import module dynamically after mocks are set up (via `await import()`)
-
-**Email/API Mocks:**
-- Mock API client libraries (Resend, Anthropic)
-- Mock global `fetch` for HTTP calls
-- Verify call count, arguments, return values
-
-**See examples in:**
-- `src/sanity/lib/__tests__/fetch.test.ts` (Sanity client mocking)
-- `src/app/actions/contact.test.ts` (email API mocking)
-
----
-
-*Testing analysis: 2026-04-11*
+# Testing
+
+> Last updated: 2026-04-16
+
+## Test Stack
+- **Unit/Integration**: Vitest v4.1.4 + @vitejs/plugin-react v6.0.1
+- **E2E**: Playwright v1.59.1 (Chromium headless)
+- **DOM Testing**: @testing-library/react v16.3.2 + @testing-library/jest-dom v6.9.1 + @testing-library/user-event v14.6.1
+- **Coverage**: @vitest/coverage-v8 (v8 provider, lcov + text reporters)
+
+## Configuration
+
+### Vitest (`vitest.config.ts`)
+- Environment: `node` (not jsdom — jsdom available via `@testing-library/react`)
+- Globals: `true` (no need to import `describe`, `it`, `expect`)
+- Setup: `vitest.setup.ts` (loads @testing-library/jest-dom matchers)
+- Path alias: `@/` → `./src/`
+- Include: `src/**/*.test.{ts,tsx}`, `scripts/**/*.test.ts`, `tests/**/*.test.ts`
+- Coverage directory: `./coverage`
+
+### Playwright (`playwright.config.ts`)
+- Browser: Chromium headless shell
+- Base URL: `http://localhost:3000`
+- Web server: `pnpm dev` (auto-started)
+
+## Test File Locations
+
+### Unit Tests (colocated `__tests__/` pattern)
+- `src/lib/__tests__/utils.test.ts` — cn() utility
+- `src/lib/__tests__/utils-getLqip.test.ts` — LQIP helper
+- `src/lib/__tests__/i18n-metadata.test.ts` — hreflang generation
+- `src/lib/__tests__/icon-map.test.ts` — icon resolver
+- `src/lib/__tests__/reading-time.test.ts` — blog reading time
+- `src/lib/__tests__/structured-data.test.ts` — JSON-LD generation
+- `src/lib/__tests__/product-mappers.test.ts` — Sanity data transforms
+- `src/lib/__tests__/sanity-mappers.test.ts` — Sanity data transforms
+- `src/lib/__tests__/cruise-filter-helpers.test.ts` — cruise filter logic
+- `src/lib/__tests__/tour-filter-helpers.test.ts` — tour filter logic
+- `src/lib/__tests__/contact-inquiry.test.ts` — email delivery logic
+- `src/lib/__tests__/contact-schema.test.ts` — Zod validation
+- `src/lib/__tests__/attribution.test.ts` — UTM attribution
+- `src/lib/analytics/events.test.ts` — GA4 events
+- `src/lib/shortlist-email.test.ts` — shortlist email delivery
+- `src/lib/shortlist/email-skip-check.test.ts` — email dedup logic
+- `src/lib/shortlist/storage.test.ts` — localStorage persistence
+- `src/hooks/__tests__/cruise-filters.test.ts` — filter hook
+- `src/hooks/use-shortlist.test.tsx` — shortlist hook
+- `src/sanity/lib/__tests__/fetch.test.ts` — sanityFetch wrapper
+
+### Component Tests
+- `src/components/shortlist/save-button.test.tsx` — save button behavior
+- `src/components/shortlist/shortlist-drawer.test.tsx` — drawer UI
+- `src/components/shortlist/shortlist-email-form.test.tsx` — email form
+
+### API Route Tests
+- `src/app/api/shortlist/click/route.test.ts` — click tracking
+- `src/app/api/shortlist/unsubscribe/route.test.ts` — unsubscribe handler
+
+### Server Action Tests
+- `src/app/actions/contact.test.ts` — contact form with Resend + retries
+
+### E2E Tests (18 specs in `e2e/`)
+- `e2e/smoke.spec.ts` — basic page loads
+- `e2e/navigation.spec.ts` — nav links, routing
+- `e2e/i18n.spec.ts` — locale switching
+- `e2e/contact-form.spec.ts` — form validation + submission
+- `e2e/cruise-filters.spec.ts` — cruise filter interactions
+- `e2e/tour-grid.spec.ts` — tour pagination
+- `e2e/blog-filters.spec.ts` — blog filtering
+- `e2e/image-gallery.spec.ts` — lightbox behavior
+- `e2e/booking-stub.spec.ts` — booking CTA
+- `e2e/hero-guided-selector.spec.ts` — hero interaction
+- `e2e/homepage-reviews.spec.ts` — testimonials
+- `e2e/mobile.spec.ts` — mobile nav, responsive
+- `e2e/not-found.spec.ts` — 404 handling
+- `e2e/seo.spec.ts` — meta tags, structured data
+- `e2e/shortlist-flow.spec.ts` — shortlist add/remove
+- `e2e/shortlist-persistence.spec.ts` — cross-page persistence
+- `e2e/shortlist-save.spec.ts` — save + email flow
+- `e2e/visual.spec.ts` — visual regression
+
+## Testing Patterns
+
+### Mocking (Vitest)
+- Hoisted mocks for async modules: `vi.hoisted()` + `vi.mock()`
+- Mock Sanity fetch: `vi.mock("@/sanity/lib/fetch")` with typed returns
+- Mock Resend: `vi.mock("resend")` with `send()` spy
+- Mock next-intl: `vi.mock("next-intl/server")` for `getTranslations()`
+- Mock headers/cookies: `vi.mock("next/headers")` for server-side tests
+
+### React Component Testing
+- Render with `@testing-library/react`
+- User events via `@testing-library/user-event`
+- Query by role/text (accessible queries preferred)
+
+### E2E Patterns (Playwright)
+- `page.on("pageerror")` — capture JS errors during navigation
+- `page.goto()` + `page.waitForLoadState("networkidle")` for stable assertions
+- `localStorage.setItem()` via `page.evaluate()` for seeding test state
+- `page.locator()` with CSS/role selectors
+- `expect(page).toHaveTitle()` / `toHaveURL()` for navigation assertions
+
+## Running Tests
+- `pnpm test` — run all Vitest tests once
+- `pnpm test:watch` — Vitest in watch mode
+- `pnpm test:coverage` — Vitest with v8 coverage report
+- `pnpm exec playwright test` — run all E2E tests
+- `pnpm exec playwright test --ui` — interactive E2E test UI
+- `pnpm exec playwright test e2e/smoke.spec.ts` — run specific spec

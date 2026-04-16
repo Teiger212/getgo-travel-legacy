@@ -1,326 +1,175 @@
 # Architecture
 
-**Analysis Date:** 2026-04-11
+> Last updated: 2026-04-16
 
-## Pattern Overview
+## Overview
+- Next.js 16 with React 19 & TypeScript 5 (App Router, server-component-first)
+- Sanity v3 CMS (schema-driven, parent/child translation pattern)
+- next-intl for i18n (en, vi, zh, ko, ja)
+- Tailwind CSS 4 with OKLch color system
+- shadcn/ui component library (Radix UI primitives)
+- Framer Motion for animations
 
-**Overall:** Multi-layer Next.js 16 (App Router) with Sanity v3 CMS as headless backend, i18n via next-intl, and component-driven UI via shadcn/ui + Framer Motion.
+## Data Architecture
 
-**Key Characteristics:**
-- Server components by default; client components for interactivity only
-- Content fetched from Sanity CMS with ISR (Incremental Static Regeneration) and draft mode support
-- Translation-aware GROQ queries with language fallback (requested locale → English)
-- Locale-prefixed routing (en=no prefix, others get `/vi/`, `/zh/`, `/ko/`, `/ja/`)
-- Centralized data mappers bridge Sanity schema to UI shape
+### Request Flow
+```
+Browser → Next.js (proxy.ts locale detection) → [locale] layout → page.tsx
+  → sanityFetch() → Sanity CDN (or preview API in draft mode)
+  → Server Component renders → Streams HTML to client
+  → Client Components hydrate (filters, maps, animations, shortlist)
+```
 
-## Layers
+### Sanity CMS Integration
+- **Client**: `src/sanity/lib/client.ts` — `createClient()` from next-sanity, CDN enabled
+- **Fetch**: `src/sanity/lib/fetch.ts` — `sanityFetch<T>()` with draft mode, revalidation tags, CDN caching
+- **Images**: `src/sanity/lib/image.ts` — `urlFor()` with LQIP from `asset->metadata.lqip`
+- **Queries**: `src/sanity/lib/queries.ts` — 20+ named GROQ queries with `coalesce()` translation fallback
+- **Pattern**: Parent doc (cruise/tour) + *Translation children per locale, joined via `coalesce()`
 
-**Sanity CMS (Content):**
-- Purpose: Single source of truth for all content (cruises, tours, blog, team, testimonials, site settings)
-- Location: `src/sanity/`
-- Contains: Schema definitions (`schemas/*.ts`), queries (`lib/queries.ts`), types (`types.ts`, `types.generated.ts`), client initialization (`lib/client.ts`), fetch wrapper (`lib/fetch.ts`), image utilities (`lib/image.ts`)
-- Depends on: Environment variables (`env.ts`)
-- Used by: All pages and server components that render content
+### Content Schema (24 files)
+- **Types**: `src/sanity/types.ts` (manual interfaces) + `src/sanity/types.generated.ts` (typegen output)
+- **Prefixed**: `SanityCruise`, `SanityTour`, `SanityBlogPost`, `SanityTeamMember`, `SanityTestimonial`
+- **Special schemas**: `external-review` (third-party reviews), `nurtureJob` (email scheduling)
+- **Field schemas**: `src/sanity/schemas/fields/` — reusable field definitions (badge, best-for, inclusions, language, media, product, regions, seo, slug)
 
-**Data Fetching (Server):**
-- Purpose: Sealed API boundary between Sanity and React components. Wraps `sanityFetch()` with caching and draft mode detection
-- Location: `src/sanity/lib/fetch.ts`
-- Contains:
-  - `sanityFetch<T>()` — Primary fetch wrapper with ISR + draft mode detection
-  - `sanityFetchStatic<T>()` — Draft-mode-safe variant for SSG pages (no `draftMode()` call)
-  - Cached variants: `getCachedCruise()`, `getCachedTour()`, `getCachedBlogPost()`, `getCachedSiteSettings()` — React `cache()` wrapped
-  - Stega-free variants: `getCachedCruiseMeta()`, `getCachedTourMeta()`, etc. — metadata-safe (no invisible stega chars)
-- Depends on: Sanity client, draft mode API
-- Used by: All page components and server actions
+## Routing & Localization
 
-**Utilities & Mappers:**
-- Purpose: Transform domain models (Sanity docs) to UI shapes; provide shared helpers
-- Location: `src/lib/`
-- Contains:
-  - `sanity-mappers.ts`: `mapCruiseToCard()`, `mapTourToCard()` — Convert Sanity docs to `ProductCardData`
-  - `structured-data.ts`: JSON-LD builders for SEO (TouristTrip, Organization, BreadcrumbList, etc.)
-  - `i18n-metadata.ts`: `buildPageMetadata()`, `getAlternateLanguages()` — Metadata + hreflang generation
-  - `cruise-filter-helpers.ts`, `tour-filter-helpers.ts`: Predicates for client-side filtering
-  - `contact-inquiry.ts`: Email building and spam detection for contact forms
-  - `icon-map.ts`: String name → lucide-react icon resolver
-  - `utils.ts`: `cn()` (clsx + tailwind-merge), `getLqip()` (LQIP extraction)
-  - `constants.ts`: Page size, locale mappings, base URL
-- Depends on: Sanity types, i18n config
-- Used by: Components and page components
+### i18n Setup
+- **Config**: `src/i18n/config.ts` — locales `["en", "vi", "zh", "ko", "ja"]`, default `"en"`
+- **Routing**: `src/i18n/routing.ts` — prefix strategy `"as-needed"` (en not prefixed)
+- **Navigation**: `src/i18n/navigation.ts` — re-exports `Link`, `useRouter`, `usePathname` (MUST use these)
+- **Proxy**: `src/proxy.ts` — next-intl middleware, excludes API/studio/static
 
-**i18n (Localization):**
-- Purpose: Multi-locale routing, message management, translation context
-- Location: `src/i18n/`
-- Contains:
-  - `routing.ts`: `routing` object with locales, prefix strategy
-  - `config.ts`: Locale list and default locale
-  - `navigation.ts`: Re-exports from `next-intl` (Link, useRouter, usePathname)
-  - `request.ts`: Request-scoped i18n setup for server components
-- Depends on: next-intl v4.8.3
-- Used by: Layout, pages, and all components; proxy.ts middleware
+### Page Routes
+- `src/app/[locale]/(site)/page.tsx` — Home
+- `src/app/[locale]/(site)/cruises/page.tsx` — Cruises grid
+- `src/app/[locale]/(site)/cruises/[slug]/page.tsx` — Cruise detail
+- `src/app/[locale]/(site)/cruises/area/[area]/page.tsx` — Cruises by area (pSEO)
+- `src/app/[locale]/(site)/tours/page.tsx` — Tours paginated grid
+- `src/app/[locale]/(site)/tours/[slug]/page.tsx` — Tour detail
+- `src/app/[locale]/(site)/tours/region/[region]/page.tsx` — Tours by region (pSEO)
+- `src/app/[locale]/(site)/blog/page.tsx` — Blog list
+- `src/app/[locale]/(site)/blog/[slug]/page.tsx` — Blog post
+- `src/app/[locale]/(site)/explore/page.tsx` — Interactive map
+- `src/app/[locale]/(site)/about/page.tsx` — About / team
+- `src/app/[locale]/(site)/contact/page.tsx` — Contact form
+- `src/app/[locale]/(site)/privacy/page.tsx` — Privacy policy
+- `src/app/[locale]/(site)/terms/page.tsx` — Terms of service
+- `src/app/[locale]/(site)/shortlist/unsubscribe/page.tsx` — Email unsubscribe
+- `src/app/[locale]/(site)/[...slug]/page.tsx` — Catch-all (CMS-driven pages)
 
-**Proxy & Middleware:**
-- Purpose: Locale detection and routing via i18n middleware
-- Location: `src/proxy.ts` (named as such, not `middleware.ts` — Next.js 16 uses `createMiddleware` from next-intl)
-- Contains: Matcher that excludes API, static assets, studio
-- Used by: Next.js request pipeline (automatic)
+### API Routes
+- `src/app/api/draft/route.ts` — Enable draft mode
+- `src/app/api/disable-draft/route.ts` — Disable draft mode
+- `src/app/api/revalidate/route.ts` — Webhook-triggered cache revalidation
+- `src/app/api/shortlist/click/route.ts` — Shortlist email click tracking
+- `src/app/api/shortlist/resolve/route.ts` — Resolve shortlist from email link
+- `src/app/api/shortlist/unsubscribe/route.ts` — Email unsubscribe handler
 
-**Pages & Routing:**
-- Purpose: Entry points for content discovery and detail views
-- Location: `src/app/[locale]/(site)/`
-- Patterns:
-  - `page.tsx`: Server components calling `setRequestLocale()`, fetching via `sanityFetch()`, generating metadata
-  - `generateMetadata()`: Async function (required for locale support) — calls `setRequestLocale()` and `getTranslations("metadata")`
-  - `generateStaticParams()`: Cross-products locales × slugs for static generation
-  - Loading states via `loading.tsx` and `<Suspense>`
-  - Error boundaries via `error.tsx` (client error boundary)
-- Routes:
-  - `page.tsx` — Home
-  - `cruises/page.tsx` — Cruise listing (server-side fetch + client-side filtering)
-  - `cruises/[slug]/page.tsx` — Cruise detail with dynamic static generation
-  - `tours/page.tsx` — Tour listing with pagination (client component + server actions)
-  - `tours/[slug]/page.tsx` — Tour detail
-  - `blog/page.tsx` — Blog listing (paginated, server-side)
-  - `blog/[slug]/page.tsx` — Blog post detail (with related products sidebar)
-  - `explore/page.tsx` — Interactive Vietnam map with region drill-down
-  - `about/page.tsx`, `contact/page.tsx`, `privacy/page.tsx`, `terms/page.tsx`
-  - `[...slug]/page.tsx` — Catch-all for undefined routes (returns 404)
-- Depends on: Sanity fetch, mappers, i18n, translation files
+### Server Actions
+- `src/app/[locale]/(site)/tours/actions.ts` — `fetchTours()` paginated loader
+- `src/app/actions/contact.ts` — Contact form submission with email delivery + retry
 
-**Components (Feature):**
-- Purpose: Reusable, feature-specific UI building blocks
-- Location: `src/components/{feature}/`
-- Examples:
-  - `cruise/`: `cruise-grid.tsx` (client, filters + grid), `cruise-filters.tsx` (client, filter state)
-  - `tour/`: `tour-grid.tsx` (client pagination)
-  - `blog/`: `blog-grid.tsx`, `reading-progress.tsx`
-  - `explore/`: `vietnam-map.tsx` (interactive SVG), `region-carousel.tsx`, `map-detail-view.tsx`
-  - `hero/`: `hero-section.tsx` (server), `hero-route-animation.tsx` (client, GSAP animation)
-  - `home/`: `testimonials-section.tsx`, `why-choose-section.tsx`, `home-cta.tsx`
-  - `about/`: `team-section.tsx`
-  - `animations/`: `fade-in.tsx` (Framer Motion), `stagger-children.tsx`, `counter.tsx`
-  - `layout/`: `header.tsx`, `footer.tsx`, `mobile-nav.tsx`, `language-switcher.tsx`, `breadcrumbs.tsx`, `analytics.tsx`
-- Depends on: shadcn/ui, Framer Motion, lucide-react, i18n navigation, utilities
+### Sanity Studio
+- `src/app/studio/[[...tool]]/page.tsx` — Sanity Studio at `/studio`
 
-**Components (Shared):**
-- Purpose: Cross-feature UI elements
-- Location: `src/components/shared/`
-- Contains:
-  - `product-card.tsx`: `ProductCard` — Generic cruise/tour card with image, duration, price, rating, badge
-  - `product-grid-skeleton.tsx`: Loading placeholder
-  - `listing-page-layout.tsx`, `content-page-layout.tsx`: Page container helpers
-  - `cta-section.tsx`: Call-to-action section with heading + subheading
-  - `filter-bar.tsx`, `filter-sidebar.tsx`: Filter UI containers
-  - `image-gallery.tsx`, `image-lightbox.tsx`: Image browsing
-  - `inclusions-exclusions.tsx`: Itinerary/inclusions detail cards
-  - `inquiry-sidebar.tsx`: Sticky contact form (detail page)
-  - `portable-text.tsx`: Sanity rich text renderer via @portabletext/react
-  - `price-display.tsx`: Formatted price with currency
-  - `empty-state.tsx`: No results placeholder
-  - Supporting badges: `best-for-badge.tsx`, `product-card-badge-label.tsx`, `product-card-duration.tsx`, `product-card-location-label.tsx`, `platform-badge.tsx`
-  - `related-products.tsx`, `stagger-grid.tsx`, `sticky-mobile-cta.tsx`, `section-header.tsx`
-- Depends on: shadcn/ui, Sanity types, utilities
+## Component Architecture
 
-**Components (UI):**
-- Purpose: shadcn/ui primitives (Radix + Tailwind)
-- Location: `src/components/ui/`
-- Contains: button, card, dialog, form, input, label, tabs, accordion, pagination, skeleton, etc.
+### Layout Hierarchy
+```
+src/app/[locale]/layout.tsx
+  ├── Plus Jakarta Sans + Lora fonts
+  ├── NextIntlClientProvider
+  ├── Analytics (GA4 + Vercel)
+  └── src/app/[locale]/(site)/layout.tsx
+        ├── Header (transparent → solid transition)
+        ├── Main content (pt-16 for nav offset)
+        └── Footer
+```
 
-**Data & Configuration:**
-- Purpose: Static data, region definitions, navigation links, icon mappings
-- Location: `src/data/`
-- Contains:
-  - `regions.ts`: 11 tourism regions (halong, hanoi, sapa, northeast, ninhbinh, hue, hoian, dalat, hochiminh, southcoast, mekonг) with province IDs and links
-  - `navigation.ts`: Site navigation link array
-  - `map-manifest.ts`: SVG map asset paths and region metadata
-- Used by: Pages, components, filters
+### Component Directories (15 dirs, ~95 files)
+- `about/` (1) — team-section
+- `analytics/` (1) — contact-cta-button
+- `animations/` (6) — fade-in, stagger-children, counter, animated-stars, lazy loader, barrel export
+- `blog/` (3) — blog-grid, blog-editorial-cta, reading-progress
+- `cruise/` (5) — cruise-filters, cruise-grid, booking-stub, cabin-types-tabs, cruise-itinerary
+- `explore/` (6) — vietnam-map, map-detail-view, map-section-picker, region-carousel (+ lazy), map-data
+- `hero/` (2) — hero-section, hero-guided-selector
+- `home/` (3) — home-cta, testimonials-section, why-choose-section
+- `layout/` (8) — header, footer, mobile-nav, language-switcher, breadcrumbs, analytics, analytics-provider, flag-icons
+- `shared/` (28) — product-card, filter-bar, filter-sidebar, image-gallery, lightbox, listing-page-layout, content-page-layout, CTAs, badges, price display, etc.
+- `shortlist/` (7) — save-button, shortlist-drawer, shortlist-badge, shortlist-email-form, detail-save-cta, landing-tracker (+ tests)
+- `tour/` (3) — tour-filters, tour-grid, tour-itinerary
+- `ui/` (24) — shadcn/ui primitives (accordion, dialog, form, carousel, tabs, sheet, etc.)
 
-**Server Actions:**
-- Purpose: Form submissions and mutations on the server
-- Location: `src/app/actions/` and `src/app/[locale]/(site)/tours/actions.ts`
-- Contains:
-  - `contact.ts`: `submitContactForm()` — Validates, spam-checks, sends via Resend API with retry logic
-  - `tours/actions.ts`: `fetchTours()`, `fetchAllTours()` — Paginated tour fetching with region filtering (used by client component)
-- Depends on: Sanity fetch, validation schemas, Resend API
-- Used by: Client components via `useTransition()`
+### Server vs. Client Components
+- **Server (default)**: All page.tsx files — fetch Sanity data, call `getTranslations()`, render HTML
+- **Client** (`"use client"`):
+  - Navigation: header, mobile-nav, language-switcher
+  - Filters: cruise-filters, tour-filters, filter-bar, filter-sidebar
+  - Interactive: vietnam-map, shortlist-drawer, save-button, booking-stub
+  - Animations: all framer-motion components
+  - Forms: contact form, shortlist-email-form
 
-**Hooks:**
-- Purpose: Client-side state management and derived state
-- Location: `src/hooks/`
-- Contains:
-  - `use-filter-state.ts`: URL-based filter state (reads/writes query params)
-  - `use-filtered-cruises.ts`: Applies client-side predicates to cruise list (duration, area, price, etc.)
-- Depends on: next-intl navigation, i18n config
-- Used by: Client components (cruise-grid, filters)
+## Static Generation & Caching
+- Default `revalidate = 60` (1 minute ISR)
+- Dynamic routes use `generateStaticParams()` cross-product locales x slugs
+- `sanityFetch()` accepts tags: `["cruise"]`, `["tour"]`, `["blogPost"]`, etc.
+- Webhook at `/api/revalidate` triggers tag-based revalidation
+- Draft mode: `/api/draft?secret=...` enables preview perspective
 
-**Styling:**
-- Purpose: CSS global setup
-- Location: `src/app/globals.css`
-- Contains: Tailwind directives, CSS variables for colors (emerald-bay, golden-hour, midnight-karst, jade-mist, warm-sand)
+## Metadata & SEO
+- Every page exports `async function generateMetadata()` (required for locale)
+- Sets: title, description, canonical, alternates (hreflang), OG image
+- `setRequestLocale(locale)` called before rendering in every page
+- JSON-LD via `src/lib/structured-data.ts`:
+  - `buildJsonLdGraph()` — wraps entities in @graph
+  - `generateOrganizationJsonLd()` — TravelAgency with optional ratings
+  - `generateWebSiteJsonLd()` — Website with publisher
+  - `generateTouristTripJsonLd()` — unified for cruises and tours
+  - `generateCollectionPageJsonLd()` — listing pages
+  - `generateArticleJsonLd()` — BlogPosting
+  - `generatePersonJsonLd()` — team members
 
-## Data Flow
+## Utilities & Helpers
+- `src/lib/utils.ts` — `cn()` (clsx + tailwind-merge)
+- `src/lib/constants.ts` — BASE_URL, TOURS_PAGE_SIZE, brand config, locale mapping
+- `src/lib/brand.ts` / `src/lib/brand-client.ts` — multi-brand resolution
+- `src/lib/i18n-metadata.ts` — `getAlternateLanguages()` for hreflang
+- `src/lib/icon-map.ts` — `getIcon()` maps string names to lucide-react icons
+- `src/lib/product-mappers.ts` / `src/lib/sanity-mappers.ts` — Sanity → component data transforms
+- `src/lib/cruise-areas.ts` / `src/lib/cruise-filter-helpers.ts` / `src/lib/tour-filter-helpers.ts` — filter logic
+- `src/lib/contact-inquiry.ts` — contact form email delivery
+- `src/lib/shortlist-email.ts` — shortlist email with idempotency
+- `src/lib/reading-time.ts` — blog reading time estimation
+- `src/lib/format-duration.ts` — duration formatting
+- `src/lib/best-for-labels.ts` — "best for" badge label resolution
+- `src/lib/schemas/contact.ts` / `src/lib/schemas/shortlist.ts` — Zod validation schemas
+- `src/lib/analytics/attribution.ts` — UTM parameter capture
+- `src/lib/analytics/events.ts` — GA4 custom events
+- `src/lib/shortlist/storage.ts` — shortlist localStorage persistence
+- `src/lib/shortlist/email-skip-check.ts` — dedup logic for shortlist emails
+- `src/data/regions.ts` — 11 Vietnam regions with metadata
+- `src/data/navigation.ts` — site navigation config
+- `src/data/map-manifest.ts` — interactive map SVG data
 
-**Page Load (Server → Client):**
+## Hooks
+- `src/hooks/use-shortlist.ts` — shortlist state management (localStorage + cross-tab sync)
+- `src/hooks/use-filter-state.ts` — URL-synced filter state for listing pages
 
-1. Request arrives at locale router (`proxy.ts` detects locale)
-2. Next.js renders `layout.tsx` → `[locale]/layout.tsx` → `(site)/layout.tsx`
-3. Page component (`page.tsx`) calls `setRequestLocale()` to set i18n context
-4. Page fetches Sanity data via `sanityFetch()`:
-   - Checks draft mode (enabled via `/api/draft?secret=...`)
-   - If draft: uses preview token, disables CDN, caches `no-store`
-   - If production: uses CDN, applies ISR revalidate time
-5. Mappers transform Sanity docs to UI shapes (e.g., `mapCruiseToCard()`)
-6. `generateMetadata()` separately fetches for SEO (using stega-free variant)
-7. Components render server-side HTML
-8. Client hydrates with `NextIntlClientProvider` (provides translations)
-9. Client components attach event listeners, form handlers, filter state
+## Error Handling & Loading
+- `src/app/[locale]/error.tsx` — locale-aware error boundary
+- `src/app/not-found.tsx` — 404 page
+- `src/app/[locale]/(site)/loading.tsx` — root loading skeleton
+- Skeleton components from shadcn/ui for loading states
+- Fallback data in cruise/tour detail pages for demo/offline
 
-**Client-Side Filtering (Cruises):**
-
-1. User opens `/cruises` page
-2. Server fetches all cruises, renders `<CruiseGrid>`
-3. `<CruiseGrid>` is client component, calls `useFilteredCruises()` hook
-4. Hook reads URL query params via `useRouter()` (from `@/i18n/navigation`)
-5. Hook applies filter predicates from `cruise-filter-helpers.ts` (duration, area, price, rating, bestFor)
-6. User clicks filter → updates URL via `router.replace()`
-7. Hook re-evaluates, component re-renders
-8. No server round-trip (URL-based state)
-
-**Pagination (Tours):**
-
-1. User opens `/tours` page
-2. Server fetches first 24 tours via `fetchTours(0, 24, locale)`
-3. Client renders `<TourGrid>` with results + "Load More" button
-4. User clicks "Load More"
-5. `useTransition()` state marks loading, server action `fetchTours(24, 48, locale)` fires
-6. Results append to state, component re-renders
-7. Supports region filtering via URL param → `fetchTours(0, 24, locale, "halong")`
-
-**Draft Mode & Preview:**
-
-1. Editor clicks preview link in Sanity Studio
-2. Link calls `/api/draft?secret={SANITY_PREVIEW_SECRET}&slug=/cruises/xyz`
-3. API sets `draftMode()` cookie, redirects to slug
-4. Page renders with `draftMode().isEnabled == true`
-5. `sanityFetch()` detects draft, uses preview token, disables CDN, no caching
-6. Page shows draft content; other requests still serve CDN
-
-**Cache Invalidation (Webhook):**
-
-1. Content publishes in Sanity Studio
-2. Studio sends webhook to `/api/revalidate` with HMAC signature
-3. API verifies signature (timing-safe), extracts `_type`
-4. Maps type to tag (`cruise` → `["cruise"]`)
-5. Calls `revalidateTag("cruise")`
-6. Next.js invalidates all ISR pages tagged with `["cruise"]`
-7. Next page request triggers regeneration
-
-**State Management:**
-
-- **URL-based filters:** Cruises page reads `?duration=day&area=halong` from URL, applies locally, no server needed
-- **React Query-like caching:** `React.cache()` memoizes `getCachedCruise()` calls within a request
-- **Client component state:** `useState()` for UI state (mobile nav open, filter panel open, pagination offset)
-- **Transient state:** `useTransition()` for server action pending states
-
-## Key Abstractions
-
-**ProductCardData (UI Shape):**
-- Purpose: Normalize cruise and tour data into a single card interface
-- Examples: `src/components/shared/product-card.tsx`, `src/lib/sanity-mappers.ts`
-- Pattern: Mappers extract from Sanity, strip i18n complexity (name, price, image, slug, rating, etc.), pass to `<ProductCard>`
-- Transport: Passed as props from server components to client components (pre-rendered in server HTML)
-
-**Filter Predicates (Pure Functions):**
-- Purpose: Encapsulate filter logic; decoupled from UI
-- Examples: `src/lib/cruise-filter-helpers.ts` (matchDuration, matchPrice, matchCruiseArea, matchRating, matchBestFor, sortCruises)
-- Pattern: `(filterValue: unknown[], itemValue: unknown) => boolean` — no side effects, pure logic
-- Used by: `useFilteredCruises()` hook, tested in vitest
-
-**Sanity Query Builder (Template Literals):**
-- Purpose: Type-safe GROQ queries with i18n fallback pattern
-- Examples: `src/sanity/lib/queries.ts`
-- Pattern:
-  - Shared consts: `const PRODUCT_LIST_TRANSLATION_FIELDS = "name, description, groupSize, highlights"`
-  - Template interpolation: `` `... coalesce( *[_type == "cruiseTranslation" && ... language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} }, ... )` ``
-  - Sanity TypeGen walks the AST, resolves const refs for type generation
-  - Fallback chain: requested locale → English → parent fields
-
-**Localized Navigation:**
-- Purpose: Route links across all 5 locales without duplication
-- Examples: `src/i18n/navigation.ts` (re-exports from next-intl)
-- Pattern: Use `<Link from="@/i18n/navigation"` instead of `next/link` — automatically prefixes locale
-- Never use: `next/link`, `next/navigation` — they don't know about locale context
-
-## Entry Points
-
-**Web Entry Point:**
-- Location: `src/app/layout.tsx` → `src/app/[locale]/layout.tsx` → `src/app/[locale]/(site)/layout.tsx`
-- Triggers: Browser requests any URL
-- Responsibilities:
-  - `layout.tsx`: Root wrapper (global CSS, providers)
-  - `[locale]/layout.tsx`: Font setup, locale validation, NextIntlClientProvider, analytics
-  - `(site)/layout.tsx`: Header + footer, sticky nav offset
-- Pattern: Each layout composes child layouts; pages render at the leaf
-
-**API Entry Points:**
-- `/api/draft` — Enable preview mode (requires secret)
-- `/api/disable-draft` — Disable preview mode
-- `/api/revalidate` — Webhook receiver for Sanity publish events (HMAC-verified)
-
-**Server Action Entry Points:**
-- `submitContactForm(data)` — Contact form submission; validates, spam-checks, sends email
-- `fetchTours(start, end, locale, region?)` — Paginated tour fetch with optional region filter
-
-## Error Handling
-
-**Strategy:** Graceful degradation — fallback content when fetch fails; user-friendly error pages.
-
-**Patterns:**
-
-- **Page-level errors:** `src/app/[locale]/error.tsx` — Client error boundary catching render errors
-- **Global error:** `src/app/global-error.tsx` — Handles root layout errors
-- **Not found:** `src/app/not-found.tsx` and `src/app/[locale]/not-found.tsx` — 404 pages
-- **API errors:** Try-catch in server actions; return structured error type
-- **Sanity fetch failures:** `sanityFetch()` returns `null` if Sanity is not configured or request fails; pages check for null and render empty state or fallback data
-- **Example:** Cruise detail page includes hardcoded `fallbackCruises` for offline rendering if Sanity fetch fails
-
-**Validation:**
-- Contact form: `zod` schema `src/lib/schemas/contact.ts` validates email, name, message
-- Tour region: Server action validates against `tourismRegions` IDs
-- Locale validation: Pages check `hasLocale(routing.locales, locale)` before rendering; returns `notFound()` if invalid
-
-## Cross-Cutting Concerns
-
-**Logging:** `console.error()` in error boundaries; no centralized logging framework at launch.
-
-**Validation:**
-- Server actions: Zod schemas (`contact.ts`)
-- Sanity queries: TypeScript types generated from GROQ queries
-- Route params: Locale checked in `[locale]/layout.tsx`, slug checked in dynamic routes via `generateStaticParams()`
-
-**Authentication:** None at launch. Future: Implement via Sanity API tokens for preview access (already partially done via `/api/draft`).
-
-**Authorization:** Draft mode gated by `SANITY_PREVIEW_SECRET` env var. Revalidate endpoint gated by `SANITY_REVALIDATE_SECRET` (HMAC).
-
-**Analytics:**
-- Client-side: Google Analytics via `src/components/layout/analytics.tsx`
-- Events: Custom event tracking in `src/lib/analytics/events.ts` (page views, CTA clicks, filter interactions)
-- Attribution: `src/lib/analytics/attribution.ts` — UTM param parsing, referrer tracking
-
-**Performance:**
-- Image optimization: `next/image` with `loading="lazy"`, LQIP blur placeholders
-- Bundle splitting: Dynamic imports for modals (`next/dynamic`)
-- CSS-in-JS: None; Tailwind + Framer Motion for animations
-- Code splitting: Components lazy via `React.lazy()` in `explore/region-carousel-lazy.tsx`
-
-**Internationalization:**
-- Translations: JSON files in `messages/{locale}.json`, namespaced keys (nav, common, cruises, tours, blog, error, metadata)
-- Server components: `getTranslations("namespace")` from `next-intl/server`
-- Client components: `useTranslations("namespace")` from `next-intl`
-- Every page: Calls `setRequestLocale(locale)` before rendering
-- Every metadata: Async function calling `setRequestLocale()` before `getTranslations()`
-- SEO: `hreflang` alternates set via `getAlternateLanguages(pathname)` in metadata
-
----
-
-*Architecture analysis: 2026-04-11*
+## Build & Deployment
+- `pnpm build` — Next.js build (type checking + static generation)
+- `pnpm exec tsc --noEmit` — type check only
+- Linting: Biome v2.4.10
+- Pre-commit: husky + lint-staged
+- Bundle limit: 4 MB gzip (size-limit)
+- Env: dotenvx for encrypted variable management
+- Platform: Vercel (with analytics + speed insights)
