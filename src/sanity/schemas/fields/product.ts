@@ -7,25 +7,9 @@ import { slugField } from "./slug"
 
 /**
  * Shared parent-doc fields for cruise and tour schemas.
- *
- * Previously these 9 fields were copy-pasted verbatim between cruise.ts and
- * tour.ts. Extracting them here means future shared fields (e.g. `archived`,
- * `popularity`) have one obvious home and the two doc types can never drift.
- *
- * The factory signature takes `docType` so the slug's uniqueness check targets
- * the right document type; all other fields are identical between cruise and
- * tour.
- *
- * Field order in Studio: internalName → slug → regions → durationDays →
- * rating → reviewCount → isFeatured → badge → bestFor → price → media fields.
- * Each schema adds its own doc-specific fields (cruise: cruiseArea, launchYear,
- * cabinCount, durationNights; tour: countries, tourType, durationNights).
- *
- * `bestFor` lives on the parent (not the translation doc) because the tag IDs
- * (`"couples"`, `"luxury"`) are language-agnostic metadata — display strings
- * are resolved at render time via `bestFor_*` i18n keys. Keeping the array on
- * the parent means tagging 400 products isn't a 5x-per-locale chore as more
- * languages are added.
+ * `docType` controls slug uniqueness check per document type.
+ * `bestFor` lives on parent (not translation) — tag IDs are language-agnostic,
+ * display strings resolved via bestFor_* i18n keys.
  */
 export function sharedProductFields(docType: "cruise" | "tour") {
   return [

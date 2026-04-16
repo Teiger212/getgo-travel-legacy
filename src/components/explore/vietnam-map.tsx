@@ -20,7 +20,12 @@ export function VietnamMap({ className }: VietnamMapProps) {
   const router = useRouter()
   const pathname = usePathname()
   const locale = useLocale()
-  const selectedSection = searchParams.get("section") as SectionId | null
+  const rawSection = searchParams.get("section")
+  const VALID_SECTIONS: readonly SectionId[] = ["north", "central", "south"]
+  const selectedSection: SectionId | null =
+    rawSection && (VALID_SECTIONS as readonly string[]).includes(rawSection)
+      ? (rawSection as SectionId)
+      : null
   const shouldReduceMotion = useReducedMotion()
 
   const [hoveredRegion, setHoveredRegion] = useState<string | null>(null)

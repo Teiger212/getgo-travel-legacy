@@ -21,5 +21,4 @@ try {
 }
 
 export const mapSegments = manifest?.segments ?? {}
-export const regionImages = manifest?.regions ?? {}
 export const regionSquareImages = manifest?.regionsSquare ?? {}

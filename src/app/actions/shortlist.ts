@@ -5,7 +5,6 @@ import { groq } from "next-sanity"
 import { Resend } from "resend"
 import { BASE_URL } from "@/lib/constants"
 import { isSpamSubmission } from "@/lib/contact-inquiry"
-import type { ContactFormData } from "@/lib/schemas/contact"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
 import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
 import {
@@ -98,11 +97,7 @@ export async function sendShortlistEmailAction(
   const input = parsed.data
 
   // 2. Honeypot + timing spam check (reuses contact form's rules)
-  const spamShape = {
-    website: input.website,
-    submittedAt: input.submittedAt,
-  } as unknown as ContactFormData
-  if (isSpamSubmission(spamShape)) {
+  if (isSpamSubmission({ website: input.website, submittedAt: input.submittedAt })) {
     return { success: true, delivered: false, ignoredAsSpam: true }
   }
 

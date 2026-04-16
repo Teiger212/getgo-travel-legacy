@@ -28,10 +28,6 @@ export function buildJsonLdGraph(...entities: Record<string, unknown>[]) {
   }
 }
 
-/**
- * TravelAgency schema with @id and inLanguage.
- * Accepts optional socialLinks from Sanity siteSettings and optional rating data.
- */
 export function generateOrganizationJsonLd(options?: {
   socialLinks?: { url: string }[]
   locale?: string
@@ -101,9 +97,6 @@ export function generateOrganizationJsonLd(options?: {
   }
 }
 
-/**
- * WebSite schema with @id, publisher reference, and inLanguage.
- */
 export function generateWebSiteJsonLd(locale?: string, brandName?: string) {
   const lang = locale ?? "en"
   const brand = brandName ?? DEFAULT_BRAND
@@ -162,9 +155,6 @@ function buildCruiseDestination(cruiseArea: string) {
   }
 }
 
-/**
- * Unified TouristTrip schema for both cruises and tours.
- */
 export function generateTouristTripJsonLd(
   item: SanityCruise | SanityTour,
   locale: string,
@@ -224,17 +214,6 @@ export function generateTouristTripJsonLd(
   }
 }
 
-/** Backwards-compatible alias for cruise detail pages. */
-export const generateTourProductJsonLd = (cruise: SanityCruise, locale: string) =>
-  generateTouristTripJsonLd(cruise, locale, "cruise")
-
-/** Backwards-compatible alias for tour detail pages. */
-export const generateTourJsonLd = (tour: SanityTour, locale: string) =>
-  generateTouristTripJsonLd(tour, locale, "tour")
-
-/**
- * CollectionPage schema for listing pages.
- */
 export function generateCollectionPageJsonLd(options: {
   name: string
   description: string
@@ -326,10 +305,6 @@ export function generateArticleJsonLd(options: {
   }
 }
 
-/**
- * Person schema for team member structured data.
- * Used on the About page to build knowledge graph associations.
- */
 export function generatePersonJsonLd(members: { name: string; role?: string | null }[]) {
   return members.map((member) => ({
     "@type": "Person" as const,

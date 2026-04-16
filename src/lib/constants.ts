@@ -23,7 +23,7 @@ export interface BrandConfig {
   heroSubheadline?: Record<string, string>
 }
 
-export const BRAND_CONFIG: Record<string, BrandConfig> = {
+const BRAND_CONFIG: Record<string, BrandConfig> = {
   "lanternroute.com": {
     name: "Lantern Route",
     email: "hello@lanternroute.com",
@@ -76,9 +76,5 @@ export function getBrandConfigFromHostname(hostname: string): BrandConfig {
 export function getBrandFromHostname(hostname: string): string {
   return getBrandConfigFromHostname(hostname).name
 }
-
-export const BRAND_MAP: Record<string, string> = Object.fromEntries(
-  Object.entries(BRAND_CONFIG).map(([host, cfg]) => [host, cfg.name]),
-)
 
 export const DEFAULT_BRAND = DEFAULT_BRAND_CONFIG.name

@@ -24,7 +24,6 @@ function canAccessStorage(): boolean {
   return typeof window !== "undefined" && typeof localStorage !== "undefined"
 }
 
-// --- Module-level store for useSyncExternalStore ---
 // React requires snapshot stability: two calls with no intervening change must
 // return the same reference, or the hook loops. Cache the parsed state keyed
 // on the raw localStorage string — cheap equality check, stable reference.
@@ -80,7 +79,7 @@ export function readShortlist(): ShortlistState {
     if (!raw) return DEFAULT_STATE
     const parsed = JSON.parse(raw) as unknown
     const result = shortlistStateSchema.safeParse(parsed)
-    return result.success ? (result.data as ShortlistState) : DEFAULT_STATE
+    return result.success ? result.data : DEFAULT_STATE
   } catch {
     return DEFAULT_STATE
   }
