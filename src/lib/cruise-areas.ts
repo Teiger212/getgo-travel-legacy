@@ -26,5 +26,9 @@ export function getCruiseAreaBySlug(slug: string): CruiseArea | undefined {
   return CRUISE_AREAS.find((a) => a.slug === slug)
 }
 
+export function getCruiseAreaBySanityValue(sanityValue: string): CruiseArea | undefined {
+  return CRUISE_AREAS.find((a) => a.sanityValue === sanityValue)
+}
+
 /** All valid area slugs — used by generateStaticParams. */
 export const CRUISE_AREA_SLUGS = CRUISE_AREAS.map((a) => a.slug)

@@ -22,6 +22,7 @@ import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
 import { formatDuration } from "@/lib/format-duration"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
@@ -111,11 +112,12 @@ export default async function CruiseDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, tc, tb, nt, tdurationFormat, sanityCruise] = await Promise.all([
+  const [t, tc, tb, nt, ta, tdurationFormat, sanityCruise] = await Promise.all([
     getTranslations("cruiseDetail"),
     getTranslations("common"),
     getTranslations("booking"),
     getTranslations("nav"),
+    getTranslations("cruiseAreas"),
     getTranslations("durationFormat"),
     getCachedCruise(slug, locale),
   ])
@@ -125,6 +127,7 @@ export default async function CruiseDetailPage({
   }
 
   const cruise = sanityCruise
+  const area = getCruiseAreaBySanityValue(cruise.cruiseArea ?? "")
 
   return (
     <main className="py-16 pb-20 sm:py-24 lg:pb-24">
@@ -137,6 +140,14 @@ export default async function CruiseDetailPage({
           items={[
             { label: nt("home"), href: "/" },
             { label: nt("cruises"), href: "/cruises" },
+            ...(area
+              ? [
+                  {
+                    label: ta(`${area.i18nKey}.heading` as Parameters<typeof ta>[0]),
+                    href: `/cruises/area/${area.slug}`,
+                  },
+                ]
+              : []),
             { label: cruise.name },
           ]}
           locale={locale}

@@ -12,6 +12,7 @@ import { SectionHeader } from "@/components/shared/section-header"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Link } from "@/i18n/navigation"
 import { BASE_URL } from "@/lib/constants"
+import { CRUISE_AREAS } from "@/lib/cruise-areas"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
@@ -40,10 +41,11 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt, tc, cruises, tours] = await Promise.all([
+  const [t, nt, tc, ta, cruises, tours] = await Promise.all([
     getTranslations("explore"),
     getTranslations("nav"),
     getTranslations("common"),
+    getTranslations("cruiseAreas"),
     sanityFetch<SanityCruise[]>({
       query: FEATURED_CRUISES_QUERY,
       params: { language: locale },
@@ -130,6 +132,17 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
                     fromLabel={tc("from")}
                     perGuestLabel={tc("perGuest")}
                   />
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {CRUISE_AREAS.map((area) => (
+                  <Link
+                    key={area.slug}
+                    href={`/cruises/area/${area.slug}`}
+                    className="inline-flex items-center rounded-full border border-emerald-bay/20 bg-white px-4 py-2 text-sm font-medium text-emerald-bay transition-colors hover:bg-emerald-bay/5"
+                  >
+                    {ta(`${area.i18nKey}.heading` as Parameters<typeof ta>[0])}
+                  </Link>
                 ))}
               </div>
             </section>
