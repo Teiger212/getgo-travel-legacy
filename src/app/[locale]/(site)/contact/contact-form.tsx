@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { usePathname } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 import {
   captureAttributionState,
   readAttributionState,
@@ -39,6 +39,8 @@ export function ContactForm() {
   const cabin = searchParams.get("cabin")
   const guests = searchParams.get("guests")
   const checkin = searchParams.get("checkin")
+  const travelDatesParam = checkin ?? null
+  const groupSizeParam = guests ?? null
 
   const [isPending, startTransition] = useTransition()
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -78,6 +80,8 @@ export function ContactForm() {
       type: type ?? undefined,
       website: "",
       message: defaultMessage,
+      travelDates: travelDatesParam ?? "",
+      groupSize: groupSizeParam ?? "",
     },
   })
 
@@ -152,6 +156,8 @@ export function ContactForm() {
           submittedAt,
           type: type ?? undefined,
           website: "",
+          travelDates: "",
+          groupSize: "",
         })
         if (result.delivered) {
           trackContactFormSuccess({
@@ -199,6 +205,17 @@ export function ContactForm() {
         </div>
         <h3 className="mt-4 text-lg font-semibold text-foreground">{t("messageSentSuccess")}</h3>
         <p className="mt-2 max-w-sm text-sm text-muted-foreground">{t("messageSentFollowUp")}</p>
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <Link href="/cruises" className="text-sm font-medium text-primary hover:underline">
+            {t("successBrowseCruises")} &rarr;
+          </Link>
+          <Link
+            href="/tours"
+            className="text-sm text-muted-foreground hover:text-foreground hover:underline"
+          >
+            {t("successBrowseTours")}
+          </Link>
+        </div>
         <Button
           variant="outline"
           className="mt-6"
@@ -296,6 +313,29 @@ export function ContactForm() {
           autoComplete="tel"
           {...register("phone")}
         />
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="travelDates">
+            {t("travelDates")} <span className="text-muted-foreground">({t("optional")})</span>
+          </Label>
+          <Input
+            id="travelDates"
+            placeholder={t("travelDatesPlaceholder")}
+            {...register("travelDates")}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="groupSize">
+            {t("groupSize")} <span className="text-muted-foreground">({t("optional")})</span>
+          </Label>
+          <Input
+            id="groupSize"
+            placeholder={t("groupSizePlaceholder")}
+            {...register("groupSize")}
+          />
+        </div>
       </div>
 
       <div className="space-y-2">
