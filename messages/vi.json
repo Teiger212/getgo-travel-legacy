@@ -569,5 +569,99 @@
       "body": "Chúng tôi sẽ không gửi thêm email danh sách. Bạn vẫn có thể duyệt và lưu bất cứ lúc nào.",
       "backHome": "Về trang chủ"
     }
+  },
+  "cruiseAreas": {
+    "haLongBay": {
+      "title": "Du Thuyền Vịnh Hạ Long",
+      "description": "So sánh các du thuyền Vịnh Hạ Long — du ngoạn trong ngày, qua đêm và trải nghiệm cao cấp giữa hàng nghìn đảo đá vôi. Giá minh bạch và đánh giá trung thực.",
+      "heading": "Du Thuyền Vịnh Hạ Long",
+      "intro": "Khám phá Di sản Thế giới UNESCO trên những du thuyền được chọn lọc — từ du ngoạn trong ngày tiết kiệm đến hành trình qua đêm sang trọng qua các đảo đá vôi biểu tượng."
+    },
+    "lanHaBay": {
+      "title": "Du Thuyền Vịnh Lan Hạ",
+      "description": "Khám phá du thuyền Vịnh Lan Hạ — ít đông đúc hơn, bãi biển hoang sơ và cảnh đá vôi ấn tượng phía nam Vịnh Hạ Long.",
+      "heading": "Du Thuyền Vịnh Lan Hạ",
+      "intro": "Vịnh Lan Hạ có cảnh quan đá vôi tuyệt đẹp như Hạ Long nhưng ít tàu thuyền hơn nhiều. Bãi biển vắng vẻ, làng chài nổi và vùng nước trong xanh yên tĩnh."
+    },
+    "baiTuLongBay": {
+      "title": "Du Thuyền Vịnh Bái Tử Long",
+      "description": "Khám phá du thuyền Vịnh Bái Tử Long — phần mở rộng yên tĩnh hơn của Vịnh Hạ Long với vùng nước nguyên sơ và các đảo hoang.",
+      "heading": "Du Thuyền Vịnh Bái Tử Long",
+      "intro": "Vịnh Bái Tử Long kéo dài về phía đông bắc Hạ Long với vùng nước yên tĩnh hơn. Ít tàu du lịch hơn, rạn san hô nguyên sơ và những hòn đảo bạn có thể khám phá một mình."
+    },
+    "mekongDelta": {
+      "title": "Du Thuyền Đồng Bằng Sông Cửu Long",
+      "description": "So sánh du thuyền Đồng bằng sông Cửu Long — chợ nổi, cuộc sống sông nước và những tuyến đường thủy xanh tươi ở miền Nam Việt Nam.",
+      "heading": "Du Thuyền Đồng Bằng Sông Cửu Long",
+      "intro": "Du ngoạn qua mạng lưới sông ngòi rộng lớn của Đồng bằng sông Cửu Long — ghé thăm chợ nổi lúc bình minh, lướt qua những vườn dừa và trải nghiệm nhịp sống sông nước."
+    }
+  },
+  "tourRegions": {
+    "halong": {
+      "title": "Tour Vịnh Hạ Long",
+      "description": "Khám phá tour Vịnh Hạ Long — chèo kayak, khám phá hang động, nhảy đảo và du ngoạn trong ngày qua cảnh biển biểu tượng nhất Việt Nam.",
+      "heading": "Tour Vịnh Hạ Long",
+      "intro": "Khám phá Vịnh Hạ Long ngoài du thuyền — chèo kayak qua đầm phá ẩn, khám phá hang động cổ và leo lên điểm ngắm cảnh toàn cảnh Di sản Thế giới UNESCO."
+    },
+    "hanoi": {
+      "title": "Tour Hà Nội",
+      "description": "Khám phá tour Hà Nội — đi bộ Phố Cổ, trải nghiệm ẩm thực đường phố, thăm đền chùa và các chuyến đi trong ngày từ thủ đô Việt Nam.",
+      "heading": "Tour Hà Nội",
+      "intro": "Khám phá thủ đô nghìn năm tuổi — lang thang qua mê cung Phố Cổ, thưởng thức ẩm thực đường phố huyền thoại và khám phá những ngôi đền cổ kính."
+    },
+    "sapa": {
+      "title": "Tour Sapa",
+      "description": "Đặt tour Sapa — trekking ruộng bậc thang, homestay với đồng bào dân tộc và chinh phục đỉnh Fansipan ở Tây Bắc Việt Nam.",
+      "heading": "Tour Sapa",
+      "intro": "Trekking qua ruộng bậc thang tầng tầng, ở homestay với gia đình người Hmông và Dao, và chinh phục Fansipan — nóc nhà Đông Dương."
+    },
+    "northeast": {
+      "title": "Tour Đông Bắc Việt Nam",
+      "description": "Khám phá tour Đông Bắc Việt Nam — thác Bản Giốc, hồ Ba Bể, vòng lặp Hà Giang và cảnh quan biên giới.",
+      "heading": "Tour Đông Bắc Việt Nam",
+      "intro": "Hành trình đến vùng biên giới xa xôi phía Đông Bắc — chiêm ngưỡng thác Bản Giốc hùng vĩ, khám phá hồ Ba Bể hoang sơ và đi xe máy qua những thung lũng đá vôi."
+    },
+    "ninhbinh": {
+      "title": "Tour Ninh Bình",
+      "description": "Khám phá tour Ninh Bình — đi thuyền Tam Cốc, Tràng An, chùa Bái Đính và cố đô Hoa Lư. Hạ Long trên cạn của Việt Nam.",
+      "heading": "Tour Ninh Bình",
+      "intro": "Đi thuyền qua thung lũng đá vôi sừng sững ở Tam Cốc, đạp xe qua chùa cổ và khám phá di tích cố đô đầu tiên của Việt Nam tại Hoa Lư."
+    },
+    "hue": {
+      "title": "Tour Huế",
+      "description": "Khám phá tour Huế — Kinh thành, lăng tẩm, du thuyền sông Hương và đèo Hải Vân. Cố đô di sản miền Trung Việt Nam.",
+      "heading": "Tour Huế",
+      "intro": "Bước vào Kinh thành cổ kính, du ngoạn sông Hương qua những lăng tẩm hoàng gia và chinh phục đèo Hải Vân nối Huế với bờ biển."
+    },
+    "hoian": {
+      "title": "Tour Hội An",
+      "description": "Khám phá tour Hội An — đi bộ phố đèn lồng, học nấu ăn, thánh địa Mỹ Sơn và biển An Bàng. Phố cổ được bảo tồn đẹp nhất Việt Nam.",
+      "heading": "Tour Hội An & Đà Nẵng",
+      "intro": "Dạo bước trên những con phố đèn lồng lung linh, học nấu ăn bên sông và tận hưởng cát trắng biển An Bàng."
+    },
+    "centralHighlands": {
+      "title": "Tour Tây Nguyên",
+      "description": "Khám phá tour Tây Nguyên — đồn điền cà phê, thác nước, văn hóa dân tộc và phiêu lưu ở Đà Lạt, Buôn Ma Thuột và Kon Tum.",
+      "heading": "Tour Tây Nguyên",
+      "intro": "Khám phá những đồn điền cà phê bát ngát, săn thác nước qua thung lũng đất đỏ và trải nghiệm văn hóa cồng chiêng của người Ê Đê và Gia Rai."
+    },
+    "southCoast": {
+      "title": "Tour Duyên Hải Nam Trung Bộ",
+      "description": "Khám phá tour Nha Trang, Quy Nhơn và Mũi Né — biển nhiệt đới, nhảy đảo, lặn biển và phiêu lưu dọc bờ biển nam Việt Nam.",
+      "heading": "Tour Nha Trang & Duyên Hải Phía Nam",
+      "intro": "Lặn biển trong xanh quanh đảo Nha Trang, khám phá vẻ đẹp mới nổi của Quy Nhơn và đón bình minh trên đồi cát Mũi Né."
+    },
+    "hochiminh": {
+      "title": "Tour Thành Phố Hồ Chí Minh",
+      "description": "Khám phá tour TP.HCM — địa đạo Củ Chi, Bảo tàng Chứng tích Chiến tranh, tour ẩm thực đường phố và du ngoạn trong ngày Mekong.",
+      "heading": "Tour Thành Phố Hồ Chí Minh",
+      "intro": "Cảm nhận nhịp sống sôi động của thành phố lớn nhất Việt Nam — khám phá địa đạo Củ Chi, trả giá ở chợ Bến Thành và ngắm skyline từ rooftop bar."
+    },
+    "mekong": {
+      "title": "Tour Đồng Bằng Sông Cửu Long",
+      "description": "Khám phá tour Đồng bằng sông Cửu Long — chợ nổi, làng dừa, du thuyền sông và homestay trong mạng lưới sông ngòi miền Nam.",
+      "heading": "Tour Đồng Bằng Sông Cửu Long",
+      "intro": "Di chuyển bằng thuyền qua mê cung sông ngòi, mua trái cây nhiệt đới ở chợ nổi lúc bình minh, đạp xe qua vườn dừa và thưởng thức hải sản sông tươi ngon nhất Việt Nam."
+    }
   }
 }
