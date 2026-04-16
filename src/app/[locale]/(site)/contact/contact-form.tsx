@@ -1,7 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react"
+import { AlertCircle, Check, CheckCircle2, Loader2 } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useRef, useState, useTransition } from "react"
@@ -67,7 +67,7 @@ export function ContactForm() {
     reset,
     setError,
     setValue,
-    formState: { errors },
+    formState: { errors, touchedFields },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
     mode: "onBlur",
@@ -279,25 +279,35 @@ export function ContactForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">{t("fullName")}</Label>
-          <Input
-            id="name"
-            placeholder={t("namePlaceholder")}
-            autoComplete="name"
-            className={cn(errors.name && "border-destructive focus-visible:ring-destructive")}
-            {...register("name")}
-          />
+          <div className="relative">
+            <Input
+              id="name"
+              placeholder={t("namePlaceholder")}
+              autoComplete="name"
+              className={cn(errors.name && "border-destructive focus-visible:ring-destructive")}
+              {...register("name")}
+            />
+            {touchedFields.name && !errors.name && (
+              <Check className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-primary" />
+            )}
+          </div>
           {errors.name && <p className="text-destructive text-sm mt-1">{errors.name.message}</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="email">{t("email")}</Label>
-          <Input
-            id="email"
-            type="email"
-            placeholder={t("emailPlaceholder")}
-            autoComplete="email"
-            className={cn(errors.email && "border-destructive focus-visible:ring-destructive")}
-            {...register("email")}
-          />
+          <div className="relative">
+            <Input
+              id="email"
+              type="email"
+              placeholder={t("emailPlaceholder")}
+              autoComplete="email"
+              className={cn(errors.email && "border-destructive focus-visible:ring-destructive")}
+              {...register("email")}
+            />
+            {touchedFields.email && !errors.email && (
+              <Check className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-primary" />
+            )}
+          </div>
           {errors.email && <p className="text-destructive text-sm mt-1">{errors.email.message}</p>}
         </div>
       </div>
