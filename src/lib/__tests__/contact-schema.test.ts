@@ -77,29 +77,29 @@ describe("contactSchema", () => {
     expect(result.success).toBe(false)
   })
 
-  it("fails when message is under 20 characters", () => {
+  it("fails when message is under 10 characters", () => {
     const result = contactSchema.safeParse({
       name: "Jane Doe",
       email: "jane@example.com",
-      message: "Short msg",
+      message: "Short",
     })
     expect(result.success).toBe(false)
   })
 
-  it("fails when message is exactly 19 characters", () => {
+  it("fails when message is exactly 9 characters", () => {
     const result = contactSchema.safeParse({
       name: "Jane Doe",
       email: "jane@example.com",
-      message: "1234567890123456789", // 19 chars
+      message: "123456789", // 9 chars
     })
     expect(result.success).toBe(false)
   })
 
-  it("passes when message is exactly 20 characters", () => {
+  it("passes when message is exactly 10 characters", () => {
     const result = contactSchema.safeParse({
       name: "Jane Doe",
       email: "jane@example.com",
-      message: "12345678901234567890", // 20 chars
+      message: "1234567890", // 10 chars
     })
     expect(result.success).toBe(true)
   })

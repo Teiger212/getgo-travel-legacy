@@ -52,7 +52,7 @@ test.describe("Contact Form", () => {
     const submitButton = page.locator("button[type='submit']")
     await submitButton.click()
 
-    await expect(page.getByText(/at least 20 characters/i)).toBeVisible()
+    await expect(page.getByText(/at least 10 characters/i)).toBeVisible()
   })
 
   test("displays product context banner", async ({ page }) => {
