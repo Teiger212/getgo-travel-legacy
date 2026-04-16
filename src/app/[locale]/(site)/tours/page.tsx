@@ -66,6 +66,13 @@ export default async function ToursPage({
   const { filtered, totalCount, filteredCount } = filterAndSortTours(cardsForGrid, sp)
 
   const pageUrl = locale === "en" ? `${BASE_URL}/tours` : `${BASE_URL}/${locale}/tours`
+  const collectionItems = allTours.map((tour) => ({
+    name: tour.name,
+    url:
+      locale === "en"
+        ? `${BASE_URL}/tours/${tour.slug}`
+        : `${BASE_URL}/${locale}/tours/${tour.slug}`,
+  }))
 
   return (
     <ListingPageLayout
@@ -81,6 +88,7 @@ export default async function ToursPage({
             description: t("pageDescription"),
             url: pageUrl,
             locale,
+            items: collectionItems,
           }),
         )}
         scriptKey="graph"
