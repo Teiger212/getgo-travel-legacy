@@ -130,7 +130,7 @@ test.describe("Explore Map", () => {
     await expect(page.locator("h1")).toBeVisible()
 
     // Carousel region links should be visible on mobile
-    const regionLinks = page.locator("a[href*='/tours?region=']")
+    const regionLinks = page.locator("a[href*='/tours/region/']")
     await expect(regionLinks.first()).toBeVisible({ timeout: 10_000 })
     const count = await regionLinks.count()
     expect(count).toBeGreaterThan(0)
@@ -191,14 +191,14 @@ test.describe("Explore Map", () => {
     await expect(page.getByText("Back to all regions")).toBeVisible({ timeout: 10_000 })
 
     // Find a region card link (e.g., Ha Long Bay or Sapa)
-    const regionLink = page.locator("a[href*='/tours?region=']").first()
+    const regionLink = page.locator("a[href*='/tours/region/']").first()
     await expect(regionLink).toBeVisible()
 
     // Click the region link
     await regionLink.click()
 
-    // Should navigate to tours page with region param
-    await expect(page).toHaveURL(/\/tours\?region=/, { timeout: 10_000 })
+    // Should navigate to tours region page
+    await expect(page).toHaveURL(/\/tours\/region\//, { timeout: 10_000 })
     await expect(page.locator("main")).toBeVisible()
     await expect(page.locator("h1")).toBeVisible()
   })
@@ -213,7 +213,7 @@ test.describe("Explore Map", () => {
     await expect(carousel).toBeVisible({ timeout: 10_000 })
 
     // Region card links should be present inside carousel
-    const regionLinks = carousel.locator("a[href*='/tours?region=']")
+    const regionLinks = carousel.locator("a[href*='/tours/region/']")
     await expect(regionLinks.first()).toBeVisible()
     const count = await regionLinks.count()
     expect(count).toBeGreaterThan(0)
