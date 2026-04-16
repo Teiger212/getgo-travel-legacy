@@ -26,6 +26,9 @@
     "@portabletext/react": "^6.0.3",
     "@react-email/components": "^0.5.0",
     "@react-email/render": "^2.0.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.0",
+    "@react-three/postprocessing": "^3.0.4",
     "@sanity/image-url": "^2.1.1",
     "@svg-maps/vietnam": "^2.0.0",
     "@vercel/analytics": "^2.0.1",
@@ -47,6 +50,7 @@
     "react-hook-form": "^7.72.1",
     "resend": "^6.10.0",
     "tailwind-merge": "^3.5.0",
+    "three": "^0.183.2",
     "zod": "^4.3.6"
   },
   "devDependencies": {
@@ -67,6 +71,7 @@
     "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.183.1",
     "@vitejs/plugin-react": "~6.0.1",
     "@vitest/coverage-v8": "^4.1.4",
     "dotenv": "^17.4.2",
@@ -102,7 +107,6 @@
     "onlyBuiltDependencies": [
       "@parcel/watcher",
       "@swc/core",
-
       "esbuild",
       "sharp"
     ]
