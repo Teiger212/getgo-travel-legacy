@@ -32,7 +32,7 @@ export async function generateMetadata({
   const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
   const brandName = brand.name
   const title = t("contactTitle")
-  const description = t("contactDescription")
+  const description = t("contactDescription", { brandName })
   const canonical = locale === "en" ? `${BASE_URL}/contact` : `${BASE_URL}/${locale}/contact`
   return {
     title,
@@ -220,9 +220,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <Suspense fallback={<ContactFormSkeleton />}>
                   <ContactForm />
                 </Suspense>
-                <div className="mt-6 flex items-start gap-2 text-muted-foreground">
-                  <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
-                  <p className="text-xs">{t("privacyNote")}</p>
+                <div className="mt-4 flex flex-col gap-2 text-muted-foreground">
+                  <p className="text-xs font-medium text-foreground/70">{t("replyPromise")}</p>
+                  <div className="flex items-start gap-2">
+                    <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
+                    <p className="text-xs">{t("privacyNote")}</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>

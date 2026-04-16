@@ -11,6 +11,8 @@ export const contactSchema = z.object({
   attributionLastTouch: z.string().optional(),
   website: z.string().optional(),
   submittedAt: z.number().int().nonnegative().optional(),
+  travelDates: z.string().optional(),
+  groupSize: z.string().optional(),
 })
 
 export type ContactFormData = z.infer<typeof contactSchema>

@@ -2,25 +2,29 @@
 
 Vietnam travel agency website -- helping international travelers discover, compare, and confidently book cruises, tours, and travel experiences across Vietnam.
 
+**Live site:** [lanternroute.com](https://www.lanternroute.com)
+
 ## Quick Start
 
 ### Prerequisites
 
-- **Node.js** 20 or later
+- **Node.js** 22 or later
 - **pnpm** 10 or later (`npm install -g pnpm` or use [Corepack](https://pnpm.io/installation#using-corepack))
 
 ### Setup
 
 ```bash
-git clone https://github.com/your-org/getgo-travel.git
+git clone git@github.com:Teiger212/getgo-travel.git
 cd getgo-travel
 pnpm install
 cp .env.example .env.local
-# Fill in Sanity env vars (required for CMS content)
+# Fill in Sanity + Resend env vars
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to see the site.
+
+> **Note:** `pnpm dev` and `pnpm build` use [dotenvx](https://dotenvx.com/) to load encrypted env files (`.env.development`, `.env.production`). For local overrides, edit `.env.local`.
 
 ## Tech Stack
 
@@ -32,91 +36,105 @@ Open [http://localhost:3000](http://localhost:3000) to see the site.
 | Components | [shadcn/ui](https://ui.shadcn.com/) (Radix UI primitives) | Accessible, composable UI components |
 | CMS | [Sanity](https://www.sanity.io/) v3 | Structured content, Studio at `/studio`, GROQ queries, draft preview |
 | i18n | [next-intl](https://next-intl-docs.vercel.app/) | 5 locales (en, vi, zh, ko, ja) with URL prefix strategy |
-| Animation | [Framer Motion](https://www.framer.com/motion/) | Declarative animations and scroll effects |
+| Animation | [Framer Motion](https://www.framer.com/motion/) + [GSAP](https://gsap.com/) | Scroll reveals (Framer), hero MotionPath animation (GSAP) |
+| Email | [Resend](https://resend.com/) + [React Email](https://react.email/) | Transactional emails (shortlist comparison, nurture) |
 | Forms | [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) | Form handling and schema validation |
 | Carousel | [Embla Carousel](https://www.embla-carousel.com/) | Image galleries and sliders |
 | SEO | [next-seo](https://github.com/garmeeh/next-seo) | JSON-LD, Open Graph, Twitter Cards |
+| Analytics | [Vercel Analytics](https://vercel.com/analytics) + [Speed Insights](https://vercel.com/docs/speed-insights) | Web analytics and Core Web Vitals |
 | Unit Testing | [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) | Unit tests with jsdom environment |
 | E2E Testing | [Playwright](https://playwright.dev/) | End-to-end browser testing (Chromium) |
-| CI/CD | [GitHub Actions](https://github.com/features/actions) | 5-gate pipeline: lint → typecheck → test → build → E2E |
-| Code Quality | [Biome](https://biomejs.dev/) | Unified linter and formatter (replaced ESLint) |
+| CI/CD | [GitHub Actions](https://github.com/features/actions) | 4-gate pipeline: lint + typecheck → test → E2E |
+| Code Quality | [Biome](https://biomejs.dev/) + [Husky](https://typicode.github.io/husky/) | Linter/formatter + pre-commit hooks (lint-staged) |
+| Bundle Analysis | [size-limit](https://github.com/ai/size-limit) | Bundle size tracking |
+| Env Management | [dotenvx](https://dotenvx.com/) | Encrypted env files per environment |
 | Dependencies | [Dependabot](https://github.com/dependabot) | Automated security updates and version bumps |
 | Image Processing | [sharp](https://sharp.pixelplumbing.com/) | Image optimization, LQIP generation |
 | Icons | [Lucide React](https://lucide.dev/) | Icon library |
-| Typography | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | Primary typeface via `next/font/google` |
+| Typography | [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) + [Lora](https://fonts.google.com/specimen/Lora) | Body/UI font + serif hero headlines |
 
 ## Project Structure
 
 ```
-src/
-  app/
-    [locale]/(site)/             # Locale-aware pages
-      cruises/                   # Cruise listings + [slug] detail
-      tours/                     # Tour listings + [slug] detail
-      blog/                      # Blog posts + [slug] detail
-      explore/                   # Interactive Vietnam map
-      about/                     # About page
-      contact/                   # Contact form
-    api/                         # API routes (draft mode, revalidation)
-    studio/                      # Sanity Studio
-  components/
-    animations/                  # Framer Motion (FadeIn, StaggerChildren)
-    cruise/                      # Cruise-specific (filters, grid, gallery)
-    tour/                        # Tour-specific (grid, card)
-    explore/                     # Map components
-    layout/                      # Header, footer, nav, breadcrumbs
-    shared/                      # Reusable (ProductCard, StaggerGrid)
-    ui/                          # shadcn/ui primitives
-  sanity/
-    schemas/                     # Content type definitions
-    lib/                         # Client, queries, fetch, image helpers
-  i18n/                          # Routing, navigation, request config
-  lib/                           # Utilities (cn, icon-map, structured-data)
-  data/                          # Static data (regions, map manifest)
-messages/                        # Translation files (en, vi, zh, ko, ja)
-scripts/                         # Build scripts (map generation, etc.)
-docs/                            # Design documentation
-.planning/                       # GSD workflow artifacts
+.
+├── src/
+│   ├── app/
+│   │   ├── [locale]/(site)/     # Locale-aware pages
+│   │   │   ├── cruises/         #   Cruise listings + [slug] detail
+│   │   │   ├── tours/           #   Tour listings + [slug] detail
+│   │   │   ├── blog/            #   Blog posts + [slug] detail
+│   │   │   ├── explore/         #   Interactive Vietnam map
+│   │   │   ├── about/           #   About page
+│   │   │   ├── contact/         #   Contact form
+│   │   │   ├── privacy/         #   Privacy policy
+│   │   │   ├── terms/           #   Terms of service
+│   │   │   ├── shortlist/       #   Shortlist email unsubscribe
+│   │   │   └── [...slug]/       #   Catch-all for dynamic CMS pages
+│   │   ├── api/                 # API routes (draft, revalidation, shortlist)
+│   │   └── studio/              # Sanity Studio (/studio)
+│   ├── components/
+│   │   ├── about/               # About page components
+│   │   ├── analytics/           # Analytics tracking
+│   │   ├── animations/          # Framer Motion (FadeIn, StaggerChildren)
+│   │   ├── blog/                # Blog components
+│   │   ├── conversion/          # CRO (decision shortcuts, guided selector)
+│   │   ├── cruise/              # Cruise-specific (filters, grid, gallery)
+│   │   ├── explore/             # Map components
+│   │   ├── hero/                # Homepage hero (route animation, selector)
+│   │   ├── home/                # Homepage sections
+│   │   ├── layout/              # Header, footer, nav, breadcrumbs
+│   │   ├── shared/              # Reusable (ProductCard, StaggerGrid)
+│   │   ├── shortlist/           # Save/compare shortlist (drawer, email, CTAs)
+│   │   ├── tour/                # Tour-specific (grid, card)
+│   │   └── ui/                  # shadcn/ui primitives
+│   ├── emails/                  # React Email templates (shortlist)
+│   ├── hooks/                   # Custom React hooks (useShortlist, useFilterState)
+│   ├── sanity/
+│   │   ├── schemas/             # Content type definitions
+│   │   └── lib/                 # Client, queries, fetch, image helpers
+│   ├── i18n/                    # Routing, navigation, request config
+│   ├── lib/                     # Utilities, helpers, schemas, structured data
+│   └── data/                    # Static data (regions, map manifest)
+├── messages/                    # Translation files (en, vi, zh, ko, ja)
+├── public/images/               # Production image assets
+├── scripts/                     # Data pipeline (scraping, migration, auditing)
+├── docs/                        # Design and strategy docs (gitignored except DESIGN.md)
+└── .planning/                   # GSD workflow artifacts (gitignored)
 ```
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| **[CLAUDE.md](./CLAUDE.md)** | AI coding conventions, do-not rules, review checklist, architectural patterns |
+| **[ARCHITECTURE.md](./ARCHITECTURE.md)** | System architecture overview |
+| **[docs/DESIGN.md](./docs/DESIGN.md)** | Brand personality, color palette, typography, design principles |
+| **[CHANGELOG.md](./CHANGELOG.md)** | Version history |
+| **[AGENTS.md](./AGENTS.md)** | Multi-agent coordination config |
 
 ## Commands
 
 | Command | Purpose |
 |---|---|
-| `pnpm dev` | Start dev server (port 3000) |
-| `pnpm build` | Production build (type-checks + generates static pages) |
-| `pnpm start` | Serve production build |
+| `pnpm dev` | Start dev server (port 3000, via dotenvx) |
+| `pnpm build` | Production build (type-checks + generates static pages, via dotenvx) |
+| `pnpm start` | Serve production build (via dotenvx) |
 | `pnpm test` | Run Vitest unit tests |
+| `pnpm test:watch` | Run Vitest in watch mode |
 | `pnpm test:coverage` | Unit tests with v8 coverage report |
 | `pnpm lint` | Run Biome linter (`biome check src/`) |
 | `pnpm lint:fix` | Auto-fix lint issues |
 | `pnpm format` | Format code with Biome |
 | `pnpm typegen` | Regenerate Sanity types from schema + GROQ queries |
+| `pnpm size` | Check bundle size with size-limit |
+| `pnpm email:dev` | Preview email templates locally (React Email) |
 | `pnpm exec tsc --noEmit` | Type-check without emitting |
 | `pnpm exec playwright test` | Run E2E tests |
 | `pnpm exec playwright test --ui` | Run E2E tests with interactive UI |
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` and fill in your values.
-
-| Variable | Required | Purpose |
-|---|---|---|
-| **Sanity CMS** | | |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Yes | Sanity project ID (from sanity.io/manage) |
-| `NEXT_PUBLIC_SANITY_DATASET` | Yes | Dataset name (default: `production`) |
-| `SANITY_API_TOKEN` | Yes | API token for server-side queries |
-| `NEXT_PUBLIC_SANITY_API_VERSION` | Yes | API version (default: `2024-01-01`) |
-| `SANITY_PREVIEW_SECRET` | No | Secret for draft mode preview |
-| `SANITY_REVALIDATE_SECRET` | No | Secret for webhook-triggered revalidation |
-| **Analytics** | | |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | No | Google Analytics 4 measurement ID |
-| **AI** | | |
-| `GOOGLE_API_KEY` | No | Google AI Studio API key |
-| **Site Config** | | |
-| `NEXT_PUBLIC_SITE_URL` | No | Public URL (default: `http://localhost:3000`) |
-
-Note: Zoho CRM variables exist in `.env.example` but the integration is deferred pending business decisions.
+Copy `.env.example` to `.env.local` and fill in the values. See `.env.example` for the full list.
 
 ## Development Workflow
 
@@ -125,27 +143,21 @@ This project uses [Claude Code](https://claude.ai/claude-code) with the **GSD (G
 Key tooling:
 
 - **Biome** for linting and formatting (not ESLint)
+- **Husky + lint-staged** for pre-commit hooks (lint + format on staged files)
 - **Vitest** for unit tests, **Playwright** for E2E tests
-- **GitHub Actions** CI runs on every PR to main (5 gates, all must pass)
+- **GitHub Actions** CI runs on every PR to main (4 gates, all must pass)
 - **Dependabot** for automated dependency updates
-- **Sanity MCP server** for content management integration
+- **dotenvx** for encrypted env files per environment
 
 ### CI Pipeline
 
-Every PR to `main` runs 5 sequential gates via GitHub Actions:
+Every PR to `main` runs 4 gates via GitHub Actions:
 
 1. **Biome Lint** + **TypeScript Check** (parallel)
 2. **Vitest Unit Tests** (with Codecov coverage upload)
-3. **Next.js Build**
-4. **Playwright E2E** (uses build artifact from step 3)
+3. **Playwright E2E** (runs against Vercel preview deployment)
 
 All gates must pass before merging. Vercel handles deploys automatically (preview on PR, production on main merge).
-
-For detailed coding conventions, do-not rules, and architectural patterns, see **[CLAUDE.md](./CLAUDE.md)**.
-
-For brand guidelines, design principles, and color palette, see **[docs/DESIGN.md](./docs/DESIGN.md)**.
-
-For project roadmap and current state, see **[.planning/](./.planning/)**.
 
 ## Architecture Decisions
 

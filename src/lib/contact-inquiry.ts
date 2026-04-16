@@ -33,6 +33,8 @@ function buildInquirySummary(data: ContactFormData): string[] {
     formatLine("Phone / WhatsApp", data.phone),
     formatLine("Product", data.product),
     formatLine("Inquiry type", data.type),
+    formatLine("Travel dates", data.travelDates),
+    formatLine("Group size", data.groupSize),
   ]
 }
 
