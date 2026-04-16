@@ -97,15 +97,18 @@ export default async function TourDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, nt, tc, tdurationFormat, tour] = await Promise.all([
+  const [t, nt, tc, tr, tdurationFormat, tour] = await Promise.all([
     getTranslations("tours"),
     getTranslations("nav"),
     getTranslations("common"),
+    getTranslations("tourRegions"),
     getTranslations("durationFormat"),
     getCachedTour(slug, locale),
   ])
 
   if (!tour) notFound()
+
+  const primaryRegion = tour.regions?.[0] ?? null
 
   const mainImageUrl =
     isSanityConfigured && tour.mainImage
@@ -143,6 +146,14 @@ export default async function TourDetailPage({
           items={[
             { label: nt("home"), href: "/" },
             { label: nt("tours"), href: "/tours" },
+            ...(primaryRegion
+              ? [
+                  {
+                    label: tr(`${primaryRegion}.heading` as Parameters<typeof tr>[0]),
+                    href: `/tours/region/${primaryRegion}`,
+                  },
+                ]
+              : []),
             { label: tour.name },
           ]}
           locale={locale}

@@ -118,6 +118,50 @@ export function generateWebSiteJsonLd(locale?: string, brandName?: string) {
   }
 }
 
+const CRUISE_DESTINATIONS: Record<
+  string,
+  { name: string; description: string; lat: number; lng: number }
+> = {
+  "Ha Long Bay": {
+    name: "Ha Long Bay",
+    description: "UNESCO World Heritage Site in northeastern Vietnam",
+    lat: 20.9101,
+    lng: 107.1839,
+  },
+  "Lan Ha Bay": {
+    name: "Lan Ha Bay",
+    description: "Pristine bay south of Ha Long Bay with secluded beaches and fewer crowds",
+    lat: 20.78,
+    lng: 107.05,
+  },
+  "Bai Tu Long Bay": {
+    name: "Bai Tu Long Bay",
+    description: "Quieter extension of Ha Long Bay with untouched islands and coral reefs",
+    lat: 21.0,
+    lng: 107.4,
+  },
+  "Mekong Delta": {
+    name: "Mekong Delta",
+    description: "Vast waterway network in southern Vietnam with floating markets and river life",
+    lat: 10.0341,
+    lng: 105.7222,
+  },
+}
+
+function buildCruiseDestination(cruiseArea: string) {
+  const dest = CRUISE_DESTINATIONS[cruiseArea] ?? CRUISE_DESTINATIONS["Ha Long Bay"]
+  return {
+    "@type": "TouristDestination" as const,
+    name: dest.name,
+    description: dest.description,
+    geo: {
+      "@type": "GeoCoordinates" as const,
+      latitude: dest.lat,
+      longitude: dest.lng,
+    },
+  }
+}
+
 /**
  * Unified TouristTrip schema for both cruises and tours.
  */
@@ -171,16 +215,9 @@ export function generateTouristTripJsonLd(
     },
     ...(type === "cruise"
       ? {
-          touristDestination: {
-            "@type": "TouristDestination",
-            name: "Ha Long Bay",
-            description: "UNESCO World Heritage Site in northeastern Vietnam",
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: 20.9101,
-              longitude: 107.1839,
-            },
-          },
+          touristDestination: buildCruiseDestination(
+            (item as SanityCruise).cruiseArea ?? "Ha Long Bay",
+          ),
         }
       : {}),
     inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",

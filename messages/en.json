@@ -569,5 +569,99 @@
       "body": "We won't send you any more shortlist emails. You can still browse and save anytime.",
       "backHome": "Back to homepage"
     }
+  },
+  "cruiseAreas": {
+    "haLongBay": {
+      "title": "Ha Long Bay Cruises",
+      "description": "Compare Ha Long Bay cruises — day trips, overnight voyages, and luxury experiences among thousands of limestone karsts. Transparent pricing and honest reviews.",
+      "heading": "Ha Long Bay Cruises",
+      "intro": "Explore the UNESCO World Heritage Site aboard handpicked cruises — from budget day trips to luxury overnight voyages through Ha Long Bay's iconic limestone karsts."
+    },
+    "lanHaBay": {
+      "title": "Lan Ha Bay Cruises",
+      "description": "Discover Lan Ha Bay cruises — fewer crowds, pristine beaches, and dramatic limestone scenery south of Ha Long Bay. Compare options with transparent pricing.",
+      "heading": "Lan Ha Bay Cruises",
+      "intro": "Lan Ha Bay offers the same stunning karst landscape as Ha Long Bay with far fewer boats. Expect secluded beaches, floating villages, and calm turquoise waters."
+    },
+    "baiTuLongBay": {
+      "title": "Bai Tu Long Bay Cruises",
+      "description": "Explore Bai Tu Long Bay cruises — the quieter, less-visited extension of Ha Long Bay with pristine waters and untouched islands. Compare verified options.",
+      "heading": "Bai Tu Long Bay Cruises",
+      "intro": "Bai Tu Long Bay stretches northeast of Ha Long Bay into quieter waters. Expect fewer tourist boats, pristine coral reefs, and islands where you can explore in solitude."
+    },
+    "mekongDelta": {
+      "title": "Mekong Delta Cruises",
+      "description": "Compare Mekong Delta cruises — floating markets, river life, and lush waterways in southern Vietnam. Multi-day voyages with transparent pricing.",
+      "heading": "Mekong Delta Cruises",
+      "intro": "Cruise through the Mekong Delta's vast network of waterways — visit floating markets at dawn, drift past coconut palm groves, and experience the rhythm of river life in southern Vietnam."
+    }
+  },
+  "tourRegions": {
+    "halong": {
+      "title": "Ha Long Bay Tours",
+      "description": "Explore Ha Long Bay tours — kayaking, cave exploration, island hopping, and day trips through Vietnam's most iconic seascape. Compare options with transparent pricing.",
+      "heading": "Ha Long Bay Tours",
+      "intro": "Discover Ha Long Bay beyond the cruise — kayak through hidden lagoons, explore ancient caves, and hike to panoramic viewpoints across this UNESCO World Heritage Site."
+    },
+    "hanoi": {
+      "title": "Hanoi Tours",
+      "description": "Discover Hanoi tours — Old Quarter walking tours, street food experiences, temple visits, and day trips from Vietnam's capital. Local guides, transparent pricing.",
+      "heading": "Hanoi Tours",
+      "intro": "Explore Vietnam's thousand-year-old capital — wander the maze-like Old Quarter, taste legendary street food, and discover centuries-old temples tucked between bustling markets."
+    },
+    "sapa": {
+      "title": "Sapa Tours",
+      "description": "Book Sapa tours — rice terrace treks, homestays with hill tribes, and Fansipan summit adventures in Vietnam's mountainous northwest. Compare options.",
+      "heading": "Sapa Tours",
+      "intro": "Trek through cascading rice terraces, stay with Hmong and Dao families in remote homestays, and summit Fansipan — the roof of Indochina."
+    },
+    "northeast": {
+      "title": "Northeast Vietnam Tours",
+      "description": "Explore northeast Vietnam tours — Ban Gioc waterfall, Ba Be Lake, Ha Giang loop, and frontier landscapes. Off-the-beaten-path adventures with local guides.",
+      "heading": "Northeast Vietnam Tours",
+      "intro": "Journey to Vietnam's remote northeast frontier — witness the thundering Ban Gioc waterfall, explore pristine Ba Be Lake, and ride motorbike loops through dramatic karst valleys."
+    },
+    "ninhbinh": {
+      "title": "Ninh Binh Tours",
+      "description": "Discover Ninh Binh tours — Tam Coc boat rides, Trang An grottoes, Bai Dinh Pagoda, and Hoa Lu ancient capital. Vietnam's inland Ha Long Bay.",
+      "heading": "Ninh Binh Tours",
+      "intro": "Drift by sampan through towering karst valleys at Tam Coc, cycle past ancient pagodas, and explore the ruins of Vietnam's first imperial capital at Hoa Lu."
+    },
+    "hue": {
+      "title": "Hue Tours",
+      "description": "Explore Hue tours — Imperial Citadel, royal tombs, Perfume River cruises, and Hai Van Pass rides. Central Vietnam's heritage capital with local guides.",
+      "heading": "Hue Tours",
+      "intro": "Step inside the walled Imperial Citadel, cruise the Perfume River past ornate royal tombs, and ride the scenic Hai Van Pass connecting Hue to the coast."
+    },
+    "hoian": {
+      "title": "Hoi An Tours",
+      "description": "Discover Hoi An tours — lantern-lit walking tours, cooking classes, My Son temples, and An Bang Beach. Vietnam's best-preserved ancient town.",
+      "heading": "Hoi An & Da Nang Tours",
+      "intro": "Stroll lantern-lit streets of this perfectly preserved merchant town, take a cooking class by the river, and escape to the white sand of An Bang Beach."
+    },
+    "centralHighlands": {
+      "title": "Central Highlands Tours",
+      "description": "Explore Central Highlands tours — coffee plantations, waterfalls, ethnic culture, and off-the-beaten-path adventures in Dalat, Buon Ma Thuot, and Kon Tum.",
+      "heading": "Central Highlands Tours",
+      "intro": "Venture off the tourist trail into rolling coffee plantations, chase dramatic waterfalls through red-earth valleys, and experience the vibrant gong culture of the Ede and Jarai peoples."
+    },
+    "southCoast": {
+      "title": "South Coast Tours",
+      "description": "Discover Nha Trang, Quy Nhon, and Mui Ne tours — tropical beaches, island hopping, snorkeling, and coastal adventures along Vietnam's south coast.",
+      "heading": "Nha Trang & South Coast Tours",
+      "intro": "Snorkel crystal-clear waters around Nha Trang's islands, explore the emerging coastal charm of Quy Nhon, and chase sand dunes at sunrise in Mui Ne."
+    },
+    "hochiminh": {
+      "title": "Ho Chi Minh City Tours",
+      "description": "Explore Ho Chi Minh City tours — Cu Chi Tunnels, War Remnants Museum, street food tours, and Mekong day trips. Vietnam's largest city with local guides.",
+      "heading": "Ho Chi Minh City Tours",
+      "intro": "Feel the electric energy of Vietnam's largest city — explore the haunting Cu Chi Tunnels, haggle in Ben Thanh Market, and discover rooftop bars alongside French-era landmarks."
+    },
+    "mekong": {
+      "title": "Mekong Delta Tours",
+      "description": "Discover Mekong Delta tours — floating markets, coconut villages, river boat rides, and homestays in southern Vietnam's vast waterway network.",
+      "heading": "Mekong Delta Tours",
+      "intro": "Navigate a maze of waterways by boat, barter for tropical fruit at dawn floating markets, cycle through coconut palm groves, and taste the freshest river seafood in Vietnam."
+    }
   }
 }

@@ -41,8 +41,8 @@ export function BlogEditorialCta({
 
   const href = isCruise
     ? "/cruises"
-    : regions?.length
-      ? `/tours?region=${regions.join(",")}`
+    : regions?.length === 1
+      ? `/tours/region/${regions[0]}`
       : "/tours"
   const linkText = isCruise
     ? regionLabel
