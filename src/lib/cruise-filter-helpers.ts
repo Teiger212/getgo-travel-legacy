@@ -3,7 +3,11 @@
  * Extracted from use-filtered-cruises.ts for testability.
  */
 
+import { matchBestFor, matchPrice } from "@/lib/filter-helpers"
 import { readMultiParam } from "@/lib/utils"
+
+// Re-export shared matchers so existing imports don't break
+export { matchBestFor, matchPrice }
 
 export const CRUISE_FILTER_KEYS = ["duration", "rating", "location", "price", "bestFor"] as const
 
@@ -50,22 +54,6 @@ export function matchRating(selected: string[], rating?: number): boolean {
     if (f === "4.5plus") return rating != null && rating >= 4.5
     return false
   })
-}
-
-export function matchPrice(selected: string[], price: number): boolean {
-  if (selected.length === 0) return true
-  return selected.some((f) => {
-    if (f === "under100") return price < 100
-    if (f === "100to300") return price >= 100 && price <= 300
-    if (f === "300plus") return price > 300
-    return false
-  })
-}
-
-export function matchBestFor(selectedTags: string[], bestFor?: string[]): boolean {
-  if (selectedTags.length === 0) return true
-  if (!bestFor || bestFor.length === 0) return false
-  return selectedTags.some((tag) => bestFor.includes(tag))
 }
 
 export type SortOption = "price-asc" | "price-desc" | "rating" | "name"

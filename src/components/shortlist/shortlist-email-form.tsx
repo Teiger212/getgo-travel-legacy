@@ -2,13 +2,14 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CheckCircle2, Loader2 } from "lucide-react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { useRef, useState } from "react"
 import { useForm } from "react-hook-form"
 import { sendShortlistEmailAction } from "@/app/actions/shortlist"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useShortlist } from "@/hooks/use-shortlist"
+import { useTypedLocale } from "@/hooks/use-typed-locale"
 import { Link, usePathname } from "@/i18n/navigation"
 import { trackShortlistCapture } from "@/lib/analytics/events"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
@@ -26,7 +27,7 @@ export function ShortlistEmailForm({
   replyToEmail = "hello@lanternroute.com",
 }: ShortlistEmailFormProps) {
   const t = useTranslations("shortlist.emailForm")
-  const locale = useLocale() as ShortlistEmailInput["locale"]
+  const locale = useTypedLocale()
   const pagePath = usePathname()
   const { items } = useShortlist()
   const mountedAt = useRef<number>(Date.now())

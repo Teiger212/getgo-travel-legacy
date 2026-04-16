@@ -4,14 +4,15 @@ import type {
   CRUISE_BY_SLUG_QUERY_RESULT,
   FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT,
   FEATURED_TESTIMONIALS_QUERY_RESULT,
+  MainImage,
   SITE_SETTINGS_QUERY_RESULT,
   TEAM_MEMBERS_QUERY_RESULT,
   TOUR_BY_SLUG_QUERY_RESULT,
 } from "./types.generated"
 
-/* ─── Query-derived type aliases ──────────────────────────────── */
+export type { MainImage }
 
-// Detail types: extract the "full" branch from coalesce unions (the branch with translated fields)
+// Extract the "full" branch from coalesce unions (the branch with translated fields)
 export type SanityCruise = Extract<
   NonNullable<CRUISE_BY_SLUG_QUERY_RESULT>,
   { description: unknown }
@@ -19,10 +20,8 @@ export type SanityCruise = Extract<
 
 export type SanityTour = Extract<NonNullable<TOUR_BY_SLUG_QUERY_RESULT>, { description: unknown }>
 
-// Blog posts use coalesce unions — extract the branch with translated fields (has seo field)
 export type SanityBlogPost = Extract<NonNullable<BLOG_POST_BY_SLUG_QUERY_RESULT>, { seo: unknown }>
 
-// Blog list item type (from BLOG_POSTS_QUERY) — extract the branch with translated fields (has readTime field)
 export type SanityBlogPostListItem = Extract<BLOG_POSTS_QUERY_RESULT[number], { readTime: unknown }>
 
 export type SanityTeamMember = Extract<
@@ -39,8 +38,6 @@ export type SanityExternalReview = FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT[number
 
 export type SanitySiteSettings = NonNullable<SITE_SETTINGS_QUERY_RESULT>
 
-/* ─── Hand-written types (not derivable from queries) ─────────── */
-
 export interface SanityImage {
   _type: "image"
   asset: { _ref: string; _type: "reference" }
@@ -49,14 +46,12 @@ export interface SanityImage {
   alt?: string
 }
 
-/* ─── BaseProduct discriminated union ─────────────────────────── */
-
 interface BaseProductFields {
   _id: string
   slug: string
   name: string
   description?: string | null
-  image?: SanityImage | null
+  image?: MainImage | null
   lqip?: string | null
   rating?: number | null
   reviewCount?: number | null

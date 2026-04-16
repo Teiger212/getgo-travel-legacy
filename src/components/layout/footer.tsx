@@ -71,7 +71,6 @@ export async function Footer() {
           Headers explicit at row-start-1; content at row-start-2/3.
         */}
         <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-4 lg:gap-x-10">
-          {/* ── Discover ──────────────────── cols 1-2 ── */}
           <h3 className={`col-span-2 ${headingCls}`}>{t("discover")}</h3>
 
           <Link href="/cruises" className={linkCls}>
@@ -87,13 +86,10 @@ export async function Footer() {
             {t("explore")}
           </Link>
 
-          {/* ── Company ───────────────────── cols 3-4 ── */}
-          {/* Company header — col 3, row 1 */}
           <h3 className={`mt-5 ${headingCls} lg:col-start-3 lg:row-start-1 lg:mt-0`}>
             {t("company")}
           </h3>
 
-          {/* Social icons — col 4, row 1 */}
           <div className="mt-5 flex items-center gap-4 lg:col-start-4 lg:row-start-1 lg:mt-0">
             {socialLinks.map((social, index) => {
               const Icon = (social.platform && socialIconMap[social.platform]) || MapPin

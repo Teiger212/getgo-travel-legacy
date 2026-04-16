@@ -119,11 +119,10 @@ export default async function BlogPostPage({
   const category = typedPost.category
   const categoryLabel = category
     ? (() => {
-        try {
-          return t(`categories.${category}` as Parameters<typeof t>[0])
-        } catch {
-          return category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-        }
+        const catKey = `categories.${category}` as Parameters<typeof t>[0]
+        return t.has(catKey)
+          ? t(catKey)
+          : category.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
       })()
     : null
 
@@ -312,11 +311,8 @@ export default async function BlogPostPage({
           regions={typedPost.regions}
           regionNames={typedPost.regions
             ?.map((r) => {
-              try {
-                return te(`region_${r}` as Parameters<typeof te>[0])
-              } catch {
-                return null
-              }
+              const regionKey = `region_${r}` as Parameters<typeof te>[0]
+              return te.has(regionKey) ? te(regionKey) : null
             })
             .filter((n): n is string => Boolean(n))}
           labels={{

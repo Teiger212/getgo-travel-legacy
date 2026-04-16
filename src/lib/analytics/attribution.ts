@@ -167,7 +167,7 @@ export function readAttributionState(): AttributionState {
   }
 }
 
-export function writeAttributionState(state: AttributionState) {
+function writeAttributionState(state: AttributionState) {
   if (typeof window === "undefined") {
     return
   }

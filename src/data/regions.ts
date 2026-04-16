@@ -104,10 +104,6 @@ export const northRegionIds = new Set(["halong", "hanoi", "sapa", "northeast", "
 export const centralRegionIds = new Set(["hue", "hoian", "centralHighlands", "southCoast"])
 export const southRegionIds = new Set(["hochiminh", "mekong"])
 
-export const northRegions = tourismRegions.filter((r) => northRegionIds.has(r.id))
-export const centralRegions = tourismRegions.filter((r) => centralRegionIds.has(r.id))
-export const southRegions = tourismRegions.filter((r) => southRegionIds.has(r.id))
-
 /** Lookup: province ID → tourism region ID */
 export const provinceToRegion: Record<string, string> = {}
 for (const region of tourismRegions) {

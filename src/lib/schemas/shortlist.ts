@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-export const shortlistItemSchema = z.object({
+const shortlistItemSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
   productType: z.enum(["cruise", "tour"]),

@@ -1,20 +1,8 @@
 import { defineQuery } from "next-sanity"
 
-// ---------------------------------------------------------------------------
-// TRANSLATION FALLBACK PATTERN
-// ---------------------------------------------------------------------------
-// All parent+child content types (cruise, tour, teamMember, testimonial) use:
-//
-//   ...coalesce(
-//     *[_type == "{childType}" && {parentType}._ref == ^._id && language == $language][0] { fields },
-//     *[_type == "{childType}" && {parentType}._ref == ^._id && language == "en"][0] { fields }
-//   )
-//
-// This resolves: requested locale → English fallback → parent fields.
-// Paginated tour queries use translationJoin() for raw template strings.
-// All other queries use defineQuery() with template literal interpolation
-// of the shared translation field consts defined below.
-// ---------------------------------------------------------------------------
+// Translation fallback: locale → English → parent fields.
+// Paginated tour queries use translationJoin(); all others use defineQuery()
+// with shared const interpolation.
 
 /** Reusable translation subquery — used only by paginated tour queries (dynamic string building). */
 function translationJoin(childType: string, parentRef: string, fields: string): string {
@@ -25,18 +13,9 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
   )`
 }
 
-// ---------------------------------------------------------------------------
-// SHARED TRANSLATION FIELD PROJECTIONS
-// ---------------------------------------------------------------------------
-// Referenced via template literal interpolation inside defineQuery() below.
-// Sanity TypeGen (@sanity/codegen) walks the AST and resolves identifier
-// references in template literals via scope-binding lookup, so the static
-// string value is still analyzable for query result type generation.
-//
-// Constraint: only plain string-literal consts work — no function calls,
-// ternaries, or concatenation inside the template interpolation. Stick to
-// the pattern `${CONST_NAME}` with a top-level `const CONST_NAME = "..."`.
-// ---------------------------------------------------------------------------
+// TypeGen constraint: only plain string-literal consts work inside
+// defineQuery() template interpolation — no function calls, ternaries,
+// or concatenation. Stick to `${CONST_NAME}` with top-level consts.
 
 /** Translation fields for cruise + tour card/list projections (identical shape). */
 const PRODUCT_LIST_TRANSLATION_FIELDS = "name, description, groupSize, highlights"
@@ -70,9 +49,7 @@ const TESTIMONIAL_TRANSLATION_FIELDS = "name, text"
 /** Minimal translation fields for relatedProducts cross-type projections in blog detail. */
 const RELATED_PRODUCT_TRANSLATION_FIELDS = "name, description"
 
-// ---------------------------------------------------------------------------
-// Cruises — parent (cruise) + child (cruiseTranslation)
-// ---------------------------------------------------------------------------
+// Cruises
 
 export const CRUISES_QUERY =
   defineQuery(`*[_type == "cruise"] | order(isFeatured desc, internalName asc) {
@@ -110,9 +87,7 @@ export const CRUISE_SLUGS_QUERY = defineQuery(
   `*[_type == "cruise"] { "slug": slug.current, _updatedAt }`,
 )
 
-// ---------------------------------------------------------------------------
-// Blog — parent (blogPost) + child (blogPostTranslation)
-// ---------------------------------------------------------------------------
+// Blog
 
 export const BLOG_POSTS_QUERY =
   defineQuery(`*[_type == "blogPost"] | order(featured desc, publishedAt desc) {
@@ -158,9 +133,7 @@ export const BLOG_SLUGS_QUERY = defineQuery(
   `*[_type == "blogPost"] { "slug": slug.current, _updatedAt }`,
 )
 
-// ---------------------------------------------------------------------------
-// Team Members — parent (teamMember) + child (teamMemberTranslation)
-// ---------------------------------------------------------------------------
+// Team Members
 
 export const TEAM_MEMBERS_QUERY =
   defineQuery(`*[_type == "teamMember"] | order(order asc, internalName asc) {
@@ -172,9 +145,7 @@ export const TEAM_MEMBERS_QUERY =
   )
 }`)
 
-// ---------------------------------------------------------------------------
-// Testimonials — parent (testimonial) + child (testimonialTranslation)
-// ---------------------------------------------------------------------------
+// Testimonials
 
 export const FEATURED_TESTIMONIALS_QUERY =
   defineQuery(`*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {
@@ -186,24 +157,17 @@ export const FEATURED_TESTIMONIALS_QUERY =
   )
 }`)
 
-// ---------------------------------------------------------------------------
-// External Reviews — flat type (no translations)
-// ---------------------------------------------------------------------------
+// External Reviews
 
 export const FEATURED_EXTERNAL_REVIEWS_QUERY =
   defineQuery(`*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {
   _id, platform, reviewerName, rating, text, reviewDate, platformUrl
 }`)
 
-// ---------------------------------------------------------------------------
-// Tours — parent (tour) + child (tourTranslation)
-// ---------------------------------------------------------------------------
+// Tours
 
 const translationSubquery = (fields: string) => translationJoin("tourTranslation", "tour", fields)
 
-// Raw-template paginated tour queries consume PRODUCT_LIST_TRANSLATION_FIELDS via
-// translationSubquery() string concatenation. The defineQuery()-wrapped tour queries
-// below reference the same const via template literal interpolation.
 const TOURS_LIST_FIELDS = `_id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor, ${translationSubquery(PRODUCT_LIST_TRANSLATION_FIELDS)}`
 
 export const TOURS_QUERY =
@@ -217,8 +181,7 @@ export const TOURS_QUERY =
   )
 }`)
 
-// Note: These use raw template strings (not groq``) because groq tagged
-// templates don't support numeric interpolation for pagination slicing.
+// Raw template strings because groq tagged templates don't support numeric interpolation.
 export function toursPaginatedQuery(start: number, end: number) {
   return `*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
 }
@@ -257,9 +220,7 @@ export const TOUR_SLUGS_QUERY = defineQuery(
   `*[_type == "tour"] { "slug": slug.current, _updatedAt }`,
 )
 
-// ---------------------------------------------------------------------------
-// Related Products — for detail page "You Might Also Like" sections
-// ---------------------------------------------------------------------------
+// Related Products
 
 export const RELATED_CRUISES_QUERY =
   defineQuery(`*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {
@@ -283,9 +244,7 @@ export const RELATED_TOURS_QUERY =
   )
 }`)
 
-// ---------------------------------------------------------------------------
 // Site Settings
-// ---------------------------------------------------------------------------
 
 export const SITE_SETTINGS_QUERY = defineQuery(`coalesce(
   *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],
