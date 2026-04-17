@@ -15,6 +15,11 @@ interface RateLimitOptions {
   windowMs: number
 }
 
+/** Clear all rate limit state. Used in tests. */
+export function resetRateLimitStore() {
+  store.clear()
+}
+
 export function checkRateLimit(key: string, opts: RateLimitOptions): { allowed: boolean } {
   const now = Date.now()
   const windowStart = now - opts.windowMs
