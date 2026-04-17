@@ -220,7 +220,8 @@
     "guests": "인원",
     "cabinType": "객실 유형",
     "decreaseGuests": "손님 감소",
-    "increaseGuests": "손님 증가"
+    "increaseGuests": "손님 증가",
+    "continueToInquiry": "문의 계속하기"
   },
   "listing": {
     "filters": "필터",

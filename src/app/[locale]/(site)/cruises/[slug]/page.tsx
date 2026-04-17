@@ -5,12 +5,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { BookingStub } from "@/components/cruise/booking-stub"
 import { CabinTypesTabs } from "@/components/cruise/cabin-types-tabs"
 import { CruiseItinerary } from "@/components/cruise/cruise-itinerary"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
+import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
@@ -296,41 +296,27 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Booking Sidebar */}
-          <Suspense
-            fallback={
-              <div className="space-y-4 rounded-xl border p-6">
-                <Skeleton className="h-8 w-32" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-12 w-full rounded-lg" />
-              </div>
-            }
-          >
-            <BookingStub
-              cruiseName={cruise.name}
-              cruiseSlug={cruise.slug}
-              price={cruise.price ?? 0}
-              cabinTypes={(cruise.cabinTypes ?? []).map((c) => ({
-                name: c.name ?? "",
-                slug: c.slug?.current ?? "",
-                size: c.size,
-                price: c.price ?? 0,
-              }))}
-              labels={{
-                from: tc("from"),
-                perGuest: tc("perGuest"),
-                bookNow: tb("bookNow"),
-                noPaymentNote: tb("noPaymentNote"),
-                selectDate: tb("selectDate"),
-                checkInDate: tb("checkInDate"),
-                guests: tb("guests"),
-                cabinType: tb("cabinType"),
-                decreaseGuests: tb("decreaseGuests"),
-                increaseGuests: tb("increaseGuests"),
-              }}
-            />
-          </Suspense>
+          <InquirySidebar
+            price={cruise.price ?? 0}
+            pricePrefix={tc("from")}
+            priceNote={tc("perGuest")}
+            ctaLabel={tc("inquireNow")}
+            ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
+            inquiryType="cruise"
+            product={cruise.slug}
+            footnote={tb("noPaymentNote")}
+            showDatePicker
+            showGuestPicker
+            datePickerLabels={{
+              checkInDate: tb("checkInDate"),
+              selectDate: tb("selectDate"),
+            }}
+            guestPickerLabels={{
+              guests: tb("guests"),
+              decrease: tb("decreaseGuests"),
+              increase: tb("increaseGuests"),
+            }}
+          />
         </div>
 
         <Suspense fallback={null}>
@@ -351,6 +337,17 @@ export default async function CruiseDetailPage({
         priceNote={tc("perGuest")}
         ctaLabel={tc("inquireNow")}
         ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
+        inquiryType="cruise"
+        product={cruise.slug}
+        showPickers
+        pickerLabels={{
+          checkInDate: tb("checkInDate"),
+          selectDate: tb("selectDate"),
+          guests: tb("guests"),
+          decrease: tb("decreaseGuests"),
+          increase: tb("increaseGuests"),
+          continueLabel: tb("continueToInquiry"),
+        }}
       />
     </main>
   )

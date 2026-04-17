@@ -220,7 +220,8 @@
     "guests": "人数",
     "cabinType": "客室タイプ",
     "decreaseGuests": "ゲスト数を減らす",
-    "increaseGuests": "ゲスト数を増やす"
+    "increaseGuests": "ゲスト数を増やす",
+    "continueToInquiry": "お問い合わせに進む"
   },
   "listing": {
     "filters": "フィルター",

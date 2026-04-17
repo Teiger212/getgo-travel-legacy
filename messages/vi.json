@@ -220,7 +220,8 @@
     "guests": "Khách",
     "cabinType": "Loại cabin",
     "decreaseGuests": "Giảm số khách",
-    "increaseGuests": "Tăng số khách"
+    "increaseGuests": "Tăng số khách",
+    "continueToInquiry": "Tiếp tục liên hệ"
   },
   "listing": {
     "filters": "Bộ lọc",

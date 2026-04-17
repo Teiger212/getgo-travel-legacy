@@ -220,7 +220,8 @@
     "guests": "Guests",
     "cabinType": "Cabin type",
     "decreaseGuests": "Decrease guests",
-    "increaseGuests": "Increase guests"
+    "increaseGuests": "Increase guests",
+    "continueToInquiry": "Continue to inquiry"
   },
   "listing": {
     "filters": "Filters",

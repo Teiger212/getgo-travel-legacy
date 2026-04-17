@@ -220,7 +220,8 @@
     "guests": "人数",
     "cabinType": "船舱类型",
     "decreaseGuests": "减少客人",
-    "increaseGuests": "增加客人"
+    "increaseGuests": "增加客人",
+    "continueToInquiry": "继续咨询"
   },
   "listing": {
     "filters": "筛选",
