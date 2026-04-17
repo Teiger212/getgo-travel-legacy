@@ -66,20 +66,20 @@ export function HeroSection({ headline, subheadline }: HeroSectionProps) {
           {/* Quick links — desktop only */}
           <div className="mt-6 ml-4 hidden max-w-lg gap-12 md:flex">
             <Link
-              href="/tours"
-              data-testid="hero-cta"
-              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
-            >
-              <Compass className="size-4 text-emerald-bay" />
-              {t("quickTours")}
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
-            </Link>
-            <Link
               href="/cruises"
+              data-testid="hero-cta"
               className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
             >
               <Ship className="size-4 text-emerald-bay" />
               {t("quickCruises")}
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </Link>
+            <Link
+              href="/tours"
+              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
+            >
+              <Compass className="size-4 text-emerald-bay" />
+              {t("quickTours")}
               <span className="transition-transform group-hover:translate-x-0.5">→</span>
             </Link>
             <Link
