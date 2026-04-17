@@ -34,7 +34,10 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="left" className="flex flex-col">
+      <SheetContent
+        side="left"
+        className="flex flex-col gap-0 !duration-200 data-[state=open]:ease-out data-[state=closed]:ease-in [&]:!transition-none motion-reduce:!duration-0"
+      >
         <SheetHeader>
           <SheetTitle>
             <Link
