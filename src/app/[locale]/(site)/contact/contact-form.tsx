@@ -48,6 +48,17 @@ export function ContactForm() {
   const [submittedAt] = useState(() => Date.now())
   const hasTrackedView = useRef(false)
   const hasTrackedStart = useRef(false)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // Scroll to form when arriving from a product CTA — skip the hero/channels block.
+  useEffect(() => {
+    if (!product || !formRef.current) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      formRef.current.scrollIntoView({ block: "start" })
+    } else {
+      formRef.current.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
+  }, [product])
 
   // Build pre-filled message from booking params
   const bookingDetails = [
@@ -234,7 +245,8 @@ export function ContactForm() {
 
   return (
     <form
-      className="space-y-6"
+      ref={formRef}
+      className="scroll-mt-24 space-y-6"
       noValidate
       onFocusCapture={trackFormStartIfNeeded}
       onSubmit={handleSubmit(onSubmit)}
