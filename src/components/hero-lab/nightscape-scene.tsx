@@ -108,73 +108,72 @@ function SkyGradient() {
   )
 }
 
-/** Instanced lanterns floating above water */
+/** Individual lanterns with actual glow — not instanced, for proper bloom */
 function Lanterns() {
-  const meshRef = useRef<THREE.InstancedMesh>(null)
-  const timeOfDay = useTimeOfDay()
-  const palette = TIME_PALETTES[timeOfDay]
-
-  const { positions, colors, phases } = useMemo(() => {
-    const pos: THREE.Matrix4[] = []
-    const col: THREE.Color[] = []
-    const ph: number[] = []
-    const dummy = new THREE.Object3D()
-
+  const lanternData = useMemo(() => {
+    const data: { x: number; y: number; z: number; scale: number; phase: number; color: string }[] =
+      []
     for (let i = 0; i < LANTERN_COUNT; i++) {
-      const x = (Math.random() - 0.5) * 16
-      const y = 0.5 + Math.random() * 3.5
-      const z = -2 - Math.random() * 8
-      const scale = 0.15 + Math.random() * 0.2
-      dummy.position.set(x, y, z)
-      dummy.scale.setScalar(scale)
-      dummy.updateMatrix()
-      pos.push(dummy.matrix.clone())
-      col.push(LANTERN_COLORS[Math.floor(Math.random() * LANTERN_COLORS.length)])
-      ph.push(Math.random() * Math.PI * 2)
+      data.push({
+        x: (Math.random() - 0.5) * 14,
+        y: 0.8 + Math.random() * 3,
+        z: -1 - Math.random() * 9,
+        scale: 0.08 + Math.random() * 0.12,
+        phase: Math.random() * Math.PI * 2,
+        color: ["#D97706", "#ef4444", "#f59e0b", "#ea580c"][Math.floor(Math.random() * 4)],
+      })
     }
-    return { positions: pos, colors: col, phases: ph }
+    return data
   }, [])
 
+  return (
+    <group>
+      {lanternData.map((l, i) => (
+        <Lantern key={i} {...l} />
+      ))}
+    </group>
+  )
+}
+
+function Lantern({
+  x,
+  y,
+  z,
+  scale,
+  phase,
+  color,
+}: {
+  x: number
+  y: number
+  z: number
+  scale: number
+  phase: number
+  color: string
+}) {
+  const ref = useRef<THREE.Group>(null)
+
   useFrame(({ clock }) => {
-    if (!meshRef.current) return
+    if (!ref.current) return
     const t = clock.elapsedTime
-    const dummy = new THREE.Object3D()
-
-    for (let i = 0; i < LANTERN_COUNT; i++) {
-      const m = positions[i]
-      dummy.matrix.copy(m)
-      dummy.matrix.decompose(dummy.position, dummy.quaternion, dummy.scale)
-
-      // Gentle float — bob up/down + slight sway
-      dummy.position.y += Math.sin(t * 0.5 + phases[i]) * 0.08
-      dummy.position.x += Math.sin(t * 0.3 + phases[i] * 1.5) * 0.03
-      dummy.rotation.z = Math.sin(t * 0.4 + phases[i]) * 0.1
-
-      dummy.updateMatrix()
-      meshRef.current.setMatrixAt(i, dummy.matrix)
-
-      // Pulsing emissive
-      const pulse = 0.7 + 0.3 * Math.sin(t * 1.2 + phases[i])
-      const c = colors[i].clone().multiplyScalar(pulse)
-      meshRef.current.setColorAt(i, c)
-    }
-
-    meshRef.current.instanceMatrix.needsUpdate = true
-    if (meshRef.current.instanceColor) meshRef.current.instanceColor.needsUpdate = true
+    ref.current.position.y = y + Math.sin(t * 0.5 + phase) * 0.08
+    ref.current.position.x = x + Math.sin(t * 0.3 + phase * 1.5) * 0.03
+    ref.current.rotation.z = Math.sin(t * 0.4 + phase) * 0.08
   })
 
   return (
-    <instancedMesh ref={meshRef} args={[undefined, undefined, LANTERN_COUNT]}>
-      <sphereGeometry args={[1, 12, 8]} />
-      <meshStandardMaterial
-        color="#D97706"
-        emissive="#D97706"
-        emissiveIntensity={palette.lanternGlow}
-        transparent
-        opacity={0.92}
-        toneMapped={false}
-      />
-    </instancedMesh>
+    <group ref={ref} position={[x, y, z]}>
+      <mesh scale={scale}>
+        <sphereGeometry args={[1, 10, 8]} />
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={4}
+          toneMapped={false}
+        />
+      </mesh>
+      {/* Point light for nearby illumination — only on every 4th lantern to save draw calls */}
+      {Math.random() > 0.7 && <pointLight color={color} intensity={0.5} distance={3} decay={2} />}
+    </group>
   )
 }
 
@@ -298,11 +297,12 @@ function CameraDrift() {
 }
 
 function NightscapeContent() {
-  const timeOfDay = useTimeOfDay()
-  const palette = TIME_PALETTES[timeOfDay]
+  // TODO: re-enable useTimeOfDay() after visual tuning
+  const palette = TIME_PALETTES.dusk
 
   return (
     <>
+      <color attach="background" args={["#0a0a14"]} />
       <ambientLight intensity={palette.ambient} color="#8899bb" />
 
       <SkyGradient />
@@ -312,7 +312,7 @@ function NightscapeContent() {
       <CameraDrift />
 
       <EffectComposer>
-        <Bloom luminanceThreshold={0.4} luminanceSmoothing={0.9} intensity={1.2} mipmapBlur />
+        <Bloom luminanceThreshold={0.2} luminanceSmoothing={0.8} intensity={2.0} mipmapBlur />
       </EffectComposer>
     </>
   )
