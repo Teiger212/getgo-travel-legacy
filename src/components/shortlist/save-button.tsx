@@ -55,6 +55,7 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
         type="button"
         aria-label={label}
         aria-pressed={saved}
+        data-hydrated={hydrated || undefined}
         onClick={onClick}
         className={cn(
           "absolute right-3 top-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full md:h-9 md:w-9",

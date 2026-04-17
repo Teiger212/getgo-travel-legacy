@@ -52,13 +52,11 @@ async function openDrawerViaBadge(page: Page) {
 }
 
 async function clickSaveAndWaitForHydration(card: Locator) {
-  // Wait for React hydration before clicking. Without this, on slow CI cold
-  // starts (Vercel preview) the click can fire before useEffect runs, leaving
-  // `saved` stuck at false even after toggleItem — aria-label never flips and
-  // the assertion below times out. networkidle is the standard signal that
-  // hydration has settled.
-  await card.page().waitForLoadState("networkidle")
-  await card.getByRole("button", { name: /save .* to your shortlist/i }).click()
+  // Wait for useShortlist hydration — data-hydrated only appears after the hook's useEffect runs.
+  // networkidle alone is not reliable on slow CI cold starts.
+  const saveBtn = card.getByRole("button", { name: /save .* to your shortlist/i })
+  await expect(saveBtn).toHaveAttribute("data-hydrated", "true", { timeout: 10_000 })
+  await saveBtn.click()
   // Wait for the aria-label to flip — proves useShortlist committed the write.
   await expect(card.getByRole("button", { name: /remove .* from your shortlist/i })).toBeVisible({
     timeout: 10_000,

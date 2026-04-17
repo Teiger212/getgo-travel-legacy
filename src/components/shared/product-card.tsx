@@ -64,8 +64,13 @@ export function ProductCard({
   bestForLabels,
   priority,
 }: ProductCardProps) {
+  const cardHref =
+    item.price > 0
+      ? `${href}/${item.slug}`
+      : `/contact?product=${encodeURIComponent(item.name)}&type=${item.productType ?? "cruise"}`
+
   return (
-    <Link href={`${href}/${item.slug}`} data-testid="product-card" className="group block h-full">
+    <Link href={cardHref} data-testid="product-card" className="group block h-full">
       <Card className="flex h-full flex-col overflow-hidden pt-0 transition-all duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden">
           <Image
@@ -132,11 +137,17 @@ export function ProductCard({
             <p className="line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
           )}
           <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
-            <div>
-              <span className="text-xs text-muted-foreground">{fromLabel} </span>
-              <span className="text-xl font-bold text-foreground">${item.price}</span>
-              <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
-            </div>
+            {item.price > 0 ? (
+              <div>
+                <span className="text-xs text-muted-foreground">{fromLabel} </span>
+                <span className="text-xl font-bold text-foreground">${item.price}</span>
+                <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
+              </div>
+            ) : (
+              <span className="text-sm font-semibold text-emerald-bay group-hover:underline">
+                Inquire for pricing →
+              </span>
+            )}
           </div>
           {item.bestFor && item.bestFor.length > 0 && bestForLabels && (
             <div className="mt-3 flex flex-wrap gap-1.5">

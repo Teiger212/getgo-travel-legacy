@@ -19,7 +19,6 @@ import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { Skeleton } from "@/components/ui/skeleton"
 import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
@@ -295,16 +294,16 @@ export default async function CruiseDetailPage({
             />
           </div>
 
-          {/* Booking Sidebar */}
+          {/* Inquiry Sidebar */}
           <InquirySidebar
             price={cruise.price ?? 0}
             pricePrefix={tc("from")}
             priceNote={tc("perGuest")}
-            ctaLabel={tc("inquireNow")}
-            ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
+            ctaLabel={t("inquireNow")}
+            ctaHref={`/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`}
             inquiryType="cruise"
-            product={cruise.slug}
-            footnote={tb("noPaymentNote")}
+            product={cruise.name}
+            footnote={t("noPaymentRequired")}
             showDatePicker
             showGuestPicker
             datePickerLabels={{
