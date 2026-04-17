@@ -103,7 +103,7 @@ interface CompareResult {
   }
   summary: {
     totalMissing: number
-    totalJunk: number
+    totalNeedsReview: number
     totalMatched: number
     fieldsCompared: number
     fieldsSkipped: number
@@ -148,6 +148,8 @@ async function fetchMarkdown(
     const result = await firecrawl.scrape(fetchUrl, {
       formats: ["markdown"],
       timeout: 30000,
+      onlyMainContent: true,
+      waitFor: 2000,
     })
 
     if (!result.markdown) {
@@ -163,6 +165,72 @@ async function fetchMarkdown(
       return { markdown: "", status: "404" }
     }
     return { markdown: "", status: "error" }
+  }
+}
+
+// --- Playwright fallback for indochina accordion pages ---
+
+let _playwrightBrowser: import("@playwright/test").Browser | null = null
+
+async function getPlaywrightBrowser(): Promise<import("@playwright/test").Browser> {
+  if (_playwrightBrowser) return _playwrightBrowser
+  const { chromium } = await import("@playwright/test")
+  _playwrightBrowser = await chromium.launch({ headless: true })
+  return _playwrightBrowser
+}
+
+async function fetchWithPlaywright(
+  url: string,
+  slug: string,
+): Promise<{ markdown: string; status: "ok" | "error" }> {
+  const cachePath = resolve(CACHE_DIR, `${slug}.md`)
+
+  try {
+    const browser = await getPlaywrightBrowser()
+    const page = await browser.newPage()
+    const fetchUrl = url.endsWith("/") ? url : `${url}/`
+
+    await page.goto(fetchUrl, { waitUntil: "networkidle", timeout: 30000 })
+
+    // Click all accordion triggers to expand hidden content
+    const accordionItems = page.locator(
+      '.accordion-item, [class*="accordion"] summary, [class*="tab"] a, .tab.has-icon',
+    )
+    const count = await accordionItems.count()
+    for (let i = 0; i < count; i++) {
+      try {
+        await accordionItems.nth(i).click({ timeout: 1000 })
+        await page.waitForTimeout(300)
+      } catch {
+        // Some items may not be clickable
+      }
+    }
+
+    // Wait for accordion content to render
+    await page.waitForTimeout(500)
+
+    // Extract page text as structured markdown
+    const markdown = await page.evaluate(() => {
+      const main = document.querySelector("main, .entry-content, #content, article") || document.body
+      return (main as HTMLElement).innerText
+    })
+
+    await page.close()
+
+    if (markdown) {
+      writeFileSync(cachePath, markdown)
+      return { markdown, status: "ok" }
+    }
+    return { markdown: "", status: "error" }
+  } catch {
+    return { markdown: "", status: "error" }
+  }
+}
+
+async function closePlaywright(): Promise<void> {
+  if (_playwrightBrowser) {
+    await _playwrightBrowser.close()
+    _playwrightBrowser = null
   }
 }
 
@@ -229,7 +297,7 @@ function compareContent(
 ): CompareResult["fields"] & { _summary: CompareResult["summary"] } {
   const fields: CompareResult["fields"] = {}
   let totalMissing = 0
-  let totalJunk = 0
+  let totalNeedsReview = 0
   let totalMatched = 0
   let fieldsCompared = 0
   let fieldsSkipped = 0
@@ -242,8 +310,8 @@ function compareContent(
     )
     fields[field] = diff
     if (diff) {
-      totalMissing += diff.onlyInSource.length
-      totalJunk += diff.onlyInCms.length
+      totalMissing += diff.missingFromCms.length
+      totalNeedsReview += diff.cmsOnlyNeedsReview.length
       totalMatched += diff.matched.length
       fieldsCompared++
     } else {
@@ -261,7 +329,7 @@ function compareContent(
 
   return {
     ...fields,
-    _summary: { totalMissing, totalJunk, totalMatched, fieldsCompared, fieldsSkipped },
+    _summary: { totalMissing, totalNeedsReview, totalMatched, fieldsCompared, fieldsSkipped },
   }
 }
 
@@ -361,7 +429,7 @@ async function main() {
         fetchStatus,
         extractionStatus: "error",
         fields: {},
-        summary: { totalMissing: 0, totalJunk: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
+        summary: { totalMissing: 0, totalNeedsReview: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
         error: `Fetch failed: ${fetchStatus}`,
       })
       if (verbose) console.log(`  ✗ ${entry.slug}: fetch ${fetchStatus}`)
@@ -370,7 +438,33 @@ async function main() {
 
     // Extract via LLM
     const productName = cms?.name || entry.slug.replace(/-/g, " ")
-    const extracted = await extractContent(ai, entry.type, productName, markdown)
+    let extracted = await extractContent(ai, entry.type, productName, markdown)
+
+    // Playwright fallback: if indochina page returned null includes/excludes
+    // (accordion content not rendered), retry with Playwright
+    if (
+      extracted &&
+      extracted.includes === null &&
+      extracted.excludes === null &&
+      entry.source === "indochina"
+    ) {
+      if (verbose) console.log(`    → Playwright fallback for accordion content...`)
+      const pw = await fetchWithPlaywright(entry.url, entry.slug)
+      if (pw.status === "ok" && pw.markdown) {
+        const retried = await extractContent(ai, entry.type, productName, pw.markdown)
+        if (retried && (retried.includes !== null || retried.excludes !== null)) {
+          // Merge: keep Playwright extraction for missing fields, keep original for others
+          extracted = {
+            ...extracted,
+            includes: retried.includes ?? extracted.includes,
+            excludes: retried.excludes ?? extracted.excludes,
+            highlights: retried.highlights ?? extracted.highlights,
+            itinerary: retried.itinerary ?? extracted.itinerary,
+          }
+          fetchStatus = "ok"
+        }
+      }
+    }
 
     if (!extracted) {
       extractFail++
@@ -382,7 +476,7 @@ async function main() {
         fetchStatus,
         extractionStatus: "error",
         fields: {},
-        summary: { totalMissing: 0, totalJunk: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
+        summary: { totalMissing: 0, totalNeedsReview: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
         error: "LLM extraction failed",
       })
       if (verbose) console.log(`  ✗ ${entry.slug}: extraction failed`)
@@ -407,12 +501,12 @@ async function main() {
       results.push(result)
 
       if (verbose) {
-        const { totalMissing, totalJunk, totalMatched } = _summary
+        const { totalMissing, totalNeedsReview, totalMatched } = _summary
         console.log(
-          `  ${totalMissing > 0 || totalJunk > 0 ? "~" : "✓"} ${entry.slug}: +${totalMissing} missing, -${totalJunk} junk, =${totalMatched} matched`,
+          `  ${totalMissing > 0 || totalNeedsReview > 0 ? "~" : "✓"} ${entry.slug}: +${totalMissing} missing, ?${totalNeedsReview} review, =${totalMatched} matched`,
         )
       } else {
-        const marker = _summary.totalMissing > 0 || _summary.totalJunk > 0 ? "~" : "."
+        const marker = _summary.totalMissing > 0 || _summary.totalNeedsReview > 0 ? "~" : "."
         process.stdout.write(marker)
         if ((i + 1) % 60 === 0) process.stdout.write("\n")
       }
@@ -425,7 +519,7 @@ async function main() {
         fetchStatus,
         extractionStatus: "ok",
         fields: {},
-        summary: { totalMissing: 0, totalJunk: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
+        summary: { totalMissing: 0, totalNeedsReview: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
         error: "No CMS doc found for slug",
       })
       if (verbose) console.log(`  ? ${entry.slug}: no CMS doc`)
@@ -437,6 +531,9 @@ async function main() {
 
   if (!verbose) console.log()
 
+  // Cleanup Playwright if it was used
+  await closePlaywright()
+
   // --- Summary ---
   console.log("\n=== Summary ===\n")
   console.log(`Products processed: ${entries.length}`)
@@ -445,12 +542,12 @@ async function main() {
 
   const compared = results.filter((r) => r.extractionStatus === "ok" && !r.error)
   const totalMissing = compared.reduce((s, r) => s + r.summary.totalMissing, 0)
-  const totalJunk = compared.reduce((s, r) => s + r.summary.totalJunk, 0)
+  const totalNeedsReview = compared.reduce((s, r) => s + r.summary.totalNeedsReview, 0)
   const totalMatched = compared.reduce((s, r) => s + r.summary.totalMatched, 0)
 
   console.log(`\nContent comparison (${compared.length} products):`)
-  console.log(`  Missing from CMS: ${totalMissing} items`)
-  console.log(`  Junk in CMS: ${totalJunk} items`)
+  console.log(`  Missing from CMS: ${totalMissing} items (potential enrichment)`)
+  console.log(`  CMS-only (needs review): ${totalNeedsReview} items`)
   console.log(`  Matched: ${totalMatched} items`)
 
   // Top products with most missing content
@@ -459,7 +556,7 @@ async function main() {
     console.log("\nMost missing content:")
     for (const r of byMissing) {
       if (r.summary.totalMissing === 0) break
-      console.log(`  ${r.slug}: ${r.summary.totalMissing} missing, ${r.summary.totalJunk} junk`)
+      console.log(`  ${r.slug}: ${r.summary.totalMissing} missing, ${r.summary.totalNeedsReview} junk`)
     }
   }
 
@@ -477,7 +574,7 @@ async function main() {
       extractOk,
       extractFail,
       totalMissing,
-      totalJunk,
+      totalNeedsReview,
       totalMatched,
     },
     results,

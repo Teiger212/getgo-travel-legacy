@@ -37,13 +37,16 @@ function similarity(a: string, b: string): number {
   return overlap / union
 }
 
-const MATCH_THRESHOLD = 0.6
+const MATCH_THRESHOLD = 0.4
 
 // --- Array diff ---
 
 export interface ArrayDiff {
-  onlyInSource: string[]
-  onlyInCms: string[]
+  /** Items extracted from source but missing from CMS — potential enrichment */
+  missingFromCms: string[]
+  /** Items in CMS but not found on source — needs review (could be manual adds or junk) */
+  cmsOnlyNeedsReview: string[]
+  /** Items that matched between source and CMS */
   matched: Array<{ source: string; cms: string; similarity: number }>
   overallSimilarity: number
 }
@@ -58,7 +61,7 @@ export function diffStringArrays(
   const cmsItems = cms ?? []
 
   if (source.length === 0 && cmsItems.length === 0) {
-    return { onlyInSource: [], onlyInCms: [], matched: [], overallSimilarity: 1.0 }
+    return { missingFromCms: [], cmsOnlyNeedsReview: [], matched: [], overallSimilarity: 1.0 }
   }
 
   const matchedSourceIndices = new Set<number>()
@@ -84,13 +87,13 @@ export function diffStringArrays(
     }
   }
 
-  const onlyInSource = source.filter((_, i) => !matchedSourceIndices.has(i))
-  const onlyInCms = cmsItems.filter((_, i) => !matchedCmsIndices.has(i))
+  const missingFromCms = source.filter((_, i) => !matchedSourceIndices.has(i))
+  const cmsOnlyNeedsReview = cmsItems.filter((_, i) => !matchedCmsIndices.has(i))
 
   const total = Math.max(source.length, cmsItems.length)
   const overallSimilarity = total > 0 ? matched.length / total : 1.0
 
-  return { onlyInSource, onlyInCms, matched, overallSimilarity }
+  return { missingFromCms, cmsOnlyNeedsReview, matched, overallSimilarity }
 }
 
 // --- Scalar diff ---
