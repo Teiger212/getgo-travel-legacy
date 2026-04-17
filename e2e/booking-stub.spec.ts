@@ -191,8 +191,10 @@ test.describe("Contact Form Pre-Fill from Booking", () => {
     await expect(banner.getByText("3")).toBeVisible()
     await expect(banner.getByText("2026-05-15")).toBeVisible()
 
-    // Message textarea should contain pre-filled booking details
-    const messageValue = await page.locator("#message").inputValue()
+    // Wait for react-hook-form to hydrate default values into textarea
+    const messageField = page.locator("#message")
+    await expect(messageField).not.toHaveValue("", { timeout: 5_000 })
+    const messageValue = await messageField.inputValue()
     expect(messageValue).toContain("deluxe")
     expect(messageValue).toContain("3")
     expect(messageValue).toContain("2026-05-15")
