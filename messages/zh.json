@@ -17,7 +17,7 @@
     "watchOurStory": "观看我们的故事",
     "popularCruisesTitle": "热门邮轮",
     "popularCruisesDescription": "由我们的团队精心挑选，深受数千名旅行者的喜爱。以下每艘邮轮均经过我们在品质、安全和性价比方面的亲自审核。",
-    "whyChooseTitle": "为什么旅行者选择 GetGo",
+    "whyChooseTitle": "为什么旅行者选择 {brandName}",
     "whyChooseDescription": "我们不是冷冰冰的预订平台，而是一支亲自体验过每条推荐航线的本地团队。",
     "testimonialsTitle": "旅行者的真实评价",
     "testimonialsDescription": "与我们一起探索越南的真实旅行者的真实故事。",
@@ -236,11 +236,11 @@
   },
   "about": {
     "heroTitle": "我们是您在越南的朋友",
-    "heroDescription": "GetGo Travel 源于一个朴素的信念：旅行不仅仅是游览目的地，更是与文化的连接、创造有意义的回忆，以及在每一段旅程中发现非凡之处。",
+    "heroDescription": "{brandName} 源于一个朴素的信念：旅行不仅仅是游览目的地，更是与文化的连接、创造有意义的回忆，以及在每一段旅程中发现非凡之处。",
     "ourStory": "我们的故事",
     "storyParagraph1": "2023年，联合创始人 Hinh Dang 和 Trang Dang 决心打造一家与众不同的旅行公司。他们目睹了太多旅行者满怀期待来到越南却大失所望——被虚假照片、隐藏费用和与实际不符的承诺所误导——于是决定做得更好。",
     "storyParagraph2": "Hinh 和 Trang 开始亲自走访下龙湾的每一艘邮轮，并审核越南和柬埔寨各地的旅行社——检查住宿、品尝餐食、与导游交流、核查安全记录。通过考核的体验进入推荐名单，其余则不予推荐。他们的座右铭成了公司的口号：您梦想去哪里，我们就帮您实现。",
-    "storyParagraph3": "如今，GetGo Travel 与一批精心甄选的邮轮和旅行社合作，他们与我们有着同样的标准。我们已帮助超过5,000名旅行者以正确的方式体验越南——提供真实信息、透明定价，以及一支位于河内市中心、真心致力于把每件事做好的本地团队。",
+    "storyParagraph3": "如今，{brandName} 与一批精心甄选的邮轮和旅行社合作，他们与我们有着同样的标准。我们已帮助超过5,000名旅行者以正确的方式体验越南——提供真实信息、透明定价，以及一支位于河内市中心、真心致力于把每件事做好的本地团队。",
     "teamPhotoPlaceholder": "团队照片占位图",
     "whatWeBelieve": "我们的信念",
     "whatWeBelieveDescription": "这不是贴在墙上的企业标语，而是我们每天做决策的准则。",
@@ -375,12 +375,12 @@
     "vnatLicense": "VNAT 许可证：XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | 越南旅行 — 游轮、旅游和体验",
-    "homeDescription": "与GetGo Travel一起发现越南。精选下龙湾游轮、导游旅行和旅游体验——由当地团队亲自审核，价格透明。",
+    "homeTitle": "{brandName} | 越南旅行 — 游轮、旅游和体验",
+    "homeDescription": "与{brandName}一起发现越南。精选下龙湾游轮、导游旅行和旅游体验——由当地团队亲自审核，价格透明。",
     "cruisesTitle": "下龙湾邮轮",
     "cruisesDescription": "比较经过认证的下龙湾邮轮——一日游、过夜航程和豪华体验。透明定价、真实评价和本地专业服务。",
     "aboutTitle": "关于我们",
-    "aboutDescription": "认识GetGo Travel背后的团队。总部位于河内，我们亲自审核越南各地的每一个游轮和旅游项目。",
+    "aboutDescription": "认识{brandName}背后的团队。总部位于河内，我们亲自审核越南各地的每一个游轮和旅游项目。",
     "blogTitle": "旅行日志",
     "blogDescription": "探索越南的真实旅行故事、实用攻略和本地贴士——从下龙湾邮轮到河内街头美食、沙巴徒步和湄公河探险。由为您规划行程的同一团队撰写。",
     "toursTitle": "越南与柬埔寨旅游线路",
@@ -389,10 +389,10 @@
     "contactDescription": "联系 {brandName} 团队。咨询下龙湾邮轮、定制专属行程，或只是打个招呼。我们通常在2小时内回复。",
     "exploreTitle": "探索越南",
     "exploreDescription": "发现越南最佳目的地——从下龙湾邮轮到沙巴徒步、顺化古迹和湄公河三角洲探险。",
-    "privacyTitle": "隐私政策 | GetGo Travel",
-    "privacyDescription": "GetGo Travel 隐私政策。了解我们如何在您联系或使用网站时处理您的个人信息。",
-    "termsTitle": "服务条款 | GetGo Travel",
-    "termsDescription": "GetGo Travel 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。"
+    "privacyTitle": "隐私政策 | {brandName}",
+    "privacyDescription": "{brandName} 隐私政策。了解我们如何在您联系或使用网站时处理您的个人信息。",
+    "termsTitle": "服务条款 | {brandName}",
+    "termsDescription": "{brandName} 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。"
   },
   "explore": {
     "pageTitle": "选择您的目的地",
@@ -471,7 +471,7 @@
     "description": "您正在寻找的页面不存在——可能已被移动或链接已过期。让我们帮您找到正确的方向。",
     "backHome": "返回首页",
     "browseCruises": "Compare cruises",
-    "metaTitle": "页面未找到 | GetGo Travel",
+    "metaTitle": "页面未找到 | {brandName}",
     "metaDescription": "您正在寻找的页面不存在或已被移动。"
   },
   "imageGallery": {

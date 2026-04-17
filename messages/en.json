@@ -17,7 +17,7 @@
     "watchOurStory": "About Us",
     "popularCruisesTitle": "Popular Cruises",
     "popularCruisesDescription": "Handpicked by our team and loved by thousands of travelers. Every cruise below has been personally vetted for quality, safety, and value.",
-    "whyChooseTitle": "Why Travelers Choose GetGo",
+    "whyChooseTitle": "Why Travelers Choose {brandName}",
     "whyChooseDescription": "We are not a faceless booking engine. We are a small team of locals who have sailed every cruise we recommend.",
     "testimonialsTitle": "What Our Travelers Say",
     "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
@@ -236,11 +236,11 @@
   },
   "about": {
     "heroTitle": "We Are Your Friends in Vietnam",
-    "heroDescription": "GetGo Travel was born from a simple belief: travel is not just about visiting destinations, but about connecting with cultures, creating meaningful memories, and discovering something extraordinary in every journey.",
+    "heroDescription": "{brandName} was born from a simple belief: travel is not just about visiting destinations, but about connecting with cultures, creating meaningful memories, and discovering something extraordinary in every journey.",
     "ourStory": "Our Story",
     "storyParagraph1": "In 2023, co-founders Hinh Dang and Trang Dang set out to create a travel company that does things differently. Having seen too many travelers arrive in Vietnam disappointed — misled by fake photos, hidden fees, and promises that did not match reality — they decided to build something better.",
     "storyParagraph2": "Hinh and Trang began personally visiting every cruise ship in Ha Long Bay and vetting tour operators across Vietnam and Cambodia — testing accommodations, eating the food, talking to guides, and checking safety records. The experiences that passed went on a recommended list. The rest did not. Their motto became the company slogan: go wherever you dream, we will make it happen.",
-    "storyParagraph3": "Today, GetGo Travel works with a carefully curated selection of cruise and tour operators who share our standards. We have helped over 5,000 travelers experience Vietnam the right way — with honest information, transparent pricing, and a local team based in the heart of Hanoi that genuinely cares about getting it right.",
+    "storyParagraph3": "Today, {brandName} works with a carefully curated selection of cruise and tour operators who share our standards. We have helped over 5,000 travelers experience Vietnam the right way — with honest information, transparent pricing, and a local team based in the heart of Hanoi that genuinely cares about getting it right.",
     "teamPhotoPlaceholder": "Team photo placeholder",
     "whatWeBelieve": "What We Believe",
     "whatWeBelieveDescription": "These are not corporate values on a poster. They are how we make decisions every day.",
@@ -375,12 +375,12 @@
     "vnatLicense": "VNAT License: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | Vietnam Travel — Cruises, Tours & Experiences",
-    "homeDescription": "Discover Vietnam with GetGo Travel. Curated Ha Long Bay cruises, guided tours, and travel experiences — personally vetted by a local team with transparent pricing.",
+    "homeTitle": "{brandName} | Vietnam Travel — Cruises, Tours & Experiences",
+    "homeDescription": "Discover Vietnam with {brandName}. Curated Ha Long Bay cruises, guided tours, and travel experiences — personally vetted by a local team with transparent pricing.",
     "cruisesTitle": "Ha Long Bay Cruises",
     "cruisesDescription": "Compare verified Ha Long Bay cruises — day trips, overnight voyages, and luxury experiences. Transparent pricing, honest reviews, and local expertise.",
     "aboutTitle": "About Us",
-    "aboutDescription": "Meet the local team behind GetGo Travel. Based in Hanoi, we personally vet every cruise and tour we recommend across Vietnam.",
+    "aboutDescription": "Meet the local team behind {brandName}. Based in Hanoi, we personally vet every cruise and tour we recommend across Vietnam.",
     "blogTitle": "Travel Journal",
     "blogDescription": "Honest travel stories, practical guides, and local tips for exploring Vietnam — from Ha Long Bay cruises to Hanoi street food, Sapa treks, and Mekong adventures. Written by the same team that plans your trips.",
     "toursTitle": "Vietnam & Cambodia Tours",
@@ -389,10 +389,10 @@
     "contactDescription": "Get in touch with the {brandName} team. Ask about Ha Long Bay cruises, request a custom itinerary, or just say hello. We reply within 2 hours.",
     "exploreTitle": "Explore Vietnam",
     "exploreDescription": "Discover Vietnam's best destinations — from Ha Long Bay cruises to Sapa treks, Hue heritage, and Mekong Delta adventures. Interactive map and curated experiences.",
-    "privacyTitle": "Privacy Policy | GetGo Travel",
-    "privacyDescription": "GetGo Travel privacy policy. Learn how we handle your personal information when you contact us or use our website.",
-    "termsTitle": "Terms of Service | GetGo Travel",
-    "termsDescription": "GetGo Travel terms of service. Read our terms and conditions for using our website and booking our travel services."
+    "privacyTitle": "Privacy Policy | {brandName}",
+    "privacyDescription": "{brandName} privacy policy. Learn how we handle your personal information when you contact us or use our website.",
+    "termsTitle": "Terms of Service | {brandName}",
+    "termsDescription": "{brandName} terms of service. Read our terms and conditions for using our website and booking our travel services."
   },
   "explore": {
     "pageTitle": "Choose Your Destination",
@@ -471,7 +471,7 @@
     "description": "The page you are looking for does not exist — it may have been moved or the link might be outdated. Let us help you find your way back.",
     "backHome": "Back to Homepage",
     "browseCruises": "Compare cruises",
-    "metaTitle": "Page Not Found | GetGo Travel",
+    "metaTitle": "Page Not Found | {brandName}",
     "metaDescription": "The page you are looking for does not exist or has been moved."
   },
   "imageGallery": {

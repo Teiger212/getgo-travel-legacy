@@ -12,11 +12,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const brand = await getBrand()
   return buildPageMetadata({
     path: "/terms",
     locale,
     titleKey: "termsTitle",
     descriptionKey: "termsDescription",
+    brandName: brand.name,
   })
 }
 

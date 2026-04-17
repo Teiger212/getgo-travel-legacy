@@ -17,7 +17,7 @@
     "watchOurStory": "Tìm hiểu về chúng tôi",
     "popularCruisesTitle": "Du thuyền phổ biến",
     "popularCruisesDescription": "Được đội ngũ chúng tôi chọn lọc kỹ lưỡng và yêu thích bởi hàng nghìn du khách. Mỗi du thuyền dưới đây đều đã được kiểm tra trực tiếp về chất lượng, an toàn và giá trị.",
-    "whyChooseTitle": "Vì sao du khách chọn GetGo",
+    "whyChooseTitle": "Vì sao du khách chọn {brandName}",
     "whyChooseDescription": "Chúng tôi không phải một hệ thống đặt chỗ vô danh. Chúng tôi là một đội ngũ nhỏ gồm những người địa phương đã trải nghiệm mọi du thuyền mà chúng tôi giới thiệu.",
     "testimonialsTitle": "Du khách nói gì về chúng tôi",
     "testimonialsDescription": "Câu chuyện thật từ du khách thật đã khám phá Việt Nam cùng chúng tôi.",
@@ -236,11 +236,11 @@
   },
   "about": {
     "heroTitle": "Chúng tôi là bạn đồng hành của bạn tại Việt Nam",
-    "heroDescription": "GetGo Travel ra đời từ một niềm tin giản dị: du lịch không chỉ là đến thăm những điểm đến, mà là kết nối với văn hóa, tạo nên những kỷ niệm ý nghĩa, và khám phá điều phi thường trong mỗi hành trình.",
+    "heroDescription": "{brandName} ra đời từ một niềm tin giản dị: du lịch không chỉ là đến thăm những điểm đến, mà là kết nối với văn hóa, tạo nên những kỷ niệm ý nghĩa, và khám phá điều phi thường trong mỗi hành trình.",
     "ourStory": "Câu chuyện của chúng tôi",
     "storyParagraph1": "Năm 2023, hai nhà đồng sáng lập Hinh Dang và Trang Dang bắt đầu xây dựng một công ty du lịch làm mọi thứ theo cách khác biệt. Sau khi chứng kiến quá nhiều du khách đến Việt Nam trong thất vọng — bị đánh lừa bởi ảnh giả, phí ẩn và những lời hứa không đúng với thực tế — họ quyết định xây dựng một điều gì đó tốt đẹp hơn.",
     "storyParagraph2": "Hinh và Trang bắt đầu đích thân đến thăm từng du thuyền trên Vịnh Hạ Long và kiểm tra các nhà điều hành tour khắp Việt Nam và Campuchia — kiểm tra chỗ ở, nếm thử đồ ăn, trò chuyện với hướng dẫn viên và xem xét hồ sơ an toàn. Những trải nghiệm đạt chuẩn được đưa vào danh sách giới thiệu. Còn lại thì không. Phương châm của họ trở thành khẩu hiệu công ty: bạn mơ đi đâu, chúng tôi sẽ biến điều đó thành hiện thực.",
-    "storyParagraph3": "Ngày nay, GetGo Travel hợp tác với một nhóm chọn lọc kỹ lưỡng các hãng du thuyền và tour cùng chung tiêu chuẩn. Chúng tôi đã giúp hơn 5.000 du khách trải nghiệm Việt Nam đúng cách — với thông tin trung thực, giá minh bạch và đội ngũ địa phương đặt tại trung tâm Hà Nội, luôn tận tâm để mọi thứ thật hoàn hảo.",
+    "storyParagraph3": "Ngày nay, {brandName} hợp tác với một nhóm chọn lọc kỹ lưỡng các hãng du thuyền và tour cùng chung tiêu chuẩn. Chúng tôi đã giúp hơn 5.000 du khách trải nghiệm Việt Nam đúng cách — với thông tin trung thực, giá minh bạch và đội ngũ địa phương đặt tại trung tâm Hà Nội, luôn tận tâm để mọi thứ thật hoàn hảo.",
     "teamPhotoPlaceholder": "Ảnh đội ngũ",
     "whatWeBelieve": "Điều chúng tôi tin tưởng",
     "whatWeBelieveDescription": "Đây không phải những giá trị doanh nghiệp treo trên tường. Đây là cách chúng tôi đưa ra quyết định mỗi ngày.",
@@ -375,12 +375,12 @@
     "vnatLicense": "Giấy phép VNAT: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | Du Lịch Việt Nam — Du Thuyền, Tour & Trải Nghiệm",
-    "homeDescription": "Khám phá Việt Nam cùng GetGo Travel. Du thuyền Vịnh Hạ Long, tour du lịch và trải nghiệm — được đội ngũ địa phương tuyển chọn với giá minh bạch.",
+    "homeTitle": "{brandName} | Du Lịch Việt Nam — Du Thuyền, Tour & Trải Nghiệm",
+    "homeDescription": "Khám phá Việt Nam cùng {brandName}. Du thuyền Vịnh Hạ Long, tour du lịch và trải nghiệm — được đội ngũ địa phương tuyển chọn với giá minh bạch.",
     "cruisesTitle": "Du thuyền Vịnh Hạ Long",
     "cruisesDescription": "So sánh các du thuyền Vịnh Hạ Long đã được xác minh — chuyến trong ngày, hành trình qua đêm và trải nghiệm hạng sang. Giá minh bạch, đánh giá chân thực và chuyên môn địa phương.",
     "aboutTitle": "Về chúng tôi",
-    "aboutDescription": "Gặp gỡ đội ngũ đứng sau GetGo Travel. Có trụ sở tại Hà Nội, chúng tôi đích thân kiểm tra mọi du thuyền và tour chúng tôi giới thiệu trên khắp Việt Nam.",
+    "aboutDescription": "Gặp gỡ đội ngũ đứng sau {brandName}. Có trụ sở tại Hà Nội, chúng tôi đích thân kiểm tra mọi du thuyền và tour chúng tôi giới thiệu trên khắp Việt Nam.",
     "blogTitle": "Nhật ký du lịch",
     "blogDescription": "Những câu chuyện du lịch chân thực, hướng dẫn thực tế và mẹo từ người địa phương để khám phá Việt Nam — từ du thuyền Vịnh Hạ Long đến ẩm thực đường phố Hà Nội, trekking Sapa và phiêu lưu Mekong. Viết bởi chính đội ngũ lên kế hoạch cho chuyến đi của bạn.",
     "toursTitle": "Tour Việt Nam & Campuchia",
@@ -389,10 +389,10 @@
     "contactDescription": "Liên hệ với đội ngũ {brandName}. Hỏi về du thuyền Vịnh Hạ Long, yêu cầu lịch trình tùy chỉnh, hoặc đơn giản là chào hỏi. Chúng tôi phản hồi trong vòng 2 giờ.",
     "exploreTitle": "Khám phá Việt Nam",
     "exploreDescription": "Khám phá những điểm đến tuyệt vời nhất Việt Nam — từ du thuyền Vịnh Hạ Long đến trekking Sapa, di sản Huế và phiêu lưu đồng bằng sông Cửu Long. Bản đồ tương tác và trải nghiệm được tuyển chọn.",
-    "privacyTitle": "Chính sách quyền riêng tư | GetGo Travel",
-    "privacyDescription": "Chính sách quyền riêng tư của GetGo Travel. Tìm hiểu cách chúng tôi xử lý thông tin cá nhân của bạn khi bạn liên hệ hoặc sử dụng trang web của chúng tôi.",
-    "termsTitle": "Điều khoản dịch vụ | GetGo Travel",
-    "termsDescription": "Điều khoản dịch vụ của GetGo Travel. Đọc các điều khoản và điều kiện khi sử dụng trang web và đặt dịch vụ du lịch của chúng tôi."
+    "privacyTitle": "Chính sách quyền riêng tư | {brandName}",
+    "privacyDescription": "Chính sách quyền riêng tư của {brandName}. Tìm hiểu cách chúng tôi xử lý thông tin cá nhân của bạn khi bạn liên hệ hoặc sử dụng trang web của chúng tôi.",
+    "termsTitle": "Điều khoản dịch vụ | {brandName}",
+    "termsDescription": "Điều khoản dịch vụ của {brandName}. Đọc các điều khoản và điều kiện khi sử dụng trang web và đặt dịch vụ du lịch của chúng tôi."
   },
   "explore": {
     "pageTitle": "Chọn điểm đến của bạn",
@@ -471,7 +471,7 @@
     "description": "Trang bạn đang tìm không tồn tại — có thể đã bị di chuyển hoặc liên kết đã hết hạn. Hãy để chúng tôi giúp bạn tìm đường quay lại.",
     "backHome": "Về Trang Chủ",
     "browseCruises": "Compare cruises",
-    "metaTitle": "Không Tìm Thấy Trang | GetGo Travel",
+    "metaTitle": "Không Tìm Thấy Trang | {brandName}",
     "metaDescription": "Trang bạn đang tìm không tồn tại hoặc đã bị di chuyển."
   },
   "imageGallery": {

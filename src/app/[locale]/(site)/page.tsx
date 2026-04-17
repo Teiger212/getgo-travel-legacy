@@ -30,8 +30,8 @@ export async function generateMetadata({
   setRequestLocale(locale)
   const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
   const brandName = brand.name
-  const title = t("homeTitle")
-  const description = t("homeDescription")
+  const title = t("homeTitle", { brandName })
+  const description = t("homeDescription", { brandName })
   const canonical = locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
   return {
     title,
