@@ -12,11 +12,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const brand = await getBrand()
   return buildPageMetadata({
     path: "/privacy",
     locale,
     titleKey: "privacyTitle",
     descriptionKey: "privacyDescription",
+    brandName: brand.name,
   })
 }
 
@@ -42,7 +44,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       locale={locale}
     >
       <div className="mt-12 prose prose-lg max-w-none">
-        <p className="text-muted-foreground">
+        <div className="text-muted-foreground whitespace-pre-line">
           {t.rich("privacyBody", {
             email: () => (
               <a href={`mailto:${email}`} className="text-primary hover:underline">
@@ -50,7 +52,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               </a>
             ),
           })}
-        </p>
+        </div>
       </div>
     </ContentPageLayout>
   )

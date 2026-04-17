@@ -17,7 +17,7 @@
     "watchOurStory": "Tìm hiểu về chúng tôi",
     "popularCruisesTitle": "Du thuyền phổ biến",
     "popularCruisesDescription": "Được đội ngũ chúng tôi chọn lọc kỹ lưỡng và yêu thích bởi hàng nghìn du khách. Mỗi du thuyền dưới đây đều đã được kiểm tra trực tiếp về chất lượng, an toàn và giá trị.",
-    "whyChooseTitle": "Vì sao du khách chọn GetGo",
+    "whyChooseTitle": "Vì sao du khách chọn {brandName}",
     "whyChooseDescription": "Chúng tôi không phải một hệ thống đặt chỗ vô danh. Chúng tôi là một đội ngũ nhỏ gồm những người địa phương đã trải nghiệm mọi du thuyền mà chúng tôi giới thiệu.",
     "testimonialsTitle": "Du khách nói gì về chúng tôi",
     "testimonialsDescription": "Câu chuyện thật từ du khách thật đã khám phá Việt Nam cùng chúng tôi.",
@@ -216,11 +216,12 @@
     "bookNow": "Yêu cầu đặt chỗ",
     "noPaymentNote": "Không cần thanh toán -- chúng tôi sẽ giúp bạn lên kế hoạch",
     "selectDate": "Chọn ngày",
-    "checkInDate": "Ngày nhận phòng",
-    "guests": "Khách",
+    "checkInDate": "Ngày khởi hành",
+    "guests": "Du khách",
     "cabinType": "Loại cabin",
     "decreaseGuests": "Giảm số khách",
-    "increaseGuests": "Tăng số khách"
+    "increaseGuests": "Tăng số khách",
+    "continueToInquiry": "Tiếp tục liên hệ"
   },
   "listing": {
     "filters": "Bộ lọc",
@@ -236,11 +237,11 @@
   },
   "about": {
     "heroTitle": "Chúng tôi là bạn đồng hành của bạn tại Việt Nam",
-    "heroDescription": "GetGo Travel ra đời từ một niềm tin giản dị: du lịch không chỉ là đến thăm những điểm đến, mà là kết nối với văn hóa, tạo nên những kỷ niệm ý nghĩa, và khám phá điều phi thường trong mỗi hành trình.",
+    "heroDescription": "{brandName} ra đời từ một niềm tin giản dị: du lịch không chỉ là đến thăm những điểm đến, mà là kết nối với văn hóa, tạo nên những kỷ niệm ý nghĩa, và khám phá điều phi thường trong mỗi hành trình.",
     "ourStory": "Câu chuyện của chúng tôi",
     "storyParagraph1": "Năm 2023, hai nhà đồng sáng lập Hinh Dang và Trang Dang bắt đầu xây dựng một công ty du lịch làm mọi thứ theo cách khác biệt. Sau khi chứng kiến quá nhiều du khách đến Việt Nam trong thất vọng — bị đánh lừa bởi ảnh giả, phí ẩn và những lời hứa không đúng với thực tế — họ quyết định xây dựng một điều gì đó tốt đẹp hơn.",
     "storyParagraph2": "Hinh và Trang bắt đầu đích thân đến thăm từng du thuyền trên Vịnh Hạ Long và kiểm tra các nhà điều hành tour khắp Việt Nam và Campuchia — kiểm tra chỗ ở, nếm thử đồ ăn, trò chuyện với hướng dẫn viên và xem xét hồ sơ an toàn. Những trải nghiệm đạt chuẩn được đưa vào danh sách giới thiệu. Còn lại thì không. Phương châm của họ trở thành khẩu hiệu công ty: bạn mơ đi đâu, chúng tôi sẽ biến điều đó thành hiện thực.",
-    "storyParagraph3": "Ngày nay, GetGo Travel hợp tác với một nhóm chọn lọc kỹ lưỡng các hãng du thuyền và tour cùng chung tiêu chuẩn. Chúng tôi đã giúp hơn 5.000 du khách trải nghiệm Việt Nam đúng cách — với thông tin trung thực, giá minh bạch và đội ngũ địa phương đặt tại trung tâm Hà Nội, luôn tận tâm để mọi thứ thật hoàn hảo.",
+    "storyParagraph3": "Ngày nay, {brandName} hợp tác với một nhóm chọn lọc kỹ lưỡng các hãng du thuyền và tour cùng chung tiêu chuẩn. Chúng tôi đã giúp hơn 5.000 du khách trải nghiệm Việt Nam đúng cách — với thông tin trung thực, giá minh bạch và đội ngũ địa phương đặt tại trung tâm Hà Nội, luôn tận tâm để mọi thứ thật hoàn hảo.",
     "teamPhotoPlaceholder": "Ảnh đội ngũ",
     "whatWeBelieve": "Điều chúng tôi tin tưởng",
     "whatWeBelieveDescription": "Đây không phải những giá trị doanh nghiệp treo trên tường. Đây là cách chúng tôi đưa ra quyết định mỗi ngày.",
@@ -375,12 +376,12 @@
     "vnatLicense": "Giấy phép VNAT: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | Du Lịch Việt Nam — Du Thuyền, Tour & Trải Nghiệm",
-    "homeDescription": "Khám phá Việt Nam cùng GetGo Travel. Du thuyền Vịnh Hạ Long, tour du lịch và trải nghiệm — được đội ngũ địa phương tuyển chọn với giá minh bạch.",
+    "homeTitle": "{brandName} | Du Lịch Việt Nam — Du Thuyền, Tour & Trải Nghiệm",
+    "homeDescription": "Khám phá Việt Nam cùng {brandName}. Du thuyền Vịnh Hạ Long, tour du lịch và trải nghiệm — được đội ngũ địa phương tuyển chọn với giá minh bạch.",
     "cruisesTitle": "Du thuyền Vịnh Hạ Long",
     "cruisesDescription": "So sánh các du thuyền Vịnh Hạ Long đã được xác minh — chuyến trong ngày, hành trình qua đêm và trải nghiệm hạng sang. Giá minh bạch, đánh giá chân thực và chuyên môn địa phương.",
     "aboutTitle": "Về chúng tôi",
-    "aboutDescription": "Gặp gỡ đội ngũ đứng sau GetGo Travel. Có trụ sở tại Hà Nội, chúng tôi đích thân kiểm tra mọi du thuyền và tour chúng tôi giới thiệu trên khắp Việt Nam.",
+    "aboutDescription": "Gặp gỡ đội ngũ đứng sau {brandName}. Có trụ sở tại Hà Nội, chúng tôi đích thân kiểm tra mọi du thuyền và tour chúng tôi giới thiệu trên khắp Việt Nam.",
     "blogTitle": "Nhật ký du lịch",
     "blogDescription": "Những câu chuyện du lịch chân thực, hướng dẫn thực tế và mẹo từ người địa phương để khám phá Việt Nam — từ du thuyền Vịnh Hạ Long đến ẩm thực đường phố Hà Nội, trekking Sapa và phiêu lưu Mekong. Viết bởi chính đội ngũ lên kế hoạch cho chuyến đi của bạn.",
     "toursTitle": "Tour Việt Nam & Campuchia",
@@ -389,10 +390,10 @@
     "contactDescription": "Liên hệ với đội ngũ {brandName}. Hỏi về du thuyền Vịnh Hạ Long, yêu cầu lịch trình tùy chỉnh, hoặc đơn giản là chào hỏi. Chúng tôi phản hồi trong vòng 2 giờ.",
     "exploreTitle": "Khám phá Việt Nam",
     "exploreDescription": "Khám phá những điểm đến tuyệt vời nhất Việt Nam — từ du thuyền Vịnh Hạ Long đến trekking Sapa, di sản Huế và phiêu lưu đồng bằng sông Cửu Long. Bản đồ tương tác và trải nghiệm được tuyển chọn.",
-    "privacyTitle": "Chính sách quyền riêng tư | GetGo Travel",
-    "privacyDescription": "Chính sách quyền riêng tư của GetGo Travel. Tìm hiểu cách chúng tôi xử lý thông tin cá nhân của bạn khi bạn liên hệ hoặc sử dụng trang web của chúng tôi.",
-    "termsTitle": "Điều khoản dịch vụ | GetGo Travel",
-    "termsDescription": "Điều khoản dịch vụ của GetGo Travel. Đọc các điều khoản và điều kiện khi sử dụng trang web và đặt dịch vụ du lịch của chúng tôi."
+    "privacyTitle": "Chính sách quyền riêng tư | {brandName}",
+    "privacyDescription": "Chính sách quyền riêng tư của {brandName}. Tìm hiểu cách chúng tôi xử lý thông tin cá nhân của bạn khi bạn liên hệ hoặc sử dụng trang web của chúng tôi.",
+    "termsTitle": "Điều khoản dịch vụ | {brandName}",
+    "termsDescription": "Điều khoản dịch vụ của {brandName}. Đọc các điều khoản và điều kiện khi sử dụng trang web và đặt dịch vụ du lịch của chúng tôi."
   },
   "explore": {
     "pageTitle": "Chọn điểm đến của bạn",
@@ -471,7 +472,7 @@
     "description": "Trang bạn đang tìm không tồn tại — có thể đã bị di chuyển hoặc liên kết đã hết hạn. Hãy để chúng tôi giúp bạn tìm đường quay lại.",
     "backHome": "Về Trang Chủ",
     "browseCruises": "Compare cruises",
-    "metaTitle": "Không Tìm Thấy Trang | GetGo Travel",
+    "metaTitle": "Không Tìm Thấy Trang | {brandName}",
     "metaDescription": "Trang bạn đang tìm không tồn tại hoặc đã bị di chuyển."
   },
   "imageGallery": {
@@ -483,8 +484,8 @@
   "legal": {
     "privacyTitle": "Chính sách quyền riêng tư",
     "termsTitle": "Điều khoản dịch vụ",
-    "privacyBody": "Chính sách quyền riêng tư của chúng tôi hiện đang được cập nhật. Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi qua email: <email></email>.",
-    "termsBody": "Điều khoản dịch vụ của chúng tôi hiện đang được cập nhật. Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi qua email: <email></email>."
+    "privacyBody": "Cập nhật lần cuối: Tháng 4, 2026\n\nChúng tôi coi trọng quyền riêng tư của bạn. Chính sách này giải thích những thông tin chúng tôi thu thập, cách chúng tôi sử dụng và quyền của bạn đối với thông tin đó.\n\nKhi bạn gửi biểu mẫu liên hệ, chúng tôi thu thập tên, địa chỉ email và số điện thoại (tùy chọn) của bạn. Nếu bạn sử dụng tính năng lưu danh sách yêu thích, chúng tôi thu thập địa chỉ email bạn cung cấp để nhận bản so sánh. Chúng tôi không tạo tài khoản người dùng và không xử lý thanh toán trên trang web này.\n\nChúng tôi sử dụng thông tin bạn cung cấp để trả lời các yêu cầu tư vấn du lịch, gửi email so sánh danh sách yêu thích theo yêu cầu của bạn, và cải thiện trang web. Chúng tôi không bao giờ bán thông tin của bạn cho bên thứ ba hoặc gửi email tiếp thị không được yêu cầu.\n\nTrang web của chúng tôi sử dụng cookie và các công nghệ tương tự từ các dịch vụ sau: Google Analytics (GA4) để hiểu cách khách truy cập sử dụng trang web, Vercel Analytics và Vercel Speed Insights để theo dõi hiệu suất trang web. Các dịch vụ này có thể thu thập dữ liệu sử dụng ẩn danh như các trang đã truy cập, thời gian trên trang và vị trí địa lý chung. Bạn có thể kiểm soát cookie thông qua cài đặt trình duyệt.\n\nDữ liệu yêu cầu của bạn (tên, email, tin nhắn) được lưu trữ trong hệ thống quản lý nội dung (Sanity) và xử lý thông qua dịch vụ gửi email (Resend). Chúng tôi lưu giữ dữ liệu yêu cầu trong tối đa 24 tháng để hỗ trợ bạn lập kế hoạch du lịch. Email danh sách yêu thích mang tính giao dịch và không được lưu trữ sau khi gửi.\n\nBạn có quyền truy cập, chỉnh sửa hoặc xóa bất kỳ thông tin cá nhân nào chúng tôi lưu giữ về bạn. Bạn cũng có thể yêu cầu bản sao dữ liệu hoặc yêu cầu chúng tôi ngừng xử lý. Để thực hiện bất kỳ quyền nào trong số này, hãy liên hệ với chúng tôi tại <email></email> và chúng tôi sẽ phản hồi trong vòng 30 ngày.\n\nChúng tôi có thể cập nhật chính sách này theo thời gian. Nếu có thay đổi đáng kể, chúng tôi sẽ cập nhật ngày ở đầu trang. Nếu bạn có bất kỳ câu hỏi nào về quyền riêng tư, hãy liên hệ với chúng tôi tại <email></email>.",
+    "termsBody": "Cập nhật lần cuối: Tháng 4, 2026\n\nChào mừng bạn đến với trang web của chúng tôi. Bằng việc sử dụng trang web này, bạn đồng ý với các điều khoản sau. Vui lòng đọc kỹ.\n\nChúng tôi là đại lý du lịch giúp du khách khám phá và so sánh các tour du thuyền, tour du lịch và trải nghiệm du lịch trên khắp Việt Nam. Trang web của chúng tôi mang tính thông tin và dựa trên yêu cầu tư vấn — chúng tôi kết nối bạn với các nhà điều hành du thuyền và tour du lịch uy tín, nhưng chúng tôi không trực tiếp bán hoặc vận hành các dịch vụ du lịch. Khi bạn gửi yêu cầu tư vấn, đội ngũ của chúng tôi sẽ làm việc với bạn để tìm trải nghiệm phù hợp và hỗ trợ quy trình đặt chỗ thông qua các nhà điều hành đối tác.\n\nTrang web này không xử lý thanh toán. Mọi giao dịch tài chính liên quan đến đặt chỗ du lịch của bạn được xử lý trực tiếp giữa bạn và nhà điều hành du thuyền hoặc tour. Giá cả, tình trạng còn chỗ và điều khoản đặt chỗ do các nhà điều hành quy định và có thể thay đổi mà không cần thông báo trước trên trang web.\n\nChúng tôi cẩn thận kiểm tra các nhà điều hành và trải nghiệm mà chúng tôi giới thiệu, và chúng tôi nỗ lực giữ mọi thông tin trên trang web chính xác và cập nhật. Tuy nhiên, các nhà điều hành có thể cập nhật sản phẩm, lịch trình, giá cả hoặc chính sách của họ bất cứ lúc nào. Chúng tôi không chịu trách nhiệm về các thay đổi do nhà điều hành thực hiện sau yêu cầu tư vấn của bạn, cũng như chất lượng hoặc việc cung cấp dịch vụ của các nhà điều hành bên thứ ba. Vai trò của chúng tôi là giới thiệu và kết nối — các nhà điều hành chịu trách nhiệm cung cấp trải nghiệm du lịch.\n\nTất cả nội dung trên trang web này — bao gồm văn bản, hình ảnh, thiết kế và đồ họa — là tài sản trí tuệ của chúng tôi hoặc được sử dụng với sự cho phép. Bạn không được sao chép, phân phối hoặc sử dụng nội dung của chúng tôi cho mục đích thương mại mà không có sự đồng ý bằng văn bản.\n\nChúng tôi có quyền sửa đổi hoặc ngừng bất kỳ phần nào của trang web này bất cứ lúc nào. Chúng tôi không chịu trách nhiệm về bất kỳ thiệt hại gián tiếp, ngẫu nhiên hoặc hậu quả nào phát sinh từ việc bạn sử dụng trang web này hoặc dựa vào nội dung của nó.\n\nCác điều khoản này được điều chỉnh bởi pháp luật Singapore. Mọi tranh chấp sẽ được giải quyết tại tòa án Singapore.\n\nNếu bạn có câu hỏi về các điều khoản này, hãy liên hệ với chúng tôi tại <email></email>."
   },
   "durationFormat": {
     "dayTrip": "Chuyến trong ngày",

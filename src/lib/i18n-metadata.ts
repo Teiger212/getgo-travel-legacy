@@ -22,8 +22,9 @@ export async function buildPageMetadata({
 }: PageMetadataOptions): Promise<Metadata> {
   setRequestLocale(locale)
   const t = await getTranslations("metadata")
-  const title = t(titleKey)
-  const description = t(descriptionKey)
+  const params = brandName ? { brandName } : undefined
+  const title = t(titleKey, params)
+  const description = t(descriptionKey, params)
   const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
 
   return {

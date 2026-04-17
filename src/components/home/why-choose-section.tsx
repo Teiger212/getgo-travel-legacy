@@ -24,6 +24,7 @@ interface Stat {
 interface WhyChooseSectionProps {
   usps: Usp[]
   stats: Stat[]
+  brandName: string
 }
 
 function parseStatValue(value: string): { number: number; prefix: string; suffix: string } | null {
@@ -34,7 +35,7 @@ function parseStatValue(value: string): { number: number; prefix: string; suffix
   return { number: num, prefix: match[1], suffix: match[3] }
 }
 
-export function WhyChooseSection({ usps, stats }: WhyChooseSectionProps) {
+export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionProps) {
   const t = useTranslations("home")
   const locale = useLocale()
   const pathname = usePathname()
@@ -42,7 +43,10 @@ export function WhyChooseSection({ usps, stats }: WhyChooseSectionProps) {
   return (
     <section>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader title={t("whyChooseTitle")} subtitle={t("whyChooseDescription")} />
+        <SectionHeader
+          title={t("whyChooseTitle", { brandName })}
+          subtitle={t("whyChooseDescription")}
+        />
         <StaggerChildren
           staggerDelay={0.15}
           className="mt-12 grid gap-8 sm:grid-cols-2 lg:gap-x-16 lg:gap-y-12"

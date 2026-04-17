@@ -17,7 +17,7 @@
     "watchOurStory": "About Us",
     "popularCruisesTitle": "Popular Cruises",
     "popularCruisesDescription": "Handpicked by our team and loved by thousands of travelers. Every cruise below has been personally vetted for quality, safety, and value.",
-    "whyChooseTitle": "Why Travelers Choose GetGo",
+    "whyChooseTitle": "Why Travelers Choose {brandName}",
     "whyChooseDescription": "We are not a faceless booking engine. We are a small team of locals who have sailed every cruise we recommend.",
     "testimonialsTitle": "What Our Travelers Say",
     "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
@@ -216,11 +216,12 @@
     "bookNow": "Request to Book",
     "noPaymentNote": "No payment required -- we'll help you plan",
     "selectDate": "Select date",
-    "checkInDate": "Check-in date",
-    "guests": "Guests",
+    "checkInDate": "Travel date",
+    "guests": "Travelers",
     "cabinType": "Cabin type",
     "decreaseGuests": "Decrease guests",
-    "increaseGuests": "Increase guests"
+    "increaseGuests": "Increase guests",
+    "continueToInquiry": "Continue to inquiry"
   },
   "listing": {
     "filters": "Filters",
@@ -236,11 +237,11 @@
   },
   "about": {
     "heroTitle": "We Are Your Friends in Vietnam",
-    "heroDescription": "GetGo Travel was born from a simple belief: travel is not just about visiting destinations, but about connecting with cultures, creating meaningful memories, and discovering something extraordinary in every journey.",
+    "heroDescription": "{brandName} was born from a simple belief: travel is not just about visiting destinations, but about connecting with cultures, creating meaningful memories, and discovering something extraordinary in every journey.",
     "ourStory": "Our Story",
     "storyParagraph1": "In 2023, co-founders Hinh Dang and Trang Dang set out to create a travel company that does things differently. Having seen too many travelers arrive in Vietnam disappointed — misled by fake photos, hidden fees, and promises that did not match reality — they decided to build something better.",
     "storyParagraph2": "Hinh and Trang began personally visiting every cruise ship in Ha Long Bay and vetting tour operators across Vietnam and Cambodia — testing accommodations, eating the food, talking to guides, and checking safety records. The experiences that passed went on a recommended list. The rest did not. Their motto became the company slogan: go wherever you dream, we will make it happen.",
-    "storyParagraph3": "Today, GetGo Travel works with a carefully curated selection of cruise and tour operators who share our standards. We have helped over 5,000 travelers experience Vietnam the right way — with honest information, transparent pricing, and a local team based in the heart of Hanoi that genuinely cares about getting it right.",
+    "storyParagraph3": "Today, {brandName} works with a carefully curated selection of cruise and tour operators who share our standards. We have helped over 5,000 travelers experience Vietnam the right way — with honest information, transparent pricing, and a local team based in the heart of Hanoi that genuinely cares about getting it right.",
     "teamPhotoPlaceholder": "Team photo placeholder",
     "whatWeBelieve": "What We Believe",
     "whatWeBelieveDescription": "These are not corporate values on a poster. They are how we make decisions every day.",
@@ -375,12 +376,12 @@
     "vnatLicense": "VNAT License: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | Vietnam Travel — Cruises, Tours & Experiences",
-    "homeDescription": "Discover Vietnam with GetGo Travel. Curated Ha Long Bay cruises, guided tours, and travel experiences — personally vetted by a local team with transparent pricing.",
+    "homeTitle": "{brandName} | Vietnam Travel — Cruises, Tours & Experiences",
+    "homeDescription": "Discover Vietnam with {brandName}. Curated Ha Long Bay cruises, guided tours, and travel experiences — personally vetted by a local team with transparent pricing.",
     "cruisesTitle": "Ha Long Bay Cruises",
     "cruisesDescription": "Compare verified Ha Long Bay cruises — day trips, overnight voyages, and luxury experiences. Transparent pricing, honest reviews, and local expertise.",
     "aboutTitle": "About Us",
-    "aboutDescription": "Meet the local team behind GetGo Travel. Based in Hanoi, we personally vet every cruise and tour we recommend across Vietnam.",
+    "aboutDescription": "Meet the local team behind {brandName}. Based in Hanoi, we personally vet every cruise and tour we recommend across Vietnam.",
     "blogTitle": "Travel Journal",
     "blogDescription": "Honest travel stories, practical guides, and local tips for exploring Vietnam — from Ha Long Bay cruises to Hanoi street food, Sapa treks, and Mekong adventures. Written by the same team that plans your trips.",
     "toursTitle": "Vietnam & Cambodia Tours",
@@ -389,10 +390,10 @@
     "contactDescription": "Get in touch with the {brandName} team. Ask about Ha Long Bay cruises, request a custom itinerary, or just say hello. We reply within 2 hours.",
     "exploreTitle": "Explore Vietnam",
     "exploreDescription": "Discover Vietnam's best destinations — from Ha Long Bay cruises to Sapa treks, Hue heritage, and Mekong Delta adventures. Interactive map and curated experiences.",
-    "privacyTitle": "Privacy Policy | GetGo Travel",
-    "privacyDescription": "GetGo Travel privacy policy. Learn how we handle your personal information when you contact us or use our website.",
-    "termsTitle": "Terms of Service | GetGo Travel",
-    "termsDescription": "GetGo Travel terms of service. Read our terms and conditions for using our website and booking our travel services."
+    "privacyTitle": "Privacy Policy | {brandName}",
+    "privacyDescription": "{brandName} privacy policy. Learn how we handle your personal information when you contact us or use our website.",
+    "termsTitle": "Terms of Service | {brandName}",
+    "termsDescription": "{brandName} terms of service. Read our terms and conditions for using our website and booking our travel services."
   },
   "explore": {
     "pageTitle": "Choose Your Destination",
@@ -471,7 +472,7 @@
     "description": "The page you are looking for does not exist — it may have been moved or the link might be outdated. Let us help you find your way back.",
     "backHome": "Back to Homepage",
     "browseCruises": "Compare cruises",
-    "metaTitle": "Page Not Found | GetGo Travel",
+    "metaTitle": "Page Not Found | {brandName}",
     "metaDescription": "The page you are looking for does not exist or has been moved."
   },
   "imageGallery": {
@@ -483,8 +484,8 @@
   "legal": {
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Service",
-    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at <email></email>.",
-    "termsBody": "Our terms of service are currently being updated. For questions, contact us at <email></email>."
+    "privacyBody": "Last updated: April 2026\n\nWe take your privacy seriously. This policy explains what information we collect, how we use it, and your rights regarding that information.\n\nWhen you submit our contact form, we collect your name, email address, and optionally your phone number. If you use our shortlist feature, we collect the email address you provide to receive your saved comparison. We do not create user accounts, and we do not process payments on this website.\n\nWe use the information you provide to respond to your travel inquiries, send you the shortlist comparison email you requested, and improve our website. We will never sell your information to third parties or send you unsolicited marketing emails.\n\nOur website uses cookies and similar technologies from the following services: Google Analytics (GA4) for understanding how visitors use our site, Vercel Analytics and Vercel Speed Insights for monitoring website performance. These services may collect anonymized usage data such as pages visited, time on site, and general geographic location. You can control cookies through your browser settings.\n\nYour inquiry data (name, email, message) is stored in our content management system (Sanity) and processed through our email delivery service (Resend). We retain inquiry data for up to 24 months to provide you with ongoing travel planning support. Shortlist emails are transactional and are not stored beyond delivery.\n\nYou have the right to access, correct, or delete any personal information we hold about you. You can also request a copy of your data or ask us to stop processing it. To exercise any of these rights, contact us at <email></email> and we will respond within 30 days.\n\nWe may update this policy from time to time. If we make significant changes, we will update the date at the top of this page. For any questions about your privacy, reach out to us at <email></email>.",
+    "termsBody": "Last updated: April 2026\n\nWelcome to our website. By using this site, you agree to the following terms. Please read them carefully.\n\nWe are a travel agency that helps travelers discover and compare cruises, tours, and travel experiences across Vietnam. Our website is informational and inquiry-based — we connect you with trusted cruise and tour operators, but we do not directly sell or operate travel services. When you submit an inquiry, our team works with you to find the right experience and facilitates the booking process through our partner operators.\n\nThis website does not process payments. Any financial transactions related to your travel booking are handled directly between you and the cruise or tour operator. Pricing, availability, and booking terms are set by the operators and may change without notice on our website.\n\nWe carefully vet the operators and experiences we recommend, and we strive to keep all information on our website accurate and up to date. However, operators may update their offerings, itineraries, pricing, or policies at any time. We are not liable for changes made by operators after your inquiry, nor for the quality or delivery of services provided by third-party operators. Our role is to recommend and connect — the operators are responsible for delivering the travel experience.\n\nAll content on this website — including text, photographs, design, and graphics — is our intellectual property or used with permission. You may not reproduce, distribute, or use our content for commercial purposes without written consent.\n\nWe reserve the right to modify or discontinue any part of this website at any time. We are not liable for any indirect, incidental, or consequential damages arising from your use of this website or reliance on its content.\n\nThese terms are governed by the laws of Singapore. Any disputes will be resolved in the courts of Singapore.\n\nIf you have questions about these terms, contact us at <email></email>."
   },
   "durationFormat": {
     "dayTrip": "Day trip",

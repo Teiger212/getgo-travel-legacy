@@ -17,7 +17,7 @@
     "watchOurStory": "观看我们的故事",
     "popularCruisesTitle": "热门邮轮",
     "popularCruisesDescription": "由我们的团队精心挑选，深受数千名旅行者的喜爱。以下每艘邮轮均经过我们在品质、安全和性价比方面的亲自审核。",
-    "whyChooseTitle": "为什么旅行者选择 GetGo",
+    "whyChooseTitle": "为什么旅行者选择 {brandName}",
     "whyChooseDescription": "我们不是冷冰冰的预订平台，而是一支亲自体验过每条推荐航线的本地团队。",
     "testimonialsTitle": "旅行者的真实评价",
     "testimonialsDescription": "与我们一起探索越南的真实旅行者的真实故事。",
@@ -216,11 +216,12 @@
     "bookNow": "请求预订",
     "noPaymentNote": "无需付款 -- 我们将帮您规划",
     "selectDate": "选择日期",
-    "checkInDate": "入住日期",
-    "guests": "人数",
+    "checkInDate": "出行日期",
+    "guests": "旅客人数",
     "cabinType": "船舱类型",
     "decreaseGuests": "减少客人",
-    "increaseGuests": "增加客人"
+    "increaseGuests": "增加客人",
+    "continueToInquiry": "继续咨询"
   },
   "listing": {
     "filters": "筛选",
@@ -236,11 +237,11 @@
   },
   "about": {
     "heroTitle": "我们是您在越南的朋友",
-    "heroDescription": "GetGo Travel 源于一个朴素的信念：旅行不仅仅是游览目的地，更是与文化的连接、创造有意义的回忆，以及在每一段旅程中发现非凡之处。",
+    "heroDescription": "{brandName} 源于一个朴素的信念：旅行不仅仅是游览目的地，更是与文化的连接、创造有意义的回忆，以及在每一段旅程中发现非凡之处。",
     "ourStory": "我们的故事",
     "storyParagraph1": "2023年，联合创始人 Hinh Dang 和 Trang Dang 决心打造一家与众不同的旅行公司。他们目睹了太多旅行者满怀期待来到越南却大失所望——被虚假照片、隐藏费用和与实际不符的承诺所误导——于是决定做得更好。",
     "storyParagraph2": "Hinh 和 Trang 开始亲自走访下龙湾的每一艘邮轮，并审核越南和柬埔寨各地的旅行社——检查住宿、品尝餐食、与导游交流、核查安全记录。通过考核的体验进入推荐名单，其余则不予推荐。他们的座右铭成了公司的口号：您梦想去哪里，我们就帮您实现。",
-    "storyParagraph3": "如今，GetGo Travel 与一批精心甄选的邮轮和旅行社合作，他们与我们有着同样的标准。我们已帮助超过5,000名旅行者以正确的方式体验越南——提供真实信息、透明定价，以及一支位于河内市中心、真心致力于把每件事做好的本地团队。",
+    "storyParagraph3": "如今，{brandName} 与一批精心甄选的邮轮和旅行社合作，他们与我们有着同样的标准。我们已帮助超过5,000名旅行者以正确的方式体验越南——提供真实信息、透明定价，以及一支位于河内市中心、真心致力于把每件事做好的本地团队。",
     "teamPhotoPlaceholder": "团队照片占位图",
     "whatWeBelieve": "我们的信念",
     "whatWeBelieveDescription": "这不是贴在墙上的企业标语，而是我们每天做决策的准则。",
@@ -375,12 +376,12 @@
     "vnatLicense": "VNAT 许可证：XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "GetGo Travel | 越南旅行 — 游轮、旅游和体验",
-    "homeDescription": "与GetGo Travel一起发现越南。精选下龙湾游轮、导游旅行和旅游体验——由当地团队亲自审核，价格透明。",
+    "homeTitle": "{brandName} | 越南旅行 — 游轮、旅游和体验",
+    "homeDescription": "与{brandName}一起发现越南。精选下龙湾游轮、导游旅行和旅游体验——由当地团队亲自审核，价格透明。",
     "cruisesTitle": "下龙湾邮轮",
     "cruisesDescription": "比较经过认证的下龙湾邮轮——一日游、过夜航程和豪华体验。透明定价、真实评价和本地专业服务。",
     "aboutTitle": "关于我们",
-    "aboutDescription": "认识GetGo Travel背后的团队。总部位于河内，我们亲自审核越南各地的每一个游轮和旅游项目。",
+    "aboutDescription": "认识{brandName}背后的团队。总部位于河内，我们亲自审核越南各地的每一个游轮和旅游项目。",
     "blogTitle": "旅行日志",
     "blogDescription": "探索越南的真实旅行故事、实用攻略和本地贴士——从下龙湾邮轮到河内街头美食、沙巴徒步和湄公河探险。由为您规划行程的同一团队撰写。",
     "toursTitle": "越南与柬埔寨旅游线路",
@@ -389,10 +390,10 @@
     "contactDescription": "联系 {brandName} 团队。咨询下龙湾邮轮、定制专属行程，或只是打个招呼。我们通常在2小时内回复。",
     "exploreTitle": "探索越南",
     "exploreDescription": "发现越南最佳目的地——从下龙湾邮轮到沙巴徒步、顺化古迹和湄公河三角洲探险。",
-    "privacyTitle": "隐私政策 | GetGo Travel",
-    "privacyDescription": "GetGo Travel 隐私政策。了解我们如何在您联系或使用网站时处理您的个人信息。",
-    "termsTitle": "服务条款 | GetGo Travel",
-    "termsDescription": "GetGo Travel 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。"
+    "privacyTitle": "隐私政策 | {brandName}",
+    "privacyDescription": "{brandName} 隐私政策。了解我们如何在您联系或使用网站时处理您的个人信息。",
+    "termsTitle": "服务条款 | {brandName}",
+    "termsDescription": "{brandName} 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。"
   },
   "explore": {
     "pageTitle": "选择您的目的地",
@@ -471,7 +472,7 @@
     "description": "您正在寻找的页面不存在——可能已被移动或链接已过期。让我们帮您找到正确的方向。",
     "backHome": "返回首页",
     "browseCruises": "Compare cruises",
-    "metaTitle": "页面未找到 | GetGo Travel",
+    "metaTitle": "页面未找到 | {brandName}",
     "metaDescription": "您正在寻找的页面不存在或已被移动。"
   },
   "imageGallery": {
@@ -483,8 +484,8 @@
   "legal": {
     "privacyTitle": "Privacy Policy",
     "termsTitle": "Terms of Service",
-    "privacyBody": "Our privacy policy is currently being updated. For questions, contact us at <email></email>.",
-    "termsBody": "Our terms of service are currently being updated. For questions, contact us at <email></email>."
+    "privacyBody": "最后更新：2026年4月\n\n我们非常重视您的隐私。本政策说明我们收集哪些信息、如何使用这些信息以及您对这些信息的权利。\n\n当您提交联系表单时，我们会收集您的姓名、电子邮件地址和电话号码（可选）。如果您使用收藏夹功能，我们会收集您提供的用于接收比较结果的电子邮件地址。我们不创建用户账户，也不在本网站上处理付款。\n\n我们使用您提供的信息来回复您的旅行咨询、发送您请求的收藏比较邮件以及改善我们的网站。我们绝不会将您的信息出售给第三方或发送未经请求的营销邮件。\n\n我们的网站使用以下服务的Cookie和类似技术：Google Analytics (GA4) 用于了解访客如何使用我们的网站，Vercel Analytics 和 Vercel Speed Insights 用于监控网站性能。这些服务可能会收集匿名使用数据，如访问的页面、停留时间和大致地理位置。您可以通过浏览器设置控制Cookie。\n\n您的咨询数据（姓名、电子邮件、消息）存储在我们的内容管理系统 (Sanity) 中，并通过我们的邮件发送服务 (Resend) 进行处理。我们保留咨询数据最长24个月，以便为您提供持续的旅行规划支持。收藏邮件属于事务性邮件，发送后不再存储。\n\n您有权访问、更正或删除我们持有的任何个人信息。您也可以要求获取数据副本或要求我们停止处理。如需行使任何权利，请通过 <email></email> 联系我们，我们将在30天内回复。\n\n我们可能会不时更新本政策。如有重大变更，我们将更新页面顶部的日期。如果您对隐私有任何疑问，请通过 <email></email> 联系我们。",
+    "termsBody": "最后更新：2026年4月\n\n欢迎访问我们的网站。使用本网站即表示您同意以下条款，请仔细阅读。\n\n我们是一家旅行社，帮助旅行者发现和比较越南各地的游轮、旅游和旅行体验。我们的网站以信息展示和咨询为主——我们将您与值得信赖的游轮和旅游运营商联系起来，但我们不直接销售或运营旅行服务。当您提交咨询时，我们的团队将与您合作寻找合适的体验，并通过合作运营商协助预订流程。\n\n本网站不处理付款。与您旅行预订相关的任何财务交易均由您与游轮或旅游运营商直接处理。价格、可用性和预订条款由运营商设定，可能会在本网站上随时更改，恕不另行通知。\n\n我们仔细审查我们推荐的运营商和体验，并努力保持网站上所有信息的准确性和时效性。但运营商可能随时更新其产品、行程、价格或政策。我们不对运营商在您咨询后做出的变更负责，也不对第三方运营商提供的服务质量或交付负责。我们的角色是推荐和连接——运营商负责提供旅行体验。\n\n本网站上的所有内容——包括文字、照片、设计和图形——均为我们的知识产权或经授权使用。未经书面同意，您不得为商业目的复制、分发或使用我们的内容。\n\n我们保留随时修改或停止本网站任何部分的权利。我们不对因您使用本网站或依赖其内容而产生的任何间接、附带或后果性损害承担责任。\n\n本条款受新加坡法律管辖。任何争议将在新加坡法院解决。\n\n如果您对这些条款有疑问，请通过 <email></email> 联系我们。"
   },
   "durationFormat": {
     "dayTrip": "一日游",

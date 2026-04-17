@@ -40,7 +40,12 @@ vi.mock("@/lib/shortlist/email-skip-check", () => ({
   cancelNurtureByEmail: mocks.cancelNurtureByEmail,
 }))
 
+vi.mock("next/headers", () => ({
+  headers: vi.fn(async () => new Headers({ "x-forwarded-for": "127.0.0.1" })),
+}))
+
 import { sendContactEmail } from "@/app/actions/contact"
+import { resetRateLimitStore } from "@/lib/rate-limit"
 
 const VALID_INPUT = {
   email: "traveler@example.com",
@@ -51,6 +56,7 @@ const VALID_INPUT = {
 describe("sendContactEmail", () => {
   beforeEach(() => {
     process.env.RESEND_API_KEY = "test-resend-key"
+    resetRateLimitStore()
 
     mocks.buildInquiryEmail.mockClear()
     mocks.getInquiryRecipients.mockClear()

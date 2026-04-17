@@ -97,10 +97,11 @@ export default async function TourDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, nt, tc, tr, tdurationFormat, tour] = await Promise.all([
+  const [t, nt, tc, tb, tr, tdurationFormat, tour] = await Promise.all([
     getTranslations("tours"),
     getTranslations("nav"),
     getTranslations("common"),
+    getTranslations("booking"),
     getTranslations("tourRegions"),
     getTranslations("durationFormat"),
     getCachedTour(slug, locale),
@@ -268,14 +269,29 @@ export default async function TourDetailPage({
           </div>
 
           {/* Sidebar CTA */}
-          <InquirySidebar
-            price={tour.price ?? 0}
-            pricePrefix={tc("from")}
-            priceNote={tour.priceNote || t("perPerson")}
-            ctaLabel={t("inquireNow")}
-            ctaHref="/contact"
-            footnote={t("noPaymentRequired")}
-          />
+          <Suspense fallback={null}>
+            <InquirySidebar
+              price={tour.price ?? 0}
+              pricePrefix={tc("from")}
+              priceNote={tour.priceNote || t("perPerson")}
+              ctaLabel={t("inquireNow")}
+              ctaHref={`/contact?product=${encodeURIComponent(tour.name)}&type=tour`}
+              inquiryType="tour"
+              product={tour.name}
+              footnote={t("noPaymentRequired")}
+              showDatePicker
+              showGuestPicker
+              datePickerLabels={{
+                checkInDate: tb("checkInDate"),
+                selectDate: tb("selectDate"),
+              }}
+              guestPickerLabels={{
+                guests: tb("guests"),
+                decrease: tb("decreaseGuests"),
+                increase: tb("increaseGuests"),
+              }}
+            />
+          </Suspense>
         </div>
 
         <Suspense fallback={null}>
@@ -297,6 +313,17 @@ export default async function TourDetailPage({
         priceNote={tour.priceNote || t("perPerson")}
         ctaLabel={tc("inquireNow")}
         ctaHref={`/contact?product=${tour.slug}&type=tour`}
+        inquiryType="tour"
+        product={tour.slug}
+        showPickers
+        pickerLabels={{
+          checkInDate: tb("checkInDate"),
+          selectDate: tb("selectDate"),
+          guests: tb("guests"),
+          decrease: tb("decreaseGuests"),
+          increase: tb("increaseGuests"),
+          continueLabel: tb("continueToInquiry"),
+        }}
       />
     </main>
   )

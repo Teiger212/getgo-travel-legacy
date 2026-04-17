@@ -111,9 +111,10 @@ export default async function CruiseDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, tc, nt, ta, tdurationFormat, sanityCruise] = await Promise.all([
+  const [t, tc, tb, nt, ta, tdurationFormat, sanityCruise] = await Promise.all([
     getTranslations("cruiseDetail"),
     getTranslations("common"),
+    getTranslations("booking"),
     getTranslations("nav"),
     getTranslations("cruiseAreas"),
     getTranslations("durationFormat"),
@@ -294,16 +295,29 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Inquiry Sidebar */}
-          <InquirySidebar
-            price={cruise.price ?? 0}
-            pricePrefix={tc("from")}
-            priceNote={tc("perGuest")}
-            ctaLabel={t("inquireNow")}
-            ctaHref={`/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`}
-            inquiryType="cruise"
-            product={cruise.name}
-            footnote={t("noPaymentRequired")}
-          />
+          <Suspense fallback={null}>
+            <InquirySidebar
+              price={cruise.price ?? 0}
+              pricePrefix={tc("from")}
+              priceNote={tc("perGuest")}
+              ctaLabel={t("inquireNow")}
+              ctaHref={`/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`}
+              inquiryType="cruise"
+              product={cruise.name}
+              footnote={t("noPaymentRequired")}
+              showDatePicker
+              showGuestPicker
+              datePickerLabels={{
+                checkInDate: tb("checkInDate"),
+                selectDate: tb("selectDate"),
+              }}
+              guestPickerLabels={{
+                guests: tb("guests"),
+                decrease: tb("decreaseGuests"),
+                increase: tb("increaseGuests"),
+              }}
+            />
+          </Suspense>
         </div>
 
         <Suspense fallback={null}>
@@ -324,6 +338,17 @@ export default async function CruiseDetailPage({
         priceNote={tc("perGuest")}
         ctaLabel={tc("inquireNow")}
         ctaHref={`/contact?product=${cruise.slug}&type=cruise`}
+        inquiryType="cruise"
+        product={cruise.slug}
+        showPickers
+        pickerLabels={{
+          checkInDate: tb("checkInDate"),
+          selectDate: tb("selectDate"),
+          guests: tb("guests"),
+          decrease: tb("decreaseGuests"),
+          increase: tb("increaseGuests"),
+          continueLabel: tb("continueToInquiry"),
+        }}
       />
     </main>
   )
