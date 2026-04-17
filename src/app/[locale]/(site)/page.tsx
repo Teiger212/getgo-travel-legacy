@@ -138,7 +138,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       />
 
       <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
-        <WhyChooseSection usps={usps} stats={stats} />
+        <WhyChooseSection usps={usps} stats={stats} brandName={brandName} />
         <TestimonialsSection reviews={reviews} />
         <HomeCta />
       </div>

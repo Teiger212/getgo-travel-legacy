@@ -135,7 +135,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </section>
 
         {/* Why Choose Us */}
-        <WhyChooseSection usps={usps ?? []} stats={stats} />
+        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={brand.name} />
 
         {/* Team */}
         {team && (

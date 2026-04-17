@@ -8,7 +8,6 @@ import { SectionHeader } from "@/components/shared/section-header"
 import { Link, usePathname } from "@/i18n/navigation"
 import { readAttributionState } from "@/lib/analytics/attribution"
 import { trackContactCtaClick } from "@/lib/analytics/events"
-import { useBrandName } from "@/lib/brand-client"
 import { getIcon } from "@/lib/icon-map"
 
 interface Usp {
@@ -25,6 +24,7 @@ interface Stat {
 interface WhyChooseSectionProps {
   usps: Usp[]
   stats: Stat[]
+  brandName: string
 }
 
 function parseStatValue(value: string): { number: number; prefix: string; suffix: string } | null {
@@ -35,9 +35,8 @@ function parseStatValue(value: string): { number: number; prefix: string; suffix
   return { number: num, prefix: match[1], suffix: match[3] }
 }
 
-export function WhyChooseSection({ usps, stats }: WhyChooseSectionProps) {
+export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionProps) {
   const t = useTranslations("home")
-  const brandName = useBrandName()
   const locale = useLocale()
   const pathname = usePathname()
 
