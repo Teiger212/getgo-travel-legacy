@@ -36,9 +36,11 @@ export function InquirySidebar({
     <FadeIn direction="up" delay={0.2} className={cn("lg:col-span-1", className)}>
       <Card className="sticky top-20">
         <CardHeader>
-          <CardTitle>
-            <PriceDisplay price={price} size="md" prefix={pricePrefix} suffix={priceNote} />
-          </CardTitle>
+          {price > 0 ? (
+            <CardTitle>
+              <PriceDisplay price={price} size="md" prefix={pricePrefix} suffix={priceNote} />
+            </CardTitle>
+          ) : null}
           {description && <CardDescription>{description}</CardDescription>}
         </CardHeader>
         <CardContent className="space-y-4">

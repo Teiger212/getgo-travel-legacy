@@ -131,13 +131,15 @@ export function ProductCard({
           ) : (
             <p className="line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
           )}
-          <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
-            <div>
-              <span className="text-xs text-muted-foreground">{fromLabel} </span>
-              <span className="text-xl font-bold text-foreground">${item.price}</span>
-              <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
+          {item.price > 0 && (
+            <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
+              <div>
+                <span className="text-xs text-muted-foreground">{fromLabel} </span>
+                <span className="text-xl font-bold text-foreground">${item.price}</span>
+                <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
+              </div>
             </div>
-          </div>
+          )}
           {item.bestFor && item.bestFor.length > 0 && bestForLabels && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {item.bestFor.slice(0, 3).map((tag) => (
