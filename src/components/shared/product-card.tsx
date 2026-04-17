@@ -131,15 +131,19 @@ export function ProductCard({
           ) : (
             <p className="line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
           )}
-          {item.price > 0 && (
-            <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
+          <div className="mt-auto flex items-center justify-between border-t border-border/50 pt-4">
+            {item.price > 0 ? (
               <div>
                 <span className="text-xs text-muted-foreground">{fromLabel} </span>
                 <span className="text-xl font-bold text-foreground">${item.price}</span>
                 <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
               </div>
-            </div>
-          )}
+            ) : (
+              <span className="text-sm font-semibold text-emerald-bay group-hover:underline">
+                Inquire for pricing →
+              </span>
+            )}
+          </div>
           {item.bestFor && item.bestFor.length > 0 && bestForLabels && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {item.bestFor.slice(0, 3).map((tag) => (
