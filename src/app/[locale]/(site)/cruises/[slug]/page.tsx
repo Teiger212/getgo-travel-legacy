@@ -295,27 +295,29 @@ export default async function CruiseDetailPage({
           </div>
 
           {/* Inquiry Sidebar */}
-          <InquirySidebar
-            price={cruise.price ?? 0}
-            pricePrefix={tc("from")}
-            priceNote={tc("perGuest")}
-            ctaLabel={t("inquireNow")}
-            ctaHref={`/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`}
-            inquiryType="cruise"
-            product={cruise.name}
-            footnote={t("noPaymentRequired")}
-            showDatePicker
-            showGuestPicker
-            datePickerLabels={{
-              checkInDate: tb("checkInDate"),
-              selectDate: tb("selectDate"),
-            }}
-            guestPickerLabels={{
-              guests: tb("guests"),
-              decrease: tb("decreaseGuests"),
-              increase: tb("increaseGuests"),
-            }}
-          />
+          <Suspense fallback={null}>
+            <InquirySidebar
+              price={cruise.price ?? 0}
+              pricePrefix={tc("from")}
+              priceNote={tc("perGuest")}
+              ctaLabel={t("inquireNow")}
+              ctaHref={`/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`}
+              inquiryType="cruise"
+              product={cruise.name}
+              footnote={t("noPaymentRequired")}
+              showDatePicker
+              showGuestPicker
+              datePickerLabels={{
+                checkInDate: tb("checkInDate"),
+                selectDate: tb("selectDate"),
+              }}
+              guestPickerLabels={{
+                guests: tb("guests"),
+                decrease: tb("decreaseGuests"),
+                increase: tb("increaseGuests"),
+              }}
+            />
+          </Suspense>
         </div>
 
         <Suspense fallback={null}>

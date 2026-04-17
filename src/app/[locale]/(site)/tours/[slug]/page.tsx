@@ -268,14 +268,16 @@ export default async function TourDetailPage({
           </div>
 
           {/* Sidebar CTA */}
-          <InquirySidebar
-            price={tour.price ?? 0}
-            pricePrefix={tc("from")}
-            priceNote={tour.priceNote || t("perPerson")}
-            ctaLabel={t("inquireNow")}
-            ctaHref="/contact"
-            footnote={t("noPaymentRequired")}
-          />
+          <Suspense fallback={null}>
+            <InquirySidebar
+              price={tour.price ?? 0}
+              pricePrefix={tc("from")}
+              priceNote={tour.priceNote || t("perPerson")}
+              ctaLabel={t("inquireNow")}
+              ctaHref="/contact"
+              footnote={t("noPaymentRequired")}
+            />
+          </Suspense>
         </div>
 
         <Suspense fallback={null}>
