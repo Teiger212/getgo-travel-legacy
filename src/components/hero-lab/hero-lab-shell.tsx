@@ -49,7 +49,7 @@ export function HeroLabShell({ scenes, overlay }: HeroLabShellProps) {
   }, [handleKeyDown])
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden">
+    <div className="-mt-16 relative h-dvh w-full overflow-hidden">
       {/* Active scene (canvas) */}
       {scenes[active]}
 

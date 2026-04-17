@@ -165,13 +165,13 @@ function Lanterns() {
 
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, LANTERN_COUNT]}>
-      <octahedronGeometry args={[1, 0]} />
+      <sphereGeometry args={[1, 12, 8]} />
       <meshStandardMaterial
         color="#D97706"
         emissive="#D97706"
         emissiveIntensity={palette.lanternGlow}
         transparent
-        opacity={0.9}
+        opacity={0.92}
         toneMapped={false}
       />
     </instancedMesh>
@@ -267,29 +267,19 @@ function Water() {
   )
 }
 
-/** Hoi An building silhouettes in background */
+/** Hoi An silhouettes — DALL-E 3 panorama texture */
 function Silhouettes() {
-  const buildings = useMemo(() => {
-    const result: { x: number; w: number; h: number }[] = []
-    let x = -12
-    while (x < 12) {
-      const w = 0.4 + Math.random() * 1.2
-      const h = 0.8 + Math.random() * 2.0
-      result.push({ x, w, h })
-      x += w + 0.1 + Math.random() * 0.3
-    }
-    return result
+  const texture = useMemo(() => {
+    const tex = new THREE.TextureLoader().load("/images/hero-lab/hoi-an-silhouettes.webp")
+    tex.colorSpace = THREE.SRGBColorSpace
+    return tex
   }, [])
 
   return (
-    <group position={[0, 0, -10]}>
-      {buildings.map((b, i) => (
-        <mesh key={i} position={[b.x, b.h / 2 - 0.5, 0]}>
-          <boxGeometry args={[b.w, b.h, 0.1]} />
-          <meshBasicMaterial color="#0a0a14" />
-        </mesh>
-      ))}
-    </group>
+    <mesh position={[0, 1.5, -12]}>
+      <planeGeometry args={[28, 14]} />
+      <meshBasicMaterial map={texture} transparent opacity={0.85} depthWrite={false} />
+    </mesh>
   )
 }
 
