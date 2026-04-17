@@ -18,7 +18,7 @@ import dotenv from "dotenv"
 
 dotenv.config({ path: ".env.local" })
 
-import { mkdirSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { GoogleGenAI } from "@google/genai"
 import {
@@ -137,17 +137,68 @@ const TARGET_FIELDS: Array<{
   },
 ]
 
-// --- L2: LLM confirmation ---
+// --- L2: LLM confirmation (prompt loaded from scripts/prompts/semantic-field-audit.md) ---
+
+const PROMPT_PATH = resolve(__dirname, "prompts/semantic-field-audit.md")
+
+function loadPromptTemplate(): string {
+  return readFileSync(PROMPT_PATH, "utf-8")
+}
+
+/** Extract the field-specific guidance section from the prompt template */
+function getFieldGuidance(template: string, fieldKey: string): string {
+  // fieldKey is like "cruise.includes" — extract the field name
+  const fieldName = fieldKey.split(".").pop() ?? fieldKey
+  // Match ### fieldName\n...content...\n\n### (or end)
+  const re = new RegExp(`### ${fieldName}\\n([\\s\\S]*?)(?=\\n### |$)`)
+  const match = template.match(re)
+  return match?.[1]?.trim() ?? ""
+}
+
+function buildLlmPrompt(
+  template: string,
+  fieldKey: string,
+  productType: "cruise" | "tour",
+  productName: string,
+  validExamples: string[],
+  items: Array<{ fieldPath: string; value: string }>,
+): string {
+  const fieldName = fieldKey.split(".").pop() ?? fieldKey
+  const guidance = getFieldGuidance(template, fieldName)
+  const examplesStr = validExamples.map((e) => `- ${e}`).join("\n")
+  const itemsStr = items.map((item, i) => `${i + 1}. [${item.fieldPath}] "${item.value}"`).join("\n")
+
+  // Extract the system + task sections, fill in template vars
+  // We use the full template as the prompt, replacing placeholders
+  let prompt = template
+    // Strip the YAML-like header
+    .replace(/^#.*\n\nVersion:.*\nModel:.*\nTemperature:.*\nThinking:.*\n/m, "")
+    // Strip the field-specific guidance reference section at the bottom
+    .replace(/\n---\n\n## Field-specific guidance[\s\S]*$/, "")
+
+  prompt = prompt
+    .replace(/\{\{fieldName\}\}/g, fieldName)
+    .replace(/\{\{productType\}\}/g, productType)
+    .replace(/\{\{productName\}\}/g, productName)
+    .replace(/\{\{fieldGuidance\}\}/g, guidance)
+    .replace(/\{\{validExamples\}\}/g, examplesStr)
+    .replace(/\{\{itemList\}\}/g, itemsStr)
+
+  return prompt
+}
 
 async function llmConfirmBatch(
   ai: GoogleGenAI,
   items: Array<{ fieldPath: string; value: string; fieldKey: string }>,
   bank: ReferenceBank,
   docType: "cruise" | "tour",
-): Promise<Map<string, { belongs: boolean; reason: string }>> {
-  const results = new Map<string, { belongs: boolean; reason: string }>()
+  docName: string,
+): Promise<Map<string, { belongs: boolean; reason: string; confidence: number }>> {
+  const results = new Map<string, { belongs: boolean; reason: string; confidence: number }>()
 
   if (items.length === 0) return results
+
+  const template = loadPromptTemplate()
 
   // Group by field key to provide relevant examples
   const groups = new Map<string, typeof items>()
@@ -158,24 +209,7 @@ async function llmConfirmBatch(
 
   for (const [fieldKey, fieldItems] of groups) {
     const examples = bank.fields[fieldKey]?.validExamples?.slice(0, 15) ?? []
-    const examplesStr = examples.length > 0
-      ? `Valid examples for this field:\n${examples.map((e) => `  - ${e}`).join("\n")}`
-      : ""
-
-    const itemsList = fieldItems
-      .map((item, i) => `${i + 1}. [${item.fieldPath}] "${item.value}"`)
-      .join("\n")
-
-    const prompt = `You are auditing content for a Vietnam travel website CMS.
-
-For each item, determine if it belongs in the "${fieldKey}" field of a ${docType} product.
-${examplesStr}
-
-Items to evaluate:
-${itemsList}
-
-Return ONLY valid JSON array:
-[{"index": 1, "belongs": true/false, "reason": "brief explanation"}]`
+    const prompt = buildLlmPrompt(template, fieldKey, docType, docName, examples, fieldItems)
 
     try {
       const response = await ai.models.generateContent({
@@ -189,12 +223,21 @@ Return ONLY valid JSON array:
       })
 
       const text = (response.text || "").trim().replace(/^```json?\n?/i, "").replace(/\n?```$/i, "")
-      const parsed = JSON.parse(text) as Array<{ index: number; belongs: boolean; reason: string }>
+      const parsed = JSON.parse(text) as Array<{
+        index: number
+        valid: boolean
+        reason: string
+        confidence: number
+      }>
 
       for (const result of parsed) {
         const item = fieldItems[result.index - 1]
         if (item) {
-          results.set(item.fieldPath, { belongs: result.belongs, reason: result.reason })
+          results.set(item.fieldPath, {
+            belongs: result.valid,
+            reason: result.reason,
+            confidence: result.confidence ?? 0.5,
+          })
         }
       }
     } catch {
@@ -326,20 +369,50 @@ async function main() {
     const { doc, type } = toAudit[i]
     const { findings, totalItems } = auditDoc(doc, type, bank)
 
-    // L2: LLM confirmation for borderline L1.5 items
+    // L2: LLM semantic review
+    // Sends items that passed L1+L1.5 to LLM for semantic classification,
+    // plus confirms/rejects L1.5 borderline flags.
     let l2Flags = 0
     if (ai && bank) {
-      const l15Borderline = findings
-        .filter((f) => f.layer === "L1.5" && f.score !== undefined && f.score >= 0.05 && f.score < 0.30)
-        .map((f) => ({
-          fieldPath: f.field,
-          value: f.current,
-          fieldKey: `${type}.${f.field.replace(/\[\d+\].*/, "")}`,
-        }))
+      // Collect all flagged field paths so we can find survivors
+      const flaggedPaths = new Set(findings.map((f) => f.field))
 
-      if (l15Borderline.length > 0) {
-        const llmResults = await llmConfirmBatch(ai, l15Borderline, bank, type)
-        // Remove L1.5 findings that LLM says belong
+      // Build list of items to send to LLM:
+      // 1. L1.5 borderline items (for confirmation)
+      // 2. Unflagged items (for discovery — catches "Where You'll Stay" etc.)
+      const llmCandidates: Array<{ fieldPath: string; value: string; fieldKey: string }> = []
+
+      // Add L1.5 borderline
+      for (const f of findings) {
+        if (f.layer === "L1.5" && f.score !== undefined && f.score >= 0.05 && f.score < 0.30) {
+          llmCandidates.push({
+            fieldPath: f.field,
+            value: f.current,
+            fieldKey: `${type}.${f.field.replace(/\[\d+\].*/, "")}`,
+          })
+        }
+      }
+
+      // Add survivors (items not flagged by L1 or L1.5)
+      for (const target of TARGET_FIELDS) {
+        if (fieldFilter && target.key !== fieldFilter) continue
+        const items = target.extract(doc, type)
+        for (const { value, fieldPath } of items) {
+          if (!value || value.trim().length === 0) continue
+          if (flaggedPaths.has(fieldPath)) continue // Already flagged
+          llmCandidates.push({
+            fieldPath,
+            value,
+            fieldKey: `${type}.${target.key}`,
+          })
+        }
+      }
+
+      if (llmCandidates.length > 0) {
+        const docName = doc.name || doc.parentName || ""
+        const llmResults = await llmConfirmBatch(ai, llmCandidates, bank, type, docName)
+
+        // Process L1.5 findings — remove if LLM says valid
         for (let j = findings.length - 1; j >= 0; j--) {
           const f = findings[j]
           if (f.layer === "L1.5") {
@@ -349,6 +422,25 @@ async function main() {
             } else if (llmResult && !llmResult.belongs) {
               findings[j].layer = "L2"
               findings[j].issue += ` (LLM: ${llmResult.reason})`
+              l2Flags++
+            }
+          }
+        }
+
+        // Process survivors — add findings for items LLM flagged as invalid
+        for (const [fieldPath, result] of llmResults) {
+          if (flaggedPaths.has(fieldPath)) continue // Already handled above
+          if (!result.belongs && result.confidence >= 0.7) {
+            const candidate = llmCandidates.find((c) => c.fieldPath === fieldPath)
+            if (candidate) {
+              findings.push({
+                field: fieldPath,
+                severity: result.confidence >= 0.9 ? "P0" : "P1",
+                issue: `LLM: ${result.reason}`,
+                current: candidate.value,
+                suggested: "__REMOVE__",
+                layer: "L2",
+              })
               l2Flags++
             }
           }
