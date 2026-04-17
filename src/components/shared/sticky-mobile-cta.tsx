@@ -152,14 +152,14 @@ export function StickyMobileCTA({
             {ctaLabel}
           </Button>
         </SheetTrigger>
-        <SheetContent side="bottom" className="rounded-t-2xl">
-          <SheetHeader>
+        <SheetContent side="bottom" className="rounded-t-2xl px-4 pb-4">
+          <SheetHeader className="px-0">
             <SheetTitle>{ctaLabel}</SheetTitle>
             <SheetDescription className="sr-only">
               Select your travel dates and group size
             </SheetDescription>
           </SheetHeader>
-          <div className="space-y-5 py-4">
+          <div className="space-y-5 py-2">
             {/* Date Picker */}
             <div className="space-y-1.5">
               <p className="text-sm font-medium text-muted-foreground">
@@ -186,10 +186,10 @@ export function StickyMobileCTA({
               />
             </div>
 
-            {/* Guest Counter */}
-            <div className="space-y-1.5">
+            {/* Guest Counter — label + controls on same row */}
+            <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-muted-foreground">{pickerLabels.guests}</p>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
                 <Button
                   variant="outline"
                   size="icon"
@@ -200,7 +200,7 @@ export function StickyMobileCTA({
                 >
                   <Minus className="size-4" />
                 </Button>
-                <span className="min-w-8 text-center text-lg font-semibold" aria-live="polite">
+                <span className="min-w-6 text-center text-lg font-semibold" aria-live="polite">
                   {guests}
                 </span>
                 <Button
