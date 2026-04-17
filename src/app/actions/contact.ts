@@ -1,8 +1,10 @@
 "use server"
 
 import { verifyEmail } from "@emailcheck/email-validator-js"
+import { headers } from "next/headers"
 import { Resend } from "resend"
 import { buildInquiryEmail, getInquiryRecipients, isSpamSubmission } from "@/lib/contact-inquiry"
+import { checkRateLimit } from "@/lib/rate-limit"
 import { contactSchema } from "@/lib/schemas/contact"
 import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
 
@@ -18,7 +20,7 @@ export type ContactSubmissionResult =
     }
   | {
       success: false
-      error: "Invalid form data" | "delivery_failed" | "invalid_email"
+      error: "Invalid form data" | "delivery_failed" | "invalid_email" | "rate_limited"
     }
 
 function sleep(ms: number) {
@@ -71,6 +73,14 @@ export async function sendContactEmail(data: unknown) {
   const parsed = contactSchema.safeParse(data)
   if (!parsed.success) {
     return { success: false as const, error: "Invalid form data" } satisfies ContactSubmissionResult
+  }
+
+  // Rate limit: 3 submissions per IP per hour
+  const h = await headers()
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
+  const { allowed } = checkRateLimit(`contact:${ip}`, { limit: 3, windowMs: 60 * 60 * 1000 })
+  if (!allowed) {
+    return { success: false as const, error: "rate_limited" } satisfies ContactSubmissionResult
   }
 
   if (isSpamSubmission(parsed.data)) {

@@ -1,10 +1,12 @@
 "use server"
 
 import { verifyEmail } from "@emailcheck/email-validator-js"
+import { headers as getHeaders } from "next/headers"
 import { groq } from "next-sanity"
 import { Resend } from "resend"
 import { BASE_URL } from "@/lib/constants"
 import { isSpamSubmission } from "@/lib/contact-inquiry"
+import { checkRateLimit } from "@/lib/rate-limit"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
 import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
 import {
@@ -96,7 +98,15 @@ export async function sendShortlistEmailAction(
   }
   const input = parsed.data
 
-  // 2. Honeypot + timing spam check (reuses contact form's rules)
+  // 2. Rate limit: 3 submissions per IP per hour
+  const h = await getHeaders()
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
+  const { allowed } = checkRateLimit(`shortlist:${ip}`, { limit: 3, windowMs: 60 * 60 * 1000 })
+  if (!allowed) {
+    return { success: false, error: "rate_limited", code: "persistent" }
+  }
+
+  // 3. Honeypot + timing spam check (reuses contact form's rules)
   if (isSpamSubmission({ website: input.website, submittedAt: input.submittedAt })) {
     return { success: true, delivered: false, ignoredAsSpam: true }
   }

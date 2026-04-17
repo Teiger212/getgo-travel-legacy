@@ -191,6 +191,8 @@ export function ContactForm() {
         }
       } else if (result.error === "invalid_email") {
         setError("email", { message: t("invalidEmailDomain") })
+      } else if (result.error === "rate_limited") {
+        setSubmitError(true)
       } else {
         setSubmitError(true)
       }
