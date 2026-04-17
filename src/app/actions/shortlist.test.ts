@@ -62,7 +62,12 @@ vi.mock("@/lib/shortlist/email-skip-check", () => ({
   cancelNurtureByEmail: mocks.cancelNurtureByEmail,
 }))
 
+vi.mock("next/headers", () => ({
+  headers: vi.fn(async () => new Headers({ "x-forwarded-for": "127.0.0.1" })),
+}))
+
 import { sendShortlistEmailAction } from "@/app/actions/shortlist"
+import { resetRateLimitStore } from "@/lib/rate-limit"
 import type { ShortlistEmailInput } from "@/lib/schemas/shortlist"
 
 const HYDRATED_ITEMS = [
@@ -142,6 +147,7 @@ function configureHappyPath() {
 describe("sendShortlistEmailAction", () => {
   beforeEach(() => {
     process.env.RESEND_API_KEY = "test-resend-key"
+    resetRateLimitStore()
 
     mocks.isSpamSubmission.mockReset()
     mocks.verifyEmail.mockReset()

@@ -29,12 +29,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  const brand = await getBrand()
   return buildPageMetadata({
     path: "/about",
     locale,
     titleKey: "aboutTitle",
     descriptionKey: "aboutDescription",
     ogImagePath: "/images/og-about.jpg",
+    brandName: brand.name,
   })
 }
 
@@ -66,7 +68,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <ContentPageLayout
       title={t("heroTitle")}
-      description={t("heroDescription")}
+      description={t("heroDescription", { brandName: brand.name })}
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
       locale={locale}
     >
@@ -98,7 +100,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
                   <p>{t("storyParagraph1")}</p>
                   <p>{t("storyParagraph2")}</p>
-                  <p>{t("storyParagraph3")}</p>
+                  <p>{t("storyParagraph3", { brandName: brand.name })}</p>
                 </div>
               </FadeIn>
               <FadeIn
@@ -133,7 +135,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </section>
 
         {/* Why Choose Us */}
-        <WhyChooseSection usps={usps ?? []} stats={stats} />
+        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={brand.name} />
 
         {/* Team */}
         {team && (

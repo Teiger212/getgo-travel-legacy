@@ -48,6 +48,14 @@ export function ContactForm() {
   const [submittedAt] = useState(() => Date.now())
   const hasTrackedView = useRef(false)
   const hasTrackedStart = useRef(false)
+  // Scroll to form card when arriving from a product CTA — skip the hero/channels block.
+  useEffect(() => {
+    if (!product) return
+    const card = document.getElementById("contact-form-card")
+    if (!card) return
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
+  }, [product])
 
   // Build pre-filled message from booking params
   const bookingDetails = [
@@ -191,6 +199,8 @@ export function ContactForm() {
         }
       } else if (result.error === "invalid_email") {
         setError("email", { message: t("invalidEmailDomain") })
+      } else if (result.error === "rate_limited") {
+        setSubmitError(true)
       } else {
         setSubmitError(true)
       }

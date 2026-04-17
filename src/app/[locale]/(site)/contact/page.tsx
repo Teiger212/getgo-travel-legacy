@@ -211,7 +211,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-14">
           {/* Contact Form */}
           <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
-            <Card>
+            <Card id="contact-form-card" className="scroll-mt-24">
               <CardHeader>
                 <CardTitle>{t("sendUsAMessage")}</CardTitle>
                 <CardDescription>{t("sendUsAMessageDescription")}</CardDescription>
