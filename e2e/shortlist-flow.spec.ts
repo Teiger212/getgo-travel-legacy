@@ -52,10 +52,10 @@ async function openDrawerViaBadge(page: Page) {
 }
 
 async function clickSaveAndWaitForHydration(card: Locator) {
-  // Wait for useShortlist hydration — aria-pressed only renders after the hook initializes.
+  // Wait for useShortlist hydration — data-hydrated only appears after the hook's useEffect runs.
   // networkidle alone is not reliable on slow CI cold starts.
   const saveBtn = card.getByRole("button", { name: /save .* to your shortlist/i })
-  await expect(saveBtn).toHaveAttribute("aria-pressed", "false", { timeout: 10_000 })
+  await expect(saveBtn).toHaveAttribute("data-hydrated", "true", { timeout: 10_000 })
   await saveBtn.click()
   // Wait for the aria-label to flip — proves useShortlist committed the write.
   await expect(card.getByRole("button", { name: /remove .* from your shortlist/i })).toBeVisible({
