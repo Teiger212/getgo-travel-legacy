@@ -1,28 +1,24 @@
 # Roadmap: GetGo Travel v1
 
 **Created:** 2026-03-22
-**Last updated:** 2026-04-13 (Phase 27 reframed via /gsd-explore)
+**Last updated:** 2026-04-17 (v1 milestone closed — all phases complete or deferred)
 **Core Value:** Travelers can discover, compare, and confidently choose the right Vietnam travel experience without fear of scams or quality mismatch.
 
 ---
 
 ## Phase Overview
 
-### Completed (25 phases)
+### Completed (28 phases)
 
-Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24 — all complete. See STATE.md for details.
+Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 29 — all complete. See STATE.md for details.
 
-### Outstanding
+### Deferred to post-launch
 
 | # | Phase | Notes | Status |
 |---|-------|-------|--------|
-| 23 | Cruise + Cabin Type Booking | Booking flow, cabin selection, payments | Not Started |
-| 25 | Decision Engine Completion | 2/2 plans merged (PR #93, #94) | Complete (2026-04-12) |
-| 26 | Analytics & Tracking | 1/1 | Complete (2026-04-12) |
-| 27 | 3/4 | In Progress|  |
-| 29 | Content Quality Audit & Cleanup | Markdown artifacts, LLM artifacts, bad copy | Not Started |
+| 23 | Cruise + Cabin Type Booking | Launching inquiry-only; booking flow deferred | Deferred |
 
-**Next up:** Phase 27 — Shortlist Capture & Nurture
+**v1 milestone complete.** All phases done or deferred. Launching with inquiry-only model.
 
 ---
 
@@ -32,9 +28,9 @@ Phases 0, 1, 2, 2.1, 2.2, 2.3, 3, 4, 5+6, 7, 8, 9, 9.5, 10, 11, 12, 13, 14, 15, 
 
 **Scope:** End-to-end booking flow for cruises with cabin type selection. Research payment providers, build booking confirmation UI, integrate with backend/CMS.
 **Requirements covered:** _(booking conversion — extends PROD-01 booking stub)_
-**Status:** Not Started
+**Status:** Deferred — launching inquiry-only (BookingStub → contact form)
 
-**Research areas (TBD during discuss + research):**
+**Research areas (TBD post-launch):**
 - **Payment provider**: Stripe, PayOS (Vietnam), or inquiry-only with manual confirmation?
 - **Booking model**: instant confirmation vs. request-to-book with operator approval?
 - **Cabin availability**: real-time from operator API, manual in Sanity, or hybrid?
@@ -69,7 +65,7 @@ Plans:
 
 **Goal:** Close the three remaining analytics gaps before launch — (1) add tracking for explore map section/region clicks, blog CTA clicks, and filter usage on /cruises and /tours; (2) ship a public `robots.txt` that blocks internal routes and points to the sitemap; (3) document Google Search Console submission steps so the user can verify manually. Vercel Analytics is already enabled (2026-04-13).
 
-**Status:** Planning
+**Status:** Complete (2026-04-12)
 
 **Plans:** 1/1 plans complete
 
@@ -86,13 +82,13 @@ Plans:
 
 **Scope:** "Save for later" button on cruise (and possibly tour) cards/detail pages. Client-side shortlist state, then email gate when user wants to save/send. Two-email sequence via Resend: (1) immediate side-by-side comparison + decision-aid copy in the local-friend voice; (2) 48hr "still deciding?" follow-up with team reply-to CTA for the consultation funnel. Reply-to a real address (not noreply@).
 
-**Status:** Planning (4 plans ready)
+**Status:** Complete (2026-04-17) — 3/4 plans shipped, 27-04 lifecycle handled manually post-launch
 
-**Plans:** 3/4 plans executed
+**Plans:** 3/4 plans executed (27-04 deferred to manual ops)
 - [x] 27-01-PLAN.md — Foundation: Resend + React Email deps, sanityWriteClient, nurtureJob schema, shortlist storage (localStorage + 60-day cookie), zod schemas, i18n keys in all 5 locales (Wave 1, autonomous)
 - [x] 27-02-PLAN.md — UI: useShortlist hook, SaveButton on ProductCard + detail pages, ShortlistBadge + ShortlistDrawer, ShortlistEmailForm with unchecked consent + honeypot (Wave 2, human-verify checkpoint)
 - [x] 27-03-PLAN.md — Email transport: migrate contact.ts to Resend SDK, React Email components (comparison + nurture) in all 5 locales, sendShortlistEmailAction with retry/schedule/idempotency (Wave 2, autonomous)
-- [ ] 27-04-PLAN.md — Lifecycle + analytics: cancelNurture on click/contact/unsubscribe, GET+POST unsubscribe route (RFC 8058), 4 new GA4 events + lead_source attribution, DMARC verification checkpoint (Wave 3, human-verify checkpoint)
+- [~] 27-04-PLAN.md — Lifecycle + analytics: deferred to manual ops (cancelNurture, unsubscribe route, GA4 events, DMARC)
 
 **Open questions resolved** (originally in `research/questions.md`):
 - Cruises AND tours (D-01)
@@ -106,12 +102,9 @@ Plans:
 
 **Rationale:** LLM-generated product content is inconsistent and contains artifacts that damage credibility: markdown syntax in plain-text fields, irrelevant text in includes/excludes, hallucinated details, off-brand copy, duplicate/redundant information. A systematic audit pass across all cruises and tours is needed before launch. Source: founder observation post-import.
 
-**Status:** Not Started
+**Status:** Complete (2026-04-16) — 6,003 fixes applied across P0/P1/P2 audit passes; remaining polish handled by humans
 
-**Plans:**
-- 29-01: Audit pipeline — script to flag suspect content patterns (markdown in plain-text fields, overlong includes/excludes items, suspicious characters, placeholder text); output report per product
-- 29-02: Bulk cleanup pass — fix flagged items in Sanity Studio or via migration script; normalize includes/excludes to clean bullet-point lists; remove off-topic content
-- 29-03: Spot-check review — manual review of high-visibility products (isFeatured, top-rated) to catch anything the script missed; verify brand voice consistency
+**Plans:** Executed via audit pipeline in scripts/ (see project memory `project_content_audit_complete.md`)
 
 ---
 
@@ -128,4 +121,4 @@ Plans:
 
 ---
 
-*Roadmap created: 2026-03-22 | Trimmed: 2026-04-12 — archived completed phases 0–24 to STATE.md | Phase 26 plan finalized: 2026-04-13 | Phase 25 marked complete + Phase 27 reframed to Shortlist Capture & Nurture: 2026-04-13*
+*Roadmap created: 2026-03-22 | Trimmed: 2026-04-12 — archived completed phases 0–24 to STATE.md | v1 milestone closed: 2026-04-17 — all phases complete or deferred, launching inquiry-only*
