@@ -1,8 +1,11 @@
 /**
  * Phase 29 — Apply audit findings back to Sanity
  *
- * Reads `scripts/output/openai-audit-*.json` and applies the suggested
- * substring replacements to live cruiseTranslation / tourTranslation docs.
+ * Reads audit JSON (openai-audit or semantic-fixes) and applies the suggested
+ * substring replacements or removals to live cruiseTranslation / tourTranslation docs.
+ *
+ * Supports `__REMOVE__` sentinel in `suggested` field — removes array elements
+ * by rebuilding the array without flagged indices (avoids index-shifting).
  *
  * Safety:
  *   - Dry-run by default; --confirm to write
@@ -354,7 +357,94 @@ async function main() {
     // Shadow doc lets multiple findings on the same field stack
     const shadow: SanityDoc = JSON.parse(JSON.stringify(doc))
 
-    for (const finding of filtered) {
+    // --- Handle __REMOVE__ findings first (array element removals) ---
+    const removals = filtered.filter((f) => f.suggested === "__REMOVE__")
+    const replacements = filtered.filter((f) => f.suggested !== "__REMOVE__")
+
+    if (removals.length > 0) {
+      // Group removals by top-level array field
+      const removalsByField = new Map<string, { indices: Set<number>; findings: Finding[] }>()
+      for (const finding of removals) {
+        const r = resolveField(shadow, finding.field)
+        if (r.setter.kind === "stringArrayElement") {
+          const key = r.setter.field
+          if (!removalsByField.has(key)) removalsByField.set(key, { indices: new Set(), findings: [] })
+          const group = removalsByField.get(key)!
+          // Verify the item still matches before marking for removal
+          const arr = shadow[key]
+          if (Array.isArray(arr) && arr[r.setter.index] === finding.current) {
+            group.indices.add(r.setter.index)
+            group.findings.push(finding)
+          } else {
+            outcome.skipped_substring_not_found += 1
+            outcome.details.push({
+              field: finding.field,
+              status: "skipped",
+              reason: "current_value_not_matching",
+            })
+          }
+        } else if (r.setter.kind === "stringInKeyedObjectStringArray") {
+          // For nested arrays (e.g., cabinTypes[0].amenities[2]), use keyed unset
+          const nestedSetter = r.setter
+          const obj = walkSelector(shadow, nestedSetter.selector)
+          if (obj && typeof obj === "object") {
+            const arr = (obj as SanityDoc)[nestedSetter.field]
+            if (Array.isArray(arr) && arr[nestedSetter.index] === finding.current) {
+              const filteredArr = arr.filter((_: unknown, idx: number) => idx !== nestedSetter.index)
+              ;(obj as SanityDoc)[nestedSetter.field] = filteredArr
+              tx.patch(result.doc_id, (p) =>
+                p.set({ [`${nestedSetter.selector}.${nestedSetter.field}`]: filteredArr }),
+              )
+              outcome.applied += 1
+              outcome.details.push({
+                field: finding.field,
+                status: "applied",
+                before: finding.current.slice(0, 200),
+                after: "(removed)",
+              })
+            } else {
+              outcome.skipped_substring_not_found += 1
+              outcome.details.push({
+                field: finding.field,
+                status: "skipped",
+                reason: "current_value_not_matching",
+              })
+            }
+          }
+        } else if (r.setter.kind === "skip") {
+          outcome.skipped_unsupported += 1
+          outcome.details.push({ field: finding.field, status: "skipped", reason: r.setter.reason })
+        } else {
+          outcome.skipped_unsupported += 1
+          outcome.details.push({
+            field: finding.field,
+            status: "skipped",
+            reason: `remove_not_supported_for_${r.setter.kind}`,
+          })
+        }
+      }
+
+      // Apply batched removals per top-level array field
+      for (const [fieldName, { indices, findings: fieldFindings }] of removalsByField) {
+        const arr = shadow[fieldName]
+        if (!Array.isArray(arr)) continue
+        const filteredArr = arr.filter((_: unknown, idx: number) => !indices.has(idx))
+        shadow[fieldName] = filteredArr
+        tx.patch(result.doc_id, (p) => p.set({ [fieldName]: filteredArr }))
+        outcome.applied += indices.size
+        for (const f of fieldFindings) {
+          outcome.details.push({
+            field: f.field,
+            status: "applied",
+            before: f.current.slice(0, 200),
+            after: "(removed)",
+          })
+        }
+      }
+    }
+
+    // --- Handle substring replacements ---
+    for (const finding of replacements) {
       const r = resolveField(shadow, finding.field)
       if (r.setter.kind === "skip") {
         outcome.skipped_unsupported += 1
