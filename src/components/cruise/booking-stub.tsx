@@ -1,3 +1,7 @@
+// Phase 23: Booking flow component — preserved for future use when direct booking launches.
+// Uncomment and restore the import in cruises/[slug]/page.tsx when ready.
+
+/*
 "use client"
 
 import { format } from "date-fns"
@@ -137,7 +141,6 @@ export function BookingStub({
         />
       </CardHeader>
       <CardContent className="space-y-5">
-        {/* Date Picker */}
         <div className="space-y-1.5">
           <p className="text-sm font-medium text-muted-foreground">{labels.checkInDate}</p>
           <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
@@ -164,7 +167,6 @@ export function BookingStub({
           </Popover>
         </div>
 
-        {/* Guest Counter */}
         <div className="space-y-1.5">
           <p className="text-sm font-medium text-muted-foreground">{labels.guests}</p>
           <div className="flex items-center justify-between">
@@ -198,7 +200,6 @@ export function BookingStub({
           </div>
         </div>
 
-        {/* Cabin Selector */}
         {cabinTypes.length > 0 && (
           <fieldset className="space-y-1.5">
             <legend className="text-sm font-medium text-muted-foreground">
@@ -243,7 +244,6 @@ export function BookingStub({
           </fieldset>
         )}
 
-        {/* CTA Button */}
         <div>
           <Button className="h-12 w-full" size="lg" onClick={handleBookNow}>
             {labels.bookNow}
@@ -254,3 +254,4 @@ export function BookingStub({
     </Card>
   )
 }
+*/

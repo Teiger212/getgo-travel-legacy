@@ -15,149 +15,151 @@ async function navigateToCruiseDetail(page: Page): Promise<boolean> {
   return true
 }
 
-test.describe("BookingStub Interactions", () => {
-  let pageErrors: Error[] = []
+// Skipped: BookingStub replaced with InquirySidebar (inquiry-only launch). Restore when Phase 23 ships.
+test.describe
+  .skip("BookingStub Interactions", () => {
+    let pageErrors: Error[] = []
 
-  test.beforeEach(async ({ page }) => {
-    pageErrors = []
-    page.on("pageerror", (error) => {
-      pageErrors.push(error)
+    test.beforeEach(async ({ page }) => {
+      pageErrors = []
+      page.on("pageerror", (error) => {
+        pageErrors.push(error)
+      })
+    })
+
+    test.afterEach(async () => {
+      expect(pageErrors, "Expected no uncaught JS errors").toHaveLength(0)
+    })
+
+    test("guest counter increments and updates URL", async ({ page }) => {
+      const loaded = await navigateToCruiseDetail(page)
+      if (!loaded) {
+        return test.skip()
+      }
+
+      // BookingStub is hidden lg:block — Desktop Chrome viewport (1280x720) is ≥1024px, so visible
+      const increaseBtn = page.getByLabel(/increase guests/i)
+      const bookingVisible = await increaseBtn.isVisible().catch(() => false)
+      if (!bookingVisible) {
+        return test.skip()
+      }
+
+      // Default count is 2
+      const counter = page.locator("[aria-live='polite']")
+      await expect(counter).toHaveText("2")
+
+      // Increment to 3
+      await increaseBtn.click()
+      await expect(counter).toHaveText("3")
+      await expect(page).toHaveURL(/guests=3/)
+    })
+
+    test("guest counter decrements and updates URL", async ({ page }) => {
+      const loaded = await navigateToCruiseDetail(page)
+      if (!loaded) {
+        return test.skip()
+      }
+
+      const increaseBtn = page.getByLabel(/increase guests/i)
+      const bookingVisible = await increaseBtn.isVisible().catch(() => false)
+      if (!bookingVisible) {
+        return test.skip()
+      }
+
+      const counter = page.locator("[aria-live='polite']")
+      await expect(counter).toHaveText("2")
+
+      // Decrement to 1
+      const decreaseBtn = page.getByLabel(/decrease guests/i)
+      await decreaseBtn.click()
+      await expect(counter).toHaveText("1")
+      await expect(page).toHaveURL(/guests=1/)
+    })
+
+    test("guest counter cannot go below 1", async ({ page }) => {
+      const loaded = await navigateToCruiseDetail(page)
+      if (!loaded) {
+        return test.skip()
+      }
+
+      const increaseBtn = page.getByLabel(/increase guests/i)
+      const bookingVisible = await increaseBtn.isVisible().catch(() => false)
+      if (!bookingVisible) {
+        return test.skip()
+      }
+
+      // Decrement from 2 to 1
+      const decreaseBtn = page.getByLabel(/decrease guests/i)
+      const counter = page.locator("[aria-live='polite']")
+      await decreaseBtn.click()
+      await expect(counter).toHaveText("1")
+
+      // Decrease button should now be disabled (lower bound)
+      await expect(decreaseBtn).toBeDisabled()
+    })
+
+    test("cabin selection updates URL", async ({ page }) => {
+      const loaded = await navigateToCruiseDetail(page)
+      if (!loaded) {
+        return test.skip()
+      }
+
+      const increaseBtn = page.getByLabel(/increase guests/i)
+      const bookingVisible = await increaseBtn.isVisible().catch(() => false)
+      if (!bookingVisible) {
+        return test.skip()
+      }
+
+      const cabinGroup = page.getByRole("radiogroup")
+      const cabinsVisible = await cabinGroup.isVisible().catch(() => false)
+      if (!cabinsVisible) {
+        return test.skip()
+      }
+
+      const cabins = cabinGroup.locator("[role='radio']")
+      const cabinCount = await cabins.count()
+
+      // First cabin should be selected by default (aria-checked="true")
+      await expect(cabins.first()).toHaveAttribute("aria-checked", "true")
+
+      if (cabinCount > 1) {
+        // Click second cabin and verify URL updates
+        await cabins.nth(1).click()
+        await expect(page).toHaveURL(/cabin=/)
+        await expect(cabins.nth(1)).toHaveAttribute("aria-checked", "true")
+      }
+    })
+
+    test("Request to Book navigates to contact with encoded params", async ({ page }) => {
+      const loaded = await navigateToCruiseDetail(page)
+      if (!loaded) {
+        return test.skip()
+      }
+
+      const increaseBtn = page.getByLabel(/increase guests/i)
+      const bookingVisible = await increaseBtn.isVisible().catch(() => false)
+      if (!bookingVisible) {
+        return test.skip()
+      }
+
+      // Click the CTA button (role="button", not a link)
+      const bookBtn = page.getByRole("button", { name: /request to book/i })
+      await expect(bookBtn).toBeVisible()
+      await bookBtn.click()
+
+      // Should navigate to /contact with booking params
+      await page.waitForURL(/\/contact/)
+      const url = page.url()
+
+      expect(url).toMatch(/product=/)
+      expect(url).toMatch(/type=cruise/)
+      expect(url).toMatch(/cabin=/)
+      expect(url).toMatch(/guests=/)
+
+      // Product name should be URL-encoded (no raw spaces)
+      expect(url).not.toMatch(/product=[^&]*\s/)
     })
   })
-
-  test.afterEach(async () => {
-    expect(pageErrors, "Expected no uncaught JS errors").toHaveLength(0)
-  })
-
-  test("guest counter increments and updates URL", async ({ page }) => {
-    const loaded = await navigateToCruiseDetail(page)
-    if (!loaded) {
-      return test.skip()
-    }
-
-    // BookingStub is hidden lg:block — Desktop Chrome viewport (1280x720) is ≥1024px, so visible
-    const increaseBtn = page.getByLabel(/increase guests/i)
-    const bookingVisible = await increaseBtn.isVisible().catch(() => false)
-    if (!bookingVisible) {
-      return test.skip()
-    }
-
-    // Default count is 2
-    const counter = page.locator("[aria-live='polite']")
-    await expect(counter).toHaveText("2")
-
-    // Increment to 3
-    await increaseBtn.click()
-    await expect(counter).toHaveText("3")
-    await expect(page).toHaveURL(/guests=3/)
-  })
-
-  test("guest counter decrements and updates URL", async ({ page }) => {
-    const loaded = await navigateToCruiseDetail(page)
-    if (!loaded) {
-      return test.skip()
-    }
-
-    const increaseBtn = page.getByLabel(/increase guests/i)
-    const bookingVisible = await increaseBtn.isVisible().catch(() => false)
-    if (!bookingVisible) {
-      return test.skip()
-    }
-
-    const counter = page.locator("[aria-live='polite']")
-    await expect(counter).toHaveText("2")
-
-    // Decrement to 1
-    const decreaseBtn = page.getByLabel(/decrease guests/i)
-    await decreaseBtn.click()
-    await expect(counter).toHaveText("1")
-    await expect(page).toHaveURL(/guests=1/)
-  })
-
-  test("guest counter cannot go below 1", async ({ page }) => {
-    const loaded = await navigateToCruiseDetail(page)
-    if (!loaded) {
-      return test.skip()
-    }
-
-    const increaseBtn = page.getByLabel(/increase guests/i)
-    const bookingVisible = await increaseBtn.isVisible().catch(() => false)
-    if (!bookingVisible) {
-      return test.skip()
-    }
-
-    // Decrement from 2 to 1
-    const decreaseBtn = page.getByLabel(/decrease guests/i)
-    const counter = page.locator("[aria-live='polite']")
-    await decreaseBtn.click()
-    await expect(counter).toHaveText("1")
-
-    // Decrease button should now be disabled (lower bound)
-    await expect(decreaseBtn).toBeDisabled()
-  })
-
-  test("cabin selection updates URL", async ({ page }) => {
-    const loaded = await navigateToCruiseDetail(page)
-    if (!loaded) {
-      return test.skip()
-    }
-
-    const increaseBtn = page.getByLabel(/increase guests/i)
-    const bookingVisible = await increaseBtn.isVisible().catch(() => false)
-    if (!bookingVisible) {
-      return test.skip()
-    }
-
-    const cabinGroup = page.getByRole("radiogroup")
-    const cabinsVisible = await cabinGroup.isVisible().catch(() => false)
-    if (!cabinsVisible) {
-      return test.skip()
-    }
-
-    const cabins = cabinGroup.locator("[role='radio']")
-    const cabinCount = await cabins.count()
-
-    // First cabin should be selected by default (aria-checked="true")
-    await expect(cabins.first()).toHaveAttribute("aria-checked", "true")
-
-    if (cabinCount > 1) {
-      // Click second cabin and verify URL updates
-      await cabins.nth(1).click()
-      await expect(page).toHaveURL(/cabin=/)
-      await expect(cabins.nth(1)).toHaveAttribute("aria-checked", "true")
-    }
-  })
-
-  test("Request to Book navigates to contact with encoded params", async ({ page }) => {
-    const loaded = await navigateToCruiseDetail(page)
-    if (!loaded) {
-      return test.skip()
-    }
-
-    const increaseBtn = page.getByLabel(/increase guests/i)
-    const bookingVisible = await increaseBtn.isVisible().catch(() => false)
-    if (!bookingVisible) {
-      return test.skip()
-    }
-
-    // Click the CTA button (role="button", not a link)
-    const bookBtn = page.getByRole("button", { name: /request to book/i })
-    await expect(bookBtn).toBeVisible()
-    await bookBtn.click()
-
-    // Should navigate to /contact with booking params
-    await page.waitForURL(/\/contact/)
-    const url = page.url()
-
-    expect(url).toMatch(/product=/)
-    expect(url).toMatch(/type=cruise/)
-    expect(url).toMatch(/cabin=/)
-    expect(url).toMatch(/guests=/)
-
-    // Product name should be URL-encoded (no raw spaces)
-    expect(url).not.toMatch(/product=[^&]*\s/)
-  })
-})
 
 test.describe("Contact Form Pre-Fill from Booking", () => {
   let pageErrors: Error[] = []
@@ -189,8 +191,10 @@ test.describe("Contact Form Pre-Fill from Booking", () => {
     await expect(banner.getByText("3")).toBeVisible()
     await expect(banner.getByText("2026-05-15")).toBeVisible()
 
-    // Message textarea should contain pre-filled booking details
-    const messageValue = await page.locator("#message").inputValue()
+    // Wait for react-hook-form to hydrate default values into textarea
+    const messageField = page.locator("#message")
+    await expect(messageField).not.toHaveValue("", { timeout: 5_000 })
+    const messageValue = await messageField.inputValue()
     expect(messageValue).toContain("deluxe")
     expect(messageValue).toContain("3")
     expect(messageValue).toContain("2026-05-15")
