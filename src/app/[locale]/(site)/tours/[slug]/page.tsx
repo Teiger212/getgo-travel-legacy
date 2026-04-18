@@ -19,6 +19,7 @@ import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
 import { TourItinerary } from "@/components/tour/tour-itinerary"
 import { Badge } from "@/components/ui/badge"
+import { Separator } from "@/components/ui/separator"
 import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { formatDuration } from "@/lib/format-duration"
@@ -210,28 +211,30 @@ export default async function TourDetailPage({
           bestFor={tour.bestFor?.map((tag) => ({ key: tag, label: tc(`bestFor_${tag}`) }))}
         />
 
-        <div className="mt-6">
-          <DetailSaveCta id={tour._id} slug={tour.slug} productType="tour" name={tour.name} />
-        </div>
+        {/* Content + Sidebar Grid */}
+        <div className="mt-12 grid gap-12 lg:grid-cols-3">
+          <div className="min-w-0 lg:col-span-2">
+            <div className="mt-6">
+              <DetailSaveCta id={tour._id} slug={tour.slug} productType="tour" name={tour.name} />
+            </div>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
-          {/* Main content */}
-          <div className="space-y-12">
+            <Separator className="my-8" />
+
             {/* Description */}
-            {tour.description && (
-              <FadeIn direction="up">
-                <p className="text-lg leading-relaxed text-foreground">{tour.description}</p>
-              </FadeIn>
+            {(tour.description || tour.fullDescription) && (
+              <div className="prose max-w-none">
+                {tour.description && (
+                  <p className="text-lg leading-relaxed text-foreground">{tour.description}</p>
+                )}
+                {tour.fullDescription && (
+                  <div className="mt-4">
+                    <PortableText value={tour.fullDescription} />
+                  </div>
+                )}
+              </div>
             )}
 
-            {/* Full Description */}
-            {tour.fullDescription && (
-              <FadeIn direction="up">
-                <div className="prose prose-neutral max-w-none">
-                  <PortableText value={tour.fullDescription} />
-                </div>
-              </FadeIn>
-            )}
+            {(tour.description || tour.fullDescription) && <Separator className="my-8" />}
 
             {/* Highlights */}
             {tour.highlights && tour.highlights.length > 0 && (
@@ -250,6 +253,8 @@ export default async function TourDetailPage({
               </FadeIn>
             )}
 
+            {tour.highlights && tour.highlights.length > 0 && <Separator className="my-8" />}
+
             {/* Itinerary */}
             <TourItinerary
               itinerary={tour.itinerary ?? []}
@@ -258,40 +263,43 @@ export default async function TourDetailPage({
             />
 
             {/* Includes / Excludes */}
-            <FadeIn direction="up">
-              <InclusionsExclusions
-                includes={tour.includes ?? undefined}
-                excludes={tour.excludes ?? undefined}
-                includesLabel={t("whatsIncluded")}
-                excludesLabel={t("whatsNotIncluded")}
-              />
-            </FadeIn>
+            {tour.includes?.length || tour.excludes?.length ? (
+              <>
+                <FadeIn direction="up">
+                  <InclusionsExclusions
+                    includes={tour.includes ?? undefined}
+                    excludes={tour.excludes ?? undefined}
+                    includesLabel={t("whatsIncluded")}
+                    excludesLabel={t("whatsNotIncluded")}
+                  />
+                </FadeIn>
+                <Separator className="my-8" />
+              </>
+            ) : null}
           </div>
 
           {/* Sidebar CTA */}
-          <Suspense fallback={null}>
-            <InquirySidebar
-              price={tour.price ?? 0}
-              pricePrefix={tc("from")}
-              priceNote={tour.priceNote || t("perPerson")}
-              ctaLabel={t("inquireNow")}
-              ctaHref={`/contact?product=${encodeURIComponent(tour.name)}&type=tour`}
-              inquiryType="tour"
-              product={tour.name}
-              footnote={t("noPaymentRequired")}
-              showDatePicker
-              showGuestPicker
-              datePickerLabels={{
-                checkInDate: tb("checkInDate"),
-                selectDate: tb("selectDate"),
-              }}
-              guestPickerLabels={{
-                guests: tb("guests"),
-                decrease: tb("decreaseGuests"),
-                increase: tb("increaseGuests"),
-              }}
-            />
-          </Suspense>
+          <InquirySidebar
+            price={tour.price ?? 0}
+            pricePrefix={tc("from")}
+            priceNote={tour.priceNote || t("perPerson")}
+            ctaLabel={t("inquireNow")}
+            ctaHref={`/contact?product=${encodeURIComponent(tour.name)}&type=tour`}
+            inquiryType="tour"
+            product={tour.name}
+            footnote={t("noPaymentRequired")}
+            showDatePicker
+            showGuestPicker
+            datePickerLabels={{
+              checkInDate: tb("checkInDate"),
+              selectDate: tb("selectDate"),
+            }}
+            guestPickerLabels={{
+              guests: tb("guests"),
+              decrease: tb("decreaseGuests"),
+              increase: tb("increaseGuests"),
+            }}
+          />
         </div>
 
         <Suspense fallback={null}>
