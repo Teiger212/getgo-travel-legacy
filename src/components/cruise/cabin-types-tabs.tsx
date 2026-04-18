@@ -94,13 +94,15 @@ export function CabinTypesTabs({
                     ))}
                   </ul>
                 )}
-                <PriceDisplay
-                  price={cabin.price ?? 0}
-                  prefix={fromLabel}
-                  suffix={perGuestLabel}
-                  size="sm"
-                  className="mt-4"
-                />
+                {(cabin.price ?? 0) > 0 && (
+                  <PriceDisplay
+                    price={cabin.price ?? 0}
+                    prefix={fromLabel}
+                    suffix={perGuestLabel}
+                    size="sm"
+                    className="mt-4"
+                  />
+                )}
               </CardContent>
             </Card>
           </TabsContent>
