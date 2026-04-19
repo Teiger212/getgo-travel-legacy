@@ -25,7 +25,7 @@
     "@icons-pack/react-simple-icons": "^13.13.0",
     "@portabletext/react": "^6.0.3",
     "@react-email/components": "^0.5.0",
-    "@react-email/render": "^2.0.0",
+    "@react-email/render": "^2.0.7",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.0",
     "@react-three/postprocessing": "^3.0.4",
