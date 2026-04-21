@@ -222,7 +222,7 @@ describe("getShortlistRecipients", () => {
     const recipients = getShortlistRecipients({
       RESEND_FROM_NAME: "Test",
       RESEND_FROM_EMAIL: "test@example.com",
-      SHORTLIST_REPLY_TO: "support@example.com",
+      CONTACT_TO_EMAIL: "support@example.com",
     } as unknown as NodeJS.ProcessEnv)
     expect(recipients.from).toBe("Test <test@example.com>")
     expect(recipients.replyTo).toBe("support@example.com")
@@ -232,13 +232,6 @@ describe("getShortlistRecipients", () => {
     const recipients = getShortlistRecipients({} as NodeJS.ProcessEnv)
     expect(recipients.from).toBe("GetGo Travel <hello@send.getgotravel.com.vn>")
     expect(recipients.replyTo).toBe("hello@getgotravel.com.vn")
-  })
-
-  it("falls back to CONTACT_TO_EMAIL when SHORTLIST_REPLY_TO is not set", () => {
-    const recipients = getShortlistRecipients({
-      CONTACT_TO_EMAIL: "inquiries@example.com",
-    } as unknown as NodeJS.ProcessEnv)
-    expect(recipients.replyTo).toBe("inquiries@example.com")
   })
 })
 
