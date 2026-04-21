@@ -52,8 +52,12 @@ PLAN.md
 # Firecrawl
 .firecrawl/
 
-# Docs (local planning/research)
-docs/
+# Docs — ignore everything except the shared project docs whitelisted here.
+docs/*
+!docs/DESIGN.md
+!docs/ARCHITECTURE.md
+!docs/ops/
+!docs/ops/**
 
 # MCP config
 .mcp.json
@@ -118,8 +122,9 @@ scripts/generate-hero-variants.ts
 .vibe/
 .windsurf/
 .zencoder/
-.claude/skills/
-skills/
+.claude/skills/*
+!.claude/skills/getgo-review/
+/skills/
 skills-lock.json
 
 # Transcripts
@@ -143,3 +148,4 @@ __pycache__/
 .claude/worktrees/
 .worktrees/
 .gstack/
+reports/

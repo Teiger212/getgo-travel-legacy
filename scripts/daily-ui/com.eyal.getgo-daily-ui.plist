@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Install:
+    cp scripts/daily-ui/com.eyal.getgo-daily-ui.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.eyal.getgo-daily-ui.plist
+
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.eyal.getgo-daily-ui.plist
+    rm ~/Library/LaunchAgents/com.eyal.getgo-daily-ui.plist
+
+  Run manually once:
+    launchctl start com.eyal.getgo-daily-ui
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.eyal.getgo-daily-ui</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>/Users/eyal/Dev/getgo-travel/scripts/daily-ui/run.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/eyal/Dev/getgo-travel/reports/.launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/eyal/Dev/getgo-travel/reports/.launchd.err.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>GETGO_DAILY_TARGET</key>
+    <string>https://getgo-travel.vercel.app</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

@@ -27,7 +27,7 @@ concurrency:
 env:
   NODE_VERSION: "22"
   DOTENV_PRIVATE_KEY_PRODUCTION: ${{ secrets.DOTENV_PRIVATE_KEY_PRODUCTION }}
-  NEXT_PUBLIC_SITE_URL: "https://www.lanternroute.com"
+  NEXT_PUBLIC_SITE_URL: "https://www.getgotravel.com.vn"
 
 jobs:
   lint:
