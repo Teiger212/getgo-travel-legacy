@@ -230,8 +230,15 @@ describe("getShortlistRecipients", () => {
 
   it("falls back to brand defaults when env is empty", () => {
     const recipients = getShortlistRecipients({} as NodeJS.ProcessEnv)
-    expect(recipients.from).toBe("Lantern Route <hello@hello.lanternroute.com>")
-    expect(recipients.replyTo).toContain("lanternroute.com")
+    expect(recipients.from).toBe("GetGo Travel <hello@send.getgotravel.com.vn>")
+    expect(recipients.replyTo).toBe("hello@getgotravel.com.vn")
+  })
+
+  it("falls back to CONTACT_TO_EMAIL when SHORTLIST_REPLY_TO is not set", () => {
+    const recipients = getShortlistRecipients({
+      CONTACT_TO_EMAIL: "inquiries@example.com",
+    } as unknown as NodeJS.ProcessEnv)
+    expect(recipients.replyTo).toBe("inquiries@example.com")
   })
 })
 
