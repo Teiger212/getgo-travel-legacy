@@ -58,16 +58,11 @@ export function getShortlistUnsubscribeUrl(jobId: string): string {
   return `${BASE_URL}/api/shortlist/unsubscribe?token=${encodeURIComponent(jobId)}`
 }
 
-/**
- * Default sender + reply-to for shortlist email. Splits RESEND_FROM_EMAIL
- * (address) and RESEND_FROM_NAME (display) so this matches the contact-form
- * sender contract (contact-inquiry.ts). Single source of truth per env var:
- * both paths read the same values and produce the same `Name <email>` string.
- */
 export function getShortlistRecipients(env: NodeJS.ProcessEnv = process.env): ShortlistRecipients {
-  const fromEmail = env.RESEND_FROM_EMAIL?.trim() || "hello@hello.lanternroute.com"
-  const fromName = env.RESEND_FROM_NAME?.trim() || "Lantern Route"
-  const replyTo = env.SHORTLIST_REPLY_TO?.trim() || "hello@lanternroute.com"
+  const fromEmail = env.RESEND_FROM_EMAIL?.trim() || "hello@send.getgotravel.com.vn"
+  const fromName = env.RESEND_FROM_NAME?.trim() || "GetGo Travel"
+  const replyTo =
+    env.SHORTLIST_REPLY_TO?.trim() || env.CONTACT_TO_EMAIL?.trim() || "hello@getgotravel.com.vn"
   return { from: `${fromName} <${fromEmail}>`, replyTo }
 }
 
