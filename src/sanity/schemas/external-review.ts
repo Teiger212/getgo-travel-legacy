@@ -9,6 +9,8 @@ export default defineType({
       name: "platform",
       title: "Platform",
       type: "string",
+      description:
+        "Nền tảng đánh giá. Chọn Google hoặc TripAdvisor. · Review platform. Pick Google or TripAdvisor.",
       options: {
         list: [
           { title: "Google", value: "google" },
@@ -23,19 +25,24 @@ export default defineType({
       name: "reviewerName",
       title: "Reviewer Name",
       type: "string",
+      description:
+        "Tên người đánh giá trên nền tảng gốc. · Reviewer name as shown on the source platform.",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "rating",
       title: "Rating",
       type: "number",
-      description: "Must be 4 or 5 (only 4+ star reviews are imported)",
+      description:
+        "Điểm đánh giá. Chỉ nhập review 4 hoặc 5 sao. · Rating value. Only 4+ star reviews are imported.",
       validation: (rule) => rule.required().min(4).max(5),
     }),
     defineField({
       name: "text",
       title: "Review Text",
       type: "text",
+      description:
+        "Nội dung review từ nền tảng gốc (copy nguyên văn). · Review text from the source platform (copy verbatim).",
       rows: 4,
       validation: (rule) => rule.required(),
     }),
@@ -43,28 +50,32 @@ export default defineType({
       name: "reviewDate",
       title: "Review Date",
       type: "date",
-      description: "Date the review was posted on the platform",
+      description:
+        "Ngày review được đăng trên nền tảng gốc. · Date the review was posted on the platform.",
       options: { dateFormat: "YYYY-MM-DD" },
     }),
     defineField({
       name: "platformUrl",
       title: "Platform URL",
       type: "url",
-      description: "Link to the original review on TripAdvisor or Google",
+      description:
+        "Link tới review gốc trên TripAdvisor hoặc Google. · Link to the original review on TripAdvisor or Google.",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "featured",
       title: "Featured",
       type: "boolean",
+      description:
+        "Đánh dấu nổi bật — hiển thị ở mục review trên trang chủ. · Featured reviews appear in the homepage section.",
       initialValue: false,
-      description: "Featured reviews appear in the homepage section",
     }),
     defineField({
       name: "order",
       title: "Display Order",
       type: "number",
-      description: "Lower numbers appear first",
+      description:
+        "Thứ tự hiển thị. Số nhỏ lên trước. · Display order. Lower numbers appear first.",
     }),
   ],
   preview: {

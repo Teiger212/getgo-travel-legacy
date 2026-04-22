@@ -16,6 +16,8 @@ export default defineType({
       name: "tour",
       title: "Tour",
       type: "reference",
+      description:
+        "Tour gốc mà bản dịch này thuộc về. Đừng đổi sau khi tạo. · Parent tour this translation belongs to. Don't change after creation.",
       to: [{ type: "tour" }],
       validation: (rule) => rule.required(),
     }),
@@ -25,6 +27,8 @@ export default defineType({
       title: "Tour Name",
       type: "string",
       group: "content",
+      description:
+        "Tên tour hiển thị trên card và trang chi tiết. · Tour name shown on cards and the detail page.",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -32,6 +36,8 @@ export default defineType({
       title: "Short Description",
       type: "text",
       group: "content",
+      description:
+        "Mô tả ngắn (1-2 câu) hiển thị trên card và đầu trang chi tiết. · Short description (1-2 sentences) shown on cards and at the top of the detail page.",
       rows: 3,
     }),
     defineField({
@@ -39,26 +45,32 @@ export default defineType({
       title: "Full Description",
       type: "blockContent",
       group: "content",
+      description:
+        "Nội dung dài trong tab Overview. Hỗ trợ định dạng rich text. · Long-form content shown in the Overview tab. Supports rich text.",
     }),
     defineField({
       name: "groupSize",
       title: "Group Size",
       type: "string",
       group: "content",
-      description: 'e.g. "2-15 travelers", "Max 40 guests"',
+      description:
+        'Sức chứa khách. Ví dụ: "2-15 travelers", "Max 40 guests". · Guest capacity. Example: "2-15 travelers", "Max 40 guests".',
     }),
     defineField({
       name: "priceNote",
       title: "Price Note",
       type: "string",
       group: "content",
-      description: 'e.g. "per person, based on 2 travelers"',
+      description:
+        'Ghi chú giá hiển thị dưới giá trên card. Ví dụ: "per person, based on 2 travelers". · Pricing note shown under the price on cards. Example: "per person, based on 2 travelers".',
     }),
     defineField({
       name: "highlights",
       title: "Tour Highlights",
       type: "array",
       group: "content",
+      description:
+        "Danh sách điểm nổi bật (3-6 gạch đầu dòng). Hiển thị trên trang chi tiết. · List of highlight bullets (3-6 items). Shown on the detail page.",
       of: [defineArrayMember({ type: "string" })],
     }),
     ...inclusionFields,
@@ -67,6 +79,8 @@ export default defineType({
       title: "Itinerary",
       type: "array",
       group: "content",
+      description:
+        "Lịch trình theo ngày. Số entry phải khớp với durationNights + 1 trên tour gốc. · Day-by-day itinerary. Number of entries must match durationNights + 1 on the parent tour.",
       of: [
         defineArrayMember({
           type: "object",
@@ -77,28 +91,37 @@ export default defineType({
               name: "dayNumber",
               title: "Day Number",
               type: "number",
+              description:
+                "Số thứ tự ngày trong lịch trình (1, 2, 3...). · Day number in the itinerary (1, 2, 3...).",
             }),
             defineField({
               name: "title",
               title: "Title",
               type: "string",
+              description:
+                'Tiêu đề ngày. Ví dụ: "Arrival in Hanoi". · Day title. Example: "Arrival in Hanoi".',
             }),
             defineField({
               name: "description",
               title: "Description",
               type: "text",
+              description:
+                "Mô tả chi tiết của ngày (2-4 câu). · Detailed description of the day (2-4 sentences).",
               rows: 3,
             }),
             defineField({
               name: "meals",
               title: "Meals",
               type: "string",
-              description: 'e.g. "Breakfast, Lunch"',
+              description:
+                'Các bữa ăn đã bao gồm. Ví dụ: "Breakfast, Lunch". · Meals included. Example: "Breakfast, Lunch".',
             }),
             defineField({
               name: "accommodation",
               title: "Accommodation",
               type: "string",
+              description:
+                'Nơi nghỉ đêm. Ví dụ: "4-star hotel in Hanoi". · Overnight accommodation. Example: "4-star hotel in Hanoi".',
             }),
           ],
           preview: {

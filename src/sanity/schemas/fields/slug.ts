@@ -30,6 +30,8 @@ export function slugField(type: "cruise" | "tour") {
     title: "Slug",
     type: "slug",
     group: "details",
+    description:
+      "Phần URL của trang. Đổi sẽ phá liên kết SEO — báo Moti trước khi đổi. · URL segment for this page. Changing it breaks SEO — ping Moti before changing.",
     options: {
       source: "internalName",
       isUnique: uniqueSlugFor(type),
