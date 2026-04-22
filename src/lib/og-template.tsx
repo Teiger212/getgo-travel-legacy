@@ -39,6 +39,23 @@ function loadFonts() {
   ]
 }
 
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
+/**
+ * Metadata titles commonly look like "{brand} | {page}" or "{page} | {brand}"
+ * for SEO. The OG template already prints the brand in the emerald accent row,
+ * so we remove it from the h1 to avoid visible duplication on every card.
+ */
+function stripBrandFromTitle(title: string, brandName: string): string {
+  const brand = escapeRegex(brandName)
+  return title
+    .replace(new RegExp(`^\\s*${brand}\\s*[|:—–-]\\s*`, "i"), "")
+    .replace(new RegExp(`\\s*[|:—–-]\\s*${brand}\\s*$`, "i"), "")
+    .trim()
+}
+
 interface RenderOgOptions {
   title: string
   subtitle?: string
@@ -58,7 +75,11 @@ export async function renderOgImage({
     ? `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString("base64")}`
     : null
 
-  const displayTitle = title.length > 90 ? `${title.slice(0, 87).trim()}…` : title
+  // Brand already appears in the emerald accent above the title — strip it
+  // from the h1 so the OG card doesn't repeat "GetGo Travel | Vietnam Travel".
+  const dedupedTitle = stripBrandFromTitle(title, brandName)
+  const displayTitle =
+    dedupedTitle.length > 90 ? `${dedupedTitle.slice(0, 87).trim()}…` : dedupedTitle
   const displaySubtitle = subtitle
     ? subtitle.length > 180
       ? `${subtitle.slice(0, 177).trim()}…`
