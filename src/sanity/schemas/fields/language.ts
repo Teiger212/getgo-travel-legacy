@@ -12,6 +12,8 @@ export const languageField = defineField({
   name: "language",
   title: "Language",
   type: "string",
+  description:
+    "Ngôn ngữ của bản dịch này. Đừng đổi sau khi tạo. · Language of this translation. Don't change after creation.",
   options: {
     list: SUPPORTED_LANGUAGES.map(({ id, title }) => ({
       title,

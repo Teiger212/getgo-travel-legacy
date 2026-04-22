@@ -17,7 +17,7 @@ export default defineType({
       type: "string",
       group: "details",
       description:
-        "Specific embarkation area for the cruise. Covers bays (Ha Long / Lan Ha / Bai Tu Long) and the Mekong Delta. Neutral term avoids calling the Mekong a bay — it is a river delta. Used for display and the cruise-specific area filter.",
+        "Khu vực cruise xuất phát. Chọn từ danh sách có sẵn. · Embarkation area for the cruise. Pick from the known list (Ha Long / Lan Ha / Bai Tu Long / Mekong Delta).",
       options: {
         list: [
           { title: "Ha Long Bay", value: "Ha Long Bay" },
@@ -32,12 +32,15 @@ export default defineType({
       title: "Launch Year",
       type: "number",
       group: "details",
+      description: "Năm hạ thủy của tàu (ví dụ: 2020). · Year the ship was launched (e.g. 2020).",
     }),
     defineField({
       name: "cabinCount",
       title: "Number of Cabins",
       type: "number",
       group: "details",
+      description:
+        "Tổng số cabin trên tàu. Hiển thị trên trang chi tiết. · Total number of cabins on the ship. Shown on the detail page.",
     }),
     defineField({
       name: "durationNights",
@@ -45,7 +48,7 @@ export default defineType({
       type: "number",
       group: "details",
       description:
-        "Number of overnight stays aboard the cruise. 0 = day trip. Used for cruise-specific display; filter/sort uses durationDays (shared).",
+        "Số đêm. Phải khớp với số ngày trong itinerary trên translation. 0 = đi trong ngày. · Number of nights. Must match the number of day-entries in itinerary on the translation. 0 = day trip.",
     }),
   ],
   preview: {

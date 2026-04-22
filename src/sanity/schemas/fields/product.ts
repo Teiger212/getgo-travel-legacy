@@ -19,7 +19,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       type: "string",
       group: "details",
       description:
-        "For Studio identification only — not shown on the site. Translations have the localized name.",
+        "Tên nội bộ để nhận biết trong Studio — không hiển thị trên site. · Internal name for Studio identification — not shown on the site. Translations hold the localized name.",
       validation: (rule) => rule.required(),
     }),
     slugField(docType),
@@ -30,7 +30,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       type: "number",
       group: "details",
       description:
-        "Canonical numeric trip length in days. Used for filtering and sorting. For cruises, derive as (durationNights ?? 0) + 1.",
+        "Số ngày của chuyến đi. Dùng cho filter/sort. Cruise tính là (durationNights ?? 0) + 1. · Trip length in days. Used for filtering and sorting. For cruises, derive as (durationNights ?? 0) + 1.",
       validation: (rule) => rule.required().min(1).max(90),
     }),
     defineField({
@@ -38,6 +38,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       title: "Rating",
       type: "number",
       group: "details",
+      description: "Điểm đánh giá từ 0 đến 5 (ví dụ: 4.8). · Rating from 0 to 5 (e.g. 4.8).",
       validation: (rule) => rule.min(0).max(5),
     }),
     defineField({
@@ -45,6 +46,8 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       title: "Review Count",
       type: "number",
       group: "details",
+      description:
+        "Tổng số đánh giá. Hiển thị cạnh ngôi sao trên card. · Total number of reviews. Shown next to the star rating on cards.",
     }),
     defineField({
       name: "isFeatured",
@@ -52,7 +55,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       type: "boolean",
       group: "details",
       description:
-        "Surface this product as an editorially featured pick. Featured products appear in the /explore featured sections and sort to the top of listing pages.",
+        "Đánh dấu sản phẩm nổi bật — sẽ lên đầu danh sách và mục featured. · Mark as an editorially featured pick — surfaces in /explore featured sections and sorts to the top of listing pages.",
       initialValue: false,
     }),
     defineField({
@@ -61,7 +64,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       type: "string",
       group: "details",
       description:
-        "Optional single editorial claim shown on the card image corner. Pick AT MOST ONE — the strongest claim wins. Language-agnostic ID; display comes from badge.* i18n keys.",
+        "Huy hiệu hiển thị trên card (chỉ chọn 1). Chọn từ danh sách có sẵn. Đừng tạo giá trị mới — phá filter. · Single editorial badge shown on the card corner (pick AT MOST ONE). Pick from the known list. Don't invent new values — breaks filtering.",
       options: {
         list: BADGE_OPTIONS,
       },
@@ -72,7 +75,7 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       type: "array",
       group: "details",
       description:
-        "Audience segment tags. Drives the Best For filter on listing pages and the card pills. Tag IDs are language-agnostic; display strings come from bestFor_* i18n keys.",
+        "Phân loại đối tượng (cặp đôi, gia đình...). Chọn từ danh sách có sẵn. Đừng tạo giá trị mới — phá filter. · Audience segment tags. Pick from the known list. Don't invent new values — breaks filtering.",
       of: [defineArrayMember({ type: "string" })],
       options: {
         list: BEST_FOR_OPTIONS,
@@ -83,6 +86,8 @@ export function sharedProductFields(docType: "cruise" | "tour") {
       title: "Starting Price (USD)",
       type: "number",
       group: "details",
+      description:
+        "Giá khởi điểm bằng USD, mỗi người. Hiển thị trên card với 'From $X'. · Starting price in USD, per person. Shown on cards as 'From $X'.",
     }),
     ...mediaFields,
   ]

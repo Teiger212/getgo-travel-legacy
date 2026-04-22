@@ -17,13 +17,16 @@ export default defineType({
       type: "array",
       group: "details",
       of: [defineArrayMember({ type: "string" })],
-      description: 'e.g. ["Vietnam", "Cambodia"]',
+      description:
+        'Các nước trong tour. Ví dụ: ["Vietnam", "Cambodia"]. · Countries covered by the tour. Example: ["Vietnam", "Cambodia"].',
     }),
     defineField({
       name: "tourType",
       title: "Tour Type",
       type: "string",
       group: "details",
+      description:
+        "Loại tour. Chọn từ danh sách có sẵn. Đừng tạo giá trị mới — phá filter. · Tour type. Pick from the known list. Don't invent new values — breaks filtering.",
       options: {
         list: [
           { title: "Private", value: "private" },
@@ -41,7 +44,7 @@ export default defineType({
       type: "number",
       group: "details",
       description:
-        "Optional: number of overnight stays on the tour. Used by the duration formatter for 'X Days / Y Nights' display. Null for day tours or where unknown.",
+        "Số đêm. Phải khớp với số ngày trong itinerary trên translation. Để trống nếu là tour trong ngày. · Number of nights. Must match the number of day-entries in itinerary on the translation. Leave empty for day tours.",
     }),
   ],
   preview: {

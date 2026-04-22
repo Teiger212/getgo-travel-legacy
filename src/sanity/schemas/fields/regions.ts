@@ -35,5 +35,6 @@ export const regionsField = defineField({
       options: { list: REGION_OPTIONS },
     }),
   ],
-  description: "Tourism regions for filtering (supports multi-region tours)",
+  description:
+    "Chọn vùng cho tour/cruise. Để trống nếu là multi-region. · Pick the region for the tour/cruise. Leave empty if multi-region.",
 })
