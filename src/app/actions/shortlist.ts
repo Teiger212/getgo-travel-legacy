@@ -101,7 +101,10 @@ export async function sendShortlistEmailAction(
   // 2. Rate limit: 3 submissions per IP per hour
   const h = await getHeaders()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
-  const { allowed } = checkRateLimit(`shortlist:${ip}`, { limit: 3, windowMs: 60 * 60 * 1000 })
+  const { allowed } = await checkRateLimit(`shortlist:${ip}`, {
+    limit: 3,
+    windowMs: 60 * 60 * 1000,
+  })
   if (!allowed) {
     return { success: false, error: "rate_limited", code: "persistent" }
   }

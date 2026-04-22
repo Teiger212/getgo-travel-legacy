@@ -80,7 +80,7 @@ export async function sendContactEmail(data: unknown) {
   // Rate limit: 3 submissions per IP per hour
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
-  const { allowed } = checkRateLimit(`contact:${ip}`, { limit: 3, windowMs: 60 * 60 * 1000 })
+  const { allowed } = await checkRateLimit(`contact:${ip}`, { limit: 3, windowMs: 60 * 60 * 1000 })
   if (!allowed) {
     return { success: false as const, error: "rate_limited" } satisfies ContactSubmissionResult
   }
