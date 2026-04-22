@@ -120,7 +120,7 @@ test.describe("SEO Metadata", () => {
     await expect(page.locator("main")).toBeVisible()
 
     const blogLink = page.locator("a[href*='/blog/']").first()
-    // Skip test gracefully if no blog posts exist yet
+    // data-guarded: runs green as soon as a blog post exists in Sanity.
     if ((await blogLink.count()) === 0) {
       test.skip(true, "No blog posts available to test")
       return

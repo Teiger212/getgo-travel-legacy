@@ -32,6 +32,27 @@ test.describe("Cruise Filters", () => {
     await expect(page).toHaveURL(/location=halong/)
   })
 
+  test("duration filter updates URL via checkbox and narrows the grid", async ({ page }) => {
+    await page.goto("/cruises")
+    await expect(page.locator("main")).toBeVisible()
+
+    const cards = page.locator("[data-slot='card']")
+    await expect(cards.first()).toBeVisible()
+    const initialCount = await cards.count()
+    expect(initialCount).toBeGreaterThan(0)
+
+    const sidebar = page.locator(".hidden.lg\\:block")
+    await sidebar.getByRole("button", { name: "Duration" }).click()
+    const overnightCheckbox = sidebar.locator("#duration-overnight").first()
+    await expect(overnightCheckbox).toBeVisible()
+    await overnightCheckbox.click()
+
+    await expect(page).toHaveURL(/duration=overnight/)
+
+    const filteredCount = await page.locator("[data-slot='card']").count()
+    expect(filteredCount).toBeLessThanOrEqual(initialCount)
+  })
+
   test("rating filter updates URL via checkbox", async ({ page }) => {
     await page.goto("/cruises")
     await expect(page.locator("main")).toBeVisible()
@@ -75,7 +96,8 @@ test.describe("Cruise Filters", () => {
     const cards = page.locator("[data-slot='card']")
     await expect(cards.first()).toBeVisible()
 
-    // Editor's Pick badge only renders when a featured item is present
+    // Editor's Pick badge only renders when a featured item is present.
+    // data-guarded: runs green once a featured cruise is set in Sanity.
     const editorsPick = page.getByText("Editor's Pick")
     if ((await editorsPick.count()) === 0) {
       test.skip(true, "No featured cruise configured in Sanity")

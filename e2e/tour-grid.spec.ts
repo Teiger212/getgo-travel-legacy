@@ -37,6 +37,7 @@ test.describe("Tour Grid Filters", () => {
     const regionCheckboxes = sidebar.locator("[id^='region-']")
     const count = await regionCheckboxes.count()
     if (count === 0) {
+      // data-guarded: runs green as soon as tours have region metadata in Sanity.
       test.skip(true, "No region filter options available")
       return
     }
@@ -56,6 +57,7 @@ test.describe("Tour Grid Filters", () => {
     const durationCheckboxes = sidebar.locator("[id^='duration-']")
     const count = await durationCheckboxes.count()
     if (count === 0) {
+      // data-guarded: runs green as soon as tours expose duration buckets in Sanity.
       test.skip(true, "No duration filter options available")
       return
     }
@@ -73,6 +75,7 @@ test.describe("Tour Grid Filters", () => {
 
     const editorsPick = page.getByText("Editor's Pick")
     if ((await editorsPick.count()) === 0) {
+      // data-guarded: runs green once a featured tour is set in Sanity.
       test.skip(true, "No featured tour configured in Sanity")
       return
     }
