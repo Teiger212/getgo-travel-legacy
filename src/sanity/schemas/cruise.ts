@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity"
+import { defineArrayMember, defineField, defineType } from "sanity"
 import { sharedProductFields } from "./fields/product"
 
 export default defineType({
@@ -49,6 +49,15 @@ export default defineType({
       group: "details",
       description:
         "Số đêm. Phải khớp với số ngày trong itinerary trên translation. 0 = đi trong ngày. · Number of nights. Must match the number of day-entries in itinerary on the translation. 0 = day trip.",
+    }),
+    defineField({
+      name: "relatedGuides",
+      title: "Related Guides",
+      type: "array",
+      group: "details",
+      description:
+        "Bài hướng dẫn liên quan để hiển thị cuối trang sản phẩm. Bỏ trống → mặc định liên kết tới hub piece. · Related guides shown at the bottom of the product page. Leave empty → defaults to the hub piece.",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "guide" }] })],
     }),
   ],
   preview: {
