@@ -556,7 +556,9 @@
       "clearConfirmTitle": "Xóa danh sách của bạn?",
       "clearConfirmDescription": "Thao tác này sẽ xóa tất cả {count} mục đã lưu. Không thể hoàn tác.",
       "clearConfirmAction": "Xóa tất cả",
-      "clearConfirmCancel": "Hủy"
+      "clearConfirmCancel": "Hủy",
+      "browseCruises": "Khám phá du thuyền",
+      "browseTours": "Khám phá tour"
     },
     "emailForm": {
       "heading": "Chúng tôi sẽ gửi danh sách + một vài điều cần kiểm tra trước khi đặt",

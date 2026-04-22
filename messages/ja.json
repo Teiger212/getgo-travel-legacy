@@ -557,7 +557,9 @@
       "clearConfirmTitle": "お気に入りリストをクリアしますか？",
       "clearConfirmDescription": "保存済みの{count}件すべてを削除します。この操作は元に戻せません。",
       "clearConfirmAction": "すべてクリア",
-      "clearConfirmCancel": "キャンセル"
+      "clearConfirmCancel": "キャンセル",
+      "browseCruises": "クルーズを見る",
+      "browseTours": "ツアーを見る"
     },
     "emailForm": {
       "heading": "お気に入りリストと予約前の確認事項をお送りします",

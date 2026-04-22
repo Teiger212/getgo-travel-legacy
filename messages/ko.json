@@ -557,7 +557,9 @@
       "clearConfirmTitle": "관심 목록을 지우시겠습니까?",
       "clearConfirmDescription": "저장된 {count}개 항목이 모두 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
       "clearConfirmAction": "모두 지우기",
-      "clearConfirmCancel": "취소"
+      "clearConfirmCancel": "취소",
+      "browseCruises": "크루즈 둘러보기",
+      "browseTours": "투어 둘러보기"
     },
     "emailForm": {
       "heading": "관심 목록과 예약 전 확인 사항을 보내드립니다",

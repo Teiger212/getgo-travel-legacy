@@ -92,11 +92,28 @@ export async function Footer() {
             {t("faq")}
           </Link>
 
-          <h3 className={`mt-5 ${headingCls} lg:col-start-3 lg:row-start-1 lg:mt-0`}>
+          <h3
+            className={`col-span-2 mt-5 ${headingCls} lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:mt-0`}
+          >
             {t("company")}
           </h3>
 
-          <div className="mt-5 flex items-center gap-4 lg:col-start-4 lg:row-start-1 lg:mt-0">
+          {/* Col 3 — nav links */}
+          <Link
+            href="/about"
+            className={`col-span-2 ${linkCls} lg:col-span-1 lg:col-start-3 lg:row-start-2`}
+          >
+            {t("about")}
+          </Link>
+          <Link
+            href="/about#team"
+            className={`col-span-2 ${linkCls} lg:col-span-1 lg:col-start-3 lg:row-start-3`}
+          >
+            {t("team")}
+          </Link>
+
+          {/* Social icons — under Team */}
+          <div className="col-span-2 mt-2 flex items-center gap-4 lg:col-span-1 lg:col-start-3 lg:row-start-4 lg:mt-1">
             {socialLinks.map((social, index) => {
               const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
               return (
@@ -114,25 +131,17 @@ export async function Footer() {
             })}
           </div>
 
-          {/* Col 3 — nav links */}
-          <Link href="/about" className={`${linkCls} lg:col-start-3 lg:row-start-2`}>
-            {t("about")}
-          </Link>
-          <Link href="/about#team" className={`${linkCls} lg:col-start-3 lg:row-start-3`}>
-            {t("team")}
-          </Link>
-
           {/* Col 4 — contact */}
           <a
             href={`mailto:${contactEmail}`}
-            className={`${contactCls} lg:col-start-4 lg:row-start-2`}
+            className={`col-span-2 mt-5 ${contactCls} lg:col-span-1 lg:col-start-4 lg:row-start-2 lg:mt-0`}
           >
             <Mail className="size-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{contactEmail}</span>
           </a>
           <a
             href={`tel:${contactPhone.replace(/\s/g, "")}`}
-            className={`${contactCls} lg:col-start-4 lg:row-start-3`}
+            className={`col-span-2 ${contactCls} lg:col-span-1 lg:col-start-4 lg:row-start-3`}
           >
             <Phone className="size-3.5 shrink-0" aria-hidden="true" />
             {contactPhone}

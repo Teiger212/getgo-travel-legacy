@@ -557,7 +557,9 @@
       "clearConfirmTitle": "清空您的收藏列表？",
       "clearConfirmDescription": "这将移除全部 {count} 项已保存的内容。此操作无法撤销。",
       "clearConfirmAction": "清空列表",
-      "clearConfirmCancel": "取消"
+      "clearConfirmCancel": "取消",
+      "browseCruises": "浏览邮轮",
+      "browseTours": "浏览旅游线路"
     },
     "emailForm": {
       "heading": "我们将发送您的收藏列表及预订前需注意的事项",

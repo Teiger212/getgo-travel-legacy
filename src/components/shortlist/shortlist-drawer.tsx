@@ -95,7 +95,23 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
               <Heart className="h-7 w-7 text-muted-foreground" strokeWidth={1.75} />
             </div>
-            <p className="max-w-[24ch] text-sm text-muted-foreground">{t("empty")}</p>
+            <p className="max-w-[28ch] text-sm text-muted-foreground">{t("empty")}</p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <Link
+                href="/cruises"
+                onClick={() => onOpenChange(false)}
+                className="inline-flex min-h-11 items-center rounded-full border border-emerald-bay/30 bg-white px-4 py-2 text-sm font-medium text-emerald-bay transition-colors hover:bg-emerald-bay/5"
+              >
+                {t("browseCruises")}
+              </Link>
+              <Link
+                href="/tours"
+                onClick={() => onOpenChange(false)}
+                className="inline-flex min-h-11 items-center rounded-full border border-emerald-bay/30 bg-white px-4 py-2 text-sm font-medium text-emerald-bay transition-colors hover:bg-emerald-bay/5"
+              >
+                {t("browseTours")}
+              </Link>
+            </div>
           </div>
         ) : showForm ? (
           <div className="flex-1 overflow-y-auto px-4 pb-6">

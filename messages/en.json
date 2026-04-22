@@ -556,7 +556,9 @@
       "clearConfirmTitle": "Clear your shortlist?",
       "clearConfirmDescription": "This will remove all {count} saved items. You can't undo this.",
       "clearConfirmAction": "Clear all",
-      "clearConfirmCancel": "Cancel"
+      "clearConfirmCancel": "Cancel",
+      "browseCruises": "Browse cruises",
+      "browseTours": "Browse tours"
     },
     "emailForm": {
       "heading": "We'll send your shortlist + a few things to check before booking",
