@@ -67,7 +67,11 @@ jobs:
         run: |
           set -euo pipefail
           html=$(curl -sL --max-time 20 "${SITE_URL}/")
-          if echo "$html" | grep -q "GetGo Travel"; then
+          # Use a here-string, not `echo "$html" | grep -q`. With `pipefail`,
+          # `grep -q` exits 0 on the first match; echo then gets SIGPIPE
+          # trying to finish writing the ~200KB page and exits 141, which
+          # pipefail propagates as a false "no match" failure.
+          if grep -q "GetGo Travel" <<< "$html"; then
             echo "ok  homepage contains brand text"
           else
             echo "bad homepage missing 'GetGo Travel' — possible content regression" >&2
@@ -79,8 +83,7 @@ jobs:
           set -euo pipefail
           og=$(
             curl -sL --max-time 20 "${SITE_URL}/" \
-              | grep -oE 'property="og:image"[^>]*content="[^"]+"' \
-              | head -1 \
+              | grep -m1 -oE 'property="og:image"[^>]*content="https://[^"]+"' \
               | grep -oE 'https://[^"]+'
           )
           if [ -z "$og" ]; then
@@ -120,8 +123,7 @@ jobs:
           # "empty shell because Sanity fetch failed" regression class).
           cruise_url=$(
             curl -sL --max-time 20 "${SITE_URL}/sitemap.xml" \
-              | grep -oE '<loc>[^<]*/cruises/[a-z0-9-]+</loc>' \
-              | head -1 \
+              | grep -m1 -oE '<loc>[^<]*/cruises/[a-z0-9-]+</loc>' \
               | sed -E 's#</?loc>##g'
           )
           if [ -z "$cruise_url" ]; then
