@@ -76,14 +76,20 @@ export async function Footer() {
           <Link href="/cruises" className={linkCls}>
             {t("allCruises")}
           </Link>
-          <Link href="/blog" className={linkCls}>
-            {t("blog")}
+          <Link href="/guides" className={linkCls}>
+            {t("guides")}
           </Link>
           <Link href="/tours" className={linkCls}>
             {t("allTours")}
           </Link>
+          <Link href="/blog" className={linkCls}>
+            {t("blog")}
+          </Link>
           <Link href="/explore" className={linkCls}>
             {t("explore")}
+          </Link>
+          <Link href="/faq" className={linkCls}>
+            {t("faq")}
           </Link>
 
           <h3 className={`mt-5 ${headingCls} lg:col-start-3 lg:row-start-1 lg:mt-0`}>
