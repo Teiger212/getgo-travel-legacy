@@ -93,7 +93,7 @@ export async function Footer() {
           </Link>
 
           <h3
-            className={`col-span-2 mt-5 ${headingCls} lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:mt-0`}
+            className={`col-span-2 mt-5 ${headingCls} lg:col-span-2 lg:col-start-3 lg:row-start-1 lg:mt-0`}
           >
             {t("company")}
           </h3>
