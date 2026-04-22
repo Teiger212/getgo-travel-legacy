@@ -6,6 +6,7 @@
     "explore": "Khám phá",
     "about": "Về chúng tôi",
     "blog": "Blog",
+    "guides": "Hướng dẫn",
     "contact": "Liên hệ",
     "talkToUs": "Trò chuyện cùng chúng tôi"
   },
@@ -252,6 +253,18 @@
     "ctaDescription": "Dù bạn chỉ mới bắt đầu mơ về Việt Nam hay đã sẵn sàng đặt chuyến, đội ngũ chúng tôi luôn sẵn lòng hỗ trợ — không áp lực, không ràng buộc.",
     "browseCruises": "Compare cruises"
   },
+  "guides": {
+    "pageTitle": "Hướng dẫn du lịch",
+    "pageDescription": "Hướng dẫn trung thực, được nghiên cứu kỹ để giúp bạn lên kế hoạch chuyến đi Việt Nam mà không hối tiếc.",
+    "breadcrumb": "Hướng dẫn",
+    "lastReviewed": "Cập nhật lần cuối",
+    "relatedGuidesHeading": "Hướng dẫn liên quan",
+    "featuredBadge": "Nổi bật",
+    "emptyTitle": "Hướng dẫn sắp ra mắt",
+    "emptyDescription": "Chúng tôi đang soạn các hướng dẫn trung thực. Quay lại sau nhé.",
+    "notSureCta": "Chưa biết đặt ở đâu?",
+    "hubLinkText": "Đọc hướng dẫn trung thực về cách đặt tour Việt Nam"
+  },
   "blog": {
     "pageTitle": "Nhật ký du lịch",
     "pageDescription": "Những câu chuyện chân thực, hướng dẫn thực tế và góc nhìn địa phương giúp bạn tận hưởng trọn vẹn trải nghiệm Việt Nam. Viết bởi đội ngũ chúng tôi — chính những người trả lời email và lên kế hoạch chuyến đi cho bạn.",
@@ -384,6 +397,8 @@
     "aboutDescription": "Gặp gỡ đội ngũ đứng sau {brandName}. Có trụ sở tại Hà Nội, chúng tôi đích thân kiểm tra mọi du thuyền và tour chúng tôi giới thiệu trên khắp Việt Nam.",
     "blogTitle": "Nhật ký du lịch",
     "blogDescription": "Những câu chuyện du lịch chân thực, hướng dẫn thực tế và mẹo từ người địa phương để khám phá Việt Nam — từ du thuyền Vịnh Hạ Long đến ẩm thực đường phố Hà Nội, trekking Sapa và phiêu lưu Mekong. Viết bởi chính đội ngũ lên kế hoạch cho chuyến đi của bạn.",
+    "guidesTitle": "Hướng dẫn du lịch",
+    "guidesDescription": "Hướng dẫn trung thực, được nghiên cứu kỹ để giúp bạn lên kế hoạch chuyến đi Việt Nam mà không hối tiếc — cách so sánh các kênh đặt tour, chọn cruise hoặc tour phù hợp, và tránh sai lầm phổ biến.",
     "toursTitle": "Tour Việt Nam & Campuchia",
     "toursDescription": "Khám phá các tour có hướng dẫn viên khắp Việt Nam và Campuchia. Từ Vịnh Hạ Long đến Sapa, Huế, Hội An và đồng bằng sông Cửu Long — trải nghiệm chân thực với giá minh bạch.",
     "contactTitle": "Liên hệ",

@@ -5,6 +5,8 @@ import blogPostTranslation from "./blog-post-translation"
 import cruise from "./cruise"
 import cruiseTranslation from "./cruise-translation"
 import externalReview from "./external-review"
+import guide from "./guide"
+import guideTranslation from "./guide-translation"
 import nurtureJob from "./nurtureJob"
 import siteSettings from "./site-settings"
 import teamMember from "./team-member"
@@ -29,5 +31,7 @@ export const schemaTypes = [
   blockContent,
   tour,
   tourTranslation,
+  guide,
+  guideTranslation,
   nurtureJob,
 ]

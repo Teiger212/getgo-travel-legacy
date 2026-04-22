@@ -49,6 +49,12 @@ const TESTIMONIAL_TRANSLATION_FIELDS = "name, text"
 /** Minimal translation fields for relatedProducts cross-type projections in blog detail. */
 const RELATED_PRODUCT_TRANSLATION_FIELDS = "name, description"
 
+/** Translation fields for guide list projections. */
+const GUIDE_LIST_TRANSLATION_FIELDS = "title, excerpt"
+
+/** Translation fields for guide detail projection. */
+const GUIDE_DETAIL_TRANSLATION_FIELDS = "title, excerpt, body, tableOfContents, seo"
+
 // Cruises
 
 export const CRUISES_QUERY =
@@ -77,6 +83,13 @@ export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.cur
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
   gallery[]{ ..., "lqip": asset->metadata.lqip },
   cruiseArea, regions, launchYear, cabinCount, durationDays, durationNights, price, rating, reviewCount, isFeatured, badge, bestFor,
+  relatedGuides[]->{ _id, "slug": slug.current,
+    ...coalesce(
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title },
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title },
+      { "title": internalName }
+    )
+  },
   ...coalesce(
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${CRUISE_DETAIL_TRANSLATION_FIELDS} },
     *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${CRUISE_DETAIL_TRANSLATION_FIELDS} }
@@ -131,6 +144,49 @@ export const BLOG_POST_BY_SLUG_QUERY =
 
 export const BLOG_SLUGS_QUERY = defineQuery(
   `*[_type == "blogPost"] { "slug": slug.current, _updatedAt }`,
+)
+
+// Guides
+
+export const GUIDES_QUERY =
+  defineQuery(`*[_type == "guide"] | order(isFeatured desc, lastReviewed desc) {
+  _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,
+  regions, isFeatured, lastReviewed,
+  ...coalesce(
+    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { ${GUIDE_LIST_TRANSLATION_FIELDS} },
+    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { ${GUIDE_LIST_TRANSLATION_FIELDS} },
+    { "title": internalName, "excerpt": null }
+  )
+}`)
+
+export const GUIDE_BY_SLUG_QUERY = defineQuery(`*[_type == "guide" && slug.current == $slug][0] {
+  _id, _updatedAt, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,
+  regions, isFeatured, lastReviewed,
+  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+    ...coalesce(
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
+      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${RELATED_PRODUCT_TRANSLATION_FIELDS} },
+      { "name": internalName }
+    )
+  },
+  relatedGuides[]->{ _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,
+    ...coalesce(
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { ${GUIDE_LIST_TRANSLATION_FIELDS} },
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { ${GUIDE_LIST_TRANSLATION_FIELDS} },
+      { "title": internalName, "excerpt": null }
+    )
+  },
+  ...coalesce(
+    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { ${GUIDE_DETAIL_TRANSLATION_FIELDS} },
+    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { ${GUIDE_DETAIL_TRANSLATION_FIELDS} },
+    { "title": internalName, "body": null, "excerpt": null, "tableOfContents": null, "seo": null }
+  )
+}`)
+
+export const GUIDE_SLUGS_QUERY = defineQuery(
+  `*[_type == "guide"] { "slug": slug.current, _updatedAt }`,
 )
 
 // Team Members
@@ -209,6 +265,13 @@ export const FEATURED_TOURS_QUERY =
 export const TOUR_BY_SLUG_QUERY = defineQuery(`*[_type == "tour" && slug.current == $slug][0] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },
   durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,
+  relatedGuides[]->{ _id, "slug": slug.current,
+    ...coalesce(
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title },
+      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title },
+      { "title": internalName }
+    )
+  },
   ...coalesce(
     *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${TOUR_DETAIL_TRANSLATION_FIELDS} },
     *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${TOUR_DETAIL_TRANSLATION_FIELDS} },

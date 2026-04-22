@@ -4,7 +4,12 @@ import { defaultLocale, locales } from "@/i18n/config"
 import { BASE_URL } from "@/lib/constants"
 import { CRUISE_AREA_SLUGS } from "@/lib/cruise-areas"
 import { sanityFetch } from "@/sanity/lib/fetch"
-import { BLOG_SLUGS_QUERY, CRUISE_SLUGS_QUERY, TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
+import {
+  BLOG_SLUGS_QUERY,
+  CRUISE_SLUGS_QUERY,
+  GUIDE_SLUGS_QUERY,
+  TOUR_SLUGS_QUERY,
+} from "@/sanity/lib/queries"
 
 function localizedUrl(path: string, locale: string): string {
   if (locale === defaultLocale) return `${BASE_URL}${path}`
@@ -45,12 +50,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       tags: ["blogPost"],
     })) ?? []
 
+  const guideSlugs =
+    (await sanityFetch<SlugWithDate[]>({
+      query: GUIDE_SLUGS_QUERY,
+      revalidate: 3600,
+      tags: ["guide"],
+    })) ?? []
+
   const staticPages = [
     { path: "/", changeFrequency: "weekly" as const, priority: 1.0 },
     { path: "/cruises", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/tours", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/explore", changeFrequency: "weekly" as const, priority: 0.7 },
     { path: "/blog", changeFrequency: "weekly" as const, priority: 0.7 },
+    { path: "/guides", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.5 },
     { path: "/contact", changeFrequency: "monthly" as const, priority: 0.5 },
   ]
@@ -107,6 +120,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: updatedAt ? new Date(updatedAt) : new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
+      alternates: alternates(path),
+    })
+  }
+
+  // Guide pages (evergreen; same slug across all locales since parent+translation pattern)
+  for (const { slug, _updatedAt } of guideSlugs) {
+    const path = `/guides/${slug}`
+    entries.push({
+      url: localizedUrl(path, defaultLocale),
+      lastModified: _updatedAt ? new Date(_updatedAt) : new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
       alternates: alternates(path),
     })
   }

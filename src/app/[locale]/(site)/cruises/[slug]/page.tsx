@@ -14,6 +14,7 @@ import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
+import { RelatedGuidesSection } from "@/components/shared/related-guides-section"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
@@ -330,6 +331,8 @@ export default async function CruiseDetailPage({
             perGuestLabel={tc("perGuest")}
           />
         </Suspense>
+
+        <RelatedGuidesSection relatedGuides={cruise.relatedGuides} />
       </div>
 
       <StickyMobileCTA

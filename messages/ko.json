@@ -6,6 +6,7 @@
     "explore": "탐험",
     "about": "소개",
     "blog": "블로그",
+    "guides": "가이드",
     "contact": "문의",
     "talkToUs": "문의하기"
   },
@@ -252,6 +253,18 @@
     "ctaDescription": "베트남 여행을 막 꿈꾸기 시작하셨든, 예약 준비가 되셨든, 저희 팀이 도와드리겠습니다 — 부담 없이, 편하게 문의하세요.",
     "browseCruises": "Compare cruises"
   },
+  "guides": {
+    "pageTitle": "여행 가이드",
+    "pageDescription": "후회 없는 베트남 여행을 계획할 수 있도록 솔직하고 철저히 조사된 가이드입니다.",
+    "breadcrumb": "가이드",
+    "lastReviewed": "마지막 검토",
+    "relatedGuidesHeading": "관련 가이드",
+    "featuredBadge": "추천",
+    "emptyTitle": "가이드 곧 공개",
+    "emptyDescription": "솔직한 가이드를 작성 중입니다. 곧 다시 확인해 주세요.",
+    "notSureCta": "어디서 예약할지 모르시나요?",
+    "hubLinkText": "베트남 투어 예약에 관한 솔직한 가이드 읽기"
+  },
   "blog": {
     "pageTitle": "여행 저널",
     "pageDescription": "베트남 여행을 최대한 즐기실 수 있도록 솔직한 이야기, 실용적인 가이드, 현지 정보를 전해드립니다. 여러분의 이메일에 답장하고 여행을 계획해 드리는 바로 그 팀이 직접 작성합니다.",
@@ -384,6 +397,8 @@
     "aboutDescription": "{brandName} 팀을 만나보세요. 하노이에 본사를 두고 베트남 전역의 모든 크루즈와 투어를 직접 검증합니다.",
     "blogTitle": "여행 저널",
     "blogDescription": "베트남 탐험을 위한 솔직한 여행 이야기, 실용적인 가이드, 현지 팁 — 하롱베이 크루즈부터 하노이 길거리 음식, 사파 트레킹, 메콩 어드벤처까지. 여행을 계획하는 같은 팀이 직접 작성합니다.",
+    "guidesTitle": "여행 가이드",
+    "guidesDescription": "후회 없는 베트남 여행을 계획할 수 있도록 솔직하고 철저히 조사된 가이드입니다 — 예약 경로 비교 방법, 적합한 크루즈나 투어 선택, 흔한 실수 피하기.",
     "toursTitle": "베트남 & 캄보디아 투어",
     "toursDescription": "베트남과 캄보디아의 가이드 투어를 탐험하세요. 하롱베이부터 사파, 후에, 호이안, 메콩 삼각주까지 — 투명한 가격의 진정한 경험.",
     "contactTitle": "문의하기",
