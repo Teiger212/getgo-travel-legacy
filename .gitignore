@@ -149,3 +149,4 @@ __pycache__/
 .worktrees/
 .gstack/
 reports/
+.env*.local

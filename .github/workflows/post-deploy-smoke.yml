@@ -1,0 +1,121 @@
+name: Post-Deploy Smoke
+
+# Runs after Vercel reports a successful production deployment.
+# Preview deploys are covered by the E2E job in ci.yml; this workflow guards
+# the prod-only surface (env vars that only exist in prod, CDN/DNS glue, etc.).
+#
+# All Vercel-supplied values flow through `env:` (never interpolated inline in
+# run: scripts) to avoid shell injection via the deployment_status payload.
+
+on:
+  deployment_status:
+
+concurrency:
+  group: post-deploy-smoke-${{ github.event.deployment.environment }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Smoke test production
+    if: |
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ github.event.deployment_status.environment_url }}
+    steps:
+      - name: Let CDN / ISR settle
+        run: sleep 15
+
+      - name: Verify key pages return 200
+        run: |
+          set -euo pipefail
+
+          check() {
+            local path="$1"
+            local url="${SITE_URL}${path}"
+            local code
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$url")
+            if [ "$code" = "200" ]; then
+              echo "ok  $path -> $code"
+            else
+              echo "bad $path -> $code" >&2
+              return 1
+            fi
+          }
+
+          # Landing pages
+          check "/"
+          check "/tours"
+          check "/cruises"
+          check "/guides"
+          check "/faq"
+          check "/about"
+          check "/contact"
+          check "/explore"
+          check "/blog"
+
+          # Legal + infra surfaces
+          check "/privacy"
+          check "/terms"
+          check "/sitemap.xml"
+          check "/robots.txt"
+          check "/manifest.webmanifest"
+
+      - name: Verify homepage has brand text
+        run: |
+          set -euo pipefail
+          html=$(curl -sL --max-time 20 "${SITE_URL}/")
+          if echo "$html" | grep -q "GetGo Travel"; then
+            echo "ok  homepage contains brand text"
+          else
+            echo "bad homepage missing 'GetGo Travel' — possible content regression" >&2
+            exit 1
+          fi
+
+      - name: Verify OG image resolves
+        run: |
+          set -euo pipefail
+          og=$(
+            curl -sL --max-time 20 "${SITE_URL}/" \
+              | grep -oE 'property="og:image"[^>]*content="[^"]+"' \
+              | head -1 \
+              | grep -oE 'https://[^"]+'
+          )
+          if [ -z "$og" ]; then
+            echo "bad no og:image meta tag on homepage" >&2
+            exit 1
+          fi
+          code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$og")
+          if [ "$code" = "200" ]; then
+            echo "ok  og image resolves: $og -> $code"
+          else
+            echo "bad og image $og -> $code (regression of #141 proxy bypass?)" >&2
+            exit 1
+          fi
+
+      - name: Verify a cruise detail page renders
+        run: |
+          set -euo pipefail
+          # Pull the first cruise URL from the sitemap and verify it serves 200
+          # with enough body to suggest a real render (guards against the
+          # "empty shell because Sanity fetch failed" regression class).
+          cruise_url=$(
+            curl -sL --max-time 20 "${SITE_URL}/sitemap.xml" \
+              | grep -oE '<loc>[^<]*/cruises/[a-z0-9-]+</loc>' \
+              | head -1 \
+              | sed -E 's#</?loc>##g'
+          )
+          if [ -z "$cruise_url" ]; then
+            echo "skip no cruise URLs in sitemap — skipping detail check"
+            exit 0
+          fi
+          echo "testing $cruise_url"
+          body=$(curl -sL --max-time 20 "$cruise_url")
+          size=${#body}
+          if [ "$size" -lt 10000 ]; then
+            echo "bad cruise detail body only ${size} bytes — likely empty shell" >&2
+            exit 1
+          fi
+          echo "ok  cruise detail renders (${size} bytes)"
