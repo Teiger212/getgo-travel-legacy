@@ -47,11 +47,11 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               className="flex items-center"
             >
               <Image
-                src="/images/logo-placeholder.png"
+                src="/images/logo.svg"
                 alt={brandName}
-                width={140}
-                height={36}
-                className="h-9 w-auto object-contain"
+                width={56}
+                height={56}
+                className="h-14 w-auto object-contain"
               />
             </Link>
           </SheetTitle>
