@@ -27,7 +27,6 @@ export async function generateMetadata({
     locale,
     titleKey: "toursTitle",
     descriptionKey: "toursDescription",
-    ogImagePath: "/images/og-tours.jpg",
   })
 }
 
