@@ -43,7 +43,7 @@ export function ShortlistBadge({ className }: ShortlistBadgeProps) {
         )}
       >
         <Heart
-          className="size-5 transition-transform duration-200"
+          className="size-6 transition-transform duration-200"
           fill={hydrated && count > 0 ? "currentColor" : "none"}
           strokeWidth={2}
         />
@@ -52,7 +52,7 @@ export function ShortlistBadge({ className }: ShortlistBadgeProps) {
             key={bumpKey}
             aria-hidden="true"
             className={cn(
-              "absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-emerald-bay px-1 text-[10px] font-bold leading-none text-white tabular-nums",
+              "absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-bay px-1 text-[10px] font-bold leading-none text-white tabular-nums",
               "ring-2 ring-background",
               bumpKey === 0
                 ? "motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-50 motion-safe:duration-200"
