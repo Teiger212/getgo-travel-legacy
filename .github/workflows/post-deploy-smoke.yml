@@ -74,7 +74,7 @@ jobs:
             exit 1
           fi
 
-      - name: Verify OG image resolves
+      - name: Verify OG image resolves as a real PNG
         run: |
           set -euo pipefail
           og=$(
@@ -87,13 +87,30 @@ jobs:
             echo "bad no og:image meta tag on homepage" >&2
             exit 1
           fi
-          code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 20 "$og")
-          if [ "$code" = "200" ]; then
-            echo "ok  og image resolves: $og -> $code"
-          else
-            echo "bad og image $og -> $code (regression of #141 proxy bypass?)" >&2
+
+          # Satori (next/og) failures often return HTML 500 with
+          # content-type: image/png — so status alone is not enough.
+          # Also check content-type and PNG magic bytes (\x89PNG).
+          tmp=$(mktemp)
+          read -r code ctype < <(
+            curl -sL --max-time 20 -o "$tmp" \
+              -w "%{http_code} %{content_type}\n" "$og"
+          )
+          if [ "$code" != "200" ]; then
+            echo "bad og image $og -> $code" >&2
             exit 1
           fi
+          case "$ctype" in
+            image/png*) ;;
+            *) echo "bad og image content-type: $ctype" >&2; exit 1 ;;
+          esac
+          magic=$(head -c 8 "$tmp" | xxd -p)
+          if [ "$magic" != "89504e470d0a1a0a" ]; then
+            echo "bad og image missing PNG magic bytes (got: $magic) — satori render failed" >&2
+            exit 1
+          fi
+          size=$(wc -c < "$tmp")
+          echo "ok  og image is a valid PNG (${size} bytes): $og"
 
       - name: Verify a cruise detail page renders
         run: |
