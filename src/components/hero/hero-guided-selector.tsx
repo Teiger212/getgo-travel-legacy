@@ -141,7 +141,7 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
               <button
                 key={opt}
                 type="button"
-                className="w-full min-h-[44px] rounded-xl border border-border bg-white/80 px-5 py-3.5 text-left text-sm font-medium text-foreground transition-colors hover:border-emerald-bay hover:bg-emerald-bay/5"
+                className="w-full min-h-11 rounded-xl border border-border bg-white/80 px-5 py-3.5 text-left text-sm font-medium text-foreground transition-colors hover:border-emerald-bay hover:bg-emerald-bay/5"
                 onClick={() => handleSelect(opt)}
               >
                 {t(`${question.key}.${opt}`)}
