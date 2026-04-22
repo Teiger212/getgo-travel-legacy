@@ -46,7 +46,9 @@ const nextConfig: NextConfig = {
   },
 }
 
-const sentryWebpackPluginOptions = {
+// Sentry build-time options. Naming is bundler-agnostic — @sentry/nextjs v10
+// detects Turbopack vs Webpack automatically; these options apply to both.
+const sentryBuildOptions = {
   // Source-map upload — activates only when SENTRY_AUTH_TOKEN is set in CI (Vercel).
   // Org/project come from env so we never hard-code account identifiers in the repo.
   org: process.env.SENTRY_ORG,
@@ -61,4 +63,4 @@ const sentryWebpackPluginOptions = {
   automaticVercelMonitors: false,
 }
 
-export default withSentryConfig(withNextIntl(nextConfig), sentryWebpackPluginOptions)
+export default withSentryConfig(withNextIntl(nextConfig), sentryBuildOptions)
