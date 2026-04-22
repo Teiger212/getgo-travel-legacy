@@ -11,7 +11,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
   setRequestLocale(locale)
   const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
   return renderOgImage({
-    title: t("homeTitle", { brandName: brand.name }),
+    title: t("homeTitle"),
     subtitle: t("homeDescription", { brandName: brand.name }),
     brandName: brand.name,
   })
