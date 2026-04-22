@@ -7,6 +7,7 @@
     "about": "Về chúng tôi",
     "blog": "Blog",
     "guides": "Hướng dẫn",
+    "faq": "Câu hỏi thường gặp",
     "contact": "Liên hệ",
     "talkToUs": "Trò chuyện cùng chúng tôi"
   },
@@ -265,6 +266,18 @@
     "notSureCta": "Chưa biết đặt ở đâu?",
     "hubLinkText": "Đọc hướng dẫn trung thực về cách đặt tour Việt Nam"
   },
+  "faq": {
+    "pageTitle": "Câu hỏi thường gặp",
+    "pageDescription": "Giải đáp ngắn gọn cho những câu hỏi du khách hay hỏi nhất — đặt chỗ, thanh toán, những gì đã bao gồm, và những điều cần biết trước chuyến đi.",
+    "breadcrumb": "Câu hỏi thường gặp",
+    "category_booking-payment": "Đặt chỗ & thanh toán",
+    "category_tours-cruises": "Tour & du thuyền",
+    "category_practical": "Thông tin thực tế",
+    "category_communication": "Liên lạc & hỗ trợ",
+    "category_inclusions": "Đã bao gồm gì",
+    "emptyTitle": "Câu hỏi thường gặp sắp cập nhật",
+    "emptyDescription": "Chúng tôi đang tổng hợp những câu hỏi phổ biến nhất. Quay lại sau nhé — hoặc liên hệ trực tiếp, chúng tôi sẵn lòng trả lời."
+  },
   "blog": {
     "pageTitle": "Nhật ký du lịch",
     "pageDescription": "Những câu chuyện chân thực, hướng dẫn thực tế và góc nhìn địa phương giúp bạn tận hưởng trọn vẹn trải nghiệm Việt Nam. Viết bởi đội ngũ chúng tôi — chính những người trả lời email và lên kế hoạch chuyến đi cho bạn.",
@@ -399,6 +412,8 @@
     "blogDescription": "Những câu chuyện du lịch chân thực, hướng dẫn thực tế và mẹo từ người địa phương để khám phá Việt Nam — từ du thuyền Vịnh Hạ Long đến ẩm thực đường phố Hà Nội, trekking Sapa và phiêu lưu Mekong. Viết bởi chính đội ngũ lên kế hoạch cho chuyến đi của bạn.",
     "guidesTitle": "Hướng dẫn du lịch",
     "guidesDescription": "Hướng dẫn trung thực, được nghiên cứu kỹ để giúp bạn lên kế hoạch chuyến đi Việt Nam mà không hối tiếc — cách so sánh các kênh đặt tour, chọn cruise hoặc tour phù hợp, và tránh sai lầm phổ biến.",
+    "faqTitle": "Câu hỏi thường gặp về du lịch Việt Nam",
+    "faqDescription": "Giải đáp nhanh những câu hỏi phổ biến về du lịch Việt Nam — đặt chỗ, thanh toán, dịch vụ bao gồm, và những điều cần biết. Viết bởi đội ngũ tại Hà Nội.",
     "toursTitle": "Tour Việt Nam & Campuchia",
     "toursDescription": "Khám phá các tour có hướng dẫn viên khắp Việt Nam và Campuchia. Từ Vịnh Hạ Long đến Sapa, Huế, Hội An và đồng bằng sông Cửu Long — trải nghiệm chân thực với giá minh bạch.",
     "contactTitle": "Liên hệ",

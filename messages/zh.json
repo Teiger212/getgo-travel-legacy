@@ -7,6 +7,7 @@
     "about": "关于我们",
     "blog": "博客",
     "guides": "指南",
+    "faq": "常见问题",
     "contact": "联系我们",
     "talkToUs": "联系我们"
   },
@@ -265,6 +266,18 @@
     "notSureCta": "不知道在哪里预订？",
     "hubLinkText": "阅读我们关于越南旅游预订的诚实指南"
   },
+  "faq": {
+    "pageTitle": "常见问题",
+    "pageDescription": "对旅行者最常问的问题给出直接答案——预订、付款、包含哪些内容，以及实地需要了解的事项。",
+    "breadcrumb": "常见问题",
+    "category_booking-payment": "预订与付款",
+    "category_tours-cruises": "旅行团与邮轮",
+    "category_practical": "实用信息",
+    "category_communication": "沟通与支持",
+    "category_inclusions": "包含内容",
+    "emptyTitle": "常见问题即将上线",
+    "emptyDescription": "我们正在整理旅行者最常问的问题。请稍后再来——或直接联系我们，我们乐意为您解答。"
+  },
   "blog": {
     "pageTitle": "旅行日志",
     "pageDescription": "真实的故事、实用的攻略和当地人的见解，帮助您充分享受越南之旅。由我们的团队撰写——他们也是回复您邮件和规划您行程的同一群人。",
@@ -399,6 +412,8 @@
     "blogDescription": "探索越南的真实旅行故事、实用攻略和本地贴士——从下龙湾邮轮到河内街头美食、沙巴徒步和湄公河探险。由为您规划行程的同一团队撰写。",
     "guidesTitle": "旅行指南",
     "guidesDescription": "诚实、深入研究的指南，帮助您规划一次不后悔的越南之旅——如何比较预订渠道、选择合适的邮轮或行程，以及避免常见错误。",
+    "faqTitle": "越南旅行常见问题",
+    "faqDescription": "对常见的越南旅行问题给出快速解答——预订、付款、包含内容，以及需要了解的事项。由我们在河内的团队撰写。",
     "toursTitle": "越南与柬埔寨旅游线路",
     "toursDescription": "探索越南和柬埔寨的导游线路。从下龙湾到沙巴、顺化、会安和湄公河三角洲——透明定价的真实体验。",
     "contactTitle": "联系我们",

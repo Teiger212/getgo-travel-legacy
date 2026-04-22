@@ -189,6 +189,23 @@ export const GUIDE_SLUGS_QUERY = defineQuery(
   `*[_type == "guide"] { "slug": slug.current, _updatedAt }`,
 )
 
+// FAQ
+
+const FAQ_TRANSLATION_FIELDS = "question, answer"
+
+export const FAQ_ENTRIES_QUERY =
+  defineQuery(`*[_type == "faqEntry"] | order(category asc, order asc, internalName asc) {
+  _id,
+  category,
+  order,
+  isFeatured,
+  ...coalesce(
+    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == $language][0] { ${FAQ_TRANSLATION_FIELDS} },
+    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == "en"][0] { ${FAQ_TRANSLATION_FIELDS} },
+    { "question": internalName, "answer": null }
+  )
+}`)
+
 // Team Members
 
 export const TEAM_MEMBERS_QUERY =

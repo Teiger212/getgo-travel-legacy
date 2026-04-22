@@ -71,6 +71,37 @@ export type NurtureJob = {
   idempotencyKey?: string
 }
 
+export type FaqEntryReference = {
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "faqEntry"
+}
+
+export type FaqEntryTranslation = {
+  _id: string
+  _type: "faqEntryTranslation"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  faqEntry: FaqEntryReference
+  language: "en" | "vi" | "zh" | "ko" | "ja"
+  question: string
+  answer: string
+}
+
+export type FaqEntry = {
+  _id: string
+  _type: "faqEntry"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  internalName: string
+  category: "booking-payment" | "tours-cruises" | "practical" | "communication" | "inclusions"
+  order?: number
+  isFeatured?: boolean
+}
+
 export type GuideReference = {
   _ref: string
   _type: "reference"
@@ -767,6 +798,9 @@ export type AllSanitySchemaTypes =
   | MainImage
   | Seo
   | NurtureJob
+  | FaqEntryReference
+  | FaqEntryTranslation
+  | FaqEntry
   | GuideReference
   | GuideTranslation
   | BlockContent
@@ -1678,6 +1712,28 @@ export type GUIDE_SLUGS_QUERY_RESULT = Array<{
 }>
 
 // Source: src/sanity/lib/queries.ts
+// Variable: FAQ_ENTRIES_QUERY
+// Query: *[_type == "faqEntry"] | order(category asc, order asc, internalName asc) {  _id,  category,  order,  isFeatured,  ...coalesce(    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == $language][0] { question, answer },    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == "en"][0] { question, answer },    { "question": internalName, "answer": null }  )}
+export type FAQ_ENTRIES_QUERY_RESULT = Array<
+  | {
+      _id: string
+      category: "booking-payment" | "communication" | "inclusions" | "practical" | "tours-cruises"
+      order: number | null
+      isFeatured: boolean | null
+      question: string
+      answer: null
+    }
+  | {
+      _id: string
+      category: "booking-payment" | "communication" | "inclusions" | "practical" | "tours-cruises"
+      order: number | null
+      isFeatured: boolean | null
+      question: string
+      answer: string
+    }
+>
+
+// Source: src/sanity/lib/queries.ts
 // Variable: TEAM_MEMBERS_QUERY
 // Query: *[_type == "teamMember"] | order(order asc, internalName asc) {  _id, photo, "photoLqip": photo.asset->metadata.lqip,  ...coalesce(    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio },    { "name": internalName, "role": null, "bio": null }  )}
 export type TEAM_MEMBERS_QUERY_RESULT = Array<
@@ -2316,6 +2372,7 @@ declare module "@sanity/client" {
     '*[_type == "guide"] | order(isFeatured desc, lastReviewed desc) {\n  _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,\n  regions, isFeatured, lastReviewed,\n  ...coalesce(\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt },\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt },\n    { "title": internalName, "excerpt": null }\n  )\n}': GUIDES_QUERY_RESULT
     '*[_type == "guide" && slug.current == $slug][0] {\n  _id, _updatedAt, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,\n  regions, isFeatured, lastReviewed,\n  relatedProducts[]->{ _type, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description },\n      *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description },\n      { "name": internalName }\n    )\n  },\n  relatedGuides[]->{ _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,\n    ...coalesce(\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt },\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt },\n      { "title": internalName, "excerpt": null }\n    )\n  },\n  ...coalesce(\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title, excerpt, body, tableOfContents, seo },\n    *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title, excerpt, body, tableOfContents, seo },\n    { "title": internalName, "body": null, "excerpt": null, "tableOfContents": null, "seo": null }\n  )\n}': GUIDE_BY_SLUG_QUERY_RESULT
     '*[_type == "guide"] { "slug": slug.current, _updatedAt }': GUIDE_SLUGS_QUERY_RESULT
+    '*[_type == "faqEntry"] | order(category asc, order asc, internalName asc) {\n  _id,\n  category,\n  order,\n  isFeatured,\n  ...coalesce(\n    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == $language][0] { question, answer },\n    *[_type == "faqEntryTranslation" && faqEntry._ref == ^._id && language == "en"][0] { question, answer },\n    { "question": internalName, "answer": null }\n  )\n}': FAQ_ENTRIES_QUERY_RESULT
     '*[_type == "teamMember"] | order(order asc, internalName asc) {\n  _id, photo, "photoLqip": photo.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio },\n    { "name": internalName, "role": null, "bio": null }\n  )\n}': TEAM_MEMBERS_QUERY_RESULT
     '*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {\n  _id, rating,\n  ...coalesce(\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { name, text },\n    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { name, text },\n    { "name": internalName, "text": "" }\n  )\n}': FEATURED_TESTIMONIALS_QUERY_RESULT
     '*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {\n  _id, platform, reviewerName, rating, text, reviewDate, platformUrl\n}': FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT
