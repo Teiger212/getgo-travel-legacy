@@ -6,6 +6,7 @@
     "explore": "探索",
     "about": "关于我们",
     "blog": "博客",
+    "guides": "指南",
     "contact": "联系我们",
     "talkToUs": "联系我们"
   },
@@ -252,6 +253,18 @@
     "ctaDescription": "无论您是刚开始憧憬越南之旅还是准备预订，我们的团队都随时为您服务——没有压力，没有义务。",
     "browseCruises": "Compare cruises"
   },
+  "guides": {
+    "pageTitle": "旅行指南",
+    "pageDescription": "诚实、深入研究的指南，帮助您规划一次不后悔的越南之旅。",
+    "breadcrumb": "指南",
+    "lastReviewed": "最后审查",
+    "relatedGuidesHeading": "相关指南",
+    "featuredBadge": "精选",
+    "emptyTitle": "指南即将推出",
+    "emptyDescription": "我们正在撰写诚实的指南。请稍后再来。",
+    "notSureCta": "不知道在哪里预订？",
+    "hubLinkText": "阅读我们关于越南旅游预订的诚实指南"
+  },
   "blog": {
     "pageTitle": "旅行日志",
     "pageDescription": "真实的故事、实用的攻略和当地人的见解，帮助您充分享受越南之旅。由我们的团队撰写——他们也是回复您邮件和规划您行程的同一群人。",
@@ -384,6 +397,8 @@
     "aboutDescription": "认识{brandName}背后的团队。总部位于河内，我们亲自审核越南各地的每一个游轮和旅游项目。",
     "blogTitle": "旅行日志",
     "blogDescription": "探索越南的真实旅行故事、实用攻略和本地贴士——从下龙湾邮轮到河内街头美食、沙巴徒步和湄公河探险。由为您规划行程的同一团队撰写。",
+    "guidesTitle": "旅行指南",
+    "guidesDescription": "诚实、深入研究的指南，帮助您规划一次不后悔的越南之旅——如何比较预订渠道、选择合适的邮轮或行程，以及避免常见错误。",
     "toursTitle": "越南与柬埔寨旅游线路",
     "toursDescription": "探索越南和柬埔寨的导游线路。从下龙湾到沙巴、顺化、会安和湄公河三角洲——透明定价的真实体验。",
     "contactTitle": "联系我们",

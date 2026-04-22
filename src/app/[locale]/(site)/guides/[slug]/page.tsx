@@ -1,0 +1,258 @@
+import type { TypedObject } from "@portabletext/types"
+import { Calendar } from "lucide-react"
+import type { Metadata } from "next"
+import Image from "next/image"
+import { notFound } from "next/navigation"
+import { getTranslations, setRequestLocale } from "next-intl/server"
+import { JsonLdScript } from "next-seo"
+import { FadeIn } from "@/components/animations/fade-in"
+import { ReadingProgress } from "@/components/blog/reading-progress"
+import { Breadcrumbs } from "@/components/layout/breadcrumbs"
+import { PortableText } from "@/components/shared/portable-text"
+import { Separator } from "@/components/ui/separator"
+import { Link } from "@/i18n/navigation"
+import { getBrand } from "@/lib/brand"
+import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
+import { isSanityConfigured } from "@/sanity/lib/client"
+import { sanityFetch, sanityFetchStatic } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
+import { GUIDE_BY_SLUG_QUERY, GUIDE_SLUGS_QUERY } from "@/sanity/lib/queries"
+
+export async function generateStaticParams() {
+  const { client, isSanityConfigured: configured } = await import("@/sanity/lib/client")
+  if (!configured || !client) return []
+  const guides = await client
+    .withConfig({ useCdn: false })
+    .fetch<{ slug: string }[]>(GUIDE_SLUGS_QUERY)
+  const uniqueSlugs = [...new Set((guides ?? []).map((g) => g.slug))]
+  // Pre-render English only at build time; other locales build on-demand via ISR
+  return uniqueSlugs.map((slug) => ({ locale: "en", slug }))
+}
+
+export const revalidate = 86400 // 24 hours
+
+interface GuideDetailDoc {
+  _id: string
+  _updatedAt?: string
+  slug: string | null
+  title: string | null
+  excerpt: string | null
+  body: unknown
+  lastReviewed: string | null
+  mainImage: { alt?: string | null; asset?: unknown } | null
+  mainImageLqip: string | null
+  seo?: { metaTitle?: string | null; metaDescription?: string | null } | null
+  relatedProducts?: Array<{
+    _type: "cruise" | "tour"
+    slug: string | null
+    name: string | null
+    mainImage?: { alt?: string | null; asset?: unknown } | null
+    lqip?: string | null
+  }> | null
+  relatedGuides?: Array<{
+    _id: string
+    slug: string | null
+    title: string | null
+    excerpt: string | null
+    mainImage?: { alt?: string | null; asset?: unknown } | null
+    mainImageLqip?: string | null
+  }> | null
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>
+}): Promise<Metadata> {
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
+  const guide = await sanityFetchStatic<GuideDetailDoc>({
+    query: GUIDE_BY_SLUG_QUERY,
+    params: { slug, language: locale },
+    tags: ["guide"],
+  })
+
+  const path = `/guides/${slug}`
+  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+
+  const ogImage =
+    isSanityConfigured && guide?.mainImage?.asset
+      ? urlFor(guide.mainImage as Parameters<typeof urlFor>[0])
+          .width(1200)
+          .height(630)
+          .url()
+      : `${BASE_URL}/images/og-default.jpg`
+
+  const { name: brandName } = await getBrand()
+  const title = guide?.seo?.metaTitle || guide?.title || `Guide — ${brandName}`
+  const description = guide?.seo?.metaDescription || guide?.excerpt || ""
+
+  return {
+    title,
+    description,
+    alternates: {
+      languages: getAlternateLanguages(path),
+      canonical,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: brandName,
+      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      type: "article",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  }
+}
+
+export default async function GuideDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>
+}) {
+  const { locale, slug } = await params
+  setRequestLocale(locale)
+
+  const [t, nt, guide, brand] = await Promise.all([
+    getTranslations("guides"),
+    getTranslations("nav"),
+    sanityFetch<GuideDetailDoc>({
+      query: GUIDE_BY_SLUG_QUERY,
+      params: { slug, language: locale },
+      tags: ["guide"],
+    }),
+    getBrand(),
+  ])
+  const brandName = brand.name
+
+  if (!guide) notFound()
+
+  const title = guide.title ?? ""
+  const lastReviewedDate = guide.lastReviewed
+    ? new Date(guide.lastReviewed).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : null
+
+  const imageUrl =
+    isSanityConfigured && guide.mainImage?.asset
+      ? urlFor(guide.mainImage as Parameters<typeof urlFor>[0])
+          .width(1200)
+          .height(630)
+          .url()
+      : null
+
+  return (
+    <main className="py-16 sm:py-24">
+      <ReadingProgress articleSelector="article" />
+      <JsonLdScript
+        data={buildJsonLdGraph(
+          generateArticleJsonLd({
+            title,
+            description: guide.excerpt ?? undefined,
+            url:
+              locale === "en"
+                ? `${BASE_URL}/guides/${slug}`
+                : `${BASE_URL}/${locale}/guides/${slug}`,
+            locale,
+            datePublished: guide.lastReviewed ?? undefined,
+            dateModified: guide._updatedAt ?? guide.lastReviewed ?? undefined,
+            authorName: brandName,
+            brandName,
+            imageUrl: imageUrl ?? undefined,
+          }),
+        )}
+        scriptKey="graph"
+      />
+      <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: nt("home"), href: "/" },
+            { label: t("breadcrumb"), href: "/guides" },
+            { label: title },
+          ]}
+          locale={locale}
+        />
+
+        <FadeIn direction="up">
+          {imageUrl ? (
+            <div className="aspect-[21/9] sm:aspect-video relative sm:rounded-xl overflow-hidden -mx-4 sm:mx-0">
+              <Image
+                src={imageUrl}
+                alt={guide.mainImage?.alt || title}
+                fill
+                className="object-cover"
+                sizes="100vw"
+                priority
+                {...(guide.mainImageLqip
+                  ? { placeholder: "blur" as const, blurDataURL: guide.mainImageLqip }
+                  : {})}
+              />
+            </div>
+          ) : (
+            <div className="aspect-[21/9] sm:aspect-video sm:rounded-xl bg-neutral-200 -mx-4 sm:mx-0" />
+          )}
+
+          <header className="mt-6">
+            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {title}
+            </h1>
+            {guide.excerpt && <p className="mt-4 text-lg text-muted-foreground">{guide.excerpt}</p>}
+            {lastReviewedDate && (
+              <div className="mt-4 flex items-center gap-1 text-sm text-muted-foreground">
+                <Calendar className="size-4" />
+                <span>
+                  {t("lastReviewed")} {lastReviewedDate}
+                </span>
+              </div>
+            )}
+          </header>
+        </FadeIn>
+
+        <Separator className="my-8" />
+
+        {guide.body ? (
+          <FadeIn direction="up" delay={0.1}>
+            <div className="prose prose-neutral max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-2xl prose-h3:text-xl prose-a:text-primary hover:prose-a:underline">
+              <PortableText value={guide.body as TypedObject | TypedObject[]} />
+            </div>
+          </FadeIn>
+        ) : null}
+
+        {guide.relatedGuides && guide.relatedGuides.length > 0 && (
+          <FadeIn direction="up" delay={0.2}>
+            <Separator className="my-12" />
+            <section>
+              <h2 className="text-xl font-semibold mb-4">{t("relatedGuidesHeading")}</h2>
+              <ul className="space-y-3">
+                {guide.relatedGuides
+                  .filter((rg) => rg.slug)
+                  .map((rg) => (
+                    <li key={rg._id}>
+                      <Link href={`/guides/${rg.slug}`} className="text-primary hover:underline">
+                        {rg.title}
+                      </Link>
+                      {rg.excerpt && (
+                        <p className="text-sm text-muted-foreground mt-1">{rg.excerpt}</p>
+                      )}
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          </FadeIn>
+        )}
+      </article>
+    </main>
+  )
+}

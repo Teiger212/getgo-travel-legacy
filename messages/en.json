@@ -4,6 +4,7 @@
     "cruises": "Cruises",
     "about": "About",
     "blog": "Blog",
+    "guides": "Guides",
     "contact": "Contact",
     "talkToUs": "Talk to Us",
     "tours": "Tours",
@@ -252,6 +253,18 @@
     "ctaDescription": "Whether you are just starting to dream about Vietnam or ready to book, our team is here to help — no pressure, no obligation.",
     "browseCruises": "Compare cruises"
   },
+  "guides": {
+    "pageTitle": "Travel Guides",
+    "pageDescription": "Honest, researched guides to help you plan a Vietnam trip you won't regret.",
+    "breadcrumb": "Guides",
+    "lastReviewed": "Last reviewed",
+    "relatedGuidesHeading": "Related guides",
+    "featuredBadge": "Featured",
+    "emptyTitle": "Guides coming soon",
+    "emptyDescription": "We're writing honest guides to help you plan your trip. Check back soon.",
+    "notSureCta": "Not sure where to book?",
+    "hubLinkText": "Read our honest guide to Vietnam tour booking"
+  },
   "blog": {
     "pageTitle": "Travel Journal",
     "pageDescription": "Honest stories, practical guides, and local insights to help you get the most out of your Vietnam experience. Written by our team — the same people who answer your emails and plan your trips.",
@@ -384,6 +397,8 @@
     "aboutDescription": "Meet the local team behind {brandName}. Based in Hanoi, we personally vet every cruise and tour we recommend across Vietnam.",
     "blogTitle": "Travel Journal",
     "blogDescription": "Honest travel stories, practical guides, and local tips for exploring Vietnam — from Ha Long Bay cruises to Hanoi street food, Sapa treks, and Mekong adventures. Written by the same team that plans your trips.",
+    "guidesTitle": "Travel Guides",
+    "guidesDescription": "Honest, researched guides to help you plan a Vietnam trip you won't regret — how to compare booking paths, pick the right cruise or tour, and avoid common mistakes.",
     "toursTitle": "Vietnam & Cambodia Tours",
     "toursDescription": "Explore guided tours across Vietnam and Cambodia. From Ha Long Bay to Sapa, Hue, Hoi An, and the Mekong Delta — authentic experiences with transparent pricing.",
     "contactTitle": "Contact Us",
