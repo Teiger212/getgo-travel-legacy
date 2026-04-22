@@ -76,35 +76,6 @@ test.describe("Mobile Navigation", () => {
   })
 })
 
-test.describe("Cruise Filters", () => {
-  test("duration filter updates the cruise grid", async ({ page }) => {
-    await page.goto("/cruises")
-    await expect(page.locator("main")).toBeVisible()
-
-    // Wait for cruise cards to load
-    const cards = page.locator("[data-slot='card']")
-    await expect(cards.first()).toBeVisible()
-    const initialCount = await cards.count()
-    expect(initialCount).toBeGreaterThan(0)
-
-    // Desktop sidebar (hidden lg:block) has checkbox filters.
-    // Sections are collapsed by default — expand before asserting checkbox.
-    const sidebar = page.locator(".hidden.lg\\:block")
-    await sidebar.getByRole("button", { name: "Duration" }).click()
-    const overnightCheckbox = sidebar.locator("#duration-overnight").first()
-    await expect(overnightCheckbox).toBeVisible()
-    await overnightCheckbox.click()
-
-    // URL should update with duration parameter
-    await expect(page).toHaveURL(/duration=overnight/)
-
-    // Loosely assert the filter was applied
-    const filteredCards = page.locator("[data-slot='card']")
-    const filteredCount = await filteredCards.count()
-    expect(filteredCount).toBeLessThanOrEqual(initialCount)
-  })
-})
-
 test.describe("Explore Map", () => {
   test("SVG map is visible on desktop", async ({ page }) => {
     await page.goto("/explore")

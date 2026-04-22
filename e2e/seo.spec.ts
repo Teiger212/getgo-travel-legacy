@@ -119,12 +119,10 @@ test.describe("SEO Metadata", () => {
     await page.goto("/blog")
     await expect(page.locator("main")).toBeVisible()
 
-    const blogLink = page.locator("a[href*='/blog/']").first()
-    // Skip test gracefully if no blog posts exist yet
-    if ((await blogLink.count()) === 0) {
-      test.skip(true, "No blog posts available to test")
-      return
-    }
+    // Blog posts stream in after initial HTML via a Suspense boundary, so
+    // wait for the link to become visible instead of skipping on initial count.
+    const blogLink = page.locator("main a[href*='/blog/']").first()
+    await expect(blogLink).toBeVisible({ timeout: 10_000 })
     await blogLink.click()
     await page.waitForURL(/\/blog\//)
     await expect(page.locator("h1")).toBeVisible()

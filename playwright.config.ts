@@ -9,14 +9,6 @@ export default defineConfig({
   reporter: "list",
   timeout: 30_000,
 
-  expect: {
-    toHaveScreenshot: {
-      animations: "disabled",
-      maxDiffPixelRatio: 0.02,
-      threshold: 0.2,
-    },
-  },
-
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000",
     trace: "on-first-retry",

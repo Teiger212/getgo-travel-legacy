@@ -25,15 +25,11 @@ test.describe("Mobile Components", () => {
     await firstCruiseLink.click()
     await page.waitForURL(/\/cruises\//)
 
-    // Data guard: check if hero-sentinel exists
-    const hasSentinel = await page
-      .locator("#hero-sentinel")
-      .isVisible()
-      .catch(() => false)
-    if (!hasSentinel) {
-      test.skip()
-      return
-    }
+    // #hero-sentinel is a zero-size marker div for IntersectionObserver — every
+    // cruise detail page renders it (see src/app/[locale]/(site)/cruises/[slug]/page.tsx).
+    // Check count instead of isVisible, since zero-size elements always report
+    // !isVisible and the previous guard silently skipped this test on every run.
+    await expect(page.locator("#hero-sentinel")).toHaveCount(1)
 
     // Pre-scroll assertion: CTA should NOT be visible before scrolling
     // StickyMobileCTA returns null when not visible (no DOM element)
