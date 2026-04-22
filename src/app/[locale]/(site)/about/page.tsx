@@ -35,7 +35,6 @@ export async function generateMetadata({
     locale,
     titleKey: "aboutTitle",
     descriptionKey: "aboutDescription",
-    ogImagePath: "/images/og-about.jpg",
     brandName: brand.name,
   })
 }
