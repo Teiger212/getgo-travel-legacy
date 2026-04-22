@@ -3,10 +3,12 @@
 import { verifyEmail } from "@emailcheck/email-validator-js"
 import { headers } from "next/headers"
 import { Resend } from "resend"
+import { parseAttributionSnapshot } from "@/lib/analytics/attribution"
 import { buildInquiryEmail, getInquiryRecipients, isSpamSubmission } from "@/lib/contact-inquiry"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { contactSchema } from "@/lib/schemas/contact"
 import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
+import { createCrmPerson } from "@/lib/twenty-crm"
 
 const TRANSIENT_RETRY_STATUSES = new Set([408, 409, 425, 429, 500, 502, 503, 504])
 const MAX_ATTEMPTS = 3
@@ -111,6 +113,28 @@ export async function sendContactEmail(data: unknown) {
   if (!delivery.ok) {
     return { success: false as const, error: "delivery_failed" } satisfies ContactSubmissionResult
   }
+
+  // Fire-and-forget: mirror the lead into Twenty CRM so ops sees it in the
+  // pipeline alongside walk-ins and chat leads. Env-gated — no-ops when
+  // TWENTY_CRM_URL / TWENTY_CRM_API_TOKEN are not set in the environment.
+  const firstTouch = parseAttributionSnapshot(parsed.data.attributionFirstTouch)
+  createCrmPerson({
+    name: parsed.data.name,
+    email: parsed.data.email,
+    phone: parsed.data.phone,
+    source: "website_form",
+    interest: parsed.data.type,
+    travelDates: parsed.data.travelDates,
+    groupSize: parsed.data.groupSize,
+    note: parsed.data.message,
+    utmSource: firstTouch?.utmSource,
+    utmMedium: firstTouch?.utmMedium,
+    utmCampaign: firstTouch?.utmCampaign,
+    landingPath: firstTouch?.landingPath,
+    referrer: firstTouch?.referrer,
+  }).catch(() => {
+    // Non-blocking: CRM record creation is best-effort
+  })
 
   // Fire-and-forget: a successful inquiry means the user is already in the
   // funnel, so any pending shortlist nurture Email 2 for this address is
