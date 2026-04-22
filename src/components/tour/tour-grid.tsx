@@ -28,11 +28,18 @@ export async function TourGrid({ tours, totalCount, filteredCount, featuredItem 
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
-      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain">
+      {/* Sticky, scrollable sidebar. No overscroll-contain so scroll chains to
+          the page at the end of the filter list — footer stays reachable. */}
+      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
         <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
       </aside>
 
-      <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-3">
+      {/* Main content column: bounded height + internal scroll so the page
+          stays compact and the footer is a short scroll away, not a full
+          catalogue's worth. Dropping overscroll-contain is what fixed the
+          trapped-at-the-end feel — wheel now chains to the page at the grid
+          boundary. */}
+      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
         <div className="lg:hidden">
           <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>

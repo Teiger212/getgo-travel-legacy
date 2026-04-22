@@ -34,13 +34,19 @@ export async function CruiseGrid({
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[260px_1fr] lg:items-start lg:gap-8">
-      {/* Desktop sidebar — sticky, scrollable if tall */}
-      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain">
+      {/* Desktop sidebar — sticky, scrollable if tall.
+          No overscroll-contain: once the user scrolls past the filter list,
+          the page takes over and the footer becomes reachable. */}
+      <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
         <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
       </aside>
 
-      {/* Main content column: mobile filter bar + product grid */}
-      <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-3">
+      {/* Main content column: mobile filter bar + product grid.
+          Bounded height with internal scroll so the page stays compact and the
+          footer is a short scroll away, not a full catalogue's worth of scroll.
+          No overscroll-contain — letting the wheel chain to the page at the
+          grid's bottom edge is what makes the footer actually reachable. */}
+      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
         {/* Mobile filter trigger bar — only visible below lg breakpoint */}
         <div className="lg:hidden">
           <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
