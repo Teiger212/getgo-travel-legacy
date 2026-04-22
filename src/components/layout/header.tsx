@@ -38,12 +38,12 @@ export function Header() {
         {/* Logo */}
         <Link href="/" aria-label={`${brandName} — home`} className="flex items-center">
           <Image
-            src="/images/logo-placeholder.png"
+            src="/images/logo.svg"
             alt={brandName}
-            width={140}
-            height={36}
+            width={56}
+            height={56}
             priority
-            className="h-9 w-auto object-contain"
+            className="h-14 w-auto object-contain"
           />
         </Link>
 
