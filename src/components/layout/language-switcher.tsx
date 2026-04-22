@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
         >
           <Globe className="size-4" />
           {FlagComponent && (
-            <FlagComponent className="hidden h-4 w-6 shrink-0 overflow-hidden rounded-[2px] sm:inline-block" />
+            <FlagComponent className="hidden h-4 w-6 shrink-0 overflow-hidden rounded-sm sm:inline-block" />
           )}
         </button>
       </PopoverTrigger>
@@ -51,7 +51,7 @@ export function LanguageSwitcher() {
                 locale === lang.code ? "bg-secondary font-medium" : ""
               }`}
             >
-              {Flag && <Flag className="h-4 w-6 shrink-0 overflow-hidden rounded-[2px]" />}
+              {Flag && <Flag className="h-4 w-6 shrink-0 overflow-hidden rounded-sm" />}
               {lang.label}
             </button>
           )
