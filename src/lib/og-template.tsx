@@ -14,8 +14,13 @@ const MIDNIGHT = "#134E4A"
 const NEUTRAL_DARK = "#1c1c1c"
 const NEUTRAL_MID = "#4b5563"
 
-// Logo inlined at render time so ImageResponse (satori) can draw it.
+// Assets inlined at render time so ImageResponse (satori) can draw them.
+// Fonts are vendored in /public/fonts/og/ because the upstream Google Fonts
+// gstatic URLs rotate version segments (v35 → v37, etc.) and 404 without notice,
+// which makes satori parse the 404 HTML as OpenType and crash every OG route.
 const LOGO_PATH = path.join(process.cwd(), "public/images/logo.svg")
+const LORA_BOLD_PATH = path.join(process.cwd(), "public/fonts/og/Lora-Bold.ttf")
+const JAKARTA_MEDIUM_PATH = path.join(process.cwd(), "public/fonts/og/PlusJakartaSans-Medium.ttf")
 
 function readLogo(): string {
   try {
@@ -25,16 +30,9 @@ function readLogo(): string {
   }
 }
 
-async function loadFonts() {
-  const [loraBold, jakartaMedium] = await Promise.all([
-    fetch("https://fonts.gstatic.com/s/lora/v35/0QI6MX1D_JOuGQbT0gvTJPa787weuxJBkq18ndeMZQ.ttf", {
-      cache: "force-cache",
-    }).then((r) => r.arrayBuffer()),
-    fetch(
-      "https://fonts.gstatic.com/s/plusjakartasans/v8/LDIbaomQNQcsA88c7O9yZ4KMCoOg4Ko16J9Ekp0wIA.ttf",
-      { cache: "force-cache" },
-    ).then((r) => r.arrayBuffer()),
-  ])
+function loadFonts() {
+  const loraBold = readFileSync(LORA_BOLD_PATH)
+  const jakartaMedium = readFileSync(JAKARTA_MEDIUM_PATH)
   return [
     { name: "Lora", data: loraBold, style: "normal" as const, weight: 700 as const },
     { name: "Jakarta", data: jakartaMedium, style: "normal" as const, weight: 500 as const },
@@ -54,7 +52,7 @@ export async function renderOgImage({
   brandName,
   accentLabel,
 }: RenderOgOptions): Promise<ImageResponse> {
-  const fonts = await loadFonts()
+  const fonts = loadFonts()
   const logoSvg = readLogo()
   const logoDataUri = logoSvg
     ? `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString("base64")}`
