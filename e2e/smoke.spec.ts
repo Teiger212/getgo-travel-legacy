@@ -117,20 +117,15 @@ test.describe("Smoke Tests", () => {
     await page.goto("/blog")
     await expect(page.locator("main")).toBeVisible()
 
-    // When Sanity has no blog posts, the listing shows an empty state — that's valid.
-    // When posts exist, clicking a link should navigate to the detail page without
-    // the static-to-dynamic runtime error (fixed by using sanityFetchStatic).
+    // Blog posts stream in via a Suspense boundary after initial HTML, so wait
+    // for the first article link instead of relying on the initial DOM. The
+    // previous "skip if no articles" guard silently masked streaming problems
+    // and never actually exercised the click-through path.
     const articleLink = page.locator("main a[href*='/blog/']").first()
-    const hasArticles = await articleLink.isVisible().catch(() => false)
-
-    if (hasArticles) {
-      await articleLink.click()
-      await page.waitForURL(/\/blog\//)
-      await expect(page.locator("main")).toBeVisible()
-      await expect(page.locator("h1")).toBeVisible()
-    } else {
-      // No posts in Sanity — verify empty state renders without error
-      await expect(page.locator("main h3")).toBeVisible()
-    }
+    await expect(articleLink).toBeVisible({ timeout: 10_000 })
+    await articleLink.click()
+    await page.waitForURL(/\/blog\//)
+    await expect(page.locator("main")).toBeVisible()
+    await expect(page.locator("h1")).toBeVisible()
   })
 })
