@@ -312,3 +312,23 @@ export function generatePersonJsonLd(members: { name: string; role?: string | nu
     ...(member.role ? { jobTitle: member.role } : {}),
   }))
 }
+
+/**
+ * FAQPage schema for Google rich snippets on the /faq page.
+ * Feed it an array of {question, answer} — both must be plain text.
+ */
+export function generateFaqPageJsonLd(input: {
+  questions: Array<{ question: string; answer: string }>
+}) {
+  return {
+    "@type": "FAQPage" as const,
+    mainEntity: input.questions.map((q) => ({
+      "@type": "Question" as const,
+      name: q.question,
+      acceptedAnswer: {
+        "@type": "Answer" as const,
+        text: q.answer,
+      },
+    })),
+  }
+}

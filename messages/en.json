@@ -5,6 +5,7 @@
     "about": "About",
     "blog": "Blog",
     "guides": "Guides",
+    "faq": "FAQ",
     "contact": "Contact",
     "talkToUs": "Talk to Us",
     "tours": "Tours",
@@ -265,6 +266,18 @@
     "notSureCta": "Not sure where to book?",
     "hubLinkText": "Read our honest guide to Vietnam tour booking"
   },
+  "faq": {
+    "pageTitle": "Frequently Asked Questions",
+    "pageDescription": "Straight answers to the questions travelers ask us most — booking, payment, what's included, and what to expect on the ground.",
+    "breadcrumb": "FAQ",
+    "category_booking-payment": "Booking & Payment",
+    "category_tours-cruises": "Tours & Cruises",
+    "category_practical": "Practical Information",
+    "category_communication": "Communication & Support",
+    "category_inclusions": "What's Included",
+    "emptyTitle": "FAQs coming soon",
+    "emptyDescription": "We're collecting the questions travelers ask us most. Check back soon, or reach out — we're happy to answer directly."
+  },
   "blog": {
     "pageTitle": "Travel Journal",
     "pageDescription": "Honest stories, practical guides, and local insights to help you get the most out of your Vietnam experience. Written by our team — the same people who answer your emails and plan your trips.",
@@ -399,6 +412,8 @@
     "blogDescription": "Honest travel stories, practical guides, and local tips for exploring Vietnam — from Ha Long Bay cruises to Hanoi street food, Sapa treks, and Mekong adventures. Written by the same team that plans your trips.",
     "guidesTitle": "Travel Guides",
     "guidesDescription": "Honest, researched guides to help you plan a Vietnam trip you won't regret — how to compare booking paths, pick the right cruise or tour, and avoid common mistakes.",
+    "faqTitle": "Vietnam Travel FAQ",
+    "faqDescription": "Quick answers to common Vietnam travel questions — booking, payment, inclusions, and what to expect. Written by our team in Hanoi.",
     "toursTitle": "Vietnam & Cambodia Tours",
     "toursDescription": "Explore guided tours across Vietnam and Cambodia. From Ha Long Bay to Sapa, Hue, Hoi An, and the Mekong Delta — authentic experiences with transparent pricing.",
     "contactTitle": "Contact Us",
