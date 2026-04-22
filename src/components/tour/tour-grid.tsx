@@ -32,7 +32,11 @@ export async function TourGrid({ tours, totalCount, filteredCount, featuredItem 
         <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
       </aside>
 
-      <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-3">
+      {/* Main content column flows down the page naturally — making it sticky +
+          overflow-auto (which we used to) nests a scroll inside the page scroll
+          and produces a trapped-at-the-end feel once the grid is taller than
+          the viewport. */}
+      <div className="min-w-0">
         <div className="lg:hidden">
           <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>
