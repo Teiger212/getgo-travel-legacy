@@ -53,10 +53,7 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
   }
 }
 
-export function mapTourToCard(
-  tour: SanityTour,
-  opts: MapOptions = {},
-): ProductCardData & { highlights?: string[] } {
+export function mapTourToCard(tour: SanityTour, opts: MapOptions = {}): ProductCardData {
   const { imageWidth = 800, imageHeight = 500 } = opts
   return {
     id: tour._id,
