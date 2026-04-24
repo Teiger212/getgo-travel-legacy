@@ -8,7 +8,7 @@ import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, toBcp47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import {
   buildJsonLdGraph,
@@ -45,7 +45,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: brandName,
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      locale: toBcp47(locale),
       type: "website",
     },
     twitter: {

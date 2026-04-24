@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { routing } from "@/i18n/routing"
-import { BASE_URL, DEFAULT_BRAND, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, DEFAULT_BRAND, toBcp47 } from "@/lib/constants"
 
 interface PageMetadataOptions {
   path: string
@@ -48,7 +48,7 @@ export async function buildPageMetadata({
       description,
       url: canonical,
       siteName: brandName ?? DEFAULT_BRAND,
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      locale: toBcp47(locale),
       type: "website",
     },
     twitter: {

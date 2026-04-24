@@ -19,7 +19,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { useFilterState } from "@/hooks/use-filter-state"
 import { Link } from "@/i18n/navigation"
-import { LOCALE_TO_BCP47 } from "@/lib/constants"
+import { toBcp47 } from "@/lib/constants"
 import { computeReadingTime } from "@/lib/reading-time"
 
 const CATEGORIES = [
@@ -106,7 +106,7 @@ function FeaturedRow({
   t: ReturnType<typeof useTranslations<"blog">>
   tc: ReturnType<typeof useTranslations<"common">>
 }) {
-  const bcp47Locale = LOCALE_TO_BCP47[locale] ?? locale
+  const bcp47Locale = toBcp47(locale)
 
   return (
     <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
@@ -210,7 +210,7 @@ function BlogCard({
   t: ReturnType<typeof useTranslations<"blog">>
   tc: ReturnType<typeof useTranslations<"common">>
 }) {
-  const bcp47Locale = LOCALE_TO_BCP47[locale] ?? locale
+  const bcp47Locale = toBcp47(locale)
   const categoryLabel = getCategoryLabel(post.category, t)
   const readingMinutes = computeReadingTime(post.excerpt ?? "")
 

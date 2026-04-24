@@ -12,7 +12,7 @@ import { PortableText } from "@/components/shared/portable-text"
 import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, LOCALE_TO_BCP47, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -102,7 +102,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: brandName,
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      locale: toBcp47(locale),
       type: "article",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
