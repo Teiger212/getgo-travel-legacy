@@ -63,7 +63,7 @@ export function getBrandConfigFromHostname(hostname: string): BrandConfig {
   return DEFAULT_BRAND_CONFIG
 }
 
-/** Backward-compatible wrapper — returns just the brand display name. */
+/** Convenience helper — returns just the brand display name. */
 export function getBrandFromHostname(hostname: string): string {
   return getBrandConfigFromHostname(hostname).name
 }
