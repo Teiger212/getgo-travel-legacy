@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedBlogPostMetaStatic, getCachedBlogPostStatic } from "@/sanity/lib/fetch"
@@ -46,7 +46,7 @@ export async function generateMetadata({
   const post = await getCachedBlogPostMetaStatic(slug, locale)
 
   const path = `/blog/${slug}`
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+  const canonical = buildCanonicalUrl(path, locale)
 
   const ogImage =
     isSanityConfigured && post?.featuredImage
@@ -151,10 +151,7 @@ export default async function BlogPostPage({
             generateArticleJsonLd({
               title: typedPost.title,
               description: typedPost.excerpt ?? undefined,
-              url:
-                locale === "en"
-                  ? `${BASE_URL}/blog/${typedPost.slug}`
-                  : `${BASE_URL}/${locale}/blog/${typedPost.slug}`,
+              url: buildCanonicalUrl(`/blog/${typedPost.slug}`, locale),
               locale,
               datePublished: typedPost.publishedAt ?? undefined,
               dateModified: typedPost._updatedAt,

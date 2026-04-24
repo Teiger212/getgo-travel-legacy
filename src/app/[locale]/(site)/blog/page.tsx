@@ -6,8 +6,8 @@ import type { BlogPostItem } from "@/components/blog/blog-grid"
 import { BlogGrid } from "@/components/blog/blog-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { LOCALE_TO_BCP47 } from "@/lib/constants"
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -47,14 +47,13 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const posts = sanityPosts ?? []
   const useSanity = posts.length > 0
 
-  const pageUrl = locale === "en" ? `${BASE_URL}/blog` : `${BASE_URL}/${locale}/blog`
+  const pageUrl = buildCanonicalUrl("/blog", locale)
   const collectionItems = useSanity
     ? posts
         .filter((p) => p.title)
         .map((p) => ({
           name: p.title,
-          url:
-            locale === "en" ? `${BASE_URL}/blog/${p.slug}` : `${BASE_URL}/${locale}/blog/${p.slug}`,
+          url: buildCanonicalUrl(`/blog/${p.slug}`, locale),
         }))
     : undefined
 

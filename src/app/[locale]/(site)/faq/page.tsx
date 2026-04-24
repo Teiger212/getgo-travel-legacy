@@ -9,8 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { BASE_URL } from "@/lib/constants"
-import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import {
   buildJsonLdGraph,
   generateCollectionPageJsonLd,
@@ -88,7 +87,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
     if (list) list.push(entry)
   }
 
-  const pageUrl = locale === "en" ? `${BASE_URL}/faq` : `${BASE_URL}/${locale}/faq`
+  const pageUrl = buildCanonicalUrl("/faq", locale)
   const collectionItems = entries.map((e) => ({ name: e.question, url: pageUrl }))
 
   const hasEntries = entries.length > 0

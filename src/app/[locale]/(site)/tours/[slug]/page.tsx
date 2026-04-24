@@ -24,7 +24,7 @@ import { Separator } from "@/components/ui/separator"
 import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { formatDuration } from "@/lib/format-duration"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 
@@ -59,8 +59,7 @@ export async function generateMetadata({
 
   const title = tour.seo?.metaTitle || tour.name
   const description = tour.seo?.metaDescription || tour.description
-  const canonical =
-    locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
+  const canonical = buildCanonicalUrl(`/tours/${slug}`, locale)
 
   const ogImage =
     isSanityConfigured && tour.mainImage

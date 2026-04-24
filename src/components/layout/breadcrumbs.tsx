@@ -9,7 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL } from "@/lib/constants"
+import { buildCanonicalUrl } from "@/lib/i18n-metadata"
 
 export interface BreadcrumbEntry {
   label: string
@@ -27,7 +27,7 @@ export function Breadcrumbs({ items, locale, currentPath }: BreadcrumbsProps) {
     .filter((item) => item.href || currentPath)
     .map((item) => {
       const path = item.href ?? currentPath ?? "/"
-      const url = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+      const url = buildCanonicalUrl(path, locale)
       return { name: item.label, item: url }
     })
 

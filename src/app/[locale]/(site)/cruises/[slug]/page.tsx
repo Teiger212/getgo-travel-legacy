@@ -24,7 +24,7 @@ import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
 import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
 import { formatDuration } from "@/lib/format-duration"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
@@ -58,7 +58,7 @@ export async function generateMetadata({
   const cruise = await getCachedCruiseMeta(slug, locale)
 
   const path = `/cruises/${slug}`
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+  const canonical = buildCanonicalUrl(path, locale)
 
   const ogImage =
     isSanityConfigured && cruise?.mainImage

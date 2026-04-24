@@ -7,7 +7,7 @@ import type { TourCardData } from "@/components/tour/tour-grid"
 import { TourGrid } from "@/components/tour/tour-grid"
 import { tourismRegions } from "@/data/regions"
 import { BASE_URL } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { filterAndSortTours } from "@/lib/tour-filter-helpers"
@@ -38,7 +38,7 @@ export async function generateMetadata({
   const title = t(`${region}.title` as Parameters<typeof t>[0])
   const description = t(`${region}.description` as Parameters<typeof t>[0])
   const path = `/tours/region/${region}`
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+  const canonical = buildCanonicalUrl(path, locale)
 
   return {
     title,
@@ -98,17 +98,11 @@ export default async function TourRegionPage({
 
   const heading = t(`${region}.heading` as Parameters<typeof t>[0])
   const intro = t(`${region}.intro` as Parameters<typeof t>[0])
-  const pageUrl =
-    locale === "en"
-      ? `${BASE_URL}/tours/region/${region}`
-      : `${BASE_URL}/${locale}/tours/region/${region}`
+  const pageUrl = buildCanonicalUrl(`/tours/region/${region}`, locale)
 
   const collectionItems = regionTours.map((tour) => ({
     name: tour.name,
-    url:
-      locale === "en"
-        ? `${BASE_URL}/tours/${tour.slug}`
-        : `${BASE_URL}/${locale}/tours/${tour.slug}`,
+    url: buildCanonicalUrl(`/tours/${tour.slug}`, locale),
   }))
 
   return (

@@ -13,7 +13,7 @@ import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import { getBrand } from "@/lib/brand"
 import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch, sanityFetchStatic } from "@/sanity/lib/fetch"
@@ -76,7 +76,7 @@ export async function generateMetadata({
   })
 
   const path = `/guides/${slug}`
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+  const canonical = buildCanonicalUrl(path, locale)
 
   const ogImage =
     isSanityConfigured && guide?.mainImage?.asset
@@ -161,10 +161,7 @@ export default async function GuideDetailPage({
           generateArticleJsonLd({
             title,
             description: guide.excerpt ?? undefined,
-            url:
-              locale === "en"
-                ? `${BASE_URL}/guides/${slug}`
-                : `${BASE_URL}/${locale}/guides/${slug}`,
+            url: buildCanonicalUrl(`/guides/${slug}`, locale),
             locale,
             datePublished: guide.lastReviewed ?? undefined,
             dateModified: guide._updatedAt ?? guide.lastReviewed ?? undefined,

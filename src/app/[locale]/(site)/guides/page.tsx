@@ -5,8 +5,7 @@ import { Suspense } from "react"
 import type { GuideListItem } from "@/components/guides/guide-grid"
 import { GuideGrid } from "@/components/guides/guide-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
-import { BASE_URL } from "@/lib/constants"
-import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
@@ -74,11 +73,10 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
       mainImageAlt: g.mainImage?.alt ?? null,
     }))
 
-  const pageUrl = locale === "en" ? `${BASE_URL}/guides` : `${BASE_URL}/${locale}/guides`
+  const pageUrl = buildCanonicalUrl("/guides", locale)
   const collectionItems = guides.map((g) => ({
     name: g.title ?? "",
-    url:
-      locale === "en" ? `${BASE_URL}/guides/${g.slug}` : `${BASE_URL}/${locale}/guides/${g.slug}`,
+    url: buildCanonicalUrl(`/guides/${g.slug}`, locale),
   }))
 
   return (
