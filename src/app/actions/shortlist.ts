@@ -36,15 +36,11 @@ export type ShortlistEmailResult =
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
-// 24h window on the idempotency lookup; matches the nurture cancellation window.
-// Exclude terminal statuses so a user who cancelled a prior send (list_updated,
-// click, unsubscribe, manual) or who hit a persistent failure (failed_email1)
-// can retry with the same payload and get a fresh send instead of a silent
-// "already sent" short-circuit on a dead job.
+// 24h window matches the nurture cancellation window. Excluding terminal
+// statuses lets a user retry with the same payload after a prior cancel or
+// persistent failure instead of silently short-circuiting on a dead job.
 const IDEMPOTENCY_QUERY = groq`*[_type=="nurtureJob" && idempotencyKey==$key && !(status in ["cancelled","sent","failed_email1","skipped"]) && dateTime(createdAt) > dateTime(now()) - 60*60*24][0]{ _id }`
 
-// Coalesce translation name → parent name; fallback the region label from
-// cruise (cruiseArea) or tour (regionId) shapes in one pass.
 const HYDRATE_QUERY = groq`*[_id in $ids]{
   "id": _id,
   "slug": slug.current,
@@ -91,14 +87,12 @@ async function hydrateItems(ids: string[], locale: ShortlistLocale): Promise<Sho
 export async function sendShortlistEmailAction(
   raw: ShortlistEmailInput,
 ): Promise<ShortlistEmailResult> {
-  // 1. Validate input shape
   const parsed = shortlistEmailSchema.safeParse(raw)
   if (!parsed.success) {
     return { success: false, error: "invalid_input", code: "persistent" }
   }
   const input = parsed.data
 
-  // 2. Rate limit: 3 submissions per IP per hour
   const h = await getHeaders()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
   const { allowed } = await checkRateLimit(`shortlist:${ip}`, {
@@ -109,7 +103,6 @@ export async function sendShortlistEmailAction(
     return { success: false, error: "rate_limited", code: "persistent" }
   }
 
-  // 3. Honeypot + timing spam check (reuses contact form's rules)
   if (isSpamSubmission({ website: input.website, submittedAt: input.submittedAt })) {
     return { success: true, delivered: false, ignoredAsSpam: true }
   }
@@ -118,7 +111,7 @@ export async function sendShortlistEmailAction(
     return { success: false, error: "empty_shortlist", code: "empty_shortlist" }
   }
 
-  // 3. Email validation — reject bad MX/disposable, fail open on DNS errors
+  // Reject bad MX / disposable addresses; fail open on DNS errors.
   try {
     const verdict = await verifyEmail({
       emailAddress: input.email,
@@ -133,7 +126,6 @@ export async function sendShortlistEmailAction(
     // DNS / validator failure — fall through
   }
 
-  // 4. Idempotency replay
   const slugs = input.state.items.map((i) => i.slug)
   const idempotencyKey = buildIdempotencyKey({
     email: input.email,
@@ -146,17 +138,22 @@ export async function sendShortlistEmailAction(
     return { success: true, delivered: true, jobId: existing._id }
   }
 
-  // 4a. Cancel any prior active nurture for this email — the user has changed
-  // their shortlist (different idempotency key), so previously scheduled
-  // Email 2s would be stale if left in place. Awaited so the cancel settles
+  // Cancel any prior active nurture for this email before scheduling a new
+  // one — the shortlist has changed (different idempotency key), so any
+  // previously scheduled Email 2 would be stale. Awaited so the cancel settles
   // before we schedule the replacement, avoiding a stacked-send race.
   try {
     await cancelNurtureByEmail(input.email, "list_updated")
-  } catch {
+  } catch (err) {
     // Best-effort — a cancel failure shouldn't block a new legitimate send.
+    // Log so a stuck Sanity connection doesn't silently leave stacked nurtures.
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] nurture cancel failed", {
+      email: input.email,
+      message: message.slice(0, 300),
+    })
   }
 
-  // 5. Hydrate product data for the template
   const items = await hydrateItems(
     input.state.items.map((i) => i.id),
     input.locale,
@@ -165,7 +162,7 @@ export async function sendShortlistEmailAction(
     return { success: false, error: "no_products_found", code: "persistent" }
   }
 
-  // 6. Persist the pending nurtureJob (audit trail + idempotency anchor)
+  // Persist the nurtureJob as the audit trail + idempotency anchor.
   if (!sanityWriteClient) {
     return { success: false, error: "not_configured", code: "persistent" }
   }
@@ -213,7 +210,7 @@ export async function sendShortlistEmailAction(
     "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
   }
 
-  // 7. Send Email 1 with transient-status retry
+  // Email 1 with transient-status retry.
   let email1Id: string | null = null
   let lastError: { statusCode?: number; message?: string } | null = null
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
@@ -261,7 +258,8 @@ export async function sendShortlistEmailAction(
     return { success: false, error: `email1_failed:${status ?? "unknown"}`, code }
   }
 
-  // 8. Schedule Email 2 48h out — best-effort; Email 1 is the primary deliverable
+  // Email 2 is best-effort — a scheduling failure must not mark the whole
+  // action failed, since Email 1 (the primary deliverable) is already sent.
   let email2Id: string | null = null
   try {
     const { data } = await resend.emails.send({
@@ -275,8 +273,15 @@ export async function sendShortlistEmailAction(
       scheduledAt: "in 48 hours",
     })
     email2Id = data?.id ?? null
-  } catch {
-    // partial success — Email 1 is already in flight
+  } catch (err) {
+    // Partial success — Email 1 is already in flight. Log so nurture-pipeline
+    // breakage surfaces; without this the Email 2 deliverable can silently
+    // disappear for every user while the primary send keeps succeeding.
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] email2 schedule failed", {
+      jobId: job._id,
+      message: message.slice(0, 300),
+    })
   }
 
   await sanityWriteClient

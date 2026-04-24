@@ -4,6 +4,7 @@ import { Expand } from "lucide-react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useState } from "react"
+import type { GalleryImage } from "@/lib/sanity-mappers"
 import { cn } from "@/lib/utils"
 
 // The lightbox pulls in framer-motion + Radix Dialog. Load that chunk only
@@ -12,12 +13,6 @@ const ImageLightbox = dynamic(
   () => import("./image-lightbox").then((m) => ({ default: m.ImageLightbox })),
   { ssr: false },
 )
-
-interface GalleryImage {
-  url: string
-  alt: string
-  lqip?: string
-}
 
 interface ImageGalleryLabels {
   morePhotos: string
@@ -55,9 +50,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
 
   return (
     <>
-      {/* Gallery Grid */}
       <div className="grid grid-cols-1 gap-2 md:grid-cols-4 md:grid-rows-2">
-        {/* Main image */}
         <button
           type="button"
           className="relative aspect-[4/3] cursor-pointer overflow-hidden rounded-xl md:col-span-2 md:row-span-2 md:rounded-l-xl md:rounded-r-none"
@@ -76,7 +69,6 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
           <div className="absolute inset-0 bg-black/0 transition-colors hover:bg-black/10" />
         </button>
 
-        {/* Thumbnail images */}
         {thumbImages.map((img, i) => (
           <button
             type="button"
@@ -98,7 +90,6 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
               {...(img.lqip ? { placeholder: "blur", blurDataURL: img.lqip } : {})}
             />
             <div className="absolute inset-0 bg-black/0 transition-colors hover:bg-black/10" />
-            {/* Show remaining count on last visible thumb */}
             {i === 3 && remainingCount > 0 && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/40">
                 <span className="text-lg font-semibold text-white">
@@ -109,7 +100,6 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
           </button>
         ))}
 
-        {/* Mobile: Show all button */}
         <button
           type="button"
           className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-muted py-3 text-sm font-medium text-muted-foreground md:hidden"

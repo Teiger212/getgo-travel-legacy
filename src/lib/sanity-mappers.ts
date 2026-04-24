@@ -9,20 +9,10 @@ interface MapOptions {
   imageHeight?: number
 }
 
-/**
- * Maps a Sanity cruise doc to the UI-shape `ProductCardData`.
- *
- * Pure function — no `t` parameter. Duration display is derived at render time
- * by `<ProductCardDuration>` from the numeric fields. Cruises expose their
- * embarkation area via `cruiseArea` (the raw English enum value stored in
- * Sanity: "Ha Long Bay", "Lan Ha Bay", "Bai Tu Long Bay", "Mekong Delta") —
- * NOT via `regionId`, because `regions[0]` is always "halong" for all 3 Ha Long
- * variants and would mislabel Lan Ha Bay / Bai Tu Long Bay cruises.
- *
- * Translation into the active locale happens at the render site via
- * `<ProductCardCruiseAreaLabel>` which maps the raw value to the existing
- * `cruises.locationXxx` i18n keys used by the filter UI.
- */
+// Cruises surface `cruiseArea` (raw English enum: "Ha Long Bay", "Lan Ha Bay",
+// "Bai Tu Long Bay", "Mekong Delta") rather than `regionId`. `regions[0]` is
+// always "halong" for the three Ha Long variants and would mislabel Lan Ha
+// Bay / Bai Tu Long Bay cruises. Translation happens at the render site.
 export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): ProductCardData {
   const { imageWidth = 800, imageHeight = 500 } = opts
   return {
@@ -53,10 +43,7 @@ export function mapCruiseToCard(cruise: SanityCruise, opts: MapOptions = {}): Pr
   }
 }
 
-export function mapTourToCard(
-  tour: SanityTour,
-  opts: MapOptions = {},
-): ProductCardData & { highlights?: string[] } {
+export function mapTourToCard(tour: SanityTour, opts: MapOptions = {}): ProductCardData {
   const { imageWidth = 800, imageHeight = 500 } = opts
   return {
     id: tour._id,
@@ -91,11 +78,6 @@ export interface GalleryImage {
   lqip?: string
 }
 
-/**
- * Builds a gallery image array from a Sanity product's mainImage + gallery fields.
- * Used by both cruise and tour detail pages to avoid duplicating the
- * urlFor().width(1200).height(800).auto("format").quality(85) chain.
- */
 export function buildGalleryImages(product: {
   mainImage?: { alt?: string } | null
   gallery?: Array<{ alt?: string }> | null

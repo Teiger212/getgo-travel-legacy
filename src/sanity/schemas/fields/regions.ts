@@ -1,15 +1,8 @@
 import { defineArrayMember, defineField } from "sanity"
 
-/**
- * Shared tourism region options used by both cruise and tour schemas.
- *
- * Cruises populate `regions` with a single value (always `["halong"]` or `["mekong"]`)
- * to support cross-product region filtering (EXPL-02). Tours support multi-region
- * entries for itineraries that cross tourism areas.
- *
- * Keep this list in sync with `messages/{locale}.json` `explore.region_*` keys
- * and with `src/data/regions.ts`.
- */
+// Must stay in sync with `messages/{locale}.json` `explore.region_*` keys and
+// `src/data/regions.ts`. Cruises populate `regions` with a single value; tours
+// may carry multiple for itineraries that cross tourism areas.
 export const REGION_OPTIONS: Array<{ title: string; value: string }> = [
   { title: "Ha Long Bay", value: "halong" },
   { title: "Hanoi", value: "hanoi" },

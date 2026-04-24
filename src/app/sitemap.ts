@@ -71,7 +71,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const entries: MetadataRoute.Sitemap = []
 
-  // Static pages
   for (const page of staticPages) {
     entries.push({
       url: localizedUrl(page.path, defaultLocale),
@@ -82,7 +81,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Cruise detail pages
   for (const { slug, _updatedAt } of cruiseSlugs) {
     const path = `/cruises/${slug}`
     entries.push({
@@ -94,7 +92,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Tour detail pages
   for (const { slug, _updatedAt } of tourSlugs) {
     const path = `/tours/${slug}`
     entries.push({
@@ -106,7 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Blog post pages (deduplicate — blogSlugs has one entry per locale per slug, pick latest _updatedAt)
+  // blogSlugs has one entry per (locale, slug); dedupe to slug with the latest _updatedAt.
   const blogSlugMap = new Map<string, string>()
   for (const { slug, _updatedAt } of blogSlugs) {
     const existing = blogSlugMap.get(slug)
@@ -125,7 +122,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Guide pages (evergreen; same slug across all locales since parent+translation pattern)
   for (const { slug, _updatedAt } of guideSlugs) {
     const path = `/guides/${slug}`
     entries.push({
@@ -137,7 +133,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Cruise area pages (pSEO)
   for (const areaSlug of CRUISE_AREA_SLUGS) {
     const path = `/cruises/area/${areaSlug}`
     entries.push({
@@ -149,7 +144,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Tour region pages (pSEO)
   for (const region of tourismRegions) {
     const path = `/tours/region/${region.id}`
     entries.push({

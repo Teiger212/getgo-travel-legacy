@@ -1,13 +1,7 @@
-/**
- * Pure filter/sort helpers for tour filtering.
- * Extracted from tour-grid.tsx for testability.
- */
-
 import { matchBestFor, matchPrice } from "@/lib/filter-helpers"
 import type { RawSearchParams } from "@/lib/types"
 import { readMultiParam } from "@/lib/utils"
 
-// Re-export shared matchers under tour-prefixed names for backward compat
 export { matchBestFor as matchTourBestFor, matchPrice as matchTourPrice }
 
 export const TOUR_FILTER_KEYS = ["duration", "price", "bestFor", "region"] as const

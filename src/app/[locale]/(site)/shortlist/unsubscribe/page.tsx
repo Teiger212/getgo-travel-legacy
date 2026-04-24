@@ -2,10 +2,6 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 
-// Confirmation landing after /api/shortlist/unsubscribe. Server-rendered,
-// locale-aware, noindex — this page is only reached via email links and
-// should never show up in search.
-
 export const revalidate = false
 
 export async function generateMetadata({

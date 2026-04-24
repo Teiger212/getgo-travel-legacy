@@ -2,20 +2,14 @@
 
 import { motion, useReducedMotion, type Variants } from "framer-motion"
 import type { ReactNode } from "react"
-
-type Direction = "up" | "down" | "left" | "right" | "none"
+import type { Direction } from "./types"
 
 interface StaggerChildrenProps {
   children: ReactNode
-  /** Delay between each child animation */
   staggerDelay?: number
-  /** Initial delay before the first child */
   delay?: number
-  /** Duration of each child's animation */
   duration?: number
-  /** Direction children slide in from */
   direction?: Direction
-  /** Distance in pixels for the slide effect */
   distance?: number
   className?: string
   viewportOnce?: boolean
@@ -44,7 +38,6 @@ export function StaggerChildren({
   const prefersReducedMotion = useReducedMotion()
   const offset = directionOffset[direction]
 
-  // When reduced motion is preferred, skip stagger delays
   const containerVariants: Variants = prefersReducedMotion
     ? {
         hidden: {},
@@ -90,13 +83,11 @@ export function StaggerChildren({
       viewport={{ once: viewportOnce, margin: viewportMargin }}
       className={className}
     >
-      {/* Re-export itemVariants so children can use them */}
       {children}
     </motion.div>
   )
 }
 
-/** Wrap each child that should be staggered */
 export function StaggerItem({
   children,
   className,

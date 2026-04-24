@@ -1,5 +1,6 @@
-// Phase 23: Booking flow component — preserved for future use when direct booking launches.
-// Uncomment and restore the import in cruises/[slug]/page.tsx when ready.
+// Disabled at launch — we're inquiry-only until direct booking ships.
+// To re-enable: uncomment the body below and restore the import in
+// cruises/[slug]/page.tsx.
 
 /*
 "use client"

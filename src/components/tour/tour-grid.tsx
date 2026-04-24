@@ -34,11 +34,8 @@ export async function TourGrid({ tours, totalCount, filteredCount, featuredItem 
         <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
       </aside>
 
-      {/* Main content column: bounded height + internal scroll so the page
-          stays compact and the footer is a short scroll away, not a full
-          catalogue's worth. Dropping overscroll-contain is what fixed the
-          trapped-at-the-end feel — wheel now chains to the page at the grid
-          boundary. */}
+      {/* Main content column: bounded + internal scroll, wheel chains to the
+          page at the edges (no overscroll-contain) so footer stays reachable. */}
       <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
         <div className="lg:hidden">
           <TourFilters totalCount={totalCount} filteredCount={filteredCount} />

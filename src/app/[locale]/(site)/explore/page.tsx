@@ -85,28 +85,23 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         )}
         scriptKey="graph"
       />
-      {/* Map Section */}
       <section className="mt-12">
-        {/* Desktop: Interactive SVG map */}
         <div className="mt-8 hidden lg:block">
           <Suspense fallback={<Skeleton className="h-[600px] rounded-2xl" />}>
             <VietnamMap />
           </Suspense>
         </div>
 
-        {/* Mobile: Swipeable region carousel */}
         <div className="mt-8">
           <RegionCarousel />
         </div>
       </section>
 
-      {/* Featured Products — tinted band wrapping both sections (D-07, D-09) */}
       {(handpickedCruises.length > 0 || handpickedTours.length > 0) && (
         <section
           aria-label="Featured products"
           className="mt-16 rounded-2xl bg-warm-sand/20 px-6 py-12 sm:mt-20 sm:px-8 sm:py-16"
         >
-          {/* Featured Cruises */}
           {handpickedCruises.length > 0 && (
             <section>
               <div className="flex items-end justify-between">
@@ -147,7 +142,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
             </section>
           )}
 
-          {/* Featured Tours — 2-col at lg for visual differentiation from cruises (D-08) */}
+          {/* 2-col at lg differentiates tours from cruises above. */}
           {handpickedTours.length > 0 && (
             <section className={handpickedCruises.length > 0 ? "mt-16 sm:mt-20" : ""}>
               <div className="flex items-end justify-between">
@@ -179,7 +174,6 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
         </section>
       )}
 
-      {/* CTA */}
       <CtaSection
         title={t("ctaTitle")}
         subtitle={t("ctaDescription")}

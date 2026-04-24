@@ -22,8 +22,7 @@ import { BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
 export async function generateStaticParams() {
-  // Use client.fetch directly in generateStaticParams — avoids draftMode() entirely
-  // and follows Sanity best practice for static param generation
+  // Direct client.fetch here — generateStaticParams can't call draftMode().
   const { client, isSanityConfigured: configured } = await import("@/sanity/lib/client")
   if (!configured || !client) return []
   const posts = await client
@@ -180,7 +179,6 @@ export default async function BlogPostPage({
           locale={locale}
         />
 
-        {/* Featured Image (hero-first layout) */}
         <FadeIn direction="up">
           {typedPost.featuredImage ? (
             <div className="aspect-[21/9] sm:aspect-video relative sm:rounded-xl overflow-hidden -mx-4 sm:mx-0">
@@ -205,7 +203,6 @@ export default async function BlogPostPage({
             </div>
           )}
 
-          {/* Article Header */}
           <header className="mt-6">
             {categoryLabel && <Badge variant="secondary">{categoryLabel}</Badge>}
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -252,7 +249,6 @@ export default async function BlogPostPage({
           </header>
         </FadeIn>
 
-        {/* Article Body */}
         <FadeIn delay={0.2}>
           {typedPost.body ? (
             <div className="mt-10">
@@ -265,7 +261,6 @@ export default async function BlogPostPage({
 
         <Separator className="my-10" />
 
-        {/* Author */}
         {author && (
           <div className="flex items-start gap-4">
             {author.photo ? (
@@ -305,7 +300,6 @@ export default async function BlogPostPage({
           </div>
         )}
 
-        {/* Editorial CTA — contextual catalog links (per D-01 through D-09) */}
         <BlogEditorialCta
           category={typedPost.category}
           regions={typedPost.regions}

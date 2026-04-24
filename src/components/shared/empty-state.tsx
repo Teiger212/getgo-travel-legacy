@@ -5,7 +5,6 @@ interface EmptyStateProps {
   heading: string
   body: string
   clearLabel: string
-  /** When true, renders a ClearFiltersButton that resets the URL query string. */
   showClear?: boolean
 }
 

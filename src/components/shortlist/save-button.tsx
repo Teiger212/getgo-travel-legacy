@@ -25,8 +25,8 @@ export function SaveButton({ product, surface, className }: SaveButtonProps) {
   const pagePath = usePathname()
   const { isSaved, toggleItem, hydrated } = useShortlist()
   const saved = hydrated && isSaved(product.id)
-  // Increments on each click — keyed onto the Heart so the pop animation
-  // remounts and re-fires every toggle (not just first save).
+  // Keyed onto <Heart> so the pop animation re-fires on every toggle, not
+  // just the first mount.
   const [popKey, setPopKey] = useState(0)
 
   const onClick = (e: MouseEvent<HTMLButtonElement>) => {

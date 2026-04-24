@@ -74,7 +74,6 @@ export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionPro
           })}
         </StaggerChildren>
 
-        {/* Stats + contact — single compact row */}
         <div className="mt-14 flex flex-wrap items-center justify-center gap-x-16 gap-y-4 border-t border-emerald-bay/10 pt-10">
           {stats.map((stat, i) => {
             const parsed = parseStatValue(stat.value ?? "")

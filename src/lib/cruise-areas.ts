@@ -1,17 +1,10 @@
-/**
- * Cruise area definitions — maps URL slugs to Sanity `cruiseArea` enum values.
- *
- * Used by programmatic SEO pages (`/cruises/area/[area]`) and the sitemap.
- * The Sanity field stores human-readable English strings like "Ha Long Bay";
- * URL slugs are kebab-cased equivalents for clean URLs.
- */
-
+// The Sanity `cruiseArea` field stores human-readable English strings like
+// "Ha Long Bay"; the URL slug is the kebab-cased equivalent.
 export interface CruiseArea {
-  /** URL slug used in `/cruises/area/[slug]` */
   slug: string
-  /** Exact value stored in Sanity `cruiseArea` field */
+  /** Exact value stored in Sanity `cruiseArea` field. */
   sanityValue: string
-  /** i18n key suffix for title/description in `cruiseAreas` namespace */
+  /** i18n key suffix for title/description in `cruiseAreas` namespace. */
   i18nKey: string
 }
 
@@ -30,5 +23,4 @@ export function getCruiseAreaBySanityValue(sanityValue: string): CruiseArea | un
   return CRUISE_AREAS.find((a) => a.sanityValue === sanityValue)
 }
 
-/** All valid area slugs — used by generateStaticParams. */
 export const CRUISE_AREA_SLUGS = CRUISE_AREAS.map((a) => a.slug)

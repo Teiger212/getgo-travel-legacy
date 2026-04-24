@@ -71,12 +71,11 @@ export function DetailView({
   const [vx, vy, vw, vh] = sectionViewBox[section].split(" ").map(Number)
   const tooltipStyle: React.CSSProperties = (() => {
     if (!tooltipCoords) {
-      // Fallback: center-top (original position)
       return { left: "50%", top: "1rem", transform: "translateX(-50%)" }
     }
     const rawLeft = ((tooltipCoords.cx - vx) / vw) * 100
     const rawTop = ((tooltipCoords.cy - vy) / vh) * 100
-    // Clamp: keep tooltip within container bounds (addresses review overflow concern)
+    // Keep tooltip within container bounds.
     const clampedLeft = Math.max(10, Math.min(90, rawLeft))
     const clampedTop = Math.max(8, rawTop)
     return {

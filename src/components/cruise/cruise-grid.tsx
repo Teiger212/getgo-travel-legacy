@@ -47,7 +47,6 @@ export async function CruiseGrid({
           No overscroll-contain — letting the wheel chain to the page at the
           grid's bottom edge is what makes the footer actually reachable. */}
       <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
-        {/* Mobile filter trigger bar — only visible below lg breakpoint */}
         <div className="lg:hidden">
           <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
         </div>

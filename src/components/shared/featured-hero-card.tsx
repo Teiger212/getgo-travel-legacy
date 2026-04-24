@@ -5,7 +5,6 @@ import { Link } from "@/i18n/navigation"
 
 interface FeaturedHeroCardProps {
   item: ProductCardData
-  /** URL prefix — "/cruises" or "/tours" */
   href: string
   editorPickLabel: string
   viewLabel: string
@@ -32,7 +31,6 @@ export function FeaturedHeroCard({
   return (
     <div className="mb-6 overflow-hidden rounded-lg border border-border/50 bg-card">
       <div className="md:grid md:grid-cols-[2fr_3fr]">
-        {/* Image */}
         <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[260px]">
           <Image
             src={item.imageUrl}
@@ -42,20 +40,17 @@ export function FeaturedHeroCard({
             sizes="(max-width: 768px) 100vw, 40vw"
             {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
           />
-          {item.id && item.productType && (
-            <SaveButton
-              product={{
-                id: item.id,
-                slug: item.slug,
-                productType: item.productType,
-                name: item.name,
-              }}
-              surface="card"
-            />
-          )}
+          <SaveButton
+            product={{
+              id: item.id,
+              slug: item.slug,
+              productType: item.productType,
+              name: item.name,
+            }}
+            surface="card"
+          />
         </div>
 
-        {/* Content */}
         <div className="flex flex-col justify-between p-5 md:p-6 lg:p-8">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-emerald-bay">

@@ -5,24 +5,18 @@ import { useCallback } from "react"
 import { usePathname, useRouter } from "@/i18n/navigation"
 
 interface UseFilterStateOptions {
-  /** Param keys to track for active filter count */
   filterKeys: string[]
-  /** Sort param values that should be treated as "default" (deleted from URL) */
+  /** Sort values treated as default (deleted from URL). */
   defaultSortValues?: string[]
 }
 
 interface UseFilterStateReturn {
   searchParams: URLSearchParams
   sort: string
-  /** Get comma-separated param as string array */
   getParamValues: (key: string) => string[]
-  /** Set a single-value param (e.g., sort) */
   setParam: (key: string, value: string) => void
-  /** Toggle a value in a multi-value param */
   handleMultiChange: (key: string, value: string, checked: boolean) => void
-  /** Clear all params */
   clearFilters: () => void
-  /** Number of filter keys that have active selections */
   activeCount: number
   hasActiveFilters: boolean
 }

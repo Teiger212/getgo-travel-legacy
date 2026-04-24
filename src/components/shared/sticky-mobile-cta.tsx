@@ -105,7 +105,6 @@ export function StickyMobileCTA({
 
   const href = buildHref()
 
-  // Simple mode — no pickers, just price + CTA link
   if (!showPickers || !pickerLabels) {
     return (
       <div className="fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden">
@@ -136,7 +135,6 @@ export function StickyMobileCTA({
     )
   }
 
-  // Picker mode — CTA opens a bottom sheet with date + guest pickers
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 flex min-h-16 items-center justify-between border-t bg-background px-4 pb-safe lg:hidden">
       {price > 0 && (
@@ -160,7 +158,6 @@ export function StickyMobileCTA({
             </SheetDescription>
           </SheetHeader>
           <div className="space-y-5 py-2">
-            {/* Date Picker */}
             <div className="space-y-1.5">
               <p className="text-sm font-medium text-muted-foreground">
                 {pickerLabels.checkInDate}
@@ -186,7 +183,6 @@ export function StickyMobileCTA({
               />
             </div>
 
-            {/* Guest Counter — label + controls on same row */}
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-muted-foreground">{pickerLabels.guests}</p>
               <div className="flex items-center gap-3">
@@ -216,7 +212,6 @@ export function StickyMobileCTA({
               </div>
             </div>
 
-            {/* Continue CTA */}
             <Button size="lg" className="h-12 w-full" asChild>
               <Link
                 href={href}

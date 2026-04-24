@@ -6,12 +6,10 @@ import { useState } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { SectionHeader } from "@/components/shared/section-header"
 import { urlFor } from "@/sanity/lib/image"
-import type { TEAM_MEMBERS_QUERY_RESULT } from "@/sanity/types.generated"
-
-type TeamMember = Extract<TEAM_MEMBERS_QUERY_RESULT[number], { name: string }>
+import type { SanityTeamMember } from "@/sanity/types"
 
 interface TeamSectionProps {
-  team: TeamMember[]
+  team: SanityTeamMember[]
   title: string
   subtitle: string
   photoPlaceholder: string
@@ -23,7 +21,6 @@ export function TeamSection({ team, title, subtitle, photoPlaceholder }: TeamSec
       <div className="mx-auto max-w-6xl">
         <SectionHeader title={title} subtitle={subtitle} centered />
 
-        {/* Desktop — 2x2 editorial grid */}
         <div className="mt-14 hidden gap-x-12 gap-y-14 sm:grid sm:grid-cols-2 lg:gap-x-16 lg:gap-y-16">
           {team.map((member, index) => (
             <FadeIn key={member._id} direction="up" delay={index * 0.08}>
@@ -45,7 +42,6 @@ export function TeamSection({ team, title, subtitle, photoPlaceholder }: TeamSec
           ))}
         </div>
 
-        {/* Mobile — interactive expandable cards */}
         <div className="mt-10 flex flex-col gap-3 sm:hidden">
           {team.map((member, index) => (
             <TeamCard
@@ -66,7 +62,7 @@ function TeamCard({
   placeholder,
   index,
 }: {
-  member: TeamMember
+  member: SanityTeamMember
   placeholder: string
   index: number
 }) {
@@ -127,7 +123,7 @@ function MemberPhoto({
   placeholder,
   size,
 }: {
-  member: TeamMember
+  member: SanityTeamMember
   placeholder: string
   size: "desktop" | "mobile"
 }) {
