@@ -152,8 +152,14 @@ export async function sendShortlistEmailAction(
   // before we schedule the replacement, avoiding a stacked-send race.
   try {
     await cancelNurtureByEmail(input.email, "list_updated")
-  } catch {
+  } catch (err) {
     // Best-effort — a cancel failure shouldn't block a new legitimate send.
+    // Log so a stuck Sanity connection doesn't silently leave stacked nurtures.
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] nurture cancel failed", {
+      email: input.email,
+      message: message.slice(0, 300),
+    })
   }
 
   // 5. Hydrate product data for the template
@@ -275,8 +281,15 @@ export async function sendShortlistEmailAction(
       scheduledAt: "in 48 hours",
     })
     email2Id = data?.id ?? null
-  } catch {
-    // partial success — Email 1 is already in flight
+  } catch (err) {
+    // Partial success — Email 1 is already in flight. Log so nurture-pipeline
+    // breakage surfaces; without this the Email 2 deliverable can silently
+    // disappear for every user while the primary send keeps succeeding.
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] email2 schedule failed", {
+      jobId: job._id,
+      message: message.slice(0, 300),
+    })
   }
 
   await sanityWriteClient

@@ -42,9 +42,16 @@ export async function cancelNurture(
     try {
       const resend = new Resend(process.env.RESEND_API_KEY ?? "")
       await resend.emails.cancel(job.resendEmail2Id)
-    } catch {
+    } catch (err) {
       // Resend may already have sent or job ID may be gone — still patch Sanity
-      // so local state doesn't drift.
+      // so local state doesn't drift. Log unexpected errors so they surface
+      // rather than hiding genuine API failures behind the "best-effort" banner.
+      const message = err instanceof Error ? err.message : "unknown"
+      console.error("[nurture] resend cancel failed", {
+        jobId,
+        resendId: job.resendEmail2Id,
+        message: message.slice(0, 300),
+      })
     }
   }
 
