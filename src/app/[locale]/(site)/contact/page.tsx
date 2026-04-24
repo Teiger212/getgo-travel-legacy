@@ -205,11 +205,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("contact") }]}
         locale={locale}
       >
-        {/* Mobile-only channels strip — appears above the form */}
         <div className="mb-8 mt-8 block lg:hidden">{ChannelSection}</div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-14">
-          {/* Contact Form */}
           <FadeIn direction="up" delay={0.1} className="lg:col-span-2">
             <Card id="contact-form-card" className="scroll-mt-24">
               <CardHeader>
@@ -231,12 +229,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             </Card>
           </FadeIn>
 
-          {/* Contact Info Sidebar */}
           <FadeIn direction="left" delay={0.2} className="flex flex-col gap-6">
-            {/* Quick contact channels — desktop only (mobile shown above) */}
             <div className="hidden lg:block">{ChannelSection}</div>
 
-            {/* Office details — always visible */}
             <div className="space-y-4">
               {contactDetails.map((item) => (
                 <div key={item.label} className="flex min-h-11 items-start gap-3">
@@ -251,7 +246,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               ))}
             </div>
 
-            {/* Google Maps Embed — always visible */}
             <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-muted lg:aspect-[4/3]">
               <div className="absolute inset-0 flex items-center justify-center">
                 <MapPin className="size-5 animate-pulse text-muted-foreground" />

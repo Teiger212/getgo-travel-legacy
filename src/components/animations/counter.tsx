@@ -4,15 +4,14 @@ import { motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 
 interface CounterProps {
-  /** Target number to count up to */
   target: number
-  /** Suffix to append (e.g., "+", "%") */
+  /** e.g. "+", "%". */
   suffix?: string
-  /** Prefix to prepend (e.g., "$") */
+  /** e.g. "$". */
   prefix?: string
-  /** Duration of the count animation in seconds */
+  /** Seconds. */
   duration?: number
-  /** Delay before starting */
+  /** Seconds. */
   delay?: number
   className?: string
 }
@@ -39,7 +38,6 @@ export function Counter({
   useEffect(() => {
     if (!isInView) return
 
-    // Check prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (prefersReducedMotion) {
       setCount(target)
@@ -53,7 +51,6 @@ export function Counter({
       function update(currentTime: number) {
         const elapsed = (currentTime - startTime) / 1000
         const progress = Math.min(elapsed / duration, 1)
-        // Ease out cubic for natural deceleration
         const eased = 1 - (1 - progress) ** 3
         setCount(Math.round(eased * target))
 

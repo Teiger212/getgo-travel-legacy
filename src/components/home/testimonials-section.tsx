@@ -26,7 +26,6 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
         <SectionHeader title={t("testimonialsTitle")} subtitle={t("testimonialsDescription")} />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-12">
-          {/* Featured testimonial — large pull-quote with decorative accent */}
           <StaggerChildren className="lg:col-span-3">
             <StaggerItem>
               <Card className="relative bg-warm-sand/50 border-0 shadow-none overflow-hidden">
@@ -67,7 +66,6 @@ export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
             </StaggerItem>
           </StaggerChildren>
 
-          {/* Supporting reviews — stacked */}
           <StaggerChildren className="flex flex-col gap-6 lg:col-span-2" staggerDelay={0.15}>
             {reviews.slice(1).map((review, idx) => (
               <StaggerItem key={review._id}>

@@ -95,12 +95,10 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
 
   return (
     <div className={cn("rounded-2xl bg-white/90 p-5 shadow-lg backdrop-blur-sm", className)}>
-      {/* Progress indicator */}
       <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
         {t("step", { current: step + 1, total: 3 })}
       </p>
 
-      {/* Back button */}
       {step > 0 && !navigating && (
         <button
           type="button"

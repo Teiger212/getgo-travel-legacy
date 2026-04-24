@@ -17,10 +17,7 @@ const ORGANIZATION = {
 const TRIPADVISOR_URL =
   "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html"
 
-/**
- * Wraps one or more JSON-LD entities into a single @graph object.
- * Individual entities must NOT include @context.
- */
+// Individual entities in the graph must NOT include their own @context.
 export function buildJsonLdGraph(...entities: Record<string, unknown>[]) {
   return {
     "@context": "https://schema.org",
@@ -39,15 +36,14 @@ export function generateOrganizationJsonLd(options?: {
 }) {
   const locale = options?.locale ?? "en"
 
-  // Filter out bare domain URLs — only include real profile URLs in sameAs
-  // A bare domain is one where the path is empty or just "/" with no meaningful segments
+  // Known social platforms need a real profile path; bare domains (facebook.com/)
+  // aren't valid `sameAs` entries for schema.org.
   const isRealUrl = (url: string) => {
     try {
       const parsed = new URL(url)
       const hostname = parsed.hostname.replace("www.", "")
       const knownPlatforms = ["facebook.com", "instagram.com", "youtube.com", "tripadvisor.com"]
       if (!knownPlatforms.includes(hostname)) return true
-      // For known social platforms, require a path beyond just "/"
       const pathSegments = parsed.pathname
         .replace(/^\/|\/$/g, "")
         .split("/")

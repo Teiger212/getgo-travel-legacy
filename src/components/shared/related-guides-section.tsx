@@ -10,30 +10,18 @@ interface RelatedGuideRef {
 }
 
 interface RelatedGuidesSectionProps {
-  /** From cruise.relatedGuides / tour.relatedGuides — currently just refs (titles fetched separately if rendered as cards). */
   relatedGuides?: RelatedGuideRef[] | null
-  /** Slug of the default hub guide to link to when the product has no curated relatedGuides. */
   defaultHubSlug?: string
 }
 
-/**
- * End-of-page CTA section on cruise + tour detail pages. Soft, non-blocking
- * link to the hub guide. If the product has curated related guides set in
- * Sanity, surface them; otherwise default to the hub piece.
- *
- * v1: simple text CTA only — full guide cards (with images, excerpts) come
- * after the hub piece is published and we measure click-through.
- */
 export function RelatedGuidesSection({
   relatedGuides,
   defaultHubSlug = "how-to-book-a-vietnam-tour",
 }: RelatedGuidesSectionProps) {
   const t = useTranslations("guides")
 
-  // v1: ignore curated relatedGuides array (we'd need to denormalize titles into the cruise/tour
-  // query to render them as cards). Always link to the hub piece.
-  // TODO post-launch: fetch related guide titles in CRUISE_BY_SLUG_QUERY / TOUR_BY_SLUG_QUERY,
-  // render as cards when curated, fall through to hub link when empty.
+  // TODO: fetch related guide titles in CRUISE_BY_SLUG_QUERY / TOUR_BY_SLUG_QUERY
+  // and render curated guides as cards. Until then we only render the hub link.
   void relatedGuides
 
   return (

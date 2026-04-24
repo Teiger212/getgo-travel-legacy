@@ -2,10 +2,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import { client, isSanityConfigured } from "@/sanity/lib/client"
 import { urlFor } from "@/sanity/lib/image"
 
-// GET /api/shortlist/resolve?ids=id1,id2,...&lang=en
-// Returns lightweight product details for rendering the shortlist drawer.
-// Hard cap of 30 IDs (mirrors storage MAX_ITEMS). Only public product fields returned.
-
+// Cap mirrors storage MAX_ITEMS so an attacker can't fan out a huge query.
 const MAX_IDS = 30
 
 const RESOLVE_QUERY = `*[_id in $ids]{

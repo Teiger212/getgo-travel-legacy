@@ -108,8 +108,6 @@ export const getCachedTour = cache(async (slug: string, locale: string) => {
   })
 })
 
-/* Stega-free variants for generateMetadata — prevents invisible chars in <title>/<meta> */
-
 export const getCachedCruiseMeta = cache(async (slug: string, locale: string) => {
   return sanityFetch<SanityCruise>({
     query: CRUISE_BY_SLUG_QUERY,
@@ -127,8 +125,6 @@ export const getCachedTourMeta = cache(async (slug: string, locale: string) => {
     stega: false,
   })
 })
-
-/* Static-safe blog fetch variants — use in SSG pages to avoid static-to-dynamic runtime error */
 
 export const getCachedBlogPostStatic = cache(async (slug: string, locale: string) => {
   return sanityFetchStatic<SanityBlogPost>({

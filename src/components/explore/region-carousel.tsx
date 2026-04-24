@@ -41,7 +41,6 @@ export function RegionCarousel() {
     [emblaApi],
   )
 
-  // Only include regions that have square images
   const regionsWithImages = tourismRegions.filter((region) => regionSquareImages[region.id])
 
   return (
@@ -87,7 +86,6 @@ export function RegionCarousel() {
         </div>
       </div>
 
-      {/* Dot pagination */}
       {scrollSnaps.length > 1 && (
         <div className="mt-4 flex items-center justify-center gap-1">
           {scrollSnaps.map((_, index) => (

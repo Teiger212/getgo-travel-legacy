@@ -1,22 +1,12 @@
-/**
- * Vietnam tourism regions — groups of provinces mapped to the @svg-maps/vietnam IDs.
- * Each region links to filtered cruise/tour listings.
- */
-
 export interface TourismRegion {
   id: string
-  /** Province IDs from @svg-maps/vietnam that belong to this region */
+  /** Province IDs from @svg-maps/vietnam that belong to this region. */
   provinceIds: string[]
-  /** Link to cruises or tours filtered by region */
   href: string
-  /** Unsplash/stock image for the region card */
   image: string
 }
 
-/**
- * 11 tourism regions covering all of Vietnam.
- * Translation keys: explore.region_{id}, explore.region_{id}_desc
- */
+// Translation keys: explore.region_{id}, explore.region_{id}_desc
 export const tourismRegions: TourismRegion[] = [
   {
     id: "halong",
@@ -99,12 +89,10 @@ export const tourismRegions: TourismRegion[] = [
   },
 ]
 
-/** Region IDs by geographic section */
 export const northRegionIds = new Set(["halong", "hanoi", "sapa", "northeast", "ninhbinh"])
 export const centralRegionIds = new Set(["hue", "hoian", "centralHighlands", "southCoast"])
 export const southRegionIds = new Set(["hochiminh", "mekong"])
 
-/** Lookup: province ID → tourism region ID */
 export const provinceToRegion: Record<string, string> = {}
 for (const region of tourismRegions) {
   for (const pid of region.provinceIds) {

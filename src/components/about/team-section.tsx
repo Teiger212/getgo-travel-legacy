@@ -21,7 +21,6 @@ export function TeamSection({ team, title, subtitle, photoPlaceholder }: TeamSec
       <div className="mx-auto max-w-6xl">
         <SectionHeader title={title} subtitle={subtitle} centered />
 
-        {/* Desktop — 2x2 editorial grid */}
         <div className="mt-14 hidden gap-x-12 gap-y-14 sm:grid sm:grid-cols-2 lg:gap-x-16 lg:gap-y-16">
           {team.map((member, index) => (
             <FadeIn key={member._id} direction="up" delay={index * 0.08}>
@@ -43,7 +42,6 @@ export function TeamSection({ team, title, subtitle, photoPlaceholder }: TeamSec
           ))}
         </div>
 
-        {/* Mobile — interactive expandable cards */}
         <div className="mt-10 flex flex-col gap-3 sm:hidden">
           {team.map((member, index) => (
             <TeamCard

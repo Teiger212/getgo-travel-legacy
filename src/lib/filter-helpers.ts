@@ -1,9 +1,3 @@
-/**
- * Shared filter matcher functions used by both cruise and tour filtering.
- * Domain-specific matchers (duration, location/region) stay in their respective files.
- */
-
-/** Matches an item by price bucket. Shared across cruises and tours. */
 export function matchPrice(selected: string[], price: number): boolean {
   if (selected.length === 0) return true
   return selected.some((f) => {
@@ -14,7 +8,6 @@ export function matchPrice(selected: string[], price: number): boolean {
   })
 }
 
-/** Matches an item by bestFor tags. Shared across cruises and tours. */
 export function matchBestFor(selectedTags: string[], bestFor?: string[]): boolean {
   if (selectedTags.length === 0) return true
   if (!bestFor || bestFor.length === 0) return false

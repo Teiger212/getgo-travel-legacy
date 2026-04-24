@@ -24,7 +24,6 @@ export function ReadingProgress({ articleSelector }: { articleSelector: string }
       setProgress(pct)
     }
 
-    // Initialize on mount (handles restored scroll position)
     update()
 
     window.addEventListener("scroll", update, { passive: true })

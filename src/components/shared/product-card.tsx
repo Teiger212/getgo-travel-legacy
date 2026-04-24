@@ -20,35 +20,30 @@ export interface ProductCardData {
   slug: string
   imageUrl: string
   lqip?: string
-  /** Canonical trip length in days. Used by ProductCardDuration to render localized display. */
   durationDays: number
-  /** Optional overnight count used by the formatter for "X Days / Y Nights" display. */
   durationNights?: number | null
   price: number
   rating?: number
   reviewCount?: number
   description: string
-  /** Canonical badge enum ID (e.g. "bestSeller"). Display string resolved via badge.* i18n keys by ProductCardBadgeLabel. */
+  /** Canonical badge enum ID (e.g. "bestSeller"); localized by ProductCardBadgeLabel. */
   badge?: string
   highlights?: string[]
-  /** Raw region ID (e.g. "halong"), not a pre-translated label. Translation happens in the render subcomponent. Used by tours. */
+  /** Raw region ID (e.g. "halong"), translated in the render subcomponent. Tours. */
   regionId?: string
-  /** Raw embarkation area display string (e.g. "Lan Ha Bay", "Mekong Delta"). Used by cruises — takes precedence over regionId when set. */
+  /** Raw embarkation area string (e.g. "Lan Ha Bay"). Takes precedence over regionId. Cruises. */
   cruiseArea?: string
   bestFor?: string[]
 }
 
 interface ProductCardProps {
   item: ProductCardData
-  /** URL prefix — e.g. "/cruises" or "/tours" */
   href: string
-  /** Extra metadata rendered between duration and rating */
   meta?: ReactNode
   fromLabel: string
   perGuestLabel: string
   bestForLabels?: Record<string, string>
-  /** When true, the card's image is marked priority for LCP (eager + fetchpriority=high).
-   *  Use on the first row of a catalogue grid (typically first 3 cards). */
+  /** Mark the image as LCP priority. Set on the first row (typically first 3) of a catalogue grid. */
   priority?: boolean
 }
 

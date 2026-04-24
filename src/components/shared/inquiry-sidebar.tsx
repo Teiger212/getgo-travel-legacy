@@ -78,7 +78,6 @@ export function InquirySidebar({
     [searchParams, router, pathname],
   )
 
-  // Build the CTA href with date/guest params appended
   const buildCtaHref = () => {
     const base = ctaHref
     const sep = base.includes("?") ? "&" : "?"

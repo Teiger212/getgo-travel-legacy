@@ -110,7 +110,6 @@ function FeaturedRow({
 
   return (
     <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
-      {/* Left — 2 stacked hero cards (2 cols) */}
       <div className="lg:col-span-2 flex flex-col gap-6 lg:gap-8">
         {heroes.map((hero, i) => {
           const heroCategory = getCategoryLabel(hero.category, t)
@@ -195,7 +194,6 @@ function FeaturedRow({
         })}
       </div>
 
-      {/* Right — 1 sidebar card (1 col, full height) */}
       {sidebar && <BlogCard post={sidebar} locale={locale} t={t} tc={tc} />}
     </div>
   )
@@ -310,7 +308,6 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
     setParam(key, value)
   }
 
-  // Compute which regions have at least one post
   const availableRegions = useMemo(() => {
     const regionSet = new Set<string>()
     for (const post of posts) {
@@ -355,7 +352,6 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
 
   return (
     <div className="mt-8">
-      {/* Category filter pills */}
       <div
         data-testid="category-pills"
         className="flex gap-2 overflow-x-auto -mx-4 px-4 pb-2 scrollbar-hide"
@@ -387,7 +383,6 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
         })}
       </div>
 
-      {/* Region filter pills (only shown when posts have region data) */}
       {showRegionPills && (
         <div
           data-testid="region-pills"
@@ -419,7 +414,6 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
         </div>
       )}
 
-      {/* Empty state when filters produce no results */}
       {filtered.length === 0 ? (
         <div data-testid="empty-state" className="mt-8">
           <EmptyState
@@ -430,7 +424,6 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
         </div>
       ) : (
         <div key={`${selectedCategory}:${selectedRegion}`} className="mt-6 space-y-8 lg:space-y-10">
-          {/* Featured row: 2 stacked hero cards (2 cols) + 1 sidebar card (1 col) */}
           {filtered.length >= 1 && (
             <FeaturedRow
               heroes={filtered.slice(0, 2)}
@@ -441,7 +434,6 @@ function BlogGridInner({ posts, locale }: BlogGridProps) {
             />
           )}
 
-          {/* Remaining posts in standard 3-col grid */}
           {filtered.length > 3 && (
             <StaggerChildren className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
               {filtered.slice(3).map((post) => (

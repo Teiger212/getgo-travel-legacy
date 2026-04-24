@@ -153,7 +153,6 @@ export default async function CruiseDetailPage({
           locale={locale}
         />
 
-        {/* Gallery */}
         <FadeIn>
           {(() => {
             const galleryImages = buildGalleryImages(cruise)
@@ -199,7 +198,6 @@ export default async function CruiseDetailPage({
         {/* Hero sentinel — StickyMobileCTA observes this to show/hide */}
         <div id="hero-sentinel" />
 
-        {/* Cruise Header */}
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
             <ProductDetailHeader
@@ -253,7 +251,6 @@ export default async function CruiseDetailPage({
 
             <Separator className="my-8" />
 
-            {/* Description */}
             <div className="prose max-w-none">
               <h2 className="text-xl font-semibold text-foreground">{t("aboutThisCruise")}</h2>
               {cruise.fullDescription ? (
@@ -267,10 +264,8 @@ export default async function CruiseDetailPage({
 
             <Separator className="my-8" />
 
-            {/* Itinerary */}
             <CruiseItinerary itinerary={cruise.itinerary ?? []} heading={t("itinerary")} />
 
-            {/* Inclusions / Exclusions — per D-02 */}
             {cruise.includes?.length || cruise.excludes?.length ? (
               <>
                 <FadeIn direction="up">
@@ -285,7 +280,6 @@ export default async function CruiseDetailPage({
               </>
             ) : null}
 
-            {/* Cabin Types */}
             <CabinTypesTabs
               cabinTypes={cruise.cabinTypes ?? []}
               heading={t("cabinTypes")}
@@ -295,7 +289,6 @@ export default async function CruiseDetailPage({
             />
           </div>
 
-          {/* Inquiry Sidebar */}
           <Suspense fallback={null}>
             <InquirySidebar
               price={cruise.price ?? 0}

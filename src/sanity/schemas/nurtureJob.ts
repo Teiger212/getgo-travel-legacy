@@ -6,7 +6,6 @@ export default defineType({
   type: "document",
   description:
     "Tài liệu hệ thống — không chỉnh sửa thủ công. · System document — do not edit manually. Auto-created by the shortlist nurture flow.",
-  // Hidden from studio nav — operational data only
   fields: [
     defineField({
       name: "email",

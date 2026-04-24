@@ -5,12 +5,8 @@ import { mediaFields } from "./media"
 import { regionsField } from "./regions"
 import { slugField } from "./slug"
 
-/**
- * Shared parent-doc fields for cruise and tour schemas.
- * `docType` controls slug uniqueness check per document type.
- * `bestFor` lives on parent (not translation) — tag IDs are language-agnostic,
- * display strings resolved via bestFor_* i18n keys.
- */
+// `bestFor` lives on the parent (not translation) because tag IDs are
+// language-agnostic; the display string is resolved via the bestFor_* i18n keys.
 export function sharedProductFields(docType: "cruise" | "tour") {
   return [
     defineField({

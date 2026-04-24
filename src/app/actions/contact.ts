@@ -77,7 +77,6 @@ export async function sendContactEmail(data: unknown) {
     return { success: false as const, error: "Invalid form data" } satisfies ContactSubmissionResult
   }
 
-  // Rate limit: 3 submissions per IP per hour
   const h = await headers()
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
   const { allowed } = await checkRateLimit(`contact:${ip}`, { limit: 3, windowMs: 60 * 60 * 1000 })
@@ -94,7 +93,7 @@ export async function sendContactEmail(data: unknown) {
     } satisfies ContactSubmissionResult
   }
 
-  // Email verification: MX + disposable check, fail open
+  // Fail open on validator error so a transient DNS hiccup doesn't block a real submission.
   try {
     const emailResult = await verifyEmail({
       emailAddress: parsed.data.email,
@@ -114,9 +113,7 @@ export async function sendContactEmail(data: unknown) {
     return { success: false as const, error: "delivery_failed" } satisfies ContactSubmissionResult
   }
 
-  // Fire-and-forget: mirror the lead into Twenty CRM so ops sees it in the
-  // pipeline alongside walk-ins and chat leads. Env-gated — no-ops when
-  // TWENTY_CRM_URL / TWENTY_CRM_API_TOKEN are not set in the environment.
+  // Mirror the lead into Twenty CRM (env-gated, fire-and-forget).
   const firstTouch = parseAttributionSnapshot(parsed.data.attributionFirstTouch)
   createCrmPerson({
     name: parsed.data.name,

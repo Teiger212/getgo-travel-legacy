@@ -57,7 +57,6 @@ export function ContactForm() {
     card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
   }, [product])
 
-  // Build pre-filled message from booking params
   const bookingDetails = [
     cabin && `Cabin: ${cabin}`,
     guests && `Guests: ${guests}`,
@@ -374,7 +373,6 @@ export function ContactForm() {
         )}
       </div>
 
-      {/* Hidden fields for product context */}
       <input type="hidden" {...register("attributionFirstTouch")} />
       <input type="hidden" {...register("attributionLastTouch")} />
       <input type="hidden" {...register("product")} />

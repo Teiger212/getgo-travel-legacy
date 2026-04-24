@@ -72,7 +72,6 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
     (e): e is FaqItem & { answer: string } => typeof e.answer === "string" && e.answer.length > 0,
   )
 
-  // Sort: featured first, then by the query's existing category/order/name order.
   const sortedEntries = [...entries].sort((a, b) => {
     const featuredA = a.isFeatured ? 1 : 0
     const featuredB = b.isFeatured ? 1 : 0
@@ -80,7 +79,6 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
     return 0
   })
 
-  // Group by category in render order.
   const grouped = new Map<FaqCategory, Array<FaqItem & { answer: string }>>()
   for (const category of CATEGORY_ORDER) {
     grouped.set(category, [])

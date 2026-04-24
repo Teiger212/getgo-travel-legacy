@@ -31,15 +31,9 @@ function isKnownBadge(value: string): value is BadgeValue {
   return (KNOWN_BADGES as readonly string[]).includes(value)
 }
 
-/**
- * Renders a localized editorial badge label from a canonical enum ID.
- *
- * Badge IDs are the ones declared in `src/sanity/schemas/fields/badge.ts` as
- * `BADGE_OPTIONS`. Display strings come from the `badge.*` namespace in
- * `messages/{locale}.json`. If a badge ID appears that isn't in the enum
- * (e.g. legacy free-form string data from before the enum conversion), it's
- * logged in dev mode and rendered as the raw value so the card isn't blank.
- */
+// Legacy Sanity data may still carry free-form strings instead of enum IDs
+// (see BADGE_OPTIONS in src/sanity/schemas/fields/badge.ts); render raw on a
+// miss so the card isn't blank, with a dev warning to flag bad data.
 export function ProductCardBadgeLabel({ badge }: ProductCardBadgeLabelProps) {
   const t = useTranslations("badge")
   if (!badge) return null

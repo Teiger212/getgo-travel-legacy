@@ -123,7 +123,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         />
       </Suspense>
 
-      {/* Hero-to-content transition */}
       <div
         className="relative z-10 h-16 bg-gradient-to-b from-parchment to-background md:h-24"
         aria-hidden="true"

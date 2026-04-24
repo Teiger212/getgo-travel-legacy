@@ -2,21 +2,10 @@
 
 import type { AttributionState } from "@/lib/analytics/attribution"
 
-// Analytics event contract.
-//
-// Single sink: every event goes through `trackLaunchEvent`, which today
-// dispatches to `window.gtag` (GA4). When a second destination lands
-// (PostHog, Segment, server-side mirror via `posthog-node`), the adapter
-// goes in `trackLaunchEvent` and nowhere else — component call sites are
-// already decoupled.
-//
-// Stable contract:
-// - Event names are snake_case and treated as durable (GA4 funnels and
-//   dashboards reference them by string). Rename = breaking change.
-// - Payload keys are snake_case. Values are scalar (string | number |
-//   boolean). Null/undefined is stripped by `cleanPayload`.
-// - Attribution is always merged via `buildAttributionParams(ctx.attribution)`
-//   — never hand-rolled per event.
+// Event names are durable: GA4 funnels and dashboards reference them by
+// string, so renames are breaking changes. Route every dispatch through
+// `trackLaunchEvent` so adding a second sink (PostHog, server mirror) only
+// touches this file.
 
 declare global {
   interface Window {

@@ -63,8 +63,6 @@ export function ShortlistEmailForm({
         state: { items, locale, version: 1 },
       })
       if (result.success) {
-        // Infer product mix for analytics (mirrors determineProductType on
-        // the server but cheap enough to compute inline).
         const types = new Set(items.map((i) => i.productType))
         const productTypes =
           types.size === 1 ? ((items[0]?.productType ?? "cruise") as "cruise" | "tour") : "mixed"
