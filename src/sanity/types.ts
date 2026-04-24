@@ -3,7 +3,6 @@ import type {
   BLOG_POSTS_QUERY_RESULT,
   CRUISE_BY_SLUG_QUERY_RESULT,
   FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT,
-  FEATURED_TESTIMONIALS_QUERY_RESULT,
   MainImage,
   SITE_SETTINGS_QUERY_RESULT,
   TEAM_MEMBERS_QUERY_RESULT,
@@ -27,11 +26,6 @@ export type SanityBlogPostListItem = Extract<BLOG_POSTS_QUERY_RESULT[number], { 
 export type SanityTeamMember = Extract<
   TEAM_MEMBERS_QUERY_RESULT[number],
   { name: string; role: unknown }
->
-
-export type SanityTestimonial = Extract<
-  FEATURED_TESTIMONIALS_QUERY_RESULT[number],
-  { text: unknown }
 >
 
 export type SanityExternalReview = FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT[number]
