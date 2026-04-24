@@ -74,7 +74,6 @@ export function ImageLightbox({
           <DialogTitle>{labels.viewFullGallery}</DialogTitle>
         </VisuallyHidden.Root>
         <div className="relative flex h-[90vh] flex-col items-center justify-center">
-          {/* Close button */}
           <Button
             variant="ghost"
             size="icon"
@@ -85,12 +84,10 @@ export function ImageLightbox({
             <X className="size-6" />
           </Button>
 
-          {/* Image counter */}
           <div className="absolute left-4 top-4 z-10 rounded-full bg-black/60 px-3 py-1 text-sm text-white">
             {activeIndex + 1} / {images.length}
           </div>
 
-          {/* Previous button */}
           {images.length > 1 && (
             <Button
               variant="ghost"
@@ -103,7 +100,6 @@ export function ImageLightbox({
             </Button>
           )}
 
-          {/* Active image with cross-fade transition + swipe gesture */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeIndex}
@@ -120,7 +116,7 @@ export function ImageLightbox({
                 if (touchStartX.current === null || touchStartY.current === null) return
                 const deltaX = e.changedTouches[0].clientX - touchStartX.current
                 const deltaY = e.changedTouches[0].clientY - touchStartY.current
-                // Vertical gesture guard: ignore swipe if vertical movement exceeds horizontal
+                // Ignore primarily-vertical swipes so scroll gestures don't trigger image navigation.
                 if (Math.abs(deltaY) > Math.abs(deltaX)) {
                   touchStartX.current = null
                   touchStartY.current = null
@@ -147,7 +143,6 @@ export function ImageLightbox({
             </motion.div>
           </AnimatePresence>
 
-          {/* Next button */}
           {images.length > 1 && (
             <Button
               variant="ghost"
@@ -160,7 +155,6 @@ export function ImageLightbox({
             </Button>
           )}
 
-          {/* Thumbnail strip */}
           <div className="absolute bottom-4 left-1/2 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 gap-2 overflow-x-auto rounded-lg bg-black/60 p-2">
             {images.map((img, i) => (
               <button

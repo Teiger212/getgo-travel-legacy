@@ -98,7 +98,6 @@ export async function Footer() {
             {t("company")}
           </h3>
 
-          {/* Col 3 — nav links */}
           <Link
             href="/about"
             className={`col-span-2 ${linkCls} lg:col-span-1 lg:col-start-3 lg:row-start-2`}
@@ -112,7 +111,6 @@ export async function Footer() {
             {t("team")}
           </Link>
 
-          {/* Social icons — under Team */}
           <div className="col-span-2 mt-2 flex items-center gap-4 lg:col-span-1 lg:col-start-3 lg:row-start-4 lg:mt-1">
             {socialLinks.map((social, index) => {
               const Icon = (social.platform && socialIconMap[social.platform]) || MapPin
@@ -131,7 +129,6 @@ export async function Footer() {
             })}
           </div>
 
-          {/* Col 4 — contact */}
           <a
             href={`mailto:${contactEmail}`}
             className={`col-span-2 mt-5 ${contactCls} lg:col-span-1 lg:col-start-4 lg:row-start-2 lg:mt-0`}
@@ -148,7 +145,6 @@ export async function Footer() {
           </a>
         </div>
 
-        {/* Bottom bar */}
         <div className="mt-4 border-t border-white/[0.07] pt-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-white/40">

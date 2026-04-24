@@ -35,7 +35,6 @@ export function Header() {
   return (
     <header className="fixed top-0 right-0 left-0 z-50 h-16 bg-background shadow-sm">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
         <Link href="/" aria-label={`${brandName} — home`} className="flex items-center">
           <Image
             src="/images/logo.svg"
@@ -47,7 +46,6 @@ export function Header() {
           />
         </Link>
 
-        {/* Desktop navigation */}
         <NavigationMenu className="hidden md:flex" viewport={false}>
           <NavigationMenuList className="gap-1">
             {links.map((link) => {
@@ -76,12 +74,10 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* Right side actions */}
         <div className="flex items-center gap-2">
           <ShortlistBadge />
           <LanguageSwitcher />
 
-          {/* Contact CTA (desktop) */}
           <ContactCtaButton
             href="/contact"
             label={t("contact")}
@@ -93,7 +89,6 @@ export function Header() {
             }}
           />
 
-          {/* Mobile hamburger */}
           <Button
             variant="ghost"
             size="icon"
@@ -105,7 +100,6 @@ export function Header() {
           </Button>
         </div>
 
-        {/* Mobile navigation sheet */}
         <MobileNav open={mobileNavOpen} onOpenChange={handleMobileNavChange} />
       </div>
     </header>

@@ -75,7 +75,6 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
   }, [open, items, locale])
 
   useEffect(() => {
-    // Reset the email form whenever the drawer closes so re-open returns to the list.
     if (!open) setShowForm(false)
   }, [open])
 
