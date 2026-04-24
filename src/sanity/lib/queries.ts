@@ -43,9 +43,6 @@ const BLOG_DETAIL_TRANSLATION_FIELDS = "title, excerpt, body, readTime, seo"
 /** Translation fields for team member projections. */
 const TEAM_MEMBER_TRANSLATION_FIELDS = "name, role, bio"
 
-/** Translation fields for testimonial projections. */
-const TESTIMONIAL_TRANSLATION_FIELDS = "name, text"
-
 /** Minimal translation fields for relatedProducts cross-type projections in blog detail. */
 const RELATED_PRODUCT_TRANSLATION_FIELDS = "name, description"
 
@@ -215,18 +212,6 @@ export const TEAM_MEMBERS_QUERY =
     *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { ${TEAM_MEMBER_TRANSLATION_FIELDS} },
     *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { ${TEAM_MEMBER_TRANSLATION_FIELDS} },
     { "name": internalName, "role": null, "bio": null }
-  )
-}`)
-
-// Testimonials
-
-export const FEATURED_TESTIMONIALS_QUERY =
-  defineQuery(`*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {
-  _id, rating,
-  ...coalesce(
-    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == $language][0] { ${TESTIMONIAL_TRANSLATION_FIELDS} },
-    *[_type == "testimonialTranslation" && testimonial._ref == ^._id && language == "en"][0] { ${TESTIMONIAL_TRANSLATION_FIELDS} },
-    { "name": internalName, "text": "" }
   )
 }`)
 
