@@ -10,9 +10,6 @@ import { SaveButton } from "@/components/shortlist/save-button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
-import type { BaseProduct } from "@/sanity/types"
-
-export type { BaseProduct }
 
 export interface ProductCardData {
   /** Sanity _id — required for shortlist save affordance. Optional only for fixtures/legacy callers. */
