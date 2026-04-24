@@ -6,19 +6,10 @@ import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-ch
 import { PlatformBadge } from "@/components/shared/platform-badge"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
-
-interface ExternalReview {
-  _id: string
-  platform: string
-  reviewerName: string | null
-  rating: number | null
-  text: string | null
-  reviewDate: string | null
-  platformUrl: string
-}
+import type { SanityExternalReview } from "@/sanity/types"
 
 interface TestimonialsSectionProps {
-  reviews: ExternalReview[]
+  reviews: SanityExternalReview[]
 }
 
 export function TestimonialsSection({ reviews }: TestimonialsSectionProps) {
