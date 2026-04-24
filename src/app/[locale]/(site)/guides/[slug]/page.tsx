@@ -12,9 +12,10 @@ import { PortableText } from "@/components/shared/portable-text"
 import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47, toBcp47 } from "@/lib/constants"
+import { BASE_URL, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
+import { formatLongDate } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch, sanityFetchStatic } from "@/sanity/lib/fetch"
 import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
@@ -134,13 +135,7 @@ export default async function GuideDetailPage({
   if (!guide) notFound()
 
   const title = guide.title ?? ""
-  const lastReviewedDate = guide.lastReviewed
-    ? new Date(guide.lastReviewed).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null
+  const lastReviewedDate = guide.lastReviewed ? formatLongDate(guide.lastReviewed, locale) : null
 
   const imageUrl =
     isSanityConfigured && guide.mainImage?.asset

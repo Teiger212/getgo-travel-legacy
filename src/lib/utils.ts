@@ -1,8 +1,21 @@
 import { type ClassValue, clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
+import { toBcp47 } from "@/lib/constants"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
+}
+
+/**
+ * Format an ISO date string as a long-form date in the given locale
+ * (e.g. "March 27, 2026"). Used by article and review timestamps.
+ */
+export function formatLongDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(toBcp47(locale), {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  })
 }
 
 export function pickRandomFeaturedCard<T>(arr: T[] | null | undefined): T | null {

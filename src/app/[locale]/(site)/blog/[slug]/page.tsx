@@ -12,9 +12,10 @@ import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47, toBcp47 } from "@/lib/constants"
+import { BASE_URL, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
+import { formatLongDate } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedBlogPostMetaStatic, getCachedBlogPostStatic } from "@/sanity/lib/fetch"
 import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
@@ -122,13 +123,7 @@ export default async function BlogPostPage({
       })()
     : null
 
-  const date = typedPost.publishedAt
-    ? new Date(typedPost.publishedAt).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null
+  const date = typedPost.publishedAt ? formatLongDate(typedPost.publishedAt, locale) : null
   const readTime = typedPost.readTime ?? null
   const computedReadMinutes = wordCount ? Math.max(1, Math.round(wordCount / 200)) : null
   const displayReadTime =
