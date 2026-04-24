@@ -107,9 +107,11 @@ export async function checkRateLimit(
   try {
     const { success } = await limiter.limit(key)
     return { allowed: success }
-  } catch {
-    // Redis failure — fail closed to protect the form. The action handler
-    // already logs the rejection and Sentry will pick up the exception path.
+  } catch (err) {
+    // Redis failure — fail closed to protect the form. Log so Sentry picks it
+    // up; otherwise an outage silently denies every submission without signal.
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[rate-limit] redis failure", { key, message: message.slice(0, 300) })
     return { allowed: false }
   }
 }
