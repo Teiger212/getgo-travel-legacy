@@ -40,7 +40,6 @@ export function FadeIn({
   const prefersReducedMotion = useReducedMotion()
   const offset = directionOffset[direction]
 
-  // When reduced motion is preferred, skip animation entirely
   const variants: Variants = prefersReducedMotion
     ? {
         hidden: { opacity: 1, x: 0, y: 0 },
@@ -59,7 +58,7 @@ export function FadeIn({
           transition: {
             duration,
             delay,
-            ease: [0.25, 0.1, 0.25, 1], // cubic-bezier — smooth deceleration
+            ease: [0.25, 0.1, 0.25, 1],
           },
         },
       }

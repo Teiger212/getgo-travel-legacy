@@ -374,7 +374,6 @@ export function ContactForm() {
         )}
       </div>
 
-      {/* Hidden fields for product context */}
       <input type="hidden" {...register("attributionFirstTouch")} />
       <input type="hidden" {...register("attributionLastTouch")} />
       <input type="hidden" {...register("product")} />

@@ -94,7 +94,6 @@ export function WalkInForm() {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        {/* Staff password */}
         <div className="space-y-1.5">
           <Label htmlFor="staffPassword">Staff password</Label>
           <Input
@@ -108,7 +107,6 @@ export function WalkInForm() {
           )}
         </div>
 
-        {/* Name */}
         <div className="space-y-1.5">
           <Label htmlFor="name">Name (optional)</Label>
           <Input
@@ -120,7 +118,6 @@ export function WalkInForm() {
           />
         </div>
 
-        {/* Phone + contact type */}
         <div className="space-y-1.5">
           <Label htmlFor="phone">Phone / contact</Label>
           <Input
@@ -141,7 +138,6 @@ export function WalkInForm() {
           </div>
         </div>
 
-        {/* Interest */}
         <div className="space-y-1.5">
           <Label htmlFor="interest">Interest</Label>
           <select
@@ -156,7 +152,6 @@ export function WalkInForm() {
           </select>
         </div>
 
-        {/* Travel dates */}
         <div className="space-y-1.5">
           <Label htmlFor="travelDates">Travel dates (optional)</Label>
           <Input
@@ -168,7 +163,6 @@ export function WalkInForm() {
           />
         </div>
 
-        {/* Pax */}
         <div className="space-y-1.5">
           <Label htmlFor="pax">Number of guests</Label>
           <Input
@@ -181,7 +175,6 @@ export function WalkInForm() {
           {errors.pax && <p className="text-sm text-red-600">{errors.pax.message}</p>}
         </div>
 
-        {/* Note */}
         <div className="space-y-1.5">
           <Label htmlFor="note">Note (optional)</Label>
           <Textarea

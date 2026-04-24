@@ -44,7 +44,6 @@ export function StaggerChildren({
   const prefersReducedMotion = useReducedMotion()
   const offset = directionOffset[direction]
 
-  // When reduced motion is preferred, skip stagger delays
   const containerVariants: Variants = prefersReducedMotion
     ? {
         hidden: {},
@@ -90,13 +89,11 @@ export function StaggerChildren({
       viewport={{ once: viewportOnce, margin: viewportMargin }}
       className={className}
     >
-      {/* Re-export itemVariants so children can use them */}
       {children}
     </motion.div>
   )
 }
 
-/** Wrap each child that should be staggered */
 export function StaggerItem({
   children,
   className,

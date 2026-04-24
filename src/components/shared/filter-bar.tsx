@@ -68,7 +68,6 @@ export function FilterBar({
 
   return (
     <>
-      {/* Desktop sidebar content */}
       <div className="hidden lg:block">
         <p className="mb-3 text-sm text-muted-foreground">{resultsText}</p>
         <div className="mb-4">{sortSelect}</div>
@@ -80,7 +79,6 @@ export function FilterBar({
         />
       </div>
 
-      {/* Mobile sticky filter bar */}
       <div className="sticky top-16 z-10 -mx-4 bg-background/95 px-4 py-3 backdrop-blur-sm lg:hidden">
         <div className="flex gap-2">
           <Sheet>

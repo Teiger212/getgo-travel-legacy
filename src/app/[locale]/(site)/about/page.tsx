@@ -90,7 +90,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       />
 
       <div className="mt-16 flex flex-col gap-16 sm:gap-24">
-        {/* Story */}
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
@@ -133,10 +132,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
         </section>
 
-        {/* Why Choose Us */}
         <WhyChooseSection usps={usps ?? []} stats={stats} brandName={brand.name} />
 
-        {/* Team */}
         {team && (
           <TeamSection
             team={team}
@@ -146,7 +143,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           />
         )}
 
-        {/* CTA */}
         <CtaSection
           title={t("ctaTitle")}
           subtitle={t("ctaDescription")}

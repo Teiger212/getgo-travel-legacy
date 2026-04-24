@@ -39,7 +39,6 @@ export function Counter({
   useEffect(() => {
     if (!isInView) return
 
-    // Check prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (prefersReducedMotion) {
       setCount(target)
@@ -53,7 +52,6 @@ export function Counter({
       function update(currentTime: number) {
         const elapsed = (currentTime - startTime) / 1000
         const progress = Math.min(elapsed / duration, 1)
-        // Ease out cubic for natural deceleration
         const eased = 1 - (1 - progress) ** 3
         setCount(Math.round(eased * target))
 

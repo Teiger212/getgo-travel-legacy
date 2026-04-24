@@ -145,7 +145,6 @@ export default async function TourDetailPage({
           locale={locale}
         />
 
-        {/* Hero Image / Gallery */}
         <FadeIn direction="up">
           {tour.gallery && tour.gallery.length > 0 ? (
             <ImageGallery
@@ -185,7 +184,6 @@ export default async function TourDetailPage({
         {/* Hero sentinel — StickyMobileCTA observes this to show/hide */}
         <div id="hero-sentinel" />
 
-        {/* Title + Info Bar */}
         <ProductDetailHeader
           wrapInFadeIn
           title={tour.name}
@@ -212,7 +210,6 @@ export default async function TourDetailPage({
           bestFor={tour.bestFor?.map((tag) => ({ key: tag, label: tc(`bestFor_${tag}`) }))}
         />
 
-        {/* Content + Sidebar Grid */}
         <div className="mt-12 grid gap-12 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
             <div className="mt-6">
@@ -221,7 +218,6 @@ export default async function TourDetailPage({
 
             <Separator className="my-8" />
 
-            {/* Description */}
             {(tour.description || tour.fullDescription) && (
               <div className="prose max-w-none">
                 {tour.description && (
@@ -237,7 +233,6 @@ export default async function TourDetailPage({
 
             {(tour.description || tour.fullDescription) && <Separator className="my-8" />}
 
-            {/* Highlights */}
             {tour.highlights && tour.highlights.length > 0 && (
               <FadeIn direction="up">
                 <h2 className="text-xl font-semibold text-foreground">{t("tourHighlights")}</h2>
@@ -256,14 +251,12 @@ export default async function TourDetailPage({
 
             {tour.highlights && tour.highlights.length > 0 && <Separator className="my-8" />}
 
-            {/* Itinerary */}
             <TourItinerary
               itinerary={tour.itinerary ?? []}
               heading={t("itinerary")}
               dayLabel={t("day")}
             />
 
-            {/* Includes / Excludes */}
             {tour.includes?.length || tour.excludes?.length ? (
               <>
                 <FadeIn direction="up">
@@ -279,7 +272,6 @@ export default async function TourDetailPage({
             ) : null}
           </div>
 
-          {/* Sidebar CTA */}
           <InquirySidebar
             price={tour.price ?? 0}
             pricePrefix={tc("from")}
