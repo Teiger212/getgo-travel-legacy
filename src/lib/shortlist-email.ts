@@ -127,10 +127,6 @@ export async function buildShortlistEmail2(args: {
   return { subject, react, text }
 }
 
-/**
- * UTM-tagged deep link to a product page. Used by the email template's
- * "View details" link on each item so click attribution lands in analytics.
- */
 export function buildShortlistTrackUrl(
   productSlug: string,
   productType: "cruise" | "tour",

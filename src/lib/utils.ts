@@ -20,7 +20,8 @@ export function readMultiParam(
   return raw.split(",").filter(Boolean)
 }
 
-/** Extract LQIP string from Sanity asset metadata (typed as {} by typegen) */
+// Sanity typegen emits the asset metadata as `{}`, so narrow `lqip` here
+// instead of casting at every call site.
 export function getLqip(obj: unknown): string | undefined {
   if (obj && typeof obj === "object" && "lqip" in obj && typeof obj.lqip === "string") {
     return obj.lqip

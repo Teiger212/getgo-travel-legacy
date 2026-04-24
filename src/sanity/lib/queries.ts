@@ -1,10 +1,8 @@
 import { defineQuery } from "next-sanity"
 
-// Translation fallback: locale → English → parent fields.
-// Paginated tour queries use translationJoin(); all others use defineQuery()
-// with shared const interpolation.
-
-/** Reusable translation subquery — used only by paginated tour queries (dynamic string building). */
+// Only paginated tour queries build the translation subquery dynamically
+// (numeric pagination interpolation isn't supported by the groq tagged
+// template), so those skip defineQuery() and use translationJoin() below.
 function translationJoin(childType: string, parentRef: string, fields: string): string {
   return `...coalesce(
     *[_type == "${childType}" && ${parentRef}._ref == ^._id && language == $language][0] { ${fields} },
@@ -17,10 +15,8 @@ function translationJoin(childType: string, parentRef: string, fields: string): 
 // defineQuery() template interpolation — no function calls, ternaries,
 // or concatenation. Stick to `${CONST_NAME}` with top-level consts.
 
-/** Translation fields for cruise + tour card/list projections (identical shape). */
 const PRODUCT_LIST_TRANSLATION_FIELDS = "name, description, groupSize, highlights"
 
-/** Translation fields for cruise detail page (CRUISE_BY_SLUG_QUERY). */
 const CRUISE_DETAIL_TRANSLATION_FIELDS = `
   name, description, groupSize, highlights, fullDescription,
   itinerary[]{ title, description, activities },
@@ -30,32 +26,22 @@ const CRUISE_DETAIL_TRANSLATION_FIELDS = `
   cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
 `
 
-/** Translation fields for tour detail page (TOUR_BY_SLUG_QUERY). */
 const TOUR_DETAIL_TRANSLATION_FIELDS =
   "name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo"
 
-/** Translation fields for blog post list projections. */
 const BLOG_LIST_TRANSLATION_FIELDS = "title, excerpt, readTime"
 
-/** Translation fields for blog post detail projection. */
 const BLOG_DETAIL_TRANSLATION_FIELDS = "title, excerpt, body, readTime, seo"
 
-/** Translation fields for team member projections. */
 const TEAM_MEMBER_TRANSLATION_FIELDS = "name, role, bio"
 
-/** Translation fields for testimonial projections. */
 const TESTIMONIAL_TRANSLATION_FIELDS = "name, text"
 
-/** Minimal translation fields for relatedProducts cross-type projections in blog detail. */
 const RELATED_PRODUCT_TRANSLATION_FIELDS = "name, description"
 
-/** Translation fields for guide list projections. */
 const GUIDE_LIST_TRANSLATION_FIELDS = "title, excerpt"
 
-/** Translation fields for guide detail projection. */
 const GUIDE_DETAIL_TRANSLATION_FIELDS = "title, excerpt, body, tableOfContents, seo"
-
-// Cruises
 
 export const CRUISES_QUERY =
   defineQuery(`*[_type == "cruise"] | order(isFeatured desc, internalName asc) {
@@ -99,8 +85,6 @@ export const CRUISE_BY_SLUG_QUERY = defineQuery(`*[_type == "cruise" && slug.cur
 export const CRUISE_SLUGS_QUERY = defineQuery(
   `*[_type == "cruise"] { "slug": slug.current, _updatedAt }`,
 )
-
-// Blog
 
 export const BLOG_POSTS_QUERY =
   defineQuery(`*[_type == "blogPost"] | order(featured desc, publishedAt desc) {
@@ -146,8 +130,6 @@ export const BLOG_SLUGS_QUERY = defineQuery(
   `*[_type == "blogPost"] { "slug": slug.current, _updatedAt }`,
 )
 
-// Guides
-
 export const GUIDES_QUERY =
   defineQuery(`*[_type == "guide"] | order(isFeatured desc, lastReviewed desc) {
   _id, "slug": slug.current, mainImage, "mainImageLqip": mainImage.asset->metadata.lqip,
@@ -189,8 +171,6 @@ export const GUIDE_SLUGS_QUERY = defineQuery(
   `*[_type == "guide"] { "slug": slug.current, _updatedAt }`,
 )
 
-// FAQ
-
 const FAQ_TRANSLATION_FIELDS = "question, answer"
 
 export const FAQ_ENTRIES_QUERY =
@@ -206,8 +186,6 @@ export const FAQ_ENTRIES_QUERY =
   )
 }`)
 
-// Team Members
-
 export const TEAM_MEMBERS_QUERY =
   defineQuery(`*[_type == "teamMember"] | order(order asc, internalName asc) {
   _id, photo, "photoLqip": photo.asset->metadata.lqip,
@@ -217,8 +195,6 @@ export const TEAM_MEMBERS_QUERY =
     { "name": internalName, "role": null, "bio": null }
   )
 }`)
-
-// Testimonials
 
 export const FEATURED_TESTIMONIALS_QUERY =
   defineQuery(`*[_type == "testimonial" && featured == true] | order(order asc, internalName asc) {
@@ -230,14 +206,10 @@ export const FEATURED_TESTIMONIALS_QUERY =
   )
 }`)
 
-// External Reviews
-
 export const FEATURED_EXTERNAL_REVIEWS_QUERY =
   defineQuery(`*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {
   _id, platform, reviewerName, rating, text, reviewDate, platformUrl
 }`)
-
-// Tours
 
 const translationSubquery = (fields: string) => translationJoin("tourTranslation", "tour", fields)
 
@@ -254,7 +226,7 @@ export const TOURS_QUERY =
   )
 }`)
 
-// Raw template strings because groq tagged templates don't support numeric interpolation.
+// Raw template string — groq tagged templates don't support numeric interpolation.
 export function toursPaginatedQuery(start: number, end: number) {
   return `*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) [${start}..${end}] { ${TOURS_LIST_FIELDS} }`
 }
@@ -300,8 +272,6 @@ export const TOUR_SLUGS_QUERY = defineQuery(
   `*[_type == "tour"] { "slug": slug.current, _updatedAt }`,
 )
 
-// Related Products
-
 export const RELATED_CRUISES_QUERY =
   defineQuery(`*[_type == "cruise" && slug.current != $slug] | order(isFeatured desc, internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
@@ -323,8 +293,6 @@ export const RELATED_TOURS_QUERY =
     { "name": internalName }
   )
 }`)
-
-// Site Settings
 
 export const SITE_SETTINGS_QUERY = defineQuery(`coalesce(
   *[_type == "siteSettings" && _id == "siteSettings-" + $language][0],

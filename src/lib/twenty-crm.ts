@@ -3,6 +3,9 @@
  *
  * Gracefully degrades when TWENTY_CRM_URL or TWENTY_CRM_API_TOKEN are not set.
  * All errors are caught and returned as { ok: false } — never thrown.
+ *
+ * TODO: once the Twenty instance has custom fields configured, stop packing
+ * extra lead metadata into `jobTitle` and map each field to its own column.
  */
 
 const CRM_TIMEOUT_MS = 5000
@@ -47,15 +50,6 @@ export interface CrmResult {
   error?: string
 }
 
-/**
- * Create a person record in Twenty CRM.
- *
- * Extra fields (source, interest, UTMs, etc.) are stored in the jobTitle field
- * as a structured key=value string until custom fields are configured in the
- * Twenty instance. Replace with actual custom field mapping once set up.
- *
- * TODO: migrate extra fields to Twenty custom fields once instance is configured.
- */
 export async function createCrmPerson(input: CrmPersonInput): Promise<CrmResult> {
   const baseUrl = process.env.TWENTY_CRM_URL?.trim()
   const token = process.env.TWENTY_CRM_API_TOKEN?.trim()
@@ -66,7 +60,6 @@ export async function createCrmPerson(input: CrmPersonInput): Promise<CrmResult>
 
   const { firstName, lastName } = parseName(input.name)
 
-  // Build a structured note string for extra fields until custom fields are set up
   const extraParts: string[] = [`source=${input.source}`]
   if (input.interest) extraParts.push(`interest=${input.interest}`)
   if (input.travelDates) extraParts.push(`travelDates=${input.travelDates}`)
@@ -82,7 +75,6 @@ export async function createCrmPerson(input: CrmPersonInput): Promise<CrmResult>
     emails: input.email ? { primaryEmail: input.email.trim() } : undefined,
     phones: input.phone ? { primaryPhone: input.phone.trim() } : undefined,
     city: "",
-    // Temporary: store structured lead metadata in jobTitle until custom fields are configured
     jobTitle: extraParts.join(" | "),
   }
 

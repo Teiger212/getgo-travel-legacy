@@ -1,23 +1,15 @@
-/**
- * Pure filter/sort helpers for cruise filtering.
- * Extracted from use-filtered-cruises.ts for testability.
- */
-
 import { matchBestFor, matchPrice } from "@/lib/filter-helpers"
 import { readMultiParam } from "@/lib/utils"
 
-// Re-export shared matchers so existing imports don't break
 export { matchBestFor, matchPrice }
 
 export const CRUISE_FILTER_KEYS = ["duration", "rating", "location", "price", "bestFor"] as const
 
 /**
- * Matches a cruise by its durationDays (canonical sort/filter field).
- *
- * Buckets are based on the new durationDays semantics (days, not nights):
- *   - "day":       durationDays === 1 (day trip, 0 nights)
- *   - "overnight": durationDays === 2 (1 night)
- *   - "multi":     durationDays >= 3  (2+ nights)
+ * durationDays buckets (days, not nights):
+ *   - "day":       === 1 (day trip, 0 nights)
+ *   - "overnight": === 2 (1 night)
+ *   - "multi":     >= 3  (2+ nights)
  */
 export function matchDuration(selected: string[], durationDays?: number | null): boolean {
   if (selected.length === 0) return true
@@ -29,12 +21,8 @@ export function matchDuration(selected: string[], durationDays?: number | null):
   })
 }
 
-/**
- * Matches a cruise by its cruiseArea string. Covers all 4 cruise embarkation areas:
- * "Ha Long Bay", "Lan Ha Bay", "Bai Tu Long Bay", "Mekong Delta". The URL param is
- * still `?location=` for backwards compatibility with inbound links and e2e tests,
- * but the underlying field on CruiseCardData is `cruiseArea`.
- */
+// URL param stays `?location=` for inbound-link compatibility even though the
+// underlying CruiseCardData field is `cruiseArea`.
 export function matchCruiseArea(selected: string[], cruiseArea?: string): boolean {
   if (selected.length === 0) return true
   const lower = (cruiseArea || "").toLowerCase()
