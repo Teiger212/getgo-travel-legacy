@@ -4,6 +4,7 @@ import { Expand } from "lucide-react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useState } from "react"
+import type { GalleryImage } from "@/lib/sanity-mappers"
 import { cn } from "@/lib/utils"
 
 // The lightbox pulls in framer-motion + Radix Dialog. Load that chunk only
@@ -12,12 +13,6 @@ const ImageLightbox = dynamic(
   () => import("./image-lightbox").then((m) => ({ default: m.ImageLightbox })),
   { ssr: false },
 )
-
-interface GalleryImage {
-  url: string
-  alt: string
-  lqip?: string
-}
 
 interface ImageGalleryLabels {
   morePhotos: string
