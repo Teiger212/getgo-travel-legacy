@@ -1870,16 +1870,6 @@ export type TOURS_QUERY_RESULT = Array<
 >
 
 // Source: src/sanity/lib/queries.ts
-// Variable: TOURS_COUNT_QUERY
-// Query: count(*[_type == "tour"])
-export type TOURS_COUNT_QUERY_RESULT = number
-
-// Source: src/sanity/lib/queries.ts
-// Variable: TOURS_COUNT_BY_REGION_QUERY
-// Query: count(*[_type == "tour" && $region in regions])
-export type TOURS_COUNT_BY_REGION_QUERY_RESULT = number
-
-// Source: src/sanity/lib/queries.ts
 // Variable: FEATURED_TOURS_QUERY
 // Query: *[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, badge, bestFor,  ...coalesce(    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },    { "name": internalName }  )}
 export type FEATURED_TOURS_QUERY_RESULT = Array<
@@ -2358,8 +2348,6 @@ declare module "@sanity/client" {
     '*[_type == "teamMember"] | order(order asc, internalName asc) {\n  _id, photo, "photoLqip": photo.asset->metadata.lqip,\n  ...coalesce(\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == $language][0] { name, role, bio },\n    *[_type == "teamMemberTranslation" && teamMember._ref == ^._id && language == "en"][0] { name, role, bio },\n    { "name": internalName, "role": null, "bio": null }\n  )\n}': TEAM_MEMBERS_QUERY_RESULT
     '*[_type == "externalReview" && featured == true] | order(order asc, reviewerName asc) {\n  _id, platform, reviewerName, rating, text, reviewDate, platformUrl\n}': FEATURED_EXTERNAL_REVIEWS_QUERY_RESULT
     '*[_type == "tour"] | order(isFeatured desc, durationDays asc, internalName asc) {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': TOURS_QUERY_RESULT
-    'count(*[_type == "tour"])': TOURS_COUNT_QUERY_RESULT
-    'count(*[_type == "tour" && $region in regions])': TOURS_COUNT_BY_REGION_QUERY_RESULT
     '*[_type == "tour" && isFeatured == true] | order(internalName asc) [0...3] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, durationDays, durationNights, price, rating, reviewCount, regions, countries, badge, bestFor,\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, groupSize, highlights },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, groupSize, highlights },\n    { "name": internalName }\n  )\n}': FEATURED_TOURS_QUERY_RESULT
     '*[_type == "tour" && slug.current == $slug][0] {\n  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip, gallery[]{ ..., "lqip": asset->metadata.lqip },\n  durationDays, durationNights, price, rating, reviewCount, isFeatured, regions, countries, tourType, badge, bestFor,\n  relatedGuides[]->{ _id, "slug": slug.current,\n    ...coalesce(\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == $language][0] { title },\n      *[_type == "guideTranslation" && guide._ref == ^._id && language == "en"][0] { title },\n      { "title": internalName }\n    )\n  },\n  ...coalesce(\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { name, description, fullDescription, groupSize, priceNote, highlights, includes, excludes, itinerary, seo },\n    { "name": internalName }\n  )\n}': TOUR_BY_SLUG_QUERY_RESULT
     '*[_type == "tour"] { "slug": slug.current, _updatedAt }': TOUR_SLUGS_QUERY_RESULT
