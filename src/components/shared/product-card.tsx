@@ -12,10 +12,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 
 export interface ProductCardData {
-  /** Sanity _id — required for shortlist save affordance. Optional only for fixtures/legacy callers. */
-  id?: string
-  /** Discriminator for shortlist + analytics. Optional only for fixtures/legacy callers. */
-  productType?: "cruise" | "tour"
+  /** Sanity _id — required for shortlist save affordance. */
+  id: string
+  /** Discriminator for shortlist + analytics. */
+  productType: "cruise" | "tour"
   name: string
   slug: string
   imageUrl: string
@@ -64,7 +64,7 @@ export function ProductCard({
   const cardHref =
     item.price > 0
       ? `${href}/${item.slug}`
-      : `/contact?product=${encodeURIComponent(item.name)}&type=${item.productType ?? "cruise"}`
+      : `/contact?product=${encodeURIComponent(item.name)}&type=${item.productType}`
 
   return (
     <Link href={cardHref} data-testid="product-card" className="group block h-full">
@@ -79,17 +79,15 @@ export function ProductCard({
             priority={priority}
             {...(item.lqip ? { placeholder: "blur" as const, blurDataURL: item.lqip } : {})}
           />
-          {item.id && item.productType && (
-            <SaveButton
-              product={{
-                id: item.id,
-                slug: item.slug,
-                productType: item.productType,
-                name: item.name,
-              }}
-              surface="card"
-            />
-          )}
+          <SaveButton
+            product={{
+              id: item.id,
+              slug: item.slug,
+              productType: item.productType,
+              name: item.name,
+            }}
+            surface="card"
+          />
           {item.badge && (
             <Badge className="absolute left-3 top-3 bg-primary text-primary-foreground">
               <ProductCardBadgeLabel badge={item.badge} />
