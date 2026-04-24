@@ -30,7 +30,7 @@ import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-da
 
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
 import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 
 export const revalidate = 14400 // 4 hours
@@ -61,10 +61,7 @@ export async function generateMetadata({
   const description = tour.seo?.metaDescription || tour.description
   const canonical = buildCanonicalUrl(`/tours/${slug}`, locale)
 
-  const ogImage =
-    isSanityConfigured && tour.mainImage
-      ? urlFor(tour.mainImage).width(1200).height(630).auto("format").url()
-      : `${BASE_URL}/images/og-tours.jpg`
+  const ogImage = buildOgImageUrl(tour.mainImage, `${BASE_URL}/images/og-tours.jpg`)
 
   return {
     title,

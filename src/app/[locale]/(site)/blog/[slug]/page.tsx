@@ -17,7 +17,7 @@ import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedBlogPostMetaStatic, getCachedBlogPostStatic } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
 import { BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
@@ -48,10 +48,7 @@ export async function generateMetadata({
   const path = `/blog/${slug}`
   const canonical = buildCanonicalUrl(path, locale)
 
-  const ogImage =
-    isSanityConfigured && post?.featuredImage
-      ? urlFor(post.featuredImage).width(1200).height(630).url()
-      : `${BASE_URL}/images/og-blog.jpg`
+  const ogImage = buildOgImageUrl(post?.featuredImage, `${BASE_URL}/images/og-blog.jpg`)
 
   const { name: brandName } = await getBrand()
   const title = post?.seo?.metaTitle || (post ? post.title : `Travel Journal — ${brandName}`)

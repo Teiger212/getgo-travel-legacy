@@ -27,9 +27,8 @@ import { formatDuration } from "@/lib/format-duration"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
-import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl } from "@/sanity/lib/image"
 import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
@@ -60,10 +59,7 @@ export async function generateMetadata({
   const path = `/cruises/${slug}`
   const canonical = buildCanonicalUrl(path, locale)
 
-  const ogImage =
-    isSanityConfigured && cruise?.mainImage
-      ? urlFor(cruise.mainImage).width(1200).height(630).url()
-      : `${BASE_URL}/images/og-cruises.jpg`
+  const ogImage = buildOgImageUrl(cruise?.mainImage, `${BASE_URL}/images/og-cruises.jpg`)
 
   if (!cruise) {
     return {

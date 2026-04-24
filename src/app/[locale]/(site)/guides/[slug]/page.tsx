@@ -17,7 +17,7 @@ import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch, sanityFetchStatic } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
 import { GUIDE_BY_SLUG_QUERY, GUIDE_SLUGS_QUERY } from "@/sanity/lib/queries"
 
 export async function generateStaticParams() {
@@ -78,13 +78,10 @@ export async function generateMetadata({
   const path = `/guides/${slug}`
   const canonical = buildCanonicalUrl(path, locale)
 
-  const ogImage =
-    isSanityConfigured && guide?.mainImage?.asset
-      ? urlFor(guide.mainImage as Parameters<typeof urlFor>[0])
-          .width(1200)
-          .height(630)
-          .url()
-      : `${BASE_URL}/images/og-default.jpg`
+  const ogImage = buildOgImageUrl(
+    guide?.mainImage?.asset ? (guide.mainImage as Parameters<typeof urlFor>[0]) : null,
+    `${BASE_URL}/images/og-default.jpg`,
+  )
 
   const { name: brandName } = await getBrand()
   const title = guide?.seo?.metaTitle || guide?.title || `Guide — ${brandName}`
