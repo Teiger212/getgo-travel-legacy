@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "Invalid JSON body" }, { status: 400 })
   }
 
-  const type = body?._type as string
+  const type = typeof body._type === "string" ? body._type : null
 
   if (type) {
     // "default" is a built-in Next.js 16 cache life profile (revalidate: 900s, never expire).
