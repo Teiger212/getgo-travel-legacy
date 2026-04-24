@@ -5,6 +5,18 @@ export default defineType({
   name: "siteSettings",
   title: "Site Settings",
   type: "document",
+  // Enforce the siteSettings-{language} ID convention. SITE_SETTINGS_QUERY looks up
+  // docs by fixed ID ("siteSettings-" + $language); an auto-ID'd doc would silently
+  // fall back to English. Validation catches the mistake at publish time.
+  validation: (rule) =>
+    rule.custom((doc) => {
+      if (!doc?._id || typeof doc.language !== "string") return true
+      const baseId = String(doc._id).replace(/^drafts\./, "")
+      const expected = `siteSettings-${doc.language}`
+      return baseId === expected
+        ? true
+        : `Document _id must be "${expected}" to be found by SITE_SETTINGS_QUERY (got "${baseId}"). Create via the Studio structure builder to avoid this.`
+    }),
   fields: [
     languageField,
     defineField({
