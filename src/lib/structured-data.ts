@@ -166,7 +166,7 @@ export function generateTouristTripJsonLd(
     item.itinerary?.map((day, i) => ({
       "@type": "ListItem" as const,
       position: i + 1,
-      name: (day as { title?: string }).title,
+      name: day.title,
     })) ?? []
 
   const itineraryLength = item.itinerary?.length ?? 0

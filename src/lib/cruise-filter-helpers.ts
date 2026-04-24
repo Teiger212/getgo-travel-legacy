@@ -45,7 +45,12 @@ export function matchRating(selected: string[], rating?: number): boolean {
   })
 }
 
-export type SortOption = "price-asc" | "price-desc" | "rating" | "name"
+export const CRUISE_SORT_OPTIONS = ["price-asc", "price-desc", "rating", "name"] as const
+export type SortOption = (typeof CRUISE_SORT_OPTIONS)[number]
+
+function isCruiseSortOption(value: string): value is SortOption {
+  return (CRUISE_SORT_OPTIONS as readonly string[]).includes(value)
+}
 
 export function sortCruises<T extends { price: number; rating?: number; name: string }>(
   items: T[],
@@ -73,7 +78,8 @@ export function filterAndSortCruises<T extends CruiseFilterInput>(
   cruises: T[],
   searchParams: RawSearchParams,
 ): { filtered: T[]; totalCount: number; filteredCount: number; sort: SortOption } {
-  const sort = (readMultiParam(searchParams, "sort")[0] as SortOption) ?? "rating"
+  const rawSort = readMultiParam(searchParams, "sort")[0]
+  const sort: SortOption = rawSort && isCruiseSortOption(rawSort) ? rawSort : "rating"
   const selDuration = readMultiParam(searchParams, "duration")
   const selRating = readMultiParam(searchParams, "rating")
   const selLocation = readMultiParam(searchParams, "location")
