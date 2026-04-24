@@ -1,11 +1,6 @@
 import type { SlugValidationContext } from "sanity"
 import { defineField } from "sanity"
 
-/**
- * Factory returning the async `isUnique` closure used by cruise and tour slug
- * fields. Previously duplicated verbatim in both schemas — extracted here so
- * the two can never drift.
- */
 export function uniqueSlugFor(type: "cruise" | "tour" | "guide") {
   return async (slug: string, context: SlugValidationContext) => {
     const { document, getClient } = context
@@ -19,11 +14,6 @@ export function uniqueSlugFor(type: "cruise" | "tour" | "guide") {
   }
 }
 
-/**
- * Shared slug field factory for cruise and tour parent documents.
- * Sources the slug from `internalName` and enforces uniqueness within the
- * given doc type via `uniqueSlugFor`.
- */
 export function slugField(type: "cruise" | "tour" | "guide") {
   return defineField({
     name: "slug",

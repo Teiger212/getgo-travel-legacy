@@ -57,7 +57,6 @@ export function ContactForm() {
     card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
   }, [product])
 
-  // Build pre-filled message from booking params
   const bookingDetails = [
     cabin && `Cabin: ${cabin}`,
     guests && `Guests: ${guests}`,

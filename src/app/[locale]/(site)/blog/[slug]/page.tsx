@@ -22,8 +22,7 @@ import { BLOG_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityBlogPost } from "@/sanity/types"
 
 export async function generateStaticParams() {
-  // Use client.fetch directly in generateStaticParams — avoids draftMode() entirely
-  // and follows Sanity best practice for static param generation
+  // Direct client.fetch here — generateStaticParams can't call draftMode().
   const { client, isSanityConfigured: configured } = await import("@/sanity/lib/client")
   if (!configured || !client) return []
   const posts = await client

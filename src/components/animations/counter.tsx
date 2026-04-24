@@ -4,15 +4,14 @@ import { motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 
 interface CounterProps {
-  /** Target number to count up to */
   target: number
-  /** Suffix to append (e.g., "+", "%") */
+  /** e.g. "+", "%". */
   suffix?: string
-  /** Prefix to prepend (e.g., "$") */
+  /** e.g. "$". */
   prefix?: string
-  /** Duration of the count animation in seconds */
+  /** Seconds. */
   duration?: number
-  /** Delay before starting */
+  /** Seconds. */
   delay?: number
   className?: string
 }

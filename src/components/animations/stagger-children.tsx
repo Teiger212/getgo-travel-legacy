@@ -7,15 +7,10 @@ type Direction = "up" | "down" | "left" | "right" | "none"
 
 interface StaggerChildrenProps {
   children: ReactNode
-  /** Delay between each child animation */
   staggerDelay?: number
-  /** Initial delay before the first child */
   delay?: number
-  /** Duration of each child's animation */
   duration?: number
-  /** Direction children slide in from */
   direction?: Direction
-  /** Distance in pixels for the slide effect */
   distance?: number
   className?: string
   viewportOnce?: boolean

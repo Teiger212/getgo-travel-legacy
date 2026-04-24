@@ -11,11 +11,9 @@ interface FadeInProps {
   delay?: number
   duration?: number
   className?: string
-  /** Distance in pixels for the slide effect */
+  /** Slide distance in pixels. */
   distance?: number
-  /** Trigger animation when element enters viewport */
   viewportOnce?: boolean
-  /** Viewport margin for triggering earlier */
   viewportMargin?: string
 }
 
