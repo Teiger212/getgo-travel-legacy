@@ -63,7 +63,6 @@ export function getBrandConfigFromHostname(hostname: string): BrandConfig {
   return DEFAULT_BRAND_CONFIG
 }
 
-/** Returns just the brand display name for the given hostname. */
 export function getBrandFromHostname(hostname: string): string {
   return getBrandConfigFromHostname(hostname).name
 }

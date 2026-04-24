@@ -2,8 +2,7 @@
 
 import { motion, useReducedMotion, type Variants } from "framer-motion"
 import type { ReactNode } from "react"
-
-type Direction = "up" | "down" | "left" | "right" | "none"
+import type { Direction } from "./types"
 
 interface StaggerChildrenProps {
   children: ReactNode

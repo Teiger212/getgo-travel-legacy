@@ -7,13 +7,8 @@ import { VisuallyHidden } from "radix-ui"
 import { useCallback, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import type { GalleryImage } from "@/lib/sanity-mappers"
 import { cn } from "@/lib/utils"
-
-interface LightboxImage {
-  url: string
-  alt: string
-  lqip?: string
-}
 
 export interface ImageLightboxLabels {
   viewFullGallery: string
@@ -26,7 +21,7 @@ export interface ImageLightboxLabels {
 interface ImageLightboxProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  images: LightboxImage[]
+  images: GalleryImage[]
   activeIndex: number
   setActiveIndex: (index: number) => void
   labels: ImageLightboxLabels

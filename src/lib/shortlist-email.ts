@@ -3,9 +3,14 @@ import { render } from "@react-email/render"
 import { getTranslations } from "next-intl/server"
 import { ShortlistComparisonEmail } from "@/emails/shortlist-comparison"
 import { ShortlistNurtureEmail } from "@/emails/shortlist-nurture"
+import type { Locale } from "@/i18n/config"
 import { BASE_URL } from "@/lib/constants"
 
-export type ShortlistLocale = "en" | "vi" | "zh" | "ko" | "ja"
+/**
+ * @deprecated Alias of `Locale` from `@/i18n/config` retained for existing
+ * imports. Prefer importing `Locale` directly in new code.
+ */
+export type ShortlistLocale = Locale
 
 export interface ShortlistEmailItem {
   id: string
