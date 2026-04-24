@@ -2,7 +2,7 @@
 
 ## Summary
 
-4 HIGH-confidence removals/tightenings, 2 NEEDS-HUMAN-CALL. The codebase is
+3 HIGH-confidence removals/tightenings shipped, 2 NEEDS-HUMAN-CALL. The codebase is
 substantially cleaner than expected — prior cleanup passes (notably the
 Phase 29 content audit and quality-audit branch) already removed most of the
 pre-rename / pre-refactor drift. Most fallback paths that remain are
@@ -46,13 +46,11 @@ hits across all suspicious patterns).
   into the shared interface. Action: drop the intersection, return plain
   `ProductCardData`.
 
-- **`src/app/[locale]/(site)/faq/page.tsx:75-81`** — `sortedEntries` does a
-  stable sort purely on `isFeatured`, returning 0 for the equal case. The
-  GROQ query already orders by `isFeatured desc, category, order, name`, so
-  this client-side sort is redundant — it preserves the query order 1:1 and
-  the `grouped` loop that follows only cares about insertion order within a
-  category (which the query already gives us). Action: remove the sort,
-  iterate `entries` directly into the grouped map.
+- ~~**`src/app/[locale]/(site)/faq/page.tsx:75-81`**~~ — initially flagged as
+  a redundant sort. Re-reading: the GROQ query orders by `category, order,
+  internalName`, NOT by `isFeatured`, so the client-side sort is doing real
+  work (elevating featured items within each category, via stable sort +
+  per-category grouped loop). Keeping. Dropped from removal set.
 
 ## NEEDS-HUMAN-CALL (flagged)
 
