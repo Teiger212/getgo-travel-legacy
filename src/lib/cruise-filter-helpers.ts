@@ -4,6 +4,7 @@
  */
 
 import { matchBestFor, matchPrice } from "@/lib/filter-helpers"
+import type { RawSearchParams } from "@/lib/types"
 import { readMultiParam } from "@/lib/utils"
 
 // Re-export shared matchers so existing imports don't break
@@ -70,8 +71,6 @@ export function sortCruises<T extends { price: number; rating?: number; name: st
     return 0
   })
 }
-
-type RawSearchParams = Record<string, string | string[] | undefined>
 
 export interface CruiseFilterInput {
   price: number
