@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
+import { routing } from "@/i18n/routing"
 import { getBrand } from "@/lib/brand"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 
@@ -23,7 +24,7 @@ export async function generateMetadata({
 }
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "vi" }, { locale: "zh" }, { locale: "ko" }, { locale: "ja" }]
+  return routing.locales.map((locale) => ({ locale }))
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {

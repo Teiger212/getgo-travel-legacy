@@ -3,9 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
-import { BASE_URL } from "@/lib/constants"
 import { CRUISE_FILTER_KEYS, filterAndSortCruises } from "@/lib/cruise-filter-helpers"
-import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { pickRandomFeaturedCard } from "@/lib/utils"
@@ -78,11 +77,10 @@ export default async function CruisesPage({
     : cruiseCards
   const { filtered, totalCount, filteredCount } = filterAndSortCruises(cardsForGrid, sp)
 
-  const pageUrl = locale === "en" ? `${BASE_URL}/cruises` : `${BASE_URL}/${locale}/cruises`
+  const pageUrl = buildCanonicalUrl("/cruises", locale)
   const collectionItems = cruises.map((c) => ({
     name: c.name,
-    url:
-      locale === "en" ? `${BASE_URL}/cruises/${c.slug}` : `${BASE_URL}/${locale}/cruises/${c.slug}`,
+    url: buildCanonicalUrl(`/cruises/${c.slug}`, locale),
   }))
 
   return (

@@ -22,15 +22,15 @@ import { TourItinerary } from "@/components/tour/tour-itinerary"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, toBcp47 } from "@/lib/constants"
 import { formatDuration } from "@/lib/format-duration"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
 
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedTour, getCachedTourMeta, sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
 import { TOUR_SLUGS_QUERY } from "@/sanity/lib/queries"
 
 export const revalidate = 14400 // 4 hours
@@ -59,13 +59,9 @@ export async function generateMetadata({
 
   const title = tour.seo?.metaTitle || tour.name
   const description = tour.seo?.metaDescription || tour.description
-  const canonical =
-    locale === "en" ? `${BASE_URL}/tours/${slug}` : `${BASE_URL}/${locale}/tours/${slug}`
+  const canonical = buildCanonicalUrl(`/tours/${slug}`, locale)
 
-  const ogImage =
-    isSanityConfigured && tour.mainImage
-      ? urlFor(tour.mainImage).width(1200).height(630).auto("format").url()
-      : `${BASE_URL}/images/og-tours.jpg`
+  const ogImage = buildOgImageUrl(tour.mainImage, `${BASE_URL}/images/og-tours.jpg`)
 
   return {
     title,
@@ -79,7 +75,7 @@ export async function generateMetadata({
       description: description ?? undefined,
       url: canonical,
       siteName: (await getBrand()).name,
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      locale: toBcp47(locale),
       type: "article",
       images: [{ url: ogImage, width: 1200, height: 630, alt: tour.name }],
     },

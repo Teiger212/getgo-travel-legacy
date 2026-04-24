@@ -10,8 +10,8 @@ import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { BASE_URL, toBcp47 } from "@/lib/constants"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
 import type { SanitySiteSettings } from "@/sanity/types"
@@ -33,7 +33,7 @@ export async function generateMetadata({
   const brandName = brand.name
   const title = t("contactTitle")
   const description = t("contactDescription", { brandName })
-  const canonical = locale === "en" ? `${BASE_URL}/contact` : `${BASE_URL}/${locale}/contact`
+  const canonical = buildCanonicalUrl("/contact", locale)
   return {
     title,
     description,
@@ -46,7 +46,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: brandName,
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      locale: toBcp47(locale),
       type: "website",
       images: [
         {

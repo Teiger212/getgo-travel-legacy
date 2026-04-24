@@ -3,8 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { TourGrid } from "@/components/tour/tour-grid"
-import { BASE_URL } from "@/lib/constants"
-import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { filterAndSortTours, TOUR_FILTER_KEYS } from "@/lib/tour-filter-helpers"
@@ -64,13 +63,10 @@ export default async function ToursPage({
     : allTours
   const { filtered, totalCount, filteredCount } = filterAndSortTours(cardsForGrid, sp)
 
-  const pageUrl = locale === "en" ? `${BASE_URL}/tours` : `${BASE_URL}/${locale}/tours`
+  const pageUrl = buildCanonicalUrl("/tours", locale)
   const collectionItems = allTours.map((tour) => ({
     name: tour.name,
-    url:
-      locale === "en"
-        ? `${BASE_URL}/tours/${tour.slug}`
-        : `${BASE_URL}/${locale}/tours/${tour.slug}`,
+    url: buildCanonicalUrl(`/tours/${tour.slug}`, locale),
   }))
 
   return (

@@ -11,9 +11,8 @@ import { ProductCard, type ProductCardData } from "@/components/shared/product-c
 import { SectionHeader } from "@/components/shared/section-header"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Link } from "@/i18n/navigation"
-import { BASE_URL } from "@/lib/constants"
 import { CRUISE_AREAS } from "@/lib/cruise-areas"
-import { buildPageMetadata } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, buildPageMetadata } from "@/lib/i18n-metadata"
 import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -65,7 +64,7 @@ export default async function ExplorePage({ params }: { params: Promise<{ locale
     mapTourToCard(tour, { imageHeight: 450 }),
   )
 
-  const pageUrl = locale === "en" ? `${BASE_URL}/explore` : `${BASE_URL}/${locale}/explore`
+  const pageUrl = buildCanonicalUrl("/explore", locale)
 
   return (
     <ListingPageLayout

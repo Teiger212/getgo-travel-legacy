@@ -9,6 +9,15 @@ export const LOCALE_TO_BCP47: Record<string, string> = {
   ja: "ja-JP",
 }
 
+/**
+ * Resolve a locale code to its BCP-47 tag, falling back to the locale itself
+ * for unknown codes. Use this wherever `Intl.*` or metadata needs a BCP-47
+ * identifier (e.g. `toLocaleDateString`, OpenGraph `locale`).
+ */
+export function toBcp47(locale: string): string {
+  return LOCALE_TO_BCP47[locale] ?? locale
+}
+
 export interface BrandConfig {
   name: string
   email: string

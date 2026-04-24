@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
+import { routing } from "@/i18n/routing"
 
 export const revalidate = false
 
@@ -19,7 +20,7 @@ export async function generateMetadata({
 }
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "vi" }, { locale: "zh" }, { locale: "ko" }, { locale: "ja" }]
+  return routing.locales.map((locale) => ({ locale }))
 }
 
 export default async function ShortlistUnsubscribePage({

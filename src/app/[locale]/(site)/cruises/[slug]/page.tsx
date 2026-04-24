@@ -21,15 +21,14 @@ import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, toBcp47 } from "@/lib/constants"
 import { getCruiseAreaBySanityValue } from "@/lib/cruise-areas"
 import { formatDuration } from "@/lib/format-duration"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildGalleryImages } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateTouristTripJsonLd } from "@/lib/structured-data"
-import { isSanityConfigured } from "@/sanity/lib/client"
 import { getCachedCruise, getCachedCruiseMeta, sanityFetch } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl } from "@/sanity/lib/image"
 import { CRUISE_SLUGS_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
 
@@ -58,12 +57,9 @@ export async function generateMetadata({
   const cruise = await getCachedCruiseMeta(slug, locale)
 
   const path = `/cruises/${slug}`
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+  const canonical = buildCanonicalUrl(path, locale)
 
-  const ogImage =
-    isSanityConfigured && cruise?.mainImage
-      ? urlFor(cruise.mainImage).width(1200).height(630).url()
-      : `${BASE_URL}/images/og-cruises.jpg`
+  const ogImage = buildOgImageUrl(cruise?.mainImage, `${BASE_URL}/images/og-cruises.jpg`)
 
   if (!cruise) {
     return {
@@ -92,7 +88,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: (await getBrand()).name,
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      locale: toBcp47(locale),
       type: "website",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },

@@ -7,7 +7,7 @@ import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { BASE_URL } from "@/lib/constants"
 import { CRUISE_AREA_SLUGS, getCruiseAreaBySlug } from "@/lib/cruise-areas"
 import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
@@ -34,7 +34,7 @@ export async function generateMetadata({
   const title = t(`${cruiseArea.i18nKey}.title` as Parameters<typeof t>[0])
   const description = t(`${cruiseArea.i18nKey}.description` as Parameters<typeof t>[0])
   const path = `/cruises/area/${area}`
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+  const canonical = buildCanonicalUrl(path, locale)
 
   return {
     title,
@@ -90,15 +90,11 @@ export default async function CruiseAreaPage({
 
   const heading = t(`${cruiseArea.i18nKey}.heading` as Parameters<typeof t>[0])
   const intro = t(`${cruiseArea.i18nKey}.intro` as Parameters<typeof t>[0])
-  const pageUrl =
-    locale === "en"
-      ? `${BASE_URL}/cruises/area/${area}`
-      : `${BASE_URL}/${locale}/cruises/area/${area}`
+  const pageUrl = buildCanonicalUrl(`/cruises/area/${area}`, locale)
 
   const collectionItems = areaCruises.map((c) => ({
     name: c.name,
-    url:
-      locale === "en" ? `${BASE_URL}/cruises/${c.slug}` : `${BASE_URL}/${locale}/cruises/${c.slug}`,
+    url: buildCanonicalUrl(`/cruises/${c.slug}`, locale),
   }))
 
   return (

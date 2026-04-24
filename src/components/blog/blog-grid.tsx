@@ -19,8 +19,8 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { useFilterState } from "@/hooks/use-filter-state"
 import { Link } from "@/i18n/navigation"
-import { LOCALE_TO_BCP47 } from "@/lib/constants"
 import { computeReadingTime } from "@/lib/reading-time"
+import { formatLongDate } from "@/lib/utils"
 
 const CATEGORIES = [
   "destination-guides",
@@ -106,8 +106,6 @@ function FeaturedRow({
   t: ReturnType<typeof useTranslations<"blog">>
   tc: ReturnType<typeof useTranslations<"common">>
 }) {
-  const bcp47Locale = LOCALE_TO_BCP47[locale] ?? locale
-
   return (
     <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
       <div className="lg:col-span-2 flex flex-col gap-6 lg:gap-8">
@@ -150,15 +148,7 @@ function FeaturedRow({
                     </p>
                   )}
                   <div className="mt-2 flex items-center gap-3 text-xs text-white/70">
-                    {hero.publishedAt && (
-                      <span>
-                        {new Date(hero.publishedAt).toLocaleDateString(bcp47Locale, {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        })}
-                      </span>
-                    )}
+                    {hero.publishedAt && <span>{formatLongDate(hero.publishedAt, locale)}</span>}
                     {hero.readTime && (
                       <span className="flex items-center gap-1">
                         <Clock className="size-3" />
@@ -210,7 +200,6 @@ function BlogCard({
   t: ReturnType<typeof useTranslations<"blog">>
   tc: ReturnType<typeof useTranslations<"common">>
 }) {
-  const bcp47Locale = LOCALE_TO_BCP47[locale] ?? locale
   const categoryLabel = getCategoryLabel(post.category, t)
   const readingMinutes = computeReadingTime(post.excerpt ?? "")
 
@@ -244,15 +233,7 @@ function BlogCard({
           </Link>
         </CardTitle>
         <CardDescription className="flex items-center gap-3 text-xs">
-          {post.publishedAt && (
-            <span>
-              {new Date(post.publishedAt).toLocaleDateString(bcp47Locale, {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </span>
-          )}
+          {post.publishedAt && <span>{formatLongDate(post.publishedAt, locale)}</span>}
           <span className="flex items-center gap-1">
             <Clock className="size-3" />
             {t("minRead", { count: readingMinutes })}

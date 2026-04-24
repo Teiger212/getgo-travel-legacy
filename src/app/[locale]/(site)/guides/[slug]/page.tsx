@@ -12,12 +12,13 @@ import { PortableText } from "@/components/shared/portable-text"
 import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import { getBrand } from "@/lib/brand"
-import { BASE_URL, LOCALE_TO_BCP47 } from "@/lib/constants"
-import { getAlternateLanguages } from "@/lib/i18n-metadata"
+import { BASE_URL, toBcp47 } from "@/lib/constants"
+import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
+import { formatLongDate } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch, sanityFetchStatic } from "@/sanity/lib/fetch"
-import { urlFor } from "@/sanity/lib/image"
+import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
 import { GUIDE_BY_SLUG_QUERY, GUIDE_SLUGS_QUERY } from "@/sanity/lib/queries"
 
 export async function generateStaticParams() {
@@ -76,15 +77,12 @@ export async function generateMetadata({
   })
 
   const path = `/guides/${slug}`
-  const canonical = locale === "en" ? `${BASE_URL}${path}` : `${BASE_URL}/${locale}${path}`
+  const canonical = buildCanonicalUrl(path, locale)
 
-  const ogImage =
-    isSanityConfigured && guide?.mainImage?.asset
-      ? urlFor(guide.mainImage as Parameters<typeof urlFor>[0])
-          .width(1200)
-          .height(630)
-          .url()
-      : `${BASE_URL}/images/og-default.jpg`
+  const ogImage = buildOgImageUrl(
+    guide?.mainImage?.asset ? (guide.mainImage as Parameters<typeof urlFor>[0]) : null,
+    `${BASE_URL}/images/og-default.jpg`,
+  )
 
   const { name: brandName } = await getBrand()
   const title = guide?.seo?.metaTitle || guide?.title || `Guide — ${brandName}`
@@ -102,7 +100,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       siteName: brandName,
-      locale: LOCALE_TO_BCP47[locale] ?? locale,
+      locale: toBcp47(locale),
       type: "article",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
@@ -137,13 +135,7 @@ export default async function GuideDetailPage({
   if (!guide) notFound()
 
   const title = guide.title ?? ""
-  const lastReviewedDate = guide.lastReviewed
-    ? new Date(guide.lastReviewed).toLocaleDateString(LOCALE_TO_BCP47[locale] || "en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null
+  const lastReviewedDate = guide.lastReviewed ? formatLongDate(guide.lastReviewed, locale) : null
 
   const imageUrl =
     isSanityConfigured && guide.mainImage?.asset
@@ -161,10 +153,7 @@ export default async function GuideDetailPage({
           generateArticleJsonLd({
             title,
             description: guide.excerpt ?? undefined,
-            url:
-              locale === "en"
-                ? `${BASE_URL}/guides/${slug}`
-                : `${BASE_URL}/${locale}/guides/${slug}`,
+            url: buildCanonicalUrl(`/guides/${slug}`, locale),
             locale,
             datePublished: guide.lastReviewed ?? undefined,
             dateModified: guide._updatedAt ?? guide.lastReviewed ?? undefined,
