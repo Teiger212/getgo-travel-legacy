@@ -6,12 +6,10 @@ import { useState } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { SectionHeader } from "@/components/shared/section-header"
 import { urlFor } from "@/sanity/lib/image"
-import type { TEAM_MEMBERS_QUERY_RESULT } from "@/sanity/types.generated"
-
-type TeamMember = Extract<TEAM_MEMBERS_QUERY_RESULT[number], { name: string }>
+import type { SanityTeamMember } from "@/sanity/types"
 
 interface TeamSectionProps {
-  team: TeamMember[]
+  team: SanityTeamMember[]
   title: string
   subtitle: string
   photoPlaceholder: string
@@ -66,7 +64,7 @@ function TeamCard({
   placeholder,
   index,
 }: {
-  member: TeamMember
+  member: SanityTeamMember
   placeholder: string
   index: number
 }) {
@@ -127,7 +125,7 @@ function MemberPhoto({
   placeholder,
   size,
 }: {
-  member: TeamMember
+  member: SanityTeamMember
   placeholder: string
   size: "desktop" | "mobile"
 }) {

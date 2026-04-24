@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { groq } from "next-sanity"
+import type { Locale } from "@/i18n/config"
 import { cancelNurture } from "@/lib/shortlist/email-skip-check"
 import { client } from "@/sanity/lib/client"
 
@@ -14,16 +15,14 @@ import { client } from "@/sanity/lib/client"
 
 const LOCALE_QUERY = groq`*[_type=="nurtureJob" && _id==$id][0]{ locale }`
 
-type SupportedLocale = "en" | "vi" | "zh" | "ko" | "ja"
-
-async function resolveLocale(token: string): Promise<SupportedLocale> {
+async function resolveLocale(token: string): Promise<Locale> {
   if (!client) return "en"
   const doc = await client.fetch<{ locale?: string } | null>(LOCALE_QUERY, { id: token })
   const l = doc?.locale
   return l === "vi" || l === "zh" || l === "ko" || l === "ja" ? l : "en"
 }
 
-function confirmationUrl(origin: string, locale: SupportedLocale, ok: 0 | 1): URL {
+function confirmationUrl(origin: string, locale: Locale, ok: 0 | 1): URL {
   const prefix = locale === "en" ? "" : `/${locale}`
   return new URL(`${prefix}/shortlist/unsubscribe?ok=${ok}`, origin)
 }
