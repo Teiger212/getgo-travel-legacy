@@ -121,7 +121,9 @@ export function WalkInForm() {
             {errors.firstName && <p className="text-sm text-red-600">{errors.firstName.message}</p>}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="lastName">Last name</Label>
+            <Label htmlFor="lastName">
+              Last name <span className="text-neutral-500">(optional)</span>
+            </Label>
             <Input
               id="lastName"
               type="text"

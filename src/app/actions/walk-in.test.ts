@@ -80,6 +80,25 @@ describe("createWalkInLead", () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it("rejects schema when firstName is missing", async () => {
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: "" })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("accepts a single-name customer (firstName provided, lastName omitted)", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_mononym" }))
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      firstName: "Phương",
+      lastName: undefined,
+    })
+    expect(result).toEqual({ success: true, personId: "person_mononym" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.firstName).toBe("Phương")
+    expect(body.lastName).toBeUndefined()
+  })
+
   it("rejects schema when phone is in non-E.164 format (Vietnamese local 0...)", async () => {
     const result = await createWalkInLead({ ...VALID_INPUT, phone: "0528983439" })
     expect(result).toEqual({ success: false, error: "Invalid form data" })
