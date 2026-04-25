@@ -12,7 +12,7 @@ import { createWalkInLead } from "@/app/actions/walk-in"
 
 const VALID_INPUT = {
   name: "Walk-in Customer",
-  phone: "+84 90 000 0000",
+  phone: "+84528983439",
   contactChannels: ["phone"],
   interest: "cruise",
   travelDates: "next month",
@@ -72,6 +72,20 @@ describe("createWalkInLead", () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it("rejects schema when phone is in non-E.164 format (Vietnamese local 0...)", async () => {
+    const result = await createWalkInLead({ ...VALID_INPUT, phone: "0528983439" })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("strips whitespace and dashes from a valid E.164 phone before forwarding", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_clean" }))
+
+    await createWalkInLead({ ...VALID_INPUT, phone: "+84 528-983 (439)" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.phone).toBe("+84528983439")
+  })
+
   it("rejects schema when an email channel is selected without an email value", async () => {
     const result = await createWalkInLead({
       ...VALID_INPUT,
@@ -112,7 +126,7 @@ describe("createWalkInLead", () => {
       actor: "alice@getgotravel.com.vn",
       name: "Walk-in Customer",
       contactChannels: ["phone"],
-      phone: "+84 90 000 0000",
+      phone: "+84528983439",
       interest: "cruise",
       travelDates: "next month",
       groupSize: "4",
@@ -126,7 +140,7 @@ describe("createWalkInLead", () => {
     const result = await createWalkInLead({
       ...VALID_INPUT,
       contactChannels: ["phone", "email", "messenger"],
-      phone: "+84 90 000 0000",
+      phone: "+84528983439",
       email: "guest@example.com",
       messengerHandle: "facebook.com/guest",
     })
@@ -135,7 +149,7 @@ describe("createWalkInLead", () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
     expect(body).toMatchObject({
       contactChannels: ["phone", "email", "messenger"],
-      phone: "+84 90 000 0000",
+      phone: "+84528983439",
       email: "guest@example.com",
       messengerHandle: "facebook.com/guest",
     })
