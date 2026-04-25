@@ -1,7 +1,7 @@
 "use server"
 
 import { auth } from "@/auth"
-import { walkInSchema } from "@/lib/schemas/walk-in"
+import { normalizePhone, walkInSchema } from "@/lib/schemas/walk-in"
 
 export type WalkInResult = { success: true; personId?: string } | { success: false; error: string }
 
@@ -26,8 +26,9 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
   }
   const actor = session?.user?.email ?? "local-dev@unknown"
 
-  const { name, contactChannels, phone, email, messengerHandle, interest, travelDates, pax, note } =
+  const { name, contactChannels, email, messengerHandle, interest, travelDates, pax, note } =
     parsed.data
+  const phone = normalizePhone(parsed.data.phone)
 
   const webhookUrl = process.env.N8N_WALKIN_WEBHOOK_URL?.trim()
   const webhookSecret = process.env.N8N_WALKIN_SECRET?.trim()

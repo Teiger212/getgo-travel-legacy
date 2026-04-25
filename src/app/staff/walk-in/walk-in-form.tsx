@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { createWalkInLead } from "@/app/actions/walk-in"
+import { PhoneField } from "@/components/forms/phone-field"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -140,12 +141,18 @@ export function WalkInForm() {
         {showPhone && (
           <div className="space-y-1.5">
             <Label htmlFor="phone">Phone / contact</Label>
-            <Input
-              id="phone"
-              type="tel"
-              placeholder="+84 9xx xxx xxx"
-              autoComplete="off"
-              {...register("phone")}
+            <Controller
+              name="phone"
+              control={control}
+              render={({ field }) => (
+                <PhoneField
+                  id="phone"
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  hasError={Boolean(errors.phone)}
+                />
+              )}
             />
             {errors.phone && <p className="text-sm text-red-600">{errors.phone.message}</p>}
           </div>
