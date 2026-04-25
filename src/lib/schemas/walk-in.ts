@@ -10,7 +10,11 @@ const PHONE_FAMILY: ContactChannel[] = ["phone", "whatsapp", "zalo"]
 // with stray whitespace and CRMs treat "  Eyal " and "Eyal" as different.
 export const walkInSchema = z
   .object({
-    firstName: z.string().trim().min(1, "First name is required").max(80),
+    firstName: z
+      .string()
+      .trim()
+      .min(2, "First name must be at least 2 characters")
+      .max(30, "First name must be 30 characters or fewer"),
     lastName: z.string().trim().max(80).optional(),
     contactChannels: z.array(z.enum(CONTACT_CHANNELS)).min(1, "Pick at least one contact channel"),
     phone: z

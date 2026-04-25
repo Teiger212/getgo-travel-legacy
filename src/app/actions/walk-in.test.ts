@@ -80,10 +80,53 @@ describe("createWalkInLead", () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it("rejects schema when firstName is missing", async () => {
+  it("rejects schema when firstName is empty", async () => {
     const result = await createWalkInLead({ ...VALID_INPUT, firstName: "" })
     expect(result).toEqual({ success: false, error: "Invalid form data" })
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects schema when firstName is a single character (below 2-char minimum)", async () => {
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: "A" })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects schema when firstName exceeds the 30-char limit", async () => {
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      firstName: "A".repeat(31),
+    })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects schema when firstName is whitespace-only (trimmed to empty)", async () => {
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: "   " })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("accepts firstName at the 2-char lower bound", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_short" }))
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      firstName: "An",
+      lastName: undefined,
+    })
+    expect(result).toEqual({ success: true, personId: "person_short" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.firstName).toBe("An")
+  })
+
+  it("accepts firstName at the 30-char upper bound", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_long" }))
+    const longName = "A".repeat(30)
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: longName })
+    expect(result).toEqual({ success: true, personId: "person_long" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.firstName).toBe(longName)
+    expect(body.firstName).toHaveLength(30)
   })
 
   it("accepts a single-name customer (firstName provided, lastName omitted)", async () => {
