@@ -1,0 +1,38 @@
+# Local development artifacts not needed by the build
+.worktrees/
+.claude/
+.planning/
+coverage/
+test-results/
+playwright-report/
+tmp-team-photos/
+plans/
+skills/
+reports/
+docs/
+
+# Backup archives at repo root
+*.tar.gz
+*.tar.bz2
+*.zip
+backup-pre-*
+
+# Screenshot / audit images at repo root only
+# (does NOT match public/, src/app/icon.png, etc.)
+/*.png
+/*.jpg
+/*.jpeg
+
+# Temp files at repo root (smoke scripts, scratch artifacts)
+/tmp-*
+/tmp.*
+
+# Local env pulls
+.env.local*
+.env.*.local
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.log
