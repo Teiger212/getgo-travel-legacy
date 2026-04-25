@@ -2,16 +2,31 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, useState } from "react"
-import { useForm } from "react-hook-form"
+import { Controller, useForm, useWatch } from "react-hook-form"
 import { createWalkInLead } from "@/app/actions/walk-in"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import type { WalkInFormData } from "@/lib/schemas/walk-in"
-import { walkInSchema } from "@/lib/schemas/walk-in"
+import {
+  CONTACT_CHANNELS,
+  type ContactChannel,
+  type WalkInFormData,
+  walkInSchema,
+} from "@/lib/schemas/walk-in"
 
 const STAFF_PASSWORD_KEY = "staff.walkin.password"
+
+const PHONE_FAMILY: ContactChannel[] = ["phone", "whatsapp", "zalo"]
+
+const CHANNEL_LABELS: Record<ContactChannel, string> = {
+  phone: "Phone",
+  whatsapp: "WhatsApp",
+  zalo: "Zalo",
+  email: "Email",
+  messenger: "Messenger",
+}
 
 function savePasswordToSession(password: string) {
   try {
@@ -31,6 +46,14 @@ function loadPasswordFromSession(): string {
 
 type StatusMessage = { type: "success" | "error"; text: string } | null
 
+const DEFAULT_VALUES: Partial<WalkInFormData> = {
+  contactChannels: ["phone"],
+  interest: "both",
+  pax: 2,
+  email: "",
+  messengerHandle: "",
+}
+
 export function WalkInForm() {
   const [status, setStatus] = useState<StatusMessage>(null)
 
@@ -39,15 +62,17 @@ export function WalkInForm() {
     handleSubmit,
     reset,
     setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<WalkInFormData>({
     resolver: zodResolver(walkInSchema),
-    defaultValues: {
-      contactType: "phone",
-      interest: "both",
-      pax: 2,
-    },
+    defaultValues: DEFAULT_VALUES,
   })
+
+  const channels = useWatch({ control, name: "contactChannels" }) ?? []
+  const showPhone = channels.some((c) => PHONE_FAMILY.includes(c))
+  const showEmail = channels.includes("email")
+  const showMessenger = channels.includes("messenger")
 
   useEffect(() => {
     const saved = loadPasswordFromSession()
@@ -75,9 +100,8 @@ export function WalkInForm() {
 
     setStatus({ type: "success", text: "Walk-in saved to CRM." })
 
-    // Reset form but keep password (already saved to sessionStorage above)
     const savedPassword = data.staffPassword
-    reset({ contactType: "phone", interest: "both", pax: 2 })
+    reset(DEFAULT_VALUES)
     setValue("staffPassword", savedPassword)
   }
 
@@ -119,24 +143,86 @@ export function WalkInForm() {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="phone">Phone / contact</Label>
-          <Input
-            id="phone"
-            type="tel"
-            placeholder="+84 9xx xxx xxx"
-            autoComplete="off"
-            {...register("phone")}
+          <Label>Contact channels</Label>
+          <Controller
+            name="contactChannels"
+            control={control}
+            render={({ field }) => (
+              <div className="flex flex-wrap gap-3 pt-1">
+                {CONTACT_CHANNELS.map((ch) => {
+                  const value = field.value ?? []
+                  const checked = value.includes(ch)
+                  const id = `channel-${ch}`
+                  return (
+                    <label
+                      key={ch}
+                      htmlFor={id}
+                      className="flex cursor-pointer items-center gap-2 text-sm"
+                    >
+                      <Checkbox
+                        id={id}
+                        checked={checked}
+                        onCheckedChange={(next) => {
+                          field.onChange(
+                            next === true ? [...value, ch] : value.filter((c) => c !== ch),
+                          )
+                        }}
+                      />
+                      <span>{CHANNEL_LABELS[ch]}</span>
+                    </label>
+                  )
+                })}
+              </div>
+            )}
           />
-          {errors.phone && <p className="text-sm text-red-600">{errors.phone.message}</p>}
-          <div className="flex gap-4 pt-1">
-            {(["phone", "whatsapp", "zalo"] as const).map((type) => (
-              <label key={type} className="flex cursor-pointer items-center gap-1.5 text-sm">
-                <input type="radio" value={type} {...register("contactType")} />
-                <span className="capitalize">{type}</span>
-              </label>
-            ))}
-          </div>
+          {errors.contactChannels && (
+            <p className="text-sm text-red-600">{errors.contactChannels.message}</p>
+          )}
         </div>
+
+        {showPhone && (
+          <div className="space-y-1.5">
+            <Label htmlFor="phone">Phone / contact</Label>
+            <Input
+              id="phone"
+              type="tel"
+              placeholder="+84 9xx xxx xxx"
+              autoComplete="off"
+              {...register("phone")}
+            />
+            {errors.phone && <p className="text-sm text-red-600">{errors.phone.message}</p>}
+          </div>
+        )}
+
+        {showEmail && (
+          <div className="space-y-1.5">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="name@example.com"
+              autoComplete="email"
+              {...register("email")}
+            />
+            {errors.email && <p className="text-sm text-red-600">{errors.email.message}</p>}
+          </div>
+        )}
+
+        {showMessenger && (
+          <div className="space-y-1.5">
+            <Label htmlFor="messengerHandle">Messenger handle</Label>
+            <Input
+              id="messengerHandle"
+              type="text"
+              placeholder="facebook.com/username or m.me/username"
+              autoComplete="off"
+              {...register("messengerHandle")}
+            />
+            {errors.messengerHandle && (
+              <p className="text-sm text-red-600">{errors.messengerHandle.message}</p>
+            )}
+          </div>
+        )}
 
         <div className="space-y-1.5">
           <Label htmlFor="interest">Interest</Label>
