@@ -1,5 +1,6 @@
 "use server"
 
+import { auth } from "@/auth"
 import { walkInSchema } from "@/lib/schemas/walk-in"
 
 export type WalkInResult = { success: true; personId?: string } | { success: false; error: string }
@@ -7,28 +8,26 @@ export type WalkInResult = { success: true; personId?: string } | { success: fal
 const WALKIN_TIMEOUT_MS = 7000
 
 export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
+  // Preview deploys: server action does not exist. Defense in depth — the
+  // layout already 404s, but server actions can be invoked via direct POST.
+  if (process.env.VERCEL_ENV === "preview") {
+    return { success: false, error: "unauthorized" }
+  }
+
   const parsed = walkInSchema.safeParse(data)
   if (!parsed.success) {
     return { success: false, error: "Invalid form data" }
   }
 
-  const {
-    staffPassword,
-    name,
-    contactChannels,
-    phone,
-    email,
-    messengerHandle,
-    interest,
-    travelDates,
-    pax,
-    note,
-  } = parsed.data
-
-  const expectedPassword = process.env.STAFF_AUTH_PASSWORD?.trim()
-  if (!expectedPassword || staffPassword !== expectedPassword) {
+  const session = await auth()
+  const enforceAuth = process.env.VERCEL_ENV === "production"
+  if (enforceAuth && !session?.user?.email) {
     return { success: false, error: "unauthorized" }
   }
+  const actor = session?.user?.email ?? "local-dev@unknown"
+
+  const { name, contactChannels, phone, email, messengerHandle, interest, travelDates, pax, note } =
+    parsed.data
 
   const webhookUrl = process.env.N8N_WALKIN_WEBHOOK_URL?.trim()
   const webhookSecret = process.env.N8N_WALKIN_SECRET?.trim()
@@ -49,6 +48,7 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
       },
       body: JSON.stringify({
         source: "walk_in",
+        actor,
         name,
         contactChannels,
         phone,

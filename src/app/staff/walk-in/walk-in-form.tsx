@@ -1,7 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { createWalkInLead } from "@/app/actions/walk-in"
 import { Button } from "@/components/ui/button"
@@ -16,8 +16,6 @@ import {
   walkInSchema,
 } from "@/lib/schemas/walk-in"
 
-const STAFF_PASSWORD_KEY = "staff.walkin.password"
-
 const PHONE_FAMILY: ContactChannel[] = ["phone", "whatsapp", "zalo"]
 
 const CHANNEL_LABELS: Record<ContactChannel, string> = {
@@ -26,22 +24,6 @@ const CHANNEL_LABELS: Record<ContactChannel, string> = {
   zalo: "Zalo",
   email: "Email",
   messenger: "Messenger",
-}
-
-function savePasswordToSession(password: string) {
-  try {
-    sessionStorage.setItem(STAFF_PASSWORD_KEY, password)
-  } catch {
-    // sessionStorage may be unavailable in some contexts
-  }
-}
-
-function loadPasswordFromSession(): string {
-  try {
-    return sessionStorage.getItem(STAFF_PASSWORD_KEY) ?? ""
-  } catch {
-    return ""
-  }
 }
 
 type StatusMessage = { type: "success" | "error"; text: string } | null
@@ -61,7 +43,6 @@ export function WalkInForm() {
     register,
     handleSubmit,
     reset,
-    setValue,
     control,
     formState: { errors, isSubmitting },
   } = useForm<WalkInFormData>({
@@ -74,22 +55,14 @@ export function WalkInForm() {
   const showEmail = channels.includes("email")
   const showMessenger = channels.includes("messenger")
 
-  useEffect(() => {
-    const saved = loadPasswordFromSession()
-    if (saved) {
-      setValue("staffPassword", saved)
-    }
-  }, [setValue])
-
   async function onSubmit(data: WalkInFormData) {
     setStatus(null)
-    savePasswordToSession(data.staffPassword)
 
     const result = await createWalkInLead(data)
 
     if (!result.success) {
       if (result.error === "unauthorized") {
-        setStatus({ type: "error", text: "Incorrect staff password." })
+        setStatus({ type: "error", text: "You're signed out. Refresh and sign in again." })
       } else if (result.error === "crm_not_configured") {
         setStatus({ type: "error", text: "CRM is not configured. Contact your administrator." })
       } else {
@@ -99,10 +72,7 @@ export function WalkInForm() {
     }
 
     setStatus({ type: "success", text: "Walk-in saved to CRM." })
-
-    const savedPassword = data.staffPassword
     reset(DEFAULT_VALUES)
-    setValue("staffPassword", savedPassword)
   }
 
   return (
@@ -118,19 +88,6 @@ export function WalkInForm() {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        <div className="space-y-1.5">
-          <Label htmlFor="staffPassword">Staff password</Label>
-          <Input
-            id="staffPassword"
-            type="password"
-            autoComplete="current-password"
-            {...register("staffPassword")}
-          />
-          {errors.staffPassword && (
-            <p className="text-sm text-red-600">{errors.staffPassword.message}</p>
-          )}
-        </div>
-
         <div className="space-y-1.5">
           <Label htmlFor="name">Name (optional)</Label>
           <Input

@@ -1,9 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
+const mocks = vi.hoisted(() => ({
+  auth: vi.fn(),
+}))
+
+vi.mock("@/auth", () => ({
+  auth: mocks.auth,
+}))
+
 import { createWalkInLead } from "@/app/actions/walk-in"
 
 const VALID_INPUT = {
-  staffPassword: "correct-horse",
   name: "Walk-in Customer",
   phone: "+84 90 000 0000",
   contactChannels: ["phone"],
@@ -12,6 +19,8 @@ const VALID_INPUT = {
   pax: 4,
   note: "asked about Heritage Line",
 } as const
+
+const SIGNED_IN_SESSION = { user: { email: "alice@getgotravel.com.vn" } }
 
 function jsonResponse(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
@@ -26,20 +35,32 @@ describe("createWalkInLead", () => {
   beforeEach(() => {
     fetchMock = vi.fn()
     vi.stubGlobal("fetch", fetchMock)
-    process.env.STAFF_AUTH_PASSWORD = "correct-horse"
     process.env.N8N_WALKIN_WEBHOOK_URL = "https://n8n.example.com/webhook/walk-in"
     process.env.N8N_WALKIN_SECRET = "shared-secret"
+    delete process.env.VERCEL_ENV
+    mocks.auth.mockReset()
+    mocks.auth.mockResolvedValue(SIGNED_IN_SESSION)
   })
 
   afterEach(() => {
     vi.unstubAllGlobals()
-    delete process.env.STAFF_AUTH_PASSWORD
     delete process.env.N8N_WALKIN_WEBHOOK_URL
     delete process.env.N8N_WALKIN_SECRET
+    delete process.env.VERCEL_ENV
   })
 
-  it("rejects unauthorized staff password without hitting the webhook", async () => {
-    const result = await createWalkInLead({ ...VALID_INPUT, staffPassword: "wrong" })
+  it("rejects when running on a preview deploy without hitting the webhook or auth", async () => {
+    process.env.VERCEL_ENV = "preview"
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "unauthorized" })
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(mocks.auth).not.toHaveBeenCalled()
+  })
+
+  it("rejects unauthorized when production session is missing", async () => {
+    process.env.VERCEL_ENV = "production"
+    mocks.auth.mockResolvedValueOnce(null)
+    const result = await createWalkInLead(VALID_INPUT)
     expect(result).toEqual({ success: false, error: "unauthorized" })
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -88,6 +109,7 @@ describe("createWalkInLead", () => {
     const body = JSON.parse((init as RequestInit).body as string)
     expect(body).toMatchObject({
       source: "walk_in",
+      actor: "alice@getgotravel.com.vn",
       name: "Walk-in Customer",
       contactChannels: ["phone"],
       phone: "+84 90 000 0000",
@@ -117,6 +139,15 @@ describe("createWalkInLead", () => {
       email: "guest@example.com",
       messengerHandle: "facebook.com/guest",
     })
+  })
+
+  it("uses a placeholder actor when running in local dev with no session", async () => {
+    mocks.auth.mockResolvedValueOnce(null)
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_dev" }))
+
+    await createWalkInLead(VALID_INPUT)
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.actor).toBe("local-dev@unknown")
   })
 
   it("surfaces a webhook 5xx as an http_<status> error", async () => {
