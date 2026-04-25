@@ -129,6 +129,25 @@ describe("createWalkInLead", () => {
     expect(body.firstName).toHaveLength(30)
   })
 
+  it("rejects schema when lastName exceeds the 30-char limit", async () => {
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      lastName: "B".repeat(31),
+    })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("accepts lastName at the 30-char upper bound", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_long_last" }))
+    const longLast = "B".repeat(30)
+    const result = await createWalkInLead({ ...VALID_INPUT, lastName: longLast })
+    expect(result).toEqual({ success: true, personId: "person_long_last" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.lastName).toBe(longLast)
+    expect(body.lastName).toHaveLength(30)
+  })
+
   it("accepts a single-name customer (firstName provided, lastName omitted)", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_mononym" }))
     const result = await createWalkInLead({

@@ -15,7 +15,7 @@ export const walkInSchema = z
       .trim()
       .min(2, "First name must be at least 2 characters")
       .max(30, "First name must be 30 characters or fewer"),
-    lastName: z.string().trim().max(80).optional(),
+    lastName: z.string().trim().max(30, "Last name must be 30 characters or fewer").optional(),
     contactChannels: z.array(z.enum(CONTACT_CHANNELS)).min(1, "Pick at least one contact channel"),
     phone: z
       .string()

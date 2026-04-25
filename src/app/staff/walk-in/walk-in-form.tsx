@@ -131,7 +131,7 @@ export function WalkInForm() {
               type="text"
               placeholder="As on passport"
               autoComplete="family-name"
-              maxLength={80}
+              maxLength={30}
               {...register("lastName")}
             />
             {errors.lastName && <p className="text-sm text-red-600">{errors.lastName.message}</p>}
