@@ -30,9 +30,19 @@ test.describe("Locale-aware 404 page", () => {
 
   test("404 page has working homepage link", async ({ page }) => {
     await page.goto("/nonexistent-page")
-    // Click back to homepage button
-    const homeLink = page.locator('a[href="/"]').first()
-    await homeLink.click()
-    await expect(page).toHaveURL("/")
+    // Scope to <main> so we don't pick up future header/footer "/" links.
+    // The not-found page renders its content inside <main>, so the
+    // back-home button is the only `a[href="/"]` in that subtree.
+    const homeLink = page.locator('main a[href="/"]').first()
+
+    // Race-safe pattern: register the URL wait BEFORE the click resolves.
+    // `click()` resolves on event-fired, not on navigation-complete, so a
+    // bare `expect(page).toHaveURL` afterward can sample the URL while
+    // the navigation is still in flight. The 15s timeout absorbs Vercel
+    // preview SSO redirect chains on cold starts.
+    await Promise.all([
+      page.waitForURL((url) => url.pathname === "/", { timeout: 15_000 }),
+      homeLink.click(),
+    ])
   })
 })
