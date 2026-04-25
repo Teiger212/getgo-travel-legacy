@@ -169,4 +169,16 @@ describe("createWalkInLead", () => {
     const result = await createWalkInLead(VALID_INPUT)
     expect(result).toEqual({ success: false, error: "http_500" })
   })
+
+  it("treats a 200 response without personId as a failure (n8n masked downstream errors)", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, {}))
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "no_person_created" })
+  })
+
+  it("surfaces an n8n-provided error string when present without personId", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { error: "INVALID_PHONE_NUMBER" }))
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "INVALID_PHONE_NUMBER" })
+  })
 })

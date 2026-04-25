@@ -72,7 +72,18 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
       return { success: false, error: `http_${response.status}` }
     }
 
-    const json = (await response.json().catch(() => ({}))) as { personId?: string }
+    const json = (await response.json().catch(() => ({}))) as {
+      personId?: string
+      error?: string
+    }
+    // n8n returns 200 OK as soon as the webhook fires, even if a downstream
+    // node (e.g. Twenty's createPerson) errored. Treat the response as
+    // success only when it actually echoes back a Twenty personId; anything
+    // else means the lead never landed in the CRM.
+    if (!json.personId) {
+      console.error("[walk-in] webhook 200 but no personId", { error: json.error })
+      return { success: false, error: json.error ?? "no_person_created" }
+    }
     return { success: true, personId: json.personId }
   } catch (err) {
     const message = err instanceof Error ? err.message : "unknown"
