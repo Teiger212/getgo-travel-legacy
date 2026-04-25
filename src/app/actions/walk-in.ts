@@ -69,7 +69,16 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
         status: response.status,
         body: text.slice(0, 300),
       })
-      return { success: false, error: `http_${response.status}` }
+      // Try to lift the error code out of the body — n8n's contract returns
+      // { error, errorDetail } on 4xx (e.g. 422 INVALID_PHONE_NUMBER, 401
+      // unauthorized). Fall back to http_<status> for opaque failures.
+      let parsed: { error?: string } = {}
+      try {
+        parsed = JSON.parse(text) as { error?: string }
+      } catch {
+        // body wasn't JSON — leave parsed empty
+      }
+      return { success: false, error: parsed.error ?? `http_${response.status}` }
     }
 
     const json = (await response.json().catch(() => ({}))) as {

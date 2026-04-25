@@ -66,6 +66,16 @@ export function WalkInForm() {
         setStatus({ type: "error", text: "You're signed out. Refresh and sign in again." })
       } else if (result.error === "crm_not_configured") {
         setStatus({ type: "error", text: "CRM is not configured. Contact your administrator." })
+      } else if (result.error === "INVALID_PHONE_NUMBER") {
+        setStatus({
+          type: "error",
+          text: "CRM rejected the phone number. Double-check the country and digits, then try again.",
+        })
+      } else if (result.error === "no_person_created") {
+        setStatus({
+          type: "error",
+          text: "CRM accepted the request but didn't return a record. Check Twenty before re-submitting.",
+        })
       } else {
         setStatus({ type: "error", text: `Failed to save: ${result.error}` })
       }

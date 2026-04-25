@@ -164,8 +164,19 @@ describe("createWalkInLead", () => {
     expect(body.actor).toBe("local-dev@unknown")
   })
 
-  it("surfaces a webhook 5xx as an http_<status> error", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(500, { error: "boom" }))
+  it("surfaces the body's error code on a 4xx response (n8n contract)", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(422, {
+        error: "INVALID_PHONE_NUMBER",
+        errorDetail: "Provided phone number is invalid NOT-A-PHONE",
+      }),
+    )
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "INVALID_PHONE_NUMBER" })
+  })
+
+  it("falls back to http_<status> when a non-2xx body has no error field", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(500, {}))
     const result = await createWalkInLead(VALID_INPUT)
     expect(result).toEqual({ success: false, error: "http_500" })
   })
