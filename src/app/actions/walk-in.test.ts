@@ -2,16 +2,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
+  verifyEmail: vi.fn(),
 }))
 
 vi.mock("@/auth", () => ({
   auth: mocks.auth,
 }))
 
+vi.mock("@emailcheck/email-validator-js", () => ({
+  verifyEmail: mocks.verifyEmail,
+}))
+
 import { createWalkInLead } from "@/app/actions/walk-in"
 
 const VALID_INPUT = {
-  name: "Walk-in Customer",
+  firstName: "Walk-in",
+  lastName: "Customer",
   phone: "+84528983439",
   contactChannels: ["phone"],
   interest: "cruise",
@@ -40,6 +46,8 @@ describe("createWalkInLead", () => {
     delete process.env.VERCEL_ENV
     mocks.auth.mockReset()
     mocks.auth.mockResolvedValue(SIGNED_IN_SESSION)
+    mocks.verifyEmail.mockReset()
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
   })
 
   afterEach(() => {
@@ -72,10 +80,115 @@ describe("createWalkInLead", () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
+  it("rejects schema when firstName is empty", async () => {
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: "" })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects schema when firstName is a single character (below 2-char minimum)", async () => {
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: "A" })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects schema when firstName exceeds the 30-char limit", async () => {
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      firstName: "A".repeat(31),
+    })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects schema when firstName is whitespace-only (trimmed to empty)", async () => {
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: "   " })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("accepts firstName at the 2-char lower bound", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_short" }))
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      firstName: "An",
+      lastName: undefined,
+    })
+    expect(result).toEqual({ success: true, personId: "person_short" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.firstName).toBe("An")
+  })
+
+  it("accepts firstName at the 30-char upper bound", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_long" }))
+    const longName = "A".repeat(30)
+    const result = await createWalkInLead({ ...VALID_INPUT, firstName: longName })
+    expect(result).toEqual({ success: true, personId: "person_long" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.firstName).toBe(longName)
+    expect(body.firstName).toHaveLength(30)
+  })
+
+  it("rejects schema when lastName exceeds the 30-char limit", async () => {
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      lastName: "B".repeat(31),
+    })
+    expect(result).toEqual({ success: false, error: "Invalid form data" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("accepts lastName at the 30-char upper bound", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_long_last" }))
+    const longLast = "B".repeat(30)
+    const result = await createWalkInLead({ ...VALID_INPUT, lastName: longLast })
+    expect(result).toEqual({ success: true, personId: "person_long_last" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.lastName).toBe(longLast)
+    expect(body.lastName).toHaveLength(30)
+  })
+
+  it("accepts a single-name customer (firstName provided, lastName omitted)", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_mononym" }))
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      firstName: "Phương",
+      lastName: undefined,
+    })
+    expect(result).toEqual({ success: true, personId: "person_mononym" })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.firstName).toBe("Phương")
+    expect(body.lastName).toBeUndefined()
+  })
+
   it("rejects schema when phone is in non-E.164 format (Vietnamese local 0...)", async () => {
     const result = await createWalkInLead({ ...VALID_INPUT, phone: "0528983439" })
     expect(result).toEqual({ success: false, error: "Invalid form data" })
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects when verifyEmail flags the address as invalid MX or disposable", async () => {
+    mocks.verifyEmail.mockResolvedValueOnce({ validMx: false, isDisposable: false })
+
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      contactChannels: ["phone", "email"],
+      email: "guest@notarealdomain.zzz",
+    })
+    expect(result).toEqual({ success: false, error: "invalid_email" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("falls open when verifyEmail throws (transient DNS errors don't block submissions)", async () => {
+    mocks.verifyEmail.mockRejectedValueOnce(new Error("ENOTFOUND"))
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_open" }))
+
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      contactChannels: ["phone", "email"],
+      email: "guest@example.com",
+    })
+    expect(result).toEqual({ success: true, personId: "person_open" })
   })
 
   it("strips whitespace and dashes from a valid E.164 phone before forwarding", async () => {
@@ -124,7 +237,8 @@ describe("createWalkInLead", () => {
     expect(body).toMatchObject({
       source: "walk_in",
       actor: "alice@getgotravel.com.vn",
-      name: "Walk-in Customer",
+      firstName: "Walk-in",
+      lastName: "Customer",
       contactChannels: ["phone"],
       phone: "+84528983439",
       interest: "cruise",
@@ -164,9 +278,32 @@ describe("createWalkInLead", () => {
     expect(body.actor).toBe("local-dev@unknown")
   })
 
-  it("surfaces a webhook 5xx as an http_<status> error", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(500, { error: "boom" }))
+  it("surfaces the body's error code on a 4xx response (n8n contract)", async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(422, {
+        error: "INVALID_PHONE_NUMBER",
+        errorDetail: "Provided phone number is invalid NOT-A-PHONE",
+      }),
+    )
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "INVALID_PHONE_NUMBER" })
+  })
+
+  it("falls back to http_<status> when a non-2xx body has no error field", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(500, {}))
     const result = await createWalkInLead(VALID_INPUT)
     expect(result).toEqual({ success: false, error: "http_500" })
+  })
+
+  it("treats a 200 response without personId as a failure (n8n masked downstream errors)", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, {}))
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "no_person_created" })
+  })
+
+  it("surfaces an n8n-provided error string when present without personId", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { error: "INVALID_PHONE_NUMBER" }))
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "INVALID_PHONE_NUMBER" })
   })
 })

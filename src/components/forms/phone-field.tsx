@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/command"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { COUNTRIES, type Country, DEFAULT_COUNTRY_ISO, findCountryByIso } from "@/lib/countries"
+import { COUNTRIES, findCountryByIso } from "@/lib/countries"
+import { splitE164 } from "@/lib/phone"
 import { cn } from "@/lib/utils"
 
 interface PhoneFieldProps {
@@ -22,21 +23,6 @@ interface PhoneFieldProps {
   onChange: (next: string) => void
   onBlur?: () => void
   hasError?: boolean
-}
-
-function splitE164(value: string | undefined): { country: Country; local: string } {
-  const fallback = findCountryByIso(DEFAULT_COUNTRY_ISO) ?? COUNTRIES[0]
-  if (!value || !value.startsWith("+")) return { country: fallback, local: "" }
-  const digitsOnly = value.replace(/[\s\-()]/g, "").replace(/^\+/, "")
-  // Try longest-prefix match against known dial codes (3-digit, then 2, then 1).
-  for (const len of [3, 2, 1]) {
-    const head = digitsOnly.slice(0, len)
-    const country = COUNTRIES.find((c) => c.dial === head)
-    if (country) {
-      return { country, local: digitsOnly.slice(len) }
-    }
-  }
-  return { country: fallback, local: digitsOnly }
 }
 
 export function PhoneField({ id, value, onChange, onBlur, hasError }: PhoneFieldProps) {

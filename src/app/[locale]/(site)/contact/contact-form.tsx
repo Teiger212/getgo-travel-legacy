@@ -5,8 +5,9 @@ import { AlertCircle, Check, CheckCircle2, Loader2 } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useRef, useState, useTransition } from "react"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { sendContactEmail } from "@/app/actions/contact"
+import { PhoneField } from "@/components/forms/phone-field"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -74,6 +75,7 @@ export function ContactForm() {
     reset,
     setError,
     setValue,
+    control,
     formState: { errors, touchedFields },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -325,13 +327,20 @@ export function ContactForm() {
         <Label htmlFor="phone">
           {t("phoneWhatsApp")} <span className="text-muted-foreground">({t("optional")})</span>
         </Label>
-        <Input
-          id="phone"
-          type="tel"
-          placeholder={t("phonePlaceholder")}
-          autoComplete="tel"
-          {...register("phone")}
+        <Controller
+          name="phone"
+          control={control}
+          render={({ field }) => (
+            <PhoneField
+              id="phone"
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              hasError={Boolean(errors.phone)}
+            />
+          )}
         />
+        {errors.phone && <p className="text-destructive text-sm mt-1">{errors.phone.message}</p>}
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">

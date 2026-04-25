@@ -1,7 +1,9 @@
 "use server"
 
+import { verifyEmail } from "@emailcheck/email-validator-js"
 import { auth } from "@/auth"
-import { normalizePhone, walkInSchema } from "@/lib/schemas/walk-in"
+import { normalizePhone } from "@/lib/phone"
+import { walkInSchema } from "@/lib/schemas/walk-in"
 
 export type WalkInResult = { success: true; personId?: string } | { success: false; error: string }
 
@@ -26,9 +28,37 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
   }
   const actor = session?.user?.email ?? "local-dev@unknown"
 
-  const { name, contactChannels, email, messengerHandle, interest, travelDates, pax, note } =
-    parsed.data
+  const {
+    firstName,
+    lastName,
+    contactChannels,
+    email,
+    messengerHandle,
+    interest,
+    travelDates,
+    pax,
+    note,
+  } = parsed.data
   const phone = normalizePhone(parsed.data.phone)
+
+  // Email verification: MX + disposable check (same lib as the public
+  // contact form), fail-open on transient DNS failures so a hiccup at the
+  // resolver doesn't block a real walk-in.
+  if (email) {
+    try {
+      const result = await verifyEmail({
+        emailAddress: email,
+        verifyMx: true,
+        checkDisposable: true,
+        verifySmtp: false,
+      })
+      if (result.validMx === false || result.isDisposable) {
+        return { success: false, error: "invalid_email" }
+      }
+    } catch {
+      // DNS lookup or validator error — fail open, allow submission
+    }
+  }
 
   const webhookUrl = process.env.N8N_WALKIN_WEBHOOK_URL?.trim()
   const webhookSecret = process.env.N8N_WALKIN_SECRET?.trim()
@@ -50,7 +80,8 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
       body: JSON.stringify({
         source: "walk_in",
         actor,
-        name,
+        firstName,
+        lastName,
         contactChannels,
         phone,
         email,
@@ -69,10 +100,30 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
         status: response.status,
         body: text.slice(0, 300),
       })
-      return { success: false, error: `http_${response.status}` }
+      // Try to lift the error code out of the body — n8n's contract returns
+      // { error, errorDetail } on 4xx (e.g. 422 INVALID_PHONE_NUMBER, 401
+      // unauthorized). Fall back to http_<status> for opaque failures.
+      let parsed: { error?: string } = {}
+      try {
+        parsed = JSON.parse(text) as { error?: string }
+      } catch {
+        // body wasn't JSON — leave parsed empty
+      }
+      return { success: false, error: parsed.error ?? `http_${response.status}` }
     }
 
-    const json = (await response.json().catch(() => ({}))) as { personId?: string }
+    const json = (await response.json().catch(() => ({}))) as {
+      personId?: string
+      error?: string
+    }
+    // n8n returns 200 OK as soon as the webhook fires, even if a downstream
+    // node (e.g. Twenty's createPerson) errored. Treat the response as
+    // success only when it actually echoes back a Twenty personId; anything
+    // else means the lead never landed in the CRM.
+    if (!json.personId) {
+      console.error("[walk-in] webhook 200 but no personId", { error: json.error })
+      return { success: false, error: json.error ?? "no_person_created" }
+    }
     return { success: true, personId: json.personId }
   } catch (err) {
     const message = err instanceof Error ? err.message : "unknown"
