@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { createWalkInLead } from "@/app/actions/walk-in"
+import { DatePickerField } from "@/components/forms/date-picker-field"
 import { PhoneField } from "@/components/forms/phone-field"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -241,14 +242,25 @@ export function WalkInForm() {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="travelDates">Travel dates (optional)</Label>
-          <Input
-            id="travelDates"
-            type="text"
-            placeholder="e.g. mid-June, around 15 July, next month"
-            autoComplete="off"
-            {...register("travelDates")}
+          <Label htmlFor="travelDates">
+            Travel date <span className="text-neutral-500">(optional)</span>
+          </Label>
+          <Controller
+            name="travelDates"
+            control={control}
+            render={({ field }) => (
+              <DatePickerField
+                id="travelDates"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                hasError={Boolean(errors.travelDates)}
+              />
+            )}
           />
+          {errors.travelDates && (
+            <p className="text-sm text-red-600">{errors.travelDates.message}</p>
+          )}
         </div>
 
         <div className="space-y-1.5">
