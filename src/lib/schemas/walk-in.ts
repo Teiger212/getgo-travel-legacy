@@ -16,7 +16,6 @@ export const walkInSchema = z
     travelDates: z.string().optional(),
     pax: z.number().int().min(1).max(50).optional(),
     note: z.string().optional(),
-    staffPassword: z.string().min(1, "Password required"),
   })
   .refine(
     (d) => {
