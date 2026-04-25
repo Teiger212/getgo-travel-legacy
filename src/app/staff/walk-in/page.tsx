@@ -1,22 +1,12 @@
 import type { Metadata } from "next"
-import { setRequestLocale } from "next-intl/server"
 import { WalkInForm } from "./walk-in-form"
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    robots: "noindex",
-    title: "Walk-in Entry",
-  }
+export const metadata: Metadata = {
+  robots: "noindex",
+  title: "Walk-in Entry",
 }
 
-interface WalkInPageProps {
-  params: Promise<{ locale: string }>
-}
-
-export default async function WalkInPage({ params }: WalkInPageProps) {
-  const { locale } = await params
-  setRequestLocale(locale)
-
+export default function WalkInPage() {
   return (
     <main className="min-h-screen bg-neutral-50 px-4 py-10">
       <div className="mx-auto max-w-lg">
