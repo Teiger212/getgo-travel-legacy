@@ -71,6 +71,11 @@ export function WalkInForm() {
           type: "error",
           text: "CRM rejected the phone number. Double-check the country and digits, then try again.",
         })
+      } else if (result.error === "invalid_email") {
+        setStatus({
+          type: "error",
+          text: "That email looks invalid (no MX record or disposable). Double-check and try again.",
+        })
       } else if (result.error === "no_person_created") {
         setStatus({
           type: "error",
@@ -103,15 +108,29 @@ export function WalkInForm() {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        <div className="space-y-1.5">
-          <Label htmlFor="name">Name (optional)</Label>
-          <Input
-            id="name"
-            type="text"
-            placeholder="Name (if offered)"
-            autoComplete="off"
-            {...register("name")}
-          />
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-1.5">
+            <Label htmlFor="firstName">First name</Label>
+            <Input
+              id="firstName"
+              type="text"
+              placeholder="As on passport"
+              autoComplete="given-name"
+              {...register("firstName")}
+            />
+            {errors.firstName && <p className="text-sm text-red-600">{errors.firstName.message}</p>}
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="lastName">Last name</Label>
+            <Input
+              id="lastName"
+              type="text"
+              placeholder="As on passport"
+              autoComplete="family-name"
+              {...register("lastName")}
+            />
+            {errors.lastName && <p className="text-sm text-red-600">{errors.lastName.message}</p>}
+          </div>
         </div>
 
         <div className="space-y-1.5">

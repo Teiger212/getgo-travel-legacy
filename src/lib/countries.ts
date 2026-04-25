@@ -1,4 +1,6 @@
-// Curated list of countries common in Vietnam-bound tourism + a few others.
+// Curated list of countries; mostly tourist-source countries for Vietnam-bound
+// trips, plus a few extras. Sorted alphabetically by display name — most
+// walk-in customers are foreign tourists, so no special treatment for VN.
 // flag: emoji rendered by the OS (no image asset).
 // dial: international dial code without the leading "+".
 
@@ -10,7 +12,6 @@ export interface Country {
 }
 
 export const COUNTRIES: Country[] = [
-  { iso: "VN", name: "Vietnam", flag: "🇻🇳", dial: "84" },
   { iso: "AU", name: "Australia", flag: "🇦🇺", dial: "61" },
   { iso: "AT", name: "Austria", flag: "🇦🇹", dial: "43" },
   { iso: "BE", name: "Belgium", flag: "🇧🇪", dial: "32" },
@@ -52,6 +53,7 @@ export const COUNTRIES: Country[] = [
   { iso: "AE", name: "United Arab Emirates", flag: "🇦🇪", dial: "971" },
   { iso: "GB", name: "United Kingdom", flag: "🇬🇧", dial: "44" },
   { iso: "US", name: "United States", flag: "🇺🇸", dial: "1" },
+  { iso: "VN", name: "Vietnam", flag: "🇻🇳", dial: "84" },
 ]
 
 export const DEFAULT_COUNTRY_ISO = "VN"

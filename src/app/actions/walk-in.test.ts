@@ -2,16 +2,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
+  verifyEmail: vi.fn(),
 }))
 
 vi.mock("@/auth", () => ({
   auth: mocks.auth,
 }))
 
+vi.mock("@emailcheck/email-validator-js", () => ({
+  verifyEmail: mocks.verifyEmail,
+}))
+
 import { createWalkInLead } from "@/app/actions/walk-in"
 
 const VALID_INPUT = {
-  name: "Walk-in Customer",
+  firstName: "Walk-in",
+  lastName: "Customer",
   phone: "+84528983439",
   contactChannels: ["phone"],
   interest: "cruise",
@@ -40,6 +46,8 @@ describe("createWalkInLead", () => {
     delete process.env.VERCEL_ENV
     mocks.auth.mockReset()
     mocks.auth.mockResolvedValue(SIGNED_IN_SESSION)
+    mocks.verifyEmail.mockReset()
+    mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
   })
 
   afterEach(() => {
@@ -76,6 +84,30 @@ describe("createWalkInLead", () => {
     const result = await createWalkInLead({ ...VALID_INPUT, phone: "0528983439" })
     expect(result).toEqual({ success: false, error: "Invalid form data" })
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("rejects when verifyEmail flags the address as invalid MX or disposable", async () => {
+    mocks.verifyEmail.mockResolvedValueOnce({ validMx: false, isDisposable: false })
+
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      contactChannels: ["phone", "email"],
+      email: "guest@notarealdomain.zzz",
+    })
+    expect(result).toEqual({ success: false, error: "invalid_email" })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("falls open when verifyEmail throws (transient DNS errors don't block submissions)", async () => {
+    mocks.verifyEmail.mockRejectedValueOnce(new Error("ENOTFOUND"))
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_open" }))
+
+    const result = await createWalkInLead({
+      ...VALID_INPUT,
+      contactChannels: ["phone", "email"],
+      email: "guest@example.com",
+    })
+    expect(result).toEqual({ success: true, personId: "person_open" })
   })
 
   it("strips whitespace and dashes from a valid E.164 phone before forwarding", async () => {
@@ -124,7 +156,8 @@ describe("createWalkInLead", () => {
     expect(body).toMatchObject({
       source: "walk_in",
       actor: "alice@getgotravel.com.vn",
-      name: "Walk-in Customer",
+      firstName: "Walk-in",
+      lastName: "Customer",
       contactChannels: ["phone"],
       phone: "+84528983439",
       interest: "cruise",

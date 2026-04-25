@@ -5,6 +5,7 @@ import { headers } from "next/headers"
 import { parseAttributionSnapshot } from "@/lib/analytics/attribution"
 import { submitContactToChatwoot } from "@/lib/chatwoot"
 import { isSpamSubmission } from "@/lib/contact-inquiry"
+import { normalizePhone } from "@/lib/phone"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { contactSchema } from "@/lib/schemas/contact"
 import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
@@ -69,7 +70,7 @@ export async function sendContactEmail(data: unknown) {
     name: parsed.data.name,
     email: parsed.data.email,
     message: parsed.data.message,
-    phone: parsed.data.phone,
+    phone: normalizePhone(parsed.data.phone),
     travelDates: parsed.data.travelDates,
     groupSize: parsed.data.groupSize,
     product: parsed.data.product,

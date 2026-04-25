@@ -1,7 +1,9 @@
 "use server"
 
+import { verifyEmail } from "@emailcheck/email-validator-js"
 import { auth } from "@/auth"
-import { normalizePhone, walkInSchema } from "@/lib/schemas/walk-in"
+import { normalizePhone } from "@/lib/phone"
+import { walkInSchema } from "@/lib/schemas/walk-in"
 
 export type WalkInResult = { success: true; personId?: string } | { success: false; error: string }
 
@@ -26,9 +28,37 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
   }
   const actor = session?.user?.email ?? "local-dev@unknown"
 
-  const { name, contactChannels, email, messengerHandle, interest, travelDates, pax, note } =
-    parsed.data
+  const {
+    firstName,
+    lastName,
+    contactChannels,
+    email,
+    messengerHandle,
+    interest,
+    travelDates,
+    pax,
+    note,
+  } = parsed.data
   const phone = normalizePhone(parsed.data.phone)
+
+  // Email verification: MX + disposable check (same lib as the public
+  // contact form), fail-open on transient DNS failures so a hiccup at the
+  // resolver doesn't block a real walk-in.
+  if (email) {
+    try {
+      const result = await verifyEmail({
+        emailAddress: email,
+        verifyMx: true,
+        checkDisposable: true,
+        verifySmtp: false,
+      })
+      if (result.validMx === false || result.isDisposable) {
+        return { success: false, error: "invalid_email" }
+      }
+    } catch {
+      // DNS lookup or validator error — fail open, allow submission
+    }
+  }
 
   const webhookUrl = process.env.N8N_WALKIN_WEBHOOK_URL?.trim()
   const webhookSecret = process.env.N8N_WALKIN_SECRET?.trim()
@@ -50,7 +80,8 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
       body: JSON.stringify({
         source: "walk_in",
         actor,
-        name,
+        firstName,
+        lastName,
         contactChannels,
         phone,
         email,
