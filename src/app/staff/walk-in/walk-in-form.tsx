@@ -77,7 +77,11 @@ export function WalkInForm() {
           text: "CRM accepted the request but didn't return a record. Check Twenty before re-submitting.",
         })
       } else {
-        setStatus({ type: "error", text: `Failed to save: ${result.error}` })
+        const httpMatch = result.error.match(/^http_(\d+)$/)
+        const text = httpMatch
+          ? `Something went wrong. HTTP code: ${httpMatch[1]}.`
+          : `Failed to save: ${result.error}`
+        setStatus({ type: "error", text })
       }
       return
     }
