@@ -59,8 +59,11 @@ const sentryBuildOptions = {
   // Tunnel Sentry requests through our own route to sidestep ad blockers.
   tunnelRoute: "/monitoring",
   hideSourceMaps: true,
-  disableLogger: true,
-  automaticVercelMonitors: false,
+  // Webpack-specific options. Not used at runtime on Turbopack, but preserved
+  // so any future fallback build keeps the same behavior.
+  webpack: {
+    treeshake: { removeDebugLogging: true },
+  },
 }
 
 export default withSentryConfig(withNextIntl(nextConfig), sentryBuildOptions)
