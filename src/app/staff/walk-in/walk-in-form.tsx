@@ -4,6 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { createWalkInLead } from "@/app/actions/walk-in"
+import { DatePickerField } from "@/components/forms/date-picker-field"
+import { GuestCounterField } from "@/components/forms/guest-counter-field"
 import { PhoneField } from "@/components/forms/phone-field"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -240,27 +242,49 @@ export function WalkInForm() {
           </select>
         </div>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="travelDates">Travel dates (optional)</Label>
-          <Input
-            id="travelDates"
-            type="text"
-            placeholder="e.g. mid-June, around 15 July, next month"
-            autoComplete="off"
-            {...register("travelDates")}
-          />
-        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-1.5">
+            <Label htmlFor="travelDates">
+              Travel date <span className="text-neutral-500">(optional)</span>
+            </Label>
+            <Controller
+              name="travelDates"
+              control={control}
+              render={({ field }) => (
+                <DatePickerField
+                  id="travelDates"
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  hasError={Boolean(errors.travelDates)}
+                />
+              )}
+            />
+            {errors.travelDates && (
+              <p className="text-sm text-red-600">{errors.travelDates.message}</p>
+            )}
+          </div>
 
-        <div className="space-y-1.5">
-          <Label htmlFor="pax">Number of guests</Label>
-          <Input
-            id="pax"
-            type="number"
-            min={1}
-            max={50}
-            {...register("pax", { valueAsNumber: true })}
-          />
-          {errors.pax && <p className="text-sm text-red-600">{errors.pax.message}</p>}
+          <div className="space-y-1.5">
+            <Label htmlFor="pax">Number of guests</Label>
+            <Controller
+              name="pax"
+              control={control}
+              render={({ field }) => (
+                <GuestCounterField
+                  id="pax"
+                  value={field.value}
+                  onChange={field.onChange}
+                  min={1}
+                  max={50}
+                  hasError={Boolean(errors.pax)}
+                  decreaseAriaLabel="Fewer guests"
+                  increaseAriaLabel="More guests"
+                />
+              )}
+            />
+            {errors.pax && <p className="text-sm text-red-600">{errors.pax.message}</p>}
+          </div>
         </div>
 
         <div className="space-y-1.5">
