@@ -191,12 +191,42 @@ describe("createWalkInLead", () => {
     expect(result).toEqual({ success: true, personId: "person_open" })
   })
 
+  it("splits the E.164 phone into country code + national number for Twenty's primaryPhone fields", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_split_il" }))
+
+    await createWalkInLead({
+      ...VALID_INPUT,
+      phone: "+972528983439", // Israel — 3-digit dial code
+    })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.phoneCountryCode).toBe("+972")
+    expect(body.phoneNationalNumber).toBe("528983439")
+    // Composed `phone` is no longer on the wire.
+    expect(body.phone).toBeUndefined()
+  })
+
+  it("omits phoneCountryCode and phoneNationalNumber when no phone is provided", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_no_phone" }))
+
+    await createWalkInLead({
+      ...VALID_INPUT,
+      contactChannels: ["email"],
+      phone: undefined,
+      email: "guest@example.com",
+    })
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
+    expect(body.phone).toBeUndefined()
+    expect(body.phoneCountryCode).toBeUndefined()
+    expect(body.phoneNationalNumber).toBeUndefined()
+  })
+
   it("strips whitespace and dashes from a valid E.164 phone before forwarding", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_clean" }))
 
     await createWalkInLead({ ...VALID_INPUT, phone: "+84 528-983 (439)" })
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
-    expect(body.phone).toBe("+84528983439")
+    expect(body.phoneCountryCode).toBe("+84")
+    expect(body.phoneNationalNumber).toBe("528983439")
   })
 
   it("rejects schema when an email channel is selected without an email value", async () => {
@@ -235,17 +265,24 @@ describe("createWalkInLead", () => {
     })
     const body = JSON.parse((init as RequestInit).body as string)
     expect(body).toMatchObject({
-      source: "walk_in",
+      // Wire shape aligned with Twenty's typed enum values + numeric groupSize
+      // and split phone parts. The composed E.164 `phone` field is intentionally
+      // NOT on the wire — n8n composes from the parts if needed.
+      leadSource: "WALK_IN",
       actor: "alice@getgotravel.com.vn",
       firstName: "Walk-in",
       lastName: "Customer",
       contactChannels: ["phone"],
-      phone: "+84528983439",
-      interest: "cruise",
+      phoneCountryCode: "+84",
+      phoneNationalNumber: "528983439",
+      interest: "CRUISE",
       travelDates: "next month",
-      groupSize: "4",
+      groupSize: 4,
       note: "asked about Heritage Line",
     })
+    // Post-migration cleanup: legacy fields gone.
+    expect(body.source).toBeUndefined()
+    expect(body.phone).toBeUndefined()
   })
 
   it("forwards phone, email, and messenger identifiers when their channels are selected", async () => {
@@ -263,10 +300,12 @@ describe("createWalkInLead", () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
     expect(body).toMatchObject({
       contactChannels: ["phone", "email", "messenger"],
-      phone: "+84528983439",
+      phoneCountryCode: "+84",
+      phoneNationalNumber: "528983439",
       email: "guest@example.com",
       messengerHandle: "facebook.com/guest",
     })
+    expect(body.phone).toBeUndefined()
   })
 
   it("uses a placeholder actor when running in local dev with no session", async () => {
@@ -276,6 +315,18 @@ describe("createWalkInLead", () => {
     await createWalkInLead(VALID_INPUT)
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
     expect(body.actor).toBe("local-dev@unknown")
+  })
+
+  it("returns internal_payload_error if the wire-shape zod parse fails (defense-in-depth)", async () => {
+    // Force the runtime check to fail by feeding the form an actor email that
+    // bypasses TS via a non-Workspace session — the wire schema requires a
+    // non-empty actor, but we can simulate a corrupted construction by mocking
+    // auth() to return a session with an empty-string email.
+    mocks.auth.mockResolvedValueOnce({ user: { email: "" } })
+
+    const result = await createWalkInLead(VALID_INPUT)
+    expect(result).toEqual({ success: false, error: "internal_payload_error" })
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 
   it("surfaces the body's error code on a 4xx response (n8n contract)", async () => {

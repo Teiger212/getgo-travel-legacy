@@ -83,6 +83,11 @@ export function WalkInForm() {
           type: "error",
           text: "CRM accepted the request but didn't return a record. Check Twenty before re-submitting.",
         })
+      } else if (result.error === "internal_payload_error") {
+        setStatus({
+          type: "error",
+          text: "Internal error preparing the submission. Refresh and try again — if it persists, contact your administrator.",
+        })
       } else {
         const httpMatch = result.error.match(/^http_(\d+)$/)
         const text = httpMatch

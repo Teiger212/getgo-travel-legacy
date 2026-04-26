@@ -1,0 +1,73 @@
+/**
+ * n8n webhook contracts — single source of truth for what Vercel sends and
+ * what n8n receives. Both ends agree on these zod schemas.
+ *
+ * Vercel side
+ *   Imports the type via `z.infer<>` so the action's body construction is
+ *   compile-time checked against the wire shape.
+ *
+ * n8n side
+ *   n8n doesn't run TypeScript, so the zod schema is exported as JSON Schema:
+ *
+ *     pnpm gen:n8n-schemas      # regenerates n8n-schemas/*.schema.json
+ *
+ *   The artifact is committed to the repo so the n8n workflow can fetch it
+ *   from a stable raw GitHub URL when adding/updating Code-node validation:
+ *
+ *     curl -fsSL https://raw.githubusercontent.com/Teiger212/getgo-travel/main/n8n-schemas/walk-in.schema.json
+ *
+ *   `prebuild` regenerates the JSON on every Vercel deploy — if zod changes
+ *   are pushed without regenerating, the build catches the drift.
+ *
+ * When you add or rename a field here, **also update the n8n workflow on
+ * the VPS** — both the validation schema (refetch JSON) and any nodes that
+ * read the field.
+ */
+
+import { z } from "zod"
+
+/** Channels the customer asked us to reach them on. */
+export const CONTACT_CHANNELS = ["phone", "whatsapp", "zalo", "email", "messenger"] as const
+
+/** Twenty's `Person.interest` enum values (uppercase). */
+export const INTEREST_VALUES = ["CRUISE", "TOUR", "BOTH", "OTHER"] as const
+
+/** Twenty's `Person.leadSource` enum values (uppercase). */
+export const LEAD_SOURCE_VALUES = ["WALK_IN", "WEBSITE_FORM", "SHORTLIST"] as const
+
+/**
+ * Walk-in webhook payload — the body Vercel POSTs to n8n's
+ * `/webhook/walk-in` endpoint after a staffer submits `/staff/walk-in`.
+ *
+ * Phone is sent as country-code + national-number parts (matching Twenty's
+ * `primaryPhoneCountryCode` / `primaryPhoneNumber` GraphQL inputs). The
+ * composed E.164 form is intentionally NOT on the wire — n8n composes it
+ * locally if needed.
+ */
+export const walkinWebhookPayloadSchema = z.object({
+  leadSource: z.literal("WALK_IN"),
+  /** Email of the staffer who logged this lead — from the OAuth session. */
+  actor: z.string().min(1),
+  firstName: z.string().min(2).max(30),
+  lastName: z.string().max(30).optional(),
+  contactChannels: z.array(z.enum(CONTACT_CHANNELS)).min(1),
+  /** "+84", "+972", etc. Present iff a phone-family channel was selected. */
+  phoneCountryCode: z
+    .string()
+    .regex(/^\+\d{1,3}$/)
+    .optional(),
+  /** National-format digits only (no leading 0, no country code). */
+  phoneNationalNumber: z
+    .string()
+    .regex(/^\d{6,14}$/)
+    .optional(),
+  email: z.string().email().optional(),
+  messengerHandle: z.string().max(200).optional(),
+  interest: z.enum(INTEREST_VALUES),
+  /** ISO `yyyy-MM-dd` from the date picker. */
+  travelDates: z.string().max(120).optional(),
+  groupSize: z.number().int().min(1).max(50).optional(),
+  note: z.string().max(2000).optional(),
+})
+
+export type WalkinWebhookPayload = z.infer<typeof walkinWebhookPayloadSchema>

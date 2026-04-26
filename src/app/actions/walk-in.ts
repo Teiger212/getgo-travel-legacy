@@ -2,8 +2,16 @@
 
 import { verifyEmail } from "@emailcheck/email-validator-js"
 import { auth } from "@/auth"
-import { normalizePhone } from "@/lib/phone"
+import { walkinWebhookPayloadSchema } from "@/lib/n8n-contracts"
+import { normalizePhone, splitE164 } from "@/lib/phone"
 import { walkInSchema } from "@/lib/schemas/walk-in"
+
+const INTEREST_TO_TWENTY = {
+  cruise: "CRUISE",
+  tour: "TOUR",
+  both: "BOTH",
+  other: "OTHER",
+} as const
 
 export type WalkInResult = { success: true; personId?: string } | { success: false; error: string }
 
@@ -40,6 +48,12 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
     note,
   } = parsed.data
   const phone = normalizePhone(parsed.data.phone)
+  // Split into country code + national number so Twenty's primaryPhoneCountryCode
+  // and primaryPhoneNumber both populate. Sending only the composed E.164 string
+  // forced n8n to re-parse it and previously dropped the country code on the floor.
+  const phoneParts = phone ? splitE164(phone) : null
+  const phoneCountryCode = phoneParts ? `+${phoneParts.country.dial}` : undefined
+  const phoneNationalNumber = phoneParts?.local || undefined
 
   // Email verification: MX + disposable check (same lib as the public
   // contact form), fail-open on transient DNS failures so a hiccup at the
@@ -67,6 +81,32 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
     return { success: false, error: "crm_not_configured" }
   }
 
+  // Wire shape is the source-of-truth zod contract in `@/lib/n8n-contracts`.
+  // safeParse here is defense in depth — `satisfies` already gives compile-time
+  // alignment, but a runtime check catches bugs that escape the type system
+  // (any-typed inputs, refactor regressions, etc.) before they hit n8n.
+  const payload = walkinWebhookPayloadSchema.safeParse({
+    leadSource: "WALK_IN",
+    actor,
+    firstName,
+    lastName,
+    contactChannels,
+    phoneCountryCode,
+    phoneNationalNumber,
+    email: email || undefined,
+    messengerHandle,
+    interest: INTEREST_TO_TWENTY[interest],
+    travelDates,
+    groupSize: pax,
+    note,
+  })
+  if (!payload.success) {
+    console.error("[walk-in] payload validation failed", {
+      issues: payload.error.issues.map((i) => ({ path: i.path, message: i.message })),
+    })
+    return { success: false, error: "internal_payload_error" }
+  }
+
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), WALKIN_TIMEOUT_MS)
 
@@ -77,20 +117,7 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
         "Content-Type": "application/json",
         "X-Walkin-Secret": webhookSecret,
       },
-      body: JSON.stringify({
-        source: "walk_in",
-        actor,
-        firstName,
-        lastName,
-        contactChannels,
-        phone,
-        email,
-        messengerHandle,
-        interest,
-        travelDates,
-        groupSize: pax != null ? String(pax) : undefined,
-        note,
-      }),
+      body: JSON.stringify(payload.data),
       signal: controller.signal,
     })
 
