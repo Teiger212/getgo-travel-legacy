@@ -5,7 +5,9 @@
   "packageManager": "pnpm@10.32.1",
   "scripts": {
     "dev": "dotenvx run -f .env.development -- next dev",
+    "prebuild": "pnpm gen:n8n-schemas",
     "build": "dotenvx run -f .env.production -- next build",
+    "gen:n8n-schemas": "mkdir -p n8n-schemas && tsx scripts/print-n8n-schema.ts walk-in > n8n-schemas/walk-in.schema.json",
     "start": "dotenvx run -f .env.production -- next start",
     "lint": "biome check src/",
     "lint:fix": "biome check --write src/",
