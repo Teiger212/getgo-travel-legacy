@@ -1,10 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 const mocks = vi.hoisted(() => ({
-  clientFetch: vi.fn(),
-  writePatchSet: vi.fn(),
-  writePatchCommit: vi.fn(),
-  writePatch: vi.fn(),
+  findPersonByEmail: vi.fn(),
+  findPersonById: vi.fn(),
+  clearPersonShortlistCancellation: vi.fn(),
   resendCancel: vi.fn(),
   ResendCtor: vi.fn(),
 }))
@@ -18,130 +17,111 @@ vi.mock("resend", () => ({
   },
 }))
 
-vi.mock("@/sanity/lib/client", () => ({
-  client: { fetch: mocks.clientFetch },
-  sanityWriteClient: {
-    patch: mocks.writePatch,
-  },
-  isSanityConfigured: true,
+vi.mock("@/lib/twenty/person", () => ({
+  findPersonByEmail: mocks.findPersonByEmail,
+  findPersonById: mocks.findPersonById,
+  clearPersonShortlistCancellation: mocks.clearPersonShortlistCancellation,
 }))
 
-import { cancelNurture, cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
+import { cancelNurtureByEmail, cancelNurtureByPersonId } from "@/lib/shortlist/email-skip-check"
 
-describe("cancelNurture", () => {
-  beforeEach(() => {
-    process.env.RESEND_API_KEY = "test-resend-key"
-    mocks.clientFetch.mockReset()
-    mocks.writePatch.mockReset()
-    mocks.writePatchSet.mockReset()
-    mocks.writePatchCommit.mockReset()
-    mocks.resendCancel.mockReset()
-    mocks.ResendCtor.mockClear()
+beforeEach(() => {
+  process.env.RESEND_API_KEY = "test-resend-key"
+  mocks.findPersonByEmail.mockReset()
+  mocks.findPersonById.mockReset()
+  mocks.clearPersonShortlistCancellation.mockReset()
+  mocks.resendCancel.mockReset()
+  mocks.ResendCtor.mockClear()
 
-    mocks.writePatchCommit.mockResolvedValue({})
-    mocks.writePatchSet.mockReturnValue({ commit: mocks.writePatchCommit })
-    mocks.writePatch.mockReturnValue({ set: mocks.writePatchSet })
-  })
+  mocks.clearPersonShortlistCancellation.mockResolvedValue(undefined)
+  mocks.resendCancel.mockResolvedValue({ data: null, error: null })
+})
 
-  it("no-ops with reason 'not_found' when the job doesn't exist", async () => {
-    mocks.clientFetch.mockResolvedValue(null)
+describe("cancelNurtureByPersonId", () => {
+  it("no-ops with reason 'not_found' when the Person doesn't exist", async () => {
+    mocks.findPersonById.mockResolvedValue(null)
 
-    const result = await cancelNurture("missing-id", "click")
+    const result = await cancelNurtureByPersonId("person-1", "click")
 
     expect(result).toEqual({ cancelled: false, reason: "not_found" })
     expect(mocks.resendCancel).not.toHaveBeenCalled()
-    expect(mocks.writePatch).not.toHaveBeenCalled()
+    expect(mocks.clearPersonShortlistCancellation).not.toHaveBeenCalled()
   })
 
-  it("no-ops on already-terminal jobs (status=cancelled|sent)", async () => {
-    mocks.clientFetch.mockResolvedValueOnce({
-      _id: "j1",
-      status: "cancelled",
-      resendEmail2Id: "r2",
+  it("no-ops with reason 'nothing_pending' when the Person has no scheduled Email 2", async () => {
+    mocks.findPersonById.mockResolvedValue({
+      id: "person-1",
+      pendingResendEmail2Id: null,
+      lastShortlistIdempotencyKey: "k",
+      lastShortlistAt: "2026-04-27T10:00:00Z",
     })
-    const first = await cancelNurture("j1", "click")
-    expect(first).toEqual({ cancelled: false, reason: "already_terminal" })
 
-    mocks.clientFetch.mockResolvedValueOnce({
-      _id: "j2",
-      status: "sent",
-      resendEmail2Id: "r2",
-    })
-    const second = await cancelNurture("j2", "click")
-    expect(second).toEqual({ cancelled: false, reason: "already_terminal" })
+    const result = await cancelNurtureByPersonId("person-1", "click")
 
+    expect(result).toEqual({ cancelled: false, reason: "nothing_pending" })
     expect(mocks.resendCancel).not.toHaveBeenCalled()
-    expect(mocks.writePatch).not.toHaveBeenCalled()
+    expect(mocks.clearPersonShortlistCancellation).not.toHaveBeenCalled()
   })
 
-  it("cancels scheduled Email 2 in Resend and patches Sanity status", async () => {
-    mocks.clientFetch.mockResolvedValue({
-      _id: "job-1",
-      status: "scheduled",
-      resendEmail2Id: "resend-2",
+  it("cancels the scheduled Email 2 in Resend and clears Twenty state on success", async () => {
+    mocks.findPersonById.mockResolvedValue({
+      id: "person-1",
+      pendingResendEmail2Id: "resend-2",
+      lastShortlistIdempotencyKey: "k",
+      lastShortlistAt: "2026-04-27T10:00:00Z",
     })
-    mocks.resendCancel.mockResolvedValue({ data: { id: "resend-2" }, error: null })
 
-    const result = await cancelNurture("job-1", "click")
+    const result = await cancelNurtureByPersonId("person-1", "click")
 
     expect(result).toEqual({ cancelled: true })
     expect(mocks.resendCancel).toHaveBeenCalledWith("resend-2")
-    expect(mocks.writePatch).toHaveBeenCalledWith("job-1")
-    expect(mocks.writePatchSet).toHaveBeenCalledWith(
-      expect.objectContaining({
-        status: "cancelled",
-        cancelReason: "click",
-      }),
-    )
+    expect(mocks.clearPersonShortlistCancellation).toHaveBeenCalledWith("person-1")
   })
 
-  it("swallows Resend cancel errors and still patches Sanity", async () => {
-    mocks.clientFetch.mockResolvedValue({
-      _id: "job-1",
-      status: "scheduled",
-      resendEmail2Id: "resend-2",
+  it("swallows Resend cancel errors and still clears Twenty state", async () => {
+    mocks.findPersonById.mockResolvedValue({
+      id: "person-1",
+      pendingResendEmail2Id: "resend-2",
+      lastShortlistIdempotencyKey: "k",
+      lastShortlistAt: "2026-04-27T10:00:00Z",
     })
     mocks.resendCancel.mockRejectedValue(new Error("already sent"))
 
-    const result = await cancelNurture("job-1", "manual")
+    const result = await cancelNurtureByPersonId("person-1", "manual")
 
     expect(result).toEqual({ cancelled: true })
-    expect(mocks.writePatchSet).toHaveBeenCalledWith(
-      expect.objectContaining({ status: "cancelled", cancelReason: "manual" }),
-    )
+    expect(mocks.clearPersonShortlistCancellation).toHaveBeenCalledWith("person-1")
   })
 
-  it("patches Sanity even when Email 2 was never scheduled (no resendEmail2Id)", async () => {
-    mocks.clientFetch.mockResolvedValue({ _id: "job-1", status: "pending" })
+  it("returns lookup_failed when Twenty findPersonById throws", async () => {
+    mocks.findPersonById.mockRejectedValue(new Error("twenty 503"))
 
-    const result = await cancelNurture("job-1", "list_updated")
+    const result = await cancelNurtureByPersonId("person-1", "unsubscribe")
 
-    expect(result).toEqual({ cancelled: true })
+    expect(result).toEqual({ cancelled: false, reason: "lookup_failed" })
     expect(mocks.resendCancel).not.toHaveBeenCalled()
-    expect(mocks.writePatchSet).toHaveBeenCalledWith(
-      expect.objectContaining({ status: "cancelled", cancelReason: "list_updated" }),
-    )
+    expect(mocks.clearPersonShortlistCancellation).not.toHaveBeenCalled()
+  })
+
+  it("returns clear_failed when Twenty state-clear throws (resend cancel still attempted)", async () => {
+    mocks.findPersonById.mockResolvedValue({
+      id: "person-1",
+      pendingResendEmail2Id: "resend-2",
+      lastShortlistIdempotencyKey: "k",
+      lastShortlistAt: "2026-04-27T10:00:00Z",
+    })
+    mocks.clearPersonShortlistCancellation.mockRejectedValue(new Error("twenty 500"))
+
+    const result = await cancelNurtureByPersonId("person-1", "unsubscribe")
+
+    expect(result).toEqual({ cancelled: false, reason: "clear_failed" })
+    expect(mocks.resendCancel).toHaveBeenCalledWith("resend-2")
   })
 })
 
 describe("cancelNurtureByEmail", () => {
-  beforeEach(() => {
-    process.env.RESEND_API_KEY = "test-resend-key"
-    mocks.clientFetch.mockReset()
-    mocks.writePatch.mockReset()
-    mocks.writePatchSet.mockReset()
-    mocks.writePatchCommit.mockReset()
-    mocks.resendCancel.mockReset()
-
-    mocks.writePatchCommit.mockResolvedValue({})
-    mocks.writePatchSet.mockReturnValue({ commit: mocks.writePatchCommit })
-    mocks.writePatch.mockReturnValue({ set: mocks.writePatchSet })
-    mocks.resendCancel.mockResolvedValue({ data: null, error: null })
-  })
-
-  it("returns {cancelled: 0} when no active jobs exist for the email", async () => {
-    // First call: query for active jobs → empty
-    mocks.clientFetch.mockResolvedValueOnce([])
+  it("returns {cancelled: 0} when no Person matches the email", async () => {
+    mocks.findPersonByEmail.mockResolvedValue(null)
 
     const result = await cancelNurtureByEmail("nobody@example.com", "list_updated")
 
@@ -149,36 +129,55 @@ describe("cancelNurtureByEmail", () => {
     expect(mocks.resendCancel).not.toHaveBeenCalled()
   })
 
-  it("cancels every active job for the email and returns the count", async () => {
-    // Lookup → two active jobs
-    mocks.clientFetch.mockResolvedValueOnce([{ _id: "j1" }, { _id: "j2" }])
-    // Each cancelNurture re-queries the job doc
-    mocks.clientFetch.mockResolvedValueOnce({
-      _id: "j1",
-      status: "scheduled",
-      resendEmail2Id: "r-a",
-    })
-    mocks.clientFetch.mockResolvedValueOnce({
-      _id: "j2",
-      status: "scheduled_partial",
-      resendEmail2Id: "r-b",
+  it("returns {cancelled: 0} when the Person has nothing pending (skips byPersonId chain)", async () => {
+    mocks.findPersonByEmail.mockResolvedValue({
+      id: "person-1",
+      pendingResendEmail2Id: null,
+      lastShortlistIdempotencyKey: "k",
+      lastShortlistAt: "2026-04-27T10:00:00Z",
     })
 
-    const result = await cancelNurtureByEmail("USER@Example.com", "list_updated")
+    const result = await cancelNurtureByEmail("person@example.com", "list_updated")
 
-    expect(result).toEqual({ cancelled: 2 })
-    expect(mocks.resendCancel).toHaveBeenCalledTimes(2)
-    expect(mocks.writePatch).toHaveBeenCalledWith("j1")
-    expect(mocks.writePatch).toHaveBeenCalledWith("j2")
+    expect(result).toEqual({ cancelled: 0 })
+    expect(mocks.findPersonById).not.toHaveBeenCalled()
+    expect(mocks.resendCancel).not.toHaveBeenCalled()
+  })
+
+  it("cancels via cancelNurtureByPersonId and returns 1 on success", async () => {
+    mocks.findPersonByEmail.mockResolvedValue({
+      id: "person-1",
+      pendingResendEmail2Id: "resend-2",
+      lastShortlistIdempotencyKey: "k",
+      lastShortlistAt: "2026-04-27T10:00:00Z",
+    })
+    mocks.findPersonById.mockResolvedValue({
+      id: "person-1",
+      pendingResendEmail2Id: "resend-2",
+      lastShortlistIdempotencyKey: "k",
+      lastShortlistAt: "2026-04-27T10:00:00Z",
+    })
+
+    const result = await cancelNurtureByEmail("user@example.com", "list_updated")
+
+    expect(result).toEqual({ cancelled: 1 })
+    expect(mocks.resendCancel).toHaveBeenCalledWith("resend-2")
+    expect(mocks.clearPersonShortlistCancellation).toHaveBeenCalledWith("person-1")
   })
 
   it("normalizes email to lowercase/trimmed in the lookup", async () => {
-    mocks.clientFetch.mockResolvedValueOnce([])
+    mocks.findPersonByEmail.mockResolvedValue(null)
 
     await cancelNurtureByEmail("  USER@Example.com  ", "list_updated")
 
-    expect(mocks.clientFetch).toHaveBeenCalledWith(expect.stringContaining("nurtureJob"), {
-      email: "user@example.com",
-    })
+    expect(mocks.findPersonByEmail).toHaveBeenCalledWith("user@example.com")
+  })
+
+  it("returns {cancelled: 0} when the Twenty lookup throws (best-effort)", async () => {
+    mocks.findPersonByEmail.mockRejectedValue(new Error("twenty 503"))
+
+    const result = await cancelNurtureByEmail("user@example.com", "list_updated")
+
+    expect(result).toEqual({ cancelled: 0 })
   })
 })
