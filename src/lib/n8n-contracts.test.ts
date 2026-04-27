@@ -25,8 +25,10 @@ describe("walkinWebhookPayloadSchema", () => {
     })
 
     it("requires leadSource (and only the WALK_IN literal)", () => {
+      // CONTACT_FORM is a valid LEAD_SOURCE_VALUES member but not for THIS
+      // webhook — the walk-in payload is locked to "WALK_IN" only.
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, leadSource: "WEBSITE_FORM" })
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, leadSource: "CONTACT_FORM" })
           .success,
       ).toBe(false)
       expect(
