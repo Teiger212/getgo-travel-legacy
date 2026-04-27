@@ -14,6 +14,11 @@ interface FadeInProps {
   distance?: number
   viewportOnce?: boolean
   viewportMargin?: string
+  /**
+   * Above-the-fold mode. SSR renders content visible (no opacity:0 flash) and
+   * skips the scroll-triggered entrance. Use on hero / first-paint elements.
+   */
+  eager?: boolean
 }
 
 const directionOffset: Record<Direction, { x: number; y: number }> = {
@@ -33,11 +38,13 @@ export function FadeIn({
   className,
   viewportOnce = true,
   viewportMargin = "-64px",
+  eager = false,
 }: FadeInProps) {
   const prefersReducedMotion = useReducedMotion()
   const offset = directionOffset[direction]
+  const skipAnimation = prefersReducedMotion || eager
 
-  const variants: Variants = prefersReducedMotion
+  const variants: Variants = skipAnimation
     ? {
         hidden: { opacity: 1, x: 0, y: 0 },
         visible: { opacity: 1, x: 0, y: 0 },
@@ -63,7 +70,7 @@ export function FadeIn({
   return (
     <motion.div
       variants={variants}
-      initial="hidden"
+      initial={skipAnimation ? "visible" : "hidden"}
       whileInView="visible"
       viewport={{ once: viewportOnce, margin: viewportMargin }}
       className={className}

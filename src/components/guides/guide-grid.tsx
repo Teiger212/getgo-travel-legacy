@@ -2,8 +2,7 @@ import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { EmptyState } from "@/components/shared/empty-state"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 
 export interface GuideListItem {
@@ -38,7 +37,7 @@ export function GuideGrid({ guides }: GuideGridProps) {
   }
 
   return (
-    <StaggerChildren className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <StaggerChildren eager className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
       {guides.map((guide) => (
         <StaggerItem key={guide._id}>
           <Link
@@ -59,16 +58,20 @@ export function GuideGrid({ guides }: GuideGridProps) {
                       : {})}
                   />
                   {guide.isFeatured && (
-                    <Badge className="absolute top-3 left-3" variant="secondary">
+                    <span className="absolute top-3 left-3 rounded-full bg-warm-sand px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-foreground/85 shadow-sm">
                       {t("featuredBadge")}
-                    </Badge>
+                    </span>
                   )}
                 </div>
               )}
               <CardHeader>
-                <CardTitle className="text-xl">{guide.title}</CardTitle>
+                <h2 className="font-serif text-2xl leading-snug font-semibold tracking-tight text-foreground">
+                  {guide.title}
+                </h2>
                 {guide.excerpt && (
-                  <CardDescription className="text-base">{guide.excerpt}</CardDescription>
+                  <CardDescription className="text-base leading-relaxed">
+                    {guide.excerpt}
+                  </CardDescription>
                 )}
               </CardHeader>
               <CardContent />

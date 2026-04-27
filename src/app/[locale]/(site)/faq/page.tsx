@@ -121,25 +121,25 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
 
       {hasEntries ? (
         <div className="mt-10 space-y-12 sm:mt-14">
-          {CATEGORY_ORDER.map((category) => {
+          {CATEGORY_ORDER.map((category, index) => {
             const items = grouped.get(category) ?? []
             if (items.length === 0) return null
             return (
-              <FadeIn key={category} direction="up">
+              <FadeIn key={category} eager={index === 0} direction="up">
                 <section>
                   <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                     {t(`category_${category}`)}
                   </h2>
                   <Accordion
                     type="multiple"
-                    className="mt-4 divide-y divide-border rounded-lg border border-border bg-card"
+                    className="mt-6 divide-y divide-border rounded-lg border border-border bg-card"
                   >
                     {items.map((entry) => (
                       <AccordionItem key={entry._id} value={entry._id} className="border-b-0 px-5">
-                        <AccordionTrigger className="py-5 text-base font-medium sm:text-lg">
+                        <AccordionTrigger className="py-5 text-base font-medium transition-colors data-[state=open]:text-primary sm:text-lg">
                           {entry.question}
                         </AccordionTrigger>
-                        <AccordionContent className="pb-5 text-base leading-relaxed text-muted-foreground">
+                        <AccordionContent className="pb-6 text-base leading-7 text-muted-foreground">
                           <p className="whitespace-pre-line">{entry.answer}</p>
                         </AccordionContent>
                       </AccordionItem>
@@ -151,7 +151,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
           })}
         </div>
       ) : (
-        <FadeIn direction="up" className="mt-12">
+        <FadeIn eager direction="up" className="mt-12">
           <div className="rounded-lg border border-dashed border-border bg-card px-6 py-12 text-center">
             <h2 className="text-xl font-semibold text-foreground sm:text-2xl">{t("emptyTitle")}</h2>
             <p className="mx-auto mt-3 max-w-prose text-base leading-relaxed text-muted-foreground">
