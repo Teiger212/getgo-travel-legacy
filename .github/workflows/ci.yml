@@ -1,16 +1,11 @@
 name: CI
 
+# PR is the gate; the same code re-run on `push: main` after merge would just
+# burn another ~3 min of Actions minutes for no new signal. Branch protection
+# requires the PR check, not a main re-run.
+
 on:
   pull_request:
-    branches: [main]
-    paths-ignore:
-      - "**/*.md"
-      - ".planning/**"
-      - ".claude/**"
-      - "docs/**"
-      - ".gitignore"
-      - "LICENSE"
-  push:
     branches: [main]
     paths-ignore:
       - "**/*.md"
@@ -30,8 +25,13 @@ env:
   NEXT_PUBLIC_SITE_URL: "https://www.getgotravel.com.vn"
 
 jobs:
-  lint:
-    name: Biome Lint
+  # Lint + typecheck + test collapsed into one job. Three separate jobs each
+  # paid ~30-45s of fixed overhead (VM startup, checkout, node setup, install
+  # materializing node_modules from the pnpm store cache) — that's ~1.5 min/run
+  # of pure overhead. Wall time is ~13s slower than parallel; billed minutes
+  # are ~40% lower.
+  checks:
+    name: Lint, Typecheck, Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -42,43 +42,12 @@ jobs:
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
-
-  typecheck:
-    name: TypeScript Check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v6
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: "pnpm"
-      - run: pnpm install --frozen-lockfile
       - run: pnpm exec tsc --noEmit
-
-  test:
-    name: Vitest Unit Tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v5
-      - uses: actions/setup-node@v6
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: "pnpm"
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run test:coverage -- --reporter=verbose
-      - name: Upload coverage
-        if: always()
-        uses: codecov/codecov-action@v6
-        with:
-          files: ./coverage/lcov.info
-          fail_ci_if_error: false
+      - run: pnpm run test
 
   e2e:
     name: E2E
-    if: github.event_name == 'pull_request'
-    needs: [lint, typecheck, test]
+    needs: [checks]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -92,12 +61,14 @@ jobs:
 
       - name: Check if Vercel will deploy
         id: vercel-check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          if git diff --quiet ${{ github.event.pull_request.base.sha }} HEAD -- src/ public/ messages/ next.config.ts postcss.config.mjs package.json pnpm-lock.yaml tsconfig.json; then
-            echo "deploy=false" >> $GITHUB_OUTPUT
+          if git diff --quiet "$BASE_SHA" HEAD -- src/ public/ messages/ next.config.ts postcss.config.mjs package.json pnpm-lock.yaml tsconfig.json; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
             echo "No deployable files changed — skipping E2E"
           else
-            echo "deploy=true" >> $GITHUB_OUTPUT
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: pnpm/action-setup@v5

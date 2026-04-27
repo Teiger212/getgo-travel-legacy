@@ -4,29 +4,29 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    # Cap PRs aggressively — each Dependabot PR fires full CI (~5 min billed).
+    # Mega-groups roll patch + minor bumps into 2 PRs/week (prod + dev) instead
+    # of N. Major bumps still arrive ungrouped so they can be reviewed
+    # individually and not silently glob into a release.
+    open-pull-requests-limit: 3
     groups:
-      radix-ui:
-        patterns:
-          - "@radix-ui/*"
-          - "radix-ui"
-      sanity:
-        patterns:
-          - "sanity"
-          - "@sanity/*"
-          - "next-sanity"
-      testing:
-        patterns:
-          - "vitest"
-          - "@vitejs/*"
-          - "@testing-library/*"
-          - "@playwright/*"
-      intl:
-        patterns:
-          - "next-intl"
+      prod-deps:
+        dependency-type: "production"
+        update-types:
+          - "patch"
+          - "minor"
+      dev-deps:
+        dependency-type: "development"
+        update-types:
+          - "patch"
+          - "minor"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns:
+          - "*"
