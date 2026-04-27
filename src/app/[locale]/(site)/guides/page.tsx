@@ -32,7 +32,6 @@ interface SanityGuideListResult {
   slug: string | null
   title: string | null
   excerpt: string | null
-  isFeatured: boolean | null
   lastReviewed: string | null
   mainImage: { alt?: string | null; asset?: unknown } | null
   mainImageLqip: string | null
@@ -61,7 +60,6 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
       slug: g.slug,
       title: g.title,
       excerpt: g.excerpt,
-      isFeatured: g.isFeatured,
       lastReviewed: g.lastReviewed,
       mainImageUrl: g.mainImage?.asset
         ? urlFor(g.mainImage as Parameters<typeof urlFor>[0])

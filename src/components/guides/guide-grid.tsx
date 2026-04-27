@@ -10,7 +10,6 @@ export interface GuideListItem {
   slug: string
   title: string | null
   excerpt: string | null
-  isFeatured: boolean | null
   lastReviewed: string | null
   mainImageUrl: string | null
   mainImageLqip: string | null
@@ -57,11 +56,6 @@ export function GuideGrid({ guides }: GuideGridProps) {
                       ? { placeholder: "blur" as const, blurDataURL: guide.mainImageLqip }
                       : {})}
                   />
-                  {guide.isFeatured && (
-                    <span className="absolute top-3 left-3 rounded-full bg-warm-sand px-3 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-foreground/85 shadow-sm">
-                      {t("featuredBadge")}
-                    </span>
-                  )}
                 </div>
               )}
               <CardHeader>
