@@ -3,7 +3,7 @@
 import { verifyEmail } from "@emailcheck/email-validator-js"
 import { auth } from "@/auth"
 import { walkinWebhookPayloadSchema } from "@/lib/n8n-contracts"
-import { normalizePhone, splitE164 } from "@/lib/phone"
+import { normalizePhone } from "@/lib/phone"
 import { walkInSchema } from "@/lib/schemas/walk-in"
 
 const INTEREST_TO_TWENTY = {
@@ -47,13 +47,10 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
     pax,
     note,
   } = parsed.data
+  // Composed E.164 — the form's UI splits country combobox + national digits
+  // for UX, but the wire shape is a single field. n8n forwards as-is to
+  // Twenty's primaryPhoneNumber; Twenty parses the E.164 itself.
   const phone = normalizePhone(parsed.data.phone)
-  // Split into country code + national number so Twenty's primaryPhoneCountryCode
-  // and primaryPhoneNumber both populate. Sending only the composed E.164 string
-  // forced n8n to re-parse it and previously dropped the country code on the floor.
-  const phoneParts = phone ? splitE164(phone) : null
-  const phoneCountryCode = phoneParts ? `+${phoneParts.country.dial}` : undefined
-  const phoneNationalNumber = phoneParts?.local || undefined
 
   // Email verification: MX + disposable check (same lib as the public
   // contact form), fail-open on transient DNS failures so a hiccup at the
@@ -91,8 +88,7 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
     firstName,
     lastName,
     contactChannels,
-    phoneCountryCode,
-    phoneNationalNumber,
+    phone,
     email: email || undefined,
     messengerHandle,
     interest: INTEREST_TO_TWENTY[interest],

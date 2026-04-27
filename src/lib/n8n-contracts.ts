@@ -39,10 +39,10 @@ export const LEAD_SOURCE_VALUES = ["WALK_IN", "WEBSITE_FORM", "SHORTLIST"] as co
  * Walk-in webhook payload — the body Vercel POSTs to n8n's
  * `/webhook/walk-in` endpoint after a staffer submits `/staff/walk-in`.
  *
- * Phone is sent as country-code + national-number parts (matching Twenty's
- * `primaryPhoneCountryCode` / `primaryPhoneNumber` GraphQL inputs). The
- * composed E.164 form is intentionally NOT on the wire — n8n composes it
- * locally if needed.
+ * Phone is sent as a single composed E.164 string. The form's UI splits
+ * the calling-code combobox + national digits for UX, but Vercel composes
+ * them into one field for the wire — Twenty's GraphQL parses E.164 itself
+ * and populates its internal phone columns. n8n is a thin pass-through.
  */
 export const walkinWebhookPayloadSchema = z.object({
   leadSource: z.literal("WALK_IN"),
@@ -51,15 +51,10 @@ export const walkinWebhookPayloadSchema = z.object({
   firstName: z.string().min(2).max(30),
   lastName: z.string().max(30).optional(),
   contactChannels: z.array(z.enum(CONTACT_CHANNELS)).min(1),
-  /** "+84", "+972", etc. Present iff a phone-family channel was selected. */
-  phoneCountryCode: z
+  /** Composed E.164 string — e.g. "+84528983439". Present iff a phone-family channel was selected. */
+  phone: z
     .string()
-    .regex(/^\+\d{1,3}$/)
-    .optional(),
-  /** National-format digits only (no leading 0, no country code). */
-  phoneNationalNumber: z
-    .string()
-    .regex(/^\d{6,14}$/)
+    .regex(/^\+[1-9]\d{6,14}$/, "must be E.164 format with country code (e.g. +84528983439)")
     .optional(),
   email: z.string().email().optional(),
   messengerHandle: z.string().max(200).optional(),
