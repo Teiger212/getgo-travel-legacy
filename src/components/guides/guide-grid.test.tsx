@@ -7,7 +7,6 @@ vi.mock("next-intl", () => ({
     const map: Record<string, string> = {
       emptyTitle: "Guides coming soon",
       emptyDescription: "We're writing honest guides.",
-      featuredBadge: "Featured",
     }
     return map[key] ?? key
   },
@@ -40,7 +39,6 @@ const SAMPLE: GuideListItem = {
   slug: "how-to-book-a-vietnam-tour",
   title: "How to book a Vietnam tour",
   excerpt: "Honest comparison of booking paths.",
-  isFeatured: true,
   lastReviewed: "2026-04-22",
   mainImageUrl: "https://example.com/hero.jpg",
   mainImageLqip: null,
@@ -59,15 +57,5 @@ describe("GuideGrid", () => {
     expect(screen.getByText("Honest comparison of booking paths.")).toBeInTheDocument()
     const link = screen.getByRole("link", { name: /how to book a vietnam tour/i })
     expect(link).toHaveAttribute("href", "/guides/how-to-book-a-vietnam-tour")
-  })
-
-  it("renders the Featured badge when isFeatured is true", () => {
-    render(<GuideGrid guides={[SAMPLE]} locale="en" />)
-    expect(screen.getByText("Featured")).toBeInTheDocument()
-  })
-
-  it("does not render the Featured badge when isFeatured is false", () => {
-    render(<GuideGrid guides={[{ ...SAMPLE, isFeatured: false }]} locale="en" />)
-    expect(screen.queryByText("Featured")).not.toBeInTheDocument()
   })
 })
