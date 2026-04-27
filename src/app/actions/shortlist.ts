@@ -186,34 +186,6 @@ export async function sendShortlistEmailAction(
 
   const productType = determineProductType(items)
 
-  // Always create a fresh Note + NoteTarget for the CRM audit trail, regardless
-  // of whether the Person existed before this submission. Each shortlist =
-  // one Note. Best-effort: a Note write failure must not block the email.
-  try {
-    await createShortlistNote({
-      personId: priorPersonId,
-      title: buildShortlistNoteTitle({
-        date: new Date(),
-        productType,
-        itemCount: items.length,
-      }),
-      markdown: buildShortlistNoteMarkdown({
-        email: input.email,
-        locale: input.locale,
-        idempotencyKey,
-        items,
-        productType,
-        baseUrl: BASE_URL,
-      }),
-    })
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "unknown"
-    console.error("[shortlist] twenty note write failed", {
-      personId: priorPersonId,
-      message: message.slice(0, 300),
-    })
-  }
-
   const locale = input.locale
   const unsubscribeUrl = getShortlistUnsubscribeUrl(priorPersonId)
   const trackUrl = (productSlug: string): string => {
@@ -282,6 +254,36 @@ export async function sendShortlistEmailAction(
         ? "transient"
         : "persistent"
     return { success: false, error: `email1_failed:${status ?? "unknown"}`, code }
+  }
+
+  // Note + NoteTarget for the CRM audit trail. Created AFTER Email 1 confirms
+  // so a persistent send failure doesn't leave an orphan "shortlist sent"
+  // Note in Twenty when no email actually went out. Best-effort — Note write
+  // failure must not surface as a user-facing failure since the email is
+  // already in flight.
+  try {
+    await createShortlistNote({
+      personId: priorPersonId,
+      title: buildShortlistNoteTitle({
+        date: new Date(),
+        productType,
+        itemCount: items.length,
+      }),
+      markdown: buildShortlistNoteMarkdown({
+        email: input.email,
+        locale: input.locale,
+        idempotencyKey,
+        items,
+        productType,
+        baseUrl: BASE_URL,
+      }),
+    })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] twenty note write failed", {
+      personId: priorPersonId,
+      message: message.slice(0, 300),
+    })
   }
 
   // Email 2 is best-effort — a scheduling failure must not mark the whole

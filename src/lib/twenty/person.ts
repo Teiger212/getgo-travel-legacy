@@ -46,9 +46,14 @@ const FIND_BY_EMAIL = `
   }
 `
 
+// Use the plural Relay-style query for both find variants — the singular
+// `person()` form's exact shape varies across Twenty versions, but `people()`
+// with a filter is verified by introspection and works for both lookups.
 const FIND_BY_ID = `
   query FindPersonById($id: UUID!) {
-    person(filter: { id: { eq: $id } }) {${PERSON_FIELDS}}
+    people(filter: { id: { eq: $id } }, first: 1) {
+      edges { node {${PERSON_FIELDS}} }
+    }
   }
 `
 
@@ -84,8 +89,8 @@ export async function findPersonByEmail(email: string): Promise<ShortlistPerson 
 }
 
 export async function findPersonById(id: string): Promise<ShortlistPerson | null> {
-  const data = await twentyGraphQL<{ person: ShortlistPerson | null }>(FIND_BY_ID, { id })
-  return data.person ?? null
+  const data = await twentyGraphQL<PeopleResponse>(FIND_BY_ID, { id })
+  return data.people.edges[0]?.node ?? null
 }
 
 export interface ShortlistCreatePayload {

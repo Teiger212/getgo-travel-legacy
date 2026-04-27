@@ -250,6 +250,9 @@ describe("sendShortlistEmailAction", () => {
     // Critical: don't write the idempotency key on failure — leaving it unset
     // lets the user retry without being silently dropped on replay.
     expect(mocks.updatePersonShortlistState).not.toHaveBeenCalled()
+    // Note must NOT be written when Email 1 fails — otherwise the CRM ends up
+    // with an orphan "shortlist sent" Note for an email that never went out.
+    expect(mocks.createShortlistNote).not.toHaveBeenCalled()
   })
 
   it("writes pendingResendEmail2Id + lastShortlistIdempotencyKey + lastShortlistAt on success", async () => {
