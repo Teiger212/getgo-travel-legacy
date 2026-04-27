@@ -174,7 +174,7 @@ export default async function GuideDetailPage({
           locale={locale}
         />
 
-        <FadeIn direction="up">
+        <FadeIn eager direction="up">
           {imageUrl ? (
             <div className="aspect-[21/9] sm:aspect-video relative sm:rounded-xl overflow-hidden -mx-4 sm:mx-0">
               <Image
@@ -194,10 +194,12 @@ export default async function GuideDetailPage({
           )}
 
           <header className="mt-6">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               {title}
             </h1>
-            {guide.excerpt && <p className="mt-4 text-lg text-muted-foreground">{guide.excerpt}</p>}
+            {guide.excerpt && (
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{guide.excerpt}</p>
+            )}
             {lastReviewedDate && (
               <div className="mt-4 flex items-center gap-1 text-sm text-muted-foreground">
                 <Calendar className="size-4" />
@@ -212,8 +214,8 @@ export default async function GuideDetailPage({
         <Separator className="my-8" />
 
         {guide.body ? (
-          <FadeIn direction="up" delay={0.1}>
-            <div className="prose prose-neutral max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-2xl prose-h3:text-xl prose-a:text-primary hover:prose-a:underline">
+          <FadeIn eager direction="up">
+            <div className="prose prose-neutral prose-lg max-w-none prose-p:leading-8 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:font-serif prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:font-serif prose-h3:text-xl prose-h3:mt-8 prose-a:text-primary prose-a:underline-offset-4 hover:prose-a:underline prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:font-serif prose-blockquote:not-italic prose-blockquote:text-foreground/90">
               <PortableText value={guide.body as TypedObject | TypedObject[]} />
             </div>
           </FadeIn>
