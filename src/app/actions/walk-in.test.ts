@@ -191,21 +191,18 @@ describe("createWalkInLead", () => {
     expect(result).toEqual({ success: true, personId: "person_open" })
   })
 
-  it("splits the E.164 phone into country code + national number for Twenty's primaryPhone fields", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_split_il" }))
+  it("forwards the composed E.164 phone as a single field", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_il" }))
 
     await createWalkInLead({
       ...VALID_INPUT,
-      phone: "+972528983439", // Israel — 3-digit dial code
+      phone: "+972528983439", // Israel
     })
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
-    expect(body.phoneCountryCode).toBe("+972")
-    expect(body.phoneNationalNumber).toBe("528983439")
-    // Composed `phone` is no longer on the wire.
-    expect(body.phone).toBeUndefined()
+    expect(body.phone).toBe("+972528983439")
   })
 
-  it("omits phoneCountryCode and phoneNationalNumber when no phone is provided", async () => {
+  it("omits phone when no phone-family channel is selected", async () => {
     fetchMock.mockResolvedValueOnce(jsonResponse(200, { personId: "person_no_phone" }))
 
     await createWalkInLead({
@@ -216,8 +213,6 @@ describe("createWalkInLead", () => {
     })
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
     expect(body.phone).toBeUndefined()
-    expect(body.phoneCountryCode).toBeUndefined()
-    expect(body.phoneNationalNumber).toBeUndefined()
   })
 
   it("strips whitespace and dashes from a valid E.164 phone before forwarding", async () => {
@@ -225,8 +220,7 @@ describe("createWalkInLead", () => {
 
     await createWalkInLead({ ...VALID_INPUT, phone: "+84 528-983 (439)" })
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
-    expect(body.phoneCountryCode).toBe("+84")
-    expect(body.phoneNationalNumber).toBe("528983439")
+    expect(body.phone).toBe("+84528983439")
   })
 
   it("rejects schema when an email channel is selected without an email value", async () => {
@@ -266,15 +260,14 @@ describe("createWalkInLead", () => {
     const body = JSON.parse((init as RequestInit).body as string)
     expect(body).toMatchObject({
       // Wire shape aligned with Twenty's typed enum values + numeric groupSize
-      // and split phone parts. The composed E.164 `phone` field is intentionally
-      // NOT on the wire — n8n composes from the parts if needed.
+      // and a single composed E.164 `phone` field — the form's UI splits
+      // country combobox + national digits, but the wire shape is one field.
       leadSource: "WALK_IN",
       actor: "alice@getgotravel.com.vn",
       firstName: "Walk-in",
       lastName: "Customer",
       contactChannels: ["phone"],
-      phoneCountryCode: "+84",
-      phoneNationalNumber: "528983439",
+      phone: "+84528983439",
       interest: "CRUISE",
       travelDates: "next month",
       groupSize: 4,
@@ -282,7 +275,8 @@ describe("createWalkInLead", () => {
     })
     // Post-migration cleanup: legacy fields gone.
     expect(body.source).toBeUndefined()
-    expect(body.phone).toBeUndefined()
+    expect(body.phoneCountryCode).toBeUndefined()
+    expect(body.phoneNationalNumber).toBeUndefined()
   })
 
   it("forwards phone, email, and messenger identifiers when their channels are selected", async () => {
@@ -300,12 +294,12 @@ describe("createWalkInLead", () => {
     const body = JSON.parse(fetchMock.mock.calls[0][1].body as string)
     expect(body).toMatchObject({
       contactChannels: ["phone", "email", "messenger"],
-      phoneCountryCode: "+84",
-      phoneNationalNumber: "528983439",
+      phone: "+84528983439",
       email: "guest@example.com",
       messengerHandle: "facebook.com/guest",
     })
-    expect(body.phone).toBeUndefined()
+    expect(body.phoneCountryCode).toBeUndefined()
+    expect(body.phoneNationalNumber).toBeUndefined()
   })
 
   it("uses a placeholder actor when running in local dev with no session", async () => {

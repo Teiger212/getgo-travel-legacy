@@ -10,8 +10,7 @@ const VALID_PAYLOAD = {
   firstName: "Alice",
   lastName: "Tran",
   contactChannels: ["phone"],
-  phoneCountryCode: "+84",
-  phoneNationalNumber: "528983439",
+  phone: "+84528983439",
   interest: "CRUISE",
   travelDates: "2026-08-15",
   groupSize: 3,
@@ -101,12 +100,11 @@ describe("walkinWebhookPayloadSchema", () => {
       ).toBe(false)
     })
 
-    it("accepts undefined phoneCountryCode + phoneNationalNumber together", () => {
+    it("accepts undefined phone (no phone-family channel selected)", () => {
       expect(
         walkinWebhookPayloadSchema.safeParse({
           ...VALID_PAYLOAD,
-          phoneCountryCode: undefined,
-          phoneNationalNumber: undefined,
+          phone: undefined,
         }).success,
       ).toBe(true)
     })
@@ -124,58 +122,63 @@ describe("walkinWebhookPayloadSchema", () => {
     })
   })
 
-  describe("phone parts regex", () => {
-    it("accepts country codes 1-3 digits with leading +", () => {
+  describe("phone E.164 regex", () => {
+    it("accepts well-formed E.164 strings across various country codes", () => {
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneCountryCode: "+1" }).success,
-      ).toBe(true)
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+12025550100" }).success,
+      ).toBe(true) // US +1
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneCountryCode: "+44" }).success,
-      ).toBe(true)
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+447911123456" }).success,
+      ).toBe(true) // UK +44
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneCountryCode: "+972" })
-          .success,
-      ).toBe(true)
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+972528983439" }).success,
+      ).toBe(true) // Israel +972
+      expect(
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+84528983439" }).success,
+      ).toBe(true) // Vietnam +84
     })
 
-    it("rejects country codes without + or with letters", () => {
+    it("rejects local-format (no leading +)", () => {
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneCountryCode: "84" }).success,
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "528983439" }).success,
       ).toBe(false)
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneCountryCode: "+8A" }).success,
-      ).toBe(false)
-      expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneCountryCode: "+1234" })
-          .success,
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "0528983439" }).success,
       ).toBe(false)
     })
 
-    it("requires national number 6-14 digits, no leading +, no letters", () => {
+    it("rejects country code starting with 0", () => {
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneNationalNumber: "12345" })
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+0528983439" }).success,
+      ).toBe(false)
+    })
+
+    it("rejects strings with letters or punctuation", () => {
+      expect(
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+849A1777131105" })
           .success,
       ).toBe(false)
       expect(
-        walkinWebhookPayloadSchema.safeParse({
-          ...VALID_PAYLOAD,
-          phoneNationalNumber: "1".repeat(15),
-        }).success,
-      ).toBe(false)
-      expect(
-        walkinWebhookPayloadSchema.safeParse({
-          ...VALID_PAYLOAD,
-          phoneNationalNumber: "+528983439",
-        }).success,
-      ).toBe(false)
-      expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneNationalNumber: "528abc439" })
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+84 528 983 439" })
           .success,
-      ).toBe(false)
+      ).toBe(false) // Vercel-side normalizePhone strips before sending; raw with spaces must be rejected on the wire
+    })
+
+    it("rejects too short / too long", () => {
       expect(
-        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phoneNationalNumber: "528983439" })
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+123456" }).success,
+      ).toBe(false) // 6 digits — below E.164 min of 7
+      expect(
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+1234567" }).success,
+      ).toBe(true) // 7-digit lower bound
+      expect(
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+123456789012345" })
           .success,
-      ).toBe(true)
+      ).toBe(true) // 15-digit upper bound (E.164 max)
+      expect(
+        walkinWebhookPayloadSchema.safeParse({ ...VALID_PAYLOAD, phone: "+1234567890123456" })
+          .success,
+      ).toBe(false) // 16 digits — above E.164 max
     })
   })
 
