@@ -32,8 +32,8 @@ export const CONTACT_CHANNELS = ["phone", "whatsapp", "zalo", "email", "messenge
 /** Twenty's `Person.interest` enum values (uppercase). */
 export const INTEREST_VALUES = ["CRUISE", "TOUR", "BOTH", "OTHER"] as const
 
-/** Twenty's `Person.leadSource` enum values (uppercase). */
-export const LEAD_SOURCE_VALUES = ["WALK_IN", "WEBSITE_FORM", "SHORTLIST"] as const
+/** Twenty's `Person.leadSource` enum values (uppercase, matches Twenty schema). */
+export const LEAD_SOURCE_VALUES = ["WALK_IN", "CONTACT_FORM", "SHORTLIST"] as const
 
 /**
  * Walk-in webhook payload — the body Vercel POSTs to n8n's
