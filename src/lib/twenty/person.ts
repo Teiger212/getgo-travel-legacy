@@ -20,6 +20,7 @@ export interface ShortlistPerson {
   id: string
   leadSource: string | null
   lastShortlistIdempotencyKey: string | null
+  lastShortlistAt: string | null
   pendingResendEmail2Id: string | null
 }
 
@@ -33,6 +34,7 @@ const PERSON_FIELDS = `
   id
   leadSource
   lastShortlistIdempotencyKey
+  lastShortlistAt
   pendingResendEmail2Id
 `
 
@@ -122,6 +124,7 @@ export async function getOrCreatePersonForShortlist(
         id: result.createPerson.id,
         leadSource: "SHORTLIST",
         lastShortlistIdempotencyKey: null,
+        lastShortlistAt: null,
         pendingResendEmail2Id: null,
       },
       isNew: true,
@@ -151,8 +154,20 @@ export async function updatePersonShortlistState(
   })
 }
 
-export async function clearPersonPendingResendEmail2Id(personId: string): Promise<void> {
-  await updatePersonShortlistState(personId, { pendingResendEmail2Id: null })
+/**
+ * Clear the cancellation-relevant shortlist state. Mirrors the legacy "job
+ * cancelled" semantics: pendingResendEmail2Id stops the in-flight Email 2,
+ * and clearing lastShortlistIdempotencyKey lets a re-submission of the same
+ * shortlist within the dedupe window go through (cancelled jobs used to be
+ * excluded from the idempotency replay query). lastShortlistAt is preserved
+ * for CRM analytics — it tracks when the user last engaged, regardless of
+ * whether that engagement was later cancelled.
+ */
+export async function clearPersonShortlistCancellation(personId: string): Promise<void> {
+  await updatePersonShortlistState(personId, {
+    pendingResendEmail2Id: null,
+    lastShortlistIdempotencyKey: null,
+  })
 }
 
 export async function createShortlistNote(args: {

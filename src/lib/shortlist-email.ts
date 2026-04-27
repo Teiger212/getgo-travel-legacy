@@ -59,8 +59,12 @@ export function determineProductType(items: ShortlistEmailItem[]): "cruise" | "t
   return "mixed"
 }
 
-export function getShortlistUnsubscribeUrl(jobId: string): string {
-  return `${BASE_URL}/api/shortlist/unsubscribe?token=${encodeURIComponent(jobId)}`
+/**
+ * Unsubscribe URL token = Twenty Person UUID. The route resolves the Person
+ * server-side and clears any pending Email 2 via Resend cancel.
+ */
+export function getShortlistUnsubscribeUrl(personId: string): string {
+  return `${BASE_URL}/api/shortlist/unsubscribe?token=${encodeURIComponent(personId)}`
 }
 
 export function getShortlistRecipients(env: NodeJS.ProcessEnv = process.env): ShortlistRecipients {
@@ -73,7 +77,6 @@ export function getShortlistRecipients(env: NodeJS.ProcessEnv = process.env): Sh
 export async function buildShortlistEmail1(args: {
   locale: ShortlistLocale
   items: ShortlistEmailItem[]
-  jobId: string
   unsubscribeUrl: string
   trackUrl: (productSlug: string) => string
 }) {
@@ -112,7 +115,6 @@ export async function buildShortlistEmail1(args: {
 
 export async function buildShortlistEmail2(args: {
   locale: ShortlistLocale
-  jobId: string
   unsubscribeUrl: string
   ctaUrl: string
 }) {

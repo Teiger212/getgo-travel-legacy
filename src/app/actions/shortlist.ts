@@ -9,6 +9,7 @@ import { isSpamSubmission } from "@/lib/contact-inquiry"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
 import { cancelNurtureByEmail } from "@/lib/shortlist/email-skip-check"
+import { buildShortlistNoteMarkdown, buildShortlistNoteTitle } from "@/lib/shortlist/note-markdown"
 import {
   buildIdempotencyKey,
   buildShortlistEmail1,
@@ -20,14 +21,19 @@ import {
   type ShortlistEmailItem,
   type ShortlistLocale,
 } from "@/lib/shortlist-email"
-import { client, sanityWriteClient } from "@/sanity/lib/client"
+import {
+  createShortlistNote,
+  getOrCreatePersonForShortlist,
+  updatePersonShortlistState,
+} from "@/lib/twenty/person"
+import { client } from "@/sanity/lib/client"
 
 const TRANSIENT_RETRY_STATUSES = new Set([408, 409, 425, 429, 500, 502, 503, 504])
 const MAX_ATTEMPTS = 3
-const EMAIL2_DELAY_MS = 48 * 60 * 60 * 1000
+const IDEMPOTENCY_WINDOW_MS = 24 * 60 * 60 * 1000
 
 export type ShortlistEmailResult =
-  | { success: true; delivered: boolean; ignoredAsSpam?: true; jobId?: string }
+  | { success: true; delivered: boolean; ignoredAsSpam?: true; personId?: string }
   | {
       success: false
       error: string
@@ -35,11 +41,6 @@ export type ShortlistEmailResult =
     }
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
-
-// 24h window matches the nurture cancellation window. Excluding terminal
-// statuses lets a user retry with the same payload after a prior cancel or
-// persistent failure instead of silently short-circuiting on a dead job.
-const IDEMPOTENCY_QUERY = groq`*[_type=="nurtureJob" && idempotencyKey==$key && !(status in ["cancelled","sent","failed_email1","skipped"]) && dateTime(createdAt) > dateTime(now()) - 60*60*24][0]{ _id }`
 
 const HYDRATE_QUERY = groq`*[_id in $ids]{
   "id": _id,
@@ -57,11 +58,6 @@ const HYDRATE_QUERY = groq`*[_id in $ids]{
   "imageUrl": mainImage.asset->url,
   highlights
 }`
-
-async function findIdempotentJob(key: string): Promise<{ _id: string } | null> {
-  if (!client) return null
-  return client.fetch<{ _id: string } | null>(IDEMPOTENCY_QUERY, { key })
-}
 
 async function hydrateItems(ids: string[], locale: ShortlistLocale): Promise<ShortlistEmailItem[]> {
   if (!client || ids.length === 0) return []
@@ -133,20 +129,46 @@ export async function sendShortlistEmailAction(
     locale: input.locale,
     kind: "email1",
   })
-  const existing = await findIdempotentJob(idempotencyKey)
-  if (existing) {
-    return { success: true, delivered: true, jobId: existing._id }
+
+  // Idempotency: if the same shortlist for the same email was sent within 24h
+  // and not subsequently cancelled (cancel paths null out the idem key), bail
+  // early. Twenty is the source of truth for both the dedupe key and the
+  // pending Resend message ID.
+  let priorPersonId: string | null = null
+  try {
+    const { person } = await getOrCreatePersonForShortlist({
+      email: input.email,
+      // Form doesn't collect name; create with empty name. Walk-in or future
+      // CRM updates fill it in. We never write name on the update path so an
+      // existing Person's name is preserved untouched.
+      firstName: "",
+      lastName: "",
+    })
+    priorPersonId = person.id
+    if (
+      person.lastShortlistIdempotencyKey === idempotencyKey &&
+      isWithinIdempotencyWindow(person)
+    ) {
+      return { success: true, delivered: true, personId: person.id }
+    }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] twenty getOrCreate failed", {
+      email: input.email,
+      message: message.slice(0, 300),
+    })
+    return { success: false, error: "crm_unavailable", code: "transient" }
   }
 
-  // Cancel any prior active nurture for this email before scheduling a new
-  // one — the shortlist has changed (different idempotency key), so any
-  // previously scheduled Email 2 would be stale. Awaited so the cancel settles
-  // before we schedule the replacement, avoiding a stacked-send race.
+  // Cancel any prior pending Email 2 for this address before scheduling a new
+  // one — the shortlist has changed (different idempotency key), so the
+  // previously scheduled Email 2 would be stale. Awaited so the cancel
+  // settles before the replacement, avoiding a stacked-send race. Also clears
+  // the prior idempotency key so this fresh send isn't blocked by it.
   try {
     await cancelNurtureByEmail(input.email, "list_updated")
   } catch (err) {
     // Best-effort — a cancel failure shouldn't block a new legitimate send.
-    // Log so a stuck Sanity connection doesn't silently leave stacked nurtures.
     const message = err instanceof Error ? err.message : "unknown"
     console.error("[shortlist] nurture cancel failed", {
       email: input.email,
@@ -162,26 +184,38 @@ export async function sendShortlistEmailAction(
     return { success: false, error: "no_products_found", code: "persistent" }
   }
 
-  // Persist the nurtureJob as the audit trail + idempotency anchor.
-  if (!sanityWriteClient) {
-    return { success: false, error: "not_configured", code: "persistent" }
+  const productType = determineProductType(items)
+
+  // Always create a fresh Note + NoteTarget for the CRM audit trail, regardless
+  // of whether the Person existed before this submission. Each shortlist =
+  // one Note. Best-effort: a Note write failure must not block the email.
+  try {
+    await createShortlistNote({
+      personId: priorPersonId,
+      title: buildShortlistNoteTitle({
+        date: new Date(),
+        productType,
+        itemCount: items.length,
+      }),
+      markdown: buildShortlistNoteMarkdown({
+        email: input.email,
+        locale: input.locale,
+        idempotencyKey,
+        items,
+        productType,
+        baseUrl: BASE_URL,
+      }),
+    })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] twenty note write failed", {
+      personId: priorPersonId,
+      message: message.slice(0, 300),
+    })
   }
-  const createdAt = new Date().toISOString()
-  const job = await sanityWriteClient.create({
-    _type: "nurtureJob",
-    email: input.email.trim().toLowerCase(),
-    productType: determineProductType(items),
-    productIds: items.map((i) => i.id),
-    productSlugs: items.map((i) => i.slug),
-    locale: input.locale,
-    itemCount: items.length,
-    status: "pending",
-    idempotencyKey,
-    createdAt,
-  })
 
   const locale = input.locale
-  const unsubscribeUrl = getShortlistUnsubscribeUrl(job._id)
+  const unsubscribeUrl = getShortlistUnsubscribeUrl(priorPersonId)
   const trackUrl = (productSlug: string): string => {
     const item = items.find((i) => i.slug === productSlug)
     return buildShortlistTrackUrl(productSlug, item?.productType ?? "cruise", "email1", locale)
@@ -190,7 +224,6 @@ export async function sendShortlistEmailAction(
   const email1 = await buildShortlistEmail1({
     locale,
     items,
-    jobId: job._id,
     unsubscribeUrl,
     trackUrl,
   })
@@ -198,7 +231,6 @@ export async function sendShortlistEmailAction(
   const email2CtaUrl = `${BASE_URL}${contactPath}?utm_source=shortlist&utm_medium=email&utm_campaign=email2`
   const email2 = await buildShortlistEmail2({
     locale,
-    jobId: job._id,
     unsubscribeUrl,
     ctaUrl: email2CtaUrl,
   })
@@ -240,16 +272,10 @@ export async function sendShortlistEmailAction(
       message: lastError?.message,
       from: recipients.from,
       to: input.email,
-      jobId: job._id,
+      personId: priorPersonId,
     })
-    await sanityWriteClient
-      .patch(job._id)
-      .set({
-        status: "failed_email1",
-        cancelledAt: new Date().toISOString(),
-        cancelReason: `email1_failed:${lastError?.statusCode ?? "unknown"}`,
-      })
-      .commit()
+    // Deliberately don't write idempotency state on failure — leaving it
+    // unset lets the user retry without being silently dropped on replay.
     const status = lastError?.statusCode
     const code =
       typeof status === "number" && TRANSIENT_RETRY_STATUSES.has(status)
@@ -274,25 +300,42 @@ export async function sendShortlistEmailAction(
     })
     email2Id = data?.id ?? null
   } catch (err) {
-    // Partial success — Email 1 is already in flight. Log so nurture-pipeline
-    // breakage surfaces; without this the Email 2 deliverable can silently
-    // disappear for every user while the primary send keeps succeeding.
     const message = err instanceof Error ? err.message : "unknown"
     console.error("[shortlist] email2 schedule failed", {
-      jobId: job._id,
+      personId: priorPersonId,
       message: message.slice(0, 300),
     })
   }
 
-  await sanityWriteClient
-    .patch(job._id)
-    .set({
-      status: email2Id ? "scheduled" : "scheduled_partial",
-      resendEmail1Id: email1Id,
-      resendEmail2Id: email2Id,
-      scheduledAt: new Date(Date.now() + EMAIL2_DELAY_MS).toISOString(),
+  // Persist the idempotency state. lastShortlistAt is the dedupe-window
+  // anchor (compared against now-24h on the next send). pendingResendEmail2Id
+  // is what cancelNurtureByEmail / unsubscribe will read to abort Email 2.
+  try {
+    await updatePersonShortlistState(priorPersonId, {
+      pendingResendEmail2Id: email2Id,
+      lastShortlistIdempotencyKey: idempotencyKey,
+      lastShortlistAt: new Date().toISOString(),
     })
-    .commit()
+  } catch (err) {
+    // Email 1 already shipped — log but don't surface as failure to the user.
+    // Drift here means a re-submission within 24h won't dedupe (extra send),
+    // not a missed send. Acceptable failure mode.
+    const message = err instanceof Error ? err.message : "unknown"
+    console.error("[shortlist] twenty state update failed", {
+      personId: priorPersonId,
+      message: message.slice(0, 300),
+    })
+  }
 
-  return { success: true, delivered: true, jobId: job._id }
+  return { success: true, delivered: true, personId: priorPersonId }
+}
+
+function isWithinIdempotencyWindow(person: {
+  lastShortlistIdempotencyKey: string | null
+  lastShortlistAt: string | null
+}): boolean {
+  if (!person.lastShortlistIdempotencyKey || !person.lastShortlistAt) return false
+  const t = Date.parse(person.lastShortlistAt)
+  if (Number.isNaN(t)) return false
+  return Date.now() - t < IDEMPOTENCY_WINDOW_MS
 }
