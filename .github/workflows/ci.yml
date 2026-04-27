@@ -3,10 +3,12 @@ name: CI
 # PR is the gate; the same code re-run on `push: main` after merge would just
 # burn another ~3 min of Actions minutes for no new signal. Branch protection
 # requires the PR check, not a main re-run.
+#
+# No `branches:` filter — runs on PRs targeting any base, so stacked PRs
+# (feature → polish → main) get gated, not just final PRs to main.
 
 on:
   pull_request:
-    branches: [main]
     paths-ignore:
       - "**/*.md"
       - ".planning/**"
