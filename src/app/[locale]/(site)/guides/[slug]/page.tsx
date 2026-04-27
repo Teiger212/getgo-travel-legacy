@@ -17,7 +17,7 @@ import { BASE_URL, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { extractHeadings } from "@/lib/portable-text-toc"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
-import { formatLongDate } from "@/lib/utils"
+import { cn, formatLongDate } from "@/lib/utils"
 import { isSanityConfigured } from "@/sanity/lib/client"
 import { sanityFetch, sanityFetchStatic } from "@/sanity/lib/fetch"
 import { buildOgImageUrl, urlFor } from "@/sanity/lib/image"
@@ -172,8 +172,8 @@ export default async function GuideDetailPage({
         )}
         scriptKey="graph"
       />
-      <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-6xl lg:px-8">
-        <div className="lg:mx-auto lg:max-w-3xl">
+      <article className={cn("mx-auto max-w-3xl px-4 sm:px-6 lg:px-8", showToc && "xl:max-w-6xl")}>
+        <div className={showToc ? "xl:mx-auto xl:max-w-3xl" : ""}>
           <Breadcrumbs
             items={[
               { label: nt("home"), href: "/" },
@@ -225,10 +225,16 @@ export default async function GuideDetailPage({
           <Separator className="my-8" />
         </div>
 
-        <div className="lg:grid lg:grid-cols-[minmax(0,720px)_240px] lg:gap-x-16 lg:justify-center">
-          <div className="lg:col-start-1 lg:min-w-0">
+        <div
+          className={
+            showToc
+              ? "xl:grid xl:grid-cols-[minmax(0,720px)_240px] xl:justify-center xl:gap-x-16"
+              : ""
+          }
+        >
+          <div className={showToc ? "xl:col-start-1 xl:min-w-0" : ""}>
             {showToc && (
-              <details className="group mb-8 rounded-lg border border-border bg-card px-5 py-3 lg:hidden">
+              <details className="group mb-8 rounded-lg border border-border bg-card px-5 py-3 xl:hidden">
                 <summary className="cursor-pointer list-none text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground marker:hidden">
                   {tocLabel}
                 </summary>
@@ -240,7 +246,7 @@ export default async function GuideDetailPage({
 
             {body ? (
               <FadeIn eager direction="up">
-                <div className="prose prose-neutral prose-lg max-w-none prose-p:leading-8 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:font-serif prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:font-serif prose-h3:text-xl prose-h3:mt-8 prose-a:text-primary prose-a:underline-offset-4 hover:prose-a:underline prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:font-serif prose-blockquote:not-italic prose-blockquote:text-foreground/90">
+                <div className="prose prose-neutral prose-lg max-w-none prose-p:leading-8 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:font-serif prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:font-serif prose-h3:text-xl prose-h3:mt-8 prose-a:text-primary prose-a:underline-offset-4 hover:prose-a:underline prose-blockquote:border-l-2 prose-blockquote:border-primary prose-blockquote:font-serif prose-blockquote:not-italic prose-blockquote:text-foreground/90 [&>*:first-child]:mt-0">
                   <PortableText value={body} idByKey={idByKey} />
                 </div>
               </FadeIn>
@@ -274,7 +280,7 @@ export default async function GuideDetailPage({
           </div>
 
           {showToc && (
-            <aside className="hidden lg:col-start-2 lg:block">
+            <aside className="hidden xl:col-start-2 xl:block">
               <div className="sticky top-24">
                 <TableOfContents headings={headings} label={tocLabel} />
               </div>

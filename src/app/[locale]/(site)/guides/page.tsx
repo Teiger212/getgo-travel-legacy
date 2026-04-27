@@ -98,9 +98,11 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
         )}
         scriptKey="graph"
       />
-      <Suspense fallback={null}>
-        <GuideGrid guides={guides} locale={locale} />
-      </Suspense>
+      <div className="mt-12 sm:mt-16">
+        <Suspense fallback={null}>
+          <GuideGrid guides={guides} locale={locale} />
+        </Suspense>
+      </div>
     </ListingPageLayout>
   )
 }
