@@ -42,35 +42,6 @@ export type Seo = {
   metaDescription?: string
 }
 
-export type NurtureJob = {
-  _id: string
-  _type: "nurtureJob"
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  email: string
-  productType: "cruise" | "tour" | "mixed"
-  productIds?: Array<string>
-  productSlugs?: Array<string>
-  locale: "en" | "vi" | "zh" | "ko" | "ja"
-  itemCount?: number
-  status:
-    | "pending"
-    | "scheduled"
-    | "scheduled_partial"
-    | "sent"
-    | "cancelled"
-    | "failed_email1"
-    | "skipped"
-  resendEmail1Id?: string
-  resendEmail2Id?: string
-  scheduledAt?: string
-  cancelReason?: string
-  cancelledAt?: string
-  createdAt: string
-  idempotencyKey?: string
-}
-
 export type FaqEntryReference = {
   _ref: string
   _type: "reference"
@@ -797,7 +768,6 @@ export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | MainImage
   | Seo
-  | NurtureJob
   | FaqEntryReference
   | FaqEntryTranslation
   | FaqEntry

@@ -183,14 +183,14 @@ describe("determineProductType", () => {
 })
 
 describe("getShortlistUnsubscribeUrl", () => {
-  it("builds an absolute URL pointing to the unsubscribe API with jobId token", () => {
-    const url = getShortlistUnsubscribeUrl("job_abc_123")
+  it("builds an absolute URL pointing to the unsubscribe API with the Person UUID token", () => {
+    const url = getShortlistUnsubscribeUrl("0643a810-43ab-48a8-81e0-8edb1baac7da")
     expect(url).toContain("/api/shortlist/unsubscribe")
-    expect(url).toContain("token=job_abc_123")
+    expect(url).toContain("token=0643a810-43ab-48a8-81e0-8edb1baac7da")
     expect(url).toMatch(/^https:\/\//)
   })
 
-  it("url-encodes the job id", () => {
+  it("url-encodes the token", () => {
     const url = getShortlistUnsubscribeUrl("a b/c?d")
     expect(url).toContain("token=a%20b%2Fc%3Fd")
   })
@@ -244,7 +244,6 @@ describe("buildShortlistEmail1", () => {
     const result = await buildShortlistEmail1({
       locale: "en",
       items: CRUISE_ITEMS,
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       trackUrl: (s) => `https://x/${s}`,
     })
@@ -256,7 +255,6 @@ describe("buildShortlistEmail1", () => {
     const result = await buildShortlistEmail1({
       locale: "en",
       items: TOUR_ITEMS,
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       trackUrl: (s) => `https://x/${s}`,
     })
@@ -268,7 +266,6 @@ describe("buildShortlistEmail1", () => {
     const result = await buildShortlistEmail1({
       locale: "en",
       items: MIXED_ITEMS,
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       trackUrl: (s) => `https://x/${s}`,
     })
@@ -279,7 +276,6 @@ describe("buildShortlistEmail1", () => {
     const result = await buildShortlistEmail1({
       locale: "en",
       items: CRUISE_ITEMS,
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       trackUrl: (s) => `https://x/${s}`,
     })
@@ -293,7 +289,6 @@ describe("buildShortlistEmail1", () => {
     const result = await buildShortlistEmail1({
       locale,
       items: CRUISE_ITEMS,
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       trackUrl: (s) => `https://x/${s}`,
     })
@@ -312,7 +307,6 @@ describe("buildShortlistEmail1", () => {
           name: "<script>alert(1)</script>",
         },
       ],
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       trackUrl: (s) => `https://x/${s}`,
     })
@@ -324,7 +318,6 @@ describe("buildShortlistEmail1", () => {
     const result = await buildShortlistEmail1({
       locale: "en",
       items: CRUISE_ITEMS,
-      jobId: "job1",
       unsubscribeUrl: "https://example.test/api/shortlist/unsubscribe?token=job1",
       trackUrl: (s) => `https://x/${s}`,
     })
@@ -336,7 +329,6 @@ describe("buildShortlistEmail2", () => {
   it("returns the nurture email with subject + react + text", async () => {
     const result = await buildShortlistEmail2({
       locale: "en",
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       ctaUrl: "https://x/contact",
     })
@@ -349,7 +341,6 @@ describe("buildShortlistEmail2", () => {
   it.each(LOCALES)("renders email2 successfully for %s", async (locale) => {
     const result = await buildShortlistEmail2({
       locale,
-      jobId: "job1",
       unsubscribeUrl: "https://x/u",
       ctaUrl: "https://x/contact",
     })
@@ -361,7 +352,6 @@ describe("buildShortlistEmail2", () => {
     const url = "https://example.test/api/shortlist/unsubscribe?token=job2"
     const result = await buildShortlistEmail2({
       locale: "en",
-      jobId: "job2",
       unsubscribeUrl: url,
       ctaUrl: "https://x/contact",
     })

@@ -8,10 +8,6 @@ const mocks = vi.hoisted(() => ({
   resendSend: vi.fn(),
   ResendCtor: vi.fn(),
   clientFetch: vi.fn(),
-  writeCreate: vi.fn(),
-  writePatchSet: vi.fn(),
-  writePatchCommit: vi.fn(),
-  writePatch: vi.fn(),
   buildIdempotencyKey: vi.fn(),
   buildShortlistEmail1: vi.fn(),
   buildShortlistEmail2: vi.fn(),
@@ -20,6 +16,9 @@ const mocks = vi.hoisted(() => ({
   getShortlistRecipients: vi.fn(),
   getShortlistUnsubscribeUrl: vi.fn(),
   cancelNurtureByEmail: vi.fn(),
+  getOrCreatePersonForShortlist: vi.fn(),
+  createShortlistNote: vi.fn(),
+  updatePersonShortlistState: vi.fn(),
 }))
 
 vi.mock("@emailcheck/email-validator-js", () => ({
@@ -41,10 +40,6 @@ vi.mock("resend", () => ({
 
 vi.mock("@/sanity/lib/client", () => ({
   client: { fetch: mocks.clientFetch },
-  sanityWriteClient: {
-    create: mocks.writeCreate,
-    patch: mocks.writePatch,
-  },
   isSanityConfigured: true,
 }))
 
@@ -60,6 +55,12 @@ vi.mock("@/lib/shortlist-email", () => ({
 
 vi.mock("@/lib/shortlist/email-skip-check", () => ({
   cancelNurtureByEmail: mocks.cancelNurtureByEmail,
+}))
+
+vi.mock("@/lib/twenty/person", () => ({
+  getOrCreatePersonForShortlist: mocks.getOrCreatePersonForShortlist,
+  createShortlistNote: mocks.createShortlistNote,
+  updatePersonShortlistState: mocks.updatePersonShortlistState,
 }))
 
 vi.mock("next/headers", () => ({
@@ -102,20 +103,28 @@ const VALID_INPUT: ShortlistEmailInput = {
   submittedAt: Date.now() - 5000,
 }
 
+const FRESH_PERSON = {
+  id: "person-1",
+  leadSource: "SHORTLIST" as const,
+  lastShortlistIdempotencyKey: null,
+  lastShortlistAt: null,
+  pendingResendEmail2Id: null,
+}
+
 function configureHappyPath() {
   mocks.isSpamSubmission.mockReturnValue(false)
   mocks.verifyEmail.mockResolvedValue({ validMx: true, isDisposable: false })
   mocks.buildIdempotencyKey.mockReturnValue("idem-key-hex")
   mocks.determineProductType.mockReturnValue("cruise")
   mocks.getShortlistRecipients.mockReturnValue({
-    from: "Lantern Route <hello@hello.lanternroute.com>",
-    replyTo: "hello@lanternroute.com",
+    from: "GetGo Travel <hello@send.getgotravel.com.vn>",
+    replyTo: "hello@getgotravel.com.vn",
   })
   mocks.getShortlistUnsubscribeUrl.mockReturnValue(
-    "https://www.lanternroute.com/api/shortlist/unsubscribe?token=job-id",
+    "https://www.getgotravel.com.vn/api/shortlist/unsubscribe?token=person-1",
   )
   mocks.buildShortlistTrackUrl.mockImplementation(
-    (slug: string) => `https://www.lanternroute.com/cruises/${slug}?utm_campaign=email1`,
+    (slug: string) => `https://www.getgotravel.com.vn/cruises/${slug}?utm_campaign=email1`,
   )
   mocks.buildShortlistEmail1.mockResolvedValue({
     subject: "Your Ha Long Bay shortlist",
@@ -128,46 +137,31 @@ function configureHappyPath() {
     text: "plain text email 2",
   })
 
-  // First call: idempotency lookup → null. Second call: hydrate → items.
-  mocks.clientFetch.mockImplementation((query: string) => {
-    if (query.includes("idempotencyKey")) return Promise.resolve(null)
-    return Promise.resolve(HYDRATED_ITEMS)
-  })
+  // Hydrate query is the only Sanity call now (products are CMS).
+  mocks.clientFetch.mockResolvedValue(HYDRATED_ITEMS)
 
-  mocks.writeCreate.mockResolvedValue({ _id: "job-id" })
-  mocks.writePatchCommit.mockResolvedValue({})
-  mocks.writePatchSet.mockReturnValue({ commit: mocks.writePatchCommit })
-  mocks.writePatch.mockReturnValue({ set: mocks.writePatchSet })
+  mocks.getOrCreatePersonForShortlist.mockResolvedValue({ person: FRESH_PERSON, isNew: true })
+  mocks.createShortlistNote.mockResolvedValue({ noteId: "note-1" })
+  mocks.updatePersonShortlistState.mockResolvedValue(undefined)
 
   mocks.resendSend.mockResolvedValue({ data: { id: "resend-msg-1" }, error: null })
 
   mocks.cancelNurtureByEmail.mockResolvedValue({ cancelled: 0 })
 }
 
+beforeEach(() => {
+  process.env.RESEND_API_KEY = "test-resend-key"
+  resetRateLimitStore()
+
+  for (const m of Object.values(mocks)) {
+    if (typeof (m as { mockReset?: () => void }).mockReset === "function") {
+      ;(m as { mockReset: () => void }).mockReset()
+    }
+  }
+  mocks.ResendCtor.mockClear()
+})
+
 describe("sendShortlistEmailAction", () => {
-  beforeEach(() => {
-    process.env.RESEND_API_KEY = "test-resend-key"
-    resetRateLimitStore()
-
-    mocks.isSpamSubmission.mockReset()
-    mocks.verifyEmail.mockReset()
-    mocks.resendSend.mockReset()
-    mocks.ResendCtor.mockClear()
-    mocks.clientFetch.mockReset()
-    mocks.writeCreate.mockReset()
-    mocks.writePatchSet.mockReset()
-    mocks.writePatchCommit.mockReset()
-    mocks.writePatch.mockReset()
-    mocks.buildIdempotencyKey.mockReset()
-    mocks.buildShortlistEmail1.mockReset()
-    mocks.buildShortlistEmail2.mockReset()
-    mocks.buildShortlistTrackUrl.mockReset()
-    mocks.determineProductType.mockReset()
-    mocks.getShortlistRecipients.mockReset()
-    mocks.getShortlistUnsubscribeUrl.mockReset()
-    mocks.cancelNurtureByEmail.mockReset()
-  })
-
   it("delivers Email 1 and schedules Email 2 on the happy path", async () => {
     configureHappyPath()
     mocks.resendSend
@@ -176,12 +170,13 @@ describe("sendShortlistEmailAction", () => {
 
     const result = await sendShortlistEmailAction(VALID_INPUT)
 
-    expect(result).toEqual({ success: true, delivered: true, jobId: "job-id" })
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-1" })
     expect(mocks.resendSend).toHaveBeenCalledTimes(2)
-    expect(mocks.writeCreate).toHaveBeenCalledTimes(1)
+    expect(mocks.getOrCreatePersonForShortlist).toHaveBeenCalledTimes(1)
+    expect(mocks.createShortlistNote).toHaveBeenCalledTimes(1)
   })
 
-  it("ignores honeypot submissions without calling Resend or Sanity", async () => {
+  it("ignores honeypot submissions without touching Twenty or Resend", async () => {
     configureHappyPath()
     mocks.isSpamSubmission.mockReturnValue(true)
 
@@ -189,19 +184,7 @@ describe("sendShortlistEmailAction", () => {
 
     expect(result).toEqual({ success: true, delivered: false, ignoredAsSpam: true })
     expect(mocks.resendSend).not.toHaveBeenCalled()
-    expect(mocks.writeCreate).not.toHaveBeenCalled()
-  })
-
-  it("ignores submissions faster than the minimum age", async () => {
-    configureHappyPath()
-    mocks.isSpamSubmission.mockReturnValue(true)
-
-    const result = await sendShortlistEmailAction({
-      ...VALID_INPUT,
-      submittedAt: Date.now(),
-    })
-
-    expect(result).toEqual({ success: true, delivered: false, ignoredAsSpam: true })
+    expect(mocks.getOrCreatePersonForShortlist).not.toHaveBeenCalled()
   })
 
   it("returns empty_shortlist when the items array is empty", async () => {
@@ -218,6 +201,7 @@ describe("sendShortlistEmailAction", () => {
       code: "empty_shortlist",
     })
     expect(mocks.resendSend).not.toHaveBeenCalled()
+    expect(mocks.getOrCreatePersonForShortlist).not.toHaveBeenCalled()
   })
 
   it("rejects disposable or invalid-MX email addresses", async () => {
@@ -244,12 +228,11 @@ describe("sendShortlistEmailAction", () => {
 
     const result = await sendShortlistEmailAction(VALID_INPUT)
 
-    expect(result).toEqual({ success: true, delivered: true, jobId: "job-id" })
-    // 3 attempts for Email 1 + 1 attempt for Email 2
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-1" })
     expect(mocks.resendSend).toHaveBeenCalledTimes(4)
   })
 
-  it("does not retry on persistent 400 errors and marks the job failed", async () => {
+  it("does not retry on persistent 400 errors and skips the post-send Twenty update", async () => {
     configureHappyPath()
     mocks.resendSend.mockResolvedValue({
       data: null,
@@ -264,42 +247,31 @@ describe("sendShortlistEmailAction", () => {
       code: "persistent",
     })
     expect(mocks.resendSend).toHaveBeenCalledTimes(1)
-    expect(mocks.writePatch).toHaveBeenCalledWith("job-id")
-    expect(mocks.writePatchSet).toHaveBeenCalledWith(
-      expect.objectContaining({
-        status: "failed_email1",
-        cancelReason: "email1_failed:400",
-      }),
-    )
+    // Critical: don't write the idempotency key on failure — leaving it unset
+    // lets the user retry without being silently dropped on replay.
+    expect(mocks.updatePersonShortlistState).not.toHaveBeenCalled()
+    // Note must NOT be written when Email 1 fails — otherwise the CRM ends up
+    // with an orphan "shortlist sent" Note for an email that never went out.
+    expect(mocks.createShortlistNote).not.toHaveBeenCalled()
   })
 
-  it("persists nurtureJob with populated fields on success", async () => {
+  it("writes pendingResendEmail2Id + lastShortlistIdempotencyKey + lastShortlistAt on success", async () => {
     configureHappyPath()
+    mocks.resendSend
+      .mockResolvedValueOnce({ data: { id: "resend-1" }, error: null })
+      .mockResolvedValueOnce({ data: { id: "resend-2" }, error: null })
 
     await sendShortlistEmailAction(VALID_INPUT)
 
-    expect(mocks.writeCreate).toHaveBeenCalledWith(
-      expect.objectContaining({
-        _type: "nurtureJob",
-        email: "traveler@example.com",
-        productType: "cruise",
-        productIds: ["cruise-1"],
-        productSlugs: ["halong-lux"],
-        locale: "en",
-        itemCount: 1,
-        status: "pending",
-        idempotencyKey: "idem-key-hex",
-      }),
-    )
-
-    // Final patch writes resend IDs + scheduled status
-    expect(mocks.writePatchSet).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        status: "scheduled",
-        resendEmail1Id: "resend-msg-1",
-        resendEmail2Id: "resend-msg-1",
-      }),
-    )
+    expect(mocks.updatePersonShortlistState).toHaveBeenCalledTimes(1)
+    const [personId, state] = mocks.updatePersonShortlistState.mock.calls[0] ?? []
+    expect(personId).toBe("person-1")
+    expect(state).toMatchObject({
+      pendingResendEmail2Id: "resend-2",
+      lastShortlistIdempotencyKey: "idem-key-hex",
+    })
+    expect(typeof state.lastShortlistAt).toBe("string")
+    expect(Number.isNaN(Date.parse(state.lastShortlistAt))).toBe(false)
   })
 
   it("schedules Email 2 with scheduledAt: 'in 48 hours'", async () => {
@@ -309,35 +281,73 @@ describe("sendShortlistEmailAction", () => {
 
     const secondCallArgs = mocks.resendSend.mock.calls[1]?.[0]
     expect(secondCallArgs).toMatchObject({ scheduledAt: "in 48 hours" })
-    // Email 1 does NOT carry scheduledAt
     expect(mocks.resendSend.mock.calls[0]?.[0]?.scheduledAt).toBeUndefined()
   })
 
-  it("de-duplicates a second submission within the idempotency window", async () => {
+  it("dedupes a replay within the 24h window when idem keys match", async () => {
     configureHappyPath()
 
-    // First call: idempotency lookup returns null, then hydrate runs.
-    // Second call: idempotency lookup returns existing job → bail early.
-    mocks.clientFetch.mockReset()
-    mocks.clientFetch
-      .mockImplementationOnce(() => Promise.resolve(null))
-      .mockImplementationOnce(() => Promise.resolve(HYDRATED_ITEMS))
-      .mockImplementationOnce(() => Promise.resolve({ _id: "existing-job" }))
+    // Existing Person with the same idem key, set 1h ago — within window.
+    mocks.getOrCreatePersonForShortlist.mockResolvedValue({
+      person: {
+        id: "person-existing",
+        leadSource: "SHORTLIST",
+        lastShortlistIdempotencyKey: "idem-key-hex",
+        lastShortlistAt: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
+        pendingResendEmail2Id: "resend-2",
+      },
+      isNew: false,
+    })
 
-    const first = await sendShortlistEmailAction(VALID_INPUT)
-    expect(first).toEqual({ success: true, delivered: true, jobId: "job-id" })
+    const result = await sendShortlistEmailAction(VALID_INPUT)
 
-    const sendsAfterFirst = mocks.resendSend.mock.calls.length
-    const second = await sendShortlistEmailAction(VALID_INPUT)
-
-    expect(second).toEqual({ success: true, delivered: true, jobId: "existing-job" })
-    // No additional Resend calls on replay
-    expect(mocks.resendSend.mock.calls.length).toBe(sendsAfterFirst)
-    // Only one nurtureJob created across both calls
-    expect(mocks.writeCreate).toHaveBeenCalledTimes(1)
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-existing" })
+    expect(mocks.resendSend).not.toHaveBeenCalled()
+    expect(mocks.cancelNurtureByEmail).not.toHaveBeenCalled()
+    expect(mocks.createShortlistNote).not.toHaveBeenCalled()
   })
 
-  it("reports scheduled_partial when Email 2 scheduling fails but Email 1 succeeded", async () => {
+  it("does NOT dedupe when the idem key matches but the timestamp is past the 24h window", async () => {
+    configureHappyPath()
+
+    mocks.getOrCreatePersonForShortlist.mockResolvedValue({
+      person: {
+        id: "person-stale",
+        leadSource: "SHORTLIST",
+        lastShortlistIdempotencyKey: "idem-key-hex",
+        lastShortlistAt: new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString(),
+        pendingResendEmail2Id: null,
+      },
+      isNew: false,
+    })
+
+    const result = await sendShortlistEmailAction(VALID_INPUT)
+
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-stale" })
+    expect(mocks.resendSend).toHaveBeenCalledTimes(2)
+  })
+
+  it("does NOT dedupe when the prior idem key is null (e.g. cancelled by unsubscribe)", async () => {
+    configureHappyPath()
+
+    mocks.getOrCreatePersonForShortlist.mockResolvedValue({
+      person: {
+        id: "person-cancelled",
+        leadSource: "SHORTLIST",
+        lastShortlistIdempotencyKey: null,
+        lastShortlistAt: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
+        pendingResendEmail2Id: null,
+      },
+      isNew: false,
+    })
+
+    const result = await sendShortlistEmailAction(VALID_INPUT)
+
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-cancelled" })
+    expect(mocks.resendSend).toHaveBeenCalledTimes(2)
+  })
+
+  it("reports success with null pendingResendEmail2Id when Email 2 scheduling fails", async () => {
     configureHappyPath()
     mocks.resendSend
       .mockResolvedValueOnce({ data: { id: "resend-1" }, error: null })
@@ -345,14 +355,12 @@ describe("sendShortlistEmailAction", () => {
 
     const result = await sendShortlistEmailAction(VALID_INPUT)
 
-    expect(result).toEqual({ success: true, delivered: true, jobId: "job-id" })
-    expect(mocks.writePatchSet).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        status: "scheduled_partial",
-        resendEmail1Id: "resend-1",
-        resendEmail2Id: null,
-      }),
-    )
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-1" })
+    const [, state] = mocks.updatePersonShortlistState.mock.calls[0] ?? []
+    expect(state).toMatchObject({
+      pendingResendEmail2Id: null,
+      lastShortlistIdempotencyKey: "idem-key-hex",
+    })
   })
 
   it("sets List-Unsubscribe and List-Unsubscribe-Post headers on every send", async () => {
@@ -368,7 +376,7 @@ describe("sendShortlistEmailAction", () => {
     }
   })
 
-  it("cancels prior nurtureJobs for the same email before creating the new one", async () => {
+  it("cancels prior nurture for the same email BEFORE creating a fresh Note (list-updated race guard)", async () => {
     configureHappyPath()
     mocks.cancelNurtureByEmail.mockResolvedValue({ cancelled: 1 })
 
@@ -376,56 +384,43 @@ describe("sendShortlistEmailAction", () => {
 
     expect(mocks.cancelNurtureByEmail).toHaveBeenCalledWith(VALID_INPUT.email, "list_updated")
 
-    // Cancel must be invoked BEFORE the new job is created (list-updated race guard).
-    const cancelOrder = mocks.cancelNurtureByEmail.mock.invocationCallOrder[0]
-    const createOrder = mocks.writeCreate.mock.invocationCallOrder[0]
-    expect(cancelOrder).toBeLessThan(createOrder)
+    // Cancel must run before the new Note is written.
+    const cancelOrder = mocks.cancelNurtureByEmail.mock.invocationCallOrder[0] ?? Infinity
+    const noteOrder = mocks.createShortlistNote.mock.invocationCallOrder[0] ?? -1
+    expect(cancelOrder).toBeLessThan(noteOrder)
   })
 
-  it("still creates the new job if cancel throws (best-effort)", async () => {
+  it("still proceeds with the send if cancel throws (best-effort)", async () => {
     configureHappyPath()
-    mocks.cancelNurtureByEmail.mockRejectedValue(new Error("sanity flaky"))
+    mocks.cancelNurtureByEmail.mockRejectedValue(new Error("twenty flaky"))
 
     const result = await sendShortlistEmailAction(VALID_INPUT)
 
-    expect(result).toEqual({ success: true, delivered: true, jobId: "job-id" })
-    expect(mocks.writeCreate).toHaveBeenCalledTimes(1)
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-1" })
     expect(mocks.resendSend).toHaveBeenCalledTimes(2)
   })
 
-  it("skips cancel on an idempotent replay (no list change, no stale nurture to cancel)", async () => {
+  it("returns crm_unavailable when the Twenty get-or-create throws", async () => {
     configureHappyPath()
-
-    // Idempotency hit: first fetch returns an existing job, action bails early.
-    mocks.clientFetch.mockReset()
-    mocks.clientFetch.mockResolvedValueOnce({ _id: "existing-job" })
+    mocks.getOrCreatePersonForShortlist.mockRejectedValue(new Error("twenty 503"))
 
     const result = await sendShortlistEmailAction(VALID_INPUT)
 
-    expect(result).toEqual({ success: true, delivered: true, jobId: "existing-job" })
-    expect(mocks.cancelNurtureByEmail).not.toHaveBeenCalled()
-    expect(mocks.writeCreate).not.toHaveBeenCalled()
+    expect(result).toEqual({
+      success: false,
+      error: "crm_unavailable",
+      code: "transient",
+    })
     expect(mocks.resendSend).not.toHaveBeenCalled()
   })
 
-  it("idempotency query excludes terminal statuses so cancelled jobs don't block fresh sends", async () => {
-    // Regression guard: without the status filter, a user who cancels a
-    // submission (list_updated / click / unsubscribe) then resubmits the same
-    // shortlist within 24h would be silently short-circuited on the cancelled
-    // doc. The GROQ query must reject cancelled/sent/failed/skipped status.
+  it("still sends emails when the Note write fails (best-effort audit trail)", async () => {
     configureHappyPath()
+    mocks.createShortlistNote.mockRejectedValue(new Error("twenty 500 on note"))
 
-    await sendShortlistEmailAction(VALID_INPUT)
+    const result = await sendShortlistEmailAction(VALID_INPUT)
 
-    const idempotencyQueryCall = mocks.clientFetch.mock.calls.find(
-      ([query]) => typeof query === "string" && query.includes("idempotencyKey"),
-    )
-    expect(idempotencyQueryCall).toBeDefined()
-    const queryStr = idempotencyQueryCall?.[0] as string
-    expect(queryStr).toContain('"cancelled"')
-    expect(queryStr).toContain('"sent"')
-    expect(queryStr).toContain('"failed_email1"')
-    expect(queryStr).toContain('"skipped"')
-    expect(queryStr).toMatch(/!\(status in \[/)
+    expect(result).toEqual({ success: true, delivered: true, personId: "person-1" })
+    expect(mocks.resendSend).toHaveBeenCalledTimes(2)
   })
 })
