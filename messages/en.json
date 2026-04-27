@@ -264,7 +264,8 @@
     "emptyTitle": "Guides coming soon",
     "emptyDescription": "We're writing honest guides to help you plan your trip. Check back soon.",
     "notSureCta": "Not sure where to book?",
-    "hubLinkText": "Read our honest guide to Vietnam tour booking"
+    "hubLinkText": "Read our honest guide to Vietnam tour booking",
+    "onThisPage": "On this page"
   },
   "faq": {
     "pageTitle": "Frequently Asked Questions",
@@ -567,7 +568,7 @@
       "consent": "I agree to receive my saved shortlist and a follow-up email. Unsubscribe anytime.",
       "privacyLink": "Privacy policy",
       "submit": "Send me my shortlist",
-      "sending": "Sending\u2026",
+      "sending": "Sending…",
       "success": "Check your inbox — your shortlist is on the way.",
       "successHint": "It usually arrives within a minute. If you don't see it, peek in Promotions or Spam.",
       "errorGeneric": "Something went wrong. Please try again or reach us at {email}.",

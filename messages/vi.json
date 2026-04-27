@@ -264,7 +264,8 @@
     "emptyTitle": "Hướng dẫn sắp ra mắt",
     "emptyDescription": "Chúng tôi đang soạn các hướng dẫn trung thực. Quay lại sau nhé.",
     "notSureCta": "Chưa biết đặt ở đâu?",
-    "hubLinkText": "Đọc hướng dẫn trung thực về cách đặt tour Việt Nam"
+    "hubLinkText": "Đọc hướng dẫn trung thực về cách đặt tour Việt Nam",
+    "onThisPage": "Trong bài này"
   },
   "faq": {
     "pageTitle": "Câu hỏi thường gặp",
@@ -567,7 +568,7 @@
       "consent": "Tôi đồng ý nhận danh sách đã lưu và một email nhắc tiếp theo. Có thể hủy bất cứ lúc nào.",
       "privacyLink": "Chính sách bảo mật",
       "submit": "Gửi danh sách cho tôi",
-      "sending": "Đang gửi\u2026",
+      "sending": "Đang gửi…",
       "success": "Kiểm tra hộp thư — danh sách của bạn đang trên đường.",
       "successHint": "Email thường đến trong vòng một phút. Nếu chưa thấy, hãy kiểm tra mục Quảng cáo hoặc Thư rác.",
       "errorGeneric": "Có lỗi xảy ra. Vui lòng thử lại hoặc liên hệ {email}.",

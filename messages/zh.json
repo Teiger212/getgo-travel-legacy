@@ -264,7 +264,8 @@
     "emptyTitle": "指南即将推出",
     "emptyDescription": "我们正在撰写诚实的指南。请稍后再来。",
     "notSureCta": "不知道在哪里预订？",
-    "hubLinkText": "阅读我们关于越南旅游预订的诚实指南"
+    "hubLinkText": "阅读我们关于越南旅游预订的诚实指南",
+    "onThisPage": "本页内容"
   },
   "faq": {
     "pageTitle": "常见问题",
@@ -568,7 +569,7 @@
       "consent": "我同意接收我保存的清单和一封跟进邮件。可随时取消订阅。",
       "privacyLink": "隐私政策",
       "submit": "发送我的收藏列表",
-      "sending": "发送中\u2026",
+      "sending": "发送中…",
       "success": "请查看您的收件箱 — 收藏列表正在路上。",
       "successHint": "邮件通常在一分钟内送达。若未看到，请检查促销或垃圾邮件文件夹。",
       "errorGeneric": "出现错误，请重试或联系 {email}。",
