@@ -9,7 +9,6 @@ import faqEntry from "./faq-entry"
 import faqEntryTranslation from "./faq-entry-translation"
 import guide from "./guide"
 import guideTranslation from "./guide-translation"
-import nurtureJob from "./nurtureJob"
 import siteSettings from "./site-settings"
 import teamMember from "./team-member"
 import teamMemberTranslation from "./team-member-translation"
@@ -37,5 +36,4 @@ export const schemaTypes = [
   guideTranslation,
   faqEntry,
   faqEntryTranslation,
-  nurtureJob,
 ]
