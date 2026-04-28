@@ -14,13 +14,8 @@ const MIDNIGHT = "#134E4A"
 const NEUTRAL_DARK = "#1c1c1c"
 const NEUTRAL_MID = "#4b5563"
 
-// Assets inlined at render time so ImageResponse (satori) can draw them.
-// Fonts are vendored in /public/fonts/og/ because the upstream Google Fonts
-// gstatic URLs rotate version segments (v35 → v37, etc.) and 404 without notice,
-// which makes satori parse the 404 HTML as OpenType and crash every OG route.
 const LOGO_PATH = path.join(process.cwd(), "public/images/logo.svg")
-const LORA_BOLD_PATH = path.join(process.cwd(), "public/fonts/og/Lora-Bold.ttf")
-const JAKARTA_MEDIUM_PATH = path.join(process.cwd(), "public/fonts/og/PlusJakartaSans-Medium.ttf")
+const FONTSOURCE_ROOT = path.join(process.cwd(), "node_modules/@fontsource")
 
 function readLogo(): string {
   try {
@@ -30,12 +25,25 @@ function readLogo(): string {
   }
 }
 
+function fontsourceFile(pkg: string, file: string): Buffer {
+  return readFileSync(path.join(FONTSOURCE_ROOT, pkg, "files", file))
+}
+
 function loadFonts() {
-  const loraBold = readFileSync(LORA_BOLD_PATH)
-  const jakartaMedium = readFileSync(JAKARTA_MEDIUM_PATH)
+  const subsets = ["latin", "latin-ext", "vietnamese"] as const
   return [
-    { name: "Lora", data: loraBold, style: "normal" as const, weight: 700 as const },
-    { name: "Jakarta", data: jakartaMedium, style: "normal" as const, weight: 500 as const },
+    ...subsets.map((s) => ({
+      name: "Lora",
+      data: fontsourceFile("lora", `lora-${s}-700-normal.woff2`),
+      style: "normal" as const,
+      weight: 700 as const,
+    })),
+    ...subsets.map((s) => ({
+      name: "Jakarta",
+      data: fontsourceFile("plus-jakarta-sans", `plus-jakarta-sans-${s}-500-normal.woff2`),
+      style: "normal" as const,
+      weight: 500 as const,
+    })),
   ]
 }
 
@@ -44,6 +52,7 @@ interface RenderOgOptions {
   subtitle?: string
   brandName: string
   accentLabel?: string
+  tagline?: string
 }
 
 export async function renderOgImage({
@@ -51,6 +60,7 @@ export async function renderOgImage({
   subtitle,
   brandName,
   accentLabel,
+  tagline,
 }: RenderOgOptions): Promise<ImageResponse> {
   const fonts = loadFonts()
   const logoSvg = readLogo()
@@ -148,7 +158,7 @@ export async function renderOgImage({
           <span
             style={{ width: "40px", height: "2px", backgroundColor: GOLDEN, display: "flex" }}
           />
-          <span>Vietnam · curated by a local team</span>
+          <span>{tagline ?? "Vietnam · curated by a local team"}</span>
         </div>
       </div>
 
