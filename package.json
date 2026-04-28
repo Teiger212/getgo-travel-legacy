@@ -24,6 +24,8 @@
   },
   "dependencies": {
     "@emailcheck/email-validator-js": "^3.4.3",
+    "@fontsource/lora": "^5.2.8",
+    "@fontsource/plus-jakarta-sans": "^5.2.8",
     "@hookform/resolvers": "^5.2.2",
     "@icons-pack/react-simple-icons": "^13.13.0",
     "@portabletext/react": "^6.0.3",

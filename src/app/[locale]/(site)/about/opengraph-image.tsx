@@ -9,11 +9,17 @@ export const alt = "About GetGo Travel"
 export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
+  const [t, tNav, brand] = await Promise.all([
+    getTranslations({ locale, namespace: "metadata" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getBrand(),
+  ])
   return renderOgImage({
     title: t("aboutTitle"),
     subtitle: t("aboutDescription", { brandName: brand.name }),
     brandName: brand.name,
-    accentLabel: "About",
+    tagline: t("ogTagline"),
+    locale,
+    accentLabel: tNav("about"),
   })
 }

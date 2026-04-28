@@ -426,7 +426,8 @@
     "privacyTitle": "개인정보 처리방침 | {brandName}",
     "privacyDescription": "{brandName} 개인정보 처리방침. 연락 또는 웹사이트 이용 시 개인정보 처리 방식을 알아보세요.",
     "termsTitle": "이용약관 | {brandName}",
-    "termsDescription": "{brandName} 이용약관. 웹사이트 이용 및 여행 서비스 예약에 관한 약관을 확인하세요."
+    "termsDescription": "{brandName} 이용약관. 웹사이트 이용 및 여행 서비스 예약에 관한 약관을 확인하세요.",
+    "ogTagline": "베트남 · 현지 팀이 엄선한"
   },
   "explore": {
     "pageTitle": "여행지 선택",

@@ -426,7 +426,8 @@
     "privacyTitle": "隐私政策 | {brandName}",
     "privacyDescription": "{brandName} 隐私政策。了解我们如何在您联系或使用网站时处理您的个人信息。",
     "termsTitle": "服务条款 | {brandName}",
-    "termsDescription": "{brandName} 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。"
+    "termsDescription": "{brandName} 服务条款。阅读使用我们网站和预订旅行服务的条款与条件。",
+    "ogTagline": "越南 · 由本地团队精心策划"
   },
   "explore": {
     "pageTitle": "选择您的目的地",

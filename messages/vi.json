@@ -426,7 +426,8 @@
     "privacyTitle": "Chính sách quyền riêng tư | {brandName}",
     "privacyDescription": "Chính sách quyền riêng tư của {brandName}. Tìm hiểu cách chúng tôi xử lý thông tin cá nhân của bạn khi bạn liên hệ hoặc sử dụng trang web của chúng tôi.",
     "termsTitle": "Điều khoản dịch vụ | {brandName}",
-    "termsDescription": "Điều khoản dịch vụ của {brandName}. Đọc các điều khoản và điều kiện khi sử dụng trang web và đặt dịch vụ du lịch của chúng tôi."
+    "termsDescription": "Điều khoản dịch vụ của {brandName}. Đọc các điều khoản và điều kiện khi sử dụng trang web và đặt dịch vụ du lịch của chúng tôi.",
+    "ogTagline": "Việt Nam · tuyển chọn bởi đội ngũ địa phương"
   },
   "explore": {
     "pageTitle": "Chọn điểm đến của bạn",

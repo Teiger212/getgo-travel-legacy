@@ -426,7 +426,8 @@
     "privacyTitle": "プライバシーポリシー | {brandName}",
     "privacyDescription": "{brandName} のプライバシーポリシー。お問い合わせやウェブサイトご利用時の個人情報の取り扱いについてご確認ください。",
     "termsTitle": "利用規約 | {brandName}",
-    "termsDescription": "{brandName} の利用規約。ウェブサイトの利用および旅行サービスの予約に関する規約をお読みください。"
+    "termsDescription": "{brandName} の利用規約。ウェブサイトの利用および旅行サービスの予約に関する規約をお読みください。",
+    "ogTagline": "ベトナム · 地元チームがキュレーション"
   },
   "explore": {
     "pageTitle": "目的地を選ぶ",

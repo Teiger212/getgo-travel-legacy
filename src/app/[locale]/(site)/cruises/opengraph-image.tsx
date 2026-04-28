@@ -9,11 +9,17 @@ export const alt = "Ha Long Bay Cruises"
 export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
+  const [t, tNav, brand] = await Promise.all([
+    getTranslations({ locale, namespace: "metadata" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getBrand(),
+  ])
   return renderOgImage({
     title: t("cruisesTitle"),
     subtitle: t("cruisesDescription"),
     brandName: brand.name,
-    accentLabel: "Cruises",
+    tagline: t("ogTagline"),
+    locale,
+    accentLabel: tNav("cruises"),
   })
 }
