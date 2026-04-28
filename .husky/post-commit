@@ -1,0 +1,12 @@
+#!/bin/sh
+# Warn when CJK translation files change — OG subset fonts need regeneration
+changed=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E "^messages/(zh|ko|ja)\.json$")
+if [ -n "$changed" ]; then
+  echo ""
+  echo "  CJK translations changed. OG fonts may be stale."
+  echo "  Regenerate and commit:"
+  echo "    python3 scripts/subset-og-fonts.py"
+  echo "    git add public/fonts/og/noto-sans-*.woff2"
+  echo "    git commit -m 'chore(og): regenerate CJK font subsets'"
+  echo ""
+fi
