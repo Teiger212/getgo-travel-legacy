@@ -15,7 +15,7 @@
  *   - System prompt comes from glossary.buildSystemPrompt — verbatim, shared
  *     with AnthropicProvider and OpenAIProvider. Do NOT fork.
  */
-import { GoogleGenAI, Type } from "@google/genai"
+import { GoogleGenAI } from "@google/genai"
 import { z } from "zod"
 import { buildSystemPrompt } from "../glossary"
 import type {
@@ -31,33 +31,6 @@ const MAX_BATCH = 10
 const MAX_CONCURRENCY = 4
 const MAX_RETRIES = 4
 const LARGE_TEXT_THRESHOLD = 5000 // chars in source, switches max_output_tokens to 16384
-
-/**
- * Gemini structured-output schema. Note `fields` uses an empty `properties`
- * map: Gemini's JSON Schema flavor (OpenAPI 3.0.3) requires properties to
- * exist on OBJECT, but the per-item field map is dynamic per doc. We declare
- * an open object and validate the actual shape with zod after the call.
- */
-const RESPONSE_SCHEMA = {
-  type: Type.OBJECT,
-  properties: {
-    items: {
-      type: Type.ARRAY,
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          id: { type: Type.STRING },
-          fields: {
-            type: Type.OBJECT,
-            properties: {},
-          },
-        },
-        required: ["id", "fields"],
-      },
-    },
-  },
-  required: ["items"],
-}
 
 const ResultsSchema = z.object({
   items: z.array(
@@ -145,16 +118,34 @@ async function callBatch(
 ): Promise<TranslationResult[]> {
   const maxOutputTokens = totalSourceChars(batch) > LARGE_TEXT_THRESHOLD ? 16384 : 8192
 
-  const userPayload = JSON.stringify({
-    sourceLocale: opts.sourceLocale,
-    targetLocale: opts.targetLocale,
-    items: batch,
-  })
+  // Localized instructions for Gemini since we don't have tool-use forcing.
+  // The shared system prompt references the Anthropic `submit_translations` tool;
+  // here we override that with an explicit JSON-shape instruction.
+  const userPayload = [
+    'Output JSON exactly in this shape: {"items":[{"id":"<input id verbatim>","fields":{"<fieldName>":<translatedValue>}}, ...]}.',
+    "Each input item id must appear in items exactly once. Do not include prose, markdown, or commentary outside the JSON.",
+    "For string fields output a string. For blockContent fields output an array of {id, text}. For stringArray fields output an array of strings (same length, same order). For keyed-record fields output an array of {_key, value} preserving _key verbatim.",
+    "",
+    JSON.stringify({
+      sourceLocale: opts.sourceLocale,
+      targetLocale: opts.targetLocale,
+      items: batch,
+    }),
+  ].join("\n")
 
   let lastErr: unknown = null
   for (let i = 0; i < MAX_RETRIES; i++) {
     try {
       const start = Date.now()
+      // Note: we intentionally do NOT pass `responseSchema` here.
+      // Gemini's structured-output schema enforces `properties: {}` literally
+      // (the SDK strips `additionalProperties`, see node_modules/@google/genai
+      // index.cjs comment "additionalProperties is not included in JSONSchema,
+      // skipping it"). The translation `fields` map is dynamic per doc-type,
+      // so a strict schema collapses output to empty objects. We rely on
+      // `responseMimeType: application/json` + the prompt instructions in
+      // glossary.buildSystemPrompt + post-hoc zod validation, mirroring the
+      // OpenAI provider's open-shape approach for the inner map.
       const res = await client.models.generateContent({
         model: MODEL,
         contents: userPayload,
@@ -163,7 +154,6 @@ async function callBatch(
           temperature: 0,
           maxOutputTokens,
           responseMimeType: "application/json",
-          responseSchema: RESPONSE_SCHEMA,
         },
       })
       const latencyMs = Date.now() - start

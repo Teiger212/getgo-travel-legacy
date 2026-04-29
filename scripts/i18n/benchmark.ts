@@ -136,14 +136,17 @@ for (const p of selectedProviders) {
 }
 
 // Per-provider key check (only the active providers' keys must be set).
-const requiredKeyByProvider: Record<ProviderName, string> = {
-  anthropic: "ANTHROPIC_API_KEY",
-  google: "GOOGLE_GENAI_API_KEY",
-  openai: "OPENAI_API_KEY",
+const requiredKeysByProvider: Record<ProviderName, string[]> = {
+  anthropic: ["ANTHROPIC_API_KEY"],
+  google: ["GOOGLE_GENAI_API_KEY", "GOOGLE_API_KEY"],
+  openai: ["OPENAI_API_KEY"],
 }
 const missingKeys: string[] = []
 for (const p of selectedProviders) {
-  if (!process.env[requiredKeyByProvider[p]]) missingKeys.push(requiredKeyByProvider[p])
+  const keys = requiredKeysByProvider[p]
+  if (!keys.some((k) => process.env[k])) {
+    missingKeys.push(keys.length === 1 ? keys[0] : `${keys[0]} (or ${keys.slice(1).join(" / ")})`)
+  }
 }
 if (!skipJudge && !process.env.ANTHROPIC_API_KEY && !missingKeys.includes("ANTHROPIC_API_KEY")) {
   missingKeys.push("ANTHROPIC_API_KEY")
