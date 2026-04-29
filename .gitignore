@@ -142,6 +142,13 @@ playwright-report/
 # Script output (audit reports, generated data)
 scripts/output/
 
+# i18n pipeline (generated, never commit)
+/.planning/i18n-exports/
+/.planning/i18n-cache/
+/.planning/i18n-patches/
+/.planning/i18n-benchmarks/
+/scripts/output/i18n-*
+
 # Misc
 __pycache__/
 *.pyc

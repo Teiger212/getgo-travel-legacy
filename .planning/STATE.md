@@ -383,25 +383,27 @@ Next up after phase 27: Phase 25 — Decision Engine Completion
 
 ### Quick Tasks Completed
 
-| # | Description | Date | Commit | Directory |
-|---|-------------|------|--------|-----------|
-| 260322-v6d | Phase 0 follow-up: Biome warnings + typegen fix | 2026-03-22 | fe0e12d, 65de7c5 | [260322-v6d](./quick/260322-v6d-phase-0-follow-up-fix-biome-warnings-ret/) |
-| 260322-whq | Establish Playwright E2E baseline tests (22 tests) | 2026-03-22 | 21ca49a | [260322-whq](./quick/260322-whq-establish-playwright-e2e-baseline-tests-/) |
-| 260322-wvq | Update README for developer onboarding | 2026-03-22 | 595bb26 | [260322-wvq](./quick/260322-wvq-update-readme-for-developer-onboarding-r/) |
-| 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
-| 260324-gej | Fix husky pre-commit hook (chmod +x) | 2026-03-24 | 57003c7 | [260324-gej](./quick/260324-gej-set-up-husky-pre-commit-hooks-with-biome/) |
-| 260324-hc0 | Optimize CI pipeline: parallelize jobs, merge build+e2e | 2026-03-24 | e08bd07 | [260324-hc0](./quick/260324-hc0-optimize-ci-pipeline-parallelize-jobs-me/) |
-| 260328-0jx | Fix audit v2 findings: mechanical cleanups + substantive fixes | 2026-03-28 | 741139f, 6531cad | [260328-0jx](./quick/260328-0jx-fix-audit-v2-findings-mechanical-quick-w/) |
-| 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
-| 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
-| 260328-qut | Merge region/destinations into regions array | 2026-03-28 | bb33086, 0a838a1 | [260328-qut](./quick/260328-qut-merge-region-destinations-into-regions-a/) |
-| 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
-| 260404-soy | Extend content cleanup: tour translations + cruise table/image/br markdown | 2026-04-04 | 113b9b1 | [260404-soy](./quick/260404-soy-extend-content-cleanup-tour-translations/) |
-| 260406-eql | Dynamic brand name based on domain (GetGo Travel / Lantern Route) | 2026-04-06 | 5fe771e | [260406-eql](./quick/260406-eql-dynamic-brand-name-based-on-domain-getgo/) |
-| 260411-w0d | Encrypt .env.local with dotenvx, remove from gitignore | 2026-04-11 | 2bc8b63 | [260411-w0d](./quick/260411-w0d-migrate-plaintext-env-local-secrets-to-d/) |
-| 260412-2jh | Extract ProductDetailHeader + 4 detail page components (tour/cruise/blog) | 2026-04-12 | 93f18e1, ea3dd6b, 4d03fdb, a2460f8 | [260412-2jh](./quick/260412-2jh-extract-productdetailheader-shared-compo/) |
-| 260412-57l | Refactor hero-section to single responsive layout, remove duplicate HeroGuidedSelector | 2026-04-12 | 1d799c3, 336f972 | [260412-57l](./quick/260412-57l-refactor-hero-section-to-single-responsi/) |
-| 260412-5t1 | Move catalogue filtering to server-side, CruiseGrid+TourGrid now server components | 2026-04-12 | 9a6a8cf, 5cd1d70, 4966f1b, 1b3e956, d971b13 | [260412-5t1](./quick/260412-5t1-move-catalogue-filtering-to-server-side-/) |
+| # | Description | Date | Commit | Status | Directory |
+|---|-------------|------|--------|--------|-----------|
+| 260322-v6d | Phase 0 follow-up: Biome warnings + typegen fix | 2026-03-22 | fe0e12d, 65de7c5 |  | [260322-v6d](./quick/260322-v6d-phase-0-follow-up-fix-biome-warnings-ret/) |
+| 260322-whq | Establish Playwright E2E baseline tests (22 tests) | 2026-03-22 | 21ca49a |  | [260322-whq](./quick/260322-whq-establish-playwright-e2e-baseline-tests-/) |
+| 260322-wvq | Update README for developer onboarding | 2026-03-22 | 595bb26 |  | [260322-wvq](./quick/260322-wvq-update-readme-for-developer-onboarding-r/) |
+| 260323-nso | Expand E2E test coverage (22 new tests: filters, gallery, contact, legal) | 2026-03-23 | f2ce76d, ea16402 |  | [260323-nso](./quick/260323-nso-expand-e2e-test-coverage-for-phase-2-3-u/) |
+| 260324-gej | Fix husky pre-commit hook (chmod +x) | 2026-03-24 | 57003c7 |  | [260324-gej](./quick/260324-gej-set-up-husky-pre-commit-hooks-with-biome/) |
+| 260324-hc0 | Optimize CI pipeline: parallelize jobs, merge build+e2e | 2026-03-24 | e08bd07 |  | [260324-hc0](./quick/260324-hc0-optimize-ci-pipeline-parallelize-jobs-me/) |
+| 260328-0jx | Fix audit v2 findings: mechanical cleanups + substantive fixes | 2026-03-28 | 741139f, 6531cad |  | [260328-0jx](./quick/260328-0jx-fix-audit-v2-findings-mechanical-quick-w/) |
+| 260328-1sa | Fix critical audit findings: XSS, sitemap _updatedAt, not-found Link | 2026-03-28 | 964dd60, 86382e8 |  | [260328-1sa](./quick/260328-1sa-fix-critical-audit-findings-xss-sanityfe/) |
+| 260328-23c | SEO structured data: @graph, @id, inLanguage, listing JSON-LD, Article schema | 2026-03-28 | e9b5c52 |  | [260328-23c](./quick/260328-23c-seo-structured-data-batch-json-ld-graph-/) |
+| 260328-qut | Merge region/destinations into regions array | 2026-03-28 | bb33086, 0a838a1 |  | [260328-qut](./quick/260328-qut-merge-region-destinations-into-regions-a/) |
+| 260329-b42 | Migrate 78 cruise-as-tour products: schema + migration script | 2026-03-29 | 10c72a2, 263adfa |  | [260329-b42](./quick/260329-b42-migrate-78-cruise-as-tour-products-delet/) |
+| 260404-soy | Extend content cleanup: tour translations + cruise table/image/br markdown | 2026-04-04 | 113b9b1 |  | [260404-soy](./quick/260404-soy-extend-content-cleanup-tour-translations/) |
+| 260406-eql | Dynamic brand name based on domain (GetGo Travel / Lantern Route) | 2026-04-06 | 5fe771e |  | [260406-eql](./quick/260406-eql-dynamic-brand-name-based-on-domain-getgo/) |
+| 260411-w0d | Encrypt .env.local with dotenvx, remove from gitignore | 2026-04-11 | 2bc8b63 |  | [260411-w0d](./quick/260411-w0d-migrate-plaintext-env-local-secrets-to-d/) |
+| 260412-2jh | Extract ProductDetailHeader + 4 detail page components (tour/cruise/blog) | 2026-04-12 | 93f18e1, ea3dd6b, 4d03fdb, a2460f8 |  | [260412-2jh](./quick/260412-2jh-extract-productdetailheader-shared-compo/) |
+| 260412-57l | Refactor hero-section to single responsive layout, remove duplicate HeroGuidedSelector | 2026-04-12 | 1d799c3, 336f972 |  | [260412-57l](./quick/260412-57l-refactor-hero-section-to-single-responsi/) |
+| 260412-5t1 | Move catalogue filtering to server-side, CruiseGrid+TourGrid now server components | 2026-04-12 | 9a6a8cf, 5cd1d70, 4966f1b, 1b3e956, d971b13 |  | [260412-5t1](./quick/260412-5t1-move-catalogue-filtering-to-server-side-/) |
+| 260429-n1o | Sanity i18n extraction + LLM translation pipeline (3 CLIs, Opus 4.7 default, two-step patch-then-apply) | 2026-04-29 | 405ec7f, e762800, 20dc965, 43a4558 | Needs Review | [260429-n1o](./quick/260429-n1o-build-sanity-i18n-extraction-llm-transla/) |
+| 260429-p28 | Multi-provider translation (Anthropic+Google+OpenAI) + automated benchmark harness (rules + Opus judge) | 2026-04-29 | 78ef7bf, 5d9100b, fc8631e, a82316a, cfe3bc3, 53bd86d, a8a8b30, 85352e6 | Needs Review | [260429-p28](./quick/260429-p28-multi-provider-translation-automated-ben/) |
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 
