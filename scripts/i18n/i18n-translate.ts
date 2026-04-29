@@ -523,7 +523,7 @@ Optional:
   --dataset <id>      "staging" (default) or "production" — used to read existing translations for preview.before
   --max-cost <usd>    Pre-flight cost cap; abort if estimated total would exceed
   --skip-alt          Skip alt text on inline blockContent images (cost-conscious sweeps)
-  --model <id>        Claude model id (default: claude-opus-4-7). Sonnet for cheap refresh: claude-sonnet-4-6
+  --model <id>        Claude model id (default: claude-haiku-4-5). Higher tier for high-stakes content: claude-sonnet-4-6, claude-opus-4-7
   --help              Print this and exit
 
 Env (read from .env.local):

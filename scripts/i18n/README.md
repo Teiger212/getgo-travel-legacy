@@ -160,7 +160,7 @@ scripts/i18n/
 ├── diff-render.ts           # word-level ANSI diff (uses `diff` package)
 ├── providers/
 │   ├── types.ts             # TranslationProvider interface
-│   └── anthropic.ts         # claude-opus-4-7 default (override via I18N_MODEL or --model), forced tool-use, retry/backoff
+│   └── anthropic.ts         # claude-haiku-4-5 default for IC translation (override via I18N_MODEL or --model), forced tool-use, retry/backoff
 ├── i18n-export.ts           # CLI #1
 ├── i18n-translate.ts        # CLI #2
 └── i18n-import.ts           # CLI #3

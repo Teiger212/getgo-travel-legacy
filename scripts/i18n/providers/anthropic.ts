@@ -2,10 +2,16 @@
  * AnthropicProvider — Claude-based translation via forced tool-use.
  *
  * Locked decisions (CONTEXT.md + RESEARCH §3):
- *   - Default model: claude-opus-4-7 — brand voice + ja/ko register matter; hash
- *     manifest means we only pay once per EN edit. Override per-run via
- *     I18N_MODEL env var or `--model <id>` on i18n-translate.ts (e.g. switch to
- *     claude-sonnet-4-6 for cheap refresh sweeps once terminology is locked).
+ *   - Default model: claude-haiku-4-5 — translation is IC work (mechanical
+ *     once the system prompt + glossary are set). Cheap, fast, and the hash
+ *     manifest gates re-translation so quality issues surface in review before
+ *     they ever ship. Override per-run via I18N_MODEL env var or `--model <id>`
+ *     on i18n-translate.ts (e.g. claude-sonnet-4-6 / claude-opus-4-7 for
+ *     high-stakes content where a human will spot-check).
+ *   - **Architectural rule (user directive 2026-04-29):** any future stage that
+ *     does *orchestration*, *research*, or *planning* (e.g. a stage that loads
+ *     context before translation, decides batch composition, or grades output)
+ *     should use Opus. Only the IC translation call uses Haiku.
  *   - Output: forced tool-use (`tool_choice: { type: "tool", ... }`) — model
  *     cannot return prose around the JSON. Validated with zod before returning.
  *   - Determinism: temperature 0 so the hash-based skip is meaningful.
@@ -26,7 +32,7 @@ import type {
   TranslationResult,
 } from "./types"
 
-const DEFAULT_MODEL: Anthropic.Model = "claude-opus-4-7"
+const DEFAULT_MODEL: Anthropic.Model = "claude-haiku-4-5"
 const MODEL: Anthropic.Model = (process.env.I18N_MODEL as Anthropic.Model) || DEFAULT_MODEL
 const TOOL_NAME = "submit_translations"
 const MAX_BATCH = 10
