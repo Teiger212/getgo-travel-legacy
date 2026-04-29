@@ -18,7 +18,20 @@ export interface TranslationResult {
   id: string
   /** Map of fieldName → translated value. Same shape/length as input. */
   fields: Record<string, unknown>
+  /** Provider that produced this result. Optional, populated by benchmark runs. */
+  provider?: ProviderName
+  /** Input tokens consumed for this item's batch. Provider-attributed; benchmarks only. */
+  tokensIn?: number
+  /** Output tokens consumed for this item's batch. Provider-attributed; benchmarks only. */
+  tokensOut?: number
+  /** Wall-clock latency in ms for the batch that produced this item. Benchmarks only. */
+  latencyMs?: number
+  /** USD cost attributed to this item's batch (per-MTok pricing × tokens). Benchmarks only. */
+  cost?: number
 }
+
+/** Discriminator used by benchmark runs to attribute results to a provider. */
+export type ProviderName = "anthropic" | "google" | "openai"
 
 export interface TranslateBatchOpts {
   sourceLocale: string

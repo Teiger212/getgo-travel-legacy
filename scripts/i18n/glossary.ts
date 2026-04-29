@@ -16,6 +16,22 @@ export interface Glossary {
   perLocaleOverrides: Record<string, Record<string, string>>
 }
 
+/**
+ * Structured rules object for the rules-based scorer (`scoring/rules.ts`).
+ * Derived from the same `glossary` constant used by `buildSystemPrompt` so a
+ * term added once propagates to BOTH the LLM prompt AND the post-translation
+ * compliance check. Do NOT duplicate the source-of-truth — extend `glossary`
+ * below and the `glossaryRules` getter below picks it up automatically.
+ */
+export interface GlossaryRules {
+  /** Forbidden source forms — must NOT appear in any translated output. */
+  forbiddenTerms: string[]
+  /** Required forms — must be preserved verbatim unless a per-locale override applies. */
+  requiredProperNouns: string[]
+  /** Per-locale forced renderings (overrides the verbatim rule). */
+  perLocaleOverrides: Record<string, Record<string, string>>
+}
+
 export const glossary: Glossary = {
   // Terms that must NEVER appear in translated copy. The system prompt
   // instructs the model to flag and avoid these in target locales as well.
@@ -116,4 +132,15 @@ export function buildSystemPrompt(g: Glossary, targetLocale: string): string {
   ]
     .filter(Boolean)
     .join("\n")
+}
+
+/**
+ * Single source of truth for the rule-based scorer. Derived directly from
+ * `glossary` above — do NOT fork. Adding a term to `glossary.neverUse` /
+ * `glossary.alwaysUse` automatically propagates here at module load.
+ */
+export const glossaryRules: GlossaryRules = {
+  forbiddenTerms: glossary.neverUse,
+  requiredProperNouns: glossary.alwaysUse,
+  perLocaleOverrides: glossary.perLocaleOverrides,
 }
