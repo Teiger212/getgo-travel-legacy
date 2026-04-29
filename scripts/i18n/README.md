@@ -6,7 +6,7 @@ prompting, and apply reviewable patches back to Sanity. Built for the
 Phase 29 audit re-application use case (re-translate vi/zh/ko/ja against
 audit-grade EN content) but generic enough for any future translation sweep.
 
-**Status:** v1 — Claude-only provider, local script (no CI/Studio integration).
+**Status:** v1.1 — three providers (Anthropic, Google, OpenAI) + automated benchmark harness. Local script only (no CI/Studio integration).
 
 ## Pipeline
 
@@ -36,7 +36,13 @@ Read from `.env.local` via `dotenv` (matches `scripts/audit-content-quality.ts`)
 | -------------------------------- | ------------------------------------ |
 | `NEXT_PUBLIC_SANITY_PROJECT_ID`  | export, translate, import            |
 | `SANITY_API_TOKEN`               | export (read), import (write)        |
-| `ANTHROPIC_API_KEY`              | translate (auto-read by SDK)         |
+| `ANTHROPIC_API_KEY`              | translate (anthropic provider) + benchmark judge |
+| `GOOGLE_GENAI_API_KEY`           | translate / benchmark (google provider) |
+| `OPENAI_API_KEY`                 | translate / benchmark (openai provider) |
+| `I18N_MODEL`                     | optional Anthropic model override    |
+| `I18N_GOOGLE_MODEL`              | optional Gemini override (default `gemini-2.5-flash`) |
+| `I18N_OPENAI_MODEL`              | optional GPT override (default `gpt-4o-mini`) |
+| `I18N_JUDGE_MODEL`               | optional judge override (default `claude-opus-4-7`) |
 
 For production-dataset writes use dotenvx instead of dotenv:
 
@@ -68,14 +74,16 @@ never touches the Sanity write API.
 Read an export, translate via the configured provider, write a patch JSON. Never
 touches Sanity write API. Reads existing target-locale docs to populate before/after preview.
 
-| Flag                  | Default    | Notes                                                         |
-| --------------------- | ---------- | ------------------------------------------------------------- |
-| `--export <path>`     | (required) | Path to the JSON written by `i18n-export.ts`                  |
-| `--target <locale>`   | (required) | One of: `vi`, `zh`, `ko`, `ja`                                |
-| `--dataset <id>`      | `staging`  | Used to read existing translations (preview.before)           |
-| `--max-cost <usd>`    | —          | Pre-flight token count; abort if running total would exceed   |
-| `--skip-alt`          | false      | Skip alt text on inline blockContent images (cost-conscious)  |
-| `--help`              | —          | Print usage and exit                                          |
+| Flag                  | Default     | Notes                                                                       |
+| --------------------- | ----------- | --------------------------------------------------------------------------- |
+| `--export <path>`     | (required)  | Path to the JSON written by `i18n-export.ts`                                |
+| `--target <locale>`   | (required)  | One of: `vi`, `zh`, `ko`, `ja`                                              |
+| `--provider <name>`   | `anthropic` | `anthropic` \| `google` \| `openai`. Picks the LLM that performs IC translation. |
+| `--dataset <id>`      | `staging`   | Used to read existing translations (preview.before)                         |
+| `--max-cost <usd>`    | —           | Pre-flight token count; abort if running total would exceed                 |
+| `--skip-alt`          | false       | Skip alt text on inline blockContent images (cost-conscious)                |
+| `--model <id>`        | —           | Anthropic-only override; for Google/OpenAI use the env vars above           |
+| `--help`              | —           | Print usage and exit                                                        |
 
 ### `i18n-import.ts`
 
@@ -135,6 +143,67 @@ pnpm exec dotenvx run -f .env.production -- \
   flags it (does NOT auto-skip — surfaces it in the report so you can decide).
 - **Per-doc transaction:** one bad doc never poisons the rest of the batch.
 
+## Multi-provider + benchmark
+
+Three providers ship in the box. The IC translation uses cheap models per
+the architecture rule (Opus for orchestrate / research / plan, Haiku tier
+for IC translation):
+
+| Provider    | Default IC model    | Override env         | Notes                                        |
+| ----------- | ------------------- | -------------------- | -------------------------------------------- |
+| `anthropic` | `claude-haiku-4-5`  | `I18N_MODEL`         | Forced tool-use, retry+halve on malformed batches |
+| `google`    | `gemini-2.5-flash`  | `I18N_GOOGLE_MODEL`  | Native structured output via `responseSchema` |
+| `openai`    | `gpt-4o-mini`       | `I18N_OPENAI_MODEL`  | Structured Outputs strict mode (`json_schema`) |
+
+All three share the same `buildSystemPrompt()` from `glossary.ts` — adding
+a forbidden term once propagates to every provider's prompt AND the
+post-translation rules check.
+
+### Running the benchmark
+
+```bash
+# All providers, all four target locales
+for locale in vi zh ko ja; do
+  pnpm exec tsx scripts/i18n/benchmark.ts \
+    --export .planning/i18n-exports/<run-id>.json \
+    --target $locale
+done
+
+# Subset
+pnpm exec tsx scripts/i18n/benchmark.ts \
+  --export <path> --target vi --providers anthropic,google
+
+# Free rules-only scoring (no Opus judge call)
+pnpm exec tsx scripts/i18n/benchmark.ts \
+  --export <path> --target zh --skip-judge
+
+# Smoke-test factory dispatch (no API calls, no keys required)
+pnpm exec tsx scripts/i18n/benchmark.ts --dry-run
+```
+
+Reports land at `.planning/i18n-benchmarks/<run-id>.md` (gitignored).
+
+### Score interpretation
+
+Composite score 0–100 per (provider × locale):
+
+- **Rules engine (0–70, free, deterministic)**
+  - Glossary compliance (0–40): forbidden-term zero-tolerance penalty (-5 each), required proper-noun preservation rate.
+  - Schema compliance (0–15): every input id present once, every input field present.
+  - Length-ratio sanity (0–10): target chars within 0.5×–2.5× of source.
+  - Empty-output detection (0–5): non-blank source must yield non-blank target.
+- **LLM judge (0–30, Opus 4.7, ~$0.10–0.30 per benchmark run)**
+  - Fluency, register, glossary adherence, naturalness — each 1–5.
+  - Aggregated to 0–30 (avg of 4 axes ÷ 5 × 30).
+
+Pricing constants live at the top of `benchmark.ts` (`PROVIDER_PRICING`) —
+update once when rates shift. Cost reports per provider in the summary table.
+
+The user does **not** read vi/zh/ko/ja; the **summary table + ranked
+recommendation** is the action surface. **Sample outputs** (first 2 items
+raw) are included so a native speaker can spot-check the winner before
+committing to a translation sweep.
+
 ## Known limitations (v1)
 
 - **Marks-split spans (Pitfall #5):** Portable Text spans split by inline
@@ -153,15 +222,21 @@ pnpm exec dotenvx run -f .env.production -- \
 ```
 scripts/i18n/
 ├── README.md                # this file
-├── glossary.ts              # neverUse / alwaysUse / perLocaleOverrides + buildSystemPrompt
+├── glossary.ts              # neverUse / alwaysUse / perLocaleOverrides + buildSystemPrompt + glossaryRules (rules-engine source)
 ├── schema-walk.ts           # getTranslatableFields(typeName) — auto-detect from defineType
 ├── portable-text.ts         # extractStrings + applyStrings span walker
 ├── hash.ts                  # sha256 + manifest read/write
 ├── diff-render.ts           # word-level ANSI diff (uses `diff` package)
 ├── providers/
-│   ├── types.ts             # TranslationProvider interface
-│   └── anthropic.ts         # claude-haiku-4-5 default for IC translation (override via I18N_MODEL or --model), forced tool-use, retry/backoff
+│   ├── types.ts             # TranslationProvider interface + ProviderName + metric fields
+│   ├── anthropic.ts         # claude-haiku-4-5 IC default, forced tool-use, retry/backoff
+│   ├── google.ts            # gemini-2.5-flash IC default, responseSchema structured JSON
+│   └── openai.ts            # gpt-4o-mini IC default, json_schema strict mode
+├── scoring/
+│   ├── rules.ts             # 0-70 deterministic rules score (glossary + schema + length + empty)
+│   └── judge.ts             # 0-30 LLM judge (Opus 4.7), forced tool-use, 4 axes
 ├── i18n-export.ts           # CLI #1
-├── i18n-translate.ts        # CLI #2
-└── i18n-import.ts           # CLI #3
+├── i18n-translate.ts        # CLI #2 (now with --provider flag)
+├── i18n-import.ts           # CLI #3
+└── benchmark.ts             # CLI #4 — multi-provider eval + ranked markdown report
 ```
