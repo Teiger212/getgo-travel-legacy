@@ -146,6 +146,7 @@ scripts/output/
 /.planning/i18n-exports/
 /.planning/i18n-cache/
 /.planning/i18n-patches/
+/.planning/i18n-benchmarks/
 /scripts/output/i18n-*
 
 # Misc
