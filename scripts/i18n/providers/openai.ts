@@ -150,11 +150,20 @@ async function callBatch(
 ): Promise<TranslationResult[]> {
   const maxCompletionTokens = totalSourceChars(batch) > LARGE_TEXT_THRESHOLD ? 16384 : 8192
 
-  const userPayload = JSON.stringify({
-    sourceLocale: opts.sourceLocale,
-    targetLocale: opts.targetLocale,
-    items: batch,
-  })
+  // Explicit shape instructions to keep stringArray + blockContent fields from
+  // being dropped under non-strict json_schema. Mirrors the Google provider's
+  // approach since neither provider has a strict-enforced dynamic-map schema.
+  const userPayload = [
+    'Output JSON exactly in this shape: {"items":[{"id":"<input id verbatim>","fields":{"<fieldName>":<translatedValue>}}, ...]}.',
+    "Each input item id must appear in items exactly once. Translate every field present in the input — do not drop fields.",
+    "For string fields output a string. For blockContent fields output an array of {id, text}. For stringArray fields output an array of strings (same length, same order). For keyed-record fields output an array of {_key, value} preserving _key verbatim.",
+    "",
+    JSON.stringify({
+      sourceLocale: opts.sourceLocale,
+      targetLocale: opts.targetLocale,
+      items: batch,
+    }),
+  ].join("\n")
 
   let lastErr: unknown = null
   for (let i = 0; i < MAX_RETRIES; i++) {
