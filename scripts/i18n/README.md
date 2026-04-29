@@ -92,7 +92,7 @@ touches Sanity write API. Reads existing target-locale docs to populate before/a
 | --------------------- | ----------- | --------------------------------------------------------------------------- |
 | `--export <path>`     | (required)  | Path to the JSON written by `i18n-export.ts`                                |
 | `--target <locale>`   | (required)  | One of: `vi`, `zh`, `ko`, `ja`                                              |
-| `--provider <name>`   | `anthropic` | `anthropic` \| `google` \| `openai`. Picks the LLM that performs IC translation. |
+| `--provider <name>`   | `google`    | `google` (default, gemini-2.5-flash) \| `anthropic` \| `openai`. Picks the LLM that performs IC translation. Default chosen after live benchmark on 2026-04-29 — Google won vi/zh/ja on quality, ko was inconclusive (needs native review). |
 | `--dataset <id>`      | `staging`   | Used to read existing translations (preview.before)                         |
 | `--max-cost <usd>`    | —           | Pre-flight token count; abort if running total would exceed                 |
 | `--skip-alt`          | false       | Skip alt text on inline blockContent images (cost-conscious)                |

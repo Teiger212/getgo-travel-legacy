@@ -56,7 +56,7 @@ const dataset = argv("--dataset", "staging") ?? "staging"
 const maxCostRaw = argv("--max-cost")
 const skipAlt = args.includes("--skip-alt")
 const modelOverride = argv("--model")
-const providerArg = argv("--provider", "anthropic") ?? "anthropic"
+const providerArg = argv("--provider", "google") ?? "google"
 if (modelOverride) process.env.I18N_MODEL = modelOverride
 
 if (!["anthropic", "google", "openai"].includes(providerArg)) {
@@ -558,7 +558,7 @@ Required:
   --target <locale>   One of: vi, zh, ko, ja
 
 Optional:
-  --provider <name>   anthropic (default) | google | openai. Picks the LLM that performs IC translation.
+  --provider <name>   google (default, gemini-2.5-flash) | anthropic | openai. Picks the LLM that performs IC translation.
   --dataset <id>      "staging" (default) or "production" — used to read existing translations for preview.before
   --max-cost <usd>    Pre-flight cost cap; abort if estimated total would exceed
   --skip-alt          Skip alt text on inline blockContent images (cost-conscious sweeps)
