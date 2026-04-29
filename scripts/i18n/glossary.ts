@@ -108,6 +108,7 @@ export function buildSystemPrompt(g: Glossary, targetLocale: string): string {
     "  - Preserve any inline placeholder tokens like {name}, %s, or <em>…</em> — wrap the same content in the same delimiters in the target language.",
     "  - For Portable Text spans, translate each span's text exactly. Keep the same number of spans, the same order, the same id mapping.",
     "  - For string arrays (e.g. highlights), output the same number of elements in the same order.",
+    "  - For keyed-record fields (e.g. itinerary day titles, cabin names), input is shaped [{_key, value}]. Output the same array with each `_key` copied verbatim and only `value` translated to the target locale.",
     "",
     `TARGET LOCALE: ${targetLocale}`,
     "",

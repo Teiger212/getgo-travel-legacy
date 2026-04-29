@@ -46,7 +46,7 @@ const TRANSLATE_TOOL: Anthropic.Tool = {
             fields: {
               type: "object",
               description:
-                "Map of fieldName → translated value. String fields → string. blockContent fields → array of {id, text}. stringArray fields → array of strings (same length, same order).",
+                "Map of fieldName → translated value. String fields → string. blockContent fields → array of {id, text} (translate `text`, preserve `id`). stringArray fields → array of strings (same length, same order). Keyed-record fields (e.g. `itinerary[].title`) → array of {_key, value} where each `_key` is preserved verbatim and only `value` is translated to the target locale.",
               additionalProperties: true,
             },
           },
