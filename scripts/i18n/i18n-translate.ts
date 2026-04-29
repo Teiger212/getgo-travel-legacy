@@ -86,16 +86,18 @@ if (!projectId) {
   console.error("[translate] missing NEXT_PUBLIC_SANITY_PROJECT_ID in env")
   process.exit(1)
 }
-const requiredKeyByProvider: Record<ProviderName, string> = {
-  anthropic: "ANTHROPIC_API_KEY",
-  google: "GOOGLE_GENAI_API_KEY",
-  openai: "OPENAI_API_KEY",
+const requiredKeysByProvider: Record<ProviderName, string[]> = {
+  anthropic: ["ANTHROPIC_API_KEY"],
+  google: ["GOOGLE_GENAI_API_KEY", "GOOGLE_API_KEY"],
+  openai: ["OPENAI_API_KEY"],
 }
-const requiredKey = requiredKeyByProvider[providerName]
-if (!process.env[requiredKey]) {
-  console.error(
-    `[translate] missing ${requiredKey} in env (required for --provider ${providerName})`,
-  )
+const requiredKeys = requiredKeysByProvider[providerName]
+if (!requiredKeys.some((key) => process.env[key])) {
+  const label =
+    requiredKeys.length === 1
+      ? requiredKeys[0]
+      : `${requiredKeys[0]} (or ${requiredKeys.slice(1).join(" / ")})`
+  console.error(`[translate] missing ${label} in env (required for --provider ${providerName})`)
   process.exit(1)
 }
 
@@ -567,7 +569,7 @@ Env (read from .env.local):
   NEXT_PUBLIC_SANITY_PROJECT_ID  required
   SANITY_API_TOKEN               required
   ANTHROPIC_API_KEY              required when --provider anthropic
-  GOOGLE_GENAI_API_KEY           required when --provider google
+  GOOGLE_GENAI_API_KEY           required when --provider google (also accepts GOOGLE_API_KEY)
   OPENAI_API_KEY                 required when --provider openai
   I18N_MODEL                     optional Anthropic model override
   I18N_GOOGLE_MODEL              optional Google model override (default gemini-2.5-flash)

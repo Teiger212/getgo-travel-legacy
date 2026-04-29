@@ -225,7 +225,7 @@ export class GoogleProvider implements TranslationProvider {
   private cachedClient?: GoogleGenAI
 
   constructor(client?: GoogleGenAI) {
-    // Lazy: don't validate GOOGLE_GENAI_API_KEY at construction time so the
+    // Lazy: don't validate the API key at construction time so the
     // benchmark dry-run can instantiate the provider without keys present.
     this.clientOverride = client
   }
@@ -233,9 +233,9 @@ export class GoogleProvider implements TranslationProvider {
   private get client(): GoogleGenAI {
     if (this.clientOverride) return this.clientOverride
     if (this.cachedClient) return this.cachedClient
-    const apiKey = process.env.GOOGLE_GENAI_API_KEY
+    const apiKey = process.env.GOOGLE_GENAI_API_KEY ?? process.env.GOOGLE_API_KEY
     if (!apiKey) {
-      throw new Error("GoogleProvider: missing GOOGLE_GENAI_API_KEY in env")
+      throw new Error("GoogleProvider: missing GOOGLE_GENAI_API_KEY (or GOOGLE_API_KEY) in env")
     }
     this.cachedClient = new GoogleGenAI({ apiKey })
     return this.cachedClient

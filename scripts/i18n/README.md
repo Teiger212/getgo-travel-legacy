@@ -37,14 +37,28 @@ Read from `.env.local` via `dotenv` (matches `scripts/audit-content-quality.ts`)
 | `NEXT_PUBLIC_SANITY_PROJECT_ID`  | export, translate, import            |
 | `SANITY_API_TOKEN`               | export (read), import (write)        |
 | `ANTHROPIC_API_KEY`              | translate (anthropic provider) + benchmark judge |
-| `GOOGLE_GENAI_API_KEY`           | translate / benchmark (google provider) |
+| `GOOGLE_GENAI_API_KEY` (or `GOOGLE_API_KEY`) | translate / benchmark (google provider) — `GOOGLE_API_KEY` is the project-wide name; both are accepted |
 | `OPENAI_API_KEY`                 | translate / benchmark (openai provider) |
 | `I18N_MODEL`                     | optional Anthropic model override    |
 | `I18N_GOOGLE_MODEL`              | optional Gemini override (default `gemini-2.5-flash`) |
 | `I18N_OPENAI_MODEL`              | optional GPT override (default `gpt-4o-mini`) |
 | `I18N_JUDGE_MODEL`               | optional judge override (default `claude-opus-4-7`) |
 
-For production-dataset writes use dotenvx instead of dotenv:
+### Running with dotenvx (recommended)
+
+`ANTHROPIC_API_KEY` lives only in `.env.production` (encrypted via dotenvx). To run the benchmark or translate against any dataset, invoke through `dotenvx run` so all three provider keys + the Sanity token are available in one shot:
+
+```bash
+pnpm exec dotenvx run -f .env.production -- \
+  pnpm exec tsx scripts/i18n/benchmark.ts --export <path> --target vi
+
+pnpm exec dotenvx run -f .env.production -- \
+  pnpm exec tsx scripts/i18n/i18n-translate.ts --export <path> --target vi --provider google
+```
+
+Plain `pnpm exec tsx scripts/i18n/...` only loads `.env.local` and won't see `ANTHROPIC_API_KEY` unless you've copied it into that file. The Anthropic provider AND the benchmark judge both need it — so dotenvx is the path of least friction.
+
+For production-dataset writes (Sanity), the same dotenvx pattern doubles as the production-credentials path:
 
 ```bash
 pnpm exec dotenvx run -f .env.production -- \
