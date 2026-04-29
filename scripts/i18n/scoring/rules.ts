@@ -48,8 +48,29 @@ const SCHEMA_MAX_PTS = 15
 const LENGTH_MAX_PTS = 10
 const EMPTY_MAX_PTS = 5
 
-const LENGTH_MIN_RATIO = 0.5
-const LENGTH_MAX_RATIO = 2.5
+/**
+ * Per-locale length-ratio bands. CJK languages pack more meaning per character,
+ * so a faithful translation is naturally much shorter than the source. Without
+ * locale-aware thresholds the length check fires false positives for zh/ja,
+ * dragging composite scores down on quality output.
+ *
+ * Rough target/source character ratios for travel-marketing copy en→target:
+ *   - vi: ~0.9–1.3× (Vietnamese roughly source-length)
+ *   - zh: ~0.3–0.6× (Chinese characters are dense)
+ *   - ja: ~0.3–0.8× (Japanese mixes dense kanji with phonetic kana)
+ *   - ko: ~0.5–1.2× (Korean is moderately compact)
+ *
+ * The bands below are wider than the typical range to avoid false alarms on
+ * legitimate stylistic variation; they only flag clearly anomalous output
+ * (truncation, doubled phrasing, machine-translation glitches).
+ */
+const LENGTH_RATIO_BAND: Record<string, { min: number; max: number }> = {
+  vi: { min: 0.5, max: 2.5 },
+  zh: { min: 0.2, max: 1.5 },
+  ja: { min: 0.25, max: 1.8 },
+  ko: { min: 0.35, max: 2.0 },
+}
+const LENGTH_RATIO_DEFAULT = { min: 0.5, max: 2.5 }
 
 /** Concatenate all string-ish leaves of a fields map for term scanning. */
 function flattenStrings(fields: Record<string, unknown>): string {
@@ -206,6 +227,9 @@ export function scoreRules(
   const glossary = forbiddenScore + requiredScore
 
   // --- Length-ratio sanity (0–10) ---
+  // Per-locale band — CJK languages need tighter bands because target text is
+  // naturally shorter than source. See LENGTH_RATIO_BAND for full reasoning.
+  const band = LENGTH_RATIO_BAND[targetLocale] ?? LENGTH_RATIO_DEFAULT
   let lengthChecked = 0
   let lengthOk = 0
   for (const src of items) {
@@ -216,13 +240,13 @@ export function scoreRules(
     if (srcChars === 0) continue
     lengthChecked++
     const ratio = dstChars / srcChars
-    if (ratio >= LENGTH_MIN_RATIO && ratio <= LENGTH_MAX_RATIO) {
+    if (ratio >= band.min && ratio <= band.max) {
       lengthOk++
     } else {
       violations.push({
         itemId: src.id,
         type: "length-out-of-range",
-        detail: `target length ratio ${ratio.toFixed(2)}× outside [${LENGTH_MIN_RATIO}, ${LENGTH_MAX_RATIO}]`,
+        detail: `target length ratio ${ratio.toFixed(2)}× outside [${band.min}, ${band.max}] for locale ${targetLocale}`,
       })
     }
   }
