@@ -25,7 +25,14 @@ import { glossary } from "./glossary"
 import { type DocManifest, readManifest, writeManifest } from "./hash"
 import { applyStrings, extractStrings } from "./portable-text"
 import { AnthropicProvider } from "./providers/anthropic"
-import type { TranslationItem, TranslationProvider, TranslationResult } from "./providers/types"
+import { GoogleProvider } from "./providers/google"
+import { OpenAIProvider } from "./providers/openai"
+import type {
+  ProviderName,
+  TranslationItem,
+  TranslationProvider,
+  TranslationResult,
+} from "./providers/types"
 import { getParentRefFieldName, type TranslatableField } from "./schema-walk"
 
 dotenv.config({ path: ".env.local" })
@@ -49,7 +56,16 @@ const dataset = argv("--dataset", "staging") ?? "staging"
 const maxCostRaw = argv("--max-cost")
 const skipAlt = args.includes("--skip-alt")
 const modelOverride = argv("--model")
+const providerArg = argv("--provider", "anthropic") ?? "anthropic"
 if (modelOverride) process.env.I18N_MODEL = modelOverride
+
+if (!["anthropic", "google", "openai"].includes(providerArg)) {
+  console.error(
+    `[translate] unsupported --provider "${providerArg}". Valid: anthropic, google, openai`,
+  )
+  process.exit(1)
+}
+const providerName: ProviderName = providerArg as ProviderName
 
 if (!exportPath) {
   console.error("[translate] missing --export <path>. Run with --help for usage.")
@@ -70,8 +86,16 @@ if (!projectId) {
   console.error("[translate] missing NEXT_PUBLIC_SANITY_PROJECT_ID in env")
   process.exit(1)
 }
-if (!process.env.ANTHROPIC_API_KEY) {
-  console.error("[translate] missing ANTHROPIC_API_KEY in env")
+const requiredKeyByProvider: Record<ProviderName, string> = {
+  anthropic: "ANTHROPIC_API_KEY",
+  google: "GOOGLE_GENAI_API_KEY",
+  openai: "OPENAI_API_KEY",
+}
+const requiredKey = requiredKeyByProvider[providerName]
+if (!process.env[requiredKey]) {
+  console.error(
+    `[translate] missing ${requiredKey} in env (required for --provider ${providerName})`,
+  )
   process.exit(1)
 }
 
@@ -186,7 +210,8 @@ async function main() {
   // 4. Build per-doc translation items
   const overrides = readOverrides(exportFile.docType, target as string)
 
-  const provider: TranslationProvider = new AnthropicProvider()
+  const provider: TranslationProvider = createProvider(providerName)
+  console.log(`[translate] provider: ${providerName}`)
   const items: TranslationItem[] = []
   const docMeta = new Map<
     string,
@@ -510,27 +535,43 @@ async function probeIdConvention(
   return allMatch ? "deterministic" : "query-first"
 }
 
+function createProvider(name: ProviderName): TranslationProvider {
+  switch (name) {
+    case "anthropic":
+      return new AnthropicProvider()
+    case "google":
+      return new GoogleProvider()
+    case "openai":
+      return new OpenAIProvider()
+  }
+}
+
 function printUsage(): void {
   console.log(`Usage: pnpm exec tsx scripts/i18n/i18n-translate.ts --export <path> --target <locale> [options]
 
-Translate an export through Claude and write a reviewable patch JSON. Never writes to Sanity.
+Translate an export through an LLM provider and write a reviewable patch JSON. Never writes to Sanity.
 
 Required:
   --export <path>     Path to an export JSON written by i18n-export.ts
   --target <locale>   One of: vi, zh, ko, ja
 
 Optional:
+  --provider <name>   anthropic (default) | google | openai. Picks the LLM that performs IC translation.
   --dataset <id>      "staging" (default) or "production" — used to read existing translations for preview.before
   --max-cost <usd>    Pre-flight cost cap; abort if estimated total would exceed
   --skip-alt          Skip alt text on inline blockContent images (cost-conscious sweeps)
-  --model <id>        Claude model id (default: claude-haiku-4-5). Higher tier for high-stakes content: claude-sonnet-4-6, claude-opus-4-7
+  --model <id>        Anthropic-only override (default: claude-haiku-4-5). For Google/OpenAI use the env var below.
   --help              Print this and exit
 
 Env (read from .env.local):
   NEXT_PUBLIC_SANITY_PROJECT_ID  required
   SANITY_API_TOKEN               required
-  ANTHROPIC_API_KEY              required
-  I18N_MODEL                     optional; same effect as --model
+  ANTHROPIC_API_KEY              required when --provider anthropic
+  GOOGLE_GENAI_API_KEY           required when --provider google
+  OPENAI_API_KEY                 required when --provider openai
+  I18N_MODEL                     optional Anthropic model override
+  I18N_GOOGLE_MODEL              optional Google model override (default gemini-2.5-flash)
+  I18N_OPENAI_MODEL              optional OpenAI model override (default gpt-4o-mini)
 `)
 }
 
