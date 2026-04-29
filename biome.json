@@ -15,7 +15,8 @@
       "!**/.sanity",
       "!**/node_modules",
       "!**/next-env.d.ts",
-      "!scripts"
+      "!scripts/!(i18n)",
+      "!scripts/!(i18n)"
     ]
   },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
