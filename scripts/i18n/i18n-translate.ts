@@ -48,6 +48,8 @@ const target = argv("--target")
 const dataset = argv("--dataset", "staging") ?? "staging"
 const maxCostRaw = argv("--max-cost")
 const skipAlt = args.includes("--skip-alt")
+const modelOverride = argv("--model")
+if (modelOverride) process.env.I18N_MODEL = modelOverride
 
 if (!exportPath) {
   console.error("[translate] missing --export <path>. Run with --help for usage.")
@@ -521,12 +523,14 @@ Optional:
   --dataset <id>      "staging" (default) or "production" — used to read existing translations for preview.before
   --max-cost <usd>    Pre-flight cost cap; abort if estimated total would exceed
   --skip-alt          Skip alt text on inline blockContent images (cost-conscious sweeps)
+  --model <id>        Claude model id (default: claude-opus-4-7). Sonnet for cheap refresh: claude-sonnet-4-6
   --help              Print this and exit
 
 Env (read from .env.local):
   NEXT_PUBLIC_SANITY_PROJECT_ID  required
   SANITY_API_TOKEN               required
   ANTHROPIC_API_KEY              required
+  I18N_MODEL                     optional; same effect as --model
 `)
 }
 

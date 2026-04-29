@@ -43,6 +43,7 @@ const dataset = argv("--dataset", "staging") ?? "staging"
 const apply = args.includes("--apply")
 const createMissing = args.includes("--create-missing")
 const docFilter = argv("--doc")
+const yes = args.includes("--yes")
 
 if (!patchPath) {
   console.error("[import] missing --patch <path>. Run with --help for usage.")
@@ -57,6 +58,12 @@ if (!projectId) {
 }
 if (apply && !apiToken) {
   console.error("[import] --apply requires SANITY_API_TOKEN with write access")
+  process.exit(1)
+}
+if (apply && dataset === "production" && !yes) {
+  console.error(
+    "[import] refusing to write to production without --yes. Re-run with --apply --dataset production --yes once you've reviewed the patch.",
+  )
   process.exit(1)
 }
 
@@ -299,6 +306,7 @@ Required:
 Optional:
   --dataset <id>        "staging" (default) or "production" — explicit for prod writes
   --apply               Commit transactions to Sanity (default: dry-run with diff render)
+  --yes                 Required to commit when --dataset production (safety guard)
   --create-missing      Allow creating new translation docs when patch action="create"
   --doc <id>            Filter to one doc id
   --help                Print this and exit

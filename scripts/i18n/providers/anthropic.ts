@@ -2,7 +2,10 @@
  * AnthropicProvider — Claude-based translation via forced tool-use.
  *
  * Locked decisions (CONTEXT.md + RESEARCH §3):
- *   - Model: claude-sonnet-4-6 (cheapest sonnet that does travel copy well).
+ *   - Default model: claude-opus-4-7 — brand voice + ja/ko register matter; hash
+ *     manifest means we only pay once per EN edit. Override per-run via
+ *     I18N_MODEL env var or `--model <id>` on i18n-translate.ts (e.g. switch to
+ *     claude-sonnet-4-6 for cheap refresh sweeps once terminology is locked).
  *   - Output: forced tool-use (`tool_choice: { type: "tool", ... }`) — model
  *     cannot return prose around the JSON. Validated with zod before returning.
  *   - Determinism: temperature 0 so the hash-based skip is meaningful.
@@ -23,7 +26,8 @@ import type {
   TranslationResult,
 } from "./types"
 
-const MODEL = "claude-sonnet-4-6"
+const DEFAULT_MODEL: Anthropic.Model = "claude-opus-4-7"
+const MODEL: Anthropic.Model = (process.env.I18N_MODEL as Anthropic.Model) || DEFAULT_MODEL
 const TOOL_NAME = "submit_translations"
 const MAX_BATCH = 10
 const MAX_CONCURRENCY = 4
