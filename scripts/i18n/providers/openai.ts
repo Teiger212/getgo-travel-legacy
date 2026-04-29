@@ -6,11 +6,11 @@
  *     hash manifest gates re-translation). Override via I18N_OPENAI_MODEL or
  *     `--model <id>` (e.g. gpt-4o for high-stakes content).
  *   - Forced structured output via `response_format: { type: "json_schema",
- *     json_schema: { strict: true, ... } }`. Strict mode requires
- *     additionalProperties=false at every level + every property in
- *     `required[]`. The translation `fields` map is dynamic per item, so
- *     that nested object opts out of strict (additionalProperties: true,
- *     no required[]) and we re-validate the actual payload with zod.
+ *     json_schema: { strict: false, ... } }`. We do NOT use strict mode —
+ *     OpenAI's strict mode requires additionalProperties=false at every
+ *     level, but the per-item `fields` map is dynamic per doc-type. The
+ *     schema is passed as a hint (non-strict, additionalProperties: true on
+ *     the dynamic node) and validated post-hoc with zod.
  *   - Determinism: temperature 0 so the hash-based skip is meaningful.
  *   - Concurrency: ≤4 parallel calls, ≤10 items per batch.
  *   - Retry: exponential backoff 1s → 2s → 4s → 8s, max 4 attempts. On a
@@ -172,7 +172,10 @@ async function callBatch(
           type: "json_schema",
           json_schema: {
             name: "translation_batch",
-            strict: true,
+            // strict: true would forbid additionalProperties anywhere, but the
+            // per-item `fields` map is dynamic per doc-type. We pass the
+            // schema as a hint (non-strict) and rely on zod for validation.
+            strict: false,
             schema: RESPONSE_SCHEMA as unknown as Record<string, unknown>,
           },
         },
