@@ -403,6 +403,7 @@ Next up after phase 27: Phase 25 — Decision Engine Completion
 | 260412-57l | Refactor hero-section to single responsive layout, remove duplicate HeroGuidedSelector | 2026-04-12 | 1d799c3, 336f972 |  | [260412-57l](./quick/260412-57l-refactor-hero-section-to-single-responsi/) |
 | 260412-5t1 | Move catalogue filtering to server-side, CruiseGrid+TourGrid now server components | 2026-04-12 | 9a6a8cf, 5cd1d70, 4966f1b, 1b3e956, d971b13 |  | [260412-5t1](./quick/260412-5t1-move-catalogue-filtering-to-server-side-/) |
 | 260429-n1o | Sanity i18n extraction + LLM translation pipeline (3 CLIs, Opus 4.7 default, two-step patch-then-apply) | 2026-04-29 | 405ec7f, e762800, 20dc965, 43a4558 | Needs Review | [260429-n1o](./quick/260429-n1o-build-sanity-i18n-extraction-llm-transla/) |
+| 260429-p28 | Multi-provider translation (Anthropic+Google+OpenAI) + automated benchmark harness (rules + Opus judge) | 2026-04-29 | 78ef7bf, 5d9100b, fc8631e, a82316a, cfe3bc3, 53bd86d, a8a8b30, 85352e6 | Needs Review | [260429-p28](./quick/260429-p28-multi-provider-translation-automated-ben/) |
 
 **2026-03-30 — Phase 07 Plans 01+02 execution (worktree: agent-ab2cc8ef, branch: feat/phase-7)**
 
