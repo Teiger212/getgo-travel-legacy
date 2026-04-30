@@ -12,6 +12,7 @@ import { useShortlist } from "@/hooks/use-shortlist"
 import { useTypedLocale } from "@/hooks/use-typed-locale"
 import { Link, usePathname } from "@/i18n/navigation"
 import { trackShortlistCapture } from "@/lib/analytics/events"
+import { useBrand } from "@/lib/brand-client"
 import { type ShortlistEmailInput, shortlistEmailSchema } from "@/lib/schemas/shortlist"
 
 type FormStatus = "idle" | "submitting" | "success" | "error_email" | "error_generic"
@@ -22,10 +23,9 @@ interface ShortlistEmailFormProps {
   replyToEmail?: string
 }
 
-export function ShortlistEmailForm({
-  onSuccess,
-  replyToEmail = "hello@lanternroute.com",
-}: ShortlistEmailFormProps) {
+export function ShortlistEmailForm({ onSuccess, replyToEmail }: ShortlistEmailFormProps) {
+  const { email: brandEmail } = useBrand()
+  const effectiveReplyToEmail = replyToEmail ?? brandEmail
   const t = useTranslations("shortlist.emailForm")
   const locale = useTypedLocale()
   const pagePath = usePathname()
@@ -174,7 +174,7 @@ export function ShortlistEmailForm({
       )}
       {status === "error_generic" && (
         <p role="alert" className="text-sm text-destructive">
-          {t("errorGeneric", { email: replyToEmail })}
+          {t("errorGeneric", { email: effectiveReplyToEmail })}
         </p>
       )}
     </form>
