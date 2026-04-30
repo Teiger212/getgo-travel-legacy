@@ -22,7 +22,7 @@ International travelers (Western, Asian) researching and booking Vietnam travel 
 **Theme**: Light mode only at launch. Photography-heavy content loses aspirational quality on dark backgrounds.
 
 ## Design Principles
-1. **Trust through transparency** — Show real photos, honest descriptions (including limitations), transparent all-inclusive pricing. Scam anxiety is the #1 barrier.
+1. **Trust through transparency** — Show real photos, honest descriptions (including limitations), transparent all-inclusive pricing. Let proof do the talking — never lean on "avoid scams" or "scam-free" framing.
 2. **Let the destination sell itself** — Ha Long Bay is stunning. Get out of the way. Generous whitespace, full-bleed imagery, minimal UI chrome over photography.
 3. **Mobile-first, always** — 60% of traffic is mobile. Sticky CTAs, sheet-based interactions, 44px touch targets, tap-to-call.
 4. **Content over chrome** — Every UI element must serve the content. No decoration for decoration's sake. No cards-in-cards, no gratuitous gradients.

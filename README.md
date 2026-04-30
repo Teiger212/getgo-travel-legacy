@@ -34,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the site.
 | UI | [React](https://react.dev/) 19, [TypeScript](https://www.typescriptlang.org/) 5 | Component library and type safety |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) 4 (OKLch color system) | Utility-first CSS |
 | Components | [shadcn/ui](https://ui.shadcn.com/) (Radix UI primitives) | Accessible, composable UI components |
-| CMS | [Sanity](https://www.sanity.io/) v3 | Structured content, Studio at `/studio`, GROQ queries, draft preview |
+| CMS | [Sanity](https://www.sanity.io/) v5 | Structured content, Studio at `/studio`, GROQ queries, draft preview |
 | i18n | [next-intl](https://next-intl-docs.vercel.app/) | 5 locales (en, vi, zh, ko, ja) with URL prefix strategy |
 | Animation | [Framer Motion](https://www.framer.com/motion/) + [GSAP](https://gsap.com/) | Scroll reveals (Framer), hero MotionPath animation (GSAP) |
 | Email | [Resend](https://resend.com/) + [React Email](https://react.email/) | Transactional emails (shortlist comparison, nurture) |
@@ -107,7 +107,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the site.
 | Document | Purpose |
 |---|---|
 | **[CLAUDE.md](./CLAUDE.md)** | AI coding conventions, do-not rules, review checklist, architectural patterns |
-| **[ARCHITECTURE.md](./ARCHITECTURE.md)** | System architecture overview |
+| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | Request flow, routing map, Sanity layer, component hierarchy |
 | **[docs/DESIGN.md](./docs/DESIGN.md)** | Brand personality, color palette, typography, design principles |
 | **[CHANGELOG.md](./CHANGELOG.md)** | Version history |
 | **[AGENTS.md](./AGENTS.md)** | Multi-agent coordination config |
@@ -151,13 +151,12 @@ Key tooling:
 
 ### CI Pipeline
 
-Every PR to `main` runs 4 gates via GitHub Actions:
+Every PR to `main` runs via GitHub Actions (`.github/workflows/ci.yml`):
 
-1. **Biome Lint** + **TypeScript Check** (parallel)
-2. **Vitest Unit Tests** (with Codecov coverage upload)
-3. **Playwright E2E** (runs against Vercel preview deployment)
+1. **`checks` job** — Biome lint + TypeScript typecheck + Vitest unit tests (collapsed into one job to reduce GitHub Actions overhead)
+2. **`e2e` job** — waits for Vercel preview, then runs Playwright against the preview URL (4 workers, 2 retries on CI)
 
-All gates must pass before merging. Vercel handles deploys automatically (preview on PR, production on main merge).
+After production merges, `.github/workflows/post-deploy-smoke.yml` runs curl-based 200-checks across 10+ routes and verifies brand text. Vercel handles deploys automatically (preview on PR, production on main merge).
 
 ## Architecture Decisions
 
@@ -184,6 +183,10 @@ Replaced ESLint and Prettier with a single tool that handles both linting and fo
 ### Why Mobile-First?
 
 Analytics from competing travel sites show 60-70% of Ha Long Bay cruise searches happen on mobile devices. The design system starts from mobile layouts and progressively enhances for tablet and desktop.
+
+### Ops platform (separate from this repo)
+
+Internal CRM, inbox, and workflow automation run on a self-hosted Hostinger VPS via Dokploy: **Twenty CRM**, **Chatwoot**, and **n8n**. The Next.js site stays on Vercel and talks to them via webhooks (`src/lib/n8n-contracts.ts`, `chatwoot.ts`, `twenty/`).
 
 ## Key Conventions
 

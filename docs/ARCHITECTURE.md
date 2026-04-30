@@ -5,7 +5,7 @@ Reference doc. Loaded only when needed — not injected into every Claude turn.
 ## Overview
 
 - Next.js 16 + React 19 + TypeScript 5 (server-component-first)
-- Sanity v3 CMS (schema-driven, parent/child translation pattern)
+- Sanity v5 CMS (schema-driven, parent/child translation pattern)
 - next-intl for i18n (en, vi, zh, ko, ja)
 - Tailwind CSS 4 with OKLch color system
 - shadcn/ui component library (Radix UI primitives)
@@ -41,13 +41,19 @@ Page routes live under `src/app/[locale]/(site)/`:
 - `/` — home
 - `/cruises`, `/cruises/[slug]`, `/cruises/area/[area]`
 - `/tours`, `/tours/[slug]`, `/tours/region/[region]`
+- `/guides`, `/guides/[slug]`
 - `/blog`, `/blog/[slug]`
 - `/explore` — interactive map
-- `/about`, `/contact`, `/privacy`, `/terms`
-- `/shortlist/unsubscribe`
-- `/[...slug]` — CMS catch-all
+- `/about`, `/contact`, `/faq`, `/privacy`, `/terms`
+- `/shortlist`, `/shortlist/unsubscribe`
+- `/[...slug]` — locale-aware 404 catch-all
+
+Outside the locale tree:
+- `/studio/[[...tool]]` — Sanity Studio
+- `/staff/*` — staff sign-in + walk-in form, gated by Auth.js (production only; 404 in preview, open locally)
 
 API routes:
+- `/api/auth/[...nextauth]` — Auth.js session routes
 - `/api/draft`, `/api/disable-draft` — preview toggle
 - `/api/revalidate` — webhook-triggered cache revalidation
 - `/api/shortlist/{click,resolve,unsubscribe}`
@@ -55,6 +61,7 @@ API routes:
 Server actions:
 - `src/app/[locale]/(site)/tours/actions.ts` — `fetchTours()` paginated loader
 - `src/app/actions/contact.ts` — contact form with email delivery + retry
+- `src/app/actions/shortlist.ts`, `walk-in.ts` — shortlist nurture + staff walk-in capture
 
 ## Component hierarchy
 
@@ -78,11 +85,12 @@ Server vs. client:
 
 ## Caching & static generation
 
-- Default `revalidate = 60` (1 minute ISR)
-- `generateStaticParams()` cross-products locales × slugs for dynamic routes
+- Default `revalidate = 14400` (4 hour ISR)
+- `generateStaticParams()` cross-products locales × slugs for dynamic routes; English builds at deploy time, other locales build on first visit
 - Cache tags: `["cruise"]`, `["tour"]`, `["blogPost"]`
 - Webhook at `/api/revalidate` triggers tag-based revalidation
-- Draft mode: `/api/draft?secret=...` enables preview perspective
+- Draft mode: `/api/draft?secret=...` enables preview perspective (CDN off, `previewDrafts` perspective, stega chars on)
+- Static fetch helper `sanityFetchStatic<T>()` skips `draftMode()` for build-time use inside `generateStaticParams`
 
 ## Metadata & SEO
 
@@ -94,7 +102,7 @@ Server vs. client:
 
 - `src/lib/utils.ts` — `cn()` (clsx + tailwind-merge)
 - `src/lib/constants.ts` — BASE_URL, TOURS_PAGE_SIZE, brand config, locale mapping
-- `src/lib/brand.ts` / `brand-client.ts` — multi-brand resolution (Lantern Route / GetGo Travel)
+- `src/lib/brand.ts` / `brand-client.ts` — brand config resolution (name, email, hero copy)
 - `src/lib/i18n-metadata.ts` — `getAlternateLanguages()` for hreflang
 - `src/lib/icon-map.ts` — string → lucide-react icon map
 - `src/lib/product-mappers.ts`, `sanity-mappers.ts` — Sanity → component data transforms

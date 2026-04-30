@@ -8,7 +8,7 @@ Vietnam travel agency website. Ha Long Bay cruises, guided tours, and curated tr
 
 ## Stack (authoritative source: package.json)
 
-Next.js 16 · React 19 · TypeScript 5 (strict) · Tailwind 4 · shadcn/ui · Sanity v3 · next-intl (5 locales) · Biome v2 · pnpm
+Next.js 16 · React 19 · TypeScript 5 (strict) · Tailwind 4 · shadcn/ui · Sanity v5 · next-intl (5 locales) · Biome v2 · pnpm · dotenvx (encrypted env)
 
 See `docs/ARCHITECTURE.md` for the full request flow, routing map, and component hierarchy.
 
@@ -61,12 +61,23 @@ Claude auto-routes to these based on their descriptions; invoke explicitly when 
 ### Custom skills (`.claude/skills/`)
 
 - **`getgo-review`** — project-specific review checklist. Run alongside `/review` / `/qa` / before `/ship`.
-- **`sanity-best-practices`**, **`next-best-practices`**, **`schema-markup`**, etc. — loaded progressively via description match.
+- **`next-best-practices`**, **`sanity-best-practices`**, **`seo-aeo-best-practices`** — domain references, loaded progressively via description match.
 
-### Scripts
+### Scripts (`scripts/` — 84 scripts grouped by purpose)
 
-- `scripts/daily-ui/run.sh` — headless UI health check (gstack browse skill, writes `reports/ui-daily-YYYY-MM-DD.md`). Scheduled via launchd `com.eyal.getgo-daily-ui` at 8am.
-- `scripts/` — content audit + tour-region verification pipeline (5 scripts, see memory `project_tour_audit_pipeline`).
+- **i18n pipeline** (`scripts/i18n/`) — three-stage export → translate → import; Haiku for IC translation, Opus reserved for orchestrate/research/plan stages. Staging dataset by default; `--dataset production` is explicit.
+- **OG fonts** (`scripts/subset-og-fonts.py`) — rerun whenever zh/ko/ja translations change.
+- **daily UI** (`scripts/daily-ui/run.sh`) — headless health check writing `reports/ui-daily-YYYY-MM-DD.md`; scheduled via launchd `com.eyal.getgo-daily-ui` at 8am.
+- **Tour audit pipeline** — see memory `project_tour_audit_pipeline` (5-script chain for region verification).
+- Content scraping/import/migration helpers — most are one-shot, kept for paper trail.
+
+### Brand resolver
+
+`src/lib/brand.ts` resolves brand config (name, contact email, hero copy) at request time. Don't hardcode brand strings — read via `getBrandName()` / `getBrandEmail()`.
+
+### Staff routes + Auth.js
+
+`/staff/*` is gated by Auth.js (`src/proxy.ts` enforces session in production, 404 in preview, open locally). Sign-in flow lives at `/staff/signin`. Not part of the locale tree — never wrap in `[locale]`.
 
 ### Directories
 
