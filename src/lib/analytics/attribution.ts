@@ -1,4 +1,4 @@
-const ATTRIBUTION_STORAGE_KEY = "lanternroute.analytics.attribution.v1"
+const ATTRIBUTION_STORAGE_KEY = "analytics.attribution.v1"
 
 const TRACKED_QUERY_PARAMS = [
   "utm_source",
