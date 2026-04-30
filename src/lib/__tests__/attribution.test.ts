@@ -24,7 +24,7 @@ describe("attribution helpers", () => {
     const secondState = captureAttributionState({
       locale: "en",
       pathname: "/contact",
-      referrer: "https://www.lanternroute.com/cruises/heritage-line",
+      referrer: "https://www.getgotravel.com.vn/cruises/heritage-line",
       search: "product=heritage-line&type=cruise",
     })
 
@@ -34,7 +34,7 @@ describe("attribution helpers", () => {
     expect(secondState.lastTouch?.landingPath).toBe("/contact")
     expect(secondState.lastTouch?.product).toBe("heritage-line")
     expect(secondState.lastTouch?.referrer).toBe(
-      "https://www.lanternroute.com/cruises/heritage-line",
+      "https://www.getgotravel.com.vn/cruises/heritage-line",
     )
     expect(readAttributionState().firstTouch?.utmCampaign).toBe("launch")
   })
