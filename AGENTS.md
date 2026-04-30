@@ -47,20 +47,6 @@ Loaded progressively via description match. Compose with GSD.
 | **`sanity-best-practices`** | Schema design, GROQ queries, TypeGen, Visual Editing, migrations |
 | **`seo-aeo-best-practices`** | SEO + AI answer-engine optimization: metadata, OG, JSON-LD, hreflang, EEAT |
 
-## Scripts (`scripts/` — 84 scripts grouped by purpose)
-
-Don't enumerate — group and find by intent.
-
-| Group | Notable entry points |
-|-------|----------------------|
-| **i18n pipeline** | `scripts/i18n/` — three-stage CLI: `i18n-export.ts` → `i18n-translate.ts` → `i18n-import.ts`. Haiku for IC translation; Opus reserved for orchestrate/research/plan. Staging dataset by default; `--dataset production` is explicit. Glossary + forbidden-term zero-tolerance |
-| **OG fonts** | `scripts/subset-og-fonts.py` — extracts CJK chars from `messages/{zh,ko,ja}.json`, subsets Noto Sans → `public/fonts/og/`. Rerun after CJK translation changes |
-| **Daily UI health** | `scripts/daily-ui/run.sh` — headless gstack browse audit, writes `reports/ui-daily-YYYY-MM-DD.md`. Scheduled via launchd `com.eyal.getgo-daily-ui` at 8am |
-| **Tour audit pipeline** | 5-script chain (audit → crosscheck → synthesize → review → apply). See memory `project_tour_audit_pipeline` |
-| **Sanity migrations** | `migrate-tour-shape`, `migrate-tours-parent-child`, `migrate-tour-regions`, etc. **Always `--dry-run` first**; back up via `pnpm exec sanity dataset export` before `--commit` |
-| **Scraping & import** | `scrape-cruises`, `scrape-tours-full`, `scrape-images`, `import-to-sanity`. Mostly one-shot — kept for paper trail |
-| **Image/visual** | `download-gallery-images`, `generate-hero-textures`, `generate-favicons`, `visual-compare` |
-
 ## MCP servers
 
 Configured permissions in `.claude/settings.local.json`:

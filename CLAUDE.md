@@ -63,14 +63,6 @@ Claude auto-routes to these based on their descriptions; invoke explicitly when 
 - **`getgo-review`** — project-specific review checklist. Run alongside `/review` / `/qa` / before `/ship`.
 - **`next-best-practices`**, **`sanity-best-practices`**, **`seo-aeo-best-practices`** — domain references, loaded progressively via description match.
 
-### Scripts (`scripts/` — 84 scripts grouped by purpose)
-
-- **i18n pipeline** (`scripts/i18n/`) — three-stage export → translate → import; Haiku for IC translation, Opus reserved for orchestrate/research/plan stages. Staging dataset by default; `--dataset production` is explicit.
-- **OG fonts** (`scripts/subset-og-fonts.py`) — rerun whenever zh/ko/ja translations change.
-- **daily UI** (`scripts/daily-ui/run.sh`) — headless health check writing `reports/ui-daily-YYYY-MM-DD.md`; scheduled via launchd `com.eyal.getgo-daily-ui` at 8am.
-- **Tour audit pipeline** — see memory `project_tour_audit_pipeline` (5-script chain for region verification).
-- Content scraping/import/migration helpers — most are one-shot, kept for paper trail.
-
 ### Brand resolver
 
 `src/lib/brand.ts` resolves brand config (name, contact email, hero copy) at request time. Don't hardcode brand strings — read via `getBrandName()` / `getBrandEmail()`.
