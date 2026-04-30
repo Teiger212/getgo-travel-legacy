@@ -83,6 +83,13 @@ export function TourFilters({
   const sections: FilterSection[] = useMemo(
     () => [
       {
+        id: "region",
+        label: t("regionFilter"),
+        options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
+        activeValues: getParamValues("region"),
+        onChange: (value, checked) => trackedHandleMultiChange("region", value, checked),
+      },
+      {
         id: "price",
         label: tl("priceRange"),
         options: [
@@ -104,13 +111,6 @@ export function TourFilters({
         ],
         activeValues: getParamValues("duration"),
         onChange: (value, checked) => trackedHandleMultiChange("duration", value, checked),
-      },
-      {
-        id: "region",
-        label: t("regionFilter"),
-        options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
-        activeValues: getParamValues("region"),
-        onChange: (value, checked) => trackedHandleMultiChange("region", value, checked),
       },
       {
         id: "bestFor",
