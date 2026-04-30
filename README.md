@@ -2,7 +2,7 @@
 
 Vietnam travel agency website -- helping international travelers discover, compare, and confidently book cruises, tours, and travel experiences across Vietnam.
 
-**Live site:** [lanternroute.com](https://www.lanternroute.com)
+**Live site:** [lanternroute.com](https://www.getgotravel.com.vn)
 
 ## Quick Start
 
