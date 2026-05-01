@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { HeroGuidedSelector } from "./hero-guided-selector"
 
-const VIDEO_SRC = "/experiments/v1-latest.mp4"
+const VIDEO_SRC = "/experiments/sepia-hero.mp4"
 
 const videoMaskStyle: React.CSSProperties = {
   maskImage:
