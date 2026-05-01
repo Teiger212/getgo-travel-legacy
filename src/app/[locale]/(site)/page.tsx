@@ -80,6 +80,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="-mt-16">
+      <link
+        rel="preload"
+        href="/images/hero/vietnam-map-labeled.webp"
+        as="image"
+        type="image/webp"
+      />
+
       <JsonLdScript
         data={buildJsonLdGraph(
           generateOrganizationJsonLd({
