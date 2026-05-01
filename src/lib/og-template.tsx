@@ -38,16 +38,19 @@ function fontsourceFile(pkg: string, file: string): Buffer {
 
 function loadFonts(locale?: string) {
   const subsets = ["latin", "latin-ext", "vietnamese"] as const
+  // Use .woff (not .woff2) — Satori/next-og does not bundle a Brotli decoder,
+  // so it errors with "Unsupported OpenType signature wOF2" when fed .woff2.
+  // .woff is the same font payload without Brotli; supported natively.
   const fonts = [
     ...subsets.map((s) => ({
       name: "Lora",
-      data: fontsourceFile("lora", `lora-${s}-700-normal.woff2`),
+      data: fontsourceFile("lora", `lora-${s}-700-normal.woff`),
       style: "normal" as const,
       weight: 700 as const,
     })),
     ...subsets.map((s) => ({
       name: "Jakarta",
-      data: fontsourceFile("plus-jakarta-sans", `plus-jakarta-sans-${s}-500-normal.woff2`),
+      data: fontsourceFile("plus-jakarta-sans", `plus-jakarta-sans-${s}-500-normal.woff`),
       style: "normal" as const,
       weight: 500 as const,
     })),
