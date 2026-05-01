@@ -5,6 +5,21 @@ import createNextIntlPlugin from "next-intl/plugin"
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts")
 
 const nextConfig: NextConfig = {
+  // Force-include the @fontsource font files used by src/lib/og-template.tsx
+  // in every opengraph-image serverless function trace. Next.js's static
+  // analysis can't follow the dynamic `lora-${subset}-700-normal.woff` paths
+  // into node_modules, so without this, the function deploys without the
+  // font files, readFileSync hits ENOENT, and the OG endpoint 500s.
+  outputFileTracingIncludes: {
+    "**/opengraph-image*": [
+      "./node_modules/@fontsource/lora/files/lora-latin-700-normal.woff",
+      "./node_modules/@fontsource/lora/files/lora-latin-ext-700-normal.woff",
+      "./node_modules/@fontsource/lora/files/lora-vietnamese-700-normal.woff",
+      "./node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff",
+      "./node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-500-normal.woff",
+      "./node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-500-normal.woff",
+    ],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
