@@ -1,8 +1,9 @@
 "use client"
 
+import { motion, useReducedMotion } from "framer-motion"
 import Image from "next/image"
-import { useLocale, useTranslations } from "next-intl"
-import { Button } from "@/components/ui/button"
+import { useTranslations } from "next-intl"
+import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import {
   Sheet,
   SheetClose,
@@ -13,8 +14,6 @@ import {
 } from "@/components/ui/sheet"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
-import { readAttributionState } from "@/lib/analytics/attribution"
-import { trackContactCtaClick } from "@/lib/analytics/events"
 import { useBrandName } from "@/lib/brand-client"
 import { cn } from "@/lib/utils"
 
@@ -23,13 +22,28 @@ interface MobileNavProps {
   onOpenChange: (open: boolean) => void
 }
 
+const containerVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.04, delayChildren: 0.06 } },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, x: -8 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.25, ease: "easeOut" } },
+}
+
+const reducedItemVariants = {
+  hidden: { opacity: 1, x: 0 },
+  show: { opacity: 1, x: 0 },
+}
+
 export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const t = useTranslations("nav")
-  const locale = useLocale()
   const pathname = usePathname()
-  const basePath = pathname.replace(/^\/(en|vi|zh|ko|ja)(\/|$)/, "/")
   const brandName = useBrandName()
+  const prefersReducedMotion = useReducedMotion()
 
+  const items = prefersReducedMotion ? reducedItemVariants : itemVariants
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 
   return (
@@ -44,64 +58,65 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               href="/"
               onClick={() => onOpenChange(false)}
               aria-label={`${brandName} — home`}
-              className="flex items-center"
+              className="group flex items-center gap-2.5 transition-[gap] duration-200 ease-out hover:gap-2"
             >
               <Image
                 src="/images/logo.svg"
-                alt={brandName}
+                alt=""
                 width={56}
                 height={56}
                 className="h-14 w-auto object-contain"
               />
+              <span className="font-serif text-xl font-bold tracking-wide text-emerald-bay transition-colors duration-200 ease-out group-hover:text-midnight-karst">
+                {brandName}
+              </span>
             </Link>
           </SheetTitle>
         </SheetHeader>
 
-        <nav className="flex flex-1 flex-col gap-1 px-4" aria-label="Mobile navigation">
+        <motion.nav
+          className="flex flex-1 flex-col gap-1 px-4"
+          aria-label="Mobile navigation"
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+        >
           {links.map((link) => {
-            const isActive = link.href === "/" ? basePath === "/" : basePath.startsWith(link.href)
+            const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
 
             return (
-              <SheetClose asChild key={link.href}>
-                <Link
-                  href={link.href}
-                  className={cn(
-                    "rounded-md px-3 py-3 text-base font-medium transition-colors",
-                    isActive
-                      ? "bg-golden-hour/15 text-golden-hour"
-                      : "text-foreground hover:bg-secondary hover:text-emerald-bay",
-                  )}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {link.label}
-                </Link>
-              </SheetClose>
+              <motion.div key={link.href} variants={items}>
+                <SheetClose asChild>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "block rounded-md px-3 py-3 text-base font-medium transition-colors",
+                      isActive
+                        ? "bg-emerald-bay/10 text-emerald-bay"
+                        : "text-foreground hover:bg-secondary hover:text-emerald-bay",
+                    )}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {link.label}
+                  </Link>
+                </SheetClose>
+              </motion.div>
             )
           })}
-        </nav>
+        </motion.nav>
 
         <SheetFooter>
           <SheetClose asChild>
-            <Button
-              asChild
-              size="lg"
-              className="w-full bg-golden-hour text-white hover:bg-golden-hour/90"
-            >
-              <Link
-                href="/contact"
-                onClick={() =>
-                  trackContactCtaClick({
-                    attribution: readAttributionState(),
-                    destinationPath: "/contact",
-                    locale,
-                    pagePath: pathname,
-                    surface: "mobile_nav_contact",
-                  })
-                }
-              >
-                {t("contact")}
-              </Link>
-            </Button>
+            <ContactCtaButton
+              href="/contact"
+              label={t("contact")}
+              surface="mobile_nav_contact"
+              buttonProps={{
+                className: "w-full",
+                size: "lg",
+                variant: "golden-hour",
+              }}
+            />
           </SheetClose>
         </SheetFooter>
       </SheetContent>
