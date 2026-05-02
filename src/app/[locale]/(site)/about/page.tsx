@@ -89,7 +89,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         scriptKey="graph"
       />
 
-      <div className="mt-16 flex flex-col gap-16 sm:gap-24">
+      <div className="flex flex-col gap-16 sm:gap-24">
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
