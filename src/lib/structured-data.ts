@@ -1,10 +1,10 @@
-import { BASE_URL, DEFAULT_BRAND, DEFAULT_BRAND_CONFIG, LOCALE_TO_BCP47 } from "@/lib/constants"
+import { BASE_URL, BRAND_EMAIL, BRAND_NAME, DEFAULT_BRAND, LOCALE_TO_BCP47 } from "@/lib/constants"
 import type { SanityCruise, SanityTour } from "@/sanity/types"
 
 const ORGANIZATION = {
-  name: DEFAULT_BRAND,
+  name: BRAND_NAME,
   url: BASE_URL,
-  email: DEFAULT_BRAND_CONFIG.email,
+  email: BRAND_EMAIL,
   telephone: "+84-862-522-029",
   address: {
     "@type": "PostalAddress",

@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/sheet"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
-import { useBrandName } from "@/lib/brand-client"
+import { BRAND_NAME } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 interface MobileNavProps {
@@ -40,7 +40,7 @@ const reducedItemVariants = {
 export function MobileNav({ open, onOpenChange }: MobileNavProps) {
   const t = useTranslations("nav")
   const pathname = usePathname()
-  const brandName = useBrandName()
+  const brandName = BRAND_NAME
   const prefersReducedMotion = useReducedMotion()
 
   const items = prefersReducedMotion ? reducedItemVariants : itemVariants

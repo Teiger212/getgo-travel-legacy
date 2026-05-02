@@ -2,7 +2,7 @@ import { SiFacebook, SiInstagram, SiTripadvisor, SiYoutube } from "@icons-pack/r
 import { Mail, MapPin, Phone } from "lucide-react"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
-import { getBrand } from "@/lib/brand"
+import { BRAND_EMAIL, BRAND_NAME } from "@/lib/constants"
 import { getCachedSiteSettings } from "@/sanity/lib/fetch"
 
 const fallbackSocialLinks = [
@@ -45,10 +45,10 @@ export async function Footer() {
   const tc = await getTranslations("common")
 
   const locale = await getLocale()
-  const [settings, brand] = await Promise.all([getCachedSiteSettings(locale), getBrand()])
-  const brandName = brand.name
+  const settings = await getCachedSiteSettings(locale)
+  const brandName = BRAND_NAME
 
-  const contactEmail = settings?.contactEmail || brand.email
+  const contactEmail = settings?.contactEmail || BRAND_EMAIL
   const contactPhone = settings?.contactPhone || fallbackPhone
   const socialLinks = (
     settings?.socialLinks?.length ? settings.socialLinks : fallbackSocialLinks

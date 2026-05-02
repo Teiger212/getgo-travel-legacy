@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/navigation-menu"
 import { navLinks } from "@/data/navigation"
 import { Link, usePathname } from "@/i18n/navigation"
-import { useBrandName } from "@/lib/brand-client"
+import { BRAND_NAME } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 export function Header() {
@@ -25,7 +25,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const t = useTranslations("nav")
   const pathname = usePathname()
-  const brandName = useBrandName()
+  const brandName = BRAND_NAME
 
   const links = navLinks.map((link) => ({ href: link.href, label: t(link.labelKey) }))
 

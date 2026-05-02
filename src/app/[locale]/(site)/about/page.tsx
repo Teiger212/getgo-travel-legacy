@@ -8,7 +8,7 @@ import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
-import { getBrand } from "@/lib/brand"
+import { BRAND_EMAIL, BRAND_NAME } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import {
   buildJsonLdGraph,
@@ -29,13 +29,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const brand = await getBrand()
   return buildPageMetadata({
     path: "/about",
     locale,
     titleKey: "aboutTitle",
     descriptionKey: "aboutDescription",
-    brandName: brand.name,
+    brandName: BRAND_NAME,
   })
 }
 
@@ -43,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, tc, nt, sanityTeam, settings, brand] = await Promise.all([
+  const [t, tc, nt, sanityTeam, settings] = await Promise.all([
     getTranslations("about"),
     getTranslations("common"),
     getTranslations("nav"),
@@ -57,7 +56,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       params: { language: locale },
       tags: ["siteSettings"],
     }),
-    getBrand(),
   ])
 
   const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
@@ -67,7 +65,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <ContentPageLayout
       title={t("heroTitle")}
-      description={t("heroDescription", { brandName: brand.name })}
+      description={t("heroDescription", { brandName: BRAND_NAME })}
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
       locale={locale}
     >
@@ -81,8 +79,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ratingValue: settings?.ratingValue,
             ratingCount: settings?.ratingCount,
             bestRating: settings?.bestRating,
-            brandName: brand.name,
-            email: brand.email,
+            brandName: BRAND_NAME,
+            email: BRAND_EMAIL,
           }),
           ...(team ? generatePersonJsonLd(team.map((m) => ({ name: m.name, role: m.role }))) : []),
         )}
@@ -120,9 +118,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 </div>
                 <SectionHeader title={t("ourStory")} />
                 <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
-                  <p>{t("storyParagraph1", { brandName: brand.name })}</p>
+                  <p>{t("storyParagraph1", { brandName: BRAND_NAME })}</p>
                   <p>{t("storyParagraph2")}</p>
-                  <p>{t("storyParagraph3", { brandName: brand.name })}</p>
+                  <p>{t("storyParagraph3", { brandName: BRAND_NAME })}</p>
                 </div>
               </FadeIn>
               <FadeIn
@@ -156,7 +154,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
         </section>
 
-        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={brand.name} />
+        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={BRAND_NAME} />
 
         {team && (
           <TeamSection

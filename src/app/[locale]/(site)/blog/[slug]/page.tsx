@@ -11,8 +11,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/shared/portable-text"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { getBrand } from "@/lib/brand"
-import { BASE_URL, toBcp47 } from "@/lib/constants"
+import { BASE_URL, BRAND_NAME, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
 import { formatLongDate } from "@/lib/utils"
@@ -51,7 +50,7 @@ export async function generateMetadata({
 
   const ogImage = buildOgImageUrl(post?.featuredImage, `${BASE_URL}/images/og-blog.jpg`)
 
-  const { name: brandName } = await getBrand()
+  const brandName = BRAND_NAME
   const title = post?.seo?.metaTitle || (post ? post.title : `Travel Journal — ${brandName}`)
   const description = post?.seo?.metaDescription || post?.excerpt || ""
 
@@ -87,15 +86,14 @@ export default async function BlogPostPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, tc, nt, te, post, brand] = await Promise.all([
+  const [t, tc, nt, te, post] = await Promise.all([
     getTranslations("blogDetail"),
     getTranslations("common"),
     getTranslations("nav"),
     getTranslations("explore"),
     getCachedBlogPostStatic(slug, locale),
-    getBrand(),
   ])
-  const brandName = brand.name
+  const brandName = BRAND_NAME
 
   if (!post) notFound()
 

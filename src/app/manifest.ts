@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next"
-import { BASE_URL, getBrandFromHostname } from "@/lib/constants"
+import { BRAND_NAME } from "@/lib/constants"
 
-const host = new URL(BASE_URL).hostname
-const brandName = getBrandFromHostname(host)
+const brandName = BRAND_NAME
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
