@@ -95,6 +95,30 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
               <FadeIn direction="right">
                 <SectionHeader title={t("ourStory")} />
+                <div className="mt-6 aspect-[4/3] overflow-hidden rounded-xl lg:hidden">
+                  {settings?.aboutImage ? (
+                    <Image
+                      src={urlFor(settings.aboutImage)
+                        .width(800)
+                        .height(600)
+                        .auto("format")
+                        .quality(80)
+                        .url()}
+                      alt={settings.aboutImage?.alt || t("ourStory")}
+                      width={800}
+                      height={600}
+                      className="h-full w-full object-cover"
+                      sizes="100vw"
+                      {...(settings.aboutLqip
+                        ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip }
+                        : {})}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
+                      {t("teamPhotoPlaceholder")}
+                    </div>
+                  )}
+                </div>
                 <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
                   <p>{t("storyParagraph1")}</p>
                   <p>{t("storyParagraph2")}</p>
@@ -104,7 +128,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <FadeIn
                 direction="left"
                 delay={0.2}
-                className="relative aspect-[4/3] overflow-hidden rounded-xl"
+                className="relative hidden aspect-[4/3] overflow-hidden rounded-xl lg:block"
               >
                 {settings?.aboutImage ? (
                   <Image
@@ -117,7 +141,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     alt={settings.aboutImage?.alt || t("ourStory")}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="50vw"
                     {...(settings.aboutLqip
                       ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip }
                       : {})}
