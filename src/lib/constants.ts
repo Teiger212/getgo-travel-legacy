@@ -43,11 +43,11 @@ const GETGO_CONFIG: BrandConfig = {
     ja: "ベトナム、ハノイのあなたのチームが厳選した旅。",
   },
   heroSubheadline: {
-    en: "Cruises, guided tours, and curated journeys — picked by locals who've actually sailed them.",
-    vi: "Du thuyền, tour có hướng dẫn và những hành trình được tuyển chọn — lựa chọn bởi những người bản địa đã thực sự trải nghiệm.",
-    zh: "邮轮、导游陪同旅游和精选行程 — 由真正体验过的本地人精心挑选。",
-    ko: "크루즈, 가이드 투어, 엄선된 여행 — 실제로 경험한 현지인이 선별합니다.",
-    ja: "クルーズ、ガイド付きツアー、厳選された旅 — 実際に体験した地元スタッフが選びました。",
+    en: "Cruises, guided tours, and curated journeys — picked by locals who know every route firsthand.",
+    vi: "Du thuyền, tour có hướng dẫn và những hành trình được tuyển chọn — lựa chọn bởi những người bản địa am hiểu từng tuyến đường.",
+    zh: "邮轮、导游陪同旅游和精选行程 — 由熟知每条路线的本地人精心挑选。",
+    ko: "크루즈, 가이드 투어, 엄선된 여행 — 모든 경로를 직접 아는 현지인이 선별합니다.",
+    ja: "クルーズ、ガイド付きツアー、厳選された旅 — すべてのルートを熟知した地元スタッフが選びました。",
   },
 }
 
