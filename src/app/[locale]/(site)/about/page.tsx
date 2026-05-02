@@ -94,8 +94,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
               <FadeIn direction="right">
-                <SectionHeader title={t("ourStory")} />
-                <div className="mt-6 aspect-[4/3] overflow-hidden rounded-xl lg:hidden">
+                <div className="mb-6 aspect-[4/3] overflow-hidden rounded-xl lg:hidden">
                   {settings?.aboutImage ? (
                     <Image
                       src={urlFor(settings.aboutImage)
@@ -119,6 +118,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     </div>
                   )}
                 </div>
+                <SectionHeader title={t("ourStory")} />
                 <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
                   <p>{t("storyParagraph1")}</p>
                   <p>{t("storyParagraph2")}</p>
