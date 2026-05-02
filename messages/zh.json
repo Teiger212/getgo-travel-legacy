@@ -13,9 +13,7 @@
     "openMenu": "打开菜单"
   },
   "home": {
-    "heroHeadlineFallback": "在翡翠般的碧水中醒来，石灰岩峰峦尽收眼底",
     "heroImageAlt": "越南下龙湾风景",
-    "heroSubheadlineFallback": "游轮、旅行团和体验遍布越南——由当地人精心挑选。",
     "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "观看我们的故事",
     "popularCruisesTitle": "热门邮轮",
@@ -34,8 +32,8 @@
     "statsHeading": "我们的业绩"
   },
   "hero": {
-    "tagline": "爱上越南",
-    "subCopy": "游轮、旅游和精选越南旅行体验。",
+    "tagline": "越南，由您在河内的团队精心策划。",
+    "subCopy": "邮轮、导游陪同旅游和精选行程 — 由熟知每条路线的本地人精心挑选。",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "你想去哪里？",
     "searchHint": "试试'家庭游轮'或'沙坝徒步'",

@@ -13,9 +13,7 @@
     "openMenu": "Open menu"
   },
   "home": {
-    "heroHeadlineFallback": "Wake Up to Limestone Peaks Rising from Emerald Waters",
     "heroImageAlt": "Scenic view of Ha Long Bay, Vietnam",
-    "heroSubheadlineFallback": "Cruises, tours and experiences across Vietnam — handpicked by locals.",
     "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "About Us",
     "popularCruisesTitle": "Popular Cruises",
@@ -34,8 +32,8 @@
     "statsHeading": "Our Track Record"
   },
   "hero": {
-    "tagline": "Fall in love with Vietnam",
-    "subCopy": "Cruises, tours, and curated travel experiences across Vietnam.",
+    "tagline": "Vietnam, curated by your team in Hanoi.",
+    "subCopy": "Cruises, guided tours, and curated journeys — picked by locals who know every route firsthand.",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",

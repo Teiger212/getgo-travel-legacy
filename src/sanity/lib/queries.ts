@@ -257,7 +257,7 @@ export const SITE_SETTINGS_QUERY = defineQuery(`coalesce(
   *[_type == "siteSettings" && _id == "siteSettings-en"][0],
   *[_type == "siteSettings" && _id == "siteSettings"][0]
 ) {
-  heroHeadline, heroSubheadline, heroImage, "heroLqip": heroImage.asset->metadata.lqip,
+  heroImage, "heroLqip": heroImage.asset->metadata.lqip,
   ogImage, aboutImage, "aboutLqip": aboutImage.asset->metadata.lqip, cruisePlaceholderImage, "cruisePlaceholderLqip": cruisePlaceholderImage.asset->metadata.lqip,
   stats, usps,
   contactEmail, contactPhone, officeAddress, operatingHours, socialLinks, ratingValue, ratingCount, bestRating

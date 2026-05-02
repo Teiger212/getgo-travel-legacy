@@ -13,9 +13,7 @@
     "openMenu": "메뉴 열기"
   },
   "home": {
-    "heroHeadlineFallback": "에메랄드빛 바다 위로 솟아오르는 석회암 봉우리와 함께 눈을 뜨세요",
     "heroImageAlt": "베트남 하롱베이 풍경",
-    "heroSubheadlineFallback": "크루즈, 투어, 체험이 베트남 전역에 — 현지인이 직접 선별.",
     "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "우리의 이야기 보기",
     "popularCruisesTitle": "인기 크루즈",
@@ -34,8 +32,8 @@
     "statsHeading": "우리의 실적"
   },
   "hero": {
-    "tagline": "베트남과 사랑에 빠지다",
-    "subCopy": "베트남 전역의 크루즈, 투어, 엄선된 여행 체험.",
+    "tagline": "베트남, 하노이에 있는 당신의 팀이 엄선한 여행.",
+    "subCopy": "크루즈, 가이드 투어, 엄선된 여행 — 모든 경로를 직접 아는 현지인이 선별합니다.",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "어디로 가고 싶으세요?",
     "searchHint": "'가족 크루즈' 또는 '사파 하이킹'을 검색해 보세요",

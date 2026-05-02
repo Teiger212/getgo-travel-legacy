@@ -33,15 +33,10 @@ function HeroVideo({ className }: { className?: string }) {
   )
 }
 
-interface HeroSectionProps {
-  headline?: string
-  subheadline?: string
-}
-
-export function HeroSection({ headline, subheadline }: HeroSectionProps) {
+export function HeroSection() {
   const t = useTranslations("hero")
-  const resolvedHeadline = headline || t("tagline")
-  const resolvedSubheadline = subheadline || t("subCopy")
+  const resolvedHeadline = t("tagline")
+  const resolvedSubheadline = t("subCopy")
 
   return (
     <section className="relative min-h-screen bg-parchment -mt-16 pt-16">

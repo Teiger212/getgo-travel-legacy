@@ -13,9 +13,7 @@
     "openMenu": "Mở menu"
   },
   "home": {
-    "heroHeadlineFallback": "Thức dậy giữa những đỉnh núi đá vôi vươn lên từ làn nước xanh ngọc",
     "heroImageAlt": "Cảnh đẹp Vịnh Hạ Long, Việt Nam",
-    "heroSubheadlineFallback": "Du thuyền, tour và trải nghiệm khắp Việt Nam — được lựa chọn bởi người địa phương.",
     "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "Tìm hiểu về chúng tôi",
     "popularCruisesTitle": "Du thuyền phổ biến",
@@ -34,8 +32,8 @@
     "statsHeading": "Thành tích của chúng tôi"
   },
   "hero": {
-    "tagline": "Phải lòng Việt Nam",
-    "subCopy": "Du thuyền, tour và trải nghiệm du lịch được tuyển chọn trên khắp Việt Nam.",
+    "tagline": "Việt Nam, được tuyển chọn bởi đội ngũ của bạn tại Hà Nội.",
+    "subCopy": "Du thuyền, tour có hướng dẫn và những hành trình được tuyển chọn — lựa chọn bởi những người bản địa am hiểu từng tuyến đường.",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Bạn muốn đi đâu?",
     "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",

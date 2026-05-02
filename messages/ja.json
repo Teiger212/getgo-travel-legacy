@@ -13,9 +13,7 @@
     "openMenu": "メニューを開く"
   },
   "home": {
-    "heroHeadlineFallback": "エメラルドグリーンの海から立ち上がる石灰岩の峰々とともに目覚める",
     "heroImageAlt": "ベトナム・ハロン湾の景色",
-    "heroSubheadlineFallback": "ベトナム全土のクルーズ、ツアー、体験 — 地元のプロが厳選。",
     "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "私たちのストーリーを見る",
     "popularCruisesTitle": "人気のクルーズ",
@@ -34,8 +32,8 @@
     "statsHeading": "私たちの実績"
   },
   "hero": {
-    "tagline": "ベトナムに恋をする",
-    "subCopy": "ベトナム全土のクルーズ、ツアー、厳選された旅行体験。",
+    "tagline": "ベトナム、ハノイのあなたのチームが厳選した旅。",
+    "subCopy": "クルーズ、ガイド付きツアー、厳選された旅 — すべてのルートを熟知した地元スタッフが選びました。",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "どこに行きたいですか？",
     "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
