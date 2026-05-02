@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button"
 import {
   NavigationMenu,
   NavigationMenuItem,
-  NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { navLinks } from "@/data/navigation"
@@ -73,20 +72,18 @@ export function Header() {
 
               return (
                 <NavigationMenuItem key={link.href}>
-                  <NavigationMenuLink asChild>
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        "inline-flex h-9 items-center justify-center rounded-md px-3 py-2 text-sm font-medium duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                        isActive
-                          ? "bg-emerald-bay text-white transition-colors hover:bg-emerald-bay/90"
-                          : "text-foreground transition-[color,background-color,transform] hover:-translate-y-px hover:bg-secondary hover:text-emerald-bay motion-reduce:hover:translate-y-0",
-                      )}
-                      aria-current={isActive ? "page" : undefined}
-                    >
-                      {link.label}
-                    </Link>
-                  </NavigationMenuLink>
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "inline-flex h-9 items-center justify-center rounded-md px-3 py-2 text-sm font-medium duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                      isActive
+                        ? "bg-emerald-bay text-white transition-colors hover:bg-emerald-bay/90"
+                        : "text-foreground transition-[color,background-color,transform] hover:-translate-y-px hover:bg-secondary hover:text-emerald-bay motion-reduce:hover:translate-y-0",
+                    )}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {link.label}
+                  </Link>
                 </NavigationMenuItem>
               )
             })}
