@@ -383,7 +383,7 @@
     "groupSizePlaceholder": "例如：2位成人，1位儿童",
     "sending": "发送中...",
     "channelEmail": "Email",
-    "channelCall": "电话",
+    "channelMessenger": "Messenger",
     "channelWhatsApp": "WhatsApp",
     "channelZalo": "Zalo"
   },

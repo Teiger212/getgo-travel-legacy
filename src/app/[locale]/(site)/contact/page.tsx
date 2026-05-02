@@ -1,5 +1,5 @@
-import { SiWhatsapp, SiZalo } from "@icons-pack/react-simple-icons"
-import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react"
+import { SiMessenger, SiWhatsapp, SiZalo } from "@icons-pack/react-simple-icons"
+import { Clock, Mail, MapPin, ShieldCheck } from "lucide-react"
 import type { Metadata } from "next"
 import dynamic from "next/dynamic"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -83,7 +83,7 @@ function buildContactDetails(settings: SanitySiteSettings | null, t: (key: strin
 
 const CHANNEL_ICONS = [
   { Icon: Mail, labelKey: "channelEmail" },
-  { Icon: Phone, labelKey: "channelCall" },
+  { Icon: SiMessenger, labelKey: "channelMessenger" },
   { Icon: SiWhatsapp, labelKey: "channelWhatsApp" },
   { Icon: SiZalo, labelKey: "channelZalo" },
 ] as const
@@ -138,7 +138,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const phoneDigits = phone.replace(/[^0-9]/g, "")
   const channelHrefs: Record<string, string> = {
     channelEmail: `mailto:${email}`,
-    channelCall: `tel:${phoneDigits}`,
+    channelMessenger: `https://m.me/getgotravel`,
     channelWhatsApp: `https://wa.me/${phoneDigits}`,
     channelZalo: `https://zalo.me/${phoneDigits}`,
   }

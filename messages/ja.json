@@ -383,7 +383,7 @@
     "groupSizePlaceholder": "例：大人2名、子供1名",
     "sending": "送信中...",
     "channelEmail": "Email",
-    "channelCall": "電話",
+    "channelMessenger": "Messenger",
     "channelWhatsApp": "WhatsApp",
     "channelZalo": "Zalo"
   },

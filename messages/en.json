@@ -383,7 +383,7 @@
     "groupSizePlaceholder": "e.g. 2 adults, 1 child",
     "sending": "Sending...",
     "channelEmail": "Email",
-    "channelCall": "Call",
+    "channelMessenger": "Messenger",
     "channelWhatsApp": "WhatsApp",
     "channelZalo": "Zalo"
   },
