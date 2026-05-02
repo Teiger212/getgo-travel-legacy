@@ -120,7 +120,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 </div>
                 <SectionHeader title={t("ourStory")} />
                 <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
-                  <p>{t("storyParagraph1")}</p>
+                  <p>{t("storyParagraph1", { brandName: brand.name })}</p>
                   <p>{t("storyParagraph2")}</p>
                   <p>{t("storyParagraph3", { brandName: brand.name })}</p>
                 </div>
