@@ -13,9 +13,7 @@
     "openMenu": "Open menu"
   },
   "home": {
-    "heroHeadlineFallback": "Wake Up to Limestone Peaks Rising from Emerald Waters",
     "heroImageAlt": "Scenic view of Ha Long Bay, Vietnam",
-    "heroSubheadlineFallback": "Cruises, tours and experiences across Vietnam — handpicked by locals.",
     "exploreCruises": "Compare Ha Long Bay cruises",
     "watchOurStory": "About Us",
     "popularCruisesTitle": "Popular Cruises",
@@ -34,8 +32,8 @@
     "statsHeading": "Our Track Record"
   },
   "hero": {
-    "tagline": "Fall in love with Vietnam",
-    "subCopy": "Cruises, tours, and curated travel experiences across Vietnam.",
+    "tagline": "Vietnam, curated by your team in Hanoi.",
+    "subCopy": "Cruises, guided tours, and curated journeys — picked by locals who know every route firsthand.",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
@@ -242,9 +240,9 @@
     "heroTitle": "We Are Your Friends in Vietnam",
     "heroDescription": "{brandName} was born from a simple belief: travel is not just about visiting destinations, but about connecting with cultures, creating meaningful memories, and discovering something extraordinary in every journey.",
     "ourStory": "Our Story",
-    "storyParagraph1": "In 2023, co-founders Hinh Dang and Trang Dang set out to create a travel company that does things differently. Having seen too many travelers arrive in Vietnam disappointed — misled by fake photos, hidden fees, and promises that did not match reality — they decided to build something better.",
-    "storyParagraph2": "Hinh and Trang began personally visiting every cruise ship in Ha Long Bay and vetting tour operators across Vietnam and Cambodia — testing accommodations, eating the food, talking to guides, and checking safety records. The experiences that passed went on a recommended list. The rest did not. Their motto became the company slogan: go wherever you dream, we will make it happen.",
-    "storyParagraph3": "Today, {brandName} works with a carefully curated selection of cruise and tour operators who share our standards. We have helped over 5,000 travelers experience Vietnam the right way — with honest information, transparent pricing, and a local team based in the heart of Hanoi that genuinely cares about getting it right.",
+    "storyParagraph1": "In 2023, we — Hinh and Trang Dang — started {brandName} after watching too many travelers arrive in Vietnam disappointed: misled by fake photos, hidden fees, and promises that didn't match reality. We decided to build something better.",
+    "storyParagraph2": "We spent months personally vetting cruise ships in Ha Long Bay and tour operators across Vietnam — testing accommodations, eating the food, talking to guides, and checking safety records. What passed made the list. What didn't, didn't.",
+    "storyParagraph3": "Today, {brandName} works with a curated selection of operators who share our standards. We've helped over 5,000 travelers experience Vietnam the right way — honest information, transparent pricing, and a local team in Hanoi that genuinely cares.",
     "teamPhotoPlaceholder": "Team photo placeholder",
     "whatWeBelieve": "What We Believe",
     "whatWeBelieveDescription": "These are not corporate values on a poster. They are how we make decisions every day.",
@@ -406,7 +404,7 @@
     "vnatLicense": "VNAT License: XX-XXXX"
   },
   "metadata": {
-    "homeTitle": "Vietnam Travel — Cruises, Tours & Experiences",
+    "homeTitle": "Cruises, Tours & Experiences",
     "homeDescription": "Discover Vietnam with {brandName}. Curated Ha Long Bay cruises, guided tours, and experiences — personally vetted by a local team with transparent pricing.",
     "cruisesTitle": "Ha Long Bay Cruises",
     "cruisesDescription": "Compare verified Ha Long Bay cruises — day trips, overnight voyages, and luxury experiences. Transparent pricing, honest reviews, and local expertise.",

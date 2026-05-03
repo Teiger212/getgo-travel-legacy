@@ -12,8 +12,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { PortableText } from "@/components/shared/portable-text"
 import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
-import { getBrand } from "@/lib/brand"
-import { BASE_URL, toBcp47 } from "@/lib/constants"
+import { BASE_URL, BRAND_NAME, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { extractHeadings } from "@/lib/portable-text-toc"
 import { buildJsonLdGraph, generateArticleJsonLd } from "@/lib/structured-data"
@@ -87,7 +86,7 @@ export async function generateMetadata({
     `${BASE_URL}/images/og-default.jpg`,
   )
 
-  const { name: brandName } = await getBrand()
+  const brandName = BRAND_NAME
   const title = guide?.seo?.metaTitle || guide?.title || `Guide — ${brandName}`
   const description = guide?.seo?.metaDescription || guide?.excerpt || ""
 
@@ -123,7 +122,7 @@ export default async function GuideDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, nt, guide, brand] = await Promise.all([
+  const [t, nt, guide] = await Promise.all([
     getTranslations("guides"),
     getTranslations("nav"),
     sanityFetch<GuideDetailDoc>({
@@ -131,9 +130,8 @@ export default async function GuideDetailPage({
       params: { slug, language: locale },
       tags: ["guide"],
     }),
-    getBrand(),
   ])
-  const brandName = brand.name
+  const brandName = BRAND_NAME
 
   if (!guide) notFound()
 

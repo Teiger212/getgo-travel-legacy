@@ -2,9 +2,9 @@ import { Compass } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { BASE_URL, getBrandFromHostname } from "@/lib/constants"
+import { BRAND_NAME } from "@/lib/constants"
 
-const brandName = getBrandFromHostname(new URL(BASE_URL).hostname)
+const brandName = BRAND_NAME
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

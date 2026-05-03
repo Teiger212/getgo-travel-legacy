@@ -8,7 +8,7 @@ import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { CtaSection } from "@/components/shared/cta-section"
 import { SectionHeader } from "@/components/shared/section-header"
-import { getBrand } from "@/lib/brand"
+import { BRAND_EMAIL, BRAND_NAME } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 import {
   buildJsonLdGraph,
@@ -29,13 +29,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const brand = await getBrand()
   return buildPageMetadata({
     path: "/about",
     locale,
     titleKey: "aboutTitle",
     descriptionKey: "aboutDescription",
-    brandName: brand.name,
+    brandName: BRAND_NAME,
   })
 }
 
@@ -43,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, tc, nt, sanityTeam, settings, brand] = await Promise.all([
+  const [t, tc, nt, sanityTeam, settings] = await Promise.all([
     getTranslations("about"),
     getTranslations("common"),
     getTranslations("nav"),
@@ -57,7 +56,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       params: { language: locale },
       tags: ["siteSettings"],
     }),
-    getBrand(),
   ])
 
   const team = (sanityTeam ?? []).length > 0 ? sanityTeam : null
@@ -67,7 +65,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <ContentPageLayout
       title={t("heroTitle")}
-      description={t("heroDescription", { brandName: brand.name })}
+      description={t("heroDescription", { brandName: BRAND_NAME })}
       breadcrumbs={[{ label: nt("home"), href: "/" }, { label: nt("about") }]}
       locale={locale}
     >
@@ -81,30 +79,54 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ratingValue: settings?.ratingValue,
             ratingCount: settings?.ratingCount,
             bestRating: settings?.bestRating,
-            brandName: brand.name,
-            email: brand.email,
+            brandName: BRAND_NAME,
+            email: BRAND_EMAIL,
           }),
           ...(team ? generatePersonJsonLd(team.map((m) => ({ name: m.name, role: m.role }))) : []),
         )}
         scriptKey="graph"
       />
 
-      <div className="mt-16 flex flex-col gap-16 sm:gap-24">
+      <div className="flex flex-col gap-16 sm:gap-24">
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
               <FadeIn direction="right">
+                <div className="mb-6 aspect-[4/3] overflow-hidden rounded-xl lg:hidden">
+                  {settings?.aboutImage ? (
+                    <Image
+                      src={urlFor(settings.aboutImage)
+                        .width(800)
+                        .height(600)
+                        .auto("format")
+                        .quality(80)
+                        .url()}
+                      alt={settings.aboutImage?.alt || t("ourStory")}
+                      width={800}
+                      height={600}
+                      className="h-full w-full object-cover"
+                      sizes="100vw"
+                      {...(settings.aboutLqip
+                        ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip }
+                        : {})}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-neutral-200 text-neutral-400">
+                      {t("teamPhotoPlaceholder")}
+                    </div>
+                  )}
+                </div>
                 <SectionHeader title={t("ourStory")} />
                 <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
-                  <p>{t("storyParagraph1")}</p>
+                  <p>{t("storyParagraph1", { brandName: BRAND_NAME })}</p>
                   <p>{t("storyParagraph2")}</p>
-                  <p>{t("storyParagraph3", { brandName: brand.name })}</p>
+                  <p>{t("storyParagraph3", { brandName: BRAND_NAME })}</p>
                 </div>
               </FadeIn>
               <FadeIn
                 direction="left"
                 delay={0.2}
-                className="relative aspect-[4/3] overflow-hidden rounded-xl"
+                className="relative hidden aspect-[4/3] overflow-hidden rounded-xl lg:block"
               >
                 {settings?.aboutImage ? (
                   <Image
@@ -117,7 +139,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     alt={settings.aboutImage?.alt || t("ourStory")}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="50vw"
                     {...(settings.aboutLqip
                       ? { placeholder: "blur" as const, blurDataURL: settings.aboutLqip }
                       : {})}
@@ -132,7 +154,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
         </section>
 
-        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={brand.name} />
+        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={BRAND_NAME} />
 
         {team && (
           <TeamSection

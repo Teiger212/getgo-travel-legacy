@@ -7,8 +7,7 @@ import { HomeCta } from "@/components/home/home-cta"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { Skeleton } from "@/components/ui/skeleton"
-import { getBrand } from "@/lib/brand"
-import { BASE_URL, toBcp47 } from "@/lib/constants"
+import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import {
   buildJsonLdGraph,
@@ -28,8 +27,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
-  const brandName = brand.name
+  const t = await getTranslations("metadata")
+  const brandName = BRAND_NAME
   const title = t("homeTitle")
   const description = t("homeDescription", { brandName })
   const canonical = locale === "en" ? BASE_URL : `${BASE_URL}/${locale}`
@@ -75,8 +74,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const reviews = externalReviews ?? []
   const usps = siteSettings?.usps ?? []
   const stats = siteSettings?.stats ?? []
-  const brand = await getBrand()
-  const brandName = brand.name
+  const brandName = BRAND_NAME
 
   return (
     <main className="-mt-16">
@@ -91,7 +89,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ratingCount: siteSettings?.ratingCount,
             bestRating: siteSettings?.bestRating,
             brandName,
-            email: brand.email,
+            email: BRAND_EMAIL,
           }),
           generateWebSiteJsonLd(locale, brandName),
         )}
@@ -108,12 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </section>
         }
       >
-        <HeroSection
-          headline={brand.heroHeadline?.[locale] ?? siteSettings?.heroHeadline ?? undefined}
-          subheadline={
-            brand.heroSubheadline?.[locale] ?? siteSettings?.heroSubheadline ?? undefined
-          }
-        />
+        <HeroSection />
       </Suspense>
 
       <div

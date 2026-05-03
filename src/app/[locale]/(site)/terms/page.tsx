@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { routing } from "@/i18n/routing"
-import { getBrand } from "@/lib/brand"
+import { BRAND_EMAIL, BRAND_NAME } from "@/lib/constants"
 import { buildPageMetadata } from "@/lib/i18n-metadata"
 
 export const revalidate = false // fully static — no data fetching
@@ -13,13 +13,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const brand = await getBrand()
   return buildPageMetadata({
     path: "/terms",
     locale,
     titleKey: "termsTitle",
     descriptionKey: "termsDescription",
-    brandName: brand.name,
+    brandName: BRAND_NAME,
   })
 }
 
@@ -31,12 +30,8 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt, brand] = await Promise.all([
-    getTranslations("legal"),
-    getTranslations("nav"),
-    getBrand(),
-  ])
-  const { email } = brand
+  const [t, nt] = await Promise.all([getTranslations("legal"), getTranslations("nav")])
+  const email = BRAND_EMAIL
 
   return (
     <ContentPageLayout

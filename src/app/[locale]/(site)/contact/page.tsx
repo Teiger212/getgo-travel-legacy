@@ -9,8 +9,7 @@ import { FadeIn } from "@/components/animations/fade-in"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { getBrand } from "@/lib/brand"
-import { BASE_URL, toBcp47 } from "@/lib/constants"
+import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries"
@@ -29,8 +28,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   setRequestLocale(locale)
-  const [t, brand] = await Promise.all([getTranslations("metadata"), getBrand()])
-  const brandName = brand.name
+  const t = await getTranslations("metadata")
+  const brandName = BRAND_NAME
   const title = t("contactTitle")
   const description = t("contactDescription", { brandName })
   const canonical = buildCanonicalUrl("/contact", locale)
@@ -120,7 +119,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [t, nt, settings, brand] = await Promise.all([
+  const [t, nt, settings] = await Promise.all([
     getTranslations("contact"),
     getTranslations("nav"),
     sanityFetch<SanitySiteSettings | null>({
@@ -128,12 +127,11 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       params: { language: locale },
       tags: ["siteSettings"],
     }),
-    getBrand(),
   ])
-  const brandName = brand.name
+  const brandName = BRAND_NAME
 
   const contactDetails = buildContactDetails(settings, t)
-  const email = settings?.contactEmail || brand.email
+  const email = settings?.contactEmail || BRAND_EMAIL
   const phone = settings?.contactPhone || "+84 862 522 029"
   const phoneDigits = phone.replace(/[^0-9]/g, "")
   const channelHrefs: Record<string, string> = {
@@ -183,7 +181,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         type="TravelAgency"
         name={brandName}
         url={BASE_URL}
-        email={settings?.contactEmail || brand.email}
+        email={settings?.contactEmail || BRAND_EMAIL}
         telephone={settings?.contactPhone || "+84-862-522-029"}
         address={{
           streetAddress: "17D P. Hàng Da",
