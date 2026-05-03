@@ -118,7 +118,7 @@ function groupedProductStructure(
           ...groups.map(({ title, value }) =>
             S.listItem()
               .title(title)
-              .id(`${parentType}-group-${value}`)
+              .id(`${parentType}-group-${value.replace(/\s+/g, "-").toLowerCase()}`)
               .child(
                 S.documentList()
                   .title(title)
