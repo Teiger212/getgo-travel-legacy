@@ -89,30 +89,9 @@ jobs:
           token: ${{ secrets.VERCEL_DEPLOY_PAT }}
           max_timeout: 300
 
-      - name: Get Playwright version
-        if: steps.vercel-check.outputs.deploy == 'true'
-        id: playwright-version
-        # Cache key on the resolved Playwright version, not pnpm-lock.yaml.
-        # Lockfile changes on every dep bump and busts the browser cache for
-        # no reason; Playwright browsers only need refreshing when @playwright
-        # itself updates.
-        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        if: steps.vercel-check.outputs.deploy == 'true'
-        uses: actions/cache@v5
-        id: playwright-cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
-
       - name: Install Playwright browsers
-        if: steps.vercel-check.outputs.deploy == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.vercel-check.outputs.deploy == 'true'
         run: pnpm exec playwright install --with-deps chromium
-
-      - name: Install Playwright system deps (cached browsers)
-        if: steps.vercel-check.outputs.deploy == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm exec playwright install-deps chromium
 
       - name: Run Playwright tests
         if: steps.vercel-check.outputs.deploy == 'true'
