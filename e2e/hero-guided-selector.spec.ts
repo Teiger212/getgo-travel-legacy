@@ -61,8 +61,8 @@ test.describe("HeroGuidedSelector", () => {
     await page.waitForURL(/\/cruises/, { timeout: 5_000 })
     const url = page.url()
     expect(url).toMatch(/price=under100/)
-    expect(url).toMatch(/group=couple/)
-    expect(url).toMatch(/length=short/)
+    expect(url).toMatch(/bestFor=couples/)
+    expect(url).not.toMatch(/duration=/)
   })
 
   test("medium trip routes to /tours with params", async ({ page }) => {
@@ -73,8 +73,8 @@ test.describe("HeroGuidedSelector", () => {
     await page.waitForURL(/\/tours/, { timeout: 5_000 })
     const url = page.url()
     expect(url).toMatch(/price=100to300/)
-    expect(url).toMatch(/group=family/)
-    expect(url).toMatch(/length=medium/)
+    expect(url).toMatch(/bestFor=families/)
+    expect(url).toMatch(/duration=medium/)
   })
 
   test("long trip routes to /tours with params", async ({ page }) => {
@@ -85,8 +85,8 @@ test.describe("HeroGuidedSelector", () => {
     await page.waitForURL(/\/tours/, { timeout: 5_000 })
     const url = page.url()
     expect(url).toMatch(/price=300plus/)
-    expect(url).toMatch(/group=solo/)
-    expect(url).toMatch(/length=long/)
+    expect(url).toMatch(/bestFor=solo/)
+    expect(url).toMatch(/duration=long/)
   })
 
   test("shows finding trips spinner before navigation", async ({ page }) => {
