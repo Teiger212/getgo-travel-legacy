@@ -67,6 +67,7 @@ export function mapTourToCard(tour: SanityTour, opts: MapOptions = {}): ProductC
     reviewCount: tour.reviewCount ?? undefined,
     description: tour.description ?? "",
     badge: tour.badge ?? undefined,
+    bestFor: tour.bestFor ?? undefined,
     highlights: tour.highlights ?? undefined,
     regionId: tour.regions?.[0] ?? undefined,
   }
