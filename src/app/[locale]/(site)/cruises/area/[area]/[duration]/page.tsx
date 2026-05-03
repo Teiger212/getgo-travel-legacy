@@ -27,8 +27,11 @@ import type { SanityCruise } from "@/sanity/types"
 export const revalidate = 14400
 
 export function generateStaticParams() {
+  const locales = ["en", "vi", "zh", "ko", "ja"]
   return CRUISE_AREA_SLUGS.flatMap((area) =>
-    CRUISE_DURATION_SLUGS.map((duration) => ({ locale: "en", area, duration })),
+    CRUISE_DURATION_SLUGS.flatMap((duration) =>
+      locales.map((locale) => ({ locale, area, duration })),
+    ),
   )
 }
 

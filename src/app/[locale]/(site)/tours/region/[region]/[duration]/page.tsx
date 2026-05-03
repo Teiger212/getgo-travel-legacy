@@ -22,8 +22,11 @@ export const revalidate = 14400
 const VALID_REGION_IDS = tourismRegions.map((r) => r.id)
 
 export function generateStaticParams() {
+  const locales = ["en", "vi", "zh", "ko", "ja"]
   return VALID_REGION_IDS.flatMap((region) =>
-    TOUR_DURATION_SLUGS.map((duration) => ({ locale: "en", region, duration })),
+    TOUR_DURATION_SLUGS.flatMap((duration) =>
+      locales.map((locale) => ({ locale, region, duration })),
+    ),
   )
 }
 
