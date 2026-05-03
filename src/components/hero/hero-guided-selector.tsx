@@ -29,6 +29,13 @@ const BUDGET_TO_PRICE: Record<Budget, string> = {
   luxury: "300plus",
 }
 
+const GROUP_TO_BEST_FOR: Record<Group, string> = {
+  solo: "solo",
+  couple: "couples",
+  family: "families",
+  group: "groups",
+}
+
 export function HeroGuidedSelector({ className }: { className?: string }) {
   const t = useTranslations("guidedSelector")
   const router = useRouter()
@@ -59,10 +66,12 @@ export function HeroGuidedSelector({ className }: { className?: string }) {
       const resolvedBudget = budget ?? "mid"
       const params = new URLSearchParams()
       params.set("price", BUDGET_TO_PRICE[resolvedBudget])
-      params.set("group", opt)
-      if (length) params.set("length", length)
+      params.set("bestFor", GROUP_TO_BEST_FOR[opt as Group])
 
       const destination = length === "short" ? "/cruises" : "/tours"
+      // Tours support duration filter with "medium"/"long"; cruises don't have a
+      // matching bucket for the "short" entry point so we skip it.
+      if (destination === "/tours" && length) params.set("duration", length)
 
       setTimeout(() => {
         router.push(`${destination}?${params.toString()}`)
