@@ -56,6 +56,18 @@
     "note": {
       "type": "string",
       "maxLength": 2000
+    },
+    "utmSource": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "utmMedium": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "utmCampaign": {
+      "type": "string",
+      "maxLength": 100
     }
   },
   "required": ["leadSource", "actor", "firstName", "contactChannels", "interest"],
