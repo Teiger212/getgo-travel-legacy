@@ -56,7 +56,9 @@ export async function generateMetadata({
   const tour = await getCachedTourMeta(slug, locale)
   if (!tour) return { title: "Tour Not Found", robots: { index: false, follow: false } }
 
-  const title = tour.seo?.metaTitle || tour.name
+  const rawTitle = tour.seo?.metaTitle ?? tour.name
+  const brandSuffix = ` | ${BRAND_NAME}`
+  const title = rawTitle.endsWith(brandSuffix) ? rawTitle.slice(0, -brandSuffix.length) : rawTitle
   const description = tour.seo?.metaDescription || tour.description
   const canonical = buildCanonicalUrl(`/tours/${slug}`, locale)
 
@@ -94,12 +96,11 @@ export default async function TourDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, nt, tc, tb, tr, tdurationFormat, tour] = await Promise.all([
+  const [t, nt, tc, tb, tdurationFormat, tour] = await Promise.all([
     getTranslations("tours"),
     getTranslations("nav"),
     getTranslations("common"),
     getTranslations("booking"),
-    getTranslations("tourRegions"),
     getTranslations("durationFormat"),
     getCachedTour(slug, locale),
   ])
@@ -130,7 +131,7 @@ export default async function TourDetailPage({
             ...(primaryRegion
               ? [
                   {
-                    label: tr(`${primaryRegion}.heading` as Parameters<typeof tr>[0]),
+                    label: t(`region_${primaryRegion}` as Parameters<typeof t>[0]),
                     href: `/tours/region/${primaryRegion}`,
                   },
                 ]

@@ -28,9 +28,11 @@ const REGIONS = [
 export function TourFilters({
   totalCount,
   filteredCount,
+  lockedFilters = [],
 }: {
   totalCount: number
   filteredCount: number
+  lockedFilters?: string[]
 }) {
   const t = useTranslations("tours")
   const tl = useTranslations("listing")
@@ -85,6 +87,7 @@ export function TourFilters({
       {
         id: "region",
         label: t("regionFilter"),
+        disabled: lockedFilters.includes("region"),
         options: REGIONS.map((r) => ({ value: r, label: t(`region_${r}`) })),
         activeValues: getParamValues("region"),
         onChange: (value, checked) => trackedHandleMultiChange("region", value, checked),
@@ -103,6 +106,7 @@ export function TourFilters({
       {
         id: "duration",
         label: t("duration"),
+        disabled: lockedFilters.includes("duration"),
         options: [
           { value: "day", label: t("dayTours") },
           { value: "short", label: t("shortDuration") },

@@ -707,5 +707,60 @@
       "heading": "메콩 델타 투어",
       "intro": "미로 같은 수로를 보트로 탐험하고, 새벽 수상 시장에서 열대 과일을 흥정하고, 코코넛 야자수 숲을 자전거로 달리고, 베트남에서 가장 신선한 민물 해산물을 맛보세요."
     }
+  },
+  "cruiseDurations": {
+    "allDurations": "모든 기간",
+    "oneDay": {
+      "label": "당일 여행",
+      "metaTitle": "{areaName} 당일 크루즈",
+      "metaDescription": "{areaName}의 당일 크루즈를 둘러보세요. 아침에 출발하여 저녁에 귀환 — 밤을 지낼 필요가 없습니다. 현지 팀에 의해 검토되고 검증됨.",
+      "heading": "{areaName} — 당일 크루즈",
+      "intro": "같은 날 출발하여 돌아오는 당일 크루즈. 시간이 제한된 여정에 완벽합니다."
+    },
+    "twoDay": {
+      "label": "1박 2일",
+      "metaTitle": "{areaName} 2일 크루즈",
+      "metaDescription": "{areaName}의 2일 1박 크루즈를 비교하세요. 바다에서 보낸 한 밤은 동굴을 탐험하고 카약을 타며 만 위에서 일출을 볼 시간을 줍니다.",
+      "heading": "{areaName} — 2일 크루즈",
+      "intro": "만 위에서 한 밤을 보내는 2일 크루즈. 처음 방문하는 사람들의 가장 인기 있는 선택입니다."
+    },
+    "multiDay": {
+      "label": "다박",
+      "metaTitle": "{areaName} 다박 크루즈",
+      "metaDescription": "{areaName}의 다박 크루즈를 탐험하세요 — 물 위에서 3일 이상. 더 조용한 정박지에 도달하고, 숨겨진 만을 카약으로 탐험하며, 닻을 내리고 진정으로 휴식할 충분한 시간이 있습니다.",
+      "heading": "{areaName} — 다박 크루즈",
+      "intro": "만 위에서 3일 이상 — 더 깊이 탐험하고, 조용한 구석을 발견하며, 물 위에서 두 번 아침을 맞이하기에 충분한 시간."
+    }
+  },
+  "tourDurations": {
+    "allDurations": "모든 기간",
+    "dayTours": {
+      "label": "당일 투어",
+      "metaTitle": "{regionName} 당일 투어",
+      "metaDescription": "{regionName}의 단일일 가이드 투어. 숙박이 필요하지 않습니다 — 아침에 참가하여 저녁에 귀환. 모든 입장료와 운송이 포함됨.",
+      "heading": "{regionName} — 당일 투어",
+      "intro": "숙박이 필요하지 않은 단일일 가이드 투어."
+    },
+    "shortTours": {
+      "label": "단기 2–7일",
+      "metaTitle": "{regionName} 단기 투어 (2–7일)",
+      "metaDescription": "{regionName}의 2~7일 단기 투어. 더 긴 베트남 일정에 지역 하이라이트를 추가하기에 이상적이며, 소규모 그룹 및 현지 가이드와 함께합니다.",
+      "heading": "{regionName} — 단기 투어 (2–7일)",
+      "intro": "더 긴 베트남 여행에 지역 하이라이트를 추가하기에 이상적인 짧은 다중일 투어."
+    },
+    "mediumTours": {
+      "label": "중기 8–14일",
+      "metaTitle": "{regionName} 투어 (8–14일)",
+      "metaDescription": "{regionName}의 8~14일 투어는 하이라이트를 넘어갑니다. 더 느린 속도, 더 많은 현지 상호작용, 일상적인 베트남 생활을 경험할 시간.",
+      "heading": "{regionName} — 투어 (8–14일)",
+      "intro": "하이라이트를 넘어 세부사항을 발견할 시간이 있는 중간 길이 투어."
+    },
+    "longTours": {
+      "label": "장기 15+일",
+      "metaTitle": "{regionName} 연장 투어 (15+일)",
+      "metaDescription": "15일 이상 지속되는 {regionName}의 연장 투어. 여유로운 심층 경험과 현지 문화에 대한 완전한 몰입을 원하는 여행자를 위해.",
+      "heading": "{regionName} — 연장 투어 (15+일)",
+      "intro": "여유로운 심층 경험을 원하는 여행자를 위한 연장 여정."
+    }
   }
 }

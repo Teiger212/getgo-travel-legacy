@@ -707,5 +707,60 @@
       "heading": "メコンデルタツアー",
       "intro": "迷路のような水路をボートで巡り、夜明けの水上マーケットで熱帯果物を値切り、ココヤシの林を自転車で走り、ベトナムで最も新鮮な川の海鮮を味わいましょう。"
     }
+  },
+  "cruiseDurations": {
+    "allDurations": "すべての期間",
+    "oneDay": {
+      "label": "日帰り",
+      "metaTitle": "{areaName}日帰りクルーズ",
+      "metaDescription": "{areaName}の日帰りクルーズを閲覧します。朝に出発し、夕方に帰着 — 夜を過ごす必要はありません。地元のチームによってレビューおよび検証済み。",
+      "heading": "{areaName} — 日帰りクルーズ",
+      "intro": "同じ日に出発して戻る日帰りクルーズ。時間に限りのある日程に最適です。"
+    },
+    "twoDay": {
+      "label": "1泊2日",
+      "metaTitle": "{areaName}2日間クルーズ",
+      "metaDescription": "{areaName}の2日間1泊のクルーズを比較します。海上で過ごす1泊で、洞窟を探検し、カヤックをし、湾の日の出を見る時間が得られます。",
+      "heading": "{areaName} — 2日間クルーズ",
+      "intro": "湾上で1泊を過ごす2日間のクルーズ。初めての訪問者に最も人気のある選択肢です。"
+    },
+    "multiDay": {
+      "label": "複数泊",
+      "metaTitle": "{areaName}複数泊クルーズ",
+      "metaDescription": "{areaName}の複数泊クルーズを探索します — 水上で3日間以上。より静かな停泊地に到達し、隠れた入り江をカヤックで探検し、錨を下ろして本当にくつろぐのに十分な時間があります。",
+      "heading": "{areaName} — 複数泊クルーズ",
+      "intro": "湾上で3日間以上 — より深く探索し、静かな場所を発見し、水上で2度目の朝を迎えるのに十分な時間。"
+    }
+  },
+  "tourDurations": {
+    "allDurations": "すべての期間",
+    "dayTours": {
+      "label": "日帰りツアー",
+      "metaTitle": "{regionName}日帰りツアー",
+      "metaDescription": "{regionName}の単日ガイド付きツアー。宿泊の必要はありません — 午前中に参加して夜間に帰着。すべての入場料と交通費が含まれています。",
+      "heading": "{regionName} — 日帰りツアー",
+      "intro": "宿泊の必要がない単日ガイド付きツアー。"
+    },
+    "shortTours": {
+      "label": "短期 2～7日間",
+      "metaTitle": "{regionName}短期ツアー（2～7日間）",
+      "metaDescription": "{regionName}の2～7日間の短期ツアー。より長いベトナムの日程に地域のハイライトを追加するのに理想的で、小規模グループと地元のガイド付き。",
+      "heading": "{regionName} — 短期ツアー（2～7日間）",
+      "intro": "より長いベトナム旅行に地域のハイライトを追加するのに理想的な短い複数日ツアー。"
+    },
+    "mediumTours": {
+      "label": "中期 8～14日間",
+      "metaTitle": "{regionName}ツアー（8～14日間）",
+      "metaDescription": "{regionName}の8～14日間のツアーはハイライトを超えて行きます。より遅いペース、より多くのローカルインタラクション、日常のベトナム生活を体験する時間。",
+      "heading": "{regionName} — ツアー（8～14日間）",
+      "intro": "ハイライトを超えて詳細を発見する時間がある中程度の長さのツアー。"
+    },
+    "longTours": {
+      "label": "長期 15日間以上",
+      "metaTitle": "{regionName}延長ツアー（15日間以上）",
+      "metaDescription": "15日間以上続く{regionName}の延長ツアー。ゆったりとした深い体験と地元文化への完全な没入を望む旅行者向け。",
+      "heading": "{regionName} — 延長ツアー（15日間以上）",
+      "intro": "ゆったりとした深い体験を望む旅行者向けの延長旅程。"
+    }
   }
 }

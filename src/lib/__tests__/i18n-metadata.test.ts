@@ -6,7 +6,7 @@ describe("getAlternateLanguages()", () => {
   it("returns an object with all 5 locale keys plus x-default", () => {
     const result = getAlternateLanguages("/cruises")
     expect(Object.keys(result)).toEqual(
-      expect.arrayContaining(["en", "vi", "zh", "ko", "ja", "x-default"]),
+      expect.arrayContaining(["en", "vi", "zh-Hans", "ko", "ja", "x-default"]),
     )
     expect(Object.keys(result)).toHaveLength(6)
   })
@@ -21,9 +21,9 @@ describe("getAlternateLanguages()", () => {
     expect(result.vi).toBe(`${BASE_URL}/vi/cruises`)
   })
 
-  it("zh key has /zh/ locale prefix", () => {
+  it("zh-Hans key has /zh/ locale prefix", () => {
     const result = getAlternateLanguages("/cruises")
-    expect(result.zh).toBe(`${BASE_URL}/zh/cruises`)
+    expect(result["zh-Hans"]).toBe(`${BASE_URL}/zh/cruises`)
   })
 
   it("ko key has /ko/ locale prefix", () => {

@@ -3,6 +3,8 @@ import { tourismRegions } from "@/data/regions"
 import { defaultLocale, locales } from "@/i18n/config"
 import { BASE_URL } from "@/lib/constants"
 import { CRUISE_AREA_SLUGS } from "@/lib/cruise-areas"
+import { CRUISE_DURATION_SLUGS } from "@/lib/cruise-durations"
+import { TOUR_DURATION_SLUGS } from "@/lib/tour-durations"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import {
   BLOG_SLUGS_QUERY,
@@ -153,6 +155,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       alternates: alternates(path),
     })
+  }
+
+  for (const areaSlug of CRUISE_AREA_SLUGS) {
+    for (const dur of CRUISE_DURATION_SLUGS) {
+      const path = `/cruises/area/${areaSlug}/${dur}`
+      entries.push({
+        url: localizedUrl(path, defaultLocale),
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: 0.7,
+        alternates: alternates(path),
+      })
+    }
+  }
+
+  for (const region of tourismRegions) {
+    for (const dur of TOUR_DURATION_SLUGS) {
+      const path = `/tours/region/${region.id}/${dur}`
+      entries.push({
+        url: localizedUrl(path, defaultLocale),
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: 0.7,
+        alternates: alternates(path),
+      })
+    }
   }
 
   return entries

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
+import { DurationQuickLinks } from "@/components/shared/duration-quick-links"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import type { TourCardData } from "@/components/tour/tour-grid"
 import { TourGrid } from "@/components/tour/tour-grid"
@@ -10,7 +11,8 @@ import { BASE_URL } from "@/lib/constants"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapTourToCard } from "@/lib/sanity-mappers"
 import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
-import { filterAndSortTours } from "@/lib/tour-filter-helpers"
+import { TOUR_DURATIONS } from "@/lib/tour-durations"
+import { filterAndSortTours, matchTourDuration } from "@/lib/tour-filter-helpers"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { TOURS_QUERY } from "@/sanity/lib/queries"
 import type { SanityTour } from "@/sanity/types"
@@ -70,9 +72,11 @@ export default async function TourRegionPage({
 
   setRequestLocale(locale)
 
-  const [t, nt, allTours] = await Promise.all([
+  const [t, tDur, nt, tTours, allTours] = await Promise.all([
     getTranslations("tourRegions"),
+    getTranslations("tourDurations"),
     getTranslations("nav"),
+    getTranslations("tours"),
     sanityFetch<SanityTour[]>({
       query: TOURS_QUERY,
       params: { language: locale },
@@ -105,6 +109,13 @@ export default async function TourRegionPage({
     url: buildCanonicalUrl(`/tours/${tour.slug}`, locale),
   }))
 
+  const quickLinks = TOUR_DURATIONS.map((d) => ({
+    href: `/tours/region/${region}/${d.slug}` as string,
+    label: tDur(`${d.i18nKey}.label` as Parameters<typeof tDur>[0]),
+    count: tourCards.filter((t) => matchTourDuration([d.filterValue], t.durationDays)).length,
+    active: false,
+  })).filter((l) => l.count > 0)
+
   return (
     <ListingPageLayout
       title={heading}
@@ -112,7 +123,7 @@ export default async function TourRegionPage({
       breadcrumbs={[
         { label: nt("home"), href: "/" },
         { label: nt("tours"), href: "/tours" },
-        { label: heading },
+        { label: tTours(`region_${region}` as Parameters<typeof tTours>[0]) },
       ]}
       locale={locale}
     >
@@ -128,11 +139,19 @@ export default async function TourRegionPage({
         )}
         scriptKey="graph"
       />
+      <DurationQuickLinks
+        allHref={`/tours/region/${region}`}
+        allLabel={tDur("allDurations")}
+        allCount={tourCards.length}
+        activeDuration={null}
+        links={quickLinks}
+      />
       <TourGrid
         tours={filtered}
         totalCount={totalCount}
         filteredCount={filteredCount}
         featuredItem={null}
+        lockedFilters={["region"]}
       />
     </ListingPageLayout>
   )

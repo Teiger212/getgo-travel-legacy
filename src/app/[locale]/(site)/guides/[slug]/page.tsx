@@ -163,7 +163,6 @@ export default async function GuideDetailPage({
             locale,
             datePublished: guide.lastReviewed ?? undefined,
             dateModified: guide._updatedAt ?? guide.lastReviewed ?? undefined,
-            authorName: brandName,
             brandName,
             imageUrl: imageUrl ?? undefined,
           }),
