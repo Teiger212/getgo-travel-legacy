@@ -104,6 +104,8 @@ export function getPageType(pathname: string): string {
   if (pathname.includes("/blog/")) return "blog_detail"
   if (pathname.endsWith("/about")) return "about"
   if (pathname.endsWith("/explore")) return "explore"
+  if (pathname.endsWith("/cruises")) return "cruise_list"
+  if (pathname.endsWith("/tours")) return "tour_list"
   return "content"
 }
 

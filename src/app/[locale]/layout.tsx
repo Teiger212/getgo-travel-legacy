@@ -73,7 +73,20 @@ export default async function LocaleLayout({
           </Suspense>
           {children}
         </NextIntlClientProvider>
-        <Analytics />
+        <Analytics
+          beforeSend={(event) => {
+            // Drop known bots, crawlers, and headless browsers
+            const ua = navigator.userAgent.toLowerCase()
+            if (
+              /bot|crawl|spider|lighthouse|pagespeed|headless|prerender|seo|check|monitor|uptimerobot|pingdom|gtmetrix|semrush|ahrefs|mj12bot|yandex/.test(
+                ua,
+              )
+            ) {
+              return null
+            }
+            return event
+          }}
+        />
         <SpeedInsights />
       </body>
     </html>
