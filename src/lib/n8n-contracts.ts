@@ -63,6 +63,10 @@ export const walkinWebhookPayloadSchema = z.object({
   travelDates: z.string().max(120).optional(),
   groupSize: z.number().int().min(1).max(50).optional(),
   note: z.string().max(2000).optional(),
+  /** Channel marker — always "walk_in" for offline leads. */
+  utmSource: z.string().max(100).optional(),
+  utmMedium: z.string().max(100).optional(),
+  utmCampaign: z.string().max(100).optional(),
 })
 
 export type WalkinWebhookPayload = z.infer<typeof walkinWebhookPayloadSchema>

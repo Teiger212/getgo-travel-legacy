@@ -95,6 +95,8 @@ export async function createWalkInLead(data: unknown): Promise<WalkInResult> {
     travelDates,
     groupSize: pax,
     note,
+    utmSource: "walk_in",
+    utmMedium: "offline",
   })
   if (!payload.success) {
     console.error("[walk-in] payload validation failed", {
