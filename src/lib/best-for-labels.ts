@@ -4,7 +4,6 @@ export const BEST_FOR_TAGS = [
   "solo",
   "groups",
   "adventure",
-  "luxury",
   "honeymoon",
   "photography",
   "culture",

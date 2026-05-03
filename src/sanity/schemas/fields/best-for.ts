@@ -4,7 +4,6 @@ export const BEST_FOR_OPTIONS = [
   { title: "Solo Travelers", value: "solo" },
   { title: "Groups", value: "groups" },
   { title: "Adventure", value: "adventure" },
-  { title: "Luxury", value: "luxury" },
   { title: "Honeymoon", value: "honeymoon" },
   { title: "Photography", value: "photography" },
   { title: "Culture", value: "culture" },
