@@ -39,7 +39,7 @@ test.describe("SEO Metadata", () => {
     const viHref = await viAlt.getAttribute("href")
     expect(viHref).toContain("/vi")
 
-    const zhAlt = page.locator('link[rel="alternate"][hreflang="zh"]')
+    const zhAlt = page.locator('link[rel="alternate"][hreflang="zh-Hans"]')
     await expect(zhAlt).toHaveCount(1)
     const zhHref = await zhAlt.getAttribute("href")
     expect(zhHref).toContain("/zh")
