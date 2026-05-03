@@ -4,7 +4,7 @@ import { submitContactToChatwoot } from "@/lib/chatwoot"
 const ENV = {
   CHATWOOT_BASE_URL: "https://chat.example.com",
   CHATWOOT_ACCOUNT_ID: "1",
-  CHATWOOT_INBOX_ID: "3",
+  CHATWOOT_CONTACT_FORM_INBOX_ID: "3",
   CHATWOOT_API_TOKEN: "test-token",
 } as const
 
