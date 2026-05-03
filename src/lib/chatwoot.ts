@@ -38,9 +38,17 @@ type EnvLike = Record<string, string | undefined>
 function readConfig(env: EnvLike): ChatwootConfig | null {
   const baseUrl = env.CHATWOOT_BASE_URL?.trim()
   const accountId = env.CHATWOOT_ACCOUNT_ID?.trim()
-  const inboxIdRaw = env.CHATWOOT_INBOX_ID?.trim()
+  const inboxIdRaw = env.CHATWOOT_CONTACT_FORM_INBOX_ID?.trim()
   const token = env.CHATWOOT_API_TOKEN?.trim()
-  if (!baseUrl || !accountId || !inboxIdRaw || !token) return null
+  if (!baseUrl || !accountId || !inboxIdRaw || !token) {
+    console.error("[chatwoot] missing config", {
+      hasBaseUrl: !!baseUrl,
+      hasAccountId: !!accountId,
+      hasInboxId: !!inboxIdRaw,
+      hasToken: !!token,
+    })
+    return null
+  }
   const inboxId = Number(inboxIdRaw)
   if (!Number.isFinite(inboxId)) return null
   return { baseUrl: baseUrl.replace(/\/+$/, ""), accountId, inboxId, token }
