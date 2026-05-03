@@ -7,7 +7,6 @@ export const BEST_FOR_TAGS = [
   "honeymoon",
   "photography",
   "culture",
-  "budget",
 ] as const
 
 export type BestForTag = (typeof BEST_FOR_TAGS)[number]
