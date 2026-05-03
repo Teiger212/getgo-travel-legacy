@@ -193,6 +193,17 @@ export async function submitContactToChatwoot(
       return { ok: false, reason: "delivery_failed" }
     }
     contactId = existing.id
+    const freshAttrs = buildAdditionalAttributes(data)
+    if (Object.keys(freshAttrs).length > 0) {
+      await cwFetchWithRetry(cfg, `/api/v1/accounts/${cfg.accountId}/contacts/${contactId}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          ...(phone ? { phone_number: phone } : {}),
+          additional_attributes: freshAttrs,
+        }),
+      })
+      // Best-effort: PATCH failure doesn't block conversation creation.
+    }
     const ci = existing.contact_inboxes?.find((c) => c.inbox?.id === cfg.inboxId)
     if (ci?.source_id) {
       sourceId = ci.source_id
