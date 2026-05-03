@@ -7,5 +7,4 @@ export const BEST_FOR_OPTIONS = [
   { title: "Honeymoon", value: "honeymoon" },
   { title: "Photography", value: "photography" },
   { title: "Culture", value: "culture" },
-  { title: "Budget", value: "budget" },
 ]
