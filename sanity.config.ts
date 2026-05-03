@@ -14,9 +14,42 @@ const LANGUAGES = [
   { id: "ja", title: "🇯🇵 日本語" },
 ]
 
-// (All content types now use parent+child pattern — no more per-locale document types)
+// Builds the details + translations pane for a single parent doc
+function docDetailPane(
+  S: any,
+  parentType: string,
+  singularTitle: string,
+  childType: string,
+  childRefField: string,
+) {
+  return (docId: string) =>
+    S.list()
+      .title(singularTitle)
+      .items([
+        S.listItem()
+          .title(`${singularTitle} Details`)
+          .id(`${parentType}-details`)
+          .child(S.document().schemaType(parentType).documentId(docId)),
+        S.divider(),
+        ...LANGUAGES.map((lang) =>
+          S.listItem()
+            .title(`${lang.title} Translation`)
+            .id(`translation-${lang.id}`)
+            .child(
+              S.documentList()
+                .title(`Translation — ${lang.title}`)
+                .schemaType(childType)
+                .apiVersion("2024-01-01")
+                .filter(
+                  `_type == "${childType}" && ${childRefField}._ref == $docId && language == $language`,
+                )
+                .params({ docId, language: lang.id }),
+            ),
+        ),
+      ])
+}
 
-// Helper: create a parent+child drill-down structure for a given type
+// Flat parent+child list (blog, team, testimonials)
 function parentChildStructure(
   S: any,
   {
@@ -33,40 +66,103 @@ function parentChildStructure(
     childRefField: string
   },
 ) {
+  const drillDown = docDetailPane(
+    S,
+    parentType,
+    parentTitle.replace(/s$/, ""),
+    childType,
+    childRefField,
+  )
+  return S.listItem()
+    .title(`${icon} ${parentTitle}`)
+    .id(parentType)
+    .child(S.documentTypeList(parentType).title(parentTitle).child(drillDown))
+}
+
+// Grouped product list — adds All + named buckets + Uncategorized
+function groupedProductStructure(
+  S: any,
+  {
+    parentType,
+    parentTitle,
+    icon,
+    childType,
+    childRefField,
+    groupField,
+    groups,
+  }: {
+    parentType: string
+    parentTitle: string
+    icon: string
+    childType: string
+    childRefField: string
+    groupField: string
+    groups: Array<{ title: string; value: string }>
+  },
+) {
+  const singular = parentTitle.replace(/s$/, "")
+  const drillDown = docDetailPane(S, parentType, singular, childType, childRefField)
+
   return S.listItem()
     .title(`${icon} ${parentTitle}`)
     .id(parentType)
     .child(
-      S.documentTypeList(parentType)
+      S.list()
         .title(parentTitle)
-        .child((docId: string) =>
-          S.list()
-            .title(parentTitle.replace(/s$/, ""))
-            .items([
-              S.listItem()
-                .title(`${parentTitle.replace(/s$/, "")} Details`)
-                .id(`${parentType}-details`)
-                .child(S.document().schemaType(parentType).documentId(docId)),
-              S.divider(),
-              ...LANGUAGES.map((lang) =>
-                S.listItem()
-                  .title(`${lang.title} Translation`)
-                  .id(`translation-${lang.id}`)
-                  .child(
-                    S.documentList()
-                      .title(`Translation — ${lang.title}`)
-                      .schemaType(childType)
-                      .apiVersion("2024-01-01")
-                      .filter(
-                        `_type == "${childType}" && ${childRefField}._ref == $docId && language == $language`,
-                      )
-                      .params({ docId, language: lang.id }),
-                  ),
+        .items([
+          S.listItem()
+            .title(`All ${parentTitle}`)
+            .id(`${parentType}-all`)
+            .child(S.documentTypeList(parentType).title(`All ${parentTitle}`).child(drillDown)),
+          S.divider(),
+          ...groups.map(({ title, value }) =>
+            S.listItem()
+              .title(title)
+              .id(`${parentType}-group-${value.replace(/\s+/g, "-").toLowerCase()}`)
+              .child(
+                S.documentList()
+                  .title(title)
+                  .schemaType(parentType)
+                  .apiVersion("2024-01-01")
+                  .filter(
+                    `_type == "${parentType}" && ${groupField} == $groupValue && !(_id in path("drafts.**"))`,
+                  )
+                  .params({ groupValue: value })
+                  .child(drillDown),
               ),
-            ]),
-        ),
+          ),
+          S.listItem()
+            .title("Uncategorized")
+            .id(`${parentType}-group-uncategorized`)
+            .child(
+              S.documentList()
+                .title("Uncategorized")
+                .schemaType(parentType)
+                .apiVersion("2024-01-01")
+                .filter(
+                  `_type == "${parentType}" && !defined(${groupField}) && !(_id in path("drafts.**"))`,
+                )
+                .child(drillDown),
+            ),
+        ]),
     )
 }
+
+const CRUISE_AREAS = [
+  { title: "Ha Long Bay", value: "Ha Long Bay" },
+  { title: "Lan Ha Bay", value: "Lan Ha Bay" },
+  { title: "Bai Tu Long Bay", value: "Bai Tu Long Bay" },
+  { title: "Mekong Delta", value: "Mekong Delta" },
+]
+
+const TOUR_TYPES = [
+  { title: "Private", value: "private" },
+  { title: "Group", value: "group" },
+  { title: "Family", value: "family" },
+  { title: "Luxury", value: "luxury" },
+  { title: "Adventure", value: "adventure" },
+  { title: "Cultural", value: "cultural" },
+]
 
 export default defineConfig({
   basePath: "/studio",
@@ -81,7 +177,6 @@ export default defineConfig({
         S.list()
           .title("Content")
           .items([
-            // Site Settings — one document per language
             S.listItem()
               .title("⚙️ Site Settings")
               .id("siteSettings")
@@ -102,7 +197,6 @@ export default defineConfig({
                   ),
               ),
             S.divider(),
-            // Parent+child types
             S.listItem()
               .title("✍️ Authors")
               .id("blogAuthor")
@@ -114,19 +208,23 @@ export default defineConfig({
               childType: "blogPostTranslation",
               childRefField: "blogPost",
             }),
-            parentChildStructure(S, {
+            groupedProductStructure(S, {
               parentType: "cruise",
               parentTitle: "Cruises",
               icon: "🚢",
               childType: "cruiseTranslation",
               childRefField: "cruise",
+              groupField: "cruiseArea",
+              groups: CRUISE_AREAS,
             }),
-            parentChildStructure(S, {
+            groupedProductStructure(S, {
               parentType: "tour",
               parentTitle: "Tours",
               icon: "🗺️",
               childType: "tourTranslation",
               childRefField: "tour",
+              groupField: "tourType",
+              groups: TOUR_TYPES,
             }),
             parentChildStructure(S, {
               parentType: "teamMember",
@@ -137,7 +235,7 @@ export default defineConfig({
             }),
             S.listItem()
               .title("External Reviews")
-              .icon(() => "\u2B50")
+              .icon(() => "⭐")
               .id("externalReview")
               .child(S.documentTypeList("externalReview").title("External Reviews")),
             parentChildStructure(S, {
