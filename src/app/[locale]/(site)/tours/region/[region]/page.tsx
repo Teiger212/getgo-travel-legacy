@@ -72,10 +72,11 @@ export default async function TourRegionPage({
 
   setRequestLocale(locale)
 
-  const [t, tDur, nt, allTours] = await Promise.all([
+  const [t, tDur, nt, tTours, allTours] = await Promise.all([
     getTranslations("tourRegions"),
     getTranslations("tourDurations"),
     getTranslations("nav"),
+    getTranslations("tours"),
     sanityFetch<SanityTour[]>({
       query: TOURS_QUERY,
       params: { language: locale },
@@ -122,7 +123,7 @@ export default async function TourRegionPage({
       breadcrumbs={[
         { label: nt("home"), href: "/" },
         { label: nt("tours"), href: "/tours" },
-        { label: heading },
+        { label: tTours(`region_${region}` as Parameters<typeof tTours>[0]) },
       ]}
       locale={locale}
     >
@@ -150,6 +151,7 @@ export default async function TourRegionPage({
         totalCount={totalCount}
         filteredCount={filteredCount}
         featuredItem={null}
+        lockedFilters={["region"]}
       />
     </ListingPageLayout>
   )

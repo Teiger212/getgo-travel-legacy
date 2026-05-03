@@ -8,7 +8,7 @@ import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { BASE_URL } from "@/lib/constants"
 import { CRUISE_AREA_SLUGS, getCruiseAreaBySlug } from "@/lib/cruise-areas"
 import { CRUISE_DURATIONS } from "@/lib/cruise-durations"
-import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
+import { filterAndSortCruises, matchDuration } from "@/lib/cruise-filter-helpers"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import {
@@ -107,7 +107,7 @@ export default async function CruiseAreaPage({
   const quickLinks = CRUISE_DURATIONS.map((d) => ({
     href: `/cruises/area/${area}/${d.slug}` as string,
     label: tDur(`${d.i18nKey}.label` as Parameters<typeof tDur>[0]),
-    count: areaCruises.filter((c) => c.durationDays === d.days).length,
+    count: areaCruises.filter((c) => matchDuration([d.filterValue], c.durationDays)).length,
     active: false,
   })).filter((l) => l.count > 0)
 
@@ -118,7 +118,7 @@ export default async function CruiseAreaPage({
       breadcrumbs={[
         { label: nt("home"), href: "/" },
         { label: nt("cruises"), href: "/cruises" },
-        { label: heading },
+        { label: cruiseArea.sanityValue },
       ]}
       locale={locale}
     >
@@ -147,6 +147,7 @@ export default async function CruiseAreaPage({
         totalCount={totalCount}
         filteredCount={filteredCount}
         featuredItem={null}
+        lockedFilters={["location"]}
       />
     </ListingPageLayout>
   )

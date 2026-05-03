@@ -39,11 +39,11 @@ export async function generateMetadata({
   if (!tourDuration) return { title: "Not Found", robots: { index: false, follow: false } }
 
   setRequestLocale(locale)
-  const [tRegion, tDur] = await Promise.all([
-    getTranslations("tourRegions"),
+  const [tDur, tTours] = await Promise.all([
     getTranslations("tourDurations"),
+    getTranslations("tours"),
   ])
-  const regionName = tRegion(`${region}.heading` as Parameters<typeof tRegion>[0])
+  const regionName = tTours(`region_${region}` as Parameters<typeof tTours>[0])
   const title = tDur(`${tourDuration.i18nKey}.metaTitle` as Parameters<typeof tDur>[0], {
     regionName,
   })
@@ -86,10 +86,10 @@ export default async function TourRegionDurationPage({
 
   setRequestLocale(locale)
 
-  const [tRegion, tDur, nt, allTours] = await Promise.all([
-    getTranslations("tourRegions"),
+  const [tDur, nt, tTours, allTours] = await Promise.all([
     getTranslations("tourDurations"),
     getTranslations("nav"),
+    getTranslations("tours"),
     sanityFetch<SanityTour[]>({
       query: TOURS_QUERY,
       params: { language: locale },
@@ -123,7 +123,7 @@ export default async function TourRegionDurationPage({
     spWithoutDuration,
   )
 
-  const regionName = tRegion(`${region}.heading` as Parameters<typeof tRegion>[0])
+  const regionName = tTours(`region_${region}` as Parameters<typeof tTours>[0])
   const heading = tDur(`${tourDuration.i18nKey}.heading` as Parameters<typeof tDur>[0], {
     regionName,
   })
@@ -178,6 +178,7 @@ export default async function TourRegionDurationPage({
         totalCount={totalCount}
         filteredCount={filteredCount}
         featuredItem={null}
+        lockedFilters={["region", "duration"]}
       />
     </ListingPageLayout>
   )

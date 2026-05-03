@@ -19,6 +19,7 @@ interface CruiseGridProps {
   totalCount: number
   filteredCount: number
   featuredItem?: ProductCardData | null
+  lockedFilters?: string[]
 }
 
 export async function CruiseGrid({
@@ -26,6 +27,7 @@ export async function CruiseGrid({
   totalCount,
   filteredCount,
   featuredItem,
+  lockedFilters,
 }: CruiseGridProps) {
   const ct = await getTranslations("cruises")
   const tc = await getTranslations("common")
@@ -38,7 +40,11 @@ export async function CruiseGrid({
           No overscroll-contain: once the user scrolls past the filter list,
           the page takes over and the footer becomes reachable. */}
       <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
+        <CruiseFilters
+          totalCount={totalCount}
+          filteredCount={filteredCount}
+          lockedFilters={lockedFilters}
+        />
       </aside>
 
       {/* Main content column: mobile filter bar + product grid.
@@ -48,7 +54,11 @@ export async function CruiseGrid({
           grid's bottom edge is what makes the footer actually reachable. */}
       <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
         <div className="lg:hidden">
-          <CruiseFilters totalCount={totalCount} filteredCount={filteredCount} />
+          <CruiseFilters
+            totalCount={totalCount}
+            filteredCount={filteredCount}
+            lockedFilters={lockedFilters}
+          />
         </div>
 
         {featuredItem && (

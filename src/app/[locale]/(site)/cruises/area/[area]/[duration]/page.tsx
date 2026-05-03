@@ -12,7 +12,7 @@ import {
   CRUISE_DURATIONS,
   getCruiseDurationBySlug,
 } from "@/lib/cruise-durations"
-import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
+import { filterAndSortCruises, matchDuration } from "@/lib/cruise-filter-helpers"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
 import {
@@ -44,11 +44,8 @@ export async function generateMetadata({
     return { title: "Not Found", robots: { index: false, follow: false } }
 
   setRequestLocale(locale)
-  const [tArea, tDur] = await Promise.all([
-    getTranslations("cruiseAreas"),
-    getTranslations("cruiseDurations"),
-  ])
-  const areaName = tArea(`${cruiseArea.i18nKey}.heading` as Parameters<typeof tArea>[0])
+  const tDur = await getTranslations("cruiseDurations")
+  const areaName = cruiseArea.sanityValue
   const title = tDur(`${cruiseDuration.i18nKey}.metaTitle` as Parameters<typeof tDur>[0], {
     areaName,
   })
@@ -91,8 +88,7 @@ export default async function CruiseAreaDurationPage({
 
   setRequestLocale(locale)
 
-  const [tArea, tDur, nt, sanityCruises] = await Promise.all([
-    getTranslations("cruiseAreas"),
+  const [tDur, nt, sanityCruises] = await Promise.all([
     getTranslations("cruiseDurations"),
     getTranslations("nav"),
     sanityFetch<SanityCruise[]>({
@@ -104,7 +100,9 @@ export default async function CruiseAreaDurationPage({
 
   const allCruises = sanityCruises ?? []
   const areaCruises = allCruises.filter((c) => c.cruiseArea === cruiseArea.sanityValue)
-  const durationCruises = areaCruises.filter((c) => c.durationDays === cruiseDuration.days)
+  const durationCruises = areaCruises.filter((c) =>
+    matchDuration([cruiseDuration.filterValue], c.durationDays),
+  )
 
   if (durationCruises.length === 0) notFound()
 
@@ -120,9 +118,8 @@ export default async function CruiseAreaDurationPage({
     spWithoutDuration,
   )
 
-  const areaName = tArea(`${cruiseArea.i18nKey}.heading` as Parameters<typeof tArea>[0])
   const heading = tDur(`${cruiseDuration.i18nKey}.heading` as Parameters<typeof tDur>[0], {
-    areaName,
+    areaName: cruiseArea.sanityValue,
   })
   const intro = tDur(`${cruiseDuration.i18nKey}.intro` as Parameters<typeof tDur>[0])
   const pageUrl = buildCanonicalUrl(`/cruises/area/${area}/${duration}`, locale)
@@ -135,7 +132,7 @@ export default async function CruiseAreaDurationPage({
   const quickLinks = CRUISE_DURATIONS.map((d) => ({
     href: `/cruises/area/${area}/${d.slug}` as string,
     label: tDur(`${d.i18nKey}.label` as Parameters<typeof tDur>[0]),
-    count: areaCruises.filter((c) => c.durationDays === d.days).length,
+    count: areaCruises.filter((c) => matchDuration([d.filterValue], c.durationDays)).length,
     active: d.slug === duration,
   })).filter((l) => l.count > 0)
 
@@ -146,7 +143,7 @@ export default async function CruiseAreaDurationPage({
       breadcrumbs={[
         { label: nt("home"), href: "/" },
         { label: nt("cruises"), href: "/cruises" },
-        { label: areaName, href: `/cruises/area/${area}` },
+        { label: cruiseArea.sanityValue, href: `/cruises/area/${area}` },
         { label: tDur(`${cruiseDuration.i18nKey}.label` as Parameters<typeof tDur>[0]) },
       ]}
       locale={locale}
@@ -179,6 +176,7 @@ export default async function CruiseAreaDurationPage({
         totalCount={totalCount}
         filteredCount={filteredCount}
         featuredItem={null}
+        lockedFilters={["location", "duration"]}
       />
     </ListingPageLayout>
   )

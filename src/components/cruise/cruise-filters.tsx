@@ -14,9 +14,14 @@ import { CRUISE_FILTER_KEYS } from "@/lib/cruise-filter-helpers"
 interface CruiseFiltersProps {
   totalCount: number
   filteredCount: number
+  lockedFilters?: string[]
 }
 
-export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps) {
+export function CruiseFilters({
+  totalCount,
+  filteredCount,
+  lockedFilters = [],
+}: CruiseFiltersProps) {
   const t = useTranslations("cruises")
   const tl = useTranslations("listing")
   const tc = useTranslations("common")
@@ -70,6 +75,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
       {
         id: "location",
         label: t("location"),
+        disabled: lockedFilters.includes("location"),
         options: [
           { value: "halong", label: t("locationHalong") },
           { value: "lanha", label: t("locationLanha") },
@@ -93,6 +99,7 @@ export function CruiseFilters({ totalCount, filteredCount }: CruiseFiltersProps)
       {
         id: "duration",
         label: t("duration"),
+        disabled: lockedFilters.includes("duration"),
         options: [
           { value: "day", label: t("dayTrip") },
           { value: "overnight", label: t("overnight") },

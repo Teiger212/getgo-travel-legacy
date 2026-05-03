@@ -27,8 +27,8 @@ export function DurationQuickLinks({
   const allActive = activeDuration === null
 
   return (
-    <div className="mb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
-      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+    <div className="mt-4 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div className="flex gap-3 overflow-x-auto pb-1 scrollbar-hide">
         <Link
           href={allHref}
           className={[

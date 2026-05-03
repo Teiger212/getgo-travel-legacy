@@ -710,32 +710,25 @@
   "cruiseDurations": {
     "allDurations": "Tất cả các thời lượng",
     "oneDay": {
-      "label": "Tham quan trong ngày (1 ngày)",
+      "label": "Tham quan trong ngày",
       "metaTitle": "Du thuyền tham quan trong ngày tại {areaName}",
       "metaDescription": "Duyệt qua các du thuyền tham quan trong ngày ở {areaName}. Khởi hành vào buổi sáng, trở về vào buổi tối — không cần ở qua đêm. Được đánh giá và kiểm chứng bởi đội ngũ địa phương của chúng tôi.",
       "heading": "{areaName} — Du thuyền tham quan trong ngày",
       "intro": "Du thuyền tham quan trong ngày khởi hành và trở về cùng ngày. Hoàn hảo cho những lịch trình hạn chế thời gian."
     },
     "twoDay": {
-      "label": "2 Ngày / 1 Đêm",
+      "label": "Qua đêm",
       "metaTitle": "Du thuyền 2 ngày ở {areaName}",
       "metaDescription": "So sánh du thuyền 2 ngày, 1 đêm ở {areaName}. Một đêm trên mặt nước cho bạn thời gian để khám phá hang động, chèo thuyền kayak và chứng kiến bình minh trên vịnh.",
       "heading": "{areaName} — Du thuyền 2 ngày",
       "intro": "Du thuyền 2 ngày với một đêm trên vịnh. Lựa chọn phổ biến nhất cho những du khách lần đầu ghé thăm."
     },
-    "threeDay": {
-      "label": "3 Ngày / 2 Đêm",
-      "metaTitle": "Du thuyền 3 ngày ở {areaName}",
-      "metaDescription": "Khám phá du thuyền 3 ngày, 2 đêm ở {areaName}. Đủ thời gian để tiếp cận những neo đậu yên tĩnh, tham gia các chuyến chèo kayak và trải nghiệm vịnh theo nhịp độ thoải mái.",
-      "heading": "{areaName} — Du thuyền 3 ngày",
-      "intro": "Ba ngày bao quanh bởi vịnh — đủ thời gian để khám phá hang động, chèo kayak và thư giãn ở neo."
-    },
-    "fourDay": {
-      "label": "4 Ngày / 3 Đêm",
-      "metaTitle": "Du thuyền 4 ngày ở {areaName}",
-      "metaDescription": "Du thuyền mở rộng 4 ngày, 3 đêm ở {areaName} dành cho du khách muốn khám phá sâu hơn. Những vịnh xa xôi, thăm quan làng mạc và những ngày yên tĩnh trên mặt nước.",
-      "heading": "{areaName} — Du thuyền 4 ngày",
-      "intro": "Các chuyến du thuyền mở rộng 4 ngày dành cho những ai muốn khám phá sâu hơn và chậm hơn trên vịnh."
+    "multiDay": {
+      "label": "Nhiều ngày",
+      "metaTitle": "Du thuyền nhiều ngày ở {areaName}",
+      "metaDescription": "Khám phá du thuyền nhiều ngày ở {areaName} — 3 ngày trở lên trên mặt nước. Đủ thời gian để tiếp cận những neo đậu yên tĩnh, chèo kayak vào các vịnh ẩn và thực sự thư giãn tại neo đậu.",
+      "heading": "{areaName} — Du thuyền nhiều ngày",
+      "intro": "Ba ngày trở lên trên vịnh — đủ thời gian để khám phá sâu hơn, tìm hiểu những góc khuất yên tĩnh và thức dậy hai lần trên mặt nước."
     }
   },
   "tourDurations": {
@@ -748,21 +741,21 @@
       "intro": "Tour có hướng dẫn một ngày không cần chỗ ở."
     },
     "shortTours": {
-      "label": "2–7 Ngày",
+      "label": "Ngắn 2–7 ngày",
       "metaTitle": "Tour {regionName} ngắn (2–7 Ngày)",
       "metaDescription": "Tour ngắn ở {regionName} từ 2 đến 7 ngày. Lý tưởng để thêm một điểm nổi bật khu vực vào lịch trình dài hơn ở Việt Nam, với nhóm nhỏ và hướng dẫn địa phương.",
       "heading": "{regionName} — Tour ngắn (2–7 Ngày)",
       "intro": "Tour đa ngày ngắn lý tưởng để thêm một điểm nổi bật khu vực vào chuyến đi Việt Nam dài hơn."
     },
     "mediumTours": {
-      "label": "8–14 Ngày",
+      "label": "Trung bình 8–14 ngày",
       "metaTitle": "Tour {regionName} (8–14 Ngày)",
       "metaDescription": "Tour 8 đến 14 ngày ở {regionName} vượt xa những điểm nổi bật. Tốc độ chậm hơn, tương tác địa phương nhiều hơn, và thời gian để trải nghiệm cuộc sống hàng ngày của người Việt.",
       "heading": "{regionName} — Tour (8–14 Ngày)",
       "intro": "Tour chiều dài giữa với thời gian vượt quá những điểm nổi bật và khám phá chi tiết."
     },
     "longTours": {
-      "label": "15+ Ngày",
+      "label": "Dài 15+ ngày",
       "metaTitle": "Tour mở rộng {regionName} (15+ Ngày)",
       "metaDescription": "Tour mở rộng ở {regionName} kéo dài 15 ngày trở lên. Dành cho du khách muốn trải nghiệm yên tĩnh, sâu sắc với độc lập toàn diện trong văn hóa địa phương.",
       "heading": "{regionName} — Tour mở rộng (15+ Ngày)",

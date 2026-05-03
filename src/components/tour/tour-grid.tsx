@@ -18,9 +18,16 @@ interface TourGridProps {
   totalCount: number
   filteredCount: number
   featuredItem?: ProductCardData | null
+  lockedFilters?: string[]
 }
 
-export async function TourGrid({ tours, totalCount, filteredCount, featuredItem }: TourGridProps) {
+export async function TourGrid({
+  tours,
+  totalCount,
+  filteredCount,
+  featuredItem,
+  lockedFilters,
+}: TourGridProps) {
   const t = await getTranslations("tours")
   const tc = await getTranslations("common")
 
@@ -31,14 +38,22 @@ export async function TourGrid({ tours, totalCount, filteredCount, featuredItem 
       {/* Sticky, scrollable sidebar. No overscroll-contain so scroll chains to
           the page at the end of the filter list — footer stays reachable. */}
       <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
+        <TourFilters
+          totalCount={totalCount}
+          filteredCount={filteredCount}
+          lockedFilters={lockedFilters}
+        />
       </aside>
 
       {/* Main content column: bounded + internal scroll, wheel chains to the
           page at the edges (no overscroll-contain) so footer stays reachable. */}
       <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-3">
         <div className="lg:hidden">
-          <TourFilters totalCount={totalCount} filteredCount={filteredCount} />
+          <TourFilters
+            totalCount={totalCount}
+            filteredCount={filteredCount}
+            lockedFilters={lockedFilters}
+          />
         </div>
 
         {featuredItem && (

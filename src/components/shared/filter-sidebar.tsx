@@ -20,6 +20,7 @@ export interface FilterSection {
   options: FilterOption[]
   activeValues: string[]
   onChange: (value: string, checked: boolean) => void
+  disabled?: boolean
 }
 
 interface FilterSidebarProps {
@@ -51,7 +52,11 @@ export function FilterSidebar({
 
       <Accordion type="multiple">
         {sections.map((section) => (
-          <AccordionItem key={section.id} value={section.id}>
+          <AccordionItem
+            key={section.id}
+            value={section.id}
+            className={section.disabled ? "pointer-events-none opacity-50" : undefined}
+          >
             <AccordionTrigger className="py-4 text-sm font-semibold hover:no-underline">
               <span className="flex items-center gap-2">
                 {section.label}

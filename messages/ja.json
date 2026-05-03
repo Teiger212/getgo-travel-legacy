@@ -711,32 +711,25 @@
   "cruiseDurations": {
     "allDurations": "すべての期間",
     "oneDay": {
-      "label": "日帰り（1日）",
+      "label": "日帰り",
       "metaTitle": "{areaName}日帰りクルーズ",
       "metaDescription": "{areaName}の日帰りクルーズを閲覧します。朝に出発し、夕方に帰着 — 夜を過ごす必要はありません。地元のチームによってレビューおよび検証済み。",
       "heading": "{areaName} — 日帰りクルーズ",
       "intro": "同じ日に出発して戻る日帰りクルーズ。時間に限りのある日程に最適です。"
     },
     "twoDay": {
-      "label": "2日間/1泊",
+      "label": "1泊2日",
       "metaTitle": "{areaName}2日間クルーズ",
       "metaDescription": "{areaName}の2日間1泊のクルーズを比較します。海上で過ごす1泊で、洞窟を探検し、カヤックをし、湾の日の出を見る時間が得られます。",
       "heading": "{areaName} — 2日間クルーズ",
       "intro": "湾上で1泊を過ごす2日間のクルーズ。初めての訪問者に最も人気のある選択肢です。"
     },
-    "threeDay": {
-      "label": "3日間/2泊",
-      "metaTitle": "{areaName}3日間クルーズ",
-      "metaDescription": "{areaName}の3日間2泊のクルーズを探索します。静かな停泊地に到達し、カヤック遠足に参加し、ゆったりとしたペースで湾を体験するのに十分な時間があります。",
-      "heading": "{areaName} — 3日間クルーズ",
-      "intro": "湾に没入した3日間 — 洞窟を探検し、カヤックをし、停泊地で休息するのに十分な時間。"
-    },
-    "fourDay": {
-      "label": "4日間/3泊",
-      "metaTitle": "{areaName}4日間クルーズ",
-      "metaDescription": "より深く探索したい旅行者向けの{areaName}の延長4日間3泊クルーズ。離島の入り江、村訪問、水上での余裕のある日々。",
-      "heading": "{areaName} — 4日間クルーズ",
-      "intro": "湾をより深く、より遅く探索したい人向けの延長4日間の航海。"
+    "multiDay": {
+      "label": "複数泊",
+      "metaTitle": "{areaName}複数泊クルーズ",
+      "metaDescription": "{areaName}の複数泊クルーズを探索します — 水上で3日間以上。より静かな停泊地に到達し、隠れた入り江をカヤックで探検し、錨を下ろして本当にくつろぐのに十分な時間があります。",
+      "heading": "{areaName} — 複数泊クルーズ",
+      "intro": "湾上で3日間以上 — より深く探索し、静かな場所を発見し、水上で2度目の朝を迎えるのに十分な時間。"
     }
   },
   "tourDurations": {
@@ -749,21 +742,21 @@
       "intro": "宿泊の必要がない単日ガイド付きツアー。"
     },
     "shortTours": {
-      "label": "2～7日間",
+      "label": "短期 2～7日間",
       "metaTitle": "{regionName}短期ツアー（2～7日間）",
       "metaDescription": "{regionName}の2～7日間の短期ツアー。より長いベトナムの日程に地域のハイライトを追加するのに理想的で、小規模グループと地元のガイド付き。",
       "heading": "{regionName} — 短期ツアー（2～7日間）",
       "intro": "より長いベトナム旅行に地域のハイライトを追加するのに理想的な短い複数日ツアー。"
     },
     "mediumTours": {
-      "label": "8～14日間",
+      "label": "中期 8～14日間",
       "metaTitle": "{regionName}ツアー（8～14日間）",
       "metaDescription": "{regionName}の8～14日間のツアーはハイライトを超えて行きます。より遅いペース、より多くのローカルインタラクション、日常のベトナム生活を体験する時間。",
       "heading": "{regionName} — ツアー（8～14日間）",
       "intro": "ハイライトを超えて詳細を発見する時間がある中程度の長さのツアー。"
     },
     "longTours": {
-      "label": "15日間以上",
+      "label": "長期 15日間以上",
       "metaTitle": "{regionName}延長ツアー（15日間以上）",
       "metaDescription": "15日間以上続く{regionName}の延長ツアー。ゆったりとした深い体験と地元文化への完全な没入を望む旅行者向け。",
       "heading": "{regionName} — 延長ツアー（15日間以上）",

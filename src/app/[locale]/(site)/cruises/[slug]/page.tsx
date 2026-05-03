@@ -69,7 +69,8 @@ export async function generateMetadata({
 
   const tdurationFormat = await getTranslations({ locale, namespace: "durationFormat" })
   const durationLabel = formatDuration(cruise.durationDays, cruise.durationNights, tdurationFormat)
-  const title = cruise.seo?.metaTitle || `${cruise.name} — ${durationLabel}`
+  const title =
+    cruise.seo?.metaTitle ?? (durationLabel ? `${cruise.name} — ${durationLabel}` : cruise.name)
   const description =
     cruise.seo?.metaDescription ||
     cruise.description ||
@@ -107,12 +108,11 @@ export default async function CruiseDetailPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
 
-  const [t, tc, tb, nt, ta, tdurationFormat, sanityCruise] = await Promise.all([
+  const [t, tc, tb, nt, tdurationFormat, sanityCruise] = await Promise.all([
     getTranslations("cruiseDetail"),
     getTranslations("common"),
     getTranslations("booking"),
     getTranslations("nav"),
-    getTranslations("cruiseAreas"),
     getTranslations("durationFormat"),
     getCachedCruise(slug, locale),
   ])
@@ -138,7 +138,7 @@ export default async function CruiseDetailPage({
             ...(area
               ? [
                   {
-                    label: ta(`${area.i18nKey}.heading` as Parameters<typeof ta>[0]),
+                    label: area.sanityValue,
                     href: `/cruises/area/${area.slug}`,
                   },
                 ]
