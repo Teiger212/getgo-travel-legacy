@@ -706,5 +706,67 @@
       "heading": "Mekong Delta Tours",
       "intro": "Navigate a maze of waterways by boat, barter for tropical fruit at dawn floating markets, cycle through coconut palm groves, and taste the freshest river seafood in Vietnam."
     }
+  },
+  "cruiseDurations": {
+    "allDurations": "All durations",
+    "oneDay": {
+      "label": "Day Trip (1 day)",
+      "metaTitle": "{areaName} Day Cruises",
+      "metaDescription": "Browse day trip cruises in {areaName}. Depart in the morning, return by evening — no overnight stay required. Reviewed and vetted by our local team.",
+      "heading": "{areaName} — Day Trip Cruises",
+      "intro": "Day trip cruises departing and returning the same day. Perfect for time-limited itineraries."
+    },
+    "twoDay": {
+      "label": "2 Days / 1 Night",
+      "metaTitle": "{areaName} 2-Day Cruises",
+      "metaDescription": "Compare 2-day, 1-night cruises in {areaName}. One night on the water gives you time to explore caves, kayak, and watch the sunrise over the bay.",
+      "heading": "{areaName} — 2-Day Cruises",
+      "intro": "Two-day cruises with one overnight on the bay. The most popular choice for first-time visitors."
+    },
+    "threeDay": {
+      "label": "3 Days / 2 Nights",
+      "metaTitle": "{areaName} 3-Day Cruises",
+      "metaDescription": "Explore 3-day, 2-night cruises in {areaName}. Enough time to reach quieter anchorages, join kayaking excursions, and experience the bay at a relaxed pace.",
+      "heading": "{areaName} — 3-Day Cruises",
+      "intro": "Three days immersed in the bay — enough time to explore caves, kayak, and unwind at anchor."
+    },
+    "fourDay": {
+      "label": "4 Days / 3 Nights",
+      "metaTitle": "{areaName} 4-Day Cruises",
+      "metaDescription": "Extended 4-day, 3-night cruises in {areaName} for travelers who want to go deeper. Remote coves, village visits, and unhurried days on the water.",
+      "heading": "{areaName} — 4-Day Cruises",
+      "intro": "Extended four-day voyages for those who want to go deeper and slower into the bay."
+    }
+  },
+  "tourDurations": {
+    "allDurations": "All durations",
+    "dayTours": {
+      "label": "Day Tours",
+      "metaTitle": "{regionName} Day Tours",
+      "metaDescription": "Single-day guided tours in {regionName}. No accommodation needed — join in the morning and return by evening. All entry fees and transport included.",
+      "heading": "{regionName} — Day Tours",
+      "intro": "Single-day guided tours with no accommodation needed."
+    },
+    "shortTours": {
+      "label": "2–7 Days",
+      "metaTitle": "Short {regionName} Tours (2–7 Days)",
+      "metaDescription": "Short tours of {regionName} from 2 to 7 days. Ideal for adding a regional highlight to a longer Vietnam itinerary, with small groups and local guides.",
+      "heading": "{regionName} — Short Tours (2–7 Days)",
+      "intro": "Short multi-day tours ideal for adding a regional highlight to a longer Vietnam trip."
+    },
+    "mediumTours": {
+      "label": "8–14 Days",
+      "metaTitle": "{regionName} Tours (8–14 Days)",
+      "metaDescription": "8 to 14-day tours of {regionName} that go beyond the highlights. Slower pace, more local interaction, and time to experience everyday Vietnamese life.",
+      "heading": "{regionName} — Tours (8–14 Days)",
+      "intro": "Mid-length tours with time to go beyond the highlights and discover the details."
+    },
+    "longTours": {
+      "label": "15+ Days",
+      "metaTitle": "Extended {regionName} Tours (15+ Days)",
+      "metaDescription": "Extended tours of {regionName} lasting 15 days or more. For travelers who want an unhurried, in-depth experience with full immersion in local culture.",
+      "heading": "{regionName} — Extended Tours (15+ Days)",
+      "intro": "Extended journeys for travelers who want an unhurried, in-depth experience."
+    }
   }
 }

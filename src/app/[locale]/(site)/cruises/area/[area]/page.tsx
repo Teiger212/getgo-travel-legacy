@@ -3,9 +3,11 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { CruiseGrid } from "@/components/cruise/cruise-grid"
+import { DurationQuickLinks } from "@/components/shared/duration-quick-links"
 import { ListingPageLayout } from "@/components/shared/listing-page-layout"
 import { BASE_URL } from "@/lib/constants"
 import { CRUISE_AREA_SLUGS, getCruiseAreaBySlug } from "@/lib/cruise-areas"
+import { CRUISE_DURATIONS } from "@/lib/cruise-durations"
 import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
@@ -71,8 +73,9 @@ export default async function CruiseAreaPage({
 
   setRequestLocale(locale)
 
-  const [t, nt, sanityCruises] = await Promise.all([
+  const [t, tDur, nt, sanityCruises] = await Promise.all([
     getTranslations("cruiseAreas"),
+    getTranslations("cruiseDurations"),
     getTranslations("nav"),
     sanityFetch<SanityCruise[]>({
       query: CRUISES_QUERY,
@@ -101,6 +104,13 @@ export default async function CruiseAreaPage({
     url: buildCanonicalUrl(`/cruises/${c.slug}`, locale),
   }))
 
+  const quickLinks = CRUISE_DURATIONS.map((d) => ({
+    href: `/cruises/area/${area}/${d.slug}` as string,
+    label: tDur(`${d.i18nKey}.label` as Parameters<typeof tDur>[0]),
+    count: areaCruises.filter((c) => c.durationDays === d.days).length,
+    active: false,
+  })).filter((l) => l.count > 0)
+
   return (
     <ListingPageLayout
       title={heading}
@@ -124,6 +134,13 @@ export default async function CruiseAreaPage({
           buildCruiseDestination(cruiseArea.sanityValue, `${pageUrl}/#destination`),
         )}
         scriptKey="graph"
+      />
+      <DurationQuickLinks
+        allHref={`/cruises/area/${area}`}
+        allLabel={tDur("allDurations")}
+        allCount={areaCruises.length}
+        activeDuration={null}
+        links={quickLinks}
       />
       <CruiseGrid
         cruises={filtered}

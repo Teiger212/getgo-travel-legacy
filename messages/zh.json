@@ -707,5 +707,67 @@
       "heading": "湄公河三角洲旅游",
       "intro": "乘船穿越迷宫般的水道，在黎明的水上市场讨价还价购买热带水果，骑自行车穿过椰林，品尝越南最新鲜的河鲜。"
     }
+  },
+  "cruiseDurations": {
+    "allDurations": "所有时长",
+    "oneDay": {
+      "label": "一日游（1天）",
+      "metaTitle": "{areaName}一日游船",
+      "metaDescription": "浏览{areaName}的一日游船。早上出发，晚上返回 — 无需在船上过夜。由我们的当地团队评审和验证。",
+      "heading": "{areaName} — 一日游船",
+      "intro": "同日出发和返回的一日游船。非常适合时间有限的行程。"
+    },
+    "twoDay": {
+      "label": "2天1夜",
+      "metaTitle": "{areaName}2天游船",
+      "metaDescription": "对比{areaName}的2天1夜游船。在水上呆一晚可以让您有时间探索洞穴、划皮划艇并欣赏海湾日出。",
+      "heading": "{areaName} — 2天游船",
+      "intro": "2天游船，在海湾上过一晚。这是首次游客的最受欢迎选择。"
+    },
+    "threeDay": {
+      "label": "3天2夜",
+      "metaTitle": "{areaName}3天游船",
+      "metaDescription": "探索{areaName}的3天2夜游船。有足够的时间到达偏远的锚地、参加皮划艇远足并以悠闲的节奏体验海湾。",
+      "heading": "{areaName} — 3天游船",
+      "intro": "3天沉浸在海湾中 — 有足够的时间探索洞穴、划皮划艇和在锚地放松。"
+    },
+    "fourDay": {
+      "label": "4天3夜",
+      "metaTitle": "{areaName}4天游船",
+      "metaDescription": "为希望深入探索的旅行者提供{areaName}的延长4天3夜游船。偏远海湾、村庄访问和水上悠闲日子。",
+      "heading": "{areaName} — 4天游船",
+      "intro": "延长4天游船，适合那些想要更深入和缓慢探索海湾的人。"
+    }
+  },
+  "tourDurations": {
+    "allDurations": "所有时长",
+    "dayTours": {
+      "label": "一日游",
+      "metaTitle": "{regionName}一日游",
+      "metaDescription": "{regionName}的单日导游游。无需住宿 — 早上参加，晚上返回。所有入场费和交通已包含。",
+      "heading": "{regionName} — 一日游",
+      "intro": "无需住宿的单日导游游。"
+    },
+    "shortTours": {
+      "label": "2–7天",
+      "metaTitle": "{regionName}短途旅游（2–7天）",
+      "metaDescription": "{regionName}2至7天的短途旅游。非常适合将地区亮点添加到更长的越南行程中，提供小团体和当地导游。",
+      "heading": "{regionName} — 短途旅游（2–7天）",
+      "intro": "短的多日旅游，非常适合为更长的越南之旅增添地区亮点。"
+    },
+    "mediumTours": {
+      "label": "8–14天",
+      "metaTitle": "{regionName}旅游（8–14天）",
+      "metaDescription": "{regionName}8至14天的旅游，超越常见景点。节奏缓慢，当地互动更多，有时间体验日常越南人的生活。",
+      "heading": "{regionName} — 旅游（8–14天）",
+      "intro": "中等长度旅游，有时间超越亮点并发现细节。"
+    },
+    "longTours": {
+      "label": "15+天",
+      "metaTitle": "{regionName}延长旅游（15+天）",
+      "metaDescription": "{regionName}15天或更长的延长旅游。适合想要悠闲、深入体验和完全沉浸在当地文化中的旅行者。",
+      "heading": "{regionName} — 延长旅游（15+天）",
+      "intro": "为想要悠闲、深入体验的旅行者提供的延长行程。"
+    }
   }
 }
