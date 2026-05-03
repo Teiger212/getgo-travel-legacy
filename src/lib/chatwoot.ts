@@ -18,6 +18,10 @@ export interface ChatwootSubmission {
   utmSource?: string
   utmMedium?: string
   utmCampaign?: string
+  utmTerm?: string
+  utmContent?: string
+  gclid?: string
+  fbclid?: string
   landingPath?: string
   referrer?: string
 }
@@ -126,6 +130,10 @@ function buildAdditionalAttributes(data: ChatwootSubmission): Record<string, str
     utm_source: data.utmSource,
     utm_medium: data.utmMedium,
     utm_campaign: data.utmCampaign,
+    utm_term: data.utmTerm,
+    utm_content: data.utmContent,
+    gclid: data.gclid,
+    fbclid: data.fbclid,
     landing_path: data.landingPath,
     referrer: data.referrer,
   })) {

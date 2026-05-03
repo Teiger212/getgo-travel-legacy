@@ -61,6 +61,8 @@ export async function sendContactEmail(data: unknown) {
   }
 
   const firstTouch = parseAttributionSnapshot(parsed.data.attributionFirstTouch)
+  const lastTouch = parseAttributionSnapshot(parsed.data.attributionLastTouch)
+  const touch = lastTouch ?? firstTouch
 
   // Critical path: file the inquiry into Chatwoot. The contact_created webhook
   // hands off to n8n which creates/links the Twenty Person and routes agent
@@ -75,11 +77,15 @@ export async function sendContactEmail(data: unknown) {
     groupSize: parsed.data.groupSize,
     product: parsed.data.product,
     type: parsed.data.type,
-    utmSource: firstTouch?.utmSource,
-    utmMedium: firstTouch?.utmMedium,
-    utmCampaign: firstTouch?.utmCampaign,
-    landingPath: firstTouch?.landingPath,
-    referrer: firstTouch?.referrer,
+    utmSource: touch?.utmSource,
+    utmMedium: touch?.utmMedium,
+    utmCampaign: touch?.utmCampaign,
+    utmTerm: touch?.utmTerm,
+    utmContent: touch?.utmContent,
+    gclid: touch?.gclid,
+    fbclid: touch?.fbclid,
+    landingPath: touch?.landingPath,
+    referrer: touch?.referrer,
   })
   if (!delivery.ok) {
     return { success: false as const, error: "delivery_failed" } satisfies ContactSubmissionResult
