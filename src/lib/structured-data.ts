@@ -16,6 +16,7 @@ const ORGANIZATION = {
 
 const TRIPADVISOR_URL =
   "https://www.tripadvisor.com/Attraction_Review-g293924-d34034868-Reviews-Getgo_Travel-Hanoi.html"
+const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/ES6caTEvjisWK26WA"
 
 // Individual entities in the graph must NOT include their own @context.
 export function buildJsonLdGraph(...entities: Record<string, unknown>[]) {
@@ -54,7 +55,7 @@ export function generateOrganizationJsonLd(options?: {
     }
   }
   const realSocialUrls = options?.socialLinks?.map((l) => l.url).filter(isRealUrl) ?? []
-  const sameAs = [...new Set([...realSocialUrls, TRIPADVISOR_URL])]
+  const sameAs = [...new Set([...realSocialUrls, TRIPADVISOR_URL, GOOGLE_MAPS_URL])]
 
   const ratingValue = options?.ratingValue
   const ratingCount = options?.ratingCount
@@ -137,10 +138,11 @@ const CRUISE_DESTINATIONS: Record<
   },
 }
 
-function buildCruiseDestination(cruiseArea: string) {
+export function buildCruiseDestination(cruiseArea: string, id?: string) {
   const dest = CRUISE_DESTINATIONS[cruiseArea] ?? CRUISE_DESTINATIONS["Ha Long Bay"]
   return {
     "@type": "TouristDestination" as const,
+    ...(id ? { "@id": id } : {}),
     name: dest.name,
     description: dest.description,
     geo: {
@@ -253,7 +255,7 @@ export function generateArticleJsonLd(options: {
   locale: string
   datePublished?: string
   dateModified?: string
-  authorName: string
+  authorName?: string
   imageUrl?: string
   articleSection?: string
   authorSameAs?: string[]
@@ -284,11 +286,13 @@ export function generateArticleJsonLd(options: {
     ...(dateModified ? { dateModified } : {}),
     ...(imageUrl ? { image: imageUrl } : {}),
     ...(articleSection ? { articleSection } : {}),
-    author: {
-      "@type": "Person",
-      name: authorName,
-      ...(authorSameAs && authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
-    },
+    author: authorName
+      ? {
+          "@type": "Person",
+          name: authorName,
+          ...(authorSameAs && authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
+        }
+      : { "@id": `${BASE_URL}/#organization` },
     publisher: {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,

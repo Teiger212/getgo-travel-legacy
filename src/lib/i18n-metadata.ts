@@ -59,10 +59,19 @@ export async function buildPageMetadata({
   }
 }
 
+// zh needs zh-Hans (script subtag); other locales match their bare code
+const LOCALE_TO_HREFLANG: Record<string, string> = {
+  en: "en",
+  vi: "vi",
+  zh: "zh-Hans",
+  ko: "ko",
+  ja: "ja",
+}
+
 export function getAlternateLanguages(path: string) {
   const languages: Record<string, string> = {}
   for (const locale of routing.locales) {
-    languages[locale] = buildCanonicalUrl(path, locale)
+    languages[LOCALE_TO_HREFLANG[locale] ?? locale] = buildCanonicalUrl(path, locale)
   }
   languages["x-default"] = `${BASE_URL}${path}`
   return languages

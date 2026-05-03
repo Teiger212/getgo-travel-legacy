@@ -56,7 +56,9 @@ export async function generateMetadata({
   const tour = await getCachedTourMeta(slug, locale)
   if (!tour) return { title: "Tour Not Found", robots: { index: false, follow: false } }
 
-  const title = tour.seo?.metaTitle || tour.name
+  const rawTitle = tour.seo?.metaTitle ?? tour.name
+  const brandSuffix = ` | ${BRAND_NAME}`
+  const title = rawTitle.endsWith(brandSuffix) ? rawTitle.slice(0, -brandSuffix.length) : rawTitle
   const description = tour.seo?.metaDescription || tour.description
   const canonical = buildCanonicalUrl(`/tours/${slug}`, locale)
 

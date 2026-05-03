@@ -145,7 +145,7 @@ export default async function BlogPostPage({
               locale,
               datePublished: typedPost.publishedAt ?? undefined,
               dateModified: typedPost._updatedAt,
-              authorName: author?.name ?? brandName,
+              authorName: author?.name,
               brandName,
               imageUrl: imageUrl ?? undefined,
               articleSection: typedPost.category ?? undefined,

@@ -9,7 +9,11 @@ import { CRUISE_AREA_SLUGS, getCruiseAreaBySlug } from "@/lib/cruise-areas"
 import { filterAndSortCruises } from "@/lib/cruise-filter-helpers"
 import { buildCanonicalUrl, getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapCruiseToCard } from "@/lib/sanity-mappers"
-import { buildJsonLdGraph, generateCollectionPageJsonLd } from "@/lib/structured-data"
+import {
+  buildCruiseDestination,
+  buildJsonLdGraph,
+  generateCollectionPageJsonLd,
+} from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
 import { CRUISES_QUERY } from "@/sanity/lib/queries"
 import type { SanityCruise } from "@/sanity/types"
@@ -117,6 +121,7 @@ export default async function CruiseAreaPage({
             locale,
             items: collectionItems,
           }),
+          buildCruiseDestination(cruiseArea.sanityValue, `${pageUrl}/#destination`),
         )}
         scriptKey="graph"
       />
