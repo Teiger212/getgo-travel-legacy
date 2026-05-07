@@ -23,7 +23,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@emailcheck/email-validator-js": "^3.4.3",
+    "@emailcheck/email-validator-js": "^5.0.0",
     "@fontsource/lora": "^5.2.8",
     "@fontsource/plus-jakarta-sans": "^5.2.8",
     "@hookform/resolvers": "^5.2.2",
