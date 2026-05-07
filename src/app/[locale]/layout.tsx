@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata, Viewport } from "next"
 import { Lora, Plus_Jakarta_Sans } from "next/font/google"
@@ -7,7 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { Suspense } from "react"
 import { GoogleAnalytics } from "@/components/layout/analytics"
-import { AnalyticsProvider } from "@/components/layout/analytics-provider"
+import { AnalyticsProvider, VercelAnalytics } from "@/components/layout/analytics-provider"
 import { routing } from "@/i18n/routing"
 import { CLIENT_NAMESPACES } from "@/lib/client-namespaces"
 import { BASE_URL, BRAND_NAME } from "@/lib/constants"
@@ -73,20 +72,7 @@ export default async function LocaleLayout({
           </Suspense>
           {children}
         </NextIntlClientProvider>
-        <Analytics
-          beforeSend={(event) => {
-            // Drop known bots, crawlers, and headless browsers
-            const ua = navigator.userAgent.toLowerCase()
-            if (
-              /bot|crawl|spider|lighthouse|pagespeed|headless|prerender|seo|check|monitor|uptimerobot|pingdom|gtmetrix|semrush|ahrefs|mj12bot|yandex/.test(
-                ua,
-              )
-            ) {
-              return null
-            }
-            return event
-          }}
-        />
+        <VercelAnalytics />
         <SpeedInsights />
       </body>
     </html>
