@@ -252,8 +252,11 @@ const sharedPlugins = [
 // `NEXT_PUBLIC_SANITY_DATASET` (via src/sanity/env.ts) for what it serves
 // publicly — workspaces only affect the Studio editor UI.
 //
-// Production listed first so editors land there by default; staging is the
-// staffing/QA sandbox.
+// Sanity requires unique `basePath`s per workspace, so we nest them under
+// /studio. Visiting /studio renders a workspace picker; editors then land on
+// either /studio/production (default for live editors) or /studio/staging.
+// The Next.js route at src/app/studio/[[...tool]]/page.tsx already catches
+// both via its catch-all segment.
 //
 // `dataset` import from env.ts is intentionally unused here: the studio
 // always exposes both datasets regardless of build env.
@@ -263,7 +266,7 @@ export default defineConfig([
   {
     name: "production",
     title: "🟢 Production (live site)",
-    basePath: "/studio",
+    basePath: "/studio/production",
     projectId,
     dataset: "production",
     schema: sharedSchema,
@@ -272,7 +275,7 @@ export default defineConfig([
   {
     name: "staging",
     title: "🟡 Staging (QA / enrichment)",
-    basePath: "/studio",
+    basePath: "/studio/staging",
     projectId,
     dataset: "staging",
     schema: sharedSchema,
