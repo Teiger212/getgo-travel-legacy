@@ -3,7 +3,7 @@
 import { visionTool } from "@sanity/vision"
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
-import { dataset, projectId } from "./src/sanity/env"
+import { projectId } from "./src/sanity/env"
 import { schemaTypes } from "./src/sanity/schemas/index"
 
 const LANGUAGES = [
@@ -164,89 +164,103 @@ const TOUR_TYPES = [
   { title: "Cultural", value: "cultural" },
 ]
 
-export default defineConfig({
-  basePath: "/studio",
-  projectId,
-  dataset,
-  schema: {
-    types: schemaTypes,
-  },
-  plugins: [
-    structureTool({
-      structure: (S) =>
-        S.list()
-          .title("Content")
-          .items([
-            S.listItem()
-              .title("⚙️ Site Settings")
-              .id("siteSettings")
-              .child(
-                S.list()
-                  .title("Site Settings by Language")
-                  .items(
-                    LANGUAGES.map((lang) =>
-                      S.listItem()
-                        .title(lang.title)
-                        .id(`siteSettings-${lang.id}`)
-                        .child(
-                          S.document()
-                            .schemaType("siteSettings")
-                            .documentId(`siteSettings-${lang.id}`),
-                        ),
-                    ),
+const sharedSchema = { types: schemaTypes }
+
+// biome-ignore lint/suspicious/noExplicitAny: Sanity StructureBuilder types
+const sharedStructure = (S: any) =>
+  S.list()
+    .title("Content")
+    .items([
+      S.listItem()
+        .title("⚙️ Site Settings")
+        .id("siteSettings")
+        .child(
+          S.list()
+            .title("Site Settings by Language")
+            .items(
+              LANGUAGES.map((lang) =>
+                S.listItem()
+                  .title(lang.title)
+                  .id(`siteSettings-${lang.id}`)
+                  .child(
+                    S.document().schemaType("siteSettings").documentId(`siteSettings-${lang.id}`),
                   ),
               ),
-            S.divider(),
-            S.listItem()
-              .title("✍️ Authors")
-              .id("blogAuthor")
-              .child(S.documentTypeList("blogAuthor").title("Authors")),
-            parentChildStructure(S, {
-              parentType: "blogPost",
-              parentTitle: "Blog Posts",
-              icon: "📝",
-              childType: "blogPostTranslation",
-              childRefField: "blogPost",
-            }),
-            groupedProductStructure(S, {
-              parentType: "cruise",
-              parentTitle: "Cruises",
-              icon: "🚢",
-              childType: "cruiseTranslation",
-              childRefField: "cruise",
-              groupField: "cruiseArea",
-              groups: CRUISE_AREAS,
-            }),
-            groupedProductStructure(S, {
-              parentType: "tour",
-              parentTitle: "Tours",
-              icon: "🗺️",
-              childType: "tourTranslation",
-              childRefField: "tour",
-              groupField: "tourType",
-              groups: TOUR_TYPES,
-            }),
-            parentChildStructure(S, {
-              parentType: "teamMember",
-              parentTitle: "Team Members",
-              icon: "👥",
-              childType: "teamMemberTranslation",
-              childRefField: "teamMember",
-            }),
-            S.listItem()
-              .title("External Reviews")
-              .icon(() => "⭐")
-              .id("externalReview")
-              .child(S.documentTypeList("externalReview").title("External Reviews")),
-            parentChildStructure(S, {
-              parentType: "testimonial",
-              parentTitle: "Testimonials",
-              icon: "⭐",
-              childType: "testimonialTranslation",
-              childRefField: "testimonial",
-            }),
-          ]),
-    }),
-    visionTool({ defaultApiVersion: "2024-01-01" }),
-  ],
-})
+            ),
+        ),
+      S.divider(),
+      S.listItem()
+        .title("✍️ Authors")
+        .id("blogAuthor")
+        .child(S.documentTypeList("blogAuthor").title("Authors")),
+      parentChildStructure(S, {
+        parentType: "blogPost",
+        parentTitle: "Blog Posts",
+        icon: "📝",
+        childType: "blogPostTranslation",
+        childRefField: "blogPost",
+      }),
+      groupedProductStructure(S, {
+        parentType: "cruise",
+        parentTitle: "Cruises",
+        icon: "🚢",
+        childType: "cruiseTranslation",
+        childRefField: "cruise",
+        groupField: "cruiseArea",
+        groups: CRUISE_AREAS,
+      }),
+      groupedProductStructure(S, {
+        parentType: "tour",
+        parentTitle: "Tours",
+        icon: "🗺️",
+        childType: "tourTranslation",
+        childRefField: "tour",
+        groupField: "tourType",
+        groups: TOUR_TYPES,
+      }),
+      parentChildStructure(S, {
+        parentType: "teamMember",
+        parentTitle: "Team Members",
+        icon: "👥",
+        childType: "teamMemberTranslation",
+        childRefField: "teamMember",
+      }),
+      S.listItem()
+        .title("External Reviews")
+        .icon(() => "⭐")
+        .id("externalReview")
+        .child(S.documentTypeList("externalReview").title("External Reviews")),
+      parentChildStructure(S, {
+        parentType: "testimonial",
+        parentTitle: "Testimonials",
+        icon: "⭐",
+        childType: "testimonialTranslation",
+        childRefField: "testimonial",
+      }),
+    ])
+
+const sharedPlugins = [
+  structureTool({ structure: sharedStructure }),
+  visionTool({ defaultApiVersion: "2024-01-01" }),
+]
+
+export default defineConfig([
+  {
+    name: "production",
+    title: "🟢 Production (live site)",
+    basePath: "/studio/production",
+    projectId,
+    dataset: "production",
+    schema: sharedSchema,
+    plugins: sharedPlugins,
+  },
+  {
+    name: "staging",
+    title: "🟡 Staging (QA / enrichment)",
+    basePath: "/studio/staging",
+    projectId,
+    dataset: "staging",
+    schema: sharedSchema,
+    plugins: sharedPlugins,
+  },
+])

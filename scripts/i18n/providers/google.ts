@@ -25,7 +25,7 @@ import type {
   TranslationResult,
 } from "./types"
 
-const DEFAULT_MODEL = "gemini-2.5-flash"
+const DEFAULT_MODEL = "gemini-3-flash-preview"
 const MODEL = process.env.I18N_GOOGLE_MODEL || DEFAULT_MODEL
 const MAX_BATCH = 10
 const MAX_CONCURRENCY = 4
@@ -101,6 +101,36 @@ function totalSourceChars(items: TranslationItem[]): number {
   return total
 }
 
+function extractFirstJsonObject(s: string): string {
+  const start = s.indexOf("{")
+  if (start < 0) return s
+  let depth = 0
+  let inString = false
+  let isEscape = false
+  for (let i = start; i < s.length; i++) {
+    const c = s[i]
+    if (isEscape) {
+      isEscape = false
+      continue
+    }
+    if (c === "\\" && inString) {
+      isEscape = true
+      continue
+    }
+    if (c === '"') {
+      inString = !inString
+      continue
+    }
+    if (inString) continue
+    if (c === "{") depth++
+    else if (c === "}") {
+      depth--
+      if (depth === 0) return s.slice(start, i + 1)
+    }
+  }
+  return s.slice(start)
+}
+
 function chunk<T>(arr: T[], size: number): T[][] {
   const out: T[][] = []
   for (let i = 0; i < arr.length; i += size) {
@@ -154,6 +184,11 @@ async function callBatch(
           temperature: 0,
           maxOutputTokens,
           responseMimeType: "application/json",
+          // Disable Gemini 2.5's thinking budget. Thinking tokens count toward
+          // maxOutputTokens, so on multi-doc batches they eat the budget and
+          // the JSON gets truncated mid-string. Same fix we applied in
+          // scripts/extract-and-compare.ts after seeing identical failures.
+          thinkingConfig: { thinkingBudget: 0 },
         },
       })
       const latencyMs = Date.now() - start
@@ -162,9 +197,12 @@ async function callBatch(
       if (!text) {
         throw new Error("google: empty response text")
       }
+      // Gemini occasionally appends a second object or stray prose after the
+      // primary JSON despite responseMimeType=application/json. Slice to the
+      // first balanced top-level {...} before parsing.
       let parsedJson: unknown
       try {
-        parsedJson = JSON.parse(text)
+        parsedJson = JSON.parse(extractFirstJsonObject(text))
       } catch (err) {
         throw new Error(
           `google: failed to JSON.parse response: ${err instanceof Error ? err.message : String(err)}`,

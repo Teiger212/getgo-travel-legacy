@@ -1,6 +1,6 @@
 # Product Content Extraction Prompt
 
-Version: 1.0
+Version: 1.1
 Model: gemini-2.5-flash
 Temperature: 0
 Thinking: disabled
@@ -19,8 +19,14 @@ Return ONLY valid JSON matching the output schema. Use `null` for fields that ge
 
 ## Field Extraction Rules
 
+### name
+The canonical product name as it appears at the top of the page (the H1 or page title). Strip site-wide suffixes like " | Indochina Today Travel" or " - Best 5-Star Experience". Examples: "Amanda Luxury Cruise", "Halong Bay Luxury One Day Cruise", "10 Day Vietnam Classic Tour". Do NOT include duration in the name unless it's part of the boat/tour brand identity. Return `null` only if no clear product name is found.
+
 ### description
 2-3 sentence product summary describing what makes this specific product unique. No marketing fluff, no SEO keywords, no superlatives. Write as if describing it to a friend.
+
+### fullDescription
+A longer overview (3-6 short paragraphs, plain markdown — paragraphs separated by blank lines, no headings, no lists, no links). This is what goes in the page's "Overview" tab. Cover: what the experience is, who it's for, what's iconic about it, what to expect. Pull from the source page's overview / introduction / "About this cruise" sections. Strip emoji bullets, SEO keyword stuffing, and competitor brand mentions. If the source has no overview prose, return `null` (don't fabricate).
 
 ### price
 The lowest advertised price in USD. Extract the number only. If multiple prices exist (per cabin type, per duration), use the lowest. If price is not in USD, convert approximately. Return `null` if no price found.
@@ -30,6 +36,12 @@ Numeric rating (0-5 scale). Return `null` if not found.
 
 ### reviewCount
 Number of reviews. Return `null` if not found.
+
+### durationDays
+Headline duration of the product in days. If the source page advertises **multiple durations** (e.g. "2 Days 1 Night" AND "3 Days 2 Nights"), pick the **shortest/most-prominent** duration block (typically the first or default itinerary shown). Integer. Return `null` if no duration found.
+
+### durationNights
+Headline duration in nights, paired with `durationDays`. For a 2D1N cruise → 1. For a day trip → 0. Integer. Return `null` if not found.
 
 ### includes[]
 Each item describes one tangible thing the guest receives. 3-15 words per item.
@@ -73,6 +85,8 @@ Day-by-day breakdown. Each entry:
 - `meals`: which meals are included (e.g., "B/L/D", "Lunch, Dinner")
 - `accommodation`: where the guest stays that night (e.g., "Overnight on cruise", "Hotel in Sapa")
 
+If the page advertises multiple durations (e.g. 2D1N AND 3D2N), extract the itinerary that matches the chosen `durationDays` above (the shortest/most-prominent). Don't merge two different itineraries.
+
 Extract from structured day-by-day sections. If the page has timestamped schedules (8:00 AM, 10:30 AM), summarize into a coherent description rather than listing every timestamp.
 
 ### cabinTypes[] (cruises only, null for tours)
@@ -94,10 +108,14 @@ Return ONLY this JSON structure. No markdown, no commentary, no explanation.
 
 ```json
 {
+  "name": "string or null",
   "description": "string or null",
+  "fullDescription": "string or null",
   "price": "number or null",
   "rating": "number or null",
   "reviewCount": "number or null",
+  "durationDays": "integer or null",
+  "durationNights": "integer or null",
   "includes": ["string"] or null,
   "excludes": ["string"] or null,
   "highlights": ["string"] or null,
