@@ -101,6 +101,36 @@ function totalSourceChars(items: TranslationItem[]): number {
   return total
 }
 
+function extractFirstJsonObject(s: string): string {
+  const start = s.indexOf("{")
+  if (start < 0) return s
+  let depth = 0
+  let inString = false
+  let isEscape = false
+  for (let i = start; i < s.length; i++) {
+    const c = s[i]
+    if (isEscape) {
+      isEscape = false
+      continue
+    }
+    if (c === "\\" && inString) {
+      isEscape = true
+      continue
+    }
+    if (c === '"') {
+      inString = !inString
+      continue
+    }
+    if (inString) continue
+    if (c === "{") depth++
+    else if (c === "}") {
+      depth--
+      if (depth === 0) return s.slice(start, i + 1)
+    }
+  }
+  return s.slice(start)
+}
+
 function chunk<T>(arr: T[], size: number): T[][] {
   const out: T[][] = []
   for (let i = 0; i < arr.length; i += size) {
@@ -167,9 +197,12 @@ async function callBatch(
       if (!text) {
         throw new Error("google: empty response text")
       }
+      // Gemini occasionally appends a second object or stray prose after the
+      // primary JSON despite responseMimeType=application/json. Slice to the
+      // first balanced top-level {...} before parsing.
       let parsedJson: unknown
       try {
-        parsedJson = JSON.parse(text)
+        parsedJson = JSON.parse(extractFirstJsonObject(text))
       } catch (err) {
         throw new Error(
           `google: failed to JSON.parse response: ${err instanceof Error ? err.message : String(err)}`,
