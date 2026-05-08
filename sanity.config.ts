@@ -164,11 +164,8 @@ const TOUR_TYPES = [
   { title: "Cultural", value: "cultural" },
 ]
 
-// Shared schema across workspaces
 const sharedSchema = { types: schemaTypes }
 
-// Shared structure used by both workspaces — each workspace gets its own
-// instance of structureTool but they render identical sidebar trees.
 // biome-ignore lint/suspicious/noExplicitAny: Sanity StructureBuilder types
 const sharedStructure = (S: any) =>
   S.list()
@@ -246,17 +243,6 @@ const sharedPlugins = [
   structureTool({ structure: sharedStructure }),
   visionTool({ defaultApiVersion: "2024-01-01" }),
 ]
-
-// Two-workspace setup so non-technical editors can pick which dataset to edit
-// from the studio sidebar without redeploying. The runtime app still reads
-// `NEXT_PUBLIC_SANITY_DATASET` (via src/sanity/env.ts) for what it serves
-// publicly — workspaces only affect the Studio editor UI.
-//
-// Sanity requires unique `basePath`s per workspace, so we nest them under
-// /studio. Visiting /studio renders a workspace picker; editors then land on
-// either /studio/production (default for live editors) or /studio/staging.
-// The Next.js route at src/app/studio/[[...tool]]/page.tsx already catches
-// both via its catch-all segment.
 
 export default defineConfig([
   {
