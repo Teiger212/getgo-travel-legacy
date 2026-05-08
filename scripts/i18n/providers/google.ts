@@ -154,6 +154,11 @@ async function callBatch(
           temperature: 0,
           maxOutputTokens,
           responseMimeType: "application/json",
+          // Disable Gemini 2.5's thinking budget. Thinking tokens count toward
+          // maxOutputTokens, so on multi-doc batches they eat the budget and
+          // the JSON gets truncated mid-string. Same fix we applied in
+          // scripts/extract-and-compare.ts after seeing identical failures.
+          thinkingConfig: { thinkingBudget: 0 },
         },
       })
       const latencyMs = Date.now() - start
