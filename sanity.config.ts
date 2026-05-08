@@ -164,89 +164,118 @@ const TOUR_TYPES = [
   { title: "Cultural", value: "cultural" },
 ]
 
-export default defineConfig({
-  basePath: "/studio",
-  projectId,
-  dataset,
-  schema: {
-    types: schemaTypes,
-  },
-  plugins: [
-    structureTool({
-      structure: (S) =>
-        S.list()
-          .title("Content")
-          .items([
-            S.listItem()
-              .title("⚙️ Site Settings")
-              .id("siteSettings")
-              .child(
-                S.list()
-                  .title("Site Settings by Language")
-                  .items(
-                    LANGUAGES.map((lang) =>
-                      S.listItem()
-                        .title(lang.title)
-                        .id(`siteSettings-${lang.id}`)
-                        .child(
-                          S.document()
-                            .schemaType("siteSettings")
-                            .documentId(`siteSettings-${lang.id}`),
-                        ),
-                    ),
+// Shared schema across workspaces
+const sharedSchema = { types: schemaTypes }
+
+// Shared structure used by both workspaces — each workspace gets its own
+// instance of structureTool but they render identical sidebar trees.
+// biome-ignore lint/suspicious/noExplicitAny: Sanity StructureBuilder types
+const sharedStructure = (S: any) =>
+  S.list()
+    .title("Content")
+    .items([
+      S.listItem()
+        .title("⚙️ Site Settings")
+        .id("siteSettings")
+        .child(
+          S.list()
+            .title("Site Settings by Language")
+            .items(
+              LANGUAGES.map((lang) =>
+                S.listItem()
+                  .title(lang.title)
+                  .id(`siteSettings-${lang.id}`)
+                  .child(
+                    S.document().schemaType("siteSettings").documentId(`siteSettings-${lang.id}`),
                   ),
               ),
-            S.divider(),
-            S.listItem()
-              .title("✍️ Authors")
-              .id("blogAuthor")
-              .child(S.documentTypeList("blogAuthor").title("Authors")),
-            parentChildStructure(S, {
-              parentType: "blogPost",
-              parentTitle: "Blog Posts",
-              icon: "📝",
-              childType: "blogPostTranslation",
-              childRefField: "blogPost",
-            }),
-            groupedProductStructure(S, {
-              parentType: "cruise",
-              parentTitle: "Cruises",
-              icon: "🚢",
-              childType: "cruiseTranslation",
-              childRefField: "cruise",
-              groupField: "cruiseArea",
-              groups: CRUISE_AREAS,
-            }),
-            groupedProductStructure(S, {
-              parentType: "tour",
-              parentTitle: "Tours",
-              icon: "🗺️",
-              childType: "tourTranslation",
-              childRefField: "tour",
-              groupField: "tourType",
-              groups: TOUR_TYPES,
-            }),
-            parentChildStructure(S, {
-              parentType: "teamMember",
-              parentTitle: "Team Members",
-              icon: "👥",
-              childType: "teamMemberTranslation",
-              childRefField: "teamMember",
-            }),
-            S.listItem()
-              .title("External Reviews")
-              .icon(() => "⭐")
-              .id("externalReview")
-              .child(S.documentTypeList("externalReview").title("External Reviews")),
-            parentChildStructure(S, {
-              parentType: "testimonial",
-              parentTitle: "Testimonials",
-              icon: "⭐",
-              childType: "testimonialTranslation",
-              childRefField: "testimonial",
-            }),
-          ]),
-    }),
-    visionTool({ defaultApiVersion: "2024-01-01" }),
-  ],
-})
+            ),
+        ),
+      S.divider(),
+      S.listItem()
+        .title("✍️ Authors")
+        .id("blogAuthor")
+        .child(S.documentTypeList("blogAuthor").title("Authors")),
+      parentChildStructure(S, {
+        parentType: "blogPost",
+        parentTitle: "Blog Posts",
+        icon: "📝",
+        childType: "blogPostTranslation",
+        childRefField: "blogPost",
+      }),
+      groupedProductStructure(S, {
+        parentType: "cruise",
+        parentTitle: "Cruises",
+        icon: "🚢",
+        childType: "cruiseTranslation",
+        childRefField: "cruise",
+        groupField: "cruiseArea",
+        groups: CRUISE_AREAS,
+      }),
+      groupedProductStructure(S, {
+        parentType: "tour",
+        parentTitle: "Tours",
+        icon: "🗺️",
+        childType: "tourTranslation",
+        childRefField: "tour",
+        groupField: "tourType",
+        groups: TOUR_TYPES,
+      }),
+      parentChildStructure(S, {
+        parentType: "teamMember",
+        parentTitle: "Team Members",
+        icon: "👥",
+        childType: "teamMemberTranslation",
+        childRefField: "teamMember",
+      }),
+      S.listItem()
+        .title("External Reviews")
+        .icon(() => "⭐")
+        .id("externalReview")
+        .child(S.documentTypeList("externalReview").title("External Reviews")),
+      parentChildStructure(S, {
+        parentType: "testimonial",
+        parentTitle: "Testimonials",
+        icon: "⭐",
+        childType: "testimonialTranslation",
+        childRefField: "testimonial",
+      }),
+    ])
+
+const sharedPlugins = [
+  structureTool({ structure: sharedStructure }),
+  visionTool({ defaultApiVersion: "2024-01-01" }),
+]
+
+// Two-workspace setup so non-technical editors can pick which dataset to edit
+// from the studio sidebar without redeploying. The runtime app still reads
+// `NEXT_PUBLIC_SANITY_DATASET` (via src/sanity/env.ts) for what it serves
+// publicly — workspaces only affect the Studio editor UI.
+//
+// Production listed first so editors land there by default; staging is the
+// staffing/QA sandbox.
+//
+// `dataset` import from env.ts is intentionally unused here: the studio
+// always exposes both datasets regardless of build env.
+void dataset
+
+export default defineConfig([
+  {
+    name: "production",
+    title: "🟢 Production (live site)",
+    basePath: "/studio",
+    projectId,
+    dataset: "production",
+    schema: sharedSchema,
+    plugins: sharedPlugins,
+  },
+  {
+    name: "staging",
+    title: "🟡 Staging (QA / enrichment)",
+    basePath: "/studio",
+    projectId,
+    dataset: "staging",
+    schema: sharedSchema,
+    plugins: sharedPlugins,
+  },
+])
