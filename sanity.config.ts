@@ -3,7 +3,7 @@
 import { visionTool } from "@sanity/vision"
 import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
-import { dataset, projectId } from "./src/sanity/env"
+import { projectId } from "./src/sanity/env"
 import { schemaTypes } from "./src/sanity/schemas/index"
 
 const LANGUAGES = [
@@ -257,10 +257,6 @@ const sharedPlugins = [
 // either /studio/production (default for live editors) or /studio/staging.
 // The Next.js route at src/app/studio/[[...tool]]/page.tsx already catches
 // both via its catch-all segment.
-//
-// `dataset` import from env.ts is intentionally unused here: the studio
-// always exposes both datasets regardless of build env.
-void dataset
 
 export default defineConfig([
   {
