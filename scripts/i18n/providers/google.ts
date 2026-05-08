@@ -25,7 +25,7 @@ import type {
   TranslationResult,
 } from "./types"
 
-const DEFAULT_MODEL = "gemini-2.5-flash"
+const DEFAULT_MODEL = "gemini-3-flash-preview"
 const MODEL = process.env.I18N_GOOGLE_MODEL || DEFAULT_MODEL
 const MAX_BATCH = 10
 const MAX_CONCURRENCY = 4
