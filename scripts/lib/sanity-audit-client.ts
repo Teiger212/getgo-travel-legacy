@@ -11,10 +11,14 @@ import { createClient, type SanityClient } from "next-sanity"
 
 export interface TranslationDoc {
   _id: string
+  parentId: string
   parentSlug: string
   parentName: string
+  parentDurationDays: number | null
+  parentDurationNights: number | null
   name: string
   description: string | null
+  hasFullDescription: boolean
   highlights: string[] | null
   includes: string[] | null
   excludes: string[] | null
@@ -55,10 +59,14 @@ export function createAuditClient(opts: { dataset?: string } = {}): SanityClient
 const CRUISE_TRANSLATION_QUERY = `
   *[_type == "cruiseTranslation" && language == "en" && !(_id in path("drafts.**"))] {
     _id,
+    "parentId": cruise->_id,
     "parentSlug": cruise->slug.current,
     "parentName": cruise->internalName,
+    "parentDurationDays": cruise->durationDays,
+    "parentDurationNights": cruise->durationNights,
     name,
     description,
+    "hasFullDescription": defined(fullDescription) && length(fullDescription) > 0,
     highlights,
     includes,
     excludes,
@@ -71,13 +79,19 @@ const CRUISE_TRANSLATION_QUERY = `
 const TOUR_TRANSLATION_QUERY = `
   *[_type == "tourTranslation" && language == "en" && !(_id in path("drafts.**"))] {
     _id,
+    "parentId": tour->_id,
     "parentSlug": tour->slug.current,
     "parentName": tour->internalName,
+    "parentDurationDays": tour->durationDays,
+    "parentDurationNights": tour->durationNights,
     name,
     description,
+    "hasFullDescription": defined(fullDescription) && length(fullDescription) > 0,
     highlights,
     includes,
     excludes,
+    "bookingFeatures": null,
+    "cabinTypes": null,
     itinerary[]{ _key, title, description }
   }
 `

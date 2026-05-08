@@ -18,15 +18,15 @@ dotenv.config({ path: ".env.local" })
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
-import FirecrawlApp from "@mendable/firecrawl-js"
 import { GoogleGenAI } from "@google/genai"
+import FirecrawlApp from "@mendable/firecrawl-js"
+import { type ArrayDiff, diffScalar, diffStringArrays, type ScalarDiff } from "./lib/content-differ"
 import {
   createAuditClient,
   fetchCruiseTranslations,
   fetchTourTranslations,
   type TranslationDoc,
 } from "./lib/sanity-audit-client"
-import { diffStringArrays, diffScalar, type ArrayDiff, type ScalarDiff } from "./lib/content-differ"
 
 // --- CLI ---
 
@@ -63,27 +63,45 @@ interface SourceMapEntry {
   source: "indochina" | "vietnamescape"
 }
 
+export interface ExtractedItineraryDay {
+  dayNumber: number
+  title: string
+  description: string
+  meals: string | null
+  accommodation: string | null
+}
+
+export interface ExtractedCabin {
+  name: string
+  description: string
+  amenities: string[]
+  priceUsd: number | null
+}
+
 interface ExtractedContent {
+  name: string | null
   description: string | null
+  fullDescription: string | null
   price: number | null
   rating: number | null
   reviewCount: number | null
+  durationDays: number | null
+  durationNights: number | null
   includes: string[] | null
   excludes: string[] | null
   highlights: string[] | null
-  itinerary: Array<{
-    dayNumber: number
-    title: string
-    description: string
-    meals: string | null
-    accommodation: string | null
-  }> | null
-  cabinTypes: Array<{
-    name: string
-    description: string
-    amenities: string[]
-    priceUsd: number | null
-  }> | null
+  itinerary: ExtractedItineraryDay[] | null
+  cabinTypes: ExtractedCabin[] | null
+}
+
+/**
+ * Rich diff: carries the raw source value for fields the apply step
+ * decides how to merge (Portable Text, object arrays). `cmsHasValue` lets
+ * append-only callers short-circuit without computing a structural diff.
+ */
+export interface RichDiff {
+  source: unknown
+  cmsHasValue: boolean
 }
 
 interface CompareResult {
@@ -94,12 +112,18 @@ interface CompareResult {
   fetchStatus: "ok" | "404" | "error" | "cached"
   extractionStatus: "ok" | "error"
   fields: {
+    name?: ScalarDiff | null
     description?: ScalarDiff | null
+    fullDescription?: RichDiff | null
     price?: ScalarDiff | null
     rating?: ScalarDiff | null
+    durationDays?: ScalarDiff | null
+    durationNights?: ScalarDiff | null
     includes?: ArrayDiff | null
     excludes?: ArrayDiff | null
     highlights?: ArrayDiff | null
+    itinerary?: RichDiff | null
+    cabinTypes?: RichDiff | null
   }
   summary: {
     totalMissing: number
@@ -141,9 +165,7 @@ async function fetchMarkdown(
 
   try {
     // Ensure trailing slash for indochina URLs
-    const fetchUrl = url.includes("indochinatodaytravel") && !url.endsWith("/")
-      ? `${url}/`
-      : url
+    const fetchUrl = url.includes("indochinatodaytravel") && !url.endsWith("/") ? `${url}/` : url
 
     const result = await firecrawl.scrape(fetchUrl, {
       formats: ["markdown"],
@@ -211,7 +233,8 @@ async function fetchWithPlaywright(
 
     // Extract page text as structured markdown
     const markdown = await page.evaluate(() => {
-      const main = document.querySelector("main, .entry-content, #content, article") || document.body
+      const main =
+        document.querySelector("main, .entry-content, #content, article") || document.body
       return (main as HTMLElement).innerText
     })
 
@@ -249,10 +272,10 @@ function buildExtractionPrompt(
   // Strip the YAML-like header
   let prompt = template.replace(/^#.*\n\nVersion:.*\nModel:.*\nTemperature:.*\nThinking:.*\n/m, "")
 
-  // Truncate markdown to ~8K chars to stay within context limits
-  const truncatedMarkdown = markdown.length > 8000
-    ? `${markdown.slice(0, 8000)}\n\n[... truncated ...]`
-    : markdown
+  // Truncate markdown to ~24K chars (Gemini Flash has huge context; bigger lets us capture
+  // long itineraries + cabin sections + faqs that get cut off near the bottom).
+  const truncatedMarkdown =
+    markdown.length > 24000 ? `${markdown.slice(0, 24000)}\n\n[... truncated ...]` : markdown
 
   prompt = prompt
     .replace(/\{\{productType\}\}/g, productType)
@@ -278,11 +301,14 @@ async function extractContent(
       config: {
         temperature: 0,
         thinkingConfig: { thinkingBudget: 0 },
-        maxOutputTokens: 4000,
+        maxOutputTokens: 6000,
       },
     })
 
-    const text = (response.text || "").trim().replace(/^```json?\n?/i, "").replace(/\n?```$/i, "")
+    const text = (response.text || "")
+      .trim()
+      .replace(/^```json?\n?/i, "")
+      .replace(/\n?```$/i, "")
     return JSON.parse(text) as ExtractedContent
   } catch {
     return null
@@ -290,6 +316,13 @@ async function extractContent(
 }
 
 // --- Compare extracted vs CMS ---
+
+function richDiff(source: unknown, cmsHasValue: boolean): RichDiff | null {
+  if (source === null || source === undefined) return null
+  if (Array.isArray(source) && source.length === 0) return null
+  if (typeof source === "string" && source.trim() === "") return null
+  return { source, cmsHasValue }
+}
 
 function compareContent(
   extracted: ExtractedContent,
@@ -302,7 +335,7 @@ function compareContent(
   let fieldsCompared = 0
   let fieldsSkipped = 0
 
-  // Array fields
+  // Array fields (string arrays)
   for (const field of ["includes", "excludes", "highlights"] as const) {
     const diff = diffStringArrays(
       extracted[field],
@@ -319,13 +352,39 @@ function compareContent(
     }
   }
 
-  // Scalar fields
+  // Scalar fields on translation doc
+  fields.name = diffScalar(extracted.name, cms.name ?? null)
   fields.description = diffScalar(extracted.description, cms.description)
-  fields.price = diffScalar(extracted.price, null) // CMS price is on parent doc, skip for now
+  fields.price = diffScalar(extracted.price, null) // price lives on parent doc, not translation
   fields.rating = diffScalar(extracted.rating, null)
 
-  if (fields.description) fieldsCompared++
-  else fieldsSkipped++
+  // Scalar fields on parent doc (cruise/tour, not translation)
+  fields.durationDays = diffScalar(extracted.durationDays, cms.parentDurationDays)
+  fields.durationNights = diffScalar(extracted.durationNights, cms.parentDurationNights)
+
+  // Rich fields — append-only apply step decides what to merge
+  fields.fullDescription = richDiff(extracted.fullDescription, cms.hasFullDescription)
+  fields.itinerary = richDiff(
+    extracted.itinerary,
+    Array.isArray(cms.itinerary) && cms.itinerary.length > 0,
+  )
+  fields.cabinTypes = richDiff(
+    extracted.cabinTypes,
+    Array.isArray(cms.cabinTypes) && cms.cabinTypes.length > 0,
+  )
+
+  for (const f of [
+    fields.name,
+    fields.description,
+    fields.fullDescription,
+    fields.durationDays,
+    fields.durationNights,
+    fields.itinerary,
+    fields.cabinTypes,
+  ]) {
+    if (f) fieldsCompared++
+    else fieldsSkipped++
+  }
 
   return {
     ...fields,
@@ -408,11 +467,7 @@ async function main() {
     let fetchStatus: CompareResult["fetchStatus"] = "error"
 
     if (firecrawl || skipFetch) {
-      const fetched = await fetchMarkdown(
-        firecrawl!,
-        entry.url,
-        entry.slug,
-      )
+      const fetched = await fetchMarkdown(firecrawl!, entry.url, entry.slug)
       markdown = fetched.markdown
       fetchStatus = fetched.status
 
@@ -429,7 +484,13 @@ async function main() {
         fetchStatus,
         extractionStatus: "error",
         fields: {},
-        summary: { totalMissing: 0, totalNeedsReview: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
+        summary: {
+          totalMissing: 0,
+          totalNeedsReview: 0,
+          totalMatched: 0,
+          fieldsCompared: 0,
+          fieldsSkipped: 0,
+        },
         error: `Fetch failed: ${fetchStatus}`,
       })
       if (verbose) console.log(`  ✗ ${entry.slug}: fetch ${fetchStatus}`)
@@ -456,10 +517,16 @@ async function main() {
           // Merge: keep Playwright extraction for missing fields, keep original for others
           extracted = {
             ...extracted,
+            name: retried.name ?? extracted.name,
+            description: retried.description ?? extracted.description,
+            fullDescription: retried.fullDescription ?? extracted.fullDescription,
+            durationDays: retried.durationDays ?? extracted.durationDays,
+            durationNights: retried.durationNights ?? extracted.durationNights,
             includes: retried.includes ?? extracted.includes,
             excludes: retried.excludes ?? extracted.excludes,
             highlights: retried.highlights ?? extracted.highlights,
             itinerary: retried.itinerary ?? extracted.itinerary,
+            cabinTypes: retried.cabinTypes ?? extracted.cabinTypes,
           }
           fetchStatus = "ok"
         }
@@ -476,7 +543,13 @@ async function main() {
         fetchStatus,
         extractionStatus: "error",
         fields: {},
-        summary: { totalMissing: 0, totalNeedsReview: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
+        summary: {
+          totalMissing: 0,
+          totalNeedsReview: 0,
+          totalMatched: 0,
+          fieldsCompared: 0,
+          fieldsSkipped: 0,
+        },
         error: "LLM extraction failed",
       })
       if (verbose) console.log(`  ✗ ${entry.slug}: extraction failed`)
@@ -519,7 +592,13 @@ async function main() {
         fetchStatus,
         extractionStatus: "ok",
         fields: {},
-        summary: { totalMissing: 0, totalNeedsReview: 0, totalMatched: 0, fieldsCompared: 0, fieldsSkipped: 0 },
+        summary: {
+          totalMissing: 0,
+          totalNeedsReview: 0,
+          totalMatched: 0,
+          fieldsCompared: 0,
+          fieldsSkipped: 0,
+        },
         error: "No CMS doc found for slug",
       })
       if (verbose) console.log(`  ? ${entry.slug}: no CMS doc`)
@@ -551,12 +630,16 @@ async function main() {
   console.log(`  Matched: ${totalMatched} items`)
 
   // Top products with most missing content
-  const byMissing = [...compared].sort((a, b) => b.summary.totalMissing - a.summary.totalMissing).slice(0, 10)
+  const byMissing = [...compared]
+    .sort((a, b) => b.summary.totalMissing - a.summary.totalMissing)
+    .slice(0, 10)
   if (byMissing.length > 0 && byMissing[0].summary.totalMissing > 0) {
     console.log("\nMost missing content:")
     for (const r of byMissing) {
       if (r.summary.totalMissing === 0) break
-      console.log(`  ${r.slug}: ${r.summary.totalMissing} missing, ${r.summary.totalNeedsReview} junk`)
+      console.log(
+        `  ${r.slug}: ${r.summary.totalMissing} missing, ${r.summary.totalNeedsReview} junk`,
+      )
     }
   }
 
@@ -564,21 +647,28 @@ async function main() {
   const ts = new Date().toISOString().replace(/[:.]/g, "-")
   const reportPath = resolve(OUT_DIR, `source-compare-${ts}.json`)
 
-  writeFileSync(reportPath, JSON.stringify({
-    metadata: {
-      generatedAt: new Date().toISOString(),
-      dataset,
-      productsProcessed: entries.length,
-      fetchOk,
-      fetchFail,
-      extractOk,
-      extractFail,
-      totalMissing,
-      totalNeedsReview,
-      totalMatched,
-    },
-    results,
-  }, null, 2))
+  writeFileSync(
+    reportPath,
+    JSON.stringify(
+      {
+        metadata: {
+          generatedAt: new Date().toISOString(),
+          dataset,
+          productsProcessed: entries.length,
+          fetchOk,
+          fetchFail,
+          extractOk,
+          extractFail,
+          totalMissing,
+          totalNeedsReview,
+          totalMatched,
+        },
+        results,
+      },
+      null,
+      2,
+    ),
+  )
 
   console.log(`\nReport: ${reportPath}`)
 }
