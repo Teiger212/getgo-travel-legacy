@@ -94,22 +94,31 @@ for (const file of files) {
 
     try {
       const existing = await client.fetch(`*[_id==$id][0]{_id}`, { id: doc._id })
+      const willCreate = !existing
 
-      if (!existing) {
-        const newDoc = {
-          _id: doc._id,
-          _type: batch.translationType,
-          language: "vi",
-          [parentRefField]: { _type: "reference", _ref: doc.parentId },
-          ...setPatch,
+      // For new docs: create the shell first (top-level scalars only — path keys
+      // like "seo.metaTitle" are valid only inside patch.set, not as raw field keys).
+      // For existing docs: skip the shell create.
+      if (willCreate) {
+        if (!dryRun) {
+          await client.createIfNotExists({
+            _id: doc._id,
+            _type: batch.translationType,
+            language: "vi",
+            [parentRefField]: { _type: "reference", _ref: doc.parentId },
+          })
         }
         console.log(`  + create ${doc._id} (${fieldCount} fields)`)
-        if (!dryRun) await client.createOrReplace(newDoc)
         totalCreated += 1
       } else {
         console.log(`  ~ update ${doc._id} (${fieldCount} fields)`)
-        if (!dryRun) await client.patch(doc._id).setIfMissing(setPatch).commit()
         totalUpdated += 1
+      }
+
+      // patch.set DOES accept path syntax (seo.metaTitle, cabinTypes[_key=="x"].name)
+      // setIfMissing on existing docs preserves any hand-edits.
+      if (!dryRun) {
+        await client.patch(doc._id).setIfMissing(setPatch).commit()
       }
     } catch (e) {
       errors += 1
