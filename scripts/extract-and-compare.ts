@@ -309,9 +309,74 @@ async function extractContent(
       .trim()
       .replace(/^```json?\n?/i, "")
       .replace(/\n?```$/i, "")
-    return JSON.parse(text) as ExtractedContent
+    const parsed = JSON.parse(text) as ExtractedContent
+    return normalizeExtracted(parsed)
   } catch {
     return null
+  }
+}
+
+// --- Content normalization ---
+// Brand/style rules from CLAUDE.md and docs/DESIGN.md.
+// Applied to every extracted string before diffing/applying so we never
+// write competitor-page spelling into our CMS.
+
+const TEXT_REPLACEMENTS: Array<[RegExp, string]> = [
+  // "Halong"/"halong" → "Ha Long" (two-word, both capitalized).
+  // Already-correct "Ha Long" is unchanged. We require a leading non-letter
+  // so words like "Mahalong" (none in practice) wouldn't be touched.
+  [/(^|[^a-zA-Z])halong/g, "$1Ha Long"],
+  [/(^|[^a-zA-Z])Halong/g, "$1Ha Long"],
+  [/Ha long/g, "Ha Long"],
+  // "tourist(s)" / "customer(s)" → "traveler(s)" per content rules.
+  [/\btourists\b/g, "travelers"],
+  [/\bTourists\b/g, "Travelers"],
+  [/\btourist\b/g, "traveler"],
+  [/\bTourist\b/g, "Traveler"],
+  [/\bcustomers\b/g, "guests"],
+  [/\bCustomers\b/g, "Guests"],
+  [/\bcustomer\b/g, "guest"],
+  [/\bCustomer\b/g, "Guest"],
+]
+
+function normalizeText(s: string | null): string | null {
+  if (s === null || s === undefined) return s
+  let out = s
+  for (const [pattern, replacement] of TEXT_REPLACEMENTS) {
+    out = out.replace(pattern, replacement)
+  }
+  return out
+}
+
+function normalizeArray(a: string[] | null): string[] | null {
+  if (a === null) return null
+  return a.map((s) => normalizeText(s) ?? s)
+}
+
+function normalizeExtracted(c: ExtractedContent): ExtractedContent {
+  return {
+    ...c,
+    name: normalizeText(c.name),
+    description: normalizeText(c.description),
+    fullDescription: normalizeText(c.fullDescription),
+    includes: normalizeArray(c.includes),
+    excludes: normalizeArray(c.excludes),
+    highlights: normalizeArray(c.highlights),
+    itinerary:
+      c.itinerary?.map((d) => ({
+        ...d,
+        title: normalizeText(d.title) ?? d.title,
+        description: normalizeText(d.description) ?? d.description,
+        meals: normalizeText(d.meals),
+        accommodation: normalizeText(d.accommodation),
+      })) ?? null,
+    cabinTypes:
+      c.cabinTypes?.map((cb) => ({
+        ...cb,
+        name: normalizeText(cb.name) ?? cb.name,
+        description: normalizeText(cb.description) ?? cb.description,
+        amenities: normalizeArray(cb.amenities) ?? cb.amenities,
+      })) ?? null,
   }
 }
 
