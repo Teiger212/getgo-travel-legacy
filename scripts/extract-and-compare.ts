@@ -278,10 +278,12 @@ function buildExtractionPrompt(
   // Strip the YAML-like header
   let prompt = template.replace(/^#.*\n\nVersion:.*\nModel:.*\nTemperature:.*\nThinking:.*\n/m, "")
 
-  // Truncate markdown to ~24K chars (Gemini Flash has huge context; bigger lets us capture
-  // long itineraries + cabin sections + faqs that get cut off near the bottom).
+  // Truncate to 60K chars. Gemini 2.5 Flash has 1M token context; 60K leaves
+  // headroom for prompt + thinking + output and captures itinerary sections
+  // that sit deep in indochina pages (Day 1 sometimes starts past 30KB after
+  // the SEO-heavy header/sidebar).
   const truncatedMarkdown =
-    markdown.length > 24000 ? `${markdown.slice(0, 24000)}\n\n[... truncated ...]` : markdown
+    markdown.length > 60000 ? `${markdown.slice(0, 60000)}\n\n[... truncated ...]` : markdown
 
   prompt = prompt
     .replace(/\{\{productType\}\}/g, productType)
@@ -307,7 +309,8 @@ async function extractContent(
       config: {
         temperature: 0,
         thinkingConfig: { thinkingBudget: 0 },
-        maxOutputTokens: 6000,
+        maxOutputTokens: 12000,
+        responseMimeType: "application/json",
       },
     })
 
@@ -317,7 +320,10 @@ async function extractContent(
       .replace(/\n?```$/i, "")
     const parsed = JSON.parse(text) as ExtractedContent
     return normalizeExtracted(parsed)
-  } catch {
+  } catch (e) {
+    if (verbose) {
+      console.error(`  extract error: ${e instanceof Error ? e.message : String(e)}`)
+    }
     return null
   }
 }
