@@ -14,11 +14,11 @@ import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
+import { ProductItinerary } from "@/components/shared/product-itinerary"
 import { RelatedGuidesSection } from "@/components/shared/related-guides-section"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
 import { DetailSaveCta } from "@/components/shortlist/detail-save-cta"
-import { TourItinerary } from "@/components/tour/tour-itinerary"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { BASE_URL, BRAND_NAME, toBcp47 } from "@/lib/constants"
@@ -212,7 +212,7 @@ export default async function TourDetailPage({
               <DetailSaveCta id={tour._id} slug={tour.slug} productType="tour" name={tour.name} />
             </div>
 
-            <Separator className="my-8" />
+            <Separator className="my-12" />
 
             {(tour.description || tour.fullDescription) && (
               <div className="prose max-w-none">
@@ -247,7 +247,7 @@ export default async function TourDetailPage({
 
             {tour.highlights && tour.highlights.length > 0 && <Separator className="my-8" />}
 
-            <TourItinerary
+            <ProductItinerary
               itinerary={tour.itinerary ?? []}
               heading={t("itinerary")}
               dayLabel={t("day")}
@@ -263,7 +263,7 @@ export default async function TourDetailPage({
                     excludesLabel={t("whatsNotIncluded")}
                   />
                 </FadeIn>
-                <Separator className="my-8" />
+                <Separator className="my-12" />
               </>
             ) : null}
           </div>

@@ -211,7 +211,8 @@
     "diningArea": "식사 공간",
     "kayakingActivity": "카약 액티비티",
     "whatsIncluded": "포함 사항",
-    "whatsNotIncluded": "불포함 사항"
+    "whatsNotIncluded": "불포함 사항",
+    "day": "일차"
   },
   "booking": {
     "bookNow": "예약 요청",

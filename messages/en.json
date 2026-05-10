@@ -211,7 +211,8 @@
     "diningArea": "Dining area",
     "kayakingActivity": "Kayaking activity",
     "whatsIncluded": "What's Included",
-    "whatsNotIncluded": "What's Not Included"
+    "whatsNotIncluded": "What's Not Included",
+    "day": "Day"
   },
   "booking": {
     "bookNow": "Request to Book",

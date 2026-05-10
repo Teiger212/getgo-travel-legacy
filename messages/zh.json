@@ -211,7 +211,8 @@
     "diningArea": "用餐区域",
     "kayakingActivity": "皮划艇活动",
     "whatsIncluded": "费用包含",
-    "whatsNotIncluded": "费用不含"
+    "whatsNotIncluded": "费用不含",
+    "day": "第"
   },
   "booking": {
     "bookNow": "请求预订",
