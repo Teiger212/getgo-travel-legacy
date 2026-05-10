@@ -81,13 +81,35 @@ SKIP: Full paragraphs, timestamped daily schedules (those go in itinerary), SEO 
 Day-by-day breakdown. Each entry:
 - `dayNumber`: integer
 - `title`: short title for the day (e.g., "Hanoi - Ha Long Bay")
-- `description`: 2-3 sentences describing the day's activities
+- `description`: 2-3 sentences describing the day's narrative (used for tours; cruises ignore this — keep brief or null)
 - `meals`: which meals are included (e.g., "B/L/D", "Lunch, Dinner")
 - `accommodation`: where the guest stays that night (e.g., "Overnight on cruise", "Hotel in Sapa")
+- `activities[]`: timestamped activity list — the most important field, this is what the cruise/tour UI renders. Each entry:
+  - `time`: 24-hour `HH:MM` (always 5 chars, leading-zero hour). Convert "8:00 AM"→"08:00", "12:30 PM"→"12:30", "5:00 PM"→"17:00". For ranges like "08:00–08:30 AM", store the start ("08:00") in `time`.
+  - `activity`: action-first description, ≤80 characters. Strip emoji + marketing fluff. If the source had a range, append it to the activity text (e.g. "Hotel pickup in Hanoi Old Quarter (until 08:30)").
 
 If the page advertises multiple durations (e.g. 2D1N AND 3D2N), extract the itinerary that matches the chosen `durationDays` above (the shortest/most-prominent). Don't merge two different itineraries.
 
-Extract from structured day-by-day sections. If the page has timestamped schedules (8:00 AM, 10:30 AM), summarize into a coherent description rather than listing every timestamp.
+**Pull every timestamp from structured day-by-day sections.** Even untimed bullets that imply order (Morning/Afternoon/Evening) should be captured — pick a reasonable bucket (Morning ~09:00, Afternoon ~14:00, Evening ~19:00) and put the segment text in `activity`.
+
+Example (one cruise day):
+```
+{
+  "dayNumber": 1,
+  "title": "Hanoi - Ha Long Bay - Sung Sot Cave",
+  "description": null,
+  "meals": "Lunch, Dinner",
+  "accommodation": "Overnight on cruise",
+  "activities": [
+    {"time": "08:00", "activity": "Hotel pickup in Hanoi Old Quarter"},
+    {"time": "11:30", "activity": "Board cruise at Tuan Chau, welcome drink"},
+    {"time": "12:30", "activity": "Lunch on board with Vietnamese seafood"},
+    {"time": "14:00", "activity": "Visit Sung Sot Cave"},
+    {"time": "17:00", "activity": "Vietnamese cooking class on sundeck"},
+    {"time": "19:00", "activity": "Sunset dinner with seafood specialties"}
+  ]
+}
+```
 
 ### cabinTypes[] (cruises only, null for tours)
 Each cabin type:
@@ -123,9 +145,12 @@ Return ONLY this JSON structure. No markdown, no commentary, no explanation.
     {
       "dayNumber": 1,
       "title": "string",
-      "description": "string",
+      "description": "string or null",
       "meals": "string or null",
-      "accommodation": "string or null"
+      "accommodation": "string or null",
+      "activities": [
+        { "time": "HH:MM", "activity": "string" }
+      ] or null
     }
   ] or null,
   "cabinTypes": [

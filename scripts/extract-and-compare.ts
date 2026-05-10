@@ -63,12 +63,18 @@ interface SourceMapEntry {
   source: "indochina" | "vietnamescape"
 }
 
+export interface ExtractedItineraryActivity {
+  time: string
+  activity: string
+}
+
 export interface ExtractedItineraryDay {
   dayNumber: number
   title: string
-  description: string
+  description: string | null
   meals: string | null
   accommodation: string | null
+  activities: ExtractedItineraryActivity[] | null
 }
 
 export interface ExtractedCabin {
@@ -366,9 +372,14 @@ function normalizeExtracted(c: ExtractedContent): ExtractedContent {
       c.itinerary?.map((d) => ({
         ...d,
         title: normalizeText(d.title) ?? d.title,
-        description: normalizeText(d.description) ?? d.description,
+        description: normalizeText(d.description),
         meals: normalizeText(d.meals),
         accommodation: normalizeText(d.accommodation),
+        activities:
+          d.activities?.map((a) => ({
+            time: a.time,
+            activity: normalizeText(a.activity) ?? a.activity,
+          })) ?? null,
       })) ?? null,
     cabinTypes:
       c.cabinTypes?.map((cb) => ({
