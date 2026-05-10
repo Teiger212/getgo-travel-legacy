@@ -257,17 +257,17 @@ export default async function CruiseDetailPage({
               )}
             </div>
 
-            <Separator className="my-12" />
-
-            <ProductItinerary
-              itinerary={cruise.itinerary ?? []}
-              heading={t("itinerary")}
-              dayLabel={t("day")}
-            />
+            <div className="mt-12">
+              <ProductItinerary
+                itinerary={cruise.itinerary ?? []}
+                heading={t("itinerary")}
+                dayLabel={t("day")}
+              />
+            </div>
 
             {cruise.includes?.length || cruise.excludes?.length ? (
               <>
-                <FadeIn direction="up">
+                <FadeIn direction="up" className="mt-16">
                   <InclusionsExclusions
                     includes={cruise.includes ?? undefined}
                     excludes={cruise.excludes ?? undefined}

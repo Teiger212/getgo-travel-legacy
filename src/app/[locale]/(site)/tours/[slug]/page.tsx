@@ -245,17 +245,17 @@ export default async function TourDetailPage({
               </FadeIn>
             )}
 
-            {tour.highlights && tour.highlights.length > 0 && <Separator className="my-8" />}
-
-            <ProductItinerary
-              itinerary={tour.itinerary ?? []}
-              heading={t("itinerary")}
-              dayLabel={t("day")}
-            />
+            <div className="mt-12">
+              <ProductItinerary
+                itinerary={tour.itinerary ?? []}
+                heading={t("itinerary")}
+                dayLabel={t("day")}
+              />
+            </div>
 
             {tour.includes?.length || tour.excludes?.length ? (
               <>
-                <FadeIn direction="up">
+                <FadeIn direction="up" className="mt-16">
                   <InclusionsExclusions
                     includes={tour.includes ?? undefined}
                     excludes={tour.excludes ?? undefined}

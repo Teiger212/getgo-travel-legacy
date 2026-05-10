@@ -125,7 +125,7 @@ export function ProductItinerary({ itinerary, heading, dayLabel }: ProductItiner
           <AccordionItem
             key={day.dayNumber ?? i}
             value={`day-${day.dayNumber ?? i + 1}`}
-            className="border-b last:border-b-0"
+            className="border-b-0"
           >
             <AccordionTrigger className="py-4 hover:no-underline">
               <DayHeader day={day} index={i} dayLabel={dayLabel} />
