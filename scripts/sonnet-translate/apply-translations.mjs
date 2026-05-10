@@ -34,38 +34,95 @@ const client = createClient({
   useCdn: false,
 })
 
+// Reconstruct an array of keyed objects (e.g. itinerary, cabinTypes) by
+// merging the export's per-leaf-field shape into full records. Each input is
+// a record like {"prefix[].leafA": [{_key, value}, ...], "prefix[].leafB": ...}
+// or with nested keyed children {"prefix[].nested[].leaf": [{_key, value: [{_key, value}, ...]}, ...]}.
+function buildKeyedArray(prefix, fields) {
+  const byKey = new Map()
+  for (const [fullKey, value] of Object.entries(fields)) {
+    if (!fullKey.startsWith(`${prefix}[].`) || value === null || !Array.isArray(value)) continue
+    const rest = fullKey.slice(prefix.length + 3) // strip "prefix[]."
+    for (const entry of value) {
+      if (!entry || !entry._key) continue
+      const key = entry._key
+      if (!byKey.has(key)) byKey.set(key, { _key: key })
+      const obj = byKey.get(key)
+      if (rest.includes("[].")) {
+        // Nested keyed array, e.g. "activities[].time" / "activities[].activity"
+        const childPrefix = rest.split("[].")[0] // "activities"
+        const childLeaf = rest.split("[].")[1] // "time" or "activity"
+        if (!obj[childPrefix]) obj[childPrefix] = new Map()
+        for (const childEntry of entry.value ?? []) {
+          if (!childEntry || !childEntry._key) continue
+          if (!obj[childPrefix].has(childEntry._key))
+            obj[childPrefix].set(childEntry._key, { _key: childEntry._key, _type: childPrefix.replace(/s$/, "") })
+          obj[childPrefix].get(childEntry._key)[childLeaf] = childEntry.value
+        }
+      } else if (rest.endsWith("[]")) {
+        // Array of strings, e.g. "items[]"
+        const leaf = rest.slice(0, -2)
+        obj[leaf] = entry.value
+      } else {
+        // Plain leaf
+        obj[rest] = entry.value
+      }
+    }
+  }
+  // Convert nested Maps to arrays
+  for (const obj of byKey.values()) {
+    for (const [k, v] of Object.entries(obj)) {
+      if (v instanceof Map) obj[k] = Array.from(v.values())
+    }
+  }
+  return Array.from(byKey.values())
+}
+
 // Convert export-shape fields {pathKey: value} to a Sanity set patch.
-function fieldsToSetPatch(fields) {
+function fieldsToSetPatch(fields, docType) {
   const set = {}
+  // Identify all keyed-array prefixes (e.g. "itinerary", "cabinTypes", "amenities", "cabinTypes[].amenities" no — single level).
+  const keyedPrefixes = new Set()
+  for (const k of Object.keys(fields)) {
+    const m = k.match(/^([a-zA-Z0-9_]+)\[\]\./)
+    if (m) keyedPrefixes.add(m[1])
+  }
+  // Pre-build keyed arrays for prefixes that have multiple sub-fields. For
+  // these, set the entire array at once instead of writing per-leaf paths
+  // (which fail when the parent record doesn't exist on the target doc).
+  for (const prefix of keyedPrefixes) {
+    const subFields = Object.keys(fields).filter((k) => k.startsWith(`${prefix}[].`))
+    if (subFields.length === 0) continue
+    const arr = buildKeyedArray(prefix, fields)
+    // Add _type for known keyed types so Sanity validates them properly
+    const itemType = prefix === "itinerary" ? "day" : prefix === "cabinTypes" ? "cabin" : prefix === "amenities" ? "amenityCategory" : null
+    if (itemType) {
+      for (const item of arr) item._type = itemType
+    }
+    if (arr.length > 0) set[prefix] = arr
+  }
+
   for (const [key, value] of Object.entries(fields)) {
     if (value === null || value === undefined) continue
 
-    // No `[]` placeholder = top-level field. Drop trailing `[]` for plain arrays.
+    // Skip fields already handled by the keyed-array reconstruction above.
+    if (key.includes("[].")) {
+      const prefix = key.split("[].")[0]
+      if (keyedPrefixes.has(prefix)) continue
+    }
+
+    // No `[]` placeholder = top-level scalar/PT field.
     if (!key.includes("[]")) {
       set[key] = value
       continue
     }
 
-    // `prefix[].suffix` or `prefix[]` patterns. The value is array of {_key, value}.
     if (!Array.isArray(value)) continue
 
+    // Plain string array, e.g. "highlights[]".
     if (key.endsWith("[]") && !key.includes("[].")) {
-      // e.g. "highlights[]" — value is plain string array. Drop `[]`.
       set[key.slice(0, -2)] = value
       continue
-    }
-
-    // Keyed record. Walk each {_key, value} entry.
-    for (const entry of value) {
-      if (!entry || !entry._key) continue
-      // First `[]` becomes [_key=="X"]; remainder may be ".sub" or ".sub[]"
-      const firstIdx = key.indexOf("[]")
-      const before = key.slice(0, firstIdx)
-      const after = key.slice(firstIdx + 2)
-      const path = `${before}[_key=="${entry._key}"]${after.replace(/\[\]$/, "")}`
-      // If the key ended with `[]`, value is an array of strings.
-      // Otherwise value is the leaf string/value.
-      set[path] = entry.value
     }
   }
   return set
@@ -88,7 +145,7 @@ for (const file of files) {
   for (const doc of batch.docs ?? []) {
     if (!doc._id || !doc.fields) continue
     totalDocs += 1
-    const setPatch = fieldsToSetPatch(doc.fields)
+    const setPatch = fieldsToSetPatch(doc.fields, batch.docType)
     const fieldCount = Object.keys(setPatch).length
     totalFields += fieldCount
 
@@ -115,10 +172,11 @@ for (const file of files) {
         totalUpdated += 1
       }
 
-      // patch.set DOES accept path syntax (seo.metaTitle, cabinTypes[_key=="x"].name)
-      // setIfMissing on existing docs preserves any hand-edits.
+      // Use set (not setIfMissing) to overwrite existing fields with the
+      // freshly-translated values. This pass is a refresh; we want activities[]
+      // and other newly-extracted structured fields to land on every doc.
       if (!dryRun) {
-        await client.patch(doc._id).setIfMissing(setPatch).commit()
+        await client.patch(doc._id).set(setPatch).commit()
       }
     } catch (e) {
       errors += 1
