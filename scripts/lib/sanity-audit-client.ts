@@ -72,7 +72,7 @@ const CRUISE_TRANSLATION_QUERY = `
     excludes,
     bookingFeatures,
     cabinTypes[]{ _key, name, amenities, description },
-    itinerary[]{ _key, title, description }
+    itinerary[]{ _key, title, description, "activitiesCount": length(activities) }
   }
 `
 
@@ -92,7 +92,7 @@ const TOUR_TRANSLATION_QUERY = `
     excludes,
     "bookingFeatures": null,
     "cabinTypes": null,
-    itinerary[]{ _key, title, description }
+    itinerary[]{ _key, title, description, "activitiesCount": length(activities) }
   }
 `
 

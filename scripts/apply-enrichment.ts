@@ -132,12 +132,18 @@ interface CompareReport {
   results: CompareResult[]
 }
 
+interface ExtractedActivity {
+  time: string
+  activity: string
+}
+
 interface ExtractedDay {
   dayNumber: number
   title: string
-  description: string
+  description: string | null
   meals: string | null
   accommodation: string | null
+  activities: ExtractedActivity[] | null
 }
 
 interface ExtractedCabin {
@@ -191,27 +197,28 @@ function markdownToPortableText(md: string): Array<Record<string, unknown>> {
   }))
 }
 
-/**
- * Map an extracted itinerary day to the cruise schema's day shape
- * ({ title, description, activities[] }). The cruise schema has no
- * dayNumber/meals/accommodation at the day level, so meals + accommodation
- * are folded into the description.
- */
+function mapActivities(activities: ExtractedActivity[] | null): Record<string, unknown>[] {
+  if (!activities) return []
+  return activities.map((a, i) => ({
+    _type: "activity",
+    _key: `activity-${i}`,
+    time: a.time,
+    activity: a.activity,
+  }))
+}
+
+// Cruise schema has no dayNumber/meals/accommodation at the day level. The UI
+// renders activities[]; description is unused on cruise days. Extractor emits
+// description: null for cruises so we leave it off.
 function mapCruiseDay(d: ExtractedDay): Record<string, unknown> {
-  const tail: string[] = []
-  if (d.meals) tail.push(`Meals: ${d.meals}.`)
-  if (d.accommodation) tail.push(`Accommodation: ${d.accommodation}.`)
-  const description = [d.description, ...tail].filter(Boolean).join(" ")
   return {
     _type: "day",
     _key: `day-${d.dayNumber}`,
     title: d.title,
-    description,
-    activities: [],
+    activities: mapActivities(d.activities),
   }
 }
 
-/** Map an extracted itinerary day to the tour schema's day shape (matches 1:1). */
 function mapTourDay(d: ExtractedDay): Record<string, unknown> {
   return {
     _type: "day",
@@ -221,6 +228,7 @@ function mapTourDay(d: ExtractedDay): Record<string, unknown> {
     description: d.description,
     meals: d.meals,
     accommodation: d.accommodation,
+    activities: mapActivities(d.activities),
   }
 }
 

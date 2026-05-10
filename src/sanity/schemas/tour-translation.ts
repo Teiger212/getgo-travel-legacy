@@ -123,6 +123,39 @@ export default defineType({
               description:
                 'Nơi nghỉ đêm. Ví dụ: "4-star hotel in Hanoi". · Overnight accommodation. Example: "4-star hotel in Hanoi".',
             }),
+            defineField({
+              name: "activities",
+              title: "Activities",
+              type: "array",
+              description:
+                "Danh sách hoạt động theo giờ trong ngày. · Timed list of activities for this day.",
+              of: [
+                defineArrayMember({
+                  type: "object",
+                  name: "activity",
+                  title: "Activity",
+                  fields: [
+                    defineField({
+                      name: "time",
+                      title: "Time",
+                      type: "string",
+                      description:
+                        'Giờ trong ngày (24h). Ví dụ: "08:00", "12:30". · Time of day (24h). Example: "08:00", "12:30".',
+                    }),
+                    defineField({
+                      name: "activity",
+                      title: "Activity",
+                      type: "string",
+                      description:
+                        'Mô tả hoạt động. Ví dụ: "Hotel pickup in Old Quarter". · Activity description. Example: "Hotel pickup in Old Quarter".',
+                    }),
+                  ],
+                  preview: {
+                    select: { title: "time", subtitle: "activity" },
+                  },
+                }),
+              ],
+            }),
           ],
           preview: {
             select: { title: "title", dayNumber: "dayNumber" },

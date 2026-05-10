@@ -8,18 +8,58 @@ import {
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 
+type TourItineraryActivity = {
+  time?: string | null
+  activity?: string | null
+}
+
 type TourItineraryDay = {
   dayNumber?: number | null
   title?: string | null
   description?: string | null
   meals?: string | null
   accommodation?: string | null
+  activities?: TourItineraryActivity[] | null
 }
 
 type TourItineraryProps = {
   itinerary: TourItineraryDay[]
   heading: string
   dayLabel: string
+}
+
+function DayBody({ day }: { day: TourItineraryDay }) {
+  return (
+    <>
+      {day.description && <p className="mb-4 text-muted-foreground">{day.description}</p>}
+      {day.activities && day.activities.length > 0 && (
+        <ul className="mb-4 space-y-3 text-muted-foreground">
+          {day.activities.map((activity, i) => (
+            <li key={i} className="flex items-start gap-2">
+              <span className="mt-1 text-xs font-medium text-muted-foreground/60">
+                {activity.time}
+              </span>
+              {activity.activity}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+        {day.meals && (
+          <span className="flex items-center gap-1.5">
+            <Utensils className="size-3.5" />
+            {day.meals}
+          </span>
+        )}
+        {day.accommodation && (
+          <span className="flex items-center gap-1.5">
+            <Hotel className="size-3.5" />
+            {day.accommodation}
+          </span>
+        )}
+      </div>
+    </>
+  )
 }
 
 export function TourItinerary({ itinerary, heading, dayLabel }: TourItineraryProps) {
@@ -37,20 +77,8 @@ export function TourItinerary({ itinerary, heading, dayLabel }: TourItineraryPro
             </Badge>
             <span className="font-medium">{day.title}</span>
           </span>
-          {day.description && <p className="mt-3 text-muted-foreground">{day.description}</p>}
-          <div className="mt-3 flex flex-wrap gap-4 text-sm text-muted-foreground">
-            {day.meals && (
-              <span className="flex items-center gap-1.5">
-                <Utensils className="size-3.5" />
-                {day.meals}
-              </span>
-            )}
-            {day.accommodation && (
-              <span className="flex items-center gap-1.5">
-                <Hotel className="size-3.5" />
-                {day.accommodation}
-              </span>
-            )}
+          <div className="mt-3">
+            <DayBody day={day} />
           </div>
         </div>
       </FadeIn>
@@ -72,21 +100,7 @@ export function TourItinerary({ itinerary, heading, dayLabel }: TourItineraryPro
               </span>
             </AccordionTrigger>
             <AccordionContent>
-              {day.description && <p className="mb-4 text-muted-foreground">{day.description}</p>}
-              <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                {day.meals && (
-                  <span className="flex items-center gap-1.5">
-                    <Utensils className="size-3.5" />
-                    {day.meals}
-                  </span>
-                )}
-                {day.accommodation && (
-                  <span className="flex items-center gap-1.5">
-                    <Hotel className="size-3.5" />
-                    {day.accommodation}
-                  </span>
-                )}
-              </div>
+              <DayBody day={day} />
             </AccordionContent>
           </AccordionItem>
         ))}

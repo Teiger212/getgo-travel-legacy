@@ -8,4 +8,5 @@ export default defineCliConfig({
     schema: "schema.json",
     generates: "src/sanity/types.generated.ts",
   },
+  schemaExtraction: { workspace: "staging" },
 })
