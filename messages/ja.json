@@ -211,7 +211,8 @@
     "diningArea": "ダイニングエリア",
     "kayakingActivity": "カヤック体験",
     "whatsIncluded": "含まれるもの",
-    "whatsNotIncluded": "含まれないもの"
+    "whatsNotIncluded": "含まれないもの",
+    "day": "日目"
   },
   "booking": {
     "bookNow": "予約をリクエスト",

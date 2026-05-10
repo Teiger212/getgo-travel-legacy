@@ -6,7 +6,6 @@ import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
 import { CabinTypesTabs } from "@/components/cruise/cabin-types-tabs"
-import { CruiseItinerary } from "@/components/cruise/cruise-itinerary"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -14,6 +13,7 @@ import { InquirySidebar } from "@/components/shared/inquiry-sidebar"
 import { PortableText } from "@/components/shared/portable-text"
 import { ProductCardBadgeLabel } from "@/components/shared/product-card-badge-label"
 import { ProductDetailHeader } from "@/components/shared/product-detail-header"
+import { ProductItinerary } from "@/components/shared/product-itinerary"
 import { RelatedGuidesSection } from "@/components/shared/related-guides-section"
 import { RelatedProducts } from "@/components/shared/related-products"
 import { StickyMobileCTA } from "@/components/shared/sticky-mobile-cta"
@@ -244,7 +244,7 @@ export default async function CruiseDetailPage({
               />
             </div>
 
-            <Separator className="my-8" />
+            <Separator className="my-12" />
 
             <div className="prose max-w-none">
               <h2 className="text-xl font-semibold text-foreground">{t("aboutThisCruise")}</h2>
@@ -257,13 +257,17 @@ export default async function CruiseDetailPage({
               )}
             </div>
 
-            <Separator className="my-8" />
-
-            <CruiseItinerary itinerary={cruise.itinerary ?? []} heading={t("itinerary")} />
+            <div className="mt-12">
+              <ProductItinerary
+                itinerary={cruise.itinerary ?? []}
+                heading={t("itinerary")}
+                dayLabel={t("day")}
+              />
+            </div>
 
             {cruise.includes?.length || cruise.excludes?.length ? (
               <>
-                <FadeIn direction="up">
+                <FadeIn direction="up" className="mt-16">
                   <InclusionsExclusions
                     includes={cruise.includes ?? undefined}
                     excludes={cruise.excludes ?? undefined}
@@ -271,7 +275,7 @@ export default async function CruiseDetailPage({
                     excludesLabel={t("whatsNotIncluded")}
                   />
                 </FadeIn>
-                <Separator className="my-8" />
+                <Separator className="my-12" />
               </>
             ) : null}
 
