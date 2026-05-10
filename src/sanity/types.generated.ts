@@ -246,6 +246,12 @@ export type TourTranslation = {
     description?: string
     meals?: string
     accommodation?: string
+    activities?: Array<{
+      time?: string
+      activity?: string
+      _type: "activity"
+      _key: string
+    }>
     _type: "day"
     _key: string
   }>
@@ -1992,6 +1998,12 @@ export type TOUR_BY_SLUG_QUERY_RESULT =
         description?: string
         meals?: string
         accommodation?: string
+        activities?: Array<{
+          time?: string
+          activity?: string
+          _type: "activity"
+          _key: string
+        }>
         _type: "day"
         _key: string
       }> | null
