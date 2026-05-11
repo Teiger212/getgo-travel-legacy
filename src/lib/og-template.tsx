@@ -19,9 +19,9 @@ const FONTSOURCE_ROOT = path.join(process.cwd(), "node_modules/@fontsource")
 const OG_FONTS_DIR = path.join(process.cwd(), "public/fonts/og")
 
 const CJK_FONT_FILES: Record<string, string> = {
-  zh: "noto-sans-sc.woff2",
-  ko: "noto-sans-kr.woff2",
-  ja: "noto-sans-jp.woff2",
+  zh: "noto-sans-sc.woff",
+  ko: "noto-sans-kr.woff",
+  ja: "noto-sans-jp.woff",
 }
 
 function readLogo(): string {
