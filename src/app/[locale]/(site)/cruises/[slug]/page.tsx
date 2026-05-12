@@ -265,9 +265,22 @@ export default async function CruiseDetailPage({
               />
             </div>
 
+            {cruise.cabinTypes?.length ? (
+              <div className="mt-12">
+                <CabinTypesGrid
+                  cabinTypes={cruise.cabinTypes}
+                  heading={t("cabinTypes")}
+                  fromLabel={tc("from")}
+                  perGuestLabel={tc("perGuest")}
+                  photoLabel={tc("photo")}
+                />
+              </div>
+            ) : null}
+
             {cruise.includes?.length || cruise.excludes?.length ? (
               <>
-                <FadeIn direction="up" className="mt-16">
+                <Separator className="my-12" />
+                <FadeIn direction="up">
                   <InclusionsExclusions
                     includes={cruise.includes ?? undefined}
                     excludes={cruise.excludes ?? undefined}
@@ -275,17 +288,8 @@ export default async function CruiseDetailPage({
                     excludesLabel={t("whatsNotIncluded")}
                   />
                 </FadeIn>
-                <Separator className="my-12" />
               </>
             ) : null}
-
-            <CabinTypesGrid
-              cabinTypes={cruise.cabinTypes ?? []}
-              heading={t("cabinTypes")}
-              fromLabel={tc("from")}
-              perGuestLabel={tc("perGuest")}
-              photoLabel={tc("photo")}
-            />
           </div>
 
           <Suspense fallback={null}>
