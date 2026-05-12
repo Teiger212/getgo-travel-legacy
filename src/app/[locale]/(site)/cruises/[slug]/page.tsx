@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { CabinTypesGrid } from "@/components/cruise/cabin-types-grid"
+import { CabinTypesCarousel } from "@/components/cruise/cabin-types-carousel"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -267,12 +267,16 @@ export default async function CruiseDetailPage({
 
             {cruise.cabinTypes?.length ? (
               <div className="mt-12">
-                <CabinTypesGrid
+                <CabinTypesCarousel
                   cabinTypes={cruise.cabinTypes}
                   heading={t("cabinTypes")}
                   fromLabel={tc("from")}
                   perGuestLabel={tc("perGuest")}
                   photoLabel={tc("photo")}
+                  carouselLabel={t("cabinCarouselLabel")}
+                  previousLabel={t("cabinPreviousLabel")}
+                  nextLabel={t("cabinNextLabel")}
+                  goToLabel={t("cabinGoToLabel")}
                 />
               </div>
             ) : null}
