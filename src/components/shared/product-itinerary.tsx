@@ -94,6 +94,7 @@ function DayHeader({
           {dayLabel} {number}
         </Badge>
       )}
+      {dayLabel && day.title && <span className="sr-only">: </span>}
       {day.title && <span className="font-medium">{day.title}</span>}
     </span>
   )
@@ -106,7 +107,7 @@ export function ProductItinerary({ itinerary, heading, dayLabel }: ProductItiner
     const day = itinerary[0]
     return (
       <FadeIn direction="up">
-        <h2 className="text-xl font-semibold text-foreground">{heading}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">{heading}</h2>
         <div className="mt-6">
           <DayHeader day={day} index={0} dayLabel={dayLabel} />
           <div className="mt-4">
@@ -117,10 +118,12 @@ export function ProductItinerary({ itinerary, heading, dayLabel }: ProductItiner
     )
   }
 
+  const firstDayValue = `day-${itinerary[0].dayNumber ?? 1}`
+
   return (
     <FadeIn direction="up">
-      <h2 className="text-xl font-semibold text-foreground">{heading}</h2>
-      <Accordion type="single" collapsible className="mt-6 space-y-2">
+      <h2 className="text-2xl font-semibold tracking-tight text-foreground">{heading}</h2>
+      <Accordion type="single" collapsible defaultValue={firstDayValue} className="mt-6 space-y-2">
         {itinerary.map((day, i) => (
           <AccordionItem
             key={day.dayNumber ?? i}

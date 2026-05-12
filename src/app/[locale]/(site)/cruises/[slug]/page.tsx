@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { CabinTypesTabs } from "@/components/cruise/cabin-types-tabs"
+import { CabinTypesCarousel } from "@/components/cruise/cabin-types-carousel"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -247,7 +247,9 @@ export default async function CruiseDetailPage({
             <Separator className="my-12" />
 
             <div className="prose max-w-none">
-              <h2 className="text-xl font-semibold text-foreground">{t("aboutThisCruise")}</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+                {t("aboutThisCruise")}
+              </h2>
               {cruise.fullDescription ? (
                 <div className="mt-4">
                   <PortableText value={cruise.fullDescription} />
@@ -265,9 +267,28 @@ export default async function CruiseDetailPage({
               />
             </div>
 
+            {cruise.cabinTypes?.length ? (
+              <div className="mt-12">
+                <CabinTypesCarousel
+                  cabinTypes={cruise.cabinTypes}
+                  heading={t("cabinTypes")}
+                  fromLabel={tc("from")}
+                  perGuestLabel={tc("perGuest")}
+                  photoLabel={tc("photo")}
+                  carouselLabel={t("cabinCarouselLabel")}
+                  previousLabel={t("cabinPreviousLabel")}
+                  nextLabel={t("cabinNextLabel")}
+                  goToLabels={cruise.cabinTypes.map((_, i) =>
+                    t("cabinGoToLabel", { number: i + 1 }),
+                  )}
+                />
+              </div>
+            ) : null}
+
             {cruise.includes?.length || cruise.excludes?.length ? (
               <>
-                <FadeIn direction="up" className="mt-16">
+                <Separator className="my-12" />
+                <FadeIn direction="up">
                   <InclusionsExclusions
                     includes={cruise.includes ?? undefined}
                     excludes={cruise.excludes ?? undefined}
@@ -275,17 +296,8 @@ export default async function CruiseDetailPage({
                     excludesLabel={t("whatsNotIncluded")}
                   />
                 </FadeIn>
-                <Separator className="my-12" />
               </>
             ) : null}
-
-            <CabinTypesTabs
-              cabinTypes={cruise.cabinTypes ?? []}
-              heading={t("cabinTypes")}
-              fromLabel={tc("from")}
-              perGuestLabel={tc("perGuest")}
-              photoLabel={tc("photo")}
-            />
           </div>
 
           <Suspense fallback={null}>
@@ -293,7 +305,7 @@ export default async function CruiseDetailPage({
               price={cruise.price ?? 0}
               pricePrefix={tc("from")}
               priceNote={tc("perGuest")}
-              ctaLabel={t("inquireNow")}
+              ctaLabel={tc("inquireNow")}
               ctaHref={`/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`}
               inquiryType="cruise"
               product={cruise.name}
