@@ -63,8 +63,17 @@ jobs:
         id: vercel-check
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # Keep path list in sync with scripts/vercel-ignore-build.sh — both
+        # gates must agree on what counts as a build-relevant change.
         run: |
-          if git diff --quiet "$BASE_SHA" HEAD -- src/ public/ messages/ next.config.ts postcss.config.mjs package.json pnpm-lock.yaml tsconfig.json; then
+          if git diff --quiet "$BASE_SHA" HEAD -- \
+              src/ public/ messages/ \
+              package.json pnpm-lock.yaml \
+              next.config.ts postcss.config.mjs tsconfig.json \
+              sanity.config.ts sanity.cli.ts \
+              instrumentation.ts instrumentation-client.ts \
+              sentry.edge.config.ts sentry.server.config.ts \
+              vercel.json scripts/vercel-ignore-build.sh; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
             echo "No deployable files changed — skipping E2E"
           else
