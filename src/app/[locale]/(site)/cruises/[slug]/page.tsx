@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { Suspense } from "react"
 import { FadeIn } from "@/components/animations/fade-in"
-import { CabinTypesTabs } from "@/components/cruise/cabin-types-tabs"
+import { CabinTypesGrid } from "@/components/cruise/cabin-types-grid"
 import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { ImageGallery } from "@/components/shared/image-gallery"
 import { InclusionsExclusions } from "@/components/shared/inclusions-exclusions"
@@ -279,7 +279,7 @@ export default async function CruiseDetailPage({
               </>
             ) : null}
 
-            <CabinTypesTabs
+            <CabinTypesGrid
               cabinTypes={cruise.cabinTypes ?? []}
               heading={t("cabinTypes")}
               fromLabel={tc("from")}
