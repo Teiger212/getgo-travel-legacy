@@ -42,7 +42,21 @@ type CabinTypesCarouselProps = {
   carouselLabel: string
   previousLabel: string
   nextLabel: string
-  goToLabel: string
+  /** Pre-resolved per-cabin labels: server must interpolate {number} via t("cabinGoToLabel", { number: i + 1 }). */
+  goToLabels: string[]
+}
+
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReduced(mq.matches)
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches)
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
+  return reduced
 }
 
 export function CabinTypesCarousel({
@@ -54,12 +68,14 @@ export function CabinTypesCarousel({
   carouselLabel,
   previousLabel,
   nextLabel,
-  goToLabel,
+  goToLabels,
 }: CabinTypesCarouselProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     containScroll: "trimSnaps",
     loop: false,
+    duration: reducedMotion ? 0 : 25,
   })
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [canPrev, setCanPrev] = useState(false)
@@ -135,7 +151,6 @@ export function CabinTypesCarousel({
                           fill
                           className="object-cover"
                           sizes="(max-width: 1024px) 100vw, 700px"
-                          priority={i === 0}
                           {...(lqip ? { placeholder: "blur" as const, blurDataURL: lqip } : {})}
                         />
                       </div>
@@ -197,13 +212,13 @@ export function CabinTypesCarousel({
         </div>
 
         {!isSingle && (
-          <>
+          <div className="pointer-events-none absolute inset-x-0 top-0 hidden aspect-video sm:block">
             <button
               type="button"
               onClick={() => emblaApi?.scrollPrev()}
               disabled={!canPrev}
               aria-label={previousLabel}
-              className="absolute left-3 top-[28%] hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white/90 text-foreground shadow-sm backdrop-blur transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 sm:flex"
+              className="pointer-events-auto absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white/90 text-foreground shadow-sm backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="size-5" aria-hidden="true" />
             </button>
@@ -212,11 +227,11 @@ export function CabinTypesCarousel({
               onClick={() => emblaApi?.scrollNext()}
               disabled={!canNext}
               aria-label={nextLabel}
-              className="absolute right-3 top-[28%] hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white/90 text-foreground shadow-sm backdrop-blur transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 sm:flex"
+              className="pointer-events-auto absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-200 bg-white/90 text-foreground shadow-sm backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRight className="size-5" aria-hidden="true" />
             </button>
-          </>
+          </div>
         )}
       </div>
 
@@ -228,15 +243,17 @@ export function CabinTypesCarousel({
               <button
                 key={`dot-${cabin.slug?.current ?? "cabin"}-${index}`}
                 type="button"
-                aria-label={goToLabel.replace("{number}", String(index + 1))}
+                aria-label={goToLabels[index] ?? `Cabin ${index + 1}`}
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => emblaApi?.scrollTo(index)}
-                className="flex size-11 items-center justify-center"
+                className="flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <span
                   className={cn(
                     "block rounded-full transition-all duration-200",
-                    isActive ? "size-2.5 bg-primary" : "size-2 bg-neutral-300 hover:bg-neutral-400",
+                    isActive
+                      ? "size-2.5 bg-primary"
+                      : "size-1.5 bg-neutral-300 hover:bg-neutral-400",
                   )}
                 />
               </button>

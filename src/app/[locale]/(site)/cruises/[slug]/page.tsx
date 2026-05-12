@@ -276,7 +276,9 @@ export default async function CruiseDetailPage({
                   carouselLabel={t("cabinCarouselLabel")}
                   previousLabel={t("cabinPreviousLabel")}
                   nextLabel={t("cabinNextLabel")}
-                  goToLabel={t("cabinGoToLabel")}
+                  goToLabels={cruise.cabinTypes.map((_, i) =>
+                    t("cabinGoToLabel", { number: i + 1 }),
+                  )}
                 />
               </div>
             ) : null}
