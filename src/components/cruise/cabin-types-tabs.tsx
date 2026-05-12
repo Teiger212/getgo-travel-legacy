@@ -82,11 +82,18 @@ export function CabinTypesTabs({
             <Card className="mt-4">
               <CardHeader>
                 <CardTitle>{cabin.name}</CardTitle>
-                <CardDescription>
-                  {cabin.size
+                {(() => {
+                  const stats = buildCabinStats(cabin)
+                  // Icon-stat row will show size/view/bed/balcony below.
+                  // Only show the card subtitle when there's no stat row to
+                  // avoid duplicating "30 m² with Ocean View" twice.
+                  if (stats.length > 0) return null
+                  const subtitleText = cabin.size
                     ? `${cabin.size} with ${cabin.subtitle ?? "private balcony"}`
-                    : (cabin.subtitle ?? "")}
-                </CardDescription>
+                    : (cabin.subtitle ?? "")
+                  if (!subtitleText) return null
+                  return <CardDescription>{subtitleText}</CardDescription>
+                })()}
               </CardHeader>
               <CardContent>
                 {"image" in cabin && cabin.image ? (
