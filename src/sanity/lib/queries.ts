@@ -12,7 +12,7 @@ const CRUISE_DETAIL_TRANSLATION_FIELDS = `
   bookingFeatures,
   amenities[]{ category, items },
   includes, excludes,
-  cabinTypes[]{ ..., bedType, viewType, hasBalcony, maxOccupancy, "imageLqip": image.asset->metadata.lqip }, seo
+  cabinTypes[]{ ..., bedType, viewType, hasBalcony, "imageLqip": image.asset->metadata.lqip }, seo
 `
 
 const TOUR_DETAIL_TRANSLATION_FIELDS =
