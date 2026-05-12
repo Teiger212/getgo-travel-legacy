@@ -18,6 +18,22 @@ function buildCabinStats(cabin: NonNullable<SanityCruise["cabinTypes"]>[number])
   return stats
 }
 
+const SPEC_RESTATING_RE =
+  /\b(balcony|terrace|sea view|ocean view|bay view|garden view|panoramic view|double|twin|king bed|queen bed)\b/i
+
+function shouldShowDescription(
+  cabin: NonNullable<SanityCruise["cabinTypes"]>[number],
+  statCount: number,
+): boolean {
+  const d = cabin.description?.trim()
+  if (!d) return false
+  if (d.length >= 120) return true
+  // Short descriptions only show when the stat row isn't already covering the
+  // same information.
+  if (statCount === 0) return true
+  return !SPEC_RESTATING_RE.test(d)
+}
+
 type CabinTypesTabsProps = {
   cabinTypes: NonNullable<SanityCruise["cabinTypes"]>
   heading: string
@@ -96,22 +112,30 @@ export function CabinTypesTabs({
                 )}
                 {(() => {
                   const stats = buildCabinStats(cabin)
-                  if (stats.length === 0) return null
+                  const showDescription = shouldShowDescription(cabin, stats.length)
                   return (
-                    <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-foreground">
-                      {stats.map((stat) => {
-                        const Icon = stat.icon
-                        return (
-                          <li key={stat.label} className="flex items-center gap-1.5">
-                            <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
-                            <span>{stat.label}</span>
-                          </li>
-                        )
-                      })}
-                    </ul>
+                    <>
+                      {stats.length > 0 && (
+                        <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-foreground">
+                          {stats.map((stat) => {
+                            const Icon = stat.icon
+                            return (
+                              <li key={stat.label} className="flex items-center gap-1.5">
+                                <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                                <span>{stat.label}</span>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      )}
+                      {showDescription && (
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {cabin.description}
+                        </p>
+                      )}
+                    </>
                   )
                 })()}
-                <p className="text-sm leading-relaxed text-muted-foreground">{cabin.description}</p>
                 {cabin.amenities && cabin.amenities.length > 0 && (
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {cabin.amenities.map((amenity, ai) => (
