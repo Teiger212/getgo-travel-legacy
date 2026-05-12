@@ -21,7 +21,7 @@ export function InclusionsExclusions({
     <div className="grid gap-8 sm:grid-cols-2">
       {includes && includes.length > 0 && (
         <div>
-          <h3 className="text-lg font-semibold text-foreground">{includesLabel}</h3>
+          <h2 className="text-lg font-semibold text-foreground">{includesLabel}</h2>
           <ul className="mt-3 space-y-2">
             {includes.map((item, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-foreground">
@@ -34,7 +34,7 @@ export function InclusionsExclusions({
       )}
       {excludes && excludes.length > 0 && (
         <div>
-          <h3 className="text-lg font-semibold text-foreground">{excludesLabel}</h3>
+          <h2 className="text-lg font-semibold text-foreground">{excludesLabel}</h2>
           <ul className="mt-3 space-y-2">
             {excludes.map((item, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-foreground">

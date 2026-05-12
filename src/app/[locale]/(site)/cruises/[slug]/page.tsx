@@ -247,7 +247,9 @@ export default async function CruiseDetailPage({
             <Separator className="my-12" />
 
             <div className="prose max-w-none">
-              <h2 className="text-xl font-semibold text-foreground">{t("aboutThisCruise")}</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+                {t("aboutThisCruise")}
+              </h2>
               {cruise.fullDescription ? (
                 <div className="mt-4">
                   <PortableText value={cruise.fullDescription} />
@@ -303,7 +305,7 @@ export default async function CruiseDetailPage({
               price={cruise.price ?? 0}
               pricePrefix={tc("from")}
               priceNote={tc("perGuest")}
-              ctaLabel={t("inquireNow")}
+              ctaLabel={tc("inquireNow")}
               ctaHref={`/contact?product=${encodeURIComponent(cruise.name)}&type=cruise`}
               inquiryType="cruise"
               product={cruise.name}

@@ -72,7 +72,7 @@ export function ImageGallery({ images, labels }: ImageGalleryProps) {
         {thumbImages.map((img, i) => (
           <button
             type="button"
-            key={img.url}
+            key={`${img.url}-${i}`}
             className={cn(
               "relative hidden aspect-[4/3] cursor-pointer overflow-hidden md:block",
               i === 1 && "rounded-tr-xl",
