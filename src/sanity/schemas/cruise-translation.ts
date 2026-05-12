@@ -281,12 +281,6 @@ export default defineType({
               description:
                 "Bật nếu cabin có ban công riêng. · Toggle on if the cabin has a private balcony.",
             }),
-            defineField({
-              name: "maxOccupancy",
-              title: "Max Occupancy",
-              type: "number",
-              description: "Số khách tối đa trong cabin. · Maximum guests the cabin can hold.",
-            }),
           ],
           preview: {
             select: { title: "name", subtitle: "subtitle" },
