@@ -1,40 +1,25 @@
-import { createHmac, timingSafeEqual } from "node:crypto"
+import { assertValidSignature } from "@sanity/webhook"
 import { revalidateTag } from "next/cache"
 import { type NextRequest, NextResponse } from "next/server"
 
+// Map Sanity doc types → Next.js cache tags. Tag names match those passed in
+// `fetchOptions.tags` from src/sanity/lib/fetch.ts.
 const typeToTag: Record<string, string[]> = {
   cruise: ["cruise"],
   cruiseTranslation: ["cruise"],
   tour: ["tour"],
   tourTranslation: ["tour"],
   blogPost: ["blogPost"],
+  blogPostTranslation: ["blogPost"],
   teamMember: ["teamMember"],
   teamMemberTranslation: ["teamMember"],
   testimonial: ["testimonial"],
   testimonialTranslation: ["testimonial"],
   siteSettings: ["siteSettings"],
-}
-
-function verifySignature(rawBody: string, signature: string, secret: string): boolean {
-  // Sanity webhook signature format: t=<timestamp>,v1=<hmac>
-  const parts = Object.fromEntries(
-    signature.split(",").map((part) => {
-      const [key, ...rest] = part.split("=")
-      return [key, rest.join("=")]
-    }),
-  )
-
-  const timestamp = parts.t
-  const signatureHash = parts.v1
-  if (!timestamp || !signatureHash) return false
-
-  const expected = createHmac("sha256", secret).update(`${timestamp}.${rawBody}`).digest("hex")
-
-  try {
-    return timingSafeEqual(Buffer.from(signatureHash), Buffer.from(expected))
-  } catch {
-    return false
-  }
+  guide: ["guide"],
+  guideTranslation: ["guide"],
+  faqEntry: ["faqEntry"],
+  faqEntryTranslation: ["faqEntry"],
 }
 
 export async function POST(request: NextRequest) {
@@ -46,7 +31,11 @@ export async function POST(request: NextRequest) {
   const rawBody = await request.text()
   const signature = request.headers.get("sanity-webhook-signature") ?? ""
 
-  if (!verifySignature(rawBody, signature, secret)) {
+  // Use Sanity's official helper — earlier hand-rolled HMAC compared hex to
+  // base64url and produced a false negative on every well-formed delivery.
+  try {
+    await assertValidSignature(rawBody, signature, secret)
+  } catch {
     return NextResponse.json({ message: "Invalid signature" }, { status: 401 })
   }
 
