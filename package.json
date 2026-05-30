@@ -64,7 +64,7 @@
     "@anthropic-ai/sdk": "^0.95.2",
     "@biomejs/biome": "2.4.15",
     "@dotenvx/dotenvx": "^1.65.0",
-    "@google/genai": "^1.52.0",
+    "@google/genai": "^2.3.0",
     "@mendable/firecrawl-js": "^4.22.2",
     "@playwright/test": "^1.60.0",
     "@portabletext/types": "^4.0.2",
