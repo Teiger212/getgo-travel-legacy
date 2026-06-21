@@ -213,7 +213,7 @@ export function ShortlistDrawer({ open, onOpenChange }: ShortlistDrawerProps) {
                             >
                               {r.name}
                             </Link>
-                            {typeof r.price === "number" && (
+                            {typeof r.price === "number" && r.price > 0 && (
                               <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
                                 ${r.price}
                               </p>
