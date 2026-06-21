@@ -134,12 +134,14 @@ export function BookingStub({
   return (
     <Card className="sticky top-20 hidden lg:block">
       <CardHeader className="pb-4">
-        <PriceDisplay
-          price={displayPrice}
-          size="md"
-          prefix={labels.from}
-          suffix={labels.perGuest}
-        />
+        {displayPrice > 0 && (
+          <PriceDisplay
+            price={displayPrice}
+            size="md"
+            prefix={labels.from}
+            suffix={labels.perGuest}
+          />
+        )}
       </CardHeader>
       <CardContent className="space-y-5">
         <div className="space-y-1.5">

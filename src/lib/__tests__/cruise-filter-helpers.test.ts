@@ -145,6 +145,12 @@ describe("matchPrice", () => {
     expect(matchPrice(["under100", "300plus"], 500)).toBe(true)
     expect(matchPrice(["under100", "300plus"], 200)).toBe(false)
   })
+
+  it("always passes price-on-request items (price <= 0) regardless of bucket", () => {
+    expect(matchPrice(["under100"], 0)).toBe(true)
+    expect(matchPrice(["300plus"], 0)).toBe(true)
+    expect(matchPrice(["100to300"], 0)).toBe(true)
+  })
 })
 
 describe("matchBestFor", () => {
@@ -189,6 +195,16 @@ describe("sortCruises", () => {
   it("sorts by price descending", () => {
     const sorted = sortCruises(cruises, "price-desc")
     expect(sorted.map((c) => c.price)).toEqual([300, 200, 100])
+  })
+
+  it("sorts price-on-request items (price <= 0) last in both directions", () => {
+    const withRequest = [
+      { name: "Request Cruise", price: 0, rating: 4.8 },
+      { name: "Beta Cruise", price: 200, rating: 4.5 },
+      { name: "Alpha Cruise", price: 100, rating: 5.0 },
+    ]
+    expect(sortCruises(withRequest, "price-asc").map((c) => c.price)).toEqual([100, 200, 0])
+    expect(sortCruises(withRequest, "price-desc").map((c) => c.price)).toEqual([200, 100, 0])
   })
 
   it("sorts by rating descending", () => {

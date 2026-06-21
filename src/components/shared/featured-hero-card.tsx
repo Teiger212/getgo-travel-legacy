@@ -65,11 +65,13 @@ export function FeaturedHeroCard({
           </div>
 
           <div className="mt-4">
-            <div className="mb-3">
-              <span className="text-xs text-muted-foreground">{fromLabel} </span>
-              <span className="text-xl font-bold text-foreground">${item.price}</span>
-              <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
-            </div>
+            {item.price > 0 && (
+              <div className="mb-3">
+                <span className="text-xs text-muted-foreground">{fromLabel} </span>
+                <span className="text-xl font-bold text-foreground">${item.price}</span>
+                <span className="text-xs text-muted-foreground"> {perGuestLabel}</span>
+              </div>
+            )}
             <Link
               href={`${href}/${item.slug}`}
               className="text-sm font-semibold text-emerald-bay hover:underline"

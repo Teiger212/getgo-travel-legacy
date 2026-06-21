@@ -33,9 +33,12 @@ function isTourSortOption(value: string): value is TourSortOption {
 export function sortTours<
   T extends { price: number; rating?: number; durationDays: number; name: string },
 >(tours: T[], sort: TourSortOption): T[] {
+  // Price-on-request items (price <= 0) sort to the end of either price order.
+  const askPrice = (p: number, dir: "asc" | "desc") =>
+    p > 0 ? p : dir === "asc" ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY
   return [...tours].sort((a, b) => {
-    if (sort === "price-asc") return a.price - b.price
-    if (sort === "price-desc") return b.price - a.price
+    if (sort === "price-asc") return askPrice(a.price, "asc") - askPrice(b.price, "asc")
+    if (sort === "price-desc") return askPrice(b.price, "desc") - askPrice(a.price, "desc")
     if (sort === "rating") return (b.rating ?? 0) - (a.rating ?? 0)
     if (sort === "duration") return a.durationDays - b.durationDays
     if (sort === "name") return a.name.localeCompare(b.name)
