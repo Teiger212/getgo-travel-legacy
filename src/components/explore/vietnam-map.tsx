@@ -1,12 +1,12 @@
 "use client"
 
 import { AnimatePresence, useReducedMotion } from "framer-motion"
-import { useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { useCallback, useState } from "react"
 import { usePathname, useRouter } from "@/i18n/navigation"
 import { readAttributionState } from "@/lib/analytics/attribution"
 import { trackLaunchEvent } from "@/lib/analytics/events"
+import { useClientSearchParams } from "@/lib/use-client-search-params"
 import type { SectionId } from "./map-data"
 import { DetailView } from "./map-detail-view"
 import { MasterView } from "./map-section-picker"
@@ -16,7 +16,7 @@ interface VietnamMapProps {
 }
 
 export function VietnamMap({ className }: VietnamMapProps) {
-  const searchParams = useSearchParams()
+  const searchParams = useClientSearchParams()
   const router = useRouter()
   const pathname = usePathname()
   const locale = useLocale()

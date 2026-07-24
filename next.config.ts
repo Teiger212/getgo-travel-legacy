@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Hero video and other static media — cache for a year. Replace the
+        // file under a new name if the content ever changes.
+        source: "/videos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/((?!studio).*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },

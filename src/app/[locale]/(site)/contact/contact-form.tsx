@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { AlertCircle, Check, CheckCircle2, Loader2 } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useRef, useState, useTransition } from "react"
 import { Controller, useForm } from "react-hook-form"
@@ -26,13 +25,14 @@ import {
   trackQualifiedLead,
 } from "@/lib/analytics/events"
 import { type ContactFormData, contactSchema } from "@/lib/schemas/contact"
+import { useClientSearchParams } from "@/lib/use-client-search-params"
 import { cn } from "@/lib/utils"
 
 export function ContactForm() {
   const t = useTranslations("contact")
   const locale = useLocale()
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+  const searchParams = useClientSearchParams()
   const search = searchParams.toString()
 
   const product = searchParams.get("product")

@@ -7,7 +7,6 @@
 
 import { format } from "date-fns"
 import { Calendar as CalendarIcon, Minus, Plus } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useLocale } from "next-intl"
 import { useCallback, useState } from "react"
 import { PriceDisplay } from "@/components/shared/price-display"
@@ -19,6 +18,7 @@ import { usePathname, useRouter } from "@/i18n/navigation"
 import { readAttributionState } from "@/lib/analytics/attribution"
 import { trackContactCtaClick } from "@/lib/analytics/events"
 import { cn } from "@/lib/utils"
+import { useClientSearchParams } from "@/lib/use-client-search-params"
 
 interface CabinType {
   name: string
@@ -55,7 +55,7 @@ export function BookingStub({
   cabinTypes,
   labels,
 }: BookingStubProps) {
-  const searchParams = useSearchParams()
+  const searchParams = useClientSearchParams()
   const router = useRouter()
   const pathname = usePathname()
   const locale = useLocale()

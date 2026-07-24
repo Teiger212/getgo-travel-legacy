@@ -2,7 +2,6 @@
 
 import { format } from "date-fns"
 import { Calendar as CalendarIcon, Minus, Plus } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useLocale } from "next-intl"
 import { useCallback, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -18,6 +17,7 @@ import {
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import { readAttributionState } from "@/lib/analytics/attribution"
 import { trackContactCtaClick } from "@/lib/analytics/events"
+import { useClientSearchParams } from "@/lib/use-client-search-params"
 
 interface StickyMobileCTAProps {
   price: number
@@ -54,7 +54,7 @@ export function StickyMobileCTA({
   const [visible, setVisible] = useState(false)
   const locale = useLocale()
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+  const searchParams = useClientSearchParams()
   const router = useRouter()
 
   const checkinParam = searchParams.get("checkin") ?? ""

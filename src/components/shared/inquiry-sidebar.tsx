@@ -3,7 +3,6 @@
 import { format } from "date-fns"
 import type { LucideIcon } from "lucide-react"
 import { Calendar as CalendarIcon, Minus, Plus } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useCallback, useState } from "react"
 import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
 import { FadeIn } from "@/components/animations/fade-in"
@@ -12,6 +11,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { useClientSearchParams } from "@/lib/use-client-search-params"
 import { cn } from "@/lib/utils"
 import { PriceDisplay } from "./price-display"
 
@@ -57,7 +57,7 @@ export function InquirySidebar({
   datePickerLabels,
   guestPickerLabels,
 }: InquirySidebarProps) {
-  const searchParams = useSearchParams()
+  const searchParams = useClientSearchParams()
   const router = useRouter()
   const pathname = usePathname()
   const [calendarOpen, setCalendarOpen] = useState(false)
