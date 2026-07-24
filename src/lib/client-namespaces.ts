@@ -13,6 +13,7 @@ export const CLIENT_NAMESPACES = [
   "home",
   "listing",
   "nav",
+  "notFound",
   "shortlist",
   "tours",
 ] as const

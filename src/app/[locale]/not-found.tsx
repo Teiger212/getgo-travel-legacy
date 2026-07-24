@@ -1,20 +1,15 @@
+"use client"
+
 import { Compass } from "lucide-react"
-import { headers } from "next/headers"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
-import { type Locale, locales } from "@/i18n/config"
 import { Link } from "@/i18n/navigation"
 
-async function getLocaleFromHeaders(): Promise<Locale> {
-  const headersList = await headers()
-  const locale = headersList.get("X-NEXT-INTL-LOCALE") as Locale | null
-  return locale && locales.includes(locale) ? locale : "en"
-}
-
-export default async function NotFound() {
-  const locale = await getLocaleFromHeaders()
-  setRequestLocale(locale)
-  const t = await getTranslations({ locale, namespace: "notFound" })
+// Client component on purpose: the previous server implementation read the
+// locale from request headers via headers(), which opted the entire [locale]
+// tree out of static prerendering. The locale comes from NextIntlClientProvider.
+export default function NotFound() {
+  const t = useTranslations("notFound")
 
   return (
     <main className="flex min-h-[70vh] items-center justify-center px-4">

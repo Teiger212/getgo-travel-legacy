@@ -56,7 +56,10 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
 
-  const allMessages = await getMessages()
+  // Locale is passed explicitly to getMessages and the provider so neither
+  // falls back to reading the request store, which would opt the route out
+  // of static prerendering.
+  const allMessages = await getMessages({ locale })
   // Only ship namespaces used by client components — see src/lib/client-namespaces.ts
   const messages = Object.fromEntries(
     CLIENT_NAMESPACES.map((key) => [key, allMessages[key]]).filter(([, v]) => v != null),
@@ -66,7 +69,7 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${plusJakartaSans.variable} ${lora.variable}`}>
       <body className="min-h-screen bg-background font-sans antialiased">
         <GoogleAnalytics />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Ho_Chi_Minh">
           <Suspense fallback={null}>
             <AnalyticsProvider locale={locale} />
           </Suspense>
