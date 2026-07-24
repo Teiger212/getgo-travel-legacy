@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { HeroGuidedSelector } from "./hero-guided-selector"
 
-const VIDEO_SRC = "/experiments/sepia-hero.mp4"
+const VIDEO_WEBM_SRC = "/videos/hero-sepia.webm"
+const VIDEO_MP4_SRC = "/videos/hero-sepia.mp4"
 
 const videoMaskStyle: React.CSSProperties = {
   maskImage:
@@ -27,7 +28,8 @@ function HeroVideo({ className }: { className?: string }) {
         className="h-full w-full object-cover mix-blend-multiply"
         style={videoMaskStyle}
       >
-        <source src={VIDEO_SRC} type="video/mp4" />
+        <source src={VIDEO_WEBM_SRC} type="video/webm" />
+        <source src={VIDEO_MP4_SRC} type="video/mp4" />
       </video>
     </div>
   )
