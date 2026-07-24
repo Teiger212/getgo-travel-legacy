@@ -90,6 +90,7 @@ export function generateOrganizationJsonLd(options?: {
     ],
     ...aggregateRating,
     sameAs,
+    hasMap: GOOGLE_MAPS_URL,
     inLanguage: LOCALE_TO_BCP47[locale] ?? "en-US",
   }
 }
