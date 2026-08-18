@@ -15,23 +15,11 @@
     "tagline": "夢見る場所へ、私たちが実現します"
   },
   "home": {
-    "heroImageAlt": "ベトナム・ハロン湾の景色",
-    "exploreCruises": "Compare Ha Long Bay cruises",
-    "watchOurStory": "私たちのストーリーを見る",
-    "popularCruisesTitle": "人気のクルーズ",
-    "popularCruisesDescription": "私たちのチームが厳選し、数千人のお客様に愛されてきたクルーズです。品質・安全性・コストパフォーマンスをすべて直接確認しています。",
     "whyChooseTitle": "ベトナムを知り尽くした人たちのおすすめ",
-    "whyChooseDescription": "私たちはベトナム全土にわたる確かな現地経験を持つ若いローカルチームです — おすすめするすべてに情熱を注ぎ、あなたの旅を最高のものにするために全力を尽くします。",
     "testimonialsTitle": "お客様の声",
     "testimonialsDescription": "私たちとベトナムを旅した旅行者たちのリアルな声。",
-    "verifiedReview": "認証済みレビュー",
     "ctaTitle": "ベトナムを旅する準備はできましたか？",
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
-    "talkToOurTeam": "スタッフに相談する",
-    "viewAllCruises": "Compare all cruises",
-    "statsHeading": "私たちの実績",
     "destinationsTitle": "ベトナムで最も愛される目的地",
     "destinationsDescription": "旅行者に愛されるベトナム各地の風景、文化、忘れられない旅を見つけましょう。",
     "experiencesTitle": "人気の体験",
@@ -58,19 +46,12 @@
     "guidesDescription": "より良いベトナムの旅のための実用的なヒント、現地情報、率直なアドバイス。",
     "viewAllGuides": "すべての旅行ガイドを見る",
     "planMyTrip": "旅行を計画する",
-    "chatOnWhatsApp": "WhatsAppで相談"
+    "chatOnWhatsApp": "WhatsAppで相談",
+    "teamPhotoAlt": "ベトナムの{brandName}チーム"
   },
   "hero": {
     "tagline": "自分らしいベトナムの旅を",
     "subCopy": "厳選ツアー、信頼のクルーズ、オーダーメイドの旅——ハノイの現地チームがプランニングします。",
-    "exploreTours": "Browse Vietnam tours",
-    "searchPlaceholder": "どこに行きたいですか？",
-    "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
-    "searchButton": "検索",
-    "quickTours": "ツアー",
-    "quickCruises": "クルーズ",
-    "quickMap": "地域マップ",
-    "scrollHint": "スクロールして探索",
     "ctaTours": "ツアーを見る",
     "ctaPlan": "ベトナム旅行を計画する"
   },
@@ -97,21 +78,6 @@
       "family": "家族旅行",
       "group": "友人グループ"
     }
-  },
-  "decisionShortcuts": {
-    "cruises": {
-      "title": "ハロン湾クルーズ",
-      "description": "UNESCO世界遺産の海景を巡る宿泊クルーズ"
-    },
-    "tours": {
-      "title": "ベトナムガイドツアー",
-      "description": "地元の専門ガイドと巡る複数日程の旅"
-    },
-    "explore": {
-      "title": "地域別に探す",
-      "description": "インタラクティブマップで目的地を探索"
-    },
-    "cta": "Compare options"
   },
   "common": {
     "from": "料金",
@@ -148,7 +114,8 @@
     "goToImage": "{number}番目の画像へ",
     "editorsPick": "Editor's Pick",
     "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour"
+    "viewThisTour": "View this tour",
+    "inquireForPricing": "料金はお問い合わせください"
   },
   "cruises": {
     "pageTitle": "ハロン湾クルーズ",

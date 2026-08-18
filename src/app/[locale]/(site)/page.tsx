@@ -125,6 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       ),
     ])
 
+  const th = await getTranslations("home")
   const reviews = externalReviews ?? []
   const usps = siteSettings?.usps ?? []
   const stats = siteSettings?.stats ?? []
@@ -211,7 +212,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               : undefined
           }
           imageLqip={(siteSettings?.aboutLqip as string | undefined) ?? undefined}
-          imageAlt={`${brandName} team in Vietnam`}
+          imageAlt={th("teamPhotoAlt", { brandName })}
         />
         <JourneyCta />
         <TestimonialsSection reviews={reviews} />

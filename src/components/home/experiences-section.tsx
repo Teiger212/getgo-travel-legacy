@@ -56,6 +56,7 @@ export function ExperiencesSection({ tabs }: ExperiencesSectionProps) {
                     item={item}
                     href={tab.href}
                     fromLabel={tc("from")}
+                    inquireLabel={tc("inquireForPricing")}
                     perGuestLabel={tc("perGuest")}
                   />
                 ))}

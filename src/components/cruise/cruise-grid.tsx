@@ -88,6 +88,7 @@ export async function CruiseGrid({
                   item={cruise}
                   href="/cruises"
                   fromLabel={tc("from")}
+                  inquireLabel={tc("inquireForPricing")}
                   perGuestLabel={tc("perGuest")}
                   bestForLabels={bestForLabels}
                   priority={index < 3}

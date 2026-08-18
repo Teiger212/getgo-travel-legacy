@@ -15,23 +15,11 @@
     "tagline": "Go wherever you dream, we'll make it happen"
   },
   "home": {
-    "heroImageAlt": "Scenic view of Ha Long Bay, Vietnam",
-    "exploreCruises": "Compare Ha Long Bay cruises",
-    "watchOurStory": "About Us",
-    "popularCruisesTitle": "Popular Cruises",
-    "popularCruisesDescription": "Handpicked by our team and loved by thousands of travelers. Every cruise below has been personally vetted for quality, safety, and value.",
     "whyChooseTitle": "Vietnam, Recommended by People Who Know It",
-    "whyChooseDescription": "We're a young local team with serious on-the-ground expertise across Vietnam — passionate about what we recommend and invested in getting your trip right.",
     "testimonialsTitle": "What Our Travelers Say",
     "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
-    "verifiedReview": "Verified review",
     "ctaTitle": "Ready to Discover Vietnam?",
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
-    "talkToOurTeam": "Talk to Our Team",
-    "viewAllCruises": "Compare all cruises",
-    "statsHeading": "Our Track Record",
     "destinationsTitle": "Explore Vietnam's Most Loved Destinations",
     "destinationsDescription": "Discover the landscapes, culture and unforgettable journeys travelers love across Vietnam.",
     "experiencesTitle": "Travelers' Favorite Experiences",
@@ -58,19 +46,12 @@
     "guidesDescription": "Practical tips, local insights and honest advice for a better journey through Vietnam.",
     "viewAllGuides": "View all travel guides",
     "planMyTrip": "Plan My Trip",
-    "chatOnWhatsApp": "Chat on WhatsApp"
+    "chatOnWhatsApp": "Chat on WhatsApp",
+    "teamPhotoAlt": "{brandName} team in Vietnam"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",
     "subCopy": "Handpicked tours, trusted cruises, and tailor-made journeys — planned by our local team in Hanoi.",
-    "exploreTours": "Browse Vietnam tours",
-    "searchPlaceholder": "Where do you want to go?",
-    "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
-    "searchButton": "Search",
-    "quickTours": "Tours",
-    "quickCruises": "Cruises",
-    "quickMap": "Regional Map",
-    "scrollHint": "Scroll to explore",
     "ctaTours": "Explore Our Tours",
     "ctaPlan": "Plan My Vietnam Trip"
   },
@@ -97,21 +78,6 @@
       "family": "Family",
       "group": "Group of friends"
     }
-  },
-  "decisionShortcuts": {
-    "cruises": {
-      "title": "Ha Long Bay Cruises",
-      "description": "Overnight cruises through UNESCO-listed seascapes"
-    },
-    "tours": {
-      "title": "Guided Vietnam Tours",
-      "description": "Multi-day itineraries with expert local guides"
-    },
-    "explore": {
-      "title": "Explore by Region",
-      "description": "Browse destinations on an interactive map"
-    },
-    "cta": "Compare options"
   },
   "common": {
     "from": "From",
@@ -148,7 +114,8 @@
     "goToImage": "Go to image {number}",
     "editorsPick": "Editor's Pick",
     "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour"
+    "viewThisTour": "View this tour",
+    "inquireForPricing": "Inquire for pricing"
   },
   "cruises": {
     "pageTitle": "Ha Long Bay Cruises",

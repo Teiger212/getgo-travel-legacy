@@ -42,6 +42,7 @@ interface ProductCardProps {
   meta?: ReactNode
   fromLabel: string
   perGuestLabel: string
+  inquireLabel?: string
   bestForLabels?: Record<string, string>
   /** Mark the image as LCP priority. Set on the first row (typically first 3) of a catalogue grid. */
   priority?: boolean
@@ -53,6 +54,7 @@ export function ProductCard({
   meta,
   fromLabel,
   perGuestLabel,
+  inquireLabel = "Inquire for pricing",
   bestForLabels,
   priority,
 }: ProductCardProps) {
@@ -136,7 +138,7 @@ export function ProductCard({
               </div>
             ) : (
               <span className="text-sm font-semibold text-emerald-bay group-hover:underline">
-                Inquire for pricing →
+                {inquireLabel} &rarr;
               </span>
             )}
           </div>

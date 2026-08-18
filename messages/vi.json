@@ -15,23 +15,11 @@
     "tagline": "Đi đến nơi bạn mơ, chúng tôi biến giấc mơ thành hiện thực"
   },
   "home": {
-    "heroImageAlt": "Cảnh đẹp Vịnh Hạ Long, Việt Nam",
-    "exploreCruises": "Compare Ha Long Bay cruises",
-    "watchOurStory": "Tìm hiểu về chúng tôi",
-    "popularCruisesTitle": "Du thuyền phổ biến",
-    "popularCruisesDescription": "Được đội ngũ chúng tôi chọn lọc kỹ lưỡng và yêu thích bởi hàng nghìn du khách. Mỗi du thuyền dưới đây đều đã được kiểm tra trực tiếp về chất lượng, an toàn và giá trị.",
     "whyChooseTitle": "Việt Nam, được giới thiệu bởi những người thực sự am hiểu",
-    "whyChooseDescription": "Chúng tôi là đội ngũ địa phương trẻ với kinh nghiệm thực tế sâu sắc khắp Việt Nam — đam mê với những gì chúng tôi giới thiệu và luôn dốc sức để chuyến đi của bạn thực sự xứng đáng.",
     "testimonialsTitle": "Du khách nói gì về chúng tôi",
     "testimonialsDescription": "Câu chuyện thật từ những du khách đã khám phá Việt Nam cùng chúng tôi.",
-    "verifiedReview": "Đánh giá đã xác minh",
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
-    "talkToOurTeam": "Trò chuyện cùng đội ngũ",
-    "viewAllCruises": "Compare all cruises",
-    "statsHeading": "Thành tích của chúng tôi",
     "destinationsTitle": "Những điểm đến được yêu thích nhất Việt Nam",
     "destinationsDescription": "Khám phá cảnh quan, văn hóa và những hành trình khó quên mà du khách yêu thích trên khắp Việt Nam.",
     "experiencesTitle": "Trải nghiệm được du khách yêu thích",
@@ -58,19 +46,12 @@
     "guidesDescription": "Mẹo thực tế, góc nhìn địa phương và lời khuyên chân thành cho hành trình Việt Nam trọn vẹn hơn.",
     "viewAllGuides": "Xem tất cả cẩm nang",
     "planMyTrip": "Lên kế hoạch chuyến đi",
-    "chatOnWhatsApp": "Trò chuyện qua WhatsApp"
+    "chatOnWhatsApp": "Trò chuyện qua WhatsApp",
+    "teamPhotoAlt": "Đội ngũ {brandName} tại Việt Nam"
   },
   "hero": {
     "tagline": "Khám phá Việt Nam theo cách của bạn",
     "subCopy": "Tour tuyển chọn, du thuyền uy tín và hành trình thiết kế riêng — được lên kế hoạch bởi đội ngũ địa phương tại Hà Nội.",
-    "exploreTours": "Browse Vietnam tours",
-    "searchPlaceholder": "Bạn muốn đi đâu?",
-    "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
-    "searchButton": "Tìm kiếm",
-    "quickTours": "Tour",
-    "quickCruises": "Du thuyền",
-    "quickMap": "Bản đồ",
-    "scrollHint": "Cuộn để khám phá",
     "ctaTours": "Khám phá tour",
     "ctaPlan": "Lên kế hoạch chuyến đi"
   },
@@ -97,21 +78,6 @@
       "family": "Gia đình",
       "group": "Nhóm bạn bè"
     }
-  },
-  "decisionShortcuts": {
-    "cruises": {
-      "title": "Du thuyền Vịnh Hạ Long",
-      "description": "Nghỉ đêm trên du thuyền qua vịnh được UNESCO công nhận"
-    },
-    "tours": {
-      "title": "Tour Việt Nam có hướng dẫn viên",
-      "description": "Hành trình nhiều ngày cùng hướng dẫn viên địa phương chuyên nghiệp"
-    },
-    "explore": {
-      "title": "Khám phá theo vùng",
-      "description": "Duyệt điểm đến qua bản đồ tương tác"
-    },
-    "cta": "Compare options"
   },
   "common": {
     "from": "Từ",
@@ -148,7 +114,8 @@
     "goToImage": "Đi đến ảnh {number}",
     "editorsPick": "Editor's Pick",
     "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour"
+    "viewThisTour": "View this tour",
+    "inquireForPricing": "Liên hệ để biết giá"
   },
   "cruises": {
     "pageTitle": "Du thuyền Vịnh Hạ Long",

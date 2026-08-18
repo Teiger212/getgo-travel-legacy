@@ -15,23 +15,11 @@
     "tagline": "梦想去哪里，我们帮你实现"
   },
   "home": {
-    "heroImageAlt": "越南下龙湾风景",
-    "exploreCruises": "Compare Ha Long Bay cruises",
-    "watchOurStory": "观看我们的故事",
-    "popularCruisesTitle": "热门邮轮",
-    "popularCruisesDescription": "由我们的团队精心挑选，深受数千名旅行者的喜爱。以下每艘邮轮均经过我们在品质、安全和性价比方面的亲自审核。",
     "whyChooseTitle": "由真正了解越南的人推荐",
-    "whyChooseDescription": "我们是一支年轻的本地团队，拥有丰富的越南一线实战经验——对推荐的每一项体验充满热情，全力以赴让您的旅程真正值得。",
     "testimonialsTitle": "旅行者的真实评价",
     "testimonialsDescription": "来自与我们一起探索越南的旅客的真实故事。",
-    "verifiedReview": "已验证评论",
     "ctaTitle": "准备好探索越南了吗？",
     "ctaDescription": "告诉我们您的出行日期、团队人数和预算，我们的旅行顾问将为您量身定制完美行程——无需预付，没有任何压力。",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
-    "talkToOurTeam": "联系我们的团队",
-    "viewAllCruises": "Compare all cruises",
-    "statsHeading": "我们的业绩",
     "destinationsTitle": "越南最受欢迎的目的地",
     "destinationsDescription": "探索越南各地旅客钟爱的风景、文化与难忘旅程。",
     "experiencesTitle": "旅客最爱的体验",
@@ -58,19 +46,12 @@
     "guidesDescription": "实用贴士、本地洞察与真诚建议，让越南之旅更顺利。",
     "viewAllGuides": "查看所有旅行指南",
     "planMyTrip": "规划我的行程",
-    "chatOnWhatsApp": "WhatsApp 在线聊天"
+    "chatOnWhatsApp": "WhatsApp 在线聊天",
+    "teamPhotoAlt": "{brandName} 越南团队"
   },
   "hero": {
     "tagline": "以你的方式探索越南",
     "subCopy": "精选线路、可信赖的邮轮与量身定制的行程——由河内本地团队为您规划。",
-    "exploreTours": "Browse Vietnam tours",
-    "searchPlaceholder": "你想去哪里？",
-    "searchHint": "试试'家庭游轮'或'沙坝徒步'",
-    "searchButton": "搜索",
-    "quickTours": "旅游线路",
-    "quickCruises": "邮轮",
-    "quickMap": "地区地图",
-    "scrollHint": "向下滚动探索",
     "ctaTours": "探索旅游线路",
     "ctaPlan": "规划我的越南之旅"
   },
@@ -97,21 +78,6 @@
       "family": "家庭出游",
       "group": "朋友团体"
     }
-  },
-  "decisionShortcuts": {
-    "cruises": {
-      "title": "下龙湾游轮",
-      "description": "在UNESCO世界遗产海湾上过夜游轮之旅"
-    },
-    "tours": {
-      "title": "越南导游团",
-      "description": "由专业本地导游带领的多日行程"
-    },
-    "explore": {
-      "title": "按地区探索",
-      "description": "通过互动地图浏览目的地"
-    },
-    "cta": "Compare options"
   },
   "common": {
     "from": "起价",
@@ -148,7 +114,8 @@
     "goToImage": "转到第 {number} 张",
     "editorsPick": "Editor's Pick",
     "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour"
+    "viewThisTour": "View this tour",
+    "inquireForPricing": "咨询价格"
   },
   "cruises": {
     "pageTitle": "下龙湾邮轮",
