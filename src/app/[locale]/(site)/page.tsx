@@ -4,12 +4,14 @@ import { JsonLdScript } from "next-seo"
 import { HeroSection } from "@/components/hero/hero-section"
 import { DestinationsSection } from "@/components/home/destinations-section"
 import { ExperiencesSection, type ExperienceTab } from "@/components/home/experiences-section"
+import { GuidesTeaser, type TeaserGuide } from "@/components/home/guides-teaser"
 import { HomeCta } from "@/components/home/home-cta"
 import { JourneyCta } from "@/components/home/journey-cta"
 import { StatsStrip } from "@/components/home/stats-strip"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
+import { FALLBACK_PHONE, phoneDigits } from "@/lib/contact"
 import { getAlternateLanguages } from "@/lib/i18n-metadata"
 import { mapCruiseToCard, mapTourToCard } from "@/lib/sanity-mappers"
 import {
@@ -21,6 +23,7 @@ import { sanityFetch } from "@/sanity/lib/fetch"
 import { urlFor } from "@/sanity/lib/image"
 import {
   FEATURED_EXTERNAL_REVIEWS_QUERY,
+  GUIDES_QUERY,
   HOME_CRUISES_QUERY,
   HOME_TOURS_BY_TYPE_QUERY,
   SITE_SETTINGS_QUERY,
@@ -41,6 +44,15 @@ const TOUR_TABS = [
   { key: "adventure", labelKey: "tabAdventure", tourType: "adventure" },
   { key: "culture", labelKey: "tabCulture", tourType: "cultural" },
 ] as const
+
+interface SanityGuideListResult {
+  _id: string
+  slug: string | null
+  title: string | null
+  excerpt: string | null
+  mainImage: { alt?: string | null; asset?: unknown } | null
+  mainImageLqip: string | null
+}
 
 export const revalidate = 14400 // 4 hours
 
@@ -83,34 +95,61 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
 
-  const [externalReviews, siteSettings, homeCruises, ...homeTourLists] = await Promise.all([
-    sanityFetch<SanityExternalReview[]>({
-      query: FEATURED_EXTERNAL_REVIEWS_QUERY,
-      tags: ["externalReview"],
-    }),
-    sanityFetch<SanitySiteSettings | null>({
-      query: SITE_SETTINGS_QUERY,
-      params: { language: locale },
-      tags: ["siteSettings"],
-    }),
-    sanityFetch<SanityCruise[]>({
-      query: HOME_CRUISES_QUERY,
-      params: { language: locale },
-      tags: ["cruise"],
-    }),
-    ...TOUR_TABS.map((tab) =>
-      sanityFetch<SanityTour[]>({
-        query: HOME_TOURS_BY_TYPE_QUERY,
-        params: { language: locale, tourType: tab.tourType },
-        tags: ["tour"],
+  const [externalReviews, siteSettings, homeCruises, sanityGuides, ...homeTourLists] =
+    await Promise.all([
+      sanityFetch<SanityExternalReview[]>({
+        query: FEATURED_EXTERNAL_REVIEWS_QUERY,
+        tags: ["externalReview"],
       }),
-    ),
-  ])
+      sanityFetch<SanitySiteSettings | null>({
+        query: SITE_SETTINGS_QUERY,
+        params: { language: locale },
+        tags: ["siteSettings"],
+      }),
+      sanityFetch<SanityCruise[]>({
+        query: HOME_CRUISES_QUERY,
+        params: { language: locale },
+        tags: ["cruise"],
+      }),
+      sanityFetch<SanityGuideListResult[]>({
+        query: GUIDES_QUERY,
+        params: { language: locale },
+        tags: ["guide"],
+      }),
+      ...TOUR_TABS.map((tab) =>
+        sanityFetch<SanityTour[]>({
+          query: HOME_TOURS_BY_TYPE_QUERY,
+          params: { language: locale, tourType: tab.tourType },
+          tags: ["tour"],
+        }),
+      ),
+    ])
 
   const reviews = externalReviews ?? []
   const usps = siteSettings?.usps ?? []
   const stats = siteSettings?.stats ?? []
   const brandName = BRAND_NAME
+  const whatsappUrl = `https://wa.me/${phoneDigits(siteSettings?.contactPhone || FALLBACK_PHONE)}`
+
+  const teaserGuides: TeaserGuide[] = ((sanityGuides as SanityGuideListResult[] | null) ?? [])
+    .filter((g): g is SanityGuideListResult & { slug: string } => Boolean(g.slug))
+    .slice(0, 3)
+    .map((g) => ({
+      _id: g._id,
+      slug: g.slug,
+      title: g.title,
+      excerpt: g.excerpt,
+      imageUrl: g.mainImage?.asset
+        ? urlFor(g.mainImage as Parameters<typeof urlFor>[0])
+            .width(640)
+            .height(360)
+            .auto("format")
+            .quality(80)
+            .url()
+        : null,
+      imageLqip: g.mainImageLqip,
+      imageAlt: g.mainImage?.alt ?? null,
+    }))
 
   // D3: homepage cards are inquiry-only — zeroed price renders the
   // "Inquire for pricing" label and routes to /contact with prefill.
@@ -176,7 +215,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         />
         <JourneyCta />
         <TestimonialsSection reviews={reviews} />
-        <HomeCta />
+        <GuidesTeaser guides={teaserGuides} />
+        <HomeCta whatsappUrl={whatsappUrl} />
       </div>
     </main>
   )

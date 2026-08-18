@@ -53,7 +53,12 @@
     "journeyStep2Description": "Chuyến đi được thiết kế riêng theo phong cách và nhịp độ của bạn.",
     "journeyStep3Title": "Biến giấc mơ thành hiện thực",
     "journeyStep3Description": "Yên tâm tận hưởng chuyến đi, mọi chi tiết đã có chúng tôi lo.",
-    "journeyCtaButton": "Lên kế hoạch chuyến đi"
+    "journeyCtaButton": "Lên kế hoạch chuyến đi",
+    "guidesTitle": "Cẩm nang du lịch Việt Nam của {brandName}",
+    "guidesDescription": "Mẹo thực tế, góc nhìn địa phương và lời khuyên chân thành cho hành trình Việt Nam trọn vẹn hơn.",
+    "viewAllGuides": "Xem tất cả cẩm nang",
+    "planMyTrip": "Lên kế hoạch chuyến đi",
+    "chatOnWhatsApp": "Trò chuyện qua WhatsApp"
   },
   "hero": {
     "tagline": "Khám phá Việt Nam theo cách của bạn",

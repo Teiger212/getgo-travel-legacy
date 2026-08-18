@@ -25,7 +25,7 @@
     "testimonialsTitle": "お客様の声",
     "testimonialsDescription": "私たちとベトナムを旅した旅行者たちのリアルな声。",
     "verifiedReview": "認証済みレビュー",
-    "ctaTitle": "ベトナムを探検する準備はできましたか？",
+    "ctaTitle": "ベトナムを旅する準備はできましたか？",
     "ctaDescription": "ご希望の日程・人数・ご予算をお聞かせください。旅行の専門スタッフが最適なプランをご提案いたします。ご相談は無料、もちろん無理な勧誘は一切ありません。",
     "findYourCruise": "Start planning your trip",
     "exploreTheMap": "Browse destinations",
@@ -53,7 +53,12 @@
     "journeyStep2Description": "あなたのスタイルとペースに合わせた旅をおつくりします。",
     "journeyStep3Title": "安心して旅立てます",
     "journeyStep3Description": "細部まで私たちにお任せください。安心してご旅行いただけます。",
-    "journeyCtaButton": "旅行を計画する"
+    "journeyCtaButton": "旅行を計画する",
+    "guidesTitle": "{brandName}のベトナム旅行ガイド",
+    "guidesDescription": "より良いベトナムの旅のための実用的なヒント、現地情報、率直なアドバイス。",
+    "viewAllGuides": "すべての旅行ガイドを見る",
+    "planMyTrip": "旅行を計画する",
+    "chatOnWhatsApp": "WhatsAppで相談"
   },
   "hero": {
     "tagline": "自分らしいベトナムの旅を",

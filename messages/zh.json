@@ -53,7 +53,12 @@
     "journeyStep2Description": "根据你的风格和节奏量身定制行程。",
     "journeyStep3Title": "安心出发",
     "journeyStep3Description": "放心旅行，一切细节由我们打理。",
-    "journeyCtaButton": "规划行程"
+    "journeyCtaButton": "规划行程",
+    "guidesTitle": "{brandName} 越南旅行指南",
+    "guidesDescription": "实用贴士、本地洞察与真诚建议，让越南之旅更顺利。",
+    "viewAllGuides": "查看所有旅行指南",
+    "planMyTrip": "规划我的行程",
+    "chatOnWhatsApp": "WhatsApp 在线聊天"
   },
   "hero": {
     "tagline": "以你的方式探索越南",

@@ -25,7 +25,7 @@
     "testimonialsTitle": "What Our Travelers Say",
     "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
     "verifiedReview": "Verified review",
-    "ctaTitle": "Ready to Explore Vietnam?",
+    "ctaTitle": "Ready to Discover Vietnam?",
     "ctaDescription": "Tell us your dates, group size, and budget. Our travel specialists will craft the perfect itinerary — no obligation, no pressure.",
     "findYourCruise": "Start planning your trip",
     "exploreTheMap": "Browse destinations",
@@ -53,7 +53,12 @@
     "journeyStep2Description": "We design a personalized trip around your style and pace.",
     "journeyStep3Title": "Make It Happen",
     "journeyStep3Description": "Travel with confidence while we take care of every detail.",
-    "journeyCtaButton": "Plan Your Trip"
+    "journeyCtaButton": "Plan Your Trip",
+    "guidesTitle": "{brandName}'s Vietnam Travel Guide",
+    "guidesDescription": "Practical tips, local insights and honest advice for a better journey through Vietnam.",
+    "viewAllGuides": "View all travel guides",
+    "planMyTrip": "Plan My Trip",
+    "chatOnWhatsApp": "Chat on WhatsApp"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",
