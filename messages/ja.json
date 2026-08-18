@@ -10,7 +10,9 @@
     "faq": "よくある質問",
     "contact": "お問い合わせ",
     "talkToUs": "お問い合わせ",
-    "openMenu": "メニューを開く"
+    "openMenu": "メニューを開く",
+    "planMyTrip": "旅行を計画する",
+    "tagline": "夢見る場所へ、私たちが実現します"
   },
   "home": {
     "heroImageAlt": "ベトナム・ハロン湾の景色",
@@ -391,21 +393,27 @@
     "channelZalo": "Zalo"
   },
   "footer": {
-    "company": "会社情報",
-    "cruises": "クルーズ",
-    "discover": "探索",
-    "contact": "お問い合わせ",
-    "about": "私たちについて",
-    "team": "チーム",
-    "allCruises": "すべてのクルーズ",
-    "blog": "ブログ",
-    "explore": "ベトナムを探索",
+    "blurb": "ハノイの現地チームが、自分たちも行きたいベトナム旅行をプランニングします。",
+    "registeredCompany": "ベトナム政府登録旅行会社",
+    "explore": "探索",
+    "destinations": "目的地",
     "tours": "ツアー",
-    "allTours": "すべてのツアー",
-    "guides": "旅行ガイド",
-    "faq": "よくある質問",
+    "halongCruises": "ハロン湾クルーズ",
+    "travelGuides": "旅行ガイド",
+    "company": "会社情報",
+    "aboutUs": "私たちについて",
+    "ourTeam": "チーム紹介",
+    "blog": "ブログ",
+    "contactUs": "お問い合わせ",
+    "support": "サポート",
+    "faqs": "よくある質問",
+    "terms": "利用規約",
     "privacyPolicy": "プライバシーポリシー",
-    "termsOfService": "利用規約",
+    "localSupportTitle": "ハノイ現地サポート",
+    "localSupportBlurb": "理想のベトナム旅行を一緒にプランニングいたします。",
+    "address": "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
+    "hours": "月〜日 8:00〜22:00（ベトナム時間）",
+    "heartLine": "ベトナムへの愛を込めて、心を尽くしたサービスを ❤️",
     "vnatLicense": "VNATライセンス: XX-XXXX"
   },
   "metadata": {
@@ -767,5 +775,8 @@
       "heading": "{regionName} — 延長ツアー（15日間以上）",
       "intro": "ゆったりとした深い体験を望む旅行者向けの延長旅程。"
     }
+  },
+  "topbar": {
+    "tagline": "ハノイの現地チームが、自分たちも行きたいベトナム旅行をプランニングします。"
   }
 }

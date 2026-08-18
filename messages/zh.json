@@ -10,7 +10,9 @@
     "faq": "常见问题",
     "contact": "联系我们",
     "talkToUs": "联系我们",
-    "openMenu": "打开菜单"
+    "openMenu": "打开菜单",
+    "planMyTrip": "规划我的行程",
+    "tagline": "梦想去哪里，我们帮你实现"
   },
   "home": {
     "heroImageAlt": "越南下龙湾风景",
@@ -391,21 +393,27 @@
     "channelZalo": "Zalo"
   },
   "footer": {
-    "company": "公司",
-    "cruises": "邮轮",
-    "discover": "探索",
-    "contact": "联系方式",
-    "about": "关于我们",
-    "team": "团队",
-    "allCruises": "所有邮轮",
-    "blog": "博客",
-    "explore": "探索越南",
+    "blurb": "扎根河内的本地团队，为您规划我们自己也想体验的越南之旅。",
+    "registeredCompany": "越南注册旅行社",
+    "explore": "探索",
+    "destinations": "目的地",
     "tours": "旅游线路",
-    "allTours": "所有线路",
-    "guides": "旅行指南",
-    "faq": "常见问题",
+    "halongCruises": "下龙湾邮轮",
+    "travelGuides": "旅行指南",
+    "company": "公司",
+    "aboutUs": "关于我们",
+    "ourTeam": "我们的团队",
+    "blog": "博客",
+    "contactUs": "联系我们",
+    "support": "支持",
+    "faqs": "常见问题",
+    "terms": "条款与条件",
     "privacyPolicy": "隐私政策",
-    "termsOfService": "服务条款",
+    "localSupportTitle": "河内本地支持",
+    "localSupportBlurb": "我们随时为您规划完美的越南之旅。",
+    "address": "越南河内还剑郡航筏街17D号",
+    "hours": "周一至周日 8:00–22:00（越南时间）",
+    "heartLine": "用心服务，源于我们对越南的热爱 ❤️",
     "vnatLicense": "VNAT 许可证：XX-XXXX"
   },
   "metadata": {
@@ -767,5 +775,8 @@
       "heading": "{regionName} — 延长旅游（15+天）",
       "intro": "为想要悠闲、深入体验的旅行者提供的延长行程。"
     }
+  },
+  "topbar": {
+    "tagline": "扎根河内的本地团队，为您规划我们自己也想体验的越南之旅。"
   }
 }

@@ -10,7 +10,9 @@
     "faq": "자주 묻는 질문",
     "contact": "문의",
     "talkToUs": "문의하기",
-    "openMenu": "메뉴 열기"
+    "openMenu": "메뉴 열기",
+    "planMyTrip": "여행 계획하기",
+    "tagline": "꿈꾸는 곳 어디든, 저희가 이루어 드립니다"
   },
   "home": {
     "heroImageAlt": "베트남 하롱베이 풍경",
@@ -391,21 +393,27 @@
     "channelZalo": "Zalo"
   },
   "footer": {
-    "company": "회사 소개",
-    "cruises": "크루즈",
-    "discover": "탐색",
-    "contact": "문의",
-    "about": "소개",
-    "team": "팀",
-    "allCruises": "전체 크루즈",
-    "blog": "블로그",
-    "explore": "베트남 탐험",
+    "blurb": "하노이 현지 팀이 직접 가고 싶은 베트남 여행을 만듭니다.",
+    "registeredCompany": "베트남 정식 등록 여행사",
+    "explore": "탐색",
+    "destinations": "여행지",
     "tours": "투어",
-    "allTours": "전체 투어",
-    "guides": "여행 가이드",
-    "faq": "자주 묻는 질문",
+    "halongCruises": "하롱베이 크루즈",
+    "travelGuides": "여행 가이드",
+    "company": "회사",
+    "aboutUs": "회사 소개",
+    "ourTeam": "팀 소개",
+    "blog": "블로그",
+    "contactUs": "문의하기",
+    "support": "지원",
+    "faqs": "자주 묻는 질문",
+    "terms": "이용약관",
     "privacyPolicy": "개인정보처리방침",
-    "termsOfService": "이용약관",
+    "localSupportTitle": "하노이 현지 지원",
+    "localSupportBlurb": "완벽한 베트남 여행을 함께 계획해 드립니다.",
+    "address": "베트남 하노이 호안끼엠군 항다 17D",
+    "hours": "월–일, 8:00–22:00 (베트남 시간)",
+    "heartLine": "베트남을 향한 사랑으로, 진심을 담아 모십니다 ❤️",
     "vnatLicense": "VNAT 면허: XX-XXXX"
   },
   "metadata": {
@@ -767,5 +775,8 @@
       "heading": "{regionName} — 연장 투어 (15+일)",
       "intro": "여유로운 심층 경험을 원하는 여행자를 위한 연장 여정."
     }
+  },
+  "topbar": {
+    "tagline": "하노이 현지 팀이 직접 가고 싶은 베트남 여행을 만듭니다."
   }
 }

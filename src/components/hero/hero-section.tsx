@@ -41,7 +41,7 @@ export function HeroSection() {
   const resolvedSubheadline = t("subCopy")
 
   return (
-    <section className="relative min-h-screen bg-parchment -mt-16 pt-16">
+    <section className="relative min-h-screen bg-parchment -mt-(--header-h) pt-(--header-h)">
       <div className="flex flex-col items-center px-6 pb-8 md:mx-auto md:max-w-7xl md:flex-row md:items-start md:px-8 md:pb-12">
         <HeroVideo className="w-full max-w-xs aspect-[4/5] overflow-hidden md:w-[38%] md:max-w-none md:aspect-[4/9.3] md:shrink-0" />
 

@@ -10,7 +10,9 @@
     "faq": "Câu hỏi thường gặp",
     "contact": "Liên hệ",
     "talkToUs": "Trò chuyện cùng chúng tôi",
-    "openMenu": "Mở menu"
+    "openMenu": "Mở menu",
+    "planMyTrip": "Lên kế hoạch chuyến đi",
+    "tagline": "Đi đến nơi bạn mơ, chúng tôi biến giấc mơ thành hiện thực"
   },
   "home": {
     "heroImageAlt": "Cảnh đẹp Vịnh Hạ Long, Việt Nam",
@@ -391,21 +393,27 @@
     "channelZalo": "Zalo"
   },
   "footer": {
-    "company": "Công ty",
-    "cruises": "Du thuyền",
-    "discover": "Khám Phá",
-    "contact": "Liên hệ",
-    "about": "Về chúng tôi",
-    "team": "Đội ngũ",
-    "allCruises": "Tất cả du thuyền",
-    "blog": "Blog",
-    "explore": "Khám phá Việt Nam",
+    "blurb": "Đội ngũ địa phương tại Hà Nội, thiết kế những chuyến đi Việt Nam mà chính chúng tôi cũng muốn trải nghiệm.",
+    "registeredCompany": "Công ty lữ hành được cấp phép tại Việt Nam",
+    "explore": "Khám phá",
+    "destinations": "Điểm đến",
     "tours": "Tour",
-    "allTours": "Tất cả tour",
-    "guides": "Cẩm nang du lịch",
-    "faq": "Câu hỏi thường gặp",
+    "halongCruises": "Du thuyền Hạ Long",
+    "travelGuides": "Cẩm nang du lịch",
+    "company": "Công ty",
+    "aboutUs": "Về chúng tôi",
+    "ourTeam": "Đội ngũ",
+    "blog": "Blog",
+    "contactUs": "Liên hệ",
+    "support": "Hỗ trợ",
+    "faqs": "Câu hỏi thường gặp",
+    "terms": "Điều khoản & Điều kiện",
     "privacyPolicy": "Chính sách quyền riêng tư",
-    "termsOfService": "Điều khoản dịch vụ",
+    "localSupportTitle": "Hỗ trợ tại Hà Nội",
+    "localSupportBlurb": "Chúng tôi luôn sẵn sàng giúp bạn lên kế hoạch cho chuyến đi Việt Nam trọn vẹn.",
+    "address": "17D Hàng Da, Hoàn Kiếm, Hà Nội, Việt Nam",
+    "hours": "Thứ 2 – Chủ nhật, 8:00 – 22:00 (giờ Việt Nam)",
+    "heartLine": "Phục vụ bằng cả trái tim, từ tình yêu dành cho Việt Nam ❤️",
     "vnatLicense": "Giấy phép VNAT: XX-XXXX"
   },
   "metadata": {
@@ -766,5 +774,8 @@
       "heading": "{regionName} — Tour mở rộng (15+ Ngày)",
       "intro": "Những chuyến hành trình dài dành cho du khách muốn một trải nghiệm yên tĩnh, sâu sắc."
     }
+  },
+  "topbar": {
+    "tagline": "Đội ngũ địa phương tại Hà Nội, thiết kế những chuyến đi Việt Nam mà chính chúng tôi cũng muốn trải nghiệm."
   }
 }

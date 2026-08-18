@@ -10,7 +10,9 @@
     "talkToUs": "Talk to Us",
     "tours": "Tours",
     "explore": "Explore",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "planMyTrip": "Plan My Trip",
+    "tagline": "Go wherever you dream, we'll make it happen"
   },
   "home": {
     "heroImageAlt": "Scenic view of Ha Long Bay, Vietnam",
@@ -391,21 +393,27 @@
     "channelZalo": "Zalo"
   },
   "footer": {
-    "company": "Company",
-    "cruises": "Cruises",
-    "discover": "Discover",
-    "contact": "Contact",
-    "about": "About",
-    "team": "Team",
-    "allCruises": "All Cruises",
-    "blog": "Blog",
-    "explore": "Explore Vietnam",
+    "blurb": "A local team in Hanoi, planning the Vietnam trips we'd take ourselves.",
+    "registeredCompany": "Registered Vietnamese Travel Company",
+    "explore": "Explore",
+    "destinations": "Destinations",
     "tours": "Tours",
-    "allTours": "All Tours",
-    "guides": "Travel Guides",
-    "faq": "FAQ",
+    "halongCruises": "Ha Long Cruises",
+    "travelGuides": "Travel Guides",
+    "company": "Company",
+    "aboutUs": "About Us",
+    "ourTeam": "Our Team",
+    "blog": "Blog",
+    "contactUs": "Contact Us",
+    "support": "Support",
+    "faqs": "FAQs",
+    "terms": "Terms & Conditions",
     "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service",
+    "localSupportTitle": "Local Support in Hanoi",
+    "localSupportBlurb": "We're here to help you plan the perfect Vietnam trip.",
+    "address": "17D Hang Da, Hoan Kiem, Hanoi, Vietnam",
+    "hours": "Mon–Sun, 8:00 AM – 10:00 PM (ICT)",
+    "heartLine": "Serving with heart, inspired by our love for Vietnam ❤️",
     "vnatLicense": "VNAT License: XX-XXXX"
   },
   "metadata": {
@@ -766,5 +774,8 @@
       "heading": "{regionName} — Extended Tours (15+ Days)",
       "intro": "Extended journeys for travelers who want an unhurried, in-depth experience."
     }
+  },
+  "topbar": {
+    "tagline": "A local team in Hanoi, planning the Vietnam trips we'd take ourselves."
   }
 }

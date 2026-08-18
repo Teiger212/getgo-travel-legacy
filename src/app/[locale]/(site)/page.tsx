@@ -75,7 +75,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const brandName = BRAND_NAME
 
   return (
-    <main className="-mt-16">
+    <main className="-mt-(--header-h)">
       <JsonLdScript
         data={buildJsonLdGraph(
           generateOrganizationJsonLd({
