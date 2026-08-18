@@ -20,7 +20,7 @@
     "watchOurStory": "About Us",
     "popularCruisesTitle": "Popular Cruises",
     "popularCruisesDescription": "Handpicked by our team and loved by thousands of travelers. Every cruise below has been personally vetted for quality, safety, and value.",
-    "whyChooseTitle": "Why Travelers Choose {brandName}",
+    "whyChooseTitle": "Vietnam, Recommended by People Who Know It",
     "whyChooseDescription": "We're a young local team with serious on-the-ground expertise across Vietnam — passionate about what we recommend and invested in getting your trip right.",
     "testimonialsTitle": "What Our Travelers Say",
     "testimonialsDescription": "Real stories from real travelers who explored Vietnam with us.",
@@ -42,7 +42,18 @@
     "tabLuxury": "Luxury",
     "tabAdventure": "Adventure",
     "tabCulture": "Culture",
-    "viewAllTours": "View all tours"
+    "viewAllTours": "View all tours",
+    "meetOurTeam": "Meet Our Team",
+    "previousReviews": "Previous reviews",
+    "nextReviews": "Next reviews",
+    "journeyTitle": "Go wherever you dream, we'll make it happen!",
+    "journeyStep1Title": "Share Your Dream",
+    "journeyStep1Description": "Tell us where you want to go and what inspires you.",
+    "journeyStep2Title": "We Create Your Journey",
+    "journeyStep2Description": "We design a personalized trip around your style and pace.",
+    "journeyStep3Title": "Make It Happen",
+    "journeyStep3Description": "Travel with confidence while we take care of every detail.",
+    "journeyCtaButton": "Plan Your Trip"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",

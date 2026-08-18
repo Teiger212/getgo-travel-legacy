@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/hero/hero-section"
 import { DestinationsSection } from "@/components/home/destinations-section"
 import { ExperiencesSection, type ExperienceTab } from "@/components/home/experiences-section"
 import { HomeCta } from "@/components/home/home-cta"
+import { JourneyCta } from "@/components/home/journey-cta"
 import { StatsStrip } from "@/components/home/stats-strip"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
@@ -17,6 +18,7 @@ import {
   generateWebSiteJsonLd,
 } from "@/lib/structured-data"
 import { sanityFetch } from "@/sanity/lib/fetch"
+import { urlFor } from "@/sanity/lib/image"
 import {
   FEATURED_EXTERNAL_REVIEWS_QUERY,
   HOME_CRUISES_QUERY,
@@ -157,7 +159,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
         <DestinationsSection />
         <ExperiencesSection tabs={experienceTabs} />
-        <WhyChooseSection usps={usps} brandName={brandName} />
+        <WhyChooseSection
+          usps={usps}
+          imageUrl={
+            siteSettings?.aboutImage
+              ? urlFor(siteSettings.aboutImage)
+                  .width(960)
+                  .height(720)
+                  .auto("format")
+                  .quality(80)
+                  .url()
+              : undefined
+          }
+          imageLqip={(siteSettings?.aboutLqip as string | undefined) ?? undefined}
+          imageAlt={`${brandName} team in Vietnam`}
+        />
+        <JourneyCta />
         <TestimonialsSection reviews={reviews} />
         <HomeCta />
       </div>

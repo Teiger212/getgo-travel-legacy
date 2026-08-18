@@ -155,7 +155,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
         </section>
 
-        <WhyChooseSection usps={usps ?? []} brandName={BRAND_NAME} />
+        <WhyChooseSection usps={usps ?? []} />
 
         <StatsStrip stats={stats} />
 
