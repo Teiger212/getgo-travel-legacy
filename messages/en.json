@@ -31,7 +31,18 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "Talk to Our Team",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "Our Track Record"
+    "statsHeading": "Our Track Record",
+    "destinationsTitle": "Explore Vietnam's Most Loved Destinations",
+    "destinationsDescription": "Discover the landscapes, culture and unforgettable journeys travelers love across Vietnam.",
+    "experiencesTitle": "Travelers' Favorite Experiences",
+    "tabCruises": "Cruises",
+    "tabPrivateTours": "Private tours",
+    "tabSmallGroup": "Small group",
+    "tabFamily": "Family",
+    "tabLuxury": "Luxury",
+    "tabAdventure": "Adventure",
+    "tabCulture": "Culture",
+    "viewAllTours": "View all tours"
   },
   "hero": {
     "tagline": "Discover Vietnam Your Way",

@@ -31,7 +31,18 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "팀에 문의하기",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "우리의 실적"
+    "statsHeading": "우리의 실적",
+    "destinationsTitle": "베트남에서 가장 사랑받는 여행지",
+    "destinationsDescription": "여행자들이 사랑하는 베트남 곳곳의 풍경과 문화, 잊지 못할 여정을 만나보세요.",
+    "experiencesTitle": "여행자들이 사랑한 경험",
+    "tabCruises": "크루즈",
+    "tabPrivateTours": "프라이빗 투어",
+    "tabSmallGroup": "소그룹",
+    "tabFamily": "가족",
+    "tabLuxury": "럭셔리",
+    "tabAdventure": "어드벤처",
+    "tabCulture": "문화",
+    "viewAllTours": "전체 투어 보기"
   },
   "hero": {
     "tagline": "나만의 방식으로 만나는 베트남",

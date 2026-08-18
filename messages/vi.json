@@ -31,7 +31,18 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "Trò chuyện cùng đội ngũ",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "Thành tích của chúng tôi"
+    "statsHeading": "Thành tích của chúng tôi",
+    "destinationsTitle": "Những điểm đến được yêu thích nhất Việt Nam",
+    "destinationsDescription": "Khám phá cảnh quan, văn hóa và những hành trình khó quên mà du khách yêu thích trên khắp Việt Nam.",
+    "experiencesTitle": "Trải nghiệm được du khách yêu thích",
+    "tabCruises": "Du thuyền",
+    "tabPrivateTours": "Tour riêng",
+    "tabSmallGroup": "Nhóm nhỏ",
+    "tabFamily": "Gia đình",
+    "tabLuxury": "Cao cấp",
+    "tabAdventure": "Phiêu lưu",
+    "tabCulture": "Văn hóa",
+    "viewAllTours": "Xem tất cả tour"
   },
   "hero": {
     "tagline": "Khám phá Việt Nam theo cách của bạn",

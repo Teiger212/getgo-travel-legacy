@@ -35,6 +35,13 @@
   --parchment: oklch(0.97 0.012 85);
 }
 
+/* Legible white text over photography (destination cards, image overlays). */
+@utility text-raised-strong {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 2px 12px rgb(0 0 0 / 0.35);
+}
+
 /* Topbar (h-9) shows at sm+ above the h-16 header row. */
 @media (min-width: 40rem) {
   :root {

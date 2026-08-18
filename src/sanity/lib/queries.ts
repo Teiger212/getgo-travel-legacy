@@ -41,6 +41,28 @@ export const CRUISES_QUERY =
   )
 }`)
 
+export const HOME_CRUISES_QUERY =
+  defineQuery(`*[_type == "cruise"] | order(isFeatured desc, rating desc, internalName asc) [0...4] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  cruiseArea, regions, durationDays, durationNights, price, rating, reviewCount, badge, bestFor,
+  ...coalesce(
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "cruiseTranslation" && cruise._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    { "name": internalName }
+  )
+}`)
+
+export const HOME_TOURS_BY_TYPE_QUERY =
+  defineQuery(`*[_type == "tour" && tourType == $tourType] | order(isFeatured desc, rating desc, internalName asc) [0...4] {
+  _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,
+  durationDays, durationNights, price, rating, reviewCount, regions, countries, tourType, badge, bestFor,
+  ...coalesce(
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == $language][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    *[_type == "tourTranslation" && tour._ref == ^._id && language == "en"][0] { ${PRODUCT_LIST_TRANSLATION_FIELDS} },
+    { "name": internalName }
+  )
+}`)
+
 export const FEATURED_CRUISES_QUERY =
   defineQuery(`*[_type == "cruise" && isFeatured == true] | order(internalName asc) [0...3] {
   _id, "slug": slug.current, mainImage, "lqip": mainImage.asset->metadata.lqip,

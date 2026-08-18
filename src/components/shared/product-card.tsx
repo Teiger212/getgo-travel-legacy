@@ -117,8 +117,9 @@ export function ProductCard({
         <CardContent className="flex flex-1 flex-col">
           {item.highlights && item.highlights.length > 0 ? (
             <ul className="space-y-1">
-              {item.highlights.slice(0, 3).map((highlight) => (
-                <li key={highlight} className="text-sm font-normal text-muted-foreground">
+              {item.highlights.slice(0, 3).map((highlight, i) => (
+                // Index in key: source data can contain duplicate highlight strings.
+                <li key={`${i}-${highlight}`} className="text-sm font-normal text-muted-foreground">
                   • {highlight}
                 </li>
               ))}

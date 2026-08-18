@@ -31,7 +31,18 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "联系我们的团队",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "我们的业绩"
+    "statsHeading": "我们的业绩",
+    "destinationsTitle": "越南最受欢迎的目的地",
+    "destinationsDescription": "探索越南各地旅客钟爱的风景、文化与难忘旅程。",
+    "experiencesTitle": "旅客最爱的体验",
+    "tabCruises": "邮轮",
+    "tabPrivateTours": "私人定制",
+    "tabSmallGroup": "小团",
+    "tabFamily": "家庭",
+    "tabLuxury": "奢华",
+    "tabAdventure": "探险",
+    "tabCulture": "文化",
+    "viewAllTours": "查看所有线路"
   },
   "hero": {
     "tagline": "以你的方式探索越南",

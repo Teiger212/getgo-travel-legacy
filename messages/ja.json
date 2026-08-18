@@ -31,7 +31,18 @@
     "exploreTheMap": "Browse destinations",
     "talkToOurTeam": "スタッフに相談する",
     "viewAllCruises": "Compare all cruises",
-    "statsHeading": "私たちの実績"
+    "statsHeading": "私たちの実績",
+    "destinationsTitle": "ベトナムで最も愛される目的地",
+    "destinationsDescription": "旅行者に愛されるベトナム各地の風景、文化、忘れられない旅を見つけましょう。",
+    "experiencesTitle": "人気の体験",
+    "tabCruises": "クルーズ",
+    "tabPrivateTours": "プライベートツアー",
+    "tabSmallGroup": "少人数グループ",
+    "tabFamily": "ファミリー",
+    "tabLuxury": "ラグジュアリー",
+    "tabAdventure": "アドベンチャー",
+    "tabCulture": "カルチャー",
+    "viewAllTours": "すべてのツアーを見る"
   },
   "hero": {
     "tagline": "自分らしいベトナムの旅を",
