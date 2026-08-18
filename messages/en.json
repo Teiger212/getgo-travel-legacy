@@ -34,8 +34,8 @@
     "statsHeading": "Our Track Record"
   },
   "hero": {
-    "tagline": "Vietnam, curated by your team in Hanoi.",
-    "subCopy": "Cruises, guided tours, and curated journeys — picked by locals who know every route firsthand.",
+    "tagline": "Discover Vietnam Your Way",
+    "subCopy": "Handpicked tours, trusted cruises, and tailor-made journeys — planned by our local team in Hanoi.",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Where do you want to go?",
     "searchHint": "Try 'family cruise' or 'hiking in Sapa'",
@@ -43,7 +43,9 @@
     "quickTours": "Tours",
     "quickCruises": "Cruises",
     "quickMap": "Regional Map",
-    "scrollHint": "Scroll to explore"
+    "scrollHint": "Scroll to explore",
+    "ctaTours": "Explore Our Tours",
+    "ctaPlan": "Plan My Vietnam Trip"
   },
   "guidedSelector": {
     "step": "Step {current} of {total}",

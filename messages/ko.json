@@ -34,8 +34,8 @@
     "statsHeading": "우리의 실적"
   },
   "hero": {
-    "tagline": "베트남, 하노이에 있는 당신의 팀이 엄선한 여행.",
-    "subCopy": "크루즈, 가이드 투어, 엄선된 여행 — 모든 경로를 직접 아는 현지인이 선별합니다.",
+    "tagline": "나만의 방식으로 만나는 베트남",
+    "subCopy": "엄선한 투어, 믿을 수 있는 크루즈, 맞춤형 여정 — 하노이 현지 팀이 직접 계획합니다.",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "어디로 가고 싶으세요?",
     "searchHint": "'가족 크루즈' 또는 '사파 하이킹'을 검색해 보세요",
@@ -43,7 +43,9 @@
     "quickTours": "투어",
     "quickCruises": "크루즈",
     "quickMap": "지역 지도",
-    "scrollHint": "스크롤하여 탐색"
+    "scrollHint": "스크롤하여 탐색",
+    "ctaTours": "투어 둘러보기",
+    "ctaPlan": "베트남 여행 계획하기"
   },
   "guidedSelector": {
     "step": "{total}단계 중 {current}단계",

@@ -34,8 +34,8 @@
     "statsHeading": "我们的业绩"
   },
   "hero": {
-    "tagline": "越南，由您在河内的团队精心策划。",
-    "subCopy": "邮轮、导游陪同旅游和精选行程 — 由熟知每条路线的本地人精心挑选。",
+    "tagline": "以你的方式探索越南",
+    "subCopy": "精选线路、可信赖的邮轮与量身定制的行程——由河内本地团队为您规划。",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "你想去哪里？",
     "searchHint": "试试'家庭游轮'或'沙坝徒步'",
@@ -43,7 +43,9 @@
     "quickTours": "旅游线路",
     "quickCruises": "邮轮",
     "quickMap": "地区地图",
-    "scrollHint": "向下滚动探索"
+    "scrollHint": "向下滚动探索",
+    "ctaTours": "探索旅游线路",
+    "ctaPlan": "规划我的越南之旅"
   },
   "guidedSelector": {
     "step": "第 {current} 步，共 {total} 步",

@@ -2,7 +2,6 @@
 
 import { MessageCircle, ShieldCheck } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
-import { Counter } from "@/components/animations/counter"
 import { StaggerChildren, StaggerItem } from "@/components/animations/stagger-children"
 import { SectionHeader } from "@/components/shared/section-header"
 import { Link, usePathname } from "@/i18n/navigation"
@@ -16,26 +15,12 @@ interface Usp {
   description?: string | null
 }
 
-interface Stat {
-  value?: string | null
-  label?: string | null
-}
-
 interface WhyChooseSectionProps {
   usps: Usp[]
-  stats: Stat[]
   brandName: string
 }
 
-function parseStatValue(value: string): { number: number; prefix: string; suffix: string } | null {
-  const match = value.match(/^([^0-9]*)([0-9,.]+)(.*)$/)
-  if (!match) return null
-  const num = Number.parseFloat(match[2].replace(/,/g, ""))
-  if (Number.isNaN(num)) return null
-  return { number: num, prefix: match[1], suffix: match[3] }
-}
-
-export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionProps) {
+export function WhyChooseSection({ usps, brandName }: WhyChooseSectionProps) {
   const t = useTranslations("home")
   const locale = useLocale()
   const pathname = usePathname()
@@ -75,28 +60,6 @@ export function WhyChooseSection({ usps, stats, brandName }: WhyChooseSectionPro
         </StaggerChildren>
 
         <div className="mt-14 flex flex-wrap items-center justify-center gap-x-16 gap-y-4 border-t border-emerald-bay/10 pt-10">
-          {stats.map((stat, i) => {
-            const parsed = parseStatValue(stat.value ?? "")
-            return (
-              <div key={stat.label} className="flex flex-col items-center text-center">
-                <span className="text-2xl font-extrabold tracking-tight text-emerald-bay sm:text-3xl">
-                  {parsed ? (
-                    <Counter
-                      target={parsed.number}
-                      prefix={parsed.prefix}
-                      suffix={parsed.suffix}
-                      duration={1.8}
-                      delay={i * 0.15}
-                    />
-                  ) : (
-                    stat.value
-                  )}
-                </span>
-                <span className="text-xs text-muted-foreground">{stat.label}</span>
-              </div>
-            )
-          })}
-          <span className="hidden h-10 w-px bg-emerald-bay/20 sm:block" aria-hidden="true" />
           <Link
             href="/contact"
             className="group flex items-center gap-2.5 text-base font-medium text-emerald-bay transition-colors hover:text-emerald-bay/80"

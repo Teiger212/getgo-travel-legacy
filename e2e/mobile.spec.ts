@@ -52,11 +52,12 @@ test.describe("Mobile Components", () => {
     // h1 visible in the single responsive layout
     await expect(page.locator("h1")).toBeVisible()
 
-    // Guided selector is the mobile CTA — step 1 question is visible
-    await expect(page.getByText(/how long is your trip/i)).toBeVisible()
+    // Both hero CTAs are visible and stacked on mobile
+    await expect(page.getByTestId("hero-primary-cta")).toBeVisible()
+    await expect(page.getByRole("link", { name: /plan my vietnam trip/i })).toBeVisible()
 
-    // Quick links are hidden on mobile (md:flex)
-    await expect(page.getByTestId("hero-cta")).not.toBeVisible()
+    // The YouTube background never loads on mobile — poster only
+    await expect(page.getByTestId("hero-video-background")).toHaveCount(0)
 
     // No horizontal overflow
     const overflows = await page.evaluate(

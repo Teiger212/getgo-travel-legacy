@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { HeroSection } from "@/components/hero/hero-section"
 import { HomeCta } from "@/components/home/home-cta"
+import { StatsStrip } from "@/components/home/stats-strip"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { BASE_URL, BRAND_EMAIL, BRAND_NAME, toBcp47 } from "@/lib/constants"
@@ -75,7 +76,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const brandName = BRAND_NAME
 
   return (
-    <main className="-mt-(--header-h)">
+    <main>
       <JsonLdScript
         data={buildJsonLdGraph(
           generateOrganizationJsonLd({
@@ -96,13 +97,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <HeroSection />
 
-      <div
-        className="relative z-10 h-16 bg-gradient-to-b from-parchment to-background md:h-24"
-        aria-hidden="true"
-      />
+      <StatsStrip stats={stats} />
 
       <div className="relative z-10 space-y-12 bg-background py-12 sm:space-y-16 sm:py-16">
-        <WhyChooseSection usps={usps} stats={stats} brandName={brandName} />
+        <WhyChooseSection usps={usps} brandName={brandName} />
         <TestimonialsSection reviews={reviews} />
         <HomeCta />
       </div>

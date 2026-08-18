@@ -34,8 +34,8 @@
     "statsHeading": "Thành tích của chúng tôi"
   },
   "hero": {
-    "tagline": "Việt Nam, được tuyển chọn bởi đội ngũ của bạn tại Hà Nội.",
-    "subCopy": "Du thuyền, tour có hướng dẫn và những hành trình được tuyển chọn — lựa chọn bởi những người bản địa am hiểu từng tuyến đường.",
+    "tagline": "Khám phá Việt Nam theo cách của bạn",
+    "subCopy": "Tour tuyển chọn, du thuyền uy tín và hành trình thiết kế riêng — được lên kế hoạch bởi đội ngũ địa phương tại Hà Nội.",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "Bạn muốn đi đâu?",
     "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
@@ -43,7 +43,9 @@
     "quickTours": "Tour",
     "quickCruises": "Du thuyền",
     "quickMap": "Bản đồ",
-    "scrollHint": "Cuộn để khám phá"
+    "scrollHint": "Cuộn để khám phá",
+    "ctaTours": "Khám phá tour",
+    "ctaPlan": "Lên kế hoạch chuyến đi"
   },
   "guidedSelector": {
     "step": "Bước {current} / {total}",

@@ -1,104 +1,102 @@
 "use client"
 
-import { Compass, Map as MapIcon, Ship } from "lucide-react"
+import Image from "next/image"
 import { useTranslations } from "next-intl"
+import { useEffect, useState } from "react"
+import { ContactCtaButton } from "@/components/analytics/contact-cta-button"
+import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
-import { HeroGuidedSelector } from "./hero-guided-selector"
+import { cn } from "@/lib/utils"
 
-const VIDEO_WEBM_SRC = "/videos/hero-sepia.webm"
-const VIDEO_MP4_SRC = "/videos/hero-sepia.mp4"
-
-const videoMaskStyle: React.CSSProperties = {
-  maskImage:
-    "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-  maskComposite: "intersect",
-  WebkitMaskImage:
-    "linear-gradient(to right, transparent 0%, black 20%, black 80%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-  WebkitMaskComposite: "source-in",
-}
-
-function HeroVideo({ className }: { className?: string }) {
-  return (
-    <div className={className}>
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="h-full w-full object-cover mix-blend-multiply"
-        style={videoMaskStyle}
-      >
-        <source src={VIDEO_WEBM_SRC} type="video/webm" />
-        <source src={VIDEO_MP4_SRC} type="video/mp4" />
-      </video>
-    </div>
-  )
-}
+const HERO_VIDEO_ID = "faIBDKjZQqY"
 
 export function HeroSection() {
   const t = useTranslations("hero")
-  const resolvedHeadline = t("tagline")
-  const resolvedSubheadline = t("subCopy")
+  const [loadVideo, setLoadVideo] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
+
+  // Photo-first: the poster paints immediately (LCP), the YouTube background
+  // fades in after idle — desktop only, skipped for reduced motion.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!window.matchMedia("(min-width: 768px)").matches) return
+
+    if (typeof window.requestIdleCallback === "function") {
+      const handle = window.requestIdleCallback(() => setLoadVideo(true), { timeout: 3000 })
+      return () => window.cancelIdleCallback(handle)
+    }
+    const timeout = window.setTimeout(() => setLoadVideo(true), 1500)
+    return () => window.clearTimeout(timeout)
+  }, [])
 
   return (
-    <section className="relative min-h-screen bg-parchment -mt-(--header-h) pt-(--header-h)">
-      <div className="flex flex-col items-center px-6 pb-8 md:mx-auto md:max-w-7xl md:flex-row md:items-start md:px-8 md:pb-12">
-        <HeroVideo className="w-full max-w-xs aspect-[4/5] overflow-hidden md:w-[38%] md:max-w-none md:aspect-[4/9.3] md:shrink-0" />
+    <section className="relative flex h-[62svh] max-h-[640px] min-h-[420px] items-center overflow-hidden">
+      <Image
+        src="/images/hero/hero-poster.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
 
-        <div className="mt-4 flex flex-col items-center md:mt-0 md:items-start md:pt-32 md:pl-4 md:flex-1">
-          <h1 className="text-center font-serif text-4xl font-bold leading-[1.1] text-foreground md:text-left md:max-w-xl md:text-5xl md:leading-[1.08] lg:text-[64px]">
-            {resolvedHeadline}
-          </h1>
-          <p className="mt-3 text-center text-base text-muted-foreground md:mt-6 md:ml-8 md:text-left md:text-lg md:leading-relaxed">
-            {resolvedSubheadline}
-          </p>
-
-          <div className="mt-8 w-full max-w-sm md:ml-4 md:max-w-lg">
-            <HeroGuidedSelector />
-          </div>
-
-          <div className="mt-6 ml-4 hidden max-w-lg gap-12 md:flex">
-            <Link
-              href="/cruises"
-              data-testid="hero-cta"
-              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
-            >
-              <Ship className="size-4 text-emerald-bay" />
-              {t("quickCruises")}
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
-            </Link>
-            <Link
-              href="/tours"
-              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
-            >
-              <Compass className="size-4 text-emerald-bay" />
-              {t("quickTours")}
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
-            </Link>
-            <Link
-              href="/explore"
-              className="group flex items-center gap-2 text-sm font-medium text-foreground/80 transition-colors hover:text-emerald-bay"
-            >
-              <MapIcon className="size-4 text-emerald-bay" />
-              {t("quickMap")}
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
-            </Link>
-          </div>
+      {loadVideo && (
+        <div
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+          data-testid="hero-video-background"
+        >
+          <iframe
+            title="Vietnam travel background video"
+            src={`https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&controls=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&iv_load_policy=3&fs=0`}
+            tabIndex={-1}
+            allow="autoplay; encrypted-media"
+            referrerPolicy="strict-origin-when-cross-origin"
+            onLoad={() => setVideoReady(true)}
+            className={cn(
+              "absolute top-1/2 left-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-700 ease-out",
+              videoReady ? "opacity-100" : "opacity-0",
+            )}
+          />
         </div>
-      </div>
+      )}
 
-      <div className="sticky bottom-6 hidden md:flex justify-center pointer-events-none">
-        <div className="flex flex-col items-center gap-1 text-foreground/40 motion-safe:animate-bounce">
-          <span className="text-xs tracking-wider">{t("scrollHint")}</span>
-          <svg width="20" height="10" viewBox="0 0 20 10" fill="none" aria-hidden="true">
-            <path
-              d="M1 1L10 8L19 1"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+      <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/40 to-transparent"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto text-center">
+          <h1 className="font-serif text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
+            {t("tagline")}
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            {t("subCopy")}
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
+            <Button asChild size="lg" className="rounded-full px-7">
+              <Link href="/tours" data-testid="hero-primary-cta">
+                {t("ctaTours")}
+              </Link>
+            </Button>
+            <ContactCtaButton
+              href="/contact"
+              label={t("ctaPlan")}
+              surface="hero_plan_trip"
+              buttonProps={{
+                size: "lg",
+                variant: "outline",
+                className:
+                  "rounded-full border-white/70 bg-white/10 px-7 text-white hover:bg-white hover:text-foreground",
+              }}
             />
-          </svg>
+          </div>
         </div>
       </div>
     </section>

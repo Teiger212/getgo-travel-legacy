@@ -34,8 +34,8 @@
     "statsHeading": "私たちの実績"
   },
   "hero": {
-    "tagline": "ベトナム、ハノイのあなたのチームが厳選した旅。",
-    "subCopy": "クルーズ、ガイド付きツアー、厳選された旅 — すべてのルートを熟知した地元スタッフが選びました。",
+    "tagline": "自分らしいベトナムの旅を",
+    "subCopy": "厳選ツアー、信頼のクルーズ、オーダーメイドの旅——ハノイの現地チームがプランニングします。",
     "exploreTours": "Browse Vietnam tours",
     "searchPlaceholder": "どこに行きたいですか？",
     "searchHint": "「ファミリークルーズ」や「サパでハイキング」を試してみてください",
@@ -43,7 +43,9 @@
     "quickTours": "ツアー",
     "quickCruises": "クルーズ",
     "quickMap": "地域マップ",
-    "scrollHint": "スクロールして探索"
+    "scrollHint": "スクロールして探索",
+    "ctaTours": "ツアーを見る",
+    "ctaPlan": "ベトナム旅行を計画する"
   },
   "guidedSelector": {
     "step": "{total}ステップ中 {current}ステップ目",
