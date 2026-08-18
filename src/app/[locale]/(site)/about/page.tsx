@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { JsonLdScript } from "next-seo"
 import { TeamSection } from "@/components/about/team-section"
 import { FadeIn } from "@/components/animations/fade-in"
+import { StatsStrip } from "@/components/home/stats-strip"
 import { WhyChooseSection } from "@/components/home/why-choose-section"
 import { ContentPageLayout } from "@/components/shared/content-page-layout"
 import { CtaSection } from "@/components/shared/cta-section"
@@ -154,7 +155,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
         </section>
 
-        <WhyChooseSection usps={usps ?? []} stats={stats} brandName={BRAND_NAME} />
+        <WhyChooseSection usps={usps ?? []} />
+
+        <StatsStrip stats={stats} />
 
         {team && (
           <TeamSection

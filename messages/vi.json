@@ -10,38 +10,50 @@
     "faq": "Câu hỏi thường gặp",
     "contact": "Liên hệ",
     "talkToUs": "Trò chuyện cùng chúng tôi",
-    "openMenu": "Mở menu"
+    "openMenu": "Mở menu",
+    "planMyTrip": "Lên kế hoạch chuyến đi",
+    "tagline": "Đi đến nơi bạn mơ, chúng tôi biến giấc mơ thành hiện thực"
   },
   "home": {
-    "heroImageAlt": "Cảnh đẹp Vịnh Hạ Long, Việt Nam",
-    "exploreCruises": "Compare Ha Long Bay cruises",
-    "watchOurStory": "Tìm hiểu về chúng tôi",
-    "popularCruisesTitle": "Du thuyền phổ biến",
-    "popularCruisesDescription": "Được đội ngũ chúng tôi chọn lọc kỹ lưỡng và yêu thích bởi hàng nghìn du khách. Mỗi du thuyền dưới đây đều đã được kiểm tra trực tiếp về chất lượng, an toàn và giá trị.",
-    "whyChooseTitle": "Vì sao du khách chọn {brandName}",
-    "whyChooseDescription": "Chúng tôi là đội ngũ địa phương trẻ với kinh nghiệm thực tế sâu sắc khắp Việt Nam — đam mê với những gì chúng tôi giới thiệu và luôn dốc sức để chuyến đi của bạn thực sự xứng đáng.",
+    "whyChooseTitle": "Việt Nam, được giới thiệu bởi những người thực sự am hiểu",
     "testimonialsTitle": "Du khách nói gì về chúng tôi",
-    "testimonialsDescription": "Câu chuyện thật từ du khách thật đã khám phá Việt Nam cùng chúng tôi.",
-    "verifiedReview": "Đánh giá đã xác minh",
+    "testimonialsDescription": "Câu chuyện thật từ những du khách đã khám phá Việt Nam cùng chúng tôi.",
     "ctaTitle": "Sẵn sàng khám phá Việt Nam?",
     "ctaDescription": "Cho chúng tôi biết ngày đi, số người và ngân sách của bạn. Chuyên viên du lịch của chúng tôi sẽ thiết kế lịch trình hoàn hảo — không ràng buộc, không áp lực.",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
-    "talkToOurTeam": "Trò chuyện cùng đội ngũ",
-    "viewAllCruises": "Compare all cruises",
-    "statsHeading": "Thành tích của chúng tôi"
+    "destinationsTitle": "Những điểm đến được yêu thích nhất Việt Nam",
+    "destinationsDescription": "Khám phá cảnh quan, văn hóa và những hành trình khó quên mà du khách yêu thích trên khắp Việt Nam.",
+    "experiencesTitle": "Trải nghiệm được du khách yêu thích",
+    "tabCruises": "Du thuyền",
+    "tabPrivateTours": "Tour riêng",
+    "tabSmallGroup": "Nhóm nhỏ",
+    "tabFamily": "Gia đình",
+    "tabLuxury": "Cao cấp",
+    "tabAdventure": "Phiêu lưu",
+    "tabCulture": "Văn hóa",
+    "viewAllTours": "Xem tất cả tour",
+    "meetOurTeam": "Gặp gỡ đội ngũ",
+    "previousReviews": "Đánh giá trước",
+    "nextReviews": "Đánh giá tiếp theo",
+    "journeyTitle": "Đi đến nơi bạn mơ, chúng tôi sẽ biến điều đó thành hiện thực!",
+    "journeyStep1Title": "Chia sẻ ước mơ của bạn",
+    "journeyStep1Description": "Cho chúng tôi biết bạn muốn đi đâu và điều gì truyền cảm hứng cho bạn.",
+    "journeyStep2Title": "Chúng tôi thiết kế hành trình",
+    "journeyStep2Description": "Chuyến đi được thiết kế riêng theo phong cách và nhịp độ của bạn.",
+    "journeyStep3Title": "Biến giấc mơ thành hiện thực",
+    "journeyStep3Description": "Yên tâm tận hưởng chuyến đi, mọi chi tiết đã có chúng tôi lo.",
+    "journeyCtaButton": "Lên kế hoạch chuyến đi",
+    "guidesTitle": "Cẩm nang du lịch Việt Nam của {brandName}",
+    "guidesDescription": "Mẹo thực tế, góc nhìn địa phương và lời khuyên chân thành cho hành trình Việt Nam trọn vẹn hơn.",
+    "viewAllGuides": "Xem tất cả cẩm nang",
+    "planMyTrip": "Lên kế hoạch chuyến đi",
+    "chatOnWhatsApp": "Trò chuyện qua WhatsApp",
+    "teamPhotoAlt": "Đội ngũ {brandName} tại Việt Nam"
   },
   "hero": {
-    "tagline": "Việt Nam, được tuyển chọn bởi đội ngũ của bạn tại Hà Nội.",
-    "subCopy": "Du thuyền, tour có hướng dẫn và những hành trình được tuyển chọn — lựa chọn bởi những người bản địa am hiểu từng tuyến đường.",
-    "exploreTours": "Browse Vietnam tours",
-    "searchPlaceholder": "Bạn muốn đi đâu?",
-    "searchHint": "Thử 'du thuyền gia đình' hoặc 'leo núi ở Sapa'",
-    "searchButton": "Tìm kiếm",
-    "quickTours": "Tour",
-    "quickCruises": "Du thuyền",
-    "quickMap": "Bản đồ",
-    "scrollHint": "Cuộn để khám phá"
+    "tagline": "Khám phá Việt Nam theo cách của bạn",
+    "subCopy": "Tour tuyển chọn, du thuyền uy tín và hành trình thiết kế riêng — được lên kế hoạch bởi đội ngũ địa phương tại Hà Nội.",
+    "ctaTours": "Khám phá tour",
+    "ctaPlan": "Lên kế hoạch chuyến đi"
   },
   "guidedSelector": {
     "step": "Bước {current} / {total}",
@@ -66,21 +78,6 @@
       "family": "Gia đình",
       "group": "Nhóm bạn bè"
     }
-  },
-  "decisionShortcuts": {
-    "cruises": {
-      "title": "Du thuyền Vịnh Hạ Long",
-      "description": "Nghỉ đêm trên du thuyền qua vịnh được UNESCO công nhận"
-    },
-    "tours": {
-      "title": "Tour Việt Nam có hướng dẫn viên",
-      "description": "Hành trình nhiều ngày cùng hướng dẫn viên địa phương chuyên nghiệp"
-    },
-    "explore": {
-      "title": "Khám phá theo vùng",
-      "description": "Duyệt điểm đến qua bản đồ tương tác"
-    },
-    "cta": "Compare options"
   },
   "common": {
     "from": "Từ",
@@ -117,7 +114,8 @@
     "goToImage": "Đi đến ảnh {number}",
     "editorsPick": "Editor's Pick",
     "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour"
+    "viewThisTour": "View this tour",
+    "inquireForPricing": "Liên hệ để biết giá"
   },
   "cruises": {
     "pageTitle": "Du thuyền Vịnh Hạ Long",
@@ -391,21 +389,27 @@
     "channelZalo": "Zalo"
   },
   "footer": {
-    "company": "Công ty",
-    "cruises": "Du thuyền",
-    "discover": "Khám Phá",
-    "contact": "Liên hệ",
-    "about": "Về chúng tôi",
-    "team": "Đội ngũ",
-    "allCruises": "Tất cả du thuyền",
-    "blog": "Blog",
-    "explore": "Khám phá Việt Nam",
+    "blurb": "Đội ngũ địa phương tại Hà Nội, thiết kế những chuyến đi Việt Nam mà chính chúng tôi cũng muốn trải nghiệm.",
+    "registeredCompany": "Công ty lữ hành được cấp phép tại Việt Nam",
+    "explore": "Khám phá",
+    "destinations": "Điểm đến",
     "tours": "Tour",
-    "allTours": "Tất cả tour",
-    "guides": "Cẩm nang du lịch",
-    "faq": "Câu hỏi thường gặp",
+    "halongCruises": "Du thuyền Hạ Long",
+    "travelGuides": "Cẩm nang du lịch",
+    "company": "Công ty",
+    "aboutUs": "Về chúng tôi",
+    "ourTeam": "Đội ngũ",
+    "blog": "Blog",
+    "contactUs": "Liên hệ",
+    "support": "Hỗ trợ",
+    "faqs": "Câu hỏi thường gặp",
+    "terms": "Điều khoản & Điều kiện",
     "privacyPolicy": "Chính sách quyền riêng tư",
-    "termsOfService": "Điều khoản dịch vụ",
+    "localSupportTitle": "Hỗ trợ tại Hà Nội",
+    "localSupportBlurb": "Chúng tôi luôn sẵn sàng giúp bạn lên kế hoạch cho chuyến đi Việt Nam trọn vẹn.",
+    "address": "17D Hàng Da, Hoàn Kiếm, Hà Nội, Việt Nam",
+    "hours": "Thứ 2 – Chủ nhật, 8:00 – 22:00 (giờ Việt Nam)",
+    "heartLine": "Phục vụ bằng cả trái tim, từ tình yêu dành cho Việt Nam ❤️",
     "vnatLicense": "Giấy phép VNAT: XX-XXXX"
   },
   "metadata": {
@@ -766,5 +770,8 @@
       "heading": "{regionName} — Tour mở rộng (15+ Ngày)",
       "intro": "Những chuyến hành trình dài dành cho du khách muốn một trải nghiệm yên tĩnh, sâu sắc."
     }
+  },
+  "topbar": {
+    "tagline": "Đội ngũ địa phương tại Hà Nội, thiết kế những chuyến đi Việt Nam mà chính chúng tôi cũng muốn trải nghiệm."
   }
 }

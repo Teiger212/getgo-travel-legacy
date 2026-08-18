@@ -40,7 +40,7 @@ See `docs/ARCHITECTURE.md` for the full request flow, routing map, and component
 - "travelers" or "guests" — never "tourists" or "customers"
 - No "avoid scams" / "scam-free" framing — clean design + concrete proof instead
 - No claims founders personally answer inquiries — use "our team"
-- H1 on homepage uses "Lantern Route" as metaphor — any rebrand requires rewriting it
+- Homepage H1 is "Discover Vietnam Your Way" (`hero.tagline`) — no Lantern Route metaphor anywhere in copy (brand is GetGo Travel)
 
 ## Asset rules
 

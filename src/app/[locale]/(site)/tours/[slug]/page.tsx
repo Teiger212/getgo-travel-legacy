@@ -299,6 +299,7 @@ export default async function TourDetailPage({
             locale={locale}
             heading={tc("youMightAlsoLike")}
             fromLabel={tc("from")}
+            inquireLabel={tc("inquireForPricing")}
             perGuestLabel={tc("perGuest")}
           />
         </Suspense>

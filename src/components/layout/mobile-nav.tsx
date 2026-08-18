@@ -109,12 +109,12 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
           <SheetClose asChild>
             <ContactCtaButton
               href="/contact"
-              label={t("contact")}
+              label={t("planMyTrip")}
               surface="mobile_nav_contact"
               buttonProps={{
-                className: "w-full",
+                className: "w-full rounded-full",
                 size: "lg",
-                variant: "golden-hour",
+                variant: "default",
               }}
             />
           </SheetClose>

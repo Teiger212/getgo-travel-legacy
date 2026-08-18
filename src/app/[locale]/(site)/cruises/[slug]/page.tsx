@@ -332,6 +332,7 @@ export default async function CruiseDetailPage({
             locale={locale}
             heading={tc("youMightAlsoLike")}
             fromLabel={tc("from")}
+            inquireLabel={tc("inquireForPricing")}
             perGuestLabel={tc("perGuest")}
           />
         </Suspense>

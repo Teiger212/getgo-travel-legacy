@@ -23,6 +23,9 @@
   --ring: oklch(0.465 0.1 175);
   --radius: 0.625rem;
 
+  /* Fixed chrome height: h-16 header row; topbar (h-9, sm+) added below. */
+  --header-h: 4rem;
+
   /* Brand tokens */
   --emerald-bay: oklch(0.465 0.1 175);
   --midnight-karst: oklch(0.34 0.06 176);
@@ -30,6 +33,20 @@
   --jade-mist: oklch(0.88 0.1 170);
   --warm-sand: oklch(0.95 0.04 85);
   --parchment: oklch(0.97 0.012 85);
+}
+
+/* Legible white text over photography (destination cards, image overlays). */
+@utility text-raised-strong {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 2px 12px rgb(0 0 0 / 0.35);
+}
+
+/* Topbar (h-9) shows at sm+ above the h-16 header row. */
+@media (min-width: 40rem) {
+  :root {
+    --header-h: 6.25rem;
+  }
 }
 
 @theme inline {

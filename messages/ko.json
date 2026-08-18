@@ -10,38 +10,50 @@
     "faq": "자주 묻는 질문",
     "contact": "문의",
     "talkToUs": "문의하기",
-    "openMenu": "메뉴 열기"
+    "openMenu": "메뉴 열기",
+    "planMyTrip": "여행 계획하기",
+    "tagline": "꿈꾸는 곳 어디든, 저희가 이루어 드립니다"
   },
   "home": {
-    "heroImageAlt": "베트남 하롱베이 풍경",
-    "exploreCruises": "Compare Ha Long Bay cruises",
-    "watchOurStory": "우리의 이야기 보기",
-    "popularCruisesTitle": "인기 크루즈",
-    "popularCruisesDescription": "저희 팀이 직접 엄선하고, 수천 명의 여행자가 사랑한 크루즈입니다. 아래 모든 크루즈는 품질, 안전, 가격 대비 만족도를 직접 검증했습니다.",
-    "whyChooseTitle": "여행자들이 {brandName}를 선택하는 이유",
-    "whyChooseDescription": "저희는 베트남 전역에서 탄탄한 현장 전문성을 갖춘 젊은 현지 팀입니다 — 추천하는 모든 것에 열정을 가지고, 여러분의 여행이 제대로 이루어질 수 있도록 최선을 다합니다.",
+    "whyChooseTitle": "베트남을 잘 아는 사람들이 추천합니다",
     "testimonialsTitle": "여행자 후기",
-    "testimonialsDescription": "우리와 함께 베트남을 탐험한 실제 여행자들의 진솔한 이야기.",
-    "verifiedReview": "인증된 리뷰",
-    "ctaTitle": "베트남을 탐험할 준비가 되셨나요?",
+    "testimonialsDescription": "저희와 함께 베트남을 여행한 분들의 생생한 이야기입니다.",
+    "ctaTitle": "베트남 여행, 준비되셨나요?",
     "ctaDescription": "여행 일정, 인원, 예산을 알려주세요. 저희 여행 전문가가 최적의 일정을 설계해 드립니다 — 부담 없이, 편하게 문의하세요.",
-    "findYourCruise": "Start planning your trip",
-    "exploreTheMap": "Browse destinations",
-    "talkToOurTeam": "팀에 문의하기",
-    "viewAllCruises": "Compare all cruises",
-    "statsHeading": "우리의 실적"
+    "destinationsTitle": "베트남에서 가장 사랑받는 여행지",
+    "destinationsDescription": "여행자들이 사랑하는 베트남 곳곳의 풍경과 문화, 잊지 못할 여정을 만나보세요.",
+    "experiencesTitle": "여행자들이 사랑한 경험",
+    "tabCruises": "크루즈",
+    "tabPrivateTours": "프라이빗 투어",
+    "tabSmallGroup": "소그룹",
+    "tabFamily": "가족",
+    "tabLuxury": "럭셔리",
+    "tabAdventure": "어드벤처",
+    "tabCulture": "문화",
+    "viewAllTours": "전체 투어 보기",
+    "meetOurTeam": "팀 소개 보기",
+    "previousReviews": "이전 후기",
+    "nextReviews": "다음 후기",
+    "journeyTitle": "꿈꾸는 곳 어디든, 저희가 이루어 드립니다!",
+    "journeyStep1Title": "꿈을 들려주세요",
+    "journeyStep1Description": "가고 싶은 곳과 원하는 여행을 알려주세요.",
+    "journeyStep2Title": "여정을 설계해 드립니다",
+    "journeyStep2Description": "당신의 스타일과 페이스에 맞춘 맞춤 여행을 디자인합니다.",
+    "journeyStep3Title": "여행을 현실로",
+    "journeyStep3Description": "모든 디테일은 저희가 챙기니 안심하고 여행하세요.",
+    "journeyCtaButton": "여행 계획하기",
+    "guidesTitle": "{brandName}의 베트남 여행 가이드",
+    "guidesDescription": "더 나은 베트남 여행을 위한 실용 팁, 현지 정보, 솔직한 조언.",
+    "viewAllGuides": "전체 여행 가이드 보기",
+    "planMyTrip": "여행 계획하기",
+    "chatOnWhatsApp": "WhatsApp으로 문의",
+    "teamPhotoAlt": "베트남 현지 {brandName} 팀"
   },
   "hero": {
-    "tagline": "베트남, 하노이에 있는 당신의 팀이 엄선한 여행.",
-    "subCopy": "크루즈, 가이드 투어, 엄선된 여행 — 모든 경로를 직접 아는 현지인이 선별합니다.",
-    "exploreTours": "Browse Vietnam tours",
-    "searchPlaceholder": "어디로 가고 싶으세요?",
-    "searchHint": "'가족 크루즈' 또는 '사파 하이킹'을 검색해 보세요",
-    "searchButton": "검색",
-    "quickTours": "투어",
-    "quickCruises": "크루즈",
-    "quickMap": "지역 지도",
-    "scrollHint": "스크롤하여 탐색"
+    "tagline": "나만의 방식으로 만나는 베트남",
+    "subCopy": "엄선한 투어, 믿을 수 있는 크루즈, 맞춤형 여정 — 하노이 현지 팀이 직접 계획합니다.",
+    "ctaTours": "투어 둘러보기",
+    "ctaPlan": "베트남 여행 계획하기"
   },
   "guidedSelector": {
     "step": "{total}단계 중 {current}단계",
@@ -66,21 +78,6 @@
       "family": "가족",
       "group": "친구 그룹"
     }
-  },
-  "decisionShortcuts": {
-    "cruises": {
-      "title": "하롱베이 크루즈",
-      "description": "UNESCO 세계유산 해안을 유람하는 1박 크루즈"
-    },
-    "tours": {
-      "title": "베트남 가이드 투어",
-      "description": "현지 전문 가이드와 함께하는 다일 여행"
-    },
-    "explore": {
-      "title": "지역별 탐색",
-      "description": "인터랙티브 지도로 여행지를 둘러보세요"
-    },
-    "cta": "Compare options"
   },
   "common": {
     "from": "최저",
@@ -117,7 +114,8 @@
     "goToImage": "{number}번째 이미지로 이동",
     "editorsPick": "Editor's Pick",
     "viewThisCruise": "View this cruise",
-    "viewThisTour": "View this tour"
+    "viewThisTour": "View this tour",
+    "inquireForPricing": "가격 문의"
   },
   "cruises": {
     "pageTitle": "하롱베이 크루즈",
@@ -391,21 +389,27 @@
     "channelZalo": "Zalo"
   },
   "footer": {
-    "company": "회사 소개",
-    "cruises": "크루즈",
-    "discover": "탐색",
-    "contact": "문의",
-    "about": "소개",
-    "team": "팀",
-    "allCruises": "전체 크루즈",
-    "blog": "블로그",
-    "explore": "베트남 탐험",
+    "blurb": "하노이 현지 팀이 직접 가고 싶은 베트남 여행을 만듭니다.",
+    "registeredCompany": "베트남 정식 등록 여행사",
+    "explore": "탐색",
+    "destinations": "여행지",
     "tours": "투어",
-    "allTours": "전체 투어",
-    "guides": "여행 가이드",
-    "faq": "자주 묻는 질문",
+    "halongCruises": "하롱베이 크루즈",
+    "travelGuides": "여행 가이드",
+    "company": "회사",
+    "aboutUs": "회사 소개",
+    "ourTeam": "팀 소개",
+    "blog": "블로그",
+    "contactUs": "문의하기",
+    "support": "지원",
+    "faqs": "자주 묻는 질문",
+    "terms": "이용약관",
     "privacyPolicy": "개인정보처리방침",
-    "termsOfService": "이용약관",
+    "localSupportTitle": "하노이 현지 지원",
+    "localSupportBlurb": "완벽한 베트남 여행을 함께 계획해 드립니다.",
+    "address": "베트남 하노이 호안끼엠군 항다 17D",
+    "hours": "월–일, 8:00–22:00 (베트남 시간)",
+    "heartLine": "베트남을 향한 사랑으로, 진심을 담아 모십니다 ❤️",
     "vnatLicense": "VNAT 면허: XX-XXXX"
   },
   "metadata": {
@@ -767,5 +771,8 @@
       "heading": "{regionName} — 연장 투어 (15+일)",
       "intro": "여유로운 심층 경험을 원하는 여행자를 위한 연장 여정."
     }
+  },
+  "topbar": {
+    "tagline": "하노이 현지 팀이 직접 가고 싶은 베트남 여행을 만듭니다."
   }
 }
